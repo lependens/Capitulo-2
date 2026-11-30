@@ -1,7 +1,7 @@
 {
-  "_comment": "Criterios del estudio 05, balance hidrico por fuente de ET0. PROPUESTA: falta la tabla de cultivos (Kc por fases, duracion de fases, profundidad de raices, fraccion p y agua util por tipo de suelo), que el chat de ejecucion completa desde FAO-56 (tablas 11, 12 y 22) con cita y el usuario aprueba; entonces pasa a CONGELADO, ANTES de calcular nada. Ya se vio una prueba exploratoria (2026-11-27): declarado.",
+  "_comment": "Criterios del estudio 05, balance hidrico por fuente de ET0. CONGELADO el 2026-11-30 al fusionar el PR #35, antes de calcular nada del 05. El usuario delego las decisiones abiertas en el chat de ejecucion con el criterio de que sean cientificamente justificables y, si se puede, apoyadas en FAO-56 u otra bibliografia; cada una esta marcada como DECISION con su motivo. Ya se vio una prueba exploratoria (2026-11-27): declarado.",
   "version": "5",
-  "status": "PROPUESTA",
+  "status": "CONGELADO",
   "reference": "riego calculado con PM_FAO56_V1 de la propia estacion",
   "predictions": {
     "source": "studies/03_2_loso_openmeteo_ml/results/predictions_test.csv.gz y studies/03_3_om_red_residual/results/predictions_test.csv.gz (F1 principal, F2 informativo), unidas por fold, station_code y date",
@@ -21,19 +21,20 @@
   ],
   "rain": {
     "principal": "precipitacion SIAR de la propia estacion, igual para todas las fuentes",
-    "variante": "precipitacion de Open-Meteo archive (lo que tendria el usuario), informativa"
+    "variante": "precipitacion de Open-Meteo archive (precipitation_sum, lo que tendria el usuario), informativa. Se descarga con el backfill del repo como producto 'archive_lluvia' (misma API archive y misma ubicacion que el producto archive, solo esa variable)",
+    "fuente_siar": "Precipitacion de datos_siar_baleares/IBxx_datos_completos.csv de Capitulo-1, exportada con su SHA256 a data/reference/ por tools/export_siar_lluvia.py"
   },
   "model": {
     "method": "balance diario de la zona radicular FAO-56 (cap. 8), sin estres (Ks = 1) para el calculo del riego, Kc por fases interpolado linealmente",
-    "irrigation": "se riega cuando el agotamiento Dr supera RAW = p x TAW; el riego devuelve Dr a 0; eficiencia 1 (se informa el riego neto)",
+    "irrigation": "FAO-56 ec. 85-88: el riego del dia i se da si Dr del final del dia i-1 >= RAW y es igual a ese Dr; Dr_i = Dr_(i-1) - P_i - I_i + ETc_i, y si sale negativo la diferencia es percolacion (DP, ec. 88) y Dr_i = 0. Eficiencia 1 (riego neto). Cultivos permanentes: riego posible todo el anio, tambien fuera de temporada con Kc_fuera_temporada (Ks = 1, sin estres)",
     "runoff": "sin escorrentia; la lluvia que excede la capacidad pasa a percolacion",
-    "initial": "Dr = 0 el primer dia de cada anio hidrologico (1 de octubre) para cultivos permanentes; inicio de ciclo para la horticola",
+    "initial": "DECISION (sustituye al reinicio el 1 de octubre de la propuesta): balance continuo 2020-01-01 a 2025-12-31 con Dr = 0 el 1 de enero de 2020. FAO-56 (cap. 8) indica que tras lluvia intensa o riego se puede suponer la zona radicular a capacidad de campo (Dr = 0); en Baleares enero esta en plena estacion de lluvias con lluvia SIAR, noviembre-diciembre de 2019 dejaron 77-178 mm segun la estacion y el temporal Gloria (19-24 de enero de 2020) otros 64-168 mm, con ET0 invernal baja. Reiniciar cada 1 de octubre regalaria agua al principio del otonio, que en Baleares suele seguir seco. Tomate: Dr = 0 en el trasplante (riego de plantacion), sin balance fuera del ciclo",
     "crops": {
       "_comment": "Fuente: Allen et al. (1998), FAO-56. T11 = tabla 11 (duracion de fases, dias), T12 = tabla 12 (Kc), T22 = tabla 22 (Zr y p). 'DECISION' marca lo que no sale tal cual de la tabla. Kc entre fases: constante en la inicial y en la media, lineal en desarrollo y en la final (FAO-56 cap. 6, fig. 25). Fuera de temporada, Kc_fuera_temporada.",
       "common_decisions": {
         "Zr": "DECISION: extremo inferior del rango de T22. La nota de T22 dice que los valores pequenos de Zr son los adecuados para programar el riego (los grandes, para estres o secano); ademas los suelos de Baleares suelen ser poco profundos y el riego localizado concentra las raices. Zr constante todo el anio (sin crecimiento radicular en el tomate)",
-        "p": "DECISION: p de T22 constante (sin el ajuste p = p_T22 + 0,04 (5 - ETc)), para que el umbral RAW sea el mismo con todas las fuentes de ET0 y la diferencia venga solo de la ET0",
-        "kc_clima": "DECISION: sin ajuste climatico de Kc_mid y Kc_end (ec. 62); T12 vale para HRmin 45 % y u2 2 m/s, cerca del verano de Baleares, y el ajuste se aplicaria igual a todas las fuentes",
+        "p": "DECISION: p de T22 constante, sin el ajuste p = p_T22 + 0,04 (5 - ETc) de FAO-56 (cap. 8). Motivo: el estudio aisla el efecto de la ET0 sobre el riego (igual que se usa la misma lluvia); con p variable, una fuente con ET0 alta bajaria tambien su propio umbral RAW y se mezclarian dos efectos. Es la practica de los calendarios de riego tabulados (p fijo por cultivo)",
+        "kc_clima": "DECISION: sin el ajuste climatico de Kc_mid y Kc_end (FAO-56 ec. 62). T12 vale para HRmin 45 % y u2 2 m/s; las estaciones SIAR de Baleares tienen en verano HRmin y viento de ese orden, y el ajuste, al ser igual para todas las fuentes, no cambia la comparacion",
         "kc_unico": "Kc unico (no dual), suficiente para planificar el riego segun FAO-56 cap. 6"
       },
       "cesped": {
@@ -58,14 +59,14 @@
         "Kc_end": 0.65,
         "_kc_fuente": "T12, 'Almonds, no ground cover'; Kc_end antes de la caida de hoja (nota 18)",
         "fases_dias": [
-          20,
-          70,
-          90,
+          30,
+          50,
+          130,
           30
         ],
-        "_fases": "T11, 'Almonds' 20/70/90/30 = 210 d, siembra marzo, California (no hay fila mediterranea). PENDIENTE DE COTEJO con el PDF: la version web consultada no mostro la fila",
+        "_fases": "T11 no tiene fila 'Almonds': el almendro va en 'Deciduous Orchard' (tres filas: High Latitudes 20/70/90/30, Low Latitudes 20/70/120/60, Calif., USA 30/50/130/30). DECISION: fila 'Calif., USA' 30/50/130/30 = 240 d desde marzo: el Valle Central de California tiene clima mediterraneo, la misma banda de latitud que Baleares (37-40 N) y es la principal zona almendrera; las filas de latitudes altas o bajas no estan definidas con un clima concreto. Cotejado en la pagina de FAO-56 el 2026-11-30",
         "inicio": "03-01",
-        "_inicio": "DECISION: 1 de marzo (brotacion en Baleares febrero-marzo; mes de T11). Fin de temporada: 26 de septiembre",
+        "_inicio": "DECISION: 1 de marzo (mes de T11; brotacion del almendro en Baleares febrero-marzo). Fin de temporada: 26-27 de octubre; despues, caida de hoja",
         "Kc_fuera_temporada": 0.2,
         "_fuera": "T12 nota 18: tras la caida de hoja, Kc ~ 0,20 con suelo desnudo y seco. DECISION: suelo desnudo (coherente con la fila sin cubierta)",
         "Zr_m": 1.0,
@@ -169,7 +170,7 @@
           0.15
         ],
         "agua_disponible_mm_por_m": 130,
-        "_fuente": "T19, 'Sandy loam' (thetaFC 0,18-0,28; thetaWP 0,06-0,16). PENDIENTE DE COTEJO con el PDF (la pagina web de T19 no se pudo abrir desde este entorno)"
+        "_fuente": "T19, 'Sandy loam' (thetaFC 0,18-0,28; thetaWP 0,06-0,16; thetaFC - thetaWP 0,11-0,15). Cotejado en la pagina de FAO-56 el 2026-11-30"
       },
       "franco_arcilloso": {
         "T19_clase": "Silty clay loam",
@@ -178,24 +179,25 @@
           0.18
         ],
         "agua_disponible_mm_por_m": 155,
-        "_fuente": "T19, 'Silty clay loam' (thetaFC 0,30-0,37; thetaWP 0,17-0,24). PENDIENTE DE COTEJO con el PDF",
-        "_aviso": "DECISION A APROBAR: T19 no tiene 'clay loam' (franco-arcilloso). Se usa la clase mas parecida, franco-arcillo-limoso ('Silty clay loam'); 'Loam' da el mismo rango (0,13-0,18) y 'Clay' 0,12-0,20 (centro 0,16). El nombre del suelo en resultados seria 'franco-arcilloso (T19 silty clay loam)'"
+        "_fuente": "T19, 'Silt clay loam' (thetaFC 0,30-0,37; thetaWP 0,17-0,24; thetaFC - thetaWP 0,13-0,18). Cotejado en la pagina de FAO-56 el 2026-11-30",
+        "_aviso": "DECISION: T19 no tiene 'clay loam' (franco-arcilloso). Se usa 'Silt clay loam' (franco-arcillo-limoso), la clase de T19 con la misma proporcion de arcilla en el triangulo USDA (27-40 %); 'Loam' da el mismo rango (0,13-0,18) y 'Clay' casi el mismo centro (0,16), asi que la eleccion apenas mueve TAW (155 frente a 160 mm/m). En resultados se llama 'franco-arcilloso (T19 silt clay loam)'"
       }
-    }
+    },
+    "gaps": "DECISION: dias de 2020-2025 sin dato en la cohorte (estacion sin registro, las mismas fechas sin lluvia SIAR): para no cortar el balance, ET0 de todas las fuentes = PM_FAO56_V1 de la estacion si existe y, si no, la PM de la estacion SIAR mas cercana con dato ese dia; lluvia = la de la estacion mas cercana con dato ese dia (relleno por vecino mas proximo, igual para todas las fuentes). Dias dentro de la cohorte en los que falte una fuente: la PM de la estacion (como en predictions). Se cuentan por unidad"
   },
   "metrics": {
-    "unit": "estacion-anio (9 x 6 = 54 por cultivo y suelo)",
-    "per_unit": "riego neto anual (mm), error relativo e = riego_fuente / riego_PM - 1, numero de riegos, percolacion",
+    "unit": "estacion-anio natural (9 x 6 = 54 por cultivo y suelo). DECISION: una unidad es valida si le faltan como mucho el 10 % de los dias (36) en la cohorte; las demas se calculan (para la continuidad del balance) pero quedan fuera del analisis principal y entran en una sensibilidad con las 54. Motivo: en los dias rellenados todas las fuentes valen lo mismo, y una unidad con meses rellenados empuja e hacia 0 (con los datos actuales quedan 48 unidades: fuera IB02-2024 y 2025, IB04-2022, IB05-2022, IB08-2024 e IB10-2025)",
+    "per_unit": "riego neto anual corregido por almacenamiento R = I + Dr(31-dic) - Dr(31-dic del anio anterior) (mm), error relativo e = R_fuente / R_PM - 1, numero de riegos, percolacion y, como secundario, el riego I sin corregir. DECISION: R es la metrica principal porque el riego por umbral es discreto y el agotamiento con que acaba cada anio (entre 0 y RAW) mueve I de un anio a otro sin que cambie la necesidad de agua; R es el riego que cierra el balance del anio (FAO-56 ec. 85 sumada). Unidades con R_PM <= 0 quedan fuera y se cuentan",
     "summary": "sesgo medio de e, error absoluto medio de e, peor estacion (media de sus 6 anios), percentil 90 de |e|"
   },
   "statistics": {
-    "paired_ci": "bootstrap de las 54 unidades estacion-anio, 2000 replicas, semilla 20261126, mismos remuestreos para todas las comparaciones",
+    "paired_ci": "bootstrap de las unidades estacion-anio validas, 2000 replicas, semilla 20261126, mismos remuestreos para todas las comparaciones; IC95 por percentiles",
     "practical_threshold_pct": 5
   },
   "hypotheses": {
-    "B5_1_OM_crudo_riega_de_mas": "Por cultivo y suelo: sesgo medio de e de OM_crudo > +10 % con extremo inferior del IC95 > +5 %",
+    "B5_1_OM_crudo_riega_de_mas": "Por cultivo y suelo: sesgo medio de e de OM_crudo > +10 % con extremo inferior del IC95 > +5 %. Se cumple si se cumple en todas las combinaciones cultivo-suelo (12); se informa cada una",
     "B5_2_HGB_S0_mas_fiel": "Error absoluto medio de e: S0|HGB - PM_IDW < 0 y S0|HGB - PM_estacion_mas_cercana < 0, con IC95 < 0, en al menos 4 de los 6 cultivos con el suelo franco-arenoso",
-    "B5_3_corregir_basta": "Entre las fuentes corregidas (AHC, vecina, IDW, S0, S2) la diferencia de error absoluto medio respecto a la mejor es < 5 puntos en todos los cultivos",
+    "B5_3_corregir_basta": "Entre las fuentes corregidas (AHC, vecina, IDW, S0, S2) la diferencia de error absoluto medio respecto a la mejor es < 5 puntos en todos los cultivos y con los dos suelos (estimacion puntual; el IC se informa)",
     "informativo": "F2, lluvia de Open-Meteo, numero de riegos, percolacion, 03.3",
     "B5_4_medias": "Informativo (las medias son post hoc y se confirman en el 03.5): error absoluto medio de e de media_S0 y residuo_IDW frente a S0|HGB, con IC; responde si la mejora de RMSE de la media cambia el riego en mas de 5 puntos"
   },
@@ -205,8 +207,11 @@
     "Kc tabulados, no locales.",
     "Riego neto, sin eficiencia ni uniformidad.",
     "9 estaciones, 6 anios.",
-    "Exploratorio previo visto."
+    "Exploratorio previo visto.",
+    "Riego a plena dotacion (sin estres): en olivo, almendro y vina el riego real en Baleares suele ser deficitario o de apoyo; el resultado son necesidades netas, no lo que riega un agricultor.",
+    "Unidades con lagunas largas de la estacion excluidas del principal."
   ],
   "_added_2026_11_30": "Fuentes media_S0, media_S2 y residuo_IDW y B5_4 anadidos antes de congelar y antes de calcular nada del 05 (decision del usuario tras el 03.3).",
-  "_added_2026_11_30_tabla_cultivos": "Tabla de cultivos y suelos (model.crops, model.soils) completada desde FAO-56 tablas 11, 12, 19 y 22, con decisiones marcadas, antes de calcular nada del 05. Sigue en PROPUESTA hasta la aprobacion del usuario."
+  "_added_2026_11_30_tabla_cultivos": "Tabla de cultivos y suelos (model.crops, model.soils), reglas de inicio, lagunas, unidad valida, metrica R y aclaracion de B5_1 y B5_3 anadidas antes de congelar y antes de calcular nada del 05. Ya se habia mirado el recuento de dias por estacion-anio (no resultados).",
+  "_frozen": "2026-11-30, PR #35 (decisiones delegadas por el usuario en el chat de ejecucion)"
 }
