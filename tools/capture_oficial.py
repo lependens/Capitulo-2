@@ -507,7 +507,9 @@ def run(mode, only=None):
 
     for r in cfg:
         code = r["station_code"]
-        if not r["siar_station_form_id"] or not r["siar_id_comarca"]:
+        if r["siar_id_comarca"] == "no_disponible":
+            note("siar", code, "no_disponible", "SIAR no tiene cultivos (ni Kc) para esta comarca: no calcula prevision")
+        elif not r["siar_station_form_id"] or not r["siar_id_comarca"]:
             note("siar", code, "pendiente_config", "falta formulario o comarca en config/forecast_oficial.csv")
         else:
             try:
@@ -595,11 +597,49 @@ def explore(http, key):
     return rep
 
 
+# Franjas de captura en hora peninsular: como mucho una captura buena por franja (3 al dia).
+# El workflow se lanza cada hora porque GitHub retrasa o se salta horarios; si la franja ya tiene
+# una captura AEMET completa, la ejecucion termina sin llamar a nadie.
+SLOTS = [(6, 12), (12, 18), (18, 24)]
+
+
+def slot_of(dt_local):
+    for i, (a, b) in enumerate(SLOTS):
+        if a <= dt_local.hour < b:
+            return i
+    return None
+
+
+def slot_done(now_utc, n_aemet):
+    """True si la franja actual ya tiene una ejecucion con AEMET ok en todas las estaciones configuradas."""
+    now_l = now_utc.astimezone(TZ)
+    slot = slot_of(now_l)
+    if not STATUS_FILE.exists():
+        return False
+    ok = {}
+    with open(STATUS_FILE, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            t = datetime.strptime(r["captured_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(TZ)
+            if t.date() == now_l.date() and slot_of(t) == slot and r["source"] == "aemet" and r["status"] == "ok":
+                ok[r["run_tag"]] = ok.get(r["run_tag"], 0) + 1
+    return any(n >= n_aemet for n in ok.values())
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=["prueba", "completo"], default="completo")
     ap.add_argument("--stations", nargs="*", default=None)
+    ap.add_argument("--franjas", action="store_true", help="capturar solo si la franja actual aun no tiene captura buena")
     a = ap.parse_args(argv)
+    if a.franjas:
+        now = datetime.now(timezone.utc)
+        if slot_of(now.astimezone(TZ)) is None:
+            print(f"= {now.astimezone(TZ):%H:%M}: fuera de franja (06-24 h), no se captura")
+            return 0
+        n = sum(1 for r in load_config() if r["aemet_municipio_id"])
+        if slot_done(now, n):
+            print(f"= {now.astimezone(TZ):%H:%M}: la franja ya tiene captura buena, no se captura")
+            return 0
     return run(a.mode, a.stations)
 
 
