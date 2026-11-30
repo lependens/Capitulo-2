@@ -4,11 +4,25 @@
   "status": "PROPUESTA",
   "reference": "riego calculado con PM_FAO56_V1 de la propia estacion",
   "predictions": {
-    "source": "studies/03_2_loso_openmeteo_ml/results/predictions_test.csv.gz (F1 principal y F2); cuando exista, studies/03_3_om_red_residual/results/predictions_test.csv.gz",
+    "source": "studies/03_2_loso_openmeteo_ml/results/predictions_test.csv.gz y studies/03_3_om_red_residual/results/predictions_test.csv.gz (F1 principal, F2 informativo), unidas por fold, station_code y date",
     "period": "TEST 2020-2025, cohorte comun; dias faltantes de una fuente se rellenan con la PM de la estacion SOLO para mantener el balance continuo y se cuentan (igual en todas las fuentes)"
   },
-  "sources": ["OM_crudo", "PM_estacion_mas_cercana_mismo_dia", "OM_AHC_mensual_medio_entrenamiento", "PM_IDW_estaciones_entrenamiento_mismo_dia", "S0|HGB", "S2|HGB", "L2|HGB", "brazos ganadores del 03.3 si existen (informativo)"],
-  "rain": {"principal": "precipitacion SIAR de la propia estacion, igual para todas las fuentes", "variante": "precipitacion de Open-Meteo archive (lo que tendria el usuario), informativa"},
+  "sources": [
+    "OM_crudo",
+    "PM_estacion_mas_cercana_mismo_dia",
+    "OM_AHC_mensual_medio_entrenamiento",
+    "PM_IDW_estaciones_entrenamiento_mismo_dia",
+    "S0|HGB",
+    "S2|HGB",
+    "L2|HGB",
+    "media_S0: 0,5 x HGB-S0 + 0,5 x IDW (columna media_fija del 03.3)",
+    "media_S2: 0,5 x HGB-S2 + 0,5 x IDW (calculada de las predicciones del 03.2)",
+    "residuo_IDW (03.3): casi sin sesgo global, interesa para el balance"
+  ],
+  "rain": {
+    "principal": "precipitacion SIAR de la propia estacion, igual para todas las fuentes",
+    "variante": "precipitacion de Open-Meteo archive (lo que tendria el usuario), informativa"
+  },
   "model": {
     "method": "balance diario de la zona radicular FAO-56 (cap. 8), sin estres (Ks = 1) para el calculo del riego, Kc por fases interpolado linealmente",
     "irrigation": "se riega cuando el agotamiento Dr supera RAW = p x TAW; el riego devuelve Dr a 0; eficiencia 1 (se informa el riego neto)",
@@ -22,13 +36,24 @@
     "per_unit": "riego neto anual (mm), error relativo e = riego_fuente / riego_PM - 1, numero de riegos, percolacion",
     "summary": "sesgo medio de e, error absoluto medio de e, peor estacion (media de sus 6 anios), percentil 90 de |e|"
   },
-  "statistics": {"paired_ci": "bootstrap de las 54 unidades estacion-anio, 2000 replicas, semilla 20261126, mismos remuestreos para todas las comparaciones", "practical_threshold_pct": 5},
+  "statistics": {
+    "paired_ci": "bootstrap de las 54 unidades estacion-anio, 2000 replicas, semilla 20261126, mismos remuestreos para todas las comparaciones",
+    "practical_threshold_pct": 5
+  },
   "hypotheses": {
     "B5_1_OM_crudo_riega_de_mas": "Por cultivo y suelo: sesgo medio de e de OM_crudo > +10 % con extremo inferior del IC95 > +5 %",
     "B5_2_HGB_S0_mas_fiel": "Error absoluto medio de e: S0|HGB - PM_IDW < 0 y S0|HGB - PM_estacion_mas_cercana < 0, con IC95 < 0, en al menos 4 de los 6 cultivos con el suelo franco-arenoso",
     "B5_3_corregir_basta": "Entre las fuentes corregidas (AHC, vecina, IDW, S0, S2) la diferencia de error absoluto medio respecto a la mejor es < 5 puntos en todos los cultivos",
-    "informativo": "F2, lluvia de Open-Meteo, numero de riegos, percolacion, 03.3"
+    "informativo": "F2, lluvia de Open-Meteo, numero de riegos, percolacion, 03.3",
+    "B5_4_medias": "Informativo (las medias son post hoc y se confirman en el 03.5): error absoluto medio de e de media_S0 y residuo_IDW frente a S0|HGB, con IC; responde si la mejora de RMSE de la media cambia el riego en mas de 5 puntos"
   },
   "interpretation_rule": "Mensaje del servicio: si B5_1 y B5_3 se cumplen -> 'lo que importa es corregir Open-Meteo; con cualquier correccion se riega bien'; si ademas B5_2 se cumple con diferencia >= 5 puntos -> 'y el modelo del proyecto es la correccion mas fiel en cada finca'. Si B5_1 no se cumple, el argumento del riego de mas no se sostiene y se dice asi.",
-  "caveats": ["Referencia calculada.", "Kc tabulados, no locales.", "Riego neto, sin eficiencia ni uniformidad.", "9 estaciones, 6 anios.", "Exploratorio previo visto."]
+  "caveats": [
+    "Referencia calculada.",
+    "Kc tabulados, no locales.",
+    "Riego neto, sin eficiencia ni uniformidad.",
+    "9 estaciones, 6 anios.",
+    "Exploratorio previo visto."
+  ],
+  "_added_2026_11_30": "Fuentes media_S0, media_S2 y residuo_IDW y B5_4 anadidos antes de congelar y antes de calcular nada del 05 (decision del usuario tras el 03.3)."
 }

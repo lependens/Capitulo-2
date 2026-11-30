@@ -1,0 +1,53 @@
+{
+  "_comment": "Criterios del estudio 03.5: confirmacion en un periodo nuevo (2026) de los mejores resultados post hoc del 03.2, 03.3 y 03.1.2 (medias modelo + IDW del dia), mas tres comprobaciones operativas para el servicio. Se congelan al fusionar el PR que los crea (2026-11-30), ANTES de exportar ni mirar ningun dato de 2026. Declarado: las medias se eligieron viendo TEST 2020-2025; por eso se confirman aqui en datos que ningun estudio ha usado.",
+  "version": "3.5",
+  "status": "CONGELADO",
+  "reference": "PM_FAO56_V1, calculada exactamente como en Capitulo-1 V1",
+  "periods": {
+    "confirmation": ["2026-01-01", "2026-10-31"],
+    "_why_end": "fecha fijada de antemano para que la SIAR este validada y Open-Meteo archive disponible; no se amplia despues de ver resultados"
+  },
+  "data_requirements": {
+    "reference_2026": "PM_FAO56_V1 y entradas de sensor SIAR 2026 exportadas de Capitulo-1 con el mismo codigo que reference_2020_2025.csv. Control previo obligatorio: el mismo procedimiento debe reproducir reference_2020_2025.csv para 2025 (diferencia maxima <= 0,005 mm/dia en PM y mismo quality_status); si no, se para y se informa",
+    "openmeteo_archive_2026": "producto archive, mismas variables y misma normalizacion que data/processed/openmeteo_archive.csv, descargado con el backfill del repo",
+    "cohort": "filas estacion-dia con PM valida (mismo filtro de calidad que la cohorte comun de V2: quality_status y common_core equivalentes), todas las entradas de Open-Meteo y de sensor validas y al menos una estacion en el pool de red; todos los metodos sobre las mismas filas; se informa n por estacion"
+  },
+  "models": {
+    "rule": "Los modelos son los de los estudios previos, entrenados SOLO con DESARROLLO 2004-2019, por particion, con los hiperparametros guardados en sus celdas (params). No se reentrena con 2020-2025 ni se reajusta nada para 2026.",
+    "refit_check": "Como las celdas guardan parametros y no el modelo, se reajusta cada modelo con sus params y los mismos datos de DESARROLLO, y ANTES de predecir 2026 se comprueba que reproduce las predicciones guardadas de 2020-2025 (diferencia maxima <= 1e-6 mm/dia; HGB sin early stopping es determinista). Si no reproduce, se para y se informa.",
+    "HGB-S0": "03.2, escenario S0",
+    "HGB-S2": "03.2, escenario S2",
+    "Valiantzas_S": "03.1.2 / 03.1, conjunto S de VALIANTZAS, HGB",
+    "media_ponderada_w": "el w elegido por particion en el 03.3 (results/model_selection.csv o celdas), sin recalcular",
+    "residuo_IDW": "como en el 03.3, con los HGB-S0 anidados reajustados igual"
+  },
+  "methods": {
+    "media_S0": "0,5 x HGB-S0 + 0,5 x IDW del mismo dia (PRINCIPAL)",
+    "media_S2": "0,5 x HGB-S2 + 0,5 x IDW del mismo dia (PRINCIPAL, usuario con termohigrometro)",
+    "media_Valiantzas": "0,5 x Valiantzas_S + 0,5 x IDW (informativo)",
+    "media_ponderada": "w x HGB-S0 + (1-w) x IDW con el w del 03.3 (informativo)",
+    "residuo_IDW": "informativo",
+    "comparators": ["HGB-S0", "HGB-S2", "PM_IDW_mismo_dia", "PM_estacion_mas_cercana_mismo_dia", "OM_AHC_mensual_medio_entrenamiento", "OM_crudo"],
+    "idw": "potencia 2, pool = estaciones de entrenamiento de la particion con PM valida ese dia, sin la estacion evaluada (identico al 03.3)"
+  },
+  "folds": "F1_loso (9) principal; F2_island Ibiza y Menorca informativo; mismas definiciones que studies/03_2_loso_openmeteo_ml/results/folds.json",
+  "statistics": {
+    "paired_ci": "Delta RMSE con IC 95% por bootstrap de bloques estacion-mes (9 x 10 = 90 bloques), 2000 replicas, semilla 20261126, mismos remuestreos para todas las comparaciones",
+    "practical_threshold_mm_dia": 0.05,
+    "equivalence": "TOST IC 90% con margen +-0.05"
+  },
+  "hypotheses": {
+    "C1": "F1: media_S0 - HGB-S0 < 0 con extremo superior del IC95 < 0",
+    "C2": "F1: media_S0 - PM_IDW_mismo_dia < 0 con extremo superior del IC95 < 0",
+    "C3": "F1: media_S2 - HGB-S2 < 0 con extremo superior del IC95 < 0",
+    "C4_estabilidad": "F1: |RMSE_2026(HGB-S0) - 0,433| y |RMSE_2026(IDW) - 0,434| se informan; si cualquiera supera 0,10 se declara cambio de regimen y C1-C3 se leen con esa salvedad (sin veredicto propio)",
+    "informativo": "media_Valiantzas, media_ponderada, residuo_IDW, F2, por estacion y por temporada, sesgo"
+  },
+  "operational_checks": {
+    "O1_latencia_SIAR": "A partir de las capturas de datos SIAR del servidor (SIAR Sync, Capitulo-1): hora local a la que aparece por primera vez el dato diario del dia d, y si cambia despues (dato provisional frente a validado). Distribucion por estacion. Sin veredicto; decide si la media puede servir 'la ET0 de ayer' a primera hora",
+    "O2_open_meteo_reciente": "HGB-S0 (entrenado con archive) aplicado a las variables del dia d tal como las daba Open-Meteo en tiempo casi real: producto historical_forecast (dia 0) o previous_runs previous_day1, segun lo que exista para 2026. Delta RMSE frente a HGB-S0 con archive sobre las mismas filas. Regla del servicio: si Delta <= +0,05 se puede usar el modelo de archive con datos recientes; si no, el servicio necesita un modelo entrenado con ese producto (estudio 04)",
+    "O3_media_red_ayer": "media_S0 con la IDW del dia d-1: Delta frente a media_S0 y frente a HGB-S0 (sin veredicto)"
+  },
+  "interpretation_rule": "Fijada antes de ver 2026. (1) C1 y C2 se cumplen -> la media HGB-S0 + IDW queda CONFIRMADA como metodo cerca de la red en Baleares y pasa a brazo principal prerregistrado en Andalucia (L4); si ademas los dos Delta <= -0,05, 'con interes practico'. (2) Solo uno de los dos -> confirmacion parcial: se informa cual y la media no se adopta sin Andalucia. (3) Ninguno -> la media 0,377 fue un efecto del periodo 2020-2025; el servicio sigue con HGB-S0 lejos de la red y la IDW cerca. C3 decide lo mismo para el usuario con termohigrometro. O1-O3 no cambian el veredicto; fijan como se monta el servicio.",
+  "caveats": ["Un solo anio parcial (10 meses) y 9 estaciones: menos potencia que el TEST 2020-2025.", "Referencia calculada.", "Las medias se eligieron viendo 2020-2025 (declarado); 2026 no se ha mirado.", "API gratuita de Open-Meteo: uso no comercial."]
+}
