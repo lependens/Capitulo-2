@@ -1,0 +1,148 @@
+{
+  "criterios": "config/thresholds_v3_5.json (congelado)",
+  "umbral_practico": 0.05,
+  "regla": "Fijada antes de ver 2026. (1) C1 y C2 se cumplen -> la media HGB-S0 + IDW queda CONFIRMADA como metodo cerca de la red en Baleares y pasa a brazo principal prerregistrado en Andalucia (L4); si ademas los dos Delta <= -0,05, 'con interes practico'. (2) Solo uno de los dos -> confirmacion parcial: se informa cual y la media no se adopta sin Andalucia. (3) Ninguno -> la media 0,377 fue un efecto del periodo 2020-2025; el servicio sigue con HGB-S0 lejos de la red y la IDW cerca. C3 decide lo mismo para el usuario con termohigrometro. O1-O3 no cambian el veredicto; fijan como se monta el servicio.",
+  "hipotesis": {
+    "C1": {
+      "A": "media_S0",
+      "B": "HGB-S0",
+      "n": 2664,
+      "rmse_A": 0.3875516825873542,
+      "rmse_B": 0.4391709333551577,
+      "delta": -0.05161925076780355,
+      "ci95": [
+        -0.07224778579864408,
+        -0.03195728154394663
+      ],
+      "ci90": [
+        -0.06927796310433355,
+        -0.034612764863753025
+      ],
+      "criterio": "Delta < 0 y extremo superior del IC95 < 0",
+      "cumple": true,
+      "Delta<=-0.05": true
+    },
+    "C2": {
+      "A": "media_S0",
+      "B": "PM_IDW_mismo_dia",
+      "n": 2664,
+      "rmse_A": 0.3875516825873542,
+      "rmse_B": 0.45662944256291593,
+      "delta": -0.06907775997556176,
+      "ci95": [
+        -0.09332760351388707,
+        -0.046060843051944377
+      ],
+      "ci90": [
+        -0.08921839415543724,
+        -0.04979340313822413
+      ],
+      "criterio": "Delta < 0 y extremo superior del IC95 < 0",
+      "cumple": true,
+      "Delta<=-0.05": true
+    },
+    "C3": {
+      "A": "media_S2",
+      "B": "HGB-S2",
+      "n": 2664,
+      "rmse_A": 0.36208269871049803,
+      "rmse_B": 0.3879751966081687,
+      "delta": -0.02589249789767073,
+      "ci95": [
+        -0.04646140162536789,
+        -0.006224498285511997
+      ],
+      "ci90": [
+        -0.04365904104240851,
+        -0.009511822601867214
+      ],
+      "criterio": "Delta < 0 y extremo superior del IC95 < 0",
+      "cumple": true,
+      "Delta<=-0.05": false
+    }
+  },
+  "media_S0": {
+    "caso": 1,
+    "C1": true,
+    "C2": true,
+    "decision": "CONFIRMADA: la media HGB-S0 + IDW pasa a brazo principal prerregistrado en Andalucia (L4) como metodo cerca de la red, con interes practico (los dos Delta <= -0,05)"
+  },
+  "media_S2_termohigrometro": {
+    "C3": true,
+    "decision": "confirmada para el usuario con termohigrometro (C3 se cumple)",
+    "nota": "La regla dice que C3 decide lo mismo para el usuario con termohigrometro; no fija una segunda comparacion frente a la IDW. Se aplica solo C3."
+  },
+  "C4_estabilidad": {
+    "valores": {
+      "HGB-S0": {
+        "rmse_2026": 0.4391709333551577,
+        "rmse_2020_2025": 0.433,
+        "abs_diff": 0.006170933355157726,
+        "supera_0.10": false
+      },
+      "PM_IDW_mismo_dia": {
+        "rmse_2026": 0.45662944256291593,
+        "rmse_2020_2025": 0.434,
+        "abs_diff": 0.022629442562915936,
+        "supera_0.10": false
+      }
+    },
+    "cambio_de_regimen": false,
+    "nota": "informativo, sin veredicto propio; si hay cambio de regimen, C1-C3 se leen con esa salvedad"
+  },
+  "O2": {
+    "A": "HGB-S0_historical_forecast",
+    "B": "HGB-S0",
+    "n": 2664,
+    "rmse_A": 0.4619453727504872,
+    "rmse_B": 0.4391709333551577,
+    "delta": 0.022774439395329527,
+    "ci95": [
+      0.002407149831207342,
+      0.04197031782737674
+    ],
+    "ci90": [
+      0.0060551914713031455,
+      0.03990964452739709
+    ],
+    "regla": "si Delta <= +0,05 se puede usar el modelo de archive con datos recientes; si no, el servicio necesita un modelo entrenado con ese producto (estudio 04)",
+    "producto": "historical_forecast (dia 0), ver README",
+    "resultado": "se puede usar el modelo de archive con datos recientes"
+  },
+  "O3": {
+    "vs_media_S0": {
+      "A": "media_S0_IDW_ayer",
+      "B": "media_S0",
+      "n": 2664,
+      "rmse_A": 0.5262308806866183,
+      "rmse_B": 0.3875516825873542,
+      "delta": 0.1386791980992641,
+      "ci95": [
+        0.11880195647998663,
+        0.1600999275559028
+      ],
+      "ci90": [
+        0.12167296290951496,
+        0.15714122332471908
+      ]
+    },
+    "vs_HGB-S0": {
+      "A": "media_S0_IDW_ayer",
+      "B": "HGB-S0",
+      "n": 2664,
+      "rmse_A": 0.5262308806866183,
+      "rmse_B": 0.4391709333551577,
+      "delta": 0.08705994733146055,
+      "ci95": [
+        0.06274152992601838,
+        0.1117312520367922
+      ],
+      "ci90": [
+        0.06663727092514762,
+        0.1076237067300743
+      ]
+    },
+    "nota": "sin veredicto"
+  },
+  "O1": "ver results/o1_latencia_siar.* (sin veredicto)"
+}
