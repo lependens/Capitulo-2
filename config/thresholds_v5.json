@@ -28,8 +28,160 @@
     "irrigation": "se riega cuando el agotamiento Dr supera RAW = p x TAW; el riego devuelve Dr a 0; eficiencia 1 (se informa el riego neto)",
     "runoff": "sin escorrentia; la lluvia que excede la capacidad pasa a percolacion",
     "initial": "Dr = 0 el primer dia de cada anio hidrologico (1 de octubre) para cultivos permanentes; inicio de ciclo para la horticola",
-    "crops": "cesped (jardin y golf), almendro, olivo, vina, citricos y tomate de verano: TABLA A COMPLETAR desde FAO-56",
-    "soils": "dos suelos: franco-arenoso y franco-arcilloso (agua disponible por metro de FAO-56 tabla 19)"
+    "crops": {
+      "_comment": "Fuente: Allen et al. (1998), FAO-56. T11 = tabla 11 (duracion de fases, dias), T12 = tabla 12 (Kc), T22 = tabla 22 (Zr y p). 'DECISION' marca lo que no sale tal cual de la tabla. Kc entre fases: constante en la inicial y en la media, lineal en desarrollo y en la final (FAO-56 cap. 6, fig. 25). Fuera de temporada, Kc_fuera_temporada.",
+      "common_decisions": {
+        "Zr": "DECISION: extremo inferior del rango de T22. La nota de T22 dice que los valores pequenos de Zr son los adecuados para programar el riego (los grandes, para estres o secano); ademas los suelos de Baleares suelen ser poco profundos y el riego localizado concentra las raices. Zr constante todo el anio (sin crecimiento radicular en el tomate)",
+        "p": "DECISION: p de T22 constante (sin el ajuste p = p_T22 + 0,04 (5 - ETc)), para que el umbral RAW sea el mismo con todas las fuentes de ET0 y la diferencia venga solo de la ET0",
+        "kc_clima": "DECISION: sin ajuste climatico de Kc_mid y Kc_end (ec. 62); T12 vale para HRmin 45 % y u2 2 m/s, cerca del verano de Baleares, y el ajuste se aplicaria igual a todas las fuentes",
+        "kc_unico": "Kc unico (no dual), suficiente para planificar el riego segun FAO-56 cap. 6"
+      },
+      "cesped": {
+        "tipo": "DECISION: cesped de estacion calida (bermuda, paspalum: golf y jardin de bajo consumo en Baleares). Alternativa: estacion fria (festuca) Kc 0,95, Zr 0,5-1,0 m, p 0,40 (T12, T22)",
+        "Kc_ini": 0.8,
+        "Kc_mid": 0.85,
+        "Kc_end": 0.85,
+        "_kc_fuente": "T12, 'Turf grass, warm season' (0,80 / 0,85 / 0,85)",
+        "fases_dias": null,
+        "_fases": "T11 no trae cesped. DECISION: cultivo permanente con Kc_mid = 0,85 constante todo el anio (sin parada invernal ni reduccion de 0,10 por manejo cuidadoso de la nota 15 de T12)",
+        "inicio": null,
+        "Kc_fuera_temporada": null,
+        "Zr_m": 0.5,
+        "_zr_fuente": "T22, 'Turf grass, warm season' 0,5-1,0 m (extremo inferior)",
+        "p": 0.5,
+        "_p_fuente": "T22, 'Turf grass, warm season'"
+      },
+      "almendro": {
+        "tipo": "sin cubierta vegetal",
+        "Kc_ini": 0.4,
+        "Kc_mid": 0.9,
+        "Kc_end": 0.65,
+        "_kc_fuente": "T12, 'Almonds, no ground cover'; Kc_end antes de la caida de hoja (nota 18)",
+        "fases_dias": [
+          20,
+          70,
+          90,
+          30
+        ],
+        "_fases": "T11, 'Almonds' 20/70/90/30 = 210 d, siembra marzo, California (no hay fila mediterranea). PENDIENTE DE COTEJO con el PDF: la version web consultada no mostro la fila",
+        "inicio": "03-01",
+        "_inicio": "DECISION: 1 de marzo (brotacion en Baleares febrero-marzo; mes de T11). Fin de temporada: 26 de septiembre",
+        "Kc_fuera_temporada": 0.2,
+        "_fuera": "T12 nota 18: tras la caida de hoja, Kc ~ 0,20 con suelo desnudo y seco. DECISION: suelo desnudo (coherente con la fila sin cubierta)",
+        "Zr_m": 1.0,
+        "_zr_fuente": "T22, 'Almonds' 1,0-2,0 m",
+        "p": 0.4,
+        "_p_fuente": "T22, 'Almonds'"
+      },
+      "olivo": {
+        "tipo": "40-60 % de cobertura del suelo por la copa",
+        "Kc_ini": 0.65,
+        "Kc_mid": 0.7,
+        "Kc_end": 0.7,
+        "_kc_fuente": "T12, 'Olives (40 to 60% ground coverage by canopy)'",
+        "fases_dias": [
+          30,
+          90,
+          60,
+          90
+        ],
+        "_fases": "T11, 'Olives' 30/90/60/90 = 270 d, marzo, Mediterranean (la web imprime 2705 por la llamada de nota 5)",
+        "inicio": "03-01",
+        "_inicio": "T11 (marzo; nota 5: el olivo echa hoja nueva en marzo). DECISION: dia 1. Fin: 25 de noviembre",
+        "Kc_fuera_temporada": 0.5,
+        "_fuera": "T12 nota 24: Kc en invierno (diciembre a febrero) = 0,50",
+        "Zr_m": 1.2,
+        "_zr_fuente": "T22, 'Olives (40-60% ground cover by canopy)' 1,2-1,7 m",
+        "p": 0.65,
+        "_p_fuente": "T22, 'Olives'"
+      },
+      "vina": {
+        "tipo": "uva de vino",
+        "Kc_ini": 0.3,
+        "Kc_mid": 0.7,
+        "Kc_end": 0.45,
+        "_kc_fuente": "T12, 'Grapes, Wine'",
+        "fases_dias": [
+          30,
+          60,
+          40,
+          80
+        ],
+        "_fases": "T11, 'Grapes (wine)' 30/60/40/80 = 210 d, abril, Mid Latitudes (wine); la mas cercana a Baleares",
+        "inicio": "04-01",
+        "_inicio": "DECISION: 1 de abril (brotacion en Mallorca finales de marzo-abril; mes de T11). Fin: 27 de octubre",
+        "Kc_fuera_temporada": 0.2,
+        "_fuera": "DECISION: FAO-56 no da valor para la vina en reposo; se aplica por analogia la nota 18 de T12 (caducifolios tras la caida de hoja, suelo desnudo y seco: 0,20)",
+        "Zr_m": 1.0,
+        "_zr_fuente": "T22, 'Grapes, Wine' 1,0-2,0 m",
+        "p": 0.45,
+        "_p_fuente": "T22, 'Grapes, Wine'"
+      },
+      "citricos": {
+        "tipo": "DECISION: plantacion adulta sin cubierta, 70 % de copa (alternativas en T12: 50 % 0,65/0,60/0,65; 20 % 0,50/0,45/0,55)",
+        "Kc_ini": 0.7,
+        "Kc_mid": 0.65,
+        "Kc_end": 0.7,
+        "_kc_fuente": "T12, 'Citrus, no ground cover, 70% canopy'",
+        "fases_dias": [
+          60,
+          90,
+          120,
+          95
+        ],
+        "_fases": "T11, 'Citrus' 60/90/120/95 = 365 d, enero, Mediterranean",
+        "inicio": "01-01",
+        "_inicio": "T11 (enero). DECISION: dia 1; cubre todo el anio",
+        "Kc_fuera_temporada": null,
+        "Zr_m": 1.2,
+        "_zr_fuente": "T22, 'Citrus, 70% canopy' 1,2-1,5 m",
+        "p": 0.5,
+        "_p_fuente": "T22, 'Citrus'"
+      },
+      "tomate_verano": {
+        "tipo": "tomate de mesa al aire libre, sin acolchado",
+        "Kc_ini": 0.6,
+        "Kc_mid": 1.15,
+        "Kc_end": 0.8,
+        "_kc_fuente": "T12, 'Tomato' (Kc_ini 0,6 del grupo Solanaceas; Kc_mid 1,15; Kc_end 0,70-0,90). DECISION: Kc_end 0,80, centro del rango e igual al del grupo",
+        "fases_dias": [
+          30,
+          40,
+          45,
+          30
+        ],
+        "_fases": "T11, 'Tomato' 30/40/45/30 = 145 d, abril/mayo, Mediterranean",
+        "inicio": "04-15",
+        "_inicio": "DECISION: trasplante el 15 de abril (T11 da abril/mayo). Fin: 6 de septiembre. Fuera de ciclo no hay cultivo ni balance; Dr = 0 en el trasplante (riego de plantacion)",
+        "Kc_fuera_temporada": null,
+        "Zr_m": 0.7,
+        "_zr_fuente": "T22, 'Tomato' 0,7-1,5 m",
+        "p": 0.4,
+        "_p_fuente": "T22, 'Tomato'"
+      }
+    },
+    "soils": {
+      "_comment": "Agua disponible TAW = 1000 x (thetaFC - thetaWP) x Zr (FAO-56 ec. 82), con thetaFC - thetaWP de la tabla 19 (T19). DECISION: centro del rango de T19.",
+      "franco_arenoso": {
+        "T19_clase": "Sandy loam",
+        "thetaFC_menos_thetaWP_rango": [
+          0.11,
+          0.15
+        ],
+        "agua_disponible_mm_por_m": 130,
+        "_fuente": "T19, 'Sandy loam' (thetaFC 0,18-0,28; thetaWP 0,06-0,16). PENDIENTE DE COTEJO con el PDF (la pagina web de T19 no se pudo abrir desde este entorno)"
+      },
+      "franco_arcilloso": {
+        "T19_clase": "Silty clay loam",
+        "thetaFC_menos_thetaWP_rango": [
+          0.13,
+          0.18
+        ],
+        "agua_disponible_mm_por_m": 155,
+        "_fuente": "T19, 'Silty clay loam' (thetaFC 0,30-0,37; thetaWP 0,17-0,24). PENDIENTE DE COTEJO con el PDF",
+        "_aviso": "DECISION A APROBAR: T19 no tiene 'clay loam' (franco-arcilloso). Se usa la clase mas parecida, franco-arcillo-limoso ('Silty clay loam'); 'Loam' da el mismo rango (0,13-0,18) y 'Clay' 0,12-0,20 (centro 0,16). El nombre del suelo en resultados seria 'franco-arcilloso (T19 silty clay loam)'"
+      }
+    }
   },
   "metrics": {
     "unit": "estacion-anio (9 x 6 = 54 por cultivo y suelo)",
@@ -55,5 +207,6 @@
     "9 estaciones, 6 anios.",
     "Exploratorio previo visto."
   ],
-  "_added_2026_11_30": "Fuentes media_S0, media_S2 y residuo_IDW y B5_4 anadidos antes de congelar y antes de calcular nada del 05 (decision del usuario tras el 03.3)."
+  "_added_2026_11_30": "Fuentes media_S0, media_S2 y residuo_IDW y B5_4 anadidos antes de congelar y antes de calcular nada del 05 (decision del usuario tras el 03.3).",
+  "_added_2026_11_30_tabla_cultivos": "Tabla de cultivos y suelos (model.crops, model.soils) completada desde FAO-56 tablas 11, 12, 19 y 22, con decisiones marcadas, antes de calcular nada del 05. Sigue en PROPUESTA hasta la aprobacion del usuario."
 }
