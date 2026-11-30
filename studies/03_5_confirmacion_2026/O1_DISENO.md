@@ -1,0 +1,51 @@
+# O1: medición de la latencia de SIAR (diseño prospectivo)
+
+Lo fijé el 30-11-2026, antes de tener ninguna captura. Josep aprobó el cambio de plan ese mismo día.
+
+## Por qué cambia el plan
+
+El plan del 03.5 medía O1 «con las capturas de SIAR Sync del servidor». Al revisarlas vi que no sirven:
+
+- SIAR Sync no consulta cada día el dato más reciente. Descarga hasta una fecha objetivo (`SIAR_TARGET_DATE`, por defecto 2025-12-31) y vuelve a pedir los últimos días para recoger correcciones.
+- En `datos_siar_v3` el último día es el 31-10-2026 y se guardó el 24-11-2026, más de tres semanas después. Esa captura dice cuándo lo descargó el servidor, no cuándo lo publicó SIAR.
+- Lo único aprovechable es esto: entre el 16 y el 30 de noviembre ninguna fila de octubre de las 9 estaciones cambió en los 164 commits. Se cita en el informe como indicio, no como medida.
+
+La pregunta no cambia. Cambia de dónde salen los datos: ahora de una consulta propia, hecha a propósito.
+
+## Pregunta (la de `config/thresholds_v3_5.json`, sin cambios)
+
+¿A qué hora local aparece por primera vez el dato diario del día d y cambia después? Distribución por estación. No da veredicto: decide si la media puede servir «la ET0 de ayer» a primera hora.
+
+## Captura
+
+- **Quién la hace.** El workflow `.github/workflows/siar_latencia.yml` de Capitulo-2 ejecuta `tools/siar_latency_probe.py capture`. El cliente de la API se importa del `siar_worker.py` de Capitulo-1, fijado en el commit `cfb43bf6`, sin copiarlo. Así se usan la autenticación (token con NIF y contraseña cifrados), la espera por cuota, los reintentos y las comprobaciones de fecha que ya funcionan en SIAR Sync.
+- **Estaciones.** IB01, IB02, IB03, IB04, IB05, IB06, IB08, IB10 e IB11, las 9 de F1.
+- **Consulta horaria.** El workflow se lanza cada hora, en el minuto 41. Para cada estación pide `Datos/Diarios/ESTACION` desde hoy−2 hasta hoy (hoy en hora peninsular) con `DatosCalculados=true`. Incluir hoy permite ver si SIAR publica un dato parcial del día en curso. Si SIAR rechaza la ventana con hoy, se repite hasta hoy−1 y queda anotado.
+- **Barrido diario de revisiones.** La primera ejecución de cada día con hora local ≥ 12 pide también desde hoy−35 hasta hoy−3, para ver si un dato cambia semanas después.
+- **Qué se guarda.** Todo, sin filtrar:
+  - `data/raw/siar_latencia/capturas/AAAA-MM-DD.csv`, por fecha UTC de la captura. Una fila por captura, estación y fecha, con la marca UTC real de la consulta, la fecha tal como la devuelve SIAR, la fecha civil (Europe/Madrid) y todas las variables tal como llegan.
+  - `data/raw/siar_latencia/estado.csv`: una fila por ejecución, con el resultado y la cuota de SIAR (peticiones y registros del día y sus máximos).
+  - `data/raw/siar_latencia/estado_estaciones.csv`: una fila por consulta y estación, con la ventana pedida, si salió bien y cuántas filas devolvió. Es lo que permite afirmar que el dato «aún no estaba».
+- **Coste.** Unas 21 peticiones y 27 registros por ejecución, unas 500 peticiones y 650 registros al día, más el barrido (unos 300 registros una vez al día). Antes de consultar se mira la cuota. Si quedan menos peticiones que las necesarias más un 20 % del máximo diario, la ejecución se salta (`cuota_reservada`), para no quitar cuota a SIAR Sync, que usa la misma cuenta.
+- **Errores.**
+  - Sin credenciales: no se consulta ni se escribe nada, y la salida es sin error.
+  - Cuota diaria agotada: `cuota_agotada` y salida sin error.
+  - Fallo de autenticación o respuesta inesperada: el workflow falla y GitHub avisa por correo.
+- **Duración.** Al menos 28 días d válidos desde la primera captura (ver abajo). Después se analiza y se apaga el workflow.
+
+## Análisis (fijado ahora; `tools/siar_latency_probe.py analyze`)
+
+- **Dato completo.** La fila de d tiene TempMax, TempMin, TempMedia, HumedadMedia, HumedadMax, HumedadMin, VelViento, Radiacion y EtPMon no vacías. Son las entradas de la PM y la ET0 de SIAR. Se anota aparte la primera aparición de cualquier fila, aunque esté incompleta.
+- **Latencia.** Va desde las 00:00 locales de d+1 hasta la primera consulta en la que d está completo. Se da como intervalo: el límite inferior es la última consulta sin error que cubría d y no lo tenía completo. Si el dato aparece antes de acabar el día d, la latencia es negativa: es un dato parcial y se estudia si después cambia.
+- **Días válidos.** Un día d entra en el análisis si hubo alguna consulta correcta de su estación antes de las 00:00 locales de d+1 y la última captura es posterior a las 12:00 locales de d+1. Así no entran días que ya estaban publicados al empezar.
+- **Disponible a las HH.** Para HH = 06, 08, 10 y 12 de d+1, es «sí» si la primera consulta completa es anterior a esa hora. Es «no» si alguna consulta posterior a esa hora aún no lo tenía. Es «sin determinar» si no hubo consulta entre medias. Los días sin determinar cuentan como «no» y se informa cuántos hay.
+- **Revisiones.** Desde la primera aparición completa se cuenta cuántas veces cambia algún valor, qué variables cambian y el máximo |ΔEtPMon|. El seguimiento llega hasta el día 35 gracias al barrido.
+- **Resultados.**
+  - `studies/03_5_confirmacion_2026/results/o1/latencia_por_dia.csv` (una fila por estación y día).
+  - `o1_resumen.json`, con mediana, P90 y máximo de la latencia por estación y global, el % disponible a las 06, 08, 10 y 12, los días parciales y las revisiones.
+- **Lectura fijada antes de ver datos.** Si al menos el 90 % de los estación-días válidos están completos a las 08:00 de d+1, la media puede servir «la ET0 de ayer» a primera hora. Si no, se informa la primera hora de d+1 a la que se llega al 90 %. Si hay revisiones con |ΔEtPMon| > 0,05 mm/día, el servicio debe recalcular los días ya servidos.
+
+## Qué necesita Josep para activarlo
+
+1. **Credenciales.** Crear en Capitulo-2 los secrets `SIAR_NIF` y `SIAR_PASSWORD`, los de la cuenta REGEUS que usa SIAR Sync. Sin ellos el workflow no consulta ni escribe nada.
+2. **Acceso a Capitulo-1.** Si Capitulo-1 es privado, crear el secret `CAPITULO1_TOKEN`: un token de solo lectura de ese repo. Si es público, no hace falta.
