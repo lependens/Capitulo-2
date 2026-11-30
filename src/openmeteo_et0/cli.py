@@ -81,7 +81,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
 
     b = sub.add_parser("backfill", help="descarga historica por estacion y anio")
-    b.add_argument("--product", choices=["archive", "historical_forecast"], required=True)
+    b.add_argument("--product", choices=["archive", "archive_lluvia", "historical_forecast"], required=True)
     b.add_argument("--start", required=True)
     b.add_argument("--end", required=True)
     b.add_argument("--stations", help="codigos separados por comas (por defecto, todas)")
@@ -92,7 +92,7 @@ def main(argv=None):
     d.add_argument("--stations")
 
     t = sub.add_parser("build-processed", help="construye data/processed/*.csv desde las respuestas crudas")
-    t.add_argument("--product", choices=["archive", "historical_forecast", "forecast"], required=True)
+    t.add_argument("--product", choices=["archive", "archive_lluvia", "historical_forecast", "forecast"], required=True)
 
     sub.add_parser("verify", help="comprueba hashes de data/raw")
 

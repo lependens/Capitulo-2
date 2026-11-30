@@ -8,7 +8,7 @@ on:
       product:
         description: "Producto de Open-Meteo"
         type: choice
-        options: [archive, historical_forecast]
+        options: [archive, archive_lluvia, historical_forecast]
         default: archive
       start:
         description: "Fecha inicial (YYYY-MM-DD)"

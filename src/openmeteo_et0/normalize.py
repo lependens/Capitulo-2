@@ -15,6 +15,7 @@ ARCHIVE_FIELDS = [
     "shortwave_sum_mj_m2", "wind10_max_ms", "wind10_mean_ms",
     "rh_max_pct", "rh_min_pct", "rh_mean_pct", "rh_hours", "api_elevation_m", "fetched_at_utc",
 ]
+LLUVIA_FIELDS = ["station_code", "date", "product", "precip_mm", "api_elevation_m", "fetched_at_utc"]
 FORECAST_FIELDS = [
     "station_code", "issue_date", "date", "lead_days", "et0_om_mm", "tmax_c", "tmin_c",
     "shortwave_sum_mj_m2", "wind10_max_ms", "api_elevation_m", "fetched_at_utc",
@@ -40,6 +41,7 @@ def parse_response(body: bytes):
             "tmin_c": _num(daily.get("temperature_2m_min", [None] * len(times))[i]),
             "shortwave_sum_mj_m2": _num(daily.get("shortwave_radiation_sum", [None] * len(times))[i]),
             "wind10_max_ms": _num(daily.get("wind_speed_10m_max", [None] * len(times))[i]),
+            "precip_mm": _num(daily.get("precipitation_sum", [None] * len(times))[i]),
         }
     hourly = data.get("hourly") or {}
     htimes = hourly.get("time") or []
@@ -114,7 +116,7 @@ def build_processed(product, raw_dir=store.RAW_DIR, out_dir=PROCESSED_DIR):
         fields = FORECAST_FIELDS
     else:
         rows = build_archive_like(product, raw_dir)
-        fields = ARCHIVE_FIELDS
+        fields = LLUVIA_FIELDS if product == "archive_lluvia" else ARCHIVE_FIELDS
     path = out_dir / f"openmeteo_{product}.csv"
     write_csv(path, fields, rows)
     return path, len(rows)

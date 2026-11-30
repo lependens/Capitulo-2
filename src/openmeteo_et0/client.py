@@ -31,6 +31,14 @@ PRODUCTS = {
         "hourly": HOURLY_VARS,
         "uses_dates": True,
     },
+    # Solo lluvia del reanalisis (estudio 05, variante de lluvia): misma API y ubicacion que "archive", carpeta propia
+    # para no tocar las respuestas ya guardadas de "archive".
+    "archive_lluvia": {
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "daily": ["precipitation_sum"],
+        "hourly": [],
+        "uses_dates": True,
+    },
     # Salidas de modelos operativos archivadas (datos desde 2022, segun la documentacion).
     "historical_forecast": {
         "url": "https://historical-forecast-api.open-meteo.com/v1/forecast",
