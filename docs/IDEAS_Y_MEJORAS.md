@@ -4,7 +4,7 @@ Documento **vivo e interno**. Recoge lo que se ha aprendido, las líneas que se 
 
 **Cómo se mantiene:** al cerrar cada estudio se actualizan «Lo que sabemos hoy» y el estado de las líneas afectadas, y se añade una línea al registro de cambios del final. Las propuestas detalladas siguen en cada estudio (03.1 Parte V, 03.2 Parte V, 03.1.2); aquí solo se resumen y se priorizan.
 
-Última actualización: 2026-11-28: cierre del 03.3 (L3 y L5); 04 (fase A) y 05 preparados con sus prompts. Cómo se mantiene este documento: `docs/COMO_ACTUALIZAR.md`.
+Última actualización: 2026-11-30: 03.5 (confirmación 2026) preparado, fuentes del 05 ampliadas y prioridades revisadas. Antes, 2026-11-28: cierre del 03.3 (L3 y L5); 04 (fase A) y 05 preparados con sus prompts. Cómo se mantiene este documento: `docs/COMO_ACTUALIZAR.md`.
 
 ## 1. Lo que sabemos hoy
 
@@ -75,15 +75,27 @@ Satélite y radar mejoran sobre todo la **nubosidad y la lluvia** (previsión a 
 |---|---|---|---|
 | 03.1.2 sensor + red | L3, L4, L11 | **ejecutado** (2026-11-28, PR #27); conclusiones y propuestas en las Partes X y XI de su README | hecho (4 sesiones) |
 | 03.3 Open-Meteo + ML + red, objetivo residual | L3, L5 | **ejecutado** (2026-11-28, PR #28; valoración y propuestas en PR #29) | hecho (1 sesión) |
-| **03.3.1 complementos baratos del 03.3** (propuesto) | L3, L5 | idea: (1) media HGB-S0 + IDW con la red de ayer, sin entrenar; (2) ablación S0+R1 sin `d1_km` y variante S0+R3, unas 24 celdas de HGB; (3) aviso de dominio por modelo con las predicciones existentes. Criterios congelados antes de calcular | no (local) |
-| 05 balance hídrico | L1 | plan, falta tabla de cultivos | no |
+| ~~03.3.1 complementos baratos del 03.3~~ | L3, L5 | **absorbido o aparcado (2026-11-30)**: (1) la media con la red de ayer pasa al 03.5 (O3); (2) la ablación de `d1_km` y S0+R3 se hace en Andalucía (L4), no en Baleares; (3) el aviso de dominio por modelo se define al montar el prototipo | — |
+| **03.5 confirmación 2026** | L3, L4 | **plan, criterios congelados, prompt listo**: confirma las medias modelo + IDW (HGB-S0, HGB-S2) en 2026, datos que ningún estudio ha usado; mide la latencia de SIAR (O1), HGB-S0 con datos recientes de Open-Meteo (O2) y la media con la red de ayer (O3) | no (local; necesita exportar SIAR 2026 del servidor) |
+| 05 balance hídrico | L1 | plan, falta tabla de cultivos; **fuentes ampliadas con las medias y `residuo_IDW`** (B5.4) | no |
 | 04 fase A previsión | L2 | prompt listo | probablemente no |
 | **03.4 fuente con licencia comercial** (propuesto) | L14 | idea: repetir lo esencial del 03.2/03.3 con ERA5 de Copernicus (descarga con cuenta gratuita del CDS) y comprobar si el `archive` de Open-Meteo y ERA5 dan lo mismo | no |
 | Andalucía, distancia de cruce | L4 | espera datos | sí |
 
-**Orden recomendado:** L1 (añadir la media HGB-S0 + IDW y `residuo_IDW`, casi sin sesgo, como fuentes del 05) → 03.3.1 (horas de CPU, decide si la media sirve para la ET0 de hoy) → L4 (Andalucía, con la media HGB-S0 + IDW, la media sensor + IDW (03.1.2) y la ablación «S0+R1 sin distancia» prerregistradas) → L2 (cuando haya meses de previsión capturada) → el resto según interés.
+**Orden recomendado (2026-11-30, tras el 03.1.2 y el 03.3):**
+1. **05, balance hídrico** (horas): dice si las diferencias de ~0,05 mm/día entre métodos corregidos importan en litros. Si no importan, se deja de refinar el método y se pasa al servicio.
+2. **03.5, confirmación 2026** (1–2 días): convierte la media modelo + IDW en resultado o la descarta, y prueba la cadena operativa (latencia de SIAR, Open-Meteo reciente).
+3. **Prototipo personal** (sin anuncios): ET0 de ayer con la media (si se confirma) o HGB-S0, más la previsión; por estación y para un punto libre; con aviso de dominio. Saca a la luz los problemas reales del servicio.
+4. **04 fase A** (previsión), con las capturas oficiales de SIAR y AEMET ya entrando.
+5. **L4, Andalucía**, cuando haya datos: la media como brazo principal prerregistrado, el peso según distancia (L21), la exclusión por radio, la ablación de `d1_km` y el terreno (L17). Todo lo que depende del sitio se prueba allí: con 8 estaciones de entrenamiento cualquier dato que cambie por estación actúa como identificador (altitud, coordenadas, costa, `d1_km`).
+6. **03.4 (ERA5)**, cuando se decida la vía de licencia.
+
+**Regla de coste:** no se prerregistran brazos de ANN salvo con contexto temporal o espacial (L13). En el 03.1.2 costaron 12,8 h de Kaggle sin que ningún veredicto dependiera de ellas.
 
 ### No recomendado
+
+- Más estudios en Baleares sobre el contexto del sitio (costa, terreno, peso según distancia, ablación de `d1_km`): con 8 estaciones de entrenamiento no se puede separar de la identidad de la estación. Van a Andalucía.
+- Más brazos con la red como *input* del modelo: falla en tres variantes y dos estudios (03.1.2, 03.3).
 
 - Seguir partiendo en subestudios diferencias de 0,02–0,04 mm/día de RMSE diario: no cambian ninguna decisión de riego (punto 8).
 - ANN tal cual con altitud o coordenadas como input (fallan dos veces: 03.1 y 03.2). Tampoco como modelo de punto con objetivo residual o sin altitud: quedan por detrás de HGB (03.3); solo con contexto temporal o espacial (L13).
@@ -153,3 +165,4 @@ Camino para un servicio de pago o con anuncios: entrenar con ERA5, predecir con 
 | 2026-11-28 | Cierre del estudio 03.1.2 (PR #27; cierre documental en el PR de análisis): punto 10 de «Lo que sabemos hoy»; la media sensor + IDW y la ablación de d₁ pasan a L4; L11 gana peso (el termohigrómetro SIAR ya no mejora a la red cerca de ella) |
 | 2026-11-28 | Cierre del estudio 03.3: L3 caso (4) con la red como input; media HGB-S0 + IDW post hoc (0,377) como candidata para L4; L5 con ANN aparcadas y control de dominio adoptado; puntos 7 y 9 de «Lo que sabemos hoy» |
 | 2026-11-28 | Valoración del 03.3 (PR #29): L21 (peso de la red según la distancia), 03.3.1 propuesto (media con red de ayer, ablación de `d1_km` y S0+R3, aviso de dominio por modelo), estado de L3 y L5, no recomendados; aclarado que `media_fija` es un recálculo del 03.2, no una réplica |
+| 2026-11-30 | Revisión tras el 03.1.2 y el 03.3: estudio 03.5 (confirmación 2026 de las medias y comprobaciones operativas O1–O3) con criterios congelados; fuentes del 05 ampliadas (medias y `residuo_IDW`, B5.4); 03.3.1 absorbido por el 03.5 o aparcado; nuevo orden recomendado; regla de coste de ANN; contexto del sitio solo en Andalucía |
