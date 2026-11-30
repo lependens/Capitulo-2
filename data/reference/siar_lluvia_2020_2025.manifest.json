@@ -1,0 +1,41 @@
+{
+  "source_repo": "lependens/Capitulo-1",
+  "source_commit": "a14765e171af6a014ddb9f7e8c28e29d5b4cf321",
+  "source_dir": "datos_siar_baleares",
+  "source_column": "Precipitacion",
+  "source_sha256": {
+    "IB01_datos_completos.csv": "dfadf1ec335d7af040a7caab65c73761ac555fa050e7bb75ffb7a4376b750c53",
+    "IB02_datos_completos.csv": "a65ba9913d1649fb86fb61b574630e9706154b4f2ad4ac11246b301740d78891",
+    "IB03_datos_completos.csv": "bf44c363acdc01673c5dd7bc847283bc7620d7af70ba91267608707c730c638d",
+    "IB04_datos_completos.csv": "2745c212a45078ba2010aaab637c40d56949f7fa50e9946dbe6763d008a11199",
+    "IB05_datos_completos.csv": "8ee97684d962169db1e3949c02e4a277b683ca0211ccea158e11382bd4905432",
+    "IB06_datos_completos.csv": "48731bd993a2116bea75fdb779788a1a71505563e1d9cdae8d9a7d5817907cb2",
+    "IB08_datos_completos.csv": "cfe4f124793139ea9b55f147209733fc74ef9e274272ff8bf9ad6115bf4c14cc",
+    "IB10_datos_completos.csv": "9295b9b071ad6239301544cce1618cec065bae1e6ff7106e4fa0c5def1f69c47",
+    "IB11_datos_completos.csv": "bee7da8bdd401bbbf801517861d02f4e0b7e1296cf3229f924cba1c2bec01e07"
+  },
+  "output_file": "siar_lluvia_2020_2025.csv",
+  "output_sha256": "72014c718b4c45900c9e2a4157e767273a542e8b52cf749eeba34a5fa691d039",
+  "rows": 19267,
+  "stations": [
+    "IB01",
+    "IB02",
+    "IB03",
+    "IB04",
+    "IB05",
+    "IB06",
+    "IB08",
+    "IB10",
+    "IB11"
+  ],
+  "period": [
+    "2020-01-01",
+    "2025-12-31"
+  ],
+  "columns": [
+    "station_code",
+    "date",
+    "precip_mm"
+  ],
+  "note": "Precipitacion diaria SIAR (mm) de cada estacion; los dias sin dato no tienen fila. Origen de datos: SiAR (MAPA); citar siempre."
+}
