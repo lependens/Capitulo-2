@@ -1,0 +1,72 @@
+{
+  "source_file": "classical-baselines_2026-01-01_2026-10-31.csv (generado al vuelo, no se guarda)",
+  "source_sha256": "5f2618b8aae1e19d4d609b26408808e4c6891a8e3da6e83fc9247a1d11110f63",
+  "output_file": "siar_inputs_2026.csv",
+  "output_sha256": "eb2da49ca17e1b38fb474ee3f6306a37031efb45e72c251a2d258e6fed5e02af",
+  "rows": 2736,
+  "period": [
+    "2026-01-01",
+    "2026-10-31"
+  ],
+  "columns": [
+    "station_code",
+    "date",
+    "TempMax",
+    "TempMin",
+    "TempMedia",
+    "HumedadMax",
+    "HumedadMin",
+    "HumedadMedia",
+    "VelViento",
+    "Radiacion",
+    "quality_status"
+  ],
+  "note": "Subconjunto del CSV de Capitulo-1; PM_FAO56_V1 es referencia calculada (FAO-56), no ET0 medida. Origen de datos: SiAR (MAPA); citar siempre.",
+  "build": {
+    "capitulo1_git_sha": "a14765e171af6a014ddb9f7e8c28e29d5b4cf321",
+    "siar_science_version": "0.1.0",
+    "raw_subdir": "datos_siar_v3",
+    "raw_files_sha256": {
+      "IB01_datos_completos.csv": "35b0f77ebe7b59d99a3797cb110248a2491930d5cd221b0ed17d64a516057877",
+      "IB02_datos_completos.csv": "979e2fdaa75df1b977a52ba2d16510dd9092be434da84f7d7705218badf83a1f",
+      "IB03_datos_completos.csv": "f171dc00d6ad2e499a620c55b727561e3436c38ed12485dae827337a966dd51f",
+      "IB04_datos_completos.csv": "5af014df0c8720b92bcc92cfed7da366de3d293e20e72fd4f2becd8d04f7e59e",
+      "IB05_datos_completos.csv": "72dbf083fdd0ff18c6529d637cc672209476cb8c6b560dc05a47568d8bcfa130",
+      "IB06_datos_completos.csv": "47643076dd85e0452088993f965b019bf3009074ce999a53cd8b33abaa8b1a54",
+      "IB08_datos_completos.csv": "5e23071dffa9830fe063449a76192ea3dc0cf65ec3169b9c369f4c3840589667",
+      "IB10_datos_completos.csv": "c1eeb9e60686bd092d196f13e4cb8340bb9326d8c7798f292f9fab31e7bdd33b",
+      "IB11_datos_completos.csv": "4f92bbf0d70e59fdb42978030c1488ef3eafb5aae30bc84b7b9bdb1796576c28"
+    },
+    "quality_status_source": {
+      "file": "data_quality/siar/post/SIAR-QA-POST-20261020T193140Z/siar_station_audit.csv",
+      "sha256": "e444cebf4165939c24cb0e9c132b241363bb60b0808e4403e1cf2ac33bd6be7d",
+      "by_station": {
+        "IB01": "WARN",
+        "IB02": "WARN",
+        "IB03": "WARN",
+        "IB04": "WARN",
+        "IB05": "WARN",
+        "IB06": "WARN",
+        "IB08": "WARN",
+        "IB10": "WARN",
+        "IB11": "WARN"
+      },
+      "active_cutoff_date": {
+        "IB01": "2025-12-31",
+        "IB02": "2025-12-31",
+        "IB03": "2025-12-31",
+        "IB04": "2025-12-31",
+        "IB05": "2025-12-31",
+        "IB06": "2025-12-31",
+        "IB08": "2025-12-31",
+        "IB10": "2025-12-31",
+        "IB11": "2025-12-31"
+      }
+    },
+    "station_metadata_source": "scientific_pipeline/results/pm-vpd-20261023T194553Z/dataset-build-manifest.json",
+    "rows": 2736,
+    "combined_csv": "classical-baselines_2026-01-01_2026-10-31.csv",
+    "combined_csv_sha256": "5f2618b8aae1e19d4d609b26408808e4c6891a8e3da6e83fc9247a1d11110f63"
+  },
+  "procedure": "tools/build_reference_from_raw.py: siar_science.pipeline.calculate + export.write_combined_csv de Capitulo-1 sobre los CSV crudos; luego tools/export_reference.py. quality_status arrastrado del QA POST vigente (sin auditoria del periodo nuevo)."
+}
