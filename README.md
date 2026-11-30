@@ -28,8 +28,9 @@ Origen de los modelos y la referencia: [Capitulo-1](https://github.com/lependens
 | `config/thresholds_v3_5.json` | Criterios del estudio 03.5 (congelados al crearlo, antes de mirar 2026) |
 | `studies/03_5_confirmacion_2026/` | Estudio 03.5 (plan): confirmacion en 2026 de las medias modelo + red y comprobaciones operativas; prompt en `PROMPT_CHAT.md` |
 | `config/thresholds_v4.json` | Criterios de la fase B del estudio 04 (PROPUESTA; se congelan antes de evaluar con las capturas) |
-| `config/thresholds_v5.json` | Criterios del estudio 05 (PROPUESTA; falta la tabla de cultivos de FAO-56) |
-| `studies/05_balance_hidrico/` | Estudio 05 (plan + exploratorio): cuánto cambia el riego según la fuente de ET0; prompt en `PROMPT_CHAT.md` |
+| `config/thresholds_v5.json` | Criterios del estudio 05 (congelados en el PR #35, con la tabla de cultivos y suelos de FAO-56) |
+| `studies/05_balance_hidrico/` | Estudio 05 (ejecutado): cuánto cambia el riego según la fuente de ET0 (balance FAO-56, 6 cultivos, 2 suelos) |
+| `tools/export_siar_lluvia.py` | Exporta la lluvia diaria SIAR de Capitulo-1 a `data/reference/` con SHA256 (estudio 05) |
 | `docs/COMO_ACTUALIZAR.md` | Qué se actualiza (README de estudio, README principal, ideas) en cada avance |
 | `docs/IDEAS_Y_MEJORAS.md` | Documento vivo: lo aprendido, líneas de investigación, publicación y cómo rentabilizar |
 | `studies/04_prevision_et0/` | Estudio 04 (fase A preparada): previsión de ET0 a 1–7 días; prompt en `PROMPT_CHAT.md` |
@@ -53,9 +54,9 @@ Cada paso nace de lo que dejo el anterior. Los criterios de exito se congelaron 
 | 7 | [03.5 - Confirmacion 2026](studies/03_5_confirmacion_2026/README.md) | La media modelo + IDW de la red del dia (0,377 sin sensor, 0,358 con termohigrometro, post hoc) se confirma en 2026, que ningun estudio ha usado? Y como se monta el servicio (latencia de SIAR, Open-Meteo reciente, red de ayer)? | Criterio: [`thresholds_v3_5.json`](config/thresholds_v3_5.json) | Plan, criterios congelados |
 | 7b | 03.4 - Fuente con licencia comercial (propuesto) | Se mantienen los resultados del 03.2/03.3 entrenando con ERA5 de Copernicus en lugar de Open-Meteo? | Requisito para un servicio con anuncios o de pago (L14) | Idea, sin plan |
 | 8 | [04 - Prevision de ET0 a 1-7 dias](studies/04_prevision_et0/README.md) | Se puede predecir ET0 a 1-7 dias corrigiendo la prevision (Open-Meteo, ECMWF) mejor que la persistencia y que la prevision oficial? | Fase A (exploratoria, previsiones historicas) preparada; fase B con capturas propias desde 2026-11, criterio [`thresholds_v4.json`](config/thresholds_v4.json) en PROPUESTA | Fase A preparada; capturas en marcha |
-| 9 | [05 - Balance hidrico por fuente de ET0](studies/05_balance_hidrico/README.md) | Cuanto cambia el riego de una temporada segun la fuente de ET0? | Exploratorio: Open-Meteo crudo riega un 15-26 % de mas; las fuentes corregidas quedan en torno al 10 % y HGB-S0 da el menor error por estacion (6-7 %). Criterio [`thresholds_v5.json`](config/thresholds_v5.json) en PROPUESTA | Plan + exploratorio |
+| 9 | [05 - Balance hidrico por fuente de ET0](studies/05_balance_hidrico/README.md) | Cuanto cambia el riego de una temporada segun la fuente de ET0? | Open-Meteo crudo riega un 10-29 % de mas (B5.1 falla solo en el tomate arcilloso, +9,996 %); las correcciones dejan el sesgo en -0,4 a +6,6 % y un error por finca del 6-14 %, dentro de la incertidumbre del Kc; HGB-S0 es la mas fiel, pero por 1-3 puntos; la PM de la estacion mas cercana es la peor correccion; las medias del 03.3 no cambian el riego. Con la lluvia de Open-Meteo las fuentes corregidas riegan un 2-12 % de menos: ahora pesa mas la lluvia que la ET0. Criterio [`thresholds_v5.json`](config/thresholds_v5.json) | Ejecutado (PR #40) |
 
-**Lectura rapida de la secuencia:** 01 y 02 muestran que Open-Meteo corregido compite con V2 donde V2 no era realista; 03.1 comprueba que los modelos locales no se generalizan; 03.2 demuestra que un modelo entrenado con el resto de estaciones sobre las variables de Open-Meteo iguala o supera la correccion local, y mejora si se anade un termometro o higrometro; 03.1.2 y 03.3 muestran que la red mejora al sensor pero no funciona bien como input del modelo, y que promediar si; 05 es el siguiente paso barato; 04 madura con las capturas, y Andalucia (L4) espera los datos.
+**Lectura rapida de la secuencia:** 01 y 02 muestran que Open-Meteo corregido compite con V2 donde V2 no era realista; 03.1 comprueba que los modelos locales no se generalizan; 03.2 demuestra que un modelo entrenado con el resto de estaciones sobre las variables de Open-Meteo iguala o supera la correccion local, y mejora si se anade un termometro o higrometro; 03.1.2 y 03.3 muestran que la red mejora al sensor pero no funciona bien como input del modelo, y que promediar si; 05 traduce todo a riego: corregir Open-Meteo importa (10-29 % de agua), elegir entre correcciones no (cabe en la incertidumbre del Kc), y la lluvia pasa a ser la fuente de error que manda; 04 madura con las capturas, y Andalucia (L4) espera los datos.
 
 **Siguientes propuestas (aun sin estudio):** ver [`docs/IDEAS_Y_MEJORAS.md`](docs/IDEAS_Y_MEJORAS.md). Nota de numeracion: lo que la Parte V del 03.1 llamaba 03.3 (estaciones a 50-100 km) y 03.4 (subdiaria) pasa a las lineas L4 (Andalucia) y L16; 03.3 y 03.4 son ahora los de la hoja de ruta. **Como se actualiza el repo:** [`docs/COMO_ACTUALIZAR.md`](docs/COMO_ACTUALIZAR.md).
 
@@ -78,6 +79,7 @@ Productos de Open-Meteo:
 | `archive` | Reanalisis; serie homogenea para el test retrospectivo 2020-2025 | 1940 hasta ~5 dias antes de hoy |
 | `historical_forecast` | Salidas de modelos operativos tal como se emitieron | Desde 2022 (varia por modelo): **no cubre 2020-2021** |
 | `forecast` | Captura diaria propia de la prevision | Desde que se activa el workflow |
+| `archive_lluvia` | Solo `precipitation_sum` del reanalisis (estudio 05), en carpeta propia | Como `archive`; descargado 2020-2025 |
 
 Variables diarias: ET0 FAO, Tmax, Tmin, radiacion solar (suma), viento 10 m maximo. Humedad y viento medio se bajan horarios y se agregan por dia local (`Europe/Madrid`). Viento en m/s a 10 m; **no** se convierte a 2 m en los datos crudos ni procesados.
 

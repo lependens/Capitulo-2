@@ -1,0 +1,564 @@
+{
+  "estudio": "05_balance_hidrico",
+  "criterios": "config/thresholds_v5.json (CONGELADO, PR #35)",
+  "analisis_principal": "F1, lluvia SIAR, unidades validas, metrica R (riego neto corregido por almacenamiento)",
+  "unidades_validas": 48,
+  "unidades_excluidas": [
+    {
+      "station_code": "IB02",
+      "year": 2024,
+      "dias_fuera_cohorte": 45
+    },
+    {
+      "station_code": "IB02",
+      "year": 2025,
+      "dias_fuera_cohorte": 130
+    },
+    {
+      "station_code": "IB04",
+      "year": 2022,
+      "dias_fuera_cohorte": 67
+    },
+    {
+      "station_code": "IB05",
+      "year": 2022,
+      "dias_fuera_cohorte": 38
+    },
+    {
+      "station_code": "IB08",
+      "year": 2024,
+      "dias_fuera_cohorte": 91
+    },
+    {
+      "station_code": "IB10",
+      "year": 2025,
+      "dias_fuera_cohorte": 89
+    }
+  ],
+  "hipotesis": {
+    "B5_1": {
+      "cumple": false,
+      "n_cumple": 11,
+      "de": 12,
+      "detalle": {
+        "almendro|franco_arcilloso": {
+          "sesgo_pct": 15.31,
+          "ic": [
+            11.59,
+            19.01
+          ],
+          "cumple": true
+        },
+        "almendro|franco_arenoso": {
+          "sesgo_pct": 15.8,
+          "ic": [
+            12.01,
+            19.35
+          ],
+          "cumple": true
+        },
+        "cesped|franco_arcilloso": {
+          "sesgo_pct": 23.35,
+          "ic": [
+            19.47,
+            27.03
+          ],
+          "cumple": true
+        },
+        "cesped|franco_arenoso": {
+          "sesgo_pct": 23.33,
+          "ic": [
+            19.64,
+            27.3
+          ],
+          "cumple": true
+        },
+        "citricos|franco_arcilloso": {
+          "sesgo_pct": 28.69,
+          "ic": [
+            23.45,
+            34.21
+          ],
+          "cumple": true
+        },
+        "citricos|franco_arenoso": {
+          "sesgo_pct": 29.16,
+          "ic": [
+            23.04,
+            35.83
+          ],
+          "cumple": true
+        },
+        "olivo|franco_arcilloso": {
+          "sesgo_pct": 23.42,
+          "ic": [
+            16.97,
+            29.73
+          ],
+          "cumple": true
+        },
+        "olivo|franco_arenoso": {
+          "sesgo_pct": 22.81,
+          "ic": [
+            18.37,
+            27.22
+          ],
+          "cumple": true
+        },
+        "tomate_verano|franco_arcilloso": {
+          "sesgo_pct": 10.0,
+          "ic": [
+            7.13,
+            12.51
+          ],
+          "cumple": false
+        },
+        "tomate_verano|franco_arenoso": {
+          "sesgo_pct": 10.18,
+          "ic": [
+            6.82,
+            13.2
+          ],
+          "cumple": true
+        },
+        "vina|franco_arcilloso": {
+          "sesgo_pct": 17.69,
+          "ic": [
+            11.3,
+            23.98
+          ],
+          "cumple": true
+        },
+        "vina|franco_arenoso": {
+          "sesgo_pct": 18.16,
+          "ic": [
+            12.25,
+            24.01
+          ],
+          "cumple": true
+        }
+      }
+    },
+    "B5_2": {
+      "cumple": false,
+      "n_cultivos_cumple": 3,
+      "n_cultivos_con_diferencia_ge_5": 0,
+      "cumple_con_diferencia_ge_5": false,
+      "detalle": {
+        "almendro": {
+          "S0_menos_IDW": [
+            -2.94,
+            -5.37,
+            -0.43
+          ],
+          "S0_menos_vecina": [
+            -3.88,
+            -6.84,
+            -1.03
+          ],
+          "cumple": true,
+          "diferencia_ge_5_puntos": false
+        },
+        "cesped": {
+          "S0_menos_IDW": [
+            -3.01,
+            -4.95,
+            -0.92
+          ],
+          "S0_menos_vecina": [
+            -4.53,
+            -6.58,
+            -2.55
+          ],
+          "cumple": true,
+          "diferencia_ge_5_puntos": false
+        },
+        "citricos": {
+          "S0_menos_IDW": [
+            -3.21,
+            -5.78,
+            -0.56
+          ],
+          "S0_menos_vecina": [
+            -5.26,
+            -8.16,
+            -2.02
+          ],
+          "cumple": true,
+          "diferencia_ge_5_puntos": false
+        },
+        "olivo": {
+          "S0_menos_IDW": [
+            -2.77,
+            -5.76,
+            0.34
+          ],
+          "S0_menos_vecina": [
+            -4.2,
+            -7.47,
+            -0.92
+          ],
+          "cumple": false,
+          "diferencia_ge_5_puntos": false
+        },
+        "tomate_verano": {
+          "S0_menos_IDW": [
+            -0.57,
+            -2.55,
+            1.44
+          ],
+          "S0_menos_vecina": [
+            -2.11,
+            -4.3,
+            0.14
+          ],
+          "cumple": false,
+          "diferencia_ge_5_puntos": false
+        },
+        "vina": {
+          "S0_menos_IDW": [
+            -1.45,
+            -4.95,
+            2.33
+          ],
+          "S0_menos_vecina": [
+            -3.11,
+            -7.08,
+            0.93
+          ],
+          "cumple": false,
+          "diferencia_ge_5_puntos": false
+        }
+      }
+    },
+    "B5_3": {
+      "cumple": false,
+      "n_cumple": 9,
+      "de": 12,
+      "detalle": {
+        "almendro|franco_arcilloso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 6.88,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 2.61,
+          "cumple": true
+        },
+        "almendro|franco_arenoso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 6.95,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 3.88,
+          "cumple": true
+        },
+        "cesped|franco_arcilloso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 7.45,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 3.97,
+          "cumple": true
+        },
+        "cesped|franco_arenoso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 7.85,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 4.53,
+          "cumple": true
+        },
+        "citricos|franco_arcilloso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 8.69,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 4.61,
+          "cumple": true
+        },
+        "citricos|franco_arenoso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 9.09,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 5.26,
+          "cumple": false
+        },
+        "olivo|franco_arcilloso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 10.23,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 10.42,
+          "cumple": false
+        },
+        "olivo|franco_arenoso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 9.1,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 4.2,
+          "cumple": true
+        },
+        "tomate_verano|franco_arcilloso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 5.76,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 1.95,
+          "cumple": true
+        },
+        "tomate_verano|franco_arenoso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 6.33,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 2.11,
+          "cumple": true
+        },
+        "vina|franco_arcilloso": {
+          "mejor": "S0|HGB",
+          "error_abs_mejor": 8.11,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 5.35,
+          "cumple": false
+        },
+        "vina|franco_arenoso": {
+          "mejor": "S2|HGB",
+          "error_abs_mejor": 7.43,
+          "peor": "PM_estacion_mas_cercana_mismo_dia",
+          "distancia_max_pts": 4.04,
+          "cumple": true
+        }
+      }
+    },
+    "B5_4_informativo": {
+      "alguna_cambia_mas_de_5_puntos": false,
+      "detalle": {
+        "almendro|franco_arcilloso|media_S0": {
+          "dif_pts": -0.25,
+          "ic": [
+            -2.28,
+            1.61
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "almendro|franco_arcilloso|residuo_IDW": {
+          "dif_pts": 0.46,
+          "ic": [
+            -1.25,
+            2.25
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "almendro|franco_arenoso|media_S0": {
+          "dif_pts": 0.62,
+          "ic": [
+            -1.16,
+            2.5
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "almendro|franco_arenoso|residuo_IDW": {
+          "dif_pts": -0.6,
+          "ic": [
+            -2.46,
+            1.13
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "cesped|franco_arcilloso|media_S0": {
+          "dif_pts": -0.02,
+          "ic": [
+            -1.48,
+            1.52
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "cesped|franco_arcilloso|residuo_IDW": {
+          "dif_pts": -0.82,
+          "ic": [
+            -2.41,
+            0.85
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "cesped|franco_arenoso|media_S0": {
+          "dif_pts": 0.32,
+          "ic": [
+            -1.0,
+            1.59
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "cesped|franco_arenoso|residuo_IDW": {
+          "dif_pts": -0.72,
+          "ic": [
+            -2.46,
+            0.86
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "citricos|franco_arcilloso|media_S0": {
+          "dif_pts": 0.26,
+          "ic": [
+            -1.78,
+            2.26
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "citricos|franco_arcilloso|residuo_IDW": {
+          "dif_pts": 1.36,
+          "ic": [
+            -1.87,
+            4.52
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "citricos|franco_arenoso|media_S0": {
+          "dif_pts": -0.24,
+          "ic": [
+            -2.13,
+            1.76
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "citricos|franco_arenoso|residuo_IDW": {
+          "dif_pts": 0.29,
+          "ic": [
+            -2.73,
+            3.26
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "olivo|franco_arcilloso|media_S0": {
+          "dif_pts": 2.12,
+          "ic": [
+            -0.35,
+            5.23
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "olivo|franco_arcilloso|residuo_IDW": {
+          "dif_pts": -0.22,
+          "ic": [
+            -4.41,
+            4.0
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "olivo|franco_arenoso|media_S0": {
+          "dif_pts": 0.32,
+          "ic": [
+            -2.16,
+            2.93
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "olivo|franco_arenoso|residuo_IDW": {
+          "dif_pts": -1.85,
+          "ic": [
+            -4.94,
+            1.5
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "tomate_verano|franco_arcilloso|media_S0": {
+          "dif_pts": -0.19,
+          "ic": [
+            -1.32,
+            0.96
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "tomate_verano|franco_arcilloso|residuo_IDW": {
+          "dif_pts": -0.76,
+          "ic": [
+            -1.94,
+            0.5
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "tomate_verano|franco_arenoso|media_S0": {
+          "dif_pts": -0.66,
+          "ic": [
+            -1.89,
+            0.48
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "tomate_verano|franco_arenoso|residuo_IDW": {
+          "dif_pts": -0.63,
+          "ic": [
+            -2.04,
+            0.64
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "vina|franco_arcilloso|media_S0": {
+          "dif_pts": 0.85,
+          "ic": [
+            -1.71,
+            3.38
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "vina|franco_arcilloso|residuo_IDW": {
+          "dif_pts": -0.26,
+          "ic": [
+            -3.85,
+            2.97
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "vina|franco_arenoso|media_S0": {
+          "dif_pts": -0.53,
+          "ic": [
+            -2.97,
+            1.76
+          ],
+          "cambia_mas_de_5_puntos": false
+        },
+        "vina|franco_arenoso|residuo_IDW": {
+          "dif_pts": -0.97,
+          "ic": [
+            -4.1,
+            1.98
+          ],
+          "cambia_mas_de_5_puntos": false
+        }
+      }
+    }
+  },
+  "regla": {
+    "B5_1": false,
+    "B5_2": false,
+    "B5_2_con_diferencia_ge_5": false,
+    "B5_3": false,
+    "mensaje": "B5.1 no se cumple: el argumento del riego de mas con Open-Meteo crudo no se sostiene, y se dice asi."
+  },
+  "variantes_informativas": {
+    "F1_loso|lluvia_om|todas|R": {
+      "B5_1": true,
+      "B5_2": false,
+      "B5_3": false
+    },
+    "F1_loso|lluvia_om|validas|R": {
+      "B5_1": true,
+      "B5_2": false,
+      "B5_3": false
+    },
+    "F1_loso|lluvia_om_frente_a_siar|todas|R": {
+      "B5_1": false,
+      "B5_2": false,
+      "B5_3": false
+    },
+    "F1_loso|lluvia_om_frente_a_siar|validas|R": {
+      "B5_1": false,
+      "B5_2": false,
+      "B5_3": false
+    },
+    "F1_loso|lluvia_siar|todas|R": {
+      "B5_1": false,
+      "B5_2": true,
+      "B5_3": false
+    },
+    "F1_loso|lluvia_siar|validas|I": {
+      "B5_1": true,
+      "B5_2": false,
+      "B5_3": false
+    }
+  },
+  "vara_de_medir": "incertidumbre del Kc +/-10-20 % y de la eficiencia del riego: lo que cae dentro no tiene importancia practica",
+  "generado_utc": "2026-11-30T22:57:39Z"
+}

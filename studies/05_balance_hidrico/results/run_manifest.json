@@ -1,0 +1,38 @@
+{
+  "study": "05_balance_hidrico",
+  "git_commit": "0d471d0ed9bd7aa56f8f97a9e3b7679406e448d2",
+  "inputs_sha256": {
+    "config/thresholds_v5.json": "059883f7728970f6b20d95b0ab27ecfd26f72d44b2ba808b38ac1a6c587add92",
+    "studies/03_2_loso_openmeteo_ml/results/predictions_test.csv.gz": "a44f49bc611b85a98ef5ef446d141faacb4c60b0c9e577516cce5fde3a502be0",
+    "studies/03_3_om_red_residual/results/predictions_test.csv.gz": "3d7c81b6c861176e8077f71709ad8a3799eaee4e222d28e65c11569020300bba",
+    "data/reference/reference_2020_2025.csv": "ce90829304ca2b69b89ceee4c459cb204cdc83b76180d6e9a229308ddb779060",
+    "data/reference/siar_lluvia_2020_2025.csv": "72014c718b4c45900c9e2a4157e767273a542e8b52cf749eeba34a5fa691d039",
+    "config/stations.csv": "5db4dd9302f93e7f9b47c79c0353e938501f5dcde66c0e142e1f1d406a5e466a",
+    "data/processed/openmeteo_archive_lluvia.csv": "88b4213bde7cc63ebf727ed01a3adf411b778a5bce95c2a81d6ec3de121fb38b"
+  },
+  "units_csv_sha256": "3bd2a782d11a585ea40b565aa1dc5e01bf91a80d94f31d28129da616da9e8ff4",
+  "bootstrap": {
+    "replicas": 2000,
+    "semilla": 20261126,
+    "unidad": "estacion-anio",
+    "ic": "percentiles 2,5-97,5"
+  },
+  "unidad_valida_max_dias_fuera_cohorte": 36,
+  "lluvias": [
+    "siar",
+    "om",
+    "om_frente_a_siar"
+  ],
+  "esquemas": [
+    "F1_loso",
+    "F2_island (Ibiza y Menorca)",
+    "F2_mallorca_informativo"
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2"
+  },
+  "generated_utc": "2026-11-30T22:57:39Z"
+}

@@ -280,12 +280,20 @@ def main():
     cfg, crops, soils = B.load_config()
     assert cfg["status"] == "CONGELADO", "los criterios no estan congelados"
     units = pd.read_csv(RESULTS / "units.csv.gz")
-    rains = sorted(units.rain.unique())
+    # Como en el 03.2: "fuera Mallorca" (3 estaciones de entrenamiento) se informa aparte y no entra en F2
+    units.loc[units.fold == "F2_Mallorca_informativo", "scheme"] = "F2_mallorca_informativo"
+    if "om" in set(units.rain):
+        # Informativo: lo que le pasaria al usuario de verdad (su ET0 y la lluvia de Open-Meteo) frente a la referencia
+        # completa (PM y lluvia SIAR de la estacion). Mezcla el error de la ET0 con el de la lluvia.
+        user = pd.concat([units[(units.rain == "om") & (units.source != "PM")],
+                          units[(units.rain == "siar") & (units.source == "PM")]]).assign(rain="om_frente_a_siar")
+        units = pd.concat([units, user], ignore_index=True)
+    rains = [r for r in ("siar", "om", "om_frente_a_siar") if r in set(units.rain)]
     w = error_table(units, "R")
     wI = error_table(units, "I")
 
     blocks = []
-    for scheme in ("F1_loso", "F2_island"):
+    for scheme in ("F1_loso", "F2_island", "F2_mallorca_informativo"):
         for rain in rains:
             for subset in ("validas", "todas"):
                 blocks.append(summarize(w, units, scheme, rain, subset, "R"))
@@ -351,7 +359,7 @@ def main():
         "units_csv_sha256": sha256(RESULTS / "units.csv.gz"),
         "bootstrap": {"replicas": NBOOT, "semilla": SEED, "unidad": "estacion-anio", "ic": "percentiles 2,5-97,5"},
         "unidad_valida_max_dias_fuera_cohorte": MAX_MISSING,
-        "lluvias": rains, "esquemas": ["F1_loso", "F2_island"],
+        "lluvias": rains, "esquemas": ["F1_loso", "F2_island (Ibiza y Menorca)", "F2_mallorca_informativo"],
         "versions": {"python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__,
                      "matplotlib": matplotlib.__version__},
         "generated_utc": interp["generado_utc"],

@@ -4,22 +4,24 @@ Documento **vivo e interno**. Recoge lo que se ha aprendido, las líneas que se 
 
 **Cómo se mantiene:** al cerrar cada estudio se actualizan «Lo que sabemos hoy» y el estado de las líneas afectadas, y se añade una línea al registro de cambios del final. Las propuestas detalladas siguen en cada estudio (03.1 Parte V, 03.2 Parte V, 03.1.2); aquí solo se resumen y se priorizan.
 
-Última actualización: 2026-11-30: 03.5 (confirmación 2026) preparado, fuentes del 05 ampliadas y prioridades revisadas. Antes, 2026-11-28: cierre del 03.3 (L3 y L5); 04 (fase A) y 05 preparados con sus prompts. Cómo se mantiene este documento: `docs/COMO_ACTUALIZAR.md`.
+Última actualización: 2026-12-01: cierre del estudio 05 (balance hídrico, L1). Antes, 2026-11-30: 03.5 (confirmación 2026) preparado, fuentes del 05 ampliadas y prioridades revisadas. Antes, 2026-11-28: cierre del 03.3 (L3 y L5); 04 (fase A) y 05 preparados con sus prompts. Cómo se mantiene este documento: `docs/COMO_ACTUALIZAR.md`.
 
 ## 1. Lo que sabemos hoy
 
 Cifras en mm/día de RMSE frente a PM_FAO56_V1, TEST 2020–2025, estación no vista (F1), salvo que se diga otra cosa.
 
-1. **Open-Meteo crudo sobreestima la ET0 en Baleares un ~19 %** (unos 1.257 mm/año frente a 1.060; sesgo +0,54 mm/día). La causa es el viento de la rejilla (el doble que el medido) y un rango diurno de temperatura 5 °C demasiado estrecho (estudio 01). En un balance hídrico exploratorio, eso es regar un 15–26 % de más (estudio 05).
+1. **Open-Meteo crudo sobreestima la ET0 en Baleares un ~19 %** (unos 1.257 mm/año frente a 1.060; sesgo +0,54 mm/día). La causa es el viento de la rejilla (el doble que el medido) y un rango diurno de temperatura 5 °C demasiado estrecho (estudio 01). En el balance hídrico FAO-56 eso es regar un 10–29 % de más según el cultivo (+10 % en el tomate de verano, +29 % en los cítricos), y hasta un 57 % en la peor estación (estudio 05).
 2. **Cualquier corrección quita casi todo ese error.** Coeficiente mensual transferido 0,483; estación SIAR más cercana 0,484; IDW del día 0,434; HGB-S0 (Open-Meteo + ML, sin sensor) 0,433 (03.2).
-3. **Dentro de la red, HGB-S0 empata con la IDW en el error diario, pero da un riego más fiel en cada sitio** (error del riego total 6–7 % frente a 9–11 %, exploratorio, estudio 05): su ventaja es de sesgo local, que es lo que se acumula.
+3. **En riego, todas las correcciones se parecen** (estudio 05). HGB-S0 es la fuente corregida con menos error por finca en 11 de 12 casos (6–9 % en suelo franco-arenoso), pero solo saca 0,6–3,2 puntos a la IDW, con significación en 3 de 6 cultivos. La PM de la estación más cercana, lo que hace la app SiAR, es siempre la peor corrección: hasta 10 puntos peor en el olivo arcilloso. Las medias del 03.3 y `residuo_IDW` no cambian el riego: menos de 2,1 puntos frente a HGB-S0.
 4. **Lejos de la red, HGB-S0 gana con claridad.** Fuera Ibiza 0,51 frente a 0,61 (IDW) y 0,75 (estación más cercana); fuera Menorca 0,46 frente a 0,57 y 0,56 (03.2, F2). El error del modelo casi no cambia con la distancia y el de la red sí.
 5. **Los modelos de pocos inputs de V2 transfieren, pero peor:** +0,05 a +0,10 al salir de su estación. Con solo temperatura no vale la pena; con piranómetro sí, pero es caro (03.1).
 6. **Un termohigrómetro barato añade poco** a Open-Meteo + ML (−0,037) y mete un sesgo positivo de +0,09 (03.2).
 7. **Las ANN no son mejores que los árboles con estos datos** y se rompen al extrapolar inputs estáticos (altitud o coordenadas fuera del rango de entrenamiento, sesgo de −2,5 en IB01). Predecir la corrección (PM − ET0_OM) no lo arregla; quitar la altitud sí, pero siguen peor que HGB (0,452 frente a 0,433). Un control de dominio (inputs fuera del rango de entrenamiento) separa exactamente esos fallos. HGB es el modelo de referencia (03.1, 03.2, 03.3).
-8. **Las diferencias entre métodos corregidos (0,03–0,05 mm/día, 1–2 %) son despreciables en la práctica** frente a la incertidumbre del Kc (10–20 %) o la eficiencia del riego. Lo que importa es corregir el sesgo de Open-Meteo y la robustez lejos de la red.
+8. **Las diferencias entre métodos corregidos (0,03–0,05 mm/día, 1–2 %) son despreciables en la práctica** frente a la incertidumbre del Kc (10–20 %) o la eficiencia del riego. Confirmado en litros (05): el sesgo de riego de las correcciones queda entre −0,4 y +6,6 % y su error por finca, en el 6–14 %. Lo que importa es corregir el sesgo de Open-Meteo y la robustez lejos de la red (en IB08 e IB11 las correcciones se desvían entre −21 y +27 %).
 9. **Meter la red SIAR del día como input del modelo no ayuda** (HGB-S0 + IDW + distancia: 0,444 frente a 0,433) y empeora mucho fuera de isla (+0,12 a +0,17), probablemente porque la distancia a la red actúa de identificador de estación. **Promediar** HGB-S0 y la IDW del día sí da 0,377 (−0,056) sin perder fuera de isla, pero es *post hoc*: recalcula sobre el mismo TEST que el 03.2; lo único nuevo es que el peso elegido sin ver TEST también sale 0,5 (03.3). Gana en las cuatro estaciones del año, sobre todo en verano (0,487 frente a 0,582), y pierde donde la red está lejos (IB08).
 10. **Con sensor propio pasa lo mismo que con Open-Meteo (03.1.2).** La red mejora siempre al sensor solo (−0,06 a −0,18), pero sensor + red mínima como input solo gana a la IDW con piranómetro (0,362 frente a 0,434); con termohigrómetro empata (0,435) y fuera de la isla empeora (Ibiza 0,608 frente a 0,532 del sensor solo). La media simple termohigrómetro + IDW (post hoc) da 0,410 y 0,489 en Ibiza (IDW 0,612). La red del día anterior hace perder casi todo (+0,094). A d+1 se gana a la persistencia (−0,04 a −0,06) pero el sensor no aporta sobre la red.
+
+11. **Con la ET0 corregida, el error que manda en el riego es la lluvia** (05). Con la lluvia de Open-Meteo, que reparte la lluvia en más días (21 % frente a 14 % de días con más de 1 mm) y da más lluvia útil, las fuentes corregidas riegan un 2–12 % de menos que con la PM y la lluvia SIAR. En Open-Meteo crudo los dos errores se compensan en parte (+5 a +17 %). Un servicio de riego necesita lluvia observada (SIAR cercana o radar).
 
 ## 2. Líneas de investigación
 
@@ -27,7 +29,7 @@ Viabilidad: **alta** (indicio a favor o base sólida), **media** o **baja**. Cos
 
 | # | Línea | Por qué interesa | Viabilidad | Coste | Estado |
 |---|---|---|---|---|---|
-| L1 | **Balance hídrico por fuente de ET0** (estudio 05) | Traduce los deltas de RMSE a agua y euros; es el mensaje para vender el trabajo | alta | bajo | plan + prompt; falta tabla de cultivos |
+| L1 | **Balance hídrico por fuente de ET0** (estudio 05) | Traduce los deltas de RMSE a agua y euros; es el mensaje para vender el trabajo | alta | bajo | **ejecutado** (2026-11-30, PR #40); ver «Lo que sabemos hoy» 1, 3, 8 y 11 |
 | L2 | **Previsión D+1…D+7** (estudio 04) | Es lo que la red no da y lo más útil para programar el riego | media-alta | medio | fase A preparada; capturas Open-Meteo y ECMWF en marcha |
 | L3 | **ML + red: corrección residual de HGB-S0 con la red del día** (regresión-kriging o IDW de los residuos) | La media simple HGB-S0 + IDW ya da 0,377 (−0,056); interpolar los residuos es la forma con base geoestadística | alta | bajo | **03.3: la red como input no aporta (caso 4); la media HGB-S0 + IDW (0,377) es la mejor candidata, post hoc: prerregistrarla en L4**. Propuestas del 03.3 (valoración en su README): peso de la red que baje con la distancia (L21), ablación sin `d1_km` y variante S0+R3, media con la red de ayer |
 | L4 | **Andalucía: distancia de cruce** (a partir de qué distancia a la red gana cada fuente, con y sin sensor propio) | ~100 estaciones, relieve y distancias de 50–100 km; base de un artículo serio y de un mapa de decisión. Método: exclusión por radio (ver abajo) | alta | medio | datos en captura (SIAR Sync V3) |
@@ -63,7 +65,7 @@ Ablación sobre Open-Meteo/ERA5 + ML, validada con estaciones retenidas: (1) sin
 |---|---|---|
 | **CM SAF SARAH-3** (radiación en superficie, 0,05°, cada 30 min, 1983 hasta hoy en tiempo casi real; gratuito, hay que mostrar «copyright EUMETSAT») | Mejor radiación que la del reanálisis en días con nubes. En el estudio 01 la radiación de Open-Meteo ya era buena, así que el margen es pequeño | media-baja para corregir. **No se abre línea propia**: se añade como variante de L19 solo si los errores de radiación de Open-Meteo resultan relevantes |
 | **LSA SAF METREF** (ET0 diaria de satélite a 3 km, 2004–hoy, CC BY 4.0, con registro) | Es una ET0 independiente ya calculada: comparador gratuito y con licencia clara | **se apunta como L20** (comprobar cobertura de Baleares) |
-| **Radar de lluvia de AEMET** (conjuntos abiertos; licencia por confirmar) | Lluvia observada para el balance hídrico (estudio 05); no afecta a la ET0 | media. **No se abre línea propia**: variante del estudio 05 (lluvia de radar en vez de la de SIAR u Open-Meteo) cuando haga falta |
+| **Radar de lluvia de AEMET** (conjuntos abiertos; licencia por confirmar) | Lluvia observada para el balance hídrico (estudio 05); no afecta a la ET0 | **media-alta tras el 05**: con la lluvia de Open-Meteo el riego se desvía un 2–12 %, tanto como entre fuentes de ET0. Sin línea propia todavía: variante del 05 (lluvia de radar frente a SIAR) al montar el prototipo |
 | **Sentinel-2 (NDVI, Kcb)** | Cultivo real de la parcela (la app SiAR ya los usa) | **fuera de alcance por ahora**: es coeficiente de cultivo, no ET0 (la app SiAR ya lo ofrece) |
 | **Presión atmosférica** | En FAO-56 solo entra por la constante psicrométrica y se obtiene de la altitud. La presión absoluta no aporta; su tendencia y su gradiente sí podrían | **se apunta como L19** |
 
@@ -77,13 +79,13 @@ Satélite y radar mejoran sobre todo la **nubosidad y la lluvia** (previsión a 
 | 03.3 Open-Meteo + ML + red, objetivo residual | L3, L5 | **ejecutado** (2026-11-28, PR #28; valoración y propuestas en PR #29) | hecho (1 sesión) |
 | ~~03.3.1 complementos baratos del 03.3~~ | L3, L5 | **absorbido o aparcado (2026-11-30)**: (1) la media con la red de ayer pasa al 03.5 (O3); (2) la ablación de `d1_km` y S0+R3 se hace en Andalucía (L4), no en Baleares; (3) el aviso de dominio por modelo se define al montar el prototipo | — |
 | **03.5 confirmación 2026** | L3, L4 | **plan, criterios congelados, prompt listo**: confirma las medias modelo + IDW (HGB-S0, HGB-S2) en 2026, datos que ningún estudio ha usado; mide la latencia de SIAR (O1), HGB-S0 con datos recientes de Open-Meteo (O2) y la media con la red de ayer (O3) | no (local; necesita exportar SIAR 2026 del servidor) |
-| 05 balance hídrico | L1 | plan, falta tabla de cultivos; **fuentes ampliadas con las medias y `residuo_IDW`** (B5.4) | no |
+| 05 balance hídrico | L1 | **ejecutado** (2026-11-30, criterios PR #35, código PR #37, resultados PR #40): B5.1, B5.2 y B5.3 no se cumplen (B5.1 por 0,004 puntos en el tomate arcilloso); B5.4: las medias no cambian el riego | hecho (local) |
 | 04 fase A previsión | L2 | prompt listo | probablemente no |
 | **03.4 fuente con licencia comercial** (propuesto) | L14 | idea: repetir lo esencial del 03.2/03.3 con ERA5 de Copernicus (descarga con cuenta gratuita del CDS) y comprobar si el `archive` de Open-Meteo y ERA5 dan lo mismo | no |
 | Andalucía, distancia de cruce | L4 | espera datos | sí |
 
 **Orden recomendado (2026-11-30, tras el 03.1.2 y el 03.3):**
-1. **05, balance hídrico** (horas): dice si las diferencias de ~0,05 mm/día entre métodos corregidos importan en litros. Si no importan, se deja de refinar el método y se pasa al servicio.
+1. ~~**05, balance hídrico**~~ **hecho (2026-11-30)**: las diferencias entre métodos corregidos no importan en litros (caben en la incertidumbre del Kc); se deja de refinar el método de ET0 y se pasa al servicio. Nuevo pendiente: la fuente de lluvia del servicio (radar o SIAR cercana, L18).
 2. **03.5, confirmación 2026** (1–2 días): convierte la media modelo + IDW en resultado o la descarta, y prueba la cadena operativa (latencia de SIAR, Open-Meteo reciente).
 3. **Prototipo personal** (sin anuncios): ET0 de ayer con la media (si se confirma) o HGB-S0, más la previsión; por estación y para un punto libre; con aviso de dominio. Saca a la luz los problemas reales del servicio.
 4. **04 fase A** (previsión), con las capturas oficiales de SIAR y AEMET ya entrando.
@@ -150,6 +152,7 @@ Camino para un servicio de pago o con anuncios: entrenar con ERA5, predecir con 
 - ¿Qué ET0 prevista da ECMWF con sus variables abiertas (T, Td, viento, radiación) frente a la de Open-Meteo, y falta Tmax/Tmin para el modelo?
 - ¿Con qué retardo publica SIAR los datos del día? (03.1.2: con la red de ayer, termohigrómetro + red mínima pasa de 0,435 a 0,529.) Decide si la media HGB-S0 + IDW sirve para la ET0 de hoy o solo para la de ayer (con la red de ayer como input se pierden +0,010, 03.3; la media con la red de ayer no se ha medido; es el punto (1) del 03.3.1).
 - ¿Falla `S0+R1` por la distancia a la red (`d1_km`) como identificador de estación? Ablación propuesta en el 03.3 (punto 2 del 03.3.1), no ejecutada. Ojo: IB03, con el mismo d1 que IB05, mejora con S0+R1.
+- ¿Qué lluvia usa el servicio para el balance? Con la de Open-Meteo el riego sale un 2–12 % por debajo (05). ¿Radar de AEMET, SIAR más cercana o una mezcla, y cómo se valida en una finca sin pluviómetro?
 - ¿Hay acceso a datos de lisímetro a través del tutor (L10)?
 - ¿Mantiene HGB-S0 su ventaja con previsión en lugar de reanálisis (L2)?
 
@@ -166,3 +169,4 @@ Camino para un servicio de pago o con anuncios: entrenar con ERA5, predecir con 
 | 2026-11-28 | Cierre del estudio 03.3: L3 caso (4) con la red como input; media HGB-S0 + IDW post hoc (0,377) como candidata para L4; L5 con ANN aparcadas y control de dominio adoptado; puntos 7 y 9 de «Lo que sabemos hoy» |
 | 2026-11-28 | Valoración del 03.3 (PR #29): L21 (peso de la red según la distancia), 03.3.1 propuesto (media con red de ayer, ablación de `d1_km` y S0+R3, aviso de dominio por modelo), estado de L3 y L5, no recomendados; aclarado que `media_fija` es un recálculo del 03.2, no una réplica |
 | 2026-11-30 | Revisión tras el 03.1.2 y el 03.3: estudio 03.5 (confirmación 2026 de las medias y comprobaciones operativas O1–O3) con criterios congelados; fuentes del 05 ampliadas (medias y `residuo_IDW`, B5.4); 03.3.1 absorbido por el 03.5 o aparcado; nuevo orden recomendado; regla de coste de ANN; contexto del sitio solo en Andalucía |
+| 2026-12-01 | Cierre del estudio 05 (PR #35 criterios, #37 datos y código, #40 resultados): puntos 1, 3 y 8 de «Lo que sabemos hoy» reescritos con el balance y punto 11 nuevo (la lluvia manda tras corregir la ET0); L1 ejecutada; radar de lluvia (L18) sube de prioridad; pregunta abierta sobre la lluvia del servicio; orden recomendado actualizado |
