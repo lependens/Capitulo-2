@@ -2,14 +2,15 @@ name: oficial-forecast
 
 # Captura de las previsiones oficiales: ET0 prevista de SIAR (suministrada por AEMET) y prevision
 # municipal diaria de AEMET OpenData. La serie "tal como se emitio" no se puede reconstruir despues.
-# Tres capturas al dia, aprobadas por Josep el 27-11-2026: 08:00, 14:00 y 20:00 en horario de invierno
-# (el cron va en UTC; en verano son las 09:00, 15:00 y 21:00). Estados en data/forecast_oficial/estado.csv.
+# Hasta tres capturas al dia, una por franja en hora peninsular (06-12, 12-18, 18-24). GitHub retrasa
+# o se salta horarios, asi que se lanza cada hora y el script no hace nada si la franja ya tiene
+# captura AEMET completa (aprobado por Josep el 30-11-2026). Estados en data/forecast_oficial/estado.csv.
 # El workflow solo falla (y GitHub avisa por correo) con errores reales; SIAR sin prevision no falla.
 # La clave de AEMET va en el secret AEMET_API_KEY del repo; nunca en un fichero.
 
 on:
   schedule:
-    - cron: "7 7,13,19 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -40,7 +41,7 @@ jobs:
         env:
           PYTHONPATH: src
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
-        run: python tools/capture_oficial.py --mode "${{ github.event.inputs.mode || 'completo' }}"
+        run: python tools/capture_oficial.py --mode "${{ github.event.inputs.mode || 'completo' }}" ${{ github.event_name == 'schedule' && '--franjas' || '' }}
       - name: Guardar datos en el repositorio
         if: always()
         run: |

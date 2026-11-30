@@ -13,7 +13,7 @@ Hora de emisión: AEMET da `elaborado` (la de la prueba, 19:59) y la actualiza v
 
 ## Cómo funciona
 
-- Workflow `.github/workflows/oficial_forecast.yml`: **08:00, 14:00 y 20:00** (horario de invierno; el cron va en UTC). Script `tools/capture_oficial.py`, solo con la biblioteca estándar.
+- Workflow `.github/workflows/oficial_forecast.yml`: **una captura por franja** en hora peninsular (06–12, 12–18 y 18–24 h). GitHub retrasa horas o se salta los horarios (visto del 28 al 30-11: 1–2 ejecuciones al día de las 3 previstas), así que se lanza cada hora y el script termina sin llamar a nadie si la franja ya tiene captura AEMET completa. Script `tools/capture_oficial.py`, solo con la biblioteca estándar.
 - **Crudos**: byte a byte, comprimidos, en `data/raw/siar_prevision/`, `data/raw/aemet_respuesta/` (respuesta inicial con la URL de datos) y `data/raw/aemet_municipio/`, con su SHA-256 en `data/raw/manifest.csv`. Comprimidos pesan unos 2 KB por estación y captura: unos 20 MB al año, caben en el repo.
 - **Extracto normalizado**: `data/forecast_oficial/<fecha>.csv` con emisión, captura, fuente, estación, municipio, día previsto, horizonte, variable, valor, fichero crudo y hash.
 - **Estado**: `data/forecast_oficial/estado.csv`, una línea por fuente, estación y captura: `ok`, `sin_prevision` (la fuente respondió sin datos), `pendiente_config` o `error`. Cada ejecución deja un resumen en su página de GitHub Actions.
@@ -22,7 +22,7 @@ Hora de emisión: AEMET da `elaborado` (la de la prueba, 19:59) y la actualiza v
 
 ## Captura buena (criterios)
 
-- 3 capturas al día por fuente y estación (27 por fuente y día). Se considera **buen día** el que tiene al menos una captura `ok` por estación y fuente.
+- Hasta 3 capturas al día por fuente y estación, una por franja (27 por fuente y día). Se considera **buen día** el que tiene al menos una captura `ok` por estación y fuente.
 - Cada crudo coincide con su hash (`store.verify`).
 - AEMET: al menos 6 días previstos por captura.
 - Objetivo inmediato: 15 días buenos seguidos de AEMET. SIAR cuenta aparte mientras no publique previsión.
@@ -30,7 +30,7 @@ Hora de emisión: AEMET da `elaborado` (la de la prueba, 19:59) y la actualiza v
 ## Incidencias
 
 - **SIAR sin previsión desde el 24-11-2026.** La última captura con datos del servidor `iaserver` es del 23-11-2026 a las 20:00. Desde entonces SIAR responde, pero sin filas, también en su web. Se registra como `sin_prevision`; cuando SIAR vuelva, se guardará sola.
-- Comarcas SIAR: Mallorca 702, Ibiza 701 (IB01 e IB11, tomada de la captura del servidor) y Menorca 703 (IB08, de `necesidadesHidricasRest/obtenerDatosEstacion` de SIAR). El servidor no capturaba IB08; aquí sí.
+- Comarcas SIAR: Mallorca 702 e Ibiza 701 (IB01 e IB11, tomada de la captura del servidor). **IB08 (Menorca, comarca 703) no está disponible en SIAR**: su catálogo de cultivos (`necesidadesHidricasRest/obtenerCultivosXComarca?idComarca=703`) da error, y el cálculo devuelve HTTP 500 (visto del 28 al 30-11). Se marca `no_disponible` y no hace fallar la captura. Seguramente por eso el servidor no la capturaba. AEMET sí la captura.
 
 ## Relación con el servidor (Capitulo-1)
 

@@ -157,6 +157,25 @@ class RunTests(unittest.TestCase):
         self.assertEqual(c.run("completo"), 0)
         self.assertEqual(len(calls), 2)
 
+    def test_siar_no_disponible_no_falla(self):
+        c.load_config = lambda: [{"station_code": "IB08", "siar_station_form_id": "8_7", "siar_id_comarca": "no_disponible",
+                                  "siar_comarca_nombre": "Menorca (703)", "aemet_municipio_id": "", "aemet_municipio_nombre": ""}]
+        c.siar_capture = lambda *a: self.fail("no debe llamar a SIAR")
+        self.assertEqual(c.run("completo"), 0)
+
+    def test_franjas(self):
+        now = datetime(2026, 12, 1, 9, 30, tzinfo=timezone.utc)  # 10:30 peninsular, franja 0
+        self.assertFalse(c.slot_done(now, 1))
+        with open(c.STATUS_FILE, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=c.STATUS_FIELDS)
+            w.writeheader()
+            w.writerow({"captured_at_utc": "2026-12-01T07:30:00Z", "run_tag": "a", "source": "aemet",
+                        "station_code": "IB04", "status": "ok", "detail": ""})
+        self.assertTrue(c.slot_done(now, 1))
+        self.assertFalse(c.slot_done(now, 2))  # incompleta: se reintenta
+        self.assertFalse(c.slot_done(datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc), 1))  # otra franja
+        self.assertIsNone(c.slot_of(datetime(2026, 12, 1, 3, 0)))
+
     def test_error_aemet_falla(self):
         c.siar_capture = lambda *a: (b"z", SIAR_CSV, "x.csv", "")
 
