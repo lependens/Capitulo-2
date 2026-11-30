@@ -1,0 +1,376 @@
+"""O1 del estudio 03.5: a que hora publica SIAR el dato diario del dia d y si cambia despues.
+
+Diseno fijado antes de capturar: studies/03_5_confirmacion_2026/O1_DISENO.md.
+
+    capture  --capitulo1 RUTA   una consulta (la lanza cada hora .github/workflows/siar_latencia.yml)
+    analyze                     latencia por estacion y dia, revisiones y resumen
+
+El cliente de la API SIAR (token, cuota, reintentos, comprobacion de fechas) se importa de
+siar-sync/siar_worker.py de Capitulo-1; aqui no se copia. Solo libreria estandar, para que los
+tests corran en CI sin el checkout de Capitulo-1.
+"""
+import argparse
+import csv
+import json
+import os
+import statistics
+import sys
+from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw" / "siar_latencia"
+OUT = ROOT / "studies" / "03_5_confirmacion_2026" / "results" / "o1"
+TZ = ZoneInfo("Europe/Madrid")
+STATIONS = ["IB01", "IB02", "IB03", "IB04", "IB05", "IB06", "IB08", "IB10", "IB11"]
+HOURLY_BACK = 2          # ventana horaria: hoy-2 .. hoy
+SWEEP_FROM, SWEEP_TO = 35, 3   # barrido diario: hoy-35 .. hoy-3
+SWEEP_LOCAL_HOUR = 12
+QUOTA_RESERVE = 0.20     # fraccion de la cuota diaria que se deja a SIAR Sync
+COMPLETE_FIELDS = ["TempMax", "TempMin", "TempMedia", "HumedadMedia", "HumedadMax", "HumedadMin",
+                   "VelViento", "Radiacion", "EtPMon"]
+CHECK_HOURS = [6, 8, 10, 12]
+READ_RULE = dict(hora=8, fraccion=0.90, revision_mm=0.05)
+STATE_COLS = ["run_id", "inicio_utc", "fin_utc", "hora_local", "estado", "barrido", "detalle",
+              "peticiones_dia", "max_peticiones_dia", "registros_dia", "max_registros_dia"]
+STATION_COLS = ["run_id", "captura_utc", "estacion", "consulta", "fecha_ini", "fecha_fin",
+                "resultado", "n_filas", "detalle"]
+BASE_COLS = ["run_id", "captura_utc", "estacion", "consulta", "fecha_civil", "fecha_raw"]
+
+
+# ------------------------------------------------------------------ utilidades
+
+def utc_now():
+    return datetime.now(timezone.utc)
+
+
+def iso(ts):
+    return ts.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_utc(text):
+    return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def local_midnight(d):
+    """00:00 locales del dia d, en UTC."""
+    return datetime.combine(d, time(0), TZ).astimezone(timezone.utc)
+
+
+def windows(now_utc, sweep_done_today):
+    """Consultas de esta ejecucion: [(nombre, inicio, fin)] en fechas civiles de Madrid."""
+    today = now_utc.astimezone(TZ).date()
+    out = [("horaria", today - timedelta(days=HOURLY_BACK), today)]
+    if now_utc.astimezone(TZ).hour >= SWEEP_LOCAL_HOUR and not sweep_done_today:
+        out.append(("barrido", today - timedelta(days=SWEEP_FROM), today - timedelta(days=SWEEP_TO)))
+    return out
+
+
+def read_csv(path):
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def append_csv(path, cols, rows):
+    if not rows:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction="raise")
+        if new:
+            w.writeheader()
+        w.writerows(rows)
+
+
+def sweep_done(raw, now_utc):
+    today = now_utc.astimezone(TZ).date().isoformat()
+    for r in read_csv(raw / "estado.csv"):
+        if r["barrido"] == "si" and r["estado"] in ("ok", "parcial") and r["hora_local"][:10] == today:
+            return True
+    return False
+
+
+def cell(v):
+    """Valor tal como llega: vacio para null; JSON para no escalares."""
+    if v is None:
+        return ""
+    if isinstance(v, (dict, list)):
+        return json.dumps(v, ensure_ascii=False, sort_keys=True)
+    return str(v)
+
+
+def capture_rows(worker, run_id, ts, estacion, consulta, datos):
+    cols = [c for c in worker.CANONICAL_COLUMNS if c not in ("Fecha", "Estacion")]
+    aliases = getattr(worker, "FIELD_ALIASES", {})
+    rows = []
+    for raw_row in datos:
+        item = dict(raw_row)
+        for src, dst in aliases.items():
+            if src in item and dst not in item:
+                item[dst] = item.pop(src)
+        fecha_raw = str(item.get("Fecha"))
+        civil = worker._siar_timestamp_to_civil_date(fecha_raw).isoformat()
+        row = dict(run_id=run_id, captura_utc=iso(ts), estacion=estacion, consulta=consulta,
+                   fecha_civil=civil, fecha_raw=fecha_raw)
+        row.update({c: cell(item.get(c)) for c in cols})
+        extra = {k: v for k, v in item.items() if k not in cols and k not in ("Fecha", "Estacion")}
+        row["extra_json"] = json.dumps(extra, ensure_ascii=False, sort_keys=True) if extra else ""
+        rows.append(row)
+    return rows
+
+
+def capture_cols(worker):
+    return BASE_COLS + [c for c in worker.CANONICAL_COLUMNS if c not in ("Fecha", "Estacion")] + ["extra_json"]
+
+
+# ------------------------------------------------------------------ captura
+
+def load_worker(capitulo1):
+    sys.path.insert(0, str(Path(capitulo1) / "siar-sync"))
+    import siar_worker  # noqa: E402
+    return siar_worker
+
+
+def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
+    """Una ejecucion. Devuelve el estado. Solo eleva en errores reales (el workflow falla)."""
+    start = now()
+    run_id = start.strftime("%Y%m%dT%H%M%SZ")
+    state = dict(run_id=run_id, inicio_utc=iso(start), fin_utc="",
+                 hora_local=start.astimezone(TZ).strftime("%Y-%m-%d %H:%M"),
+                 estado="", barrido="no", detalle="", peticiones_dia="", max_peticiones_dia="",
+                 registros_dia="", max_registros_dia="")
+    plan = windows(start, sweep_done(raw, start))
+    state["barrido"] = "si" if any(n == "barrido" for n, _a, _b in plan) else "no"
+    station_rows, data_rows = [], []
+
+    def finish(estado, detalle=""):
+        state.update(estado=estado, detalle=detalle[:300], fin_utc=iso(now()))
+        append_csv(raw / "estado_estaciones.csv", STATION_COLS, station_rows)
+        if data_rows:
+            append_csv(raw / "capturas" / f"{start.strftime('%Y-%m-%d')}.csv", capture_cols(worker), data_rows)
+        append_csv(raw / "estado.csv", STATE_COLS, [state])
+        return estado
+
+    if not worker.SIAR_NIF or not worker.SIAR_PASSWORD:
+        # No se escribe nada: sin secrets el workflow no debe llenar main de commits vacios.
+        return "sin_credenciales"
+
+    token = worker.obtener_token_siar(worker.SIAR_NIF, worker.SIAR_PASSWORD)  # SiarAuthError -> falla
+    info = worker.obtener_accesos(token)
+    if "error" in info or "error_token" in info:
+        raise RuntimeError(f"ACCESOS: {info}")
+    state.update(peticiones_dia=info.get("NumAccesosDiaActual", ""),
+                 max_peticiones_dia=info.get("MaxAccesosDia", ""),
+                 registros_dia=info.get("RegistrosAcumuladosDia", ""),
+                 max_registros_dia=info.get("MaxRegistrosDia", ""))
+    needed = 2 * len(stations) * len(plan) + 2
+    max_req = int(info.get("MaxAccesosDia") or 0)
+    used = int(info.get("NumAccesosDiaActual") or 0)
+    if max_req and max_req - used < needed + QUOTA_RESERVE * max_req:
+        return finish("cuota_reservada", f"quedan {max_req - used} de {max_req}; hacen falta {needed}")
+
+    failures = 0
+    for consulta, ini, fin in plan:
+        for est in stations:
+            ts = now()
+            row = dict(run_id=run_id, captura_utc=iso(ts), estacion=est, consulta=consulta,
+                       fecha_ini=ini.isoformat(), fecha_fin=fin.isoformat(), resultado="", n_filas=0, detalle="")
+            try:
+                datos = worker.fetch_data_rango(est, ini.isoformat(), fin.isoformat(), token)
+                if isinstance(datos, dict) and "error_token" in datos:
+                    token = worker.obtener_token_siar(worker.SIAR_NIF, worker.SIAR_PASSWORD)
+                    datos = worker.fetch_data_rango(est, ini.isoformat(), fin.isoformat(), token)
+                if isinstance(datos, dict) and consulta == "horaria":
+                    # SIAR puede rechazar una ventana que incluye hoy: se repite hasta ayer y se anota.
+                    ayer = fin - timedelta(days=1)
+                    row["fecha_fin"] = ayer.isoformat()
+                    row["detalle"] = f"ventana con hoy rechazada: {str(datos)[:150]}"
+                    datos = worker.fetch_data_rango(est, ini.isoformat(), ayer.isoformat(), token)
+            except worker.SiarDailyLimitError as exc:
+                row.update(resultado="error", detalle=f"cuota: {exc}"[:300])
+                station_rows.append(row)
+                return finish("cuota_agotada", str(exc))
+            if isinstance(datos, dict):
+                failures += 1
+                row.update(resultado="error", detalle=(row["detalle"] + " | " + str(datos))[:300])
+            else:
+                row.update(resultado="ok", n_filas=len(datos))
+                data_rows.extend(capture_rows(worker, run_id, ts, est, consulta, datos))
+            station_rows.append(row)
+    total = len(stations) * len(plan)
+    if failures == total:
+        finish("error", "todas las consultas fallaron")
+        raise RuntimeError("SIAR: todas las consultas de la ejecucion fallaron")
+    return finish("parcial" if failures else "ok", f"{failures} consultas con error" if failures else "")
+
+
+# ------------------------------------------------------------------ analisis
+
+def load_captures(raw=RAW):
+    rows = []
+    for p in sorted((raw / "capturas").glob("*.csv")):
+        rows.extend(read_csv(p))
+    return rows
+
+
+def is_complete(r):
+    return all((r.get(c) or "").strip() != "" for c in COMPLETE_FIELDS)
+
+
+def values_key(r):
+    skip = set(BASE_COLS)
+    return tuple(sorted((k, v) for k, v in r.items() if k not in skip))
+
+
+def fnum(text):
+    try:
+        return float(text)
+    except (TypeError, ValueError):
+        return None
+
+
+def percentile(xs, q):
+    xs = sorted(xs)
+    if not xs:
+        return None
+    k = (len(xs) - 1) * q
+    lo, hi = int(k), min(int(k) + 1, len(xs) - 1)
+    return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
+
+
+def analyze_day(est, d, queries, obs):
+    """queries: consultas correctas de la estacion que cubrian d [(ts, ...)] ordenadas.
+    obs: filas capturadas de (est, d) ordenadas por captura. Devuelve dict o None si d no es valido."""
+    end_d = local_midnight(d + timedelta(days=1))
+    if not queries or queries[0] >= end_d or queries[-1] < end_d + timedelta(hours=12):
+        return None
+    by_ts = {parse_utc(r["captura_utc"]): r for r in obs}
+    first_any = min(by_ts) if by_ts else None
+    complete_ts = sorted(t for t, r in by_ts.items() if is_complete(r))
+    first_c = complete_ts[0] if complete_ts else None
+    before = [q for q in queries if first_c is None or q < first_c]
+    lower = before[-1] if before else None
+    out = dict(estacion=est, fecha=d.isoformat(),
+               primera_aparicion_utc=iso(first_any) if first_any else "",
+               primera_completa_utc=iso(first_c) if first_c else "",
+               ultima_consulta_sin_dato_utc=iso(lower) if lower else "",
+               latencia_h=round((first_c - end_d).total_seconds() / 3600, 3) if first_c else "",
+               latencia_min_h=round((lower - end_d).total_seconds() / 3600, 3) if lower else "",
+               parcial_antes_de_acabar_el_dia="si" if first_any and first_any < end_d else "no")
+    for hh in CHECK_HOURS:
+        cut = datetime.combine(d + timedelta(days=1), time(hh), TZ).astimezone(timezone.utc)
+        if first_c is not None and first_c <= cut:
+            v = "si"
+        elif any(q > cut for q in queries) and (first_c is None or any(cut < q < first_c for q in queries)):
+            v = "no"
+        else:
+            v = "sin_determinar"
+        out[f"disponible_{hh:02d}h"] = v
+    # revisiones desde la primera aparicion completa
+    seq = [by_ts[t] for t in sorted(by_ts) if first_c is not None and t >= first_c]
+    changes, fields, max_det = 0, set(), 0.0
+    for a, b in zip(seq, seq[1:]):
+        if values_key(a) != values_key(b):
+            changes += 1
+            fields |= {k for k in a if k not in BASE_COLS and a.get(k) != b.get(k)}
+            ea, eb = fnum(a.get("EtPMon")), fnum(b.get("EtPMon"))
+            if ea is not None and eb is not None:
+                max_det = max(max_det, abs(eb - ea))
+    out.update(n_revisiones=changes, variables_revisadas=";".join(sorted(fields)),
+               max_abs_delta_EtPMon=round(max_det, 4),
+               seguimiento_hasta_utc=iso(max(by_ts)) if by_ts else "")
+    return out
+
+
+def analyze(raw=RAW, out=OUT):
+    status = read_csv(raw / "estado_estaciones.csv")
+    caps = load_captures(raw)
+    queries = {}
+    for r in status:
+        if r["resultado"] != "ok":
+            continue
+        ts = parse_utc(r["captura_utc"])
+        a, b = date.fromisoformat(r["fecha_ini"]), date.fromisoformat(r["fecha_fin"])
+        queries.setdefault(r["estacion"], []).append((ts, a, b))
+    obs = {}
+    for r in caps:
+        obs.setdefault((r["estacion"], r["fecha_civil"]), []).append(r)
+    days = []
+    for est, qs in sorted(queries.items()):
+        qs.sort()
+        d_min = min(q[0] for q in qs).astimezone(TZ).date() - timedelta(days=SWEEP_FROM)
+        d_max = max(q[0] for q in qs).astimezone(TZ).date()
+        d = d_min
+        while d <= d_max:
+            cover = [t for t, a, b in qs if a <= d <= b]
+            o = sorted(obs.get((est, d.isoformat()), []), key=lambda r: r["captura_utc"])
+            res = analyze_day(est, d, cover, o)
+            if res:
+                days.append(res)
+            d += timedelta(days=1)
+    out.mkdir(parents=True, exist_ok=True)
+    if days:
+        with open(out / "latencia_por_dia.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(days[0]))
+            w.writeheader()
+            w.writerows(days)
+    summary = summarize(days)
+    (out / "o1_resumen.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    return summary
+
+
+def summarize(days):
+    def block(rows):
+        lat = [r["latencia_h"] for r in rows if r["latencia_h"] != ""]
+        b = dict(n_dias=len(rows), n_con_dato_completo=len(lat),
+                 latencia_mediana_h=statistics.median(lat) if lat else None,
+                 latencia_p90_h=percentile(lat, 0.9), latencia_max_h=max(lat) if lat else None,
+                 dias_parciales=sum(r["parcial_antes_de_acabar_el_dia"] == "si" for r in rows),
+                 dias_con_revision=sum(r["n_revisiones"] > 0 for r in rows),
+                 max_abs_delta_EtPMon=max((r["max_abs_delta_EtPMon"] for r in rows), default=None))
+        for hh in CHECK_HOURS:
+            k = f"disponible_{hh:02d}h"
+            b[f"frac_{k}"] = (sum(r[k] == "si" for r in rows) / len(rows)) if rows else None
+            b[f"sin_determinar_{hh:02d}h"] = sum(r[k] == "sin_determinar" for r in rows)
+        return b
+    per = {}
+    for r in days:
+        per.setdefault(r["estacion"], []).append(r)
+    glob = block(days)
+    reading = None
+    if days:
+        frac = glob[f"frac_disponible_{READ_RULE['hora']:02d}h"]
+        hour90 = next((hh for hh in CHECK_HOURS if glob[f"frac_disponible_{hh:02d}h"] >= READ_RULE["fraccion"]), None)
+        reading = dict(
+            regla=f">= {READ_RULE['fraccion']:.0%} de estacion-dias completos a las "
+                  f"{READ_RULE['hora']:02d}:00 de d+1 -> la media puede servir la ET0 de ayer a primera hora",
+            se_cumple=frac >= READ_RULE["fraccion"],
+            primera_hora_con_90=hour90,
+            recalcular_dias_servidos=bool(glob["max_abs_delta_EtPMon"] and
+                                          glob["max_abs_delta_EtPMon"] > READ_RULE["revision_mm"]))
+    return dict(diseno="studies/03_5_confirmacion_2026/O1_DISENO.md", global_=glob,
+                por_estacion={k: block(v) for k, v in sorted(per.items())}, lectura=reading)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("capture")
+    c.add_argument("--capitulo1", required=True, help="checkout de Capitulo-1 (fijado en el workflow)")
+    sub.add_parser("analyze")
+    a = ap.parse_args(argv)
+    if a.cmd == "capture":
+        if not os.environ.get("SIAR_NIF") or not os.environ.get("SIAR_PASSWORD"):
+            print("sin_credenciales: faltan SIAR_NIF / SIAR_PASSWORD; no se consulta ni se escribe nada")
+            return
+        print(capture(load_worker(a.capitulo1)))
+    else:
+        print(json.dumps(analyze()["lectura"], ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

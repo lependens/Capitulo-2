@@ -1,0 +1,72 @@
+name: siar-latencia
+
+# O1 del estudio 03.5: a que hora publica SIAR el dato diario del dia d y si cambia despues.
+# Diseno: studies/03_5_confirmacion_2026/O1_DISENO.md (aprobado por Josep el 30-11-2026).
+# Cada hora consulta Datos/Diarios de las 9 estaciones F1 (hoy-2..hoy) y una vez al dia el barrido
+# de revisiones (hoy-35..hoy-3). Guarda todo en data/raw/siar_latencia.
+# El cliente SIAR se importa de siar-sync/siar_worker.py de Capitulo-1, fijado en un commit.
+# Sin los secrets SIAR_NIF y SIAR_PASSWORD no consulta ni escribe nada.
+# Se apaga cuando haya 28 dias validos (ver el diseno).
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: siar-latencia
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SIAR_NIF: ${{ secrets.SIAR_NIF }}
+      SIAR_PASSWORD: ${{ secrets.SIAR_PASSWORD }}
+    steps:
+      - name: Comprobar credenciales
+        id: cred
+        run: |
+          if [ -n "$SIAR_NIF" ] && [ -n "$SIAR_PASSWORD" ]; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "Sin secrets SIAR_NIF / SIAR_PASSWORD: no se consulta."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cred.outputs.ok == '1'
+      - name: Cliente SIAR de Capitulo-1 (commit fijado)
+        if: steps.cred.outputs.ok == '1'
+        uses: actions/checkout@v4
+        with:
+          repository: lependens/Capitulo-1
+          ref: cfb43bf6adeb453cead8ec5d0cf10011b2ea4cfd
+          path: _capitulo1
+          sparse-checkout: siar-sync
+          token: ${{ secrets.CAPITULO1_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        if: steps.cred.outputs.ok == '1'
+        with:
+          python-version: "3.12"
+      - name: Capturar
+        if: steps.cred.outputs.ok == '1'
+        run: |
+          pip install --quiet requests pandas
+          python tools/siar_latency_probe.py capture --capitulo1 _capitulo1
+      - name: Guardar datos en el repositorio
+        if: always() && steps.cred.outputs.ok == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/raw/siar_latencia ] || exit 0
+          git add -A data/raw/siar_latencia
+          if ! git diff --cached --quiet; then
+            git commit -m "data: latencia SIAR $(date -u +%F-%H%M)"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+              sleep 10
+            done
+          fi
