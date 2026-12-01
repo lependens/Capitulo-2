@@ -208,6 +208,7 @@ class ReferenciaTest(unittest.TestCase):
         self.assertEqual(qa["SE01"]["status"], "FAIL")       # fecha duplicada
         self.assertEqual(qa["CO01"]["status"], "AUSENTE")
 
+    @unittest.skipUnless(importlib.util.find_spec("pandas"), "sin pandas (CI minima)")
     def test_valid_counts_without_values(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "r.csv"
