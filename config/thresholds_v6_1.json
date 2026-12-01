@@ -10,7 +10,22 @@
   ],
   "universe": {
     "catalog": "Info/ESTACIONES de la API SIAR consultado el 2026-12-01 (studies/06_andalucia_extremadura/data/catalogo_siar_estaciones.json.gz, SHA256 de la respuesta en su .meta.json)",
-    "prefixes": {"Andalucia": ["AL", "CA", "CO", "GR", "H", "J", "MA", "SE"], "Extremadura": ["BA", "CC"]},
+    "prefixes": {
+      "Andalucia": [
+        "AL",
+        "CA",
+        "CO",
+        "GR",
+        "H",
+        "J",
+        "MA",
+        "SE"
+      ],
+      "Extremadura": [
+        "BA",
+        "CC"
+      ]
+    },
     "note": "HU es Huesca (Aragon), no Huelva (H). Se incluyen las dos redes del catalogo (Ministerio y autonomica) si estan en datos_siar_v3."
   },
   "qa_automatico": {
@@ -23,6 +38,8 @@
     "rule": "Solo se descargan Open-Meteo y AgERA5 de las estaciones con alta <= 2012-03-07 y sin baja o baja >= 2022-10-27 (metadatos del catalogo). Es condicion necesaria de la regla de inclusion (8 anios de >= 300 dias en 2004-2019 y 3 en 2020-2025), no la sustituye: la lista final sigue saliendo de la regla de v6 con los datos de datos_siar_v3",
     "n": "130 estaciones (94 Andalucia, 36 Extremadura) de 181"
   },
-  "fuente_AG_2026": "La serie por punto de AgERA5 en el CDS termina el 2026-01-04 (extension temporal del catalogo, consultada el 2026-12-01). H6.5 (r = 0 en TEST 2020-2025) no se ve afectada; la confirmacion 2026 con AgERA5 (informativa) se hace solo con los dias disponibles cuando se calcule, y se dice cuales",
-  "caveats_extra": ["QA de estacion automatico y estructural en Andalucia y Extremadura, frente a la auditoria forense de Baleares."]
+  "fuente_AG_2026": "La serie por punto de AgERA5 del CDS (peticion con location) cubre 2004-01-01..2026-10-31 (sonda del 2026-12-01 en AL01); el extremo temporal de su ficha del catalogo (2026-01-04) esta desactualizado. Se usa la celda de 0,1 grados mas cercana a la estacion (lo que devuelve location).",
+  "caveats_extra": [
+    "QA de estacion automatico y estructural en Andalucia y Extremadura, frente a la auditoria forense de Baleares."
+  ]
 }
