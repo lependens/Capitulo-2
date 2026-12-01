@@ -85,12 +85,18 @@ jobs:
           STATIONS: ${{ steps.p.outputs.stations }}
           CHUNK: ${{ steps.p.outputs.chunk_years }}
         run: |
-          if [ -z "$CDSAPI_KEY" ]; then echo "Falta el secreto CDSAPI_KEY"; exit 1; fi
-          if [ "$MODE" = "latency" ]; then
-            python tools/fetch_agera5.py latency
-          else
-            python tools/fetch_agera5.py fetch --start "$START" --end "$END" --stations "$STATIONS" --chunk-years "$CHUNK"
-          fi
+          set -o pipefail
+          {
+            echo "inicio $(date -u +%FT%TZ) modo=$MODE inicio=$START fin=$END estaciones=$STATIONS"
+            if [ -z "$CDSAPI_KEY" ]; then echo "Falta el secreto CDSAPI_KEY"; exit 1; fi
+            echo "clave presente (${#CDSAPI_KEY} caracteres)"
+            python -c "import cdsapi; print('cdsapi', cdsapi.__version__)"
+            if [ "$MODE" = "latency" ]; then
+              python -u tools/fetch_agera5.py latency
+            else
+              python -u tools/fetch_agera5.py fetch --start "$START" --end "$END" --stations "$STATIONS" --chunk-years "$CHUNK"
+            fi
+          } 2>&1 | tee "$RUNNER_TEMP/agera5.log"
       - name: Verificar hashes
         if: always()
         env:
@@ -101,15 +107,29 @@ jobs:
         env:
           PYTHONPATH: src
           MODE: ${{ steps.p.outputs.mode }}
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # log de la ejecucion (sin la clave: se sustituye por *** antes de guardarlo)
+          if [ -f "$RUNNER_TEMP/agera5.log" ]; then
+            mkdir -p data/raw/agera5_runs
+            python - <<'PY'
+          import os
+          k = os.environ.get("CDSAPI_KEY", "")
+          t = open(os.path.join(os.environ["RUNNER_TEMP"], "agera5.log"), encoding="utf-8", errors="replace").read()
+          if k:
+              t = t.replace(k, "***")
+          name = os.environ["GITHUB_RUN_ID"] + ".log"
+          open(os.path.join("data/raw/agera5_runs", name), "w", encoding="utf-8").write(t)
+          PY
+          fi
           git add data/raw
           if ! git diff --cached --quiet; then
             git commit -m "data: AgERA5 $MODE (Copernicus C3S, DOI 10.24381/f9c1f09d)"
           fi
           git pull --rebase
-          if [ "$MODE" = "fetch" ]; then
+          if [ "$MODE" = "fetch" ] && grep -q ",agera5," data/raw/manifest.csv; then
             python tools/fetch_agera5.py build
             git add data/processed/agera5.csv
             if ! git diff --cached --quiet; then
