@@ -37,6 +37,16 @@ CATALOGO = DATA / "catalogo_descarga.csv"
 ASSETS = DATA / "assets.csv"
 ASSET_FIELDS = ["asset", "sha256", "n_ficheros", "bytes", "creado_utc"]
 START, END = "2004-01-01", "2026-10-31"
+# Adenda 2 (thresholds_v6_2.json): tramo informativo 2000-2003, solo Open-Meteo, despues del principal.
+START_EXT, END_EXT = "2000-01-01", "2003-12-31"
+
+
+def tramo_a_descargar(raw_dir=RAW_OM, catalog=CATALOGO):
+    """(inicio, fin, pendientes) del tramo que toca: primero el principal; completo, la ampliacion."""
+    n = len(pending(raw_dir, catalog))
+    if n:
+        return START, END, n
+    return START_EXT, END_EXT, len(pending(raw_dir, catalog, start=START_EXT, end=END_EXT))
 
 
 def expected_chunks(catalog=CATALOGO, start=START, end=END):
@@ -154,6 +164,8 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     pe = sub.add_parser("pendientes")
     pe.add_argument("--fuente", choices=["om", "ag"], default="om")
+    pe.add_argument("--tramo", choices=["principal", "ampliacion", "siguiente"], default="principal",
+                    help="siguiente: imprime 'inicio fin n' del tramo que toca (solo om)")
     li = sub.add_parser("lista")
     li.add_argument("--fuente", choices=["om", "ag"], default="om")
     e = sub.add_parser("empaquetar")
@@ -170,7 +182,14 @@ def main(argv=None):
     a = p.parse_args(argv)
     raw = RAW_AG if getattr(a, "fuente", "om") == "ag" else RAW_OM
     if a.cmd == "pendientes":
-        print(len(pending_agera5() if a.fuente == "ag" else pending()))
+        if a.fuente == "ag":
+            print(len(pending_agera5()))
+        elif a.tramo == "siguiente":
+            print(*tramo_a_descargar())
+        elif a.tramo == "ampliacion":
+            print(len(pending(start=START_EXT, end=END_EXT)))
+        else:
+            print(len(pending()))
     elif a.cmd == "lista":
         print("\n".join(present_files(raw)) if raw.exists() else "")
     elif a.cmd == "agera5":

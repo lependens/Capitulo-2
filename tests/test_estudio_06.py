@@ -139,6 +139,21 @@ class DescargaTest(unittest.TestCase):
             self.assertEqual(des.package(des.present_files(raw), td / "b.tar", "b.tar", raw_dir=raw,
                                          assets_csv=assets), 0)
 
+    def test_tramo_ampliacion_despues_del_principal(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            csvp = td / "c.csv"
+            cat.write_csv(csvp, [r for r in cat.build_rows(fake_catalog()) if r["prefiltro"] == 1])  # AL01 desde 2000
+            raw = td / "raw"
+            s, e, n = des.tramo_a_descargar(raw, csvp)
+            self.assertEqual((s, e, n), ("2004-01-01", "2026-10-31", 23))
+            fetch = lambda u: b'{"daily": {"time": []}}'  # noqa: E731
+            cli.run_backfill("archive", s, e, raw_dir=raw, stations_csv=csvp, fetcher=fetch, sleep=lambda x: None)
+            self.assertEqual(des.tramo_a_descargar(raw, csvp), ("2000-01-01", "2003-12-31", 4))
+            cli.run_backfill("archive", "2000-01-01", "2003-12-31", raw_dir=raw, stations_csv=csvp, fetcher=fetch,
+                             sleep=lambda x: None)
+            self.assertEqual(des.tramo_a_descargar(raw, csvp)[2], 0)
+
     def test_real_catalog_regions(self):
         rows = list(__import__("csv").DictReader(open(ROOT / "studies/06_andalucia_extremadura/data/catalogo_estaciones.csv")))
         self.assertFalse(any(r["station_code"].startswith("HU") for r in rows))  # Huesca

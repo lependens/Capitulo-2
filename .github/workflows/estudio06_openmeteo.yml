@@ -35,9 +35,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Pendientes
+      - name: Pendientes (primero 2004-2026; completo, la ampliacion informativa 2000-2003 de la adenda 2)
         id: p
-        run: echo "n=$(python $D/descarga.py pendientes)" >> "$GITHUB_OUTPUT"
+        run: |
+          read S E N <<< "$(python $D/descarga.py pendientes --tramo siguiente)"
+          echo "start=$S" >> "$GITHUB_OUTPUT"; echo "end=$E" >> "$GITHUB_OUTPUT"; echo "n=$N" >> "$GITHUB_OUTPUT"
+          echo "tramo $S..$E: $N pendientes"
       - name: Recuperar crudos de la release
         if: steps.p.outputs.n != '0'
         run: |
@@ -53,7 +56,7 @@ jobs:
       - name: Descargar (presupuesto diario)
         if: steps.p.outputs.n != '0'
         run: |
-          python -m openmeteo_et0 backfill --product archive --start 2004-01-01 --end 2026-10-31 \
+          python -m openmeteo_et0 backfill --product archive --start "${{ steps.p.outputs.start }}" --end "${{ steps.p.outputs.end }}" \
             --stations-csv "$D/data/catalogo_descarga.csv" --raw-dir "$D/data/raw_om" \
             --max-weight 8500 --hourly-weight 4500 --pause 4 || echo "hubo descargas fallidas: se reintentan manana"
       - name: Subir crudos nuevos y guardar manifiestos
@@ -65,7 +68,7 @@ jobs:
           if [ "$N" != "0" ]; then gh release upload datos-06 "_tars/$ASSET"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$(python $D/descarga.py pendientes)" = "0" ]; then
+          if [ "$(python $D/descarga.py pendientes)" = "0" ] && [ "$N" != "0" ]; then
             python -m openmeteo_et0 build-processed --product archive --raw-dir "$D/data/raw_om" --out-dir "$D/data"
             gzip -n -9 -f "$D/data/openmeteo_archive.csv"
           fi
