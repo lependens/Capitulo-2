@@ -1,0 +1,2 @@
+run_id,inicio_utc,fin_utc,hora_local,estado,barrido,detalle,peticiones_dia,max_peticiones_dia,registros_dia,max_registros_dia
+20261201T091551Z,2026-12-01T09:15:51Z,2026-12-01T09:15:59Z,2026-12-01 10:15,error,no,"ACCESOS: {'error_token': 'Falta el par&aacute;metro token o &eacute;ste representa a un token inexistente /api/Info/peticionInfo?token '}. Token de 824 caracteres. NIF: 9 caracteres, espacios al principio o al final: False; contrasena: 319 caracteres, espacios al principio o al final: False",,,,
