@@ -10,7 +10,9 @@ export_reference.py) sin copiarlo. Diferencias declaradas en config/thresholds_v
                                       debe reproducir data/reference/reference_2020_2025.csv (<= 0,005 mm/dia)
     calcular --capitulo1 C1 --out DIR  QA automatico + PM de las estaciones de catalogo_descarga.csv presentes en
                                       datos_siar_v3. Escribe en DIR (FUERA del repo): reference_ae.csv,
-                                      siar_inputs_ae.csv, qa_automatico.csv y conteos_pm_validos.csv. Solo los dos
+                                      siar_inputs_ae.csv, qa_automatico.csv y conteos_pm_validos.csv; y el
+                                      tramo informativo 2000-2003 de la adenda 2 (reference_ae_2000_2003.csv,
+                                      siar_inputs_ae_2000_2003.csv, qa_automatico_2000_2003.csv). Solo los dos
                                       ultimos se publican antes de la lista de estaciones; la PM no se mira.
 """
 from __future__ import annotations
@@ -28,6 +30,7 @@ ROOT = HERE.parents[1]
 DATA = HERE / "data"
 RESULTS = HERE / "results"
 START, END = "2004-01-01", "2026-10-31"
+START_EXT, END_EXT = "2000-01-01", "2003-12-31"  # adenda 2: tramo informativo, QA y calculo por separado
 
 _spec = importlib.util.spec_from_file_location("build_reference_from_raw", ROOT / "tools/build_reference_from_raw.py")
 br = importlib.util.module_from_spec(_spec)
@@ -150,6 +153,20 @@ def cmd_calcular(c1, raw_subdir, out_dir):
     valid_counts(out_dir / "reference_ae.csv").to_csv(out_dir / "conteos_pm_validos.csv", index=False,
                                                        lineterminator="\n")
     info["qa"] = {c: qa[c]["status"] for c in codes}
+    # Adenda 2: 2000-2003 aparte; una estacion con problemas solo en este tramo queda fuera de la ampliacion.
+    qa_ext = qa_automatico(c1, raw_subdir, ok, columns, START_EXT, END_EXT)
+    ok_ext = [c for c in ok if qa_ext[c]["status"] == "PASS"]
+    with open(out_dir / "qa_automatico_2000_2003.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["station_code", "qa_status", "problemas", "detalle"])
+        for c in ok:
+            w.writerow([c, qa_ext[c]["status"], qa_ext[c]["problemas"], qa_ext[c]["detalle"]])
+    with tempfile.TemporaryDirectory() as tmp:
+        combined, info_ext = build(c1, raw_subdir, START_EXT, END_EXT, ok_ext, {c: "PASS" for c in ok_ext},
+                                   catalog_metadata(ok_ext), tmp, "ae_2000_2003")
+        br.export(combined, out_dir / "reference_ae_2000_2003.csv", br.REF_KEEP, START_EXT, END_EXT)
+        br.export(combined, out_dir / "siar_inputs_ae_2000_2003.csv", br.INP_KEEP, START_EXT, END_EXT)
+    info["ampliacion_2000_2003"] = {k: v for k, v in info_ext.items() if k != "station_metadata"}
     (out_dir / "build_info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"QA: {sum(v['status'] == 'PASS' for v in qa.values())} PASS, "
           f"{sum(v['status'] == 'FAIL' for v in qa.values())} FAIL, "
