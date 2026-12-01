@@ -26,7 +26,7 @@ TZ = ZoneInfo("Europe/Madrid")
 STATIONS = ["IB01", "IB02", "IB03", "IB04", "IB05", "IB06", "IB08", "IB10", "IB11"]
 HOURLY_BACK = 2          # ventana horaria: hoy-2 .. hoy
 SWEEP_FROM, SWEEP_TO = 35, 3   # barrido diario: hoy-35 .. hoy-3
-SWEEP_LOCAL_HOUR = 12
+SWEEP_LOCAL_HOUR = 1    # 01-12-2026: de madrugada, antes de que SIAR Sync arranque a las 02:00
 COMPLETE_FIELDS = ["TempMax", "TempMin", "TempMedia", "HumedadMedia", "HumedadMax", "HumedadMin",
                    "VelViento", "Radiacion", "EtPMon"]
 CHECK_HOURS = [6, 8, 10, 12]
@@ -209,16 +209,29 @@ def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
                  registros_dia=info.get("RegistrosAcumuladosDia", ""),
                  max_registros_dia=info.get("MaxRegistrosDia", ""))
     # Prioridad a la sonda (Josep, 01-12-2026): solo se salta la hora si no queda cuota para ella.
-    needed = 2 * len(stations) * len(plan) + 2
-    needed_rec = len(stations) * sum((b - a).days + 1 for _n, a, b in plan)
     max_req = int(info.get("MaxAccesosDia") or 0)
     used = int(info.get("NumAccesosDiaActual") or 0)
     max_rec = int(info.get("MaxRegistrosDia") or 0)
     used_rec = int(info.get("RegistrosAcumuladosDia") or 0)
-    if max_req and max_req - used < needed:
-        return finish("cuota_reservada", f"peticiones: quedan {max_req - used} de {max_req}; hacen falta {needed}")
-    if max_rec and max_rec - used_rec < needed_rec:
-        return finish("cuota_reservada", f"registros: quedan {max_rec - used_rec} de {max_rec}; hacen falta {needed_rec}")
+
+    def shortfall(p):
+        needed = 2 * len(stations) * len(p) + 2
+        needed_rec = len(stations) * sum((b - a).days + 1 for _n, a, b in p)
+        if max_req and max_req - used < needed:
+            return f"peticiones: quedan {max_req - used} de {max_req}; hacen falta {needed}"
+        if max_rec and max_rec - used_rec < needed_rec:
+            return f"registros: quedan {max_rec - used_rec} de {max_rec}; hacen falta {needed_rec}"
+        return ""
+
+    falta = shortfall(plan)
+    if falta and len(plan) > 1:
+        # El barrido nunca quita la hora: si no cabe, se deja para la siguiente ejecucion.
+        plan = [w for w in plan if w[0] == "horaria"]
+        state["barrido"] = "no"
+        state["detalle"] = f"barrido aplazado ({falta})"
+        falta = shortfall(plan)
+    if falta:
+        return finish("cuota_reservada", falta)
 
     failures = 0
     for consulta, ini, fin in plan:
@@ -252,7 +265,8 @@ def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
     if failures == total:
         finish("error", "todas las consultas fallaron")
         raise RuntimeError("SIAR: todas las consultas de la ejecucion fallaron")
-    return finish("parcial" if failures else "ok", f"{failures} consultas con error" if failures else "")
+    detalle = "; ".join(x for x in (state["detalle"], f"{failures} consultas con error" if failures else "") if x)
+    return finish("parcial" if failures else "ok", detalle)
 
 
 # ------------------------------------------------------------------ analisis
