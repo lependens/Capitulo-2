@@ -9,6 +9,8 @@ on:
     branches: [estudio-06-fase0]
     paths: [.github/workflows/estudio06_terreno.yml, studies/06_andalucia_extremadura/terreno.py]
   workflow_dispatch:
+  repository_dispatch:
+    types: [estudio06-terreno]  # lanzable con gh api repos/.../dispatches (Claude no llega al API de Actions)
 
 permissions:
   contents: write
