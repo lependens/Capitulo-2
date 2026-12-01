@@ -13,6 +13,92 @@
   },
   "et0_source_for_rain_tests": "HGB-S0 (03.2), F1",
   "kc_dual": "FAO-56 cap. 7: Kc = Ks x Kcb + Ke, con evaporacion del suelo (TEW, REW de la tabla 19), fraccion humedecida few (goteo en lenoso y tomate, aspersion en cesped) y fc por fase; parametros de las tablas 17, 19 y 20. Se repite el 05 entero con Kc dual",
+  "kc_dual_tabla": {
+    "_comment": "Tabla de Kc dual (FAO-56, Allen et al. 1998, cap. 7). Completada por el chat de ejecucion el 2026-12-01 antes de calcular nada del 05.1; pendiente de aprobacion de Josep. T17 = tabla 17 (Kcb), T19 = tabla 19 (REW, TEW), T20 = tabla 20 (fw), T21 = tabla 21 (fc). 'DECISION' marca lo que no sale tal cual de FAO-56. Todo lo demas (cultivos, fases, inicio, Zr, p, suelos, TAW, riego por umbral RAW, Ks = 1, balance continuo, lagunas) es lo del 05 (config/thresholds_v5.json) sin cambios. Cotejado en las paginas de FAO-56 (x0490e0c.htm, x0490e0f.htm) el 2026-12-01",
+    "comunes": {
+      "ecuaciones": "ETc = (Kcb + Ke) ET0 (ec. 69, Ks = 1). Ke = min(Kr (Kc_max - Kcb), few Kc_max) (ec. 71). Kr = 1 si De_(i-1) <= REW; si no, (TEW - De_(i-1)) / (TEW - REW) (ec. 74). few = min(1 - fc, fw) (ec. 75). Capa evaporable: De_i = De_(i-1) - P_i - I_i / fw + E_i / few + DPe_i, con 0 <= De_i <= TEW (ec. 77-78), DPe = percolacion de la capa (ec. 79), E_i = Ke ET0. Zona radicular: el balance del 05 (ec. 85-88) con ETc dual",
+      "orden_diario": "1) riego I_i del 05 (si Dr_(i-1) >= RAW); 2) fw del dia; 3) few; 4) Kr con De_(i-1) (ec. 74); 5) Ke, E y ETc; 6) De_i; 7) Dr_i. Ejemplos de FAO-56 cap. 7 (De al empezar el dia, Kr, Ke, De al final)",
+      "Kc_max": 1.2,
+      "_Kc_max": "ec. 72: max(1,2 + [0,04 (u2 - 2) - 0,004 (HRmin - 45)] (h/3)^0,3; Kcb + 0,05). DECISION: sin el termino climatico (u2 = 2, HRmin = 45), igual que la decision 'kc_clima' del 05 (sin ajuste climatico de los Kc): Kc_max = 1,20 en todos los cultivos. Cumple Kc_max >= Kcb + 0,05 (Kcb maximo 1,10, tomate)",
+      "Kc_min": 0.15,
+      "_Kc_min": "cap. 7, texto de la ec. 76: Kc_min 0,15-0,20 para suelo desnudo seco, normalmente igual al Kcb_ini de cultivos anuales. DECISION: 0,15 (extremo inferior, igual que el Kcb_ini del grupo Solanaceas de T17). Solo se usa en la ec. 76 del tomate",
+      "Ze_m": 0.1,
+      "_Ze": "T19 da TEW para Ze = 0,10 m; el texto recomienda 0,10-0,15 m si no se conoce. DECISION: 0,10 para usar T19 directamente",
+      "fw_lluvia": 1.0,
+      "_fw_lluvia": "T20, 'Precipitation' 1,0",
+      "umbral_lluvia_que_moja_mm": 3.5,
+      "_umbral_lluvia": "cap. 7: la superficie se moja entera (fw = 1) con 'lluvia significativa (> 3 a 4 mm)' sin riego; si no hay ni lluvia significativa ni riego, fw_i = fw_(i-1). DECISION: 3,5 mm, centro del rango (misma pauta que el centro de rango del 05). Con lluvia y riego el mismo dia, fw = media ponderada por las laminas (P x 1 + I x fw_riego) / (P + I) (texto del cap. 7: media ponderada aproximadamente proporcional a las laminas infiltradas). La lluvia por debajo del umbral entra igual en De y en Dr; solo no cambia fw",
+      "goteo": "cap. 7: con goteo, fw de T20 puede reducirse; 'multiplicar fw por [1 - (2/3) fc]' para obtener la fraccion mojada y expuesta. DECISION: cuando el ultimo evento que mojo fue un riego por goteo, few = min(1 - fc, fw_riego x [1 - (2/3) fc]); en la ec. 77 el riego entra como I / fw_riego (lamina sobre la superficie mojada)",
+      "limites": "cap. 7: 1 - fc y fw en [0,01; 1]. Se aplica a few >= 0,01 (si fc = 1)",
+      "Tew": "DECISION: transpiracion desde la capa evaporable Tew = 0 (la ec. 77 la incluye, pero FAO-56 la considera pequena salvo en cultivos de raiz muy superficial; ninguno lo es aqui)",
+      "escorrentia": "0, como en el 05 (la lluvia que la capa no retiene es DPe y sigue entrando en la zona radicular)",
+      "De_inicial": "De = 0 el 2020-01-01 (misma justificacion que Dr = 0 en el 05: tras lluvia intensa la capa esta a capacidad de campo, texto del cap. 7) y en el trasplante del tomate (riego de plantacion)"
+    },
+    "suelos": {
+      "_comment": "T19, columnas REW y TEW (Ze = 0,10 m). DECISION: centro del rango, como el agua disponible del 05. Con la ec. 73 y los centros de thetaFC y thetaWP saldria TEW 17,5 (franco-arenoso) y 23,3 mm (franco-arcilloso)",
+      "franco_arenoso": {"REW_mm": 8.0, "TEW_mm": 17.5, "_fuente": "T19, 'Sandy loam': REW 6-10, TEW 15-20"},
+      "franco_arcilloso": {"REW_mm": 9.5, "TEW_mm": 24.5, "_fuente": "T19, 'Silt clay loam': REW 8-11, TEW 22-27 (misma clase que el 05)"}
+    },
+    "cultivos": {
+      "_comment": "Kcb de T17 (misma fila que el Kc de T12 usado en el 05), interpolado con las mismas fases, inicio y reglas que el Kc del 05. fc = fraccion de suelo cubierta por la copa; fw_riego de T20 segun el sistema de riego del JSON (goteo en lenoso y tomate, aspersion en cesped). fc es el parametro menos documentado y el que mas pesa en L2: con lluvia, few = 1 - fc",
+      "cesped": {
+        "Kcb_ini": 0.75, "Kcb_mid": 0.8, "Kcb_end": 0.8,
+        "_kcb_fuente": "T17, 'Turf grass, warm season' 0,75 / 0,80 / 0,80 (nota 16: bermuda). Como en el 05, Kcb_mid = 0,80 constante todo el anio",
+        "Kcb_fuera_temporada": null,
+        "fc": 1.0,
+        "_fc": "DECISION: cesped denso, cubierta completa (T21, mitad de temporada 0,8-1,0, extremo superior). Con fc = 1, few = 0,01 (limite) y Ke es practicamente 0: FAO-56 no modela evaporacion de suelo bajo cesped. Consecuencia: en el cesped el Kc dual = Kcb (0,80) y la lluvia pequena no se pierde por evaporacion",
+        "riego": "aspersion", "fw_riego": 1.0, "_fw_riego": "T20, 'Sprinkler irrigation' 1,0"
+      },
+      "almendro": {
+        "Kcb_ini": 0.2, "Kcb_mid": 0.85, "Kcb_end": 0.6,
+        "_kcb_fuente": "T17, 'Almonds, no ground cover' 0,20 / 0,85 / 0,60 (nota 19: Kcb_end antes de la caida de hoja)",
+        "Kcb_fuera_temporada": 0.15,
+        "_fuera": "T17 nota 19: tras la caida de hoja, Kcb_end ~ 0,15 con suelo desnudo y seco o cubierta muerta (coherente con el Kc_fuera_temporada 0,20 del 05, nota 18 de T12)",
+        "fc_mid": 0.6,
+        "_fc": "DECISION: FAO-56 no da fc para el almendro. 0,6 para una plantacion adulta sin cubierta (la fila de T17 es de plantacion adulta: Kcb_mid 0,85, cercano a cubierta completa). Apoyo: en un almendral en goteo de Hellin (Albacete), fc_eff en mitad de temporada subio de 0,15 a 0,62 al cuarto anio (Lopez-Urrea et al., Irrig. Sci. 42, 2024)",
+        "fc_regla": "DECISION (caducifolio): fc = 0 fuera de temporada (sin hoja); lineal de 0 al inicio de temporada a fc_mid al final del desarrollo (como la fila de desarrollo de T21); fc_mid en mitad de temporada y en la final (la hoja sigue hasta la caida)",
+        "riego": "goteo", "fw_riego": 0.35, "_fw_riego": "T20, 'Trickle irrigation' 0,3-0,4; DECISION: centro, 0,35"
+      },
+      "olivo": {
+        "Kcb_ini": 0.55, "Kcb_mid": 0.65, "Kcb_end": 0.65,
+        "_kcb_fuente": "T17, 'Olives (40 to 60% ground coverage by canopy)' 0,55 / 0,65 / 0,65 (nota 25)",
+        "Kcb_fuera_temporada": 0.4,
+        "_fuera": "DECISION: T17 no da Kcb de invierno (T12 nota 24 da Kc 0,50 de diciembre a febrero, el Kc_fuera_temporada del 05). Se resta la diferencia Kc - Kcb de la fase inicial del olivo (0,65 - 0,55 = 0,10): Kcb = 0,40. Motivo: el invierno, como la fase inicial, tiene el suelo mojado a menudo y su Kc lleva mas evaporacion que el de mitad de temporada (diferencia 0,05)",
+        "fc_mid": 0.5,
+        "_fc": "T17 (fila y nota 25): 40-60 % de suelo cubierto por la copa. DECISION: centro, 0,5",
+        "fc_regla": "perenne: fc_mid constante todo el anio",
+        "riego": "goteo", "fw_riego": 0.35, "_fw_riego": "T20, 'Trickle irrigation' 0,3-0,4; DECISION: centro, 0,35"
+      },
+      "vina": {
+        "Kcb_ini": 0.15, "Kcb_mid": 0.65, "Kcb_end": 0.4,
+        "_kcb_fuente": "T17, 'Grapes, Wine' 0,15 / 0,65 / 0,40",
+        "Kcb_fuera_temporada": 0.15,
+        "_fuera": "DECISION: por analogia con la nota 19 de T17 (caducifolios tras la caida de hoja, suelo desnudo y seco: 0,15), igual que el 05 uso la nota 18 de T12 para el Kc; coincide con el Kcb_ini de la propia fila",
+        "fc_mid": 0.4,
+        "_fc": "DECISION: FAO-56 no da fc para la vina. 0,4 para vina de vino en espaldera sin cubierta (filas separadas; el Kcb_mid de 0,65, menor que el de uva de mesa 0,80, indica menos cobertura). Sin cita directa: es el valor que mas conviene revisar",
+        "fc_regla": "DECISION (caducifolio): igual que el almendro",
+        "riego": "goteo", "fw_riego": 0.35, "_fw_riego": "T20, 'Trickle irrigation' 0,3-0,4; DECISION: centro, 0,35"
+      },
+      "citricos": {
+        "Kcb_ini": 0.65, "Kcb_mid": 0.6, "Kcb_end": 0.65,
+        "_kcb_fuente": "T17, 'Citrus, no ground cover, 70% canopy' 0,65 / 0,60 / 0,65 (nota 22), misma fila que el Kc del 05. Sin el aumento de 0,1-0,2 para climas humedos de la nota 22 (Baleares en verano no lo es)",
+        "Kcb_fuera_temporada": null,
+        "fc_mid": 0.7,
+        "_fc": "T17 nota 22: los Kcb de esta fila salen de la ec. 98 con fc = fraccion cubierta por la copa = 0,70 (70 % canopy)",
+        "fc_regla": "perenne: fc_mid constante todo el anio",
+        "riego": "goteo", "fw_riego": 0.35, "_fw_riego": "T20, 'Trickle irrigation' 0,3-0,4; DECISION: centro, 0,35"
+      },
+      "tomate_verano": {
+        "Kcb_ini": 0.15, "Kcb_mid": 1.1, "Kcb_end": 0.7,
+        "_kcb_fuente": "T17, 'Tomato': Kcb_ini en blanco, se toma el del grupo Solanaceas (0,15); Kcb_mid 1,10; Kcb_end 0,60-0,80. DECISION: Kcb_end 0,70, centro del rango e igual al del grupo (misma pauta que el Kc_end 0,80 del 05)",
+        "Kcb_fuera_temporada": null,
+        "fc_regla": "ec. 76: fc = ((Kcb - Kc_min) / (Kc_max - Kc_min))^(1 + 0,5 h) cada dia, con el Kcb del dia, Kc_min 0,15, Kc_max 1,20 y h = 0,6 m. Da fc = 0 en la fase inicial, 0,88 en mitad de temporada y 0,43 al final, dentro de los rangos de T21 (0-0,1; 0,8-1,0; 0,8-0,2)",
+        "h_m": 0.6,
+        "_h": "T12, 'Tomato', altura maxima 0,6 m. DECISION: h constante (la ec. 76 usa la altura media de la planta; con h variable fc apenas cambia)",
+        "riego": "goteo", "fw_riego": 0.35, "_fw_riego": "T20, 'Trickle irrigation' 0,3-0,4; DECISION: centro, 0,35"
+      }
+    }
+  },
   "weekly": "error de las sumas de ET0 de 7 dias (semanas lunes-domingo completas) y mensuales para todas las fuentes de ET0 del 05 y del 03.5, en 2020-2025 (F1) y 2026: RMSE en mm y error relativo (%); descriptivo",
   "statistics": {"paired_ci": "bootstrap de las unidades estacion-anio, 2000 replicas, semilla 20261126", "practical_threshold_pct": 3},
   "hypotheses": {
