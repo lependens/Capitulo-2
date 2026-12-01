@@ -1,6 +1,10 @@
 # Estudio 03.4.2: ¿hay una fuente abierta con la que HGB iguale a Open-Meteo?
 
-Estado: **PLAN, criterios PROPUESTOS** en `config/thresholds_v3_4_2.json` (2026-12-01), pendientes de la aprobación de Josep. Se congelan al fusionar el PR que los crea, antes de descargar nada nuevo o de ajustar ningún modelo.
+Estado: **PLAN, criterios CONGELADOS** en `config/thresholds_v3_4_2.json` (aprobados por Josep el 2026-12-01, antes de descargar nada nuevo o de ajustar ningún modelo).
+
+**Decisiones de Josep (2026-12-01):**
+1. No se exige repetir en el 06: Baleares da la comparativa; una fuente que iguale o supere a la referencia es candidata y la adopción la decide Josep con los resultados (repetir en el 06 es recomendable).
+2. La referencia es **HGB-S0**: Open-Meteo en una estación no vista, con el modelo entrenado con las demás. La **media HGB-S0 + IDW** de la red SIAR del día se compara por fuente como informativa (Q6), porque depende de que SIAR haya publicado.
 
 Fuentes de datos citadas: AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI [10.24381/f9c1f09d](https://doi.org/10.24381/f9c1f09d)); ERA5 y ERA5-Land (Copernicus C3S / ECMWF, CC-BY); Open-Meteo (datos CC BY 4.0).
 
@@ -53,10 +57,11 @@ Por fuente, la versión que se compara (S0 o S0H) se elige por **validación int
 | **Q2** | ¿Se mantiene en 2026? | Q1 sin que sea significativamente peor |
 | Q3 | ¿Aportan las HR horarias? (informativa) | HGB-S0H frente a HGB-S0 por fuente |
 | Q4 | ¿La ventaja de Open-Meteo es el modelo IFS? (diagnóstico) | HGB-S0(OM_ERA5) peor que HGB-S0(OM_BM) en más de 0,05 con IC95 > 0 |
+| Q6 | ¿Y la media con la red SIAR del día? (informativa) | 0,5·HGB-S0(fuente) + 0,5·IDW frente a la misma media con Open-Meteo |
 | Q5 | ¿Está validado nuestro procesado? | HGB-S0(ERA5L_CDS) frente a HGB-S0(OM_ERA5): \|Δ\| ≤ 0,05; si no, las fuentes del CDS no pueden decidir |
 
 **Regla:**
-1. **Alguna fuente abierta cumple Q1 y Q2** (y Q5 no la invalida): pasa a **candidata**. Si hay varias, la de menor RMSE (si difieren menos de 0,01, la de menor latencia, y después la de malla más fina). **La adopción definitiva exige repetirla en el 06 (Andalucía y Extremadura) sin reajustar**, porque los datos de Baleares ya se han mirado muchas veces. Mientras, el servicio sigue sobre Open-Meteo.
+1. **Alguna fuente abierta cumple Q1 y Q2** (y Q5 no la invalida): pasa a **candidata**. Si hay varias, la de menor RMSE (si difieren menos de 0,01, la de menor latencia, y después la de malla más fina). **La adopción la decide Josep con los resultados**; repetirla en el 06 sin reajustar es recomendable (los datos de Baleares ya se han mirado muchas veces), pero no obligatorio.
 2. **Ninguna cumple y Q4 dice que la ventaja es el IFS:** con reanálisis abiertos no se iguala a Open-Meteo. Se informa del coste en mm/día de la mejor fuente abierta y se propone estudiar el IFS histórico y el Open-Meteo autoalojado.
 3. **Ninguna cumple y Q4 no ve ventaja del IFS:** la causa es el procesado o la malla, no el modelo; se para y se propone.
 4. Q3 no cambia ninguna decisión.
@@ -70,7 +75,7 @@ Por fuente, la versión que se compara (S0 o S0H) se elige por **validación int
 
 ## Salvedades
 
-- **Post hoc:** 2020–2025 y 2026 ya se han visto en el 03.2, 03.4 y 03.4.1. Conjuntos y regla se fijan antes de calcular; por eso una candidata se confirma en el 06.
+- **Post hoc:** 2020–2025 y 2026 ya se han visto en el 03.2, 03.4 y 03.4.1. Conjuntos y regla se fijan antes de calcular; por eso conviene confirmar una candidata en el 06.
 - Que `best_match` sea IFS desde 2017 sale de la documentación de Open-Meteo y no está verificado. Si es falso, Q4 se reinterpreta **antes** de calcular.
 - Si es cierto, el HGB de referencia se entrenó con una mezcla de fuentes (ERA5 hasta 2016, IFS después) y se prueba solo con IFS. Las fuentes abiertas son homogéneas en todo el periodo.
 - Expectativa, no resultado: ERA5 a 0,25° debería ser peor que ERA5-Land a 0,1° en islas pequeñas. Y el viento de ERA5 en Baleares fue el origen del sesgo de AgERA5 (2,58 frente a 1,25 m/s a 2 m), así que puede heredarlo.
