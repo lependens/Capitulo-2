@@ -67,6 +67,7 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 | 0. AgERA5 | En marcha: workflow diario `estudio06-agera5` (`tools/fetch_agera5.py` del 03.4 con un envoltorio paralelo en `descarga.py`, celda de 0,1° más cercana, 2004-01-01..2026-10-31, 4 peticiones en paralelo) | release `datos-06`; `data/raw_ag/manifest.csv` |
 | 2. Referencia | Código listo (`referencia.py`, reutiliza `tools/build_reference_from_raw.py`). **Control de Baleares superado:** 19.272 filas de 2020–2025 iguales, diferencia máxima 3·10⁻⁸ mm/día, metadatos del catálogo iguales a los de Capitulo-1 | `results/control_baleares.json` |
 | 3. Lista | Código listo (`lista.py`); espera a los crudos SIAR de estas regiones en `datos_siar_v3` | — |
+| 5. Cálculo | Código listo y validado con Baleares (ver abajo) | `run.py`, `kaggle_session.sh` |
 | 4. Terreno | Hecho para las 130: Copernicus DEM GLO-30 (25 tiles con SHA256) y costa de Natural Earth | `terreno.py`, `data/terreno.csv`, `data/terreno.manifest.json` |
 
 **Licencia del DEM:** *Licence for the use of the Copernicus WorldDEM-30*: gratuita, mundial, permite uso comercial; obliga a atribuir («produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved») y a incluir la exención de responsabilidad de los organismos de Copernicus. La costa de Natural Earth es de dominio público.
@@ -74,6 +75,28 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 **Decisiones de método del terreno (antes de ver la PM):** altitud relativa = altitud del catálogo − media del DEM en la caja de 0,1° × 0,1° centrada en la estación (Open-Meteo no devuelve su celda porque se le pasa la altitud); pendiente y orientación por Horn 3 × 3 en el píxel de la estación (orientación 0/0 si la pendiente < 0,5°); TPI = DEM en la estación − media del DEM en el círculo de 1, 5 y 20 km.
 
 **Siguiente paso de Josep:** cuando SIAR Sync tenga las estaciones de Andalucía y Extremadura en `datos_siar_v3` de Capitulo-1 (en GitHub), avisar: `referencia.py calcular` se ejecuta en el chat (salida fuera del repo) y solo se publican los recuentos de días válidos, el QA y la lista.
+
+## Fase 5: código del cálculo (2026-12-01, antes de ver ninguna PM)
+
+`run.py` (`select`, `fit`, `report`) importa sin copiar `loso_common` y `loso_models` (03.2), `network.py` (03.1.2), los conjuntos de variables del 03.2 y el 03.4 y el `paired_ci` del 03.4. Sesión de Kaggle: `kaggle_session.sh`.
+
+**Decisiones de implementación** (el JSON no las fija; se fijan aquí antes de calcular):
+
+| | Decisión |
+|---|---|
+| D1 | 5 grupos espaciales: KMeans(5, `n_init`=10, semilla 20261201) sobre las coordenadas de las incluidas |
+| D2 | Selección de HGB en la rejilla del 03.2 por la media simple del RMSE por estación retenida; empate, orden de la rejilla. Hiperparámetros fijos después en **todos** los ajustes |
+| D3 | Cortes de `media_wd`: HGB-S0 fuera de muestra por los 5 grupos; IDW y d1 con la red de r = 0; misma métrica |
+| D4 | Cohorte r = 0: PM válida, entradas SIAR de V2 finitas (para S2), S0, S0_AG y terreno finitos, red no vacía y todas las predicciones presentes. Cohorte de radio: las filas de las 40 con red no vacía a r = 100 km (las mismas en todos los r) |
+| D5 | En los pliegues de radio solo se ajusta HGB-S0 (H6.2 y H6.3 no necesitan más) |
+| D6 | `S0_IDW_sin_d1`: S0 + IDW del día (red de entrenamiento sin la propia estación) |
+| D7 | «Para r ≥ 50 km» (H6.2, H6.3) = se cumple en 50, 75 **y** 100 km |
+
+**Validación con Baleares** (`validacion_baleares.py`, `results/validacion_baleares.json`): el mismo `run.py` sobre las 9 estaciones de Baleares reproduce lo conocido en la misma cohorte (19.251 filas): HGB-S0 0,428 (03.2: 0,433, aquí con hiperparámetros fijos), IDW 0,435 (0,434), media 0,376 (0,377), AgERA5 crudo 0,711 (0,711) y HGB-S0_AG − HGB-S0 +0,085 (03.4: +0,083).
+
+**Coste:** unas 820 celdas (6 modelos × estaciones incluidas en r = 0 y 160 de radio). El ajuste de HGB con ~650.000 filas tarda unos 7 s; se espera una sesión de Kaggle de 2–4 h (4 procesos de 1 hilo).
+
+**Nota sobre H6.5:** el 03.4 ya ha concluido en Baleares que AgERA5 empeora el modelo (+0,083). H6.5 se calcula igual, porque está en los criterios congelados; si sale lo mismo, Open-Meteo sigue siendo solo de investigación.
 
 ## Riesgos
 

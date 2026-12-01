@@ -72,3 +72,23 @@ jobs:
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 15
           done
+      - name: Tabla procesada de AgERA5 (sin PM) cuando la descarga esta completa
+        if: always()
+        run: |
+          [ "$(python $D/descarga.py pendientes --fuente ag)" = "0" ] || exit 0
+          [ -f "$D/data/agera5.csv.gz" ] && exit 0
+          mkdir -p _tars "$D/data/raw_ag"
+          gh release download datos-06 --pattern "agera5_*.tar" --dir _tars --skip-existing || true
+          python $D/descarga.py comprobar --dir _tars --prefijo agera5_
+          for t in _tars/agera5_*.tar; do tar -xf "$t" -C "$D/data/raw_ag"; done
+          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_ag"
+          python tools/fetch_agera5.py build --raw-dir "$D/data/raw_ag" --out "$D/data/agera5.csv"
+          gzip -n -9 -f "$D/data/agera5.csv"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/data/agera5.csv.gz"
+          git commit -m "data: estudio 06 tabla procesada de AgERA5" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 15
+          done

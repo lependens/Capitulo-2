@@ -1,0 +1,87 @@
+{
+  "descripcion": "run.py del estudio 06 aplicado a Baleares (9 estaciones, LOSO r = 0, TEST 2020-2025)",
+  "n_cohorte": 19251,
+  "esperado_03_2_03_3": {
+    "HGB_S0": 0.433,
+    "IDW": 0.434,
+    "media": 0.377
+  },
+  "rmse": {
+    "OM_crudo": 0.7516,
+    "AG_crudo": 0.7113,
+    "OM_AHC": 0.4828,
+    "PM_vecina": 0.4839,
+    "IDW": 0.4345,
+    "HGB_S0": 0.4275,
+    "HGB_S0_AG": 0.5126,
+    "media": 0.3756,
+    "media_wd": 0.3728,
+    "HGB_S2": 0.3937,
+    "media_S2": 0.3566,
+    "S0_IDW_sin_d1": 0.3933
+  },
+  "diferencia_con_esperado": {
+    "HGB_S0": -0.0055,
+    "IDW": 0.0005,
+    "media": -0.0014
+  },
+  "H6_1_en_Baleares": true,
+  "media_vs_HGB_S0": {
+    "a": "media",
+    "b": "HGB_S0",
+    "n": 19251,
+    "delta": -0.051884797411660466,
+    "ci95": [
+      -0.06638921077409045,
+      -0.03754331875657013
+    ],
+    "ci90": [
+      -0.06403185711115536,
+      -0.03964510597385667
+    ],
+    "mejor": true,
+    "peor": false,
+    "tost_equivalente": false
+  },
+  "H6_5_en_Baleares": {
+    "HGB_S0_AG_vs_HGB_S0": {
+      "a": "HGB_S0_AG",
+      "b": "HGB_S0",
+      "n": 19251,
+      "delta": 0.08514816283032728,
+      "ci95": [
+        0.06684171450702561,
+        0.10433144732148235
+      ],
+      "ci90": [
+        0.06955788998871745,
+        0.10124173571839731
+      ],
+      "mejor": false,
+      "peor": true,
+      "tost_equivalente": false
+    },
+    "cumple": false
+  },
+  "seleccion": {
+    "hgb_params": {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 15
+    },
+    "media_wd": {
+      "d0_km": 25,
+      "dmax_km": 150
+    },
+    "grupos": {
+      "IB01": 0,
+      "IB02": 1,
+      "IB03": 4,
+      "IB04": 3,
+      "IB05": 4,
+      "IB06": 1,
+      "IB08": 2,
+      "IB10": 3,
+      "IB11": 0
+    }
+  }
+}
