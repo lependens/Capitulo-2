@@ -83,6 +83,25 @@ class LecturaTests(unittest.TestCase):
         self.assertEqual(fa._match_variable("Vapour-Pressure-Mean"), "vapour_pressure_24_hour_mean")
         self.assertIsNone(fa._match_variable("precipitation_duration_fraction"))
 
+    def test_csv_real_del_cds(self):
+        # cabecera y dos filas tal como las devuelve el CDS (2026-12-01, punto 36.7872, -2.7042)
+        body = (b"valid_time,Wind_Speed_10m_Mean_24h,Temperature_Air_2m_Max_24h,Temperature_Air_2m_Min_24h,"
+                b"Precipitation_Flux,ReferenceET_PenmanMonteith_FAO56,Solar_Radiation_Flux,Vapour_Pressure_Mean_24h,"
+                b"latitude,longitude\n"
+                b"2004-01-01,1.7594107,288.7338,282.67184,0.0,1.2602475,1.0603258e+07,9.513488,"
+                b"36.800000000003024,-2.7000000000100783\n"
+                b"2004-01-03,1.6830616,286.29086,279.80252,3.94,1.2199458,8.889163e+06,7.8472853,"
+                b"36.800000000003024,-2.7000000000100783\n")
+        rows, grid = fa.parse_response(body)
+        v = rows["2004-01-01"]
+        self.assertEqual(set(v), set(fa.OUT_COLS))
+        self.assertAlmostEqual(v["et0_ag_mm"], 1.2602475)
+        self.assertAlmostEqual(v["tmax_ag_c"], 15.5838, places=4)
+        self.assertAlmostEqual(v["rs_ag_mj_m2"], 10.603258)
+        self.assertAlmostEqual(v["vp_ag_hpa"], 9.513488)
+        self.assertAlmostEqual(rows["2004-01-03"]["precip_ag_mm"], 3.94)
+        self.assertAlmostEqual(grid["grid_lat"], 36.8)
+
     def test_columna_desconocida_falla(self):
         with self.assertRaises(ValueError):
             fa.parse_response(b"time,foo\n2004-01-01,1\n")
