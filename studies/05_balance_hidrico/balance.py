@@ -152,6 +152,100 @@ def annual(days, out, active):
     return res
 
 
+# ---------------------------------------------------------------------------- Kc dual (estudio 05.1)
+# FAO-56 cap. 7 con los parametros de config/thresholds_v5_1.json -> kc_dual_tabla (aprobada en el PR #46).
+# No cambia nada del modo simple: water_balance y kc_series siguen igual.
+
+def dual_crop(crop, dual):
+    """Cultivo del 05 con los Kc sustituidos por los Kcb de la tabla dual (mismas fases, inicio y reglas)."""
+    c = dict(crop)
+    c["Kc_ini"], c["Kc_mid"], c["Kc_end"] = dual["Kcb_ini"], dual["Kcb_mid"], dual["Kcb_end"]
+    if crop.get("Kc_fuera_temporada") is not None:
+        c["Kc_fuera_temporada"] = dual["Kcb_fuera_temporada"]
+    return c
+
+
+def kcb_fc_series(crop, dual, days, kc_min=0.15, kc_max=1.2):
+    """(kcb, fc, activo, inicio) por dia. fc segun la regla de la tabla dual:
+    - cesped: fc constante; perennes: fc_mid todo el anio;
+    - caducifolios (fc_mid y Kcb_fuera_temporada): 0 fuera de temporada, lineal de 0 a fc_mid hasta el final del
+      desarrollo y fc_mid en mitad y final de temporada;
+    - tomate (h_m): ec. 76 con el Kcb del dia."""
+    kcb, act, ini = kc_series(dual_crop(crop, dual), days)
+    n = len(days)
+    if "fc" in dual:
+        return kcb, [dual["fc"]] * n, act, ini
+    if "h_m" in dual:
+        e = 1 + 0.5 * dual["h_m"]
+        fc = [min(max((k - kc_min) / (kc_max - kc_min), 0.0), 1.0) ** e if a else 0.0 for k, a in zip(kcb, act)]
+        return kcb, fc, act, ini
+    fmid = dual["fc_mid"]
+    if "caducifolio" not in dual.get("fc_regla", ""):  # perenne de hoja persistente (olivo, citricos)
+        return kcb, [fmid] * n, act, ini
+    mm, dd = (int(x) for x in crop["inicio"].split("-"))
+    li, ld, lm, ll = crop["fases_dias"]
+    fc = []
+    for d in days:
+        k = (d - date(d.year, mm, dd)).days + 1
+        fc.append(fmid * min(k / (li + ld), 1.0) if 1 <= k <= li + ld + lm + ll else 0.0)
+    return kcb, fc, act, ini
+
+
+def water_balance_dual(et0, rain, kcb, fc, active, start, taw, raw, tew, rew, kc_max, fw_irr, drip,
+                       wet_mm=3.5, dr0=0.0, de0=0.0):
+    """Balance diario con Kc dual (FAO-56 ec. 69-79) y la zona radicular del 05 (ec. 85-88), Ks = 1.
+
+    Por dia: riego I del 05 (Dr previo >= RAW); fw: riego -> fw_irr, lluvia > wet_mm -> 1, los dos -> media ponderada
+    por laminas, nada -> el de ayer; few = min(1 - fc, fw (1 - 2/3 fc) si el ultimo evento fue riego por goteo, si no fw),
+    con few >= 0,01; Kr con De del dia anterior (ec. 74); Ke = min(Kr (Kc_max - Kcb), few Kc_max) (ec. 71);
+    De = De_prev - P - I/fw_irr + E/few, DPe = exceso, 0 <= De <= TEW (ec. 77-79, Tew = 0, sin escorrentia).
+    Devuelve I, DP (zona radicular), Dr, ETc, Ke, E, De, DPe por dia (0 o el estado en dias inactivos)."""
+    n = len(et0)
+    out = {k: [0.0] * n for k in ("I", "DP", "Dr", "ETc", "Ke", "E", "De", "DPe")}
+    dr, de, fw, last_drip = dr0, de0, 1.0, False
+    for i in range(n):
+        if not active[i]:
+            out["Dr"][i], out["De"][i] = dr, de
+            continue
+        if start[i]:  # trasplante con riego de plantacion: perfil y capa a capacidad de campo
+            dr, de = 0.0, 0.0
+            fw, last_drip = fw_irr, drip
+        e0 = max(et0[i], 0.0)
+        p = rain[i]
+        irr = dr if dr >= raw and dr > 0 else 0.0
+        wet = p > wet_mm
+        if irr > 0 and wet:
+            fw, last_drip = (p * 1.0 + irr * fw_irr) / (p + irr), False
+        elif irr > 0:
+            fw, last_drip = fw_irr, drip
+        elif wet:
+            fw, last_drip = 1.0, False
+        f = fc[i]
+        few = min(1.0 - f, fw * (1.0 - 2.0 / 3.0 * f) if last_drip else fw)
+        few = max(few, 0.01)
+        kr = 1.0 if de <= rew else max((tew - de) / (tew - rew), 0.0)
+        ke = max(min(kr * (kc_max - kcb[i]), few * kc_max), 0.0)
+        ev = ke * e0
+        etc = (kcb[i] + ke) * e0
+        # capa evaporable (ec. 77-79)
+        y = de - p - (irr / fw_irr if irr > 0 else 0.0) + ev / few
+        dpe = 0.0
+        if y < 0:
+            dpe, y = -y, 0.0
+        de = min(y, tew)
+        # zona radicular (igual que el 05)
+        x = dr - p - irr + etc
+        if x < 0:
+            out["DP"][i] = -x
+            x = 0.0
+        if x > taw:
+            x = taw
+        dr = x
+        out["I"][i], out["Dr"][i], out["ETc"][i] = irr, dr, etc
+        out["Ke"][i], out["E"][i], out["De"][i], out["DPe"][i] = ke, ev, de, dpe
+    return out
+
+
 # ------------------------------------------------------------------------------------ montaje (pandas)
 def _haversine(a, b):
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
