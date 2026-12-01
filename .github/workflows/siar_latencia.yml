@@ -8,9 +8,9 @@ name: siar-latencia
 # Sin los secrets SIAR_NIF y SIAR_PASSWORD no consulta ni escribe nada.
 # Se apaga cuando haya 28 dias validos (ver el diseno).
 
+# 01-12-2026: la captura programada pasa al cron del servidor (tools/siar_latency_server.py);
+# el cron de Actions se saltaba casi todas las ejecuciones. Aqui queda solo la ejecucion manual.
 on:
-  schedule:
-    - cron: "41 * * * *"
   workflow_dispatch:
 
 permissions:

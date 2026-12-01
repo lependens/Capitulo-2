@@ -71,7 +71,7 @@ El cron de GitHub Actions no es fiable: el 01-12-2026 hubo una sola ejecución p
 - **Cliente SIAR.** El `siar_worker.py` de SIAR Sync V3, que es byte a byte el del commit fijado de Capitulo-1. Se comprueba el md5 en cada ejecución y, si no coincide, no se consulta.
 - **Subida de datos.** `git push` por SSH con una **deploy key** propia de Capitulo-2 con permiso de escritura, no un token: solo sirve para ese repo y la clave privada no sale del servidor. El lanzador hace `pull --rebase` antes y después de capturar.
 - **Cuota.** Sigue la prioridad a la sonda y el margen de 1.000 registros diarios que Josep dejó en SIAR Sync ese día. El barrido sigue en la madrugada.
-- **Workflow de GitHub.** Se deja solo con `workflow_dispatch` (manual) cuando el servidor haya hecho su primera captura correcta, para que dos ejecuciones a la vez no choquen al subir los CSV.
+- **Workflow de GitHub.** Solo con `workflow_dispatch` (manual) desde el 01-12-2026, tras la primera subida correcta del servidor (22:53, `cuota_reservada` porque ese día SIAR Sync ya había agotado la cuota), para que dos ejecuciones a la vez no choquen al subir los CSV.
 
 Puesta en marcha en el servidor (la hace Josep). La parte pública de la clave (`.pub`) va a GitHub, en Capitulo-2 > Settings > Deploy keys, con «Allow write access»:
 
