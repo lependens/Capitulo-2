@@ -183,3 +183,46 @@ class Agera5Test(unittest.TestCase):
             self.assertNotIn("key", rows[0]["url"].lower())
             ag.fetch([st], Path(td), retrieve=lambda r: 1 / 0)  # ya descargado: no llama
         self.assertEqual(ag.summarize(body)["ficheros"][0]["lineas"], 2)
+
+
+spec4 = importlib.util.spec_from_file_location("referencia06", ROOT / "studies/06_andalucia_extremadura/referencia.py")
+ref06 = importlib.util.module_from_spec(spec4)
+spec4.loader.exec_module(ref06)
+
+
+class ReferenciaTest(unittest.TestCase):
+    def test_qa_automatico(self):
+        import csv as _csv
+        cols = ["Fecha", "TempMax", "Estacion"]
+        with tempfile.TemporaryDirectory() as td:
+            raw = Path(td) / "raw"
+            raw.mkdir()
+            for code, rows in {"AL01": [["2010-01-01", "1", "AL01"], ["2010-01-02", "2", "AL01"]],
+                               "SE01": [["2010-01-01", "1", "SE01"], ["2010-01-01", "1", "SE01"]]}.items():
+                with open(raw / f"{code}_datos_completos.csv", "w", newline="") as f:
+                    w = _csv.writer(f)
+                    w.writerow(cols)
+                    w.writerows(rows)
+            qa = ref06.qa_automatico(td, "raw", ["AL01", "SE01", "CO01"], cols)
+        self.assertEqual(qa["AL01"]["status"], "PASS")
+        self.assertEqual(qa["SE01"]["status"], "FAIL")       # fecha duplicada
+        self.assertEqual(qa["CO01"]["status"], "AUSENTE")
+
+    def test_valid_counts_without_values(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "r.csv"
+            p.write_text("station_code,date,ET0_PM_FAO56_V1,quality_status\nAL01,2010-01-01,1.0,PASS\n"
+                         "AL01,2010-01-02,,PASS\nAL01,2010-01-03,-0.1,PASS\nAL01,2011-01-01,2.0,PASS\n")
+            c = ref06.valid_counts(p)
+        self.assertEqual(list(c.columns), ["station_code", "year", "dias_pm_validos"])
+        self.assertEqual(c.dias_pm_validos.tolist(), [1, 1])
+
+    def test_catalog_metadata_matches_baleares(self):
+        m = ref06.catalog_metadata(["IB01", "IB02"])
+        self.assertAlmostEqual(m["IB01"]["latitude_deg"], 39.01, places=4)
+        self.assertEqual(m["IB02"]["altitude_m"], 78.0)
+        self.assertEqual(m["IB01"]["wind_height_m"], 2.0)
+
+    def test_calcular_refuses_output_inside_repo(self):
+        with self.assertRaises(SystemExit):
+            ref06.cmd_calcular("/nonexistent", "x", ROOT / "studies")

@@ -84,10 +84,11 @@ def station_status(c1):
         sha256(p)
 
 
-def raw_rows(c1, raw_subdir, start, end, columns, status):
-    """Filas crudas del periodo con las conversiones de datasets.build_dataset y sus comprobaciones estructurales."""
+def raw_rows(c1, raw_subdir, start, end, columns, status, stations=None):
+    """Filas crudas del periodo con las conversiones de datasets.build_dataset y sus comprobaciones estructurales.
+    stations: lista de codigos (por defecto las 9 de Baleares; el estudio 06 pasa las suyas)."""
     rows, hashes, problems = [], {}, []
-    for s in STATIONS:
+    for s in (stations or STATIONS):
         p = Path(c1) / raw_subdir / f"{s}_datos_completos.csv"
         h = sha256(p)
         hashes[p.name] = h
