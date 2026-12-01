@@ -276,3 +276,32 @@ class TerrenoTest(unittest.TestCase):
         self.assertGreater(d2["tpi_20km"], d2["tpi_5km"])
         self.assertGreater(d2["tpi_1km"], 0)
         self.assertAlmostEqual(d2["tpi_5km"], 20 * 5 * 2 / 3, delta=2)   # media de un cono en un disco: 2r/3
+
+
+spec6 = importlib.util.spec_from_file_location("lista06", ROOT / "studies/06_andalucia_extremadura/lista.py")
+lis = importlib.util.module_from_spec(spec6)
+spec6.loader.exec_module(lis)
+
+
+class ListaTest(unittest.TestCase):
+    def counts(self, code, dev_years, test_years, days=300):
+        return ([{"station_code": code, "year": str(y), "dias_pm_validos": str(days)} for y in range(2004, 2004 + dev_years)]
+                + [{"station_code": code, "year": str(y), "dias_pm_validos": str(days)} for y in range(2020, 2020 + test_years)])
+
+    def test_inclusion_rule(self):
+        cat_ = [{"station_code": c, "region": "Andalucia"} for c in ("A1", "A2", "A3", "A4", "A5")]
+        counts = (self.counts("A1", 8, 3) + self.counts("A2", 7, 6) + self.counts("A3", 16, 2)
+                  + self.counts("A4", 8, 3, days=299) + self.counts("A5", 8, 3))
+        qa = [{"station_code": c, "qa_status": "PASS"} for c in ("A1", "A2", "A3", "A4")] + \
+             [{"station_code": "A5", "qa_status": "FAIL"}]
+        self.assertEqual([r["station_code"] for r in lis.include(cat_, counts, qa)], ["A1"])
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "sin numpy")
+    def test_subset_is_stratified_and_reproducible(self):
+        inc = ([{"station_code": f"SE{i:02d}", "region": "Andalucia"} for i in range(75)]
+               + [{"station_code": f"BA{i:02d}", "region": "Extremadura"} for i in range(25)])
+        a, alloc = lis.radius_subset(inc)
+        b, _ = lis.radius_subset(list(reversed(inc)))
+        self.assertEqual(alloc, {"Andalucia": 30, "Extremadura": 10})
+        self.assertEqual(a, b)                       # no depende del orden de entrada
+        self.assertEqual(len({r["station_code"] for r in a}), 40)
