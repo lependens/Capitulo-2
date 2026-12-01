@@ -1,0 +1,48 @@
+{
+  "_comment": "Criterios del estudio 03.4.1: AgERA5 frente a Open-Meteo con los MISMOS inputs (paridad). Nace del 03.4, cuyo S0_AG tenia 6 variables frente a 9 del S0 de Open-Meteo (sin humedad relativa y sin viento maximo). Se congelan al fusionar el PR que los crea, con la aprobacion de Josep y antes de descargar las variables nuevas de AgERA5 o de ajustar ningun modelo.",
+  "version": "3.4.1",
+  "status": "PROPUESTO (pendiente de aprobacion de Josep)",
+  "reference": "PM_FAO56_V1 (data/reference, 2004-2025 y 2026)",
+  "source": {
+    "dataset": "sis-agrometeorological-indicators-timeseries (AgERA5 v2.0), CDS de Copernicus, licencia CC-BY 4.0, DOI 10.24381/f9c1f09d",
+    "points": "las 9 estaciones de config/stations.csv",
+    "period": ["2004-01-01", "2026-10-31"],
+    "new_variables": ["derived_2m_relative_humidity_24_hour_maximum", "derived_2m_relative_humidity_24_hour_minimum", "2m_temperature_24_hour_mean", "2m_dewpoint_temperature_24_hour_mean", "vapour_pressure_deficit_at_maximum_temperature"],
+    "raw": "producto nuevo agera5_hr en data/raw/agera5_hr/ (el crudo del 03.4 no se toca), con manifiesto y SHA256"
+  },
+  "parity": {
+    "rule": "cada variable diaria de Open-Meteo del S0 del 03.2 tiene su equivalente de AgERA5 con el mismo papel; la que no tiene equivalente sale de los dos lados",
+    "pairs": {
+      "ET0 FAO-56": ["et0_om_mm", "reference_evapotranspiration"],
+      "Tmax": ["tmax_c", "2m_temperature_24_hour_maximum"],
+      "Tmin": ["tmin_c", "2m_temperature_24_hour_minimum"],
+      "radiacion solar diaria": ["shortwave_sum_mj_m2", "solar_radiation_flux"],
+      "viento medio 10 m": ["wind10_mean_ms", "10m_wind_speed_24_hour_mean"],
+      "HR maxima": ["rh_max_pct", "derived_2m_relative_humidity_24_hour_maximum"],
+      "HR minima": ["rh_min_pct", "derived_2m_relative_humidity_24_hour_minimum"],
+      "HR media": ["rh_mean_pct", "100 x vapour_pressure_24_hour_mean / e0(2m_temperature_24_hour_mean) (FAO-56 ec. 11; AgERA5 no publica HR media de 24 h)"]
+    },
+    "excluded": {"viento maximo 10 m (wind10_max_ms)": "AgERA5 no lo publica; sale tambien del lado de Open-Meteo"}
+  },
+  "features": {
+    "S0P_OM": "las 8 variables de Open-Meteo de parity.pairs + sin/cos del dia del anio + Ra + altitud",
+    "S0P_AG": "las 8 variables de AgERA5 de parity.pairs + sin/cos del dia del anio + Ra + altitud",
+    "S2P_OM": "S0P_OM + Tmax, Tmin y HR media del sensor SIAR",
+    "S2P_AG": "S0P_AG + Tmax, Tmin y HR media del sensor SIAR",
+    "S0X_AG_informativo": "S0P_AG + presion de vapor media + punto de rocio medio + deficit de presion de vapor a Tmax (todo lo relevante de AgERA5); solo informativo, no decide"
+  },
+  "protocol": "identico al 03.2 y al 03.4: DESARROLLO 2004-2019, TEST 2020-2025, cohorte comun (19.251 filas), F1 y F2 (folds.json del 03.2), HGB primario con la rejilla y la validacion interna del 03.2, Ridge secundario; el mismo ajuste de DESARROLLO predice 2020-2025 y 2026 (sin reentrenar), filas de 2026 = cohorte del 03.5. HGB-S0 (9 variables) se toma de las celdas del 03.2/03.5 sin reajustar",
+  "statistics": {"paired_ci": "bootstrap de bloques estacion-anio (2020-2025) y estacion-mes (2026), 2000 replicas, semilla 20261126", "practical_threshold_mm_dia": 0.05, "equivalence": "TOST IC90 +-0,05"},
+  "hypotheses": {
+    "P1_paridad": "F1 2020-2025: HGB-S0P_AG frente a HGB-S0P_OM: equivalentes por TOST o HGB-S0P_AG mejor (IC95 < 0)",
+    "P2_operativa": "F1 2020-2025: HGB-S0P_AG frente a HGB-S0 (Open-Meteo, 9 variables, el modelo de referencia del 03.2): equivalentes por TOST o HGB-S0P_AG mejor (IC95 < 0)",
+    "P3_confirmacion_2026": "2026: P2 repetida con los modelos de DESARROLLO; la contradice si HGB-S0P_AG es significativamente peor (extremo inferior del IC95 > 0)",
+    "informativo": "P1 en 2026; coste de quitar el viento maximo (HGB-S0P_OM frente a HGB-S0); S2P_AG frente a S2P_OM y frente a HGB-S2; S0X_AG; F2; Ridge; AgERA5 crudo de HR frente al sensor"
+  },
+  "interpretation_rule": "1) Si P2 se cumple y P3 no la contradice: AgERA5 pasa a ser la fuente del servicio y del estudio 06, con atribucion a Copernicus (sustituye la conclusion del 03.4). 2) Si P1 se cumple pero P2 no: las dos fuentes son equivalentes con los mismos inputs y la ventaja de Open-Meteo es el viento maximo, que AgERA5 no tiene; AgERA5 no se adopta y se documenta el coste en mm/dia de pasar a una fuente con licencia. 3) Si P1 no se cumple: AgERA5 es peor incluso en igualdad de inputs y la conclusion del 03.4 se mantiene. S0X_AG no cambia ninguna de estas decisiones.",
+  "caveats": [
+    "Post hoc respecto al 03.4: TEST 2020-2025 y 2026 ya se vieron con S0_AG. Para no buscar variantes hasta que salga, los conjuntos se fijan aqui por la regla de paridad y no se prueba ninguno mas.",
+    "La HR media de AgERA5 se deriva de la presion de vapor y la temperatura media; la de Open-Meteo es la media de 24 valores horarios. No son identicas.",
+    "Referencia calculada."
+  ]
+}
