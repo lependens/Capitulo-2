@@ -1,0 +1,104 @@
+{
+  "_comment": "Criterios del estudio 03.4.2: buscar una fuente de datos ABIERTA (uso comercial permitido) con la que HGB iguale al HGB-S0 de Open-Meteo, con los inputs que ofrezca cada fuente. Nace del 03.4 y el 03.4.1 (AgERA5 queda a +0,083 y +0,086) y de la revision de fuentes del 2026-12-01. PROPUESTOS: se congelan al fusionar el PR con la aprobacion de Josep, antes de descargar nada nuevo o de ajustar ningun modelo.",
+  "version": "3.4.2",
+  "status": "PROPUESTO (pendiente de aprobacion de Josep)",
+  "reference": "PM_FAO56_V1 (data/reference, 2004-2025 y 2026)",
+  "objective": "Encontrar una fuente con licencia que permita uso comercial y con la que HGB sea equivalente (+-0,05 mm/dia) al HGB-S0 actual (Open-Meteo best_match, 9 variables), con los inputs que ofrezca esa fuente (mas, menos o distintos). Las redes neuronales quedan fuera (coste-beneficio, decision de Josep); se revisaran en Andalucia (06).",
+  "findings_before_the_study": {
+    "checked_on": "2026-12-01",
+    "agera5_wind_max": "AgERA5 no publica viento maximo: de sus 27 variables, la unica de viento es la media diaria de 10 m (ficha del CDS). No es una omision nuestra.",
+    "agera5_is_aggregated_era5": "AgERA5 es ERA5 horario agregado al dia local y corregido a topografia de 0,1 grados; probar 'ERA5 agregado' con el AgERA5 ya hecho repite en gran parte lo probado.",
+    "openmeteo_default_model": "Nuestras descargas de Open-Meteo no fijan modelo (best_match). Su documentacion dice que best_match combina IFS HRES (9 km, desde 2017), ERA5 y ERA5-Land. Se deduce, sin verificar todavia, que 2004-2016 es ERA5/ERA5-Land y 2017-2026 IFS; el TEST 2020-2025 y 2026 serian IFS. Las coordenadas de celda que devuelve (p. ej. IB01: 38,9807; 1,4795) no son multiplos de 0,1 ni 0,25 grados, coherente con la malla gaussiana de IFS. Se verifica en la fase 0.",
+    "agera5_rh": "AgERA5 solo publica HR a 5 horas fijas locales (06, 09, 12, 15, 18 h), no horaria.",
+    "open_meteo_licence": "Open-Meteo publica sus datos bajo CC BY 4.0, pero el uso de su API gratuita es no comercial; hay una licencia comercial y la opcion de alojarlo uno mismo (codigo AGPLv3, base de datos en AWS Open Data). Hay que confirmarlo con ellos antes de cobrar.",
+    "ecmwf_licence": "Desde el 1-oct-2025 todo el catalogo de tiempo real de ECMWF (IFS) esta bajo CC-BY 4.0. No consta que su archivo historico de analisis IFS a 9 km tenga el mismo acceso: se comprueba en una propuesta aparte, no en este estudio."
+  },
+  "sources": {
+    "OM_BM": {
+      "name": "Open-Meteo, best_match (la actual, referencia)",
+      "licence": "datos CC BY 4.0; API gratuita solo no comercial",
+      "role": "referencia; sus celdas HGB-S0 y HGB-S2 del 03.2/03.5 no se reajustan",
+      "new_download": "ninguna: la HR horaria ya esta en el crudo (hourly=relative_humidity_2m)"
+    },
+    "OM_ERA5": {
+      "name": "Open-Meteo con el modelo ERA5-Seamless (ERA5-Land donde exista, ERA5 si no)",
+      "licence": "igual que OM_BM",
+      "role": "DIAGNOSTICO (no adoptable): separa 'la ventaja es el modelo IFS' de 'la ventaja es nuestro procesado'. Mismas variables y mismo procesado de Open-Meteo con otro modelo de origen",
+      "download": "mismas variables diarias y horarias que el crudo actual + temperatura y punto de rocio horarios; parametro de modelo por confirmar en la fase 0"
+    },
+    "ERA5L_CDS": {
+      "name": "ERA5-Land horario, serie por punto del CDS (reanalysis-era5-land-timeseries)",
+      "licence": "CC-BY (Copernicus), uso comercial permitido con atribucion",
+      "resolution": "0,1 grados (~9 km), 1950-hoy, actualizacion diaria; latencia no indicada: se mide",
+      "variables": ["2m_temperature", "2m_dewpoint_temperature", "10m_u_component_of_wind", "10m_v_component_of_wind", "surface_solar_radiation_downwards", "total_precipitation"],
+      "note": "no tiene rafaga de viento; el viento maximo diario se define como maximo del viento horario, igual que wind_speed_10m_max de Open-Meteo"
+    },
+    "ERA5_CDS": {
+      "name": "ERA5 horario, serie por punto del CDS (reanalysis-era5-single-levels-timeseries)",
+      "licence": "CC-BY (Copernicus), uso comercial permitido con atribucion",
+      "resolution": "0,25 grados (~25 km), 1940-hoy, ~5 dias tras tiempo real; se redondea al nodo mas cercano",
+      "variables": ["2m_temperature", "2m_dewpoint_temperature", "10m_u_component_of_wind", "10m_v_component_of_wind", "surface_solar_radiation_downwards", "total_precipitation"],
+      "note": "en islas pequenas la celda de 25 km mezcla mar y tierra; se espera que sea la peor de las tres abiertas (expectativa, no resultado)"
+    },
+    "AGERA5": {
+      "name": "AgERA5 v2.0 (CDS, DOI 10.24381/f9c1f09d)",
+      "licence": "CC-BY",
+      "role": "ya probado (03.4 y 03.4.1); aqui solo se le anaden las HR a 06, 09, 12, 15 y 18 h para la version con humedades",
+      "new_download": "5 variables de HR a hora fija local (nombres exactos por confirmar en la fase 0); producto nuevo agera5_rh, el crudo anterior no se toca"
+    }
+  },
+  "not_tested_here": {
+    "ECMWF_IFS_historico": "Es probablemente la fuente de la ventaja de Open-Meteo (si la fase 0 lo confirma). Hay que comprobar licencia y coste de acceso a su archivo historico a 9 km tras la apertura de oct-2025. Se propone como estudio aparte si ninguna fuente abierta pasa.",
+    "Open_Meteo_autoalojado": "Mismos inputs que Open-Meteo sin pagar la API, pero con servidor y almacenamiento propios; no es una fuente nueva sino una forma de servir la actual. Se valora aparte.",
+    "CERRA": "Solo hasta junio de 2021: no cubre el TEST."
+  },
+  "aggregation": {
+    "rule": "ERA5L_CDS y ERA5_CDS se agregan a dia con UN solo codigo (tools/agg_hourly.py), con la convencion de Open-Meteo: dia civil local Europe/Madrid, valores diarios como agregados de los horarios",
+    "daily_variables": {
+      "tmax_c, tmin_c": "maximo y minimo de la temperatura horaria",
+      "wind10_mean_ms": "media del modulo horario sqrt(u^2+v^2)",
+      "wind10_max_ms": "maximo del modulo horario (no rafaga)",
+      "rh_*": "HR horaria = 100 * e0(Td) / e0(T) con e0 de FAO-56 ec. 11; max, min y media de las 24 horas",
+      "shortwave_sum_mj_m2": "suma diaria de la radiacion descendente horaria (acumulados de ERA5 convertidos a la hora correspondiente)",
+      "et0_mm": "ET0 FAO-56 horaria (ec. 53) sumada en el dia, con Rn calculada desde la radiacion descendente (albedo 0,23); no existe en ERA5 y se calcula con nuestro codigo"
+    },
+    "validation_before_use": "Con las descargas de OM_ERA5 (que traen sus propias ET0 y agregados diarios), nuestro codigo debe reproducir sus Tmax, Tmin, viento medio y radiacion con RMSE diario <= 0,1 en sus unidades y su ET0 con RMSE <= 0,10 mm/dia. Si no, se para y se propone antes de ajustar ningun modelo. Tests unitarios con los ejemplos de FAO-56."
+  },
+  "features": {
+    "S0": "variables diarias de la fuente: las 9 del S0 del 03.2 (ET0, Tmax, Tmin, radiacion, viento medio, viento maximo, HR maxima, minima y media) donde la fuente las tiene + sin/cos del dia del anio + Ra + altitud. OM_BM, OM_ERA5, ERA5L_CDS, ERA5_CDS: 9. AGERA5: las 8 del 03.4.1 (sin viento maximo)",
+    "S0H": "S0 + HR a las 06, 09, 12, 15 y 18 h locales (5 columnas). Las mismas 5 horas en todas las fuentes, que son las que tiene AgERA5. En OM y ERA5 salen de la HR horaria",
+    "S2": "S0 + Tmax, Tmin y HR media del sensor SIAR (informativo)",
+    "S2H": "S0H + los tres del sensor (informativo)",
+    "rule": "los conjuntos quedan fijados aqui y no se prueba ninguno mas. Por fuente, la version que se compara con la referencia (S0 o S0H) se elige por la validacion interna agrupada por estacion (solo DESARROLLO), nunca por el TEST"
+  },
+  "protocol": "identico al 03.2, al 03.4 y al 03.4.1: DESARROLLO 2004-2019, TEST 2020-2025, cohorte comun (19.251 filas), F1 y F2 (folds.json del 03.2), HGB primario con la rejilla y la validacion interna del 03.2, Ridge secundario; el mismo ajuste de DESARROLLO predice 2020-2025 y 2026 sin reentrenar, con las filas de 2026 de la cohorte del 03.5. HGB-S0 y HGB-S2 de OM_BM se toman del 03.2/03.5; HGB-S0P_AG y HGB-S2P_AG del 03.4.1",
+  "statistics": {
+    "paired_ci": "bootstrap de bloques estacion-anio (2020-2025) y estacion-mes (2026), 2000 replicas, semilla 20261126",
+    "practical_threshold_mm_dia": 0.05,
+    "equivalence": "TOST IC90 +-0,05",
+    "multiplicity": "cada fuente se juzga contra el margen fijo de +-0,05, no entre ellas; no se corrige por multiplicidad. Entre las que pasan se elige por RMSE (ver interpretation_rule)"
+  },
+  "hypotheses": {
+    "Q1_fuente_abierta": "Para cada fuente abierta s en {ERA5L_CDS, ERA5_CDS, AGERA5}: F1 2020-2025, HGB-S0(s) o HGB-S0H(s) (el elegido por validacion interna) frente a HGB-S0 de OM_BM: equivalentes por TOST (IC90 dentro de +-0,05) o mejor (IC95 < 0)",
+    "Q2_confirmacion_2026": "2026: Q1 repetida con los modelos de DESARROLLO; la contradice si la fuente es significativamente peor (extremo inferior del IC95 > 0)",
+    "Q3_humedades_horarias": "INFORMATIVA, por fuente: HGB-S0H frente a HGB-S0 (aportan algo las HR horarias?)",
+    "Q4_diagnostico_modelo": "INFORMATIVA: HGB-S0(OM_ERA5) frente a HGB-S0(OM_BM). Si es peor en mas de 0,05 con IC95 > 0, la ventaja de Open-Meteo viene del modelo IFS y no del procesado",
+    "Q5_validacion_del_procesado": "INFORMATIVA: HGB-S0(ERA5L_CDS) frente a HGB-S0(OM_ERA5): misma familia ERA5-Land con dos procesados; si |Delta| > 0,05, el procesado propio no esta validado y ERA5L_CDS y ERA5_CDS no pueden decidir",
+    "informative": "S2 y S2H por fuente; Ridge; F2; HR cruda frente al sensor; latencia de publicacion de ERA5L_CDS y ERA5_CDS (como la de AgERA5: 8 dias)"
+  },
+  "interpretation_rule": "1) Si al menos una fuente abierta cumple Q1 y Q2 (y Q5 no la invalida): pasa a CANDIDATA a fuente del servicio. Si hay varias, la de menor RMSE; si difieren menos de 0,01, la de menor latencia y despues la de malla mas fina. Su adopcion definitiva exige repetirla en el 06 (Andalucia y Extremadura) sin reajustar nada, porque los datos de Baleares 2020-2026 ya se han mirado muchas veces; mientras tanto el servicio sigue sobre Open-Meteo. 2) Si ninguna cumple y Q4 dice que la ventaja viene del modelo IFS: la conclusion es que con datos de reanalisis abiertos no se iguala a Open-Meteo; se informa del coste en mm/dia de la mejor fuente abierta y se propone el estudio del IFS historico y del Open-Meteo autoalojado. 3) Si ninguna cumple y Q4 no encuentra ventaja del IFS (OM_ERA5 tambien iguala a OM_BM): la causa es el procesado o la malla y no el modelo; se para y se propone antes de seguir. 4) Q3 no cambia ninguna decision.",
+  "phases": [
+    "0. Verificacion, sin ajustar modelos: (a) volcar la lista exacta de variables y nombres de ERA5-Land y ERA5 timeseries y de las HR a hora fija de AgERA5 (workflow en Actions, el CDS no es accesible desde esta sesion); (b) Open-Meteo: 2 estaciones x 2 anios (uno anterior a 2017 y uno posterior) con best_match y con los modelos explicitos, para ver que modelo hay en cada periodo y confirmar el nombre del parametro. Informe corto a Josep; si algo no coincide con lo previsto, se para y se propone.",
+    "1. Codigo: tools/agg_hourly.py y ampliacion de tools/fetch_agera5.py (producto agera5_rh) con tests; validacion del procesado contra OM_ERA5.",
+    "2. Descarga de las 9 estaciones, 2004-01-01..2026-10-31, con manifiesto y SHA256; el crudo horario fuera de git (release), tablas diarias procesadas y manifiestos en el repo.",
+    "3. Ajuste (HGB y Ridge; fuentes x {S0, S0H, S2, S2H} x F1/F2), informe, interpretation.json y cierre segun docs/COMO_ACTUALIZAR.md."
+  ],
+  "caveats": [
+    "Post hoc: TEST 2020-2025 y 2026 ya se han visto en el 03.2, 03.4 y 03.4.1. Los conjuntos de variables y la regla se fijan aqui antes de calcular y no se prueba ninguno mas; por eso una fuente candidata se confirma en el 06.",
+    "La deduccion de que best_match es IFS desde 2017 sale de la documentacion de Open-Meteo y no esta verificada; la fase 0 la comprueba y, si es falsa, Q4 se reinterpreta antes de calcular nada.",
+    "Un cambio de modelo de origen en 2017 dentro de OM_BM (ERA5/ERA5-Land antes, IFS despues) significa que el HGB de referencia se entreno con una mezcla de fuentes y se prueba solo con IFS. Las fuentes abiertas son homogeneas en todo el periodo.",
+    "Las agregaciones diarias de ERA5L_CDS y ERA5_CDS las hacemos nosotros; el maximo y el minimo de la serie horaria subestiman el extremo real, igual que en Open-Meteo.",
+    "La licencia de uso comercial de cada fuente se cita de sus fichas oficiales; para el servicio hay que confirmarla por escrito antes de cobrar.",
+    "Referencia calculada."
+  ]
+}
