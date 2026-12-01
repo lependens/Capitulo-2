@@ -15,6 +15,8 @@ class Station:
     latitude: float
     longitude: float  # derivada del formato nativo del catalogo; solo para consultar Open-Meteo
     altitude_m: float
+    active_from: str = ""  # fecha de alta (YYYY-MM-DD) si el catalogo la trae; vacio = sin limite
+    active_to: str = ""    # fecha de baja; vacio = activa
 
 
 def load_stations(path: Path = STATIONS_CSV, codes=None):
@@ -30,6 +32,8 @@ def load_stations(path: Path = STATIONS_CSV, codes=None):
                     latitude=float(row["latitude_deg"]),
                     longitude=float(row["longitude_deg_derived"]),
                     altitude_m=float(row["altitude_m"]),
+                    active_from=(row.get("fecha_instalacion") or "")[:10],
+                    active_to=(row.get("fecha_baja") or "")[:10],
                 )
             )
     if codes:
