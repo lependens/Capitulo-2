@@ -50,7 +50,9 @@ def load_cotas(product, path=COTAS):
     """Cota (m) de la celda de cada estacion, del geopotencial de ERA5 o la orografia de ERA5-Land."""
     import json
     d = json.loads(Path(path).read_text(encoding="utf-8"))
-    return {k: v["cota_m"] for k, v in d[COTA_KEY[product]].items()}
+    # como Open-Meteo (comprobado en las 9 estaciones con su `era5` de 2022, data/raw/probe_0342/celdas_om.json):
+    # en celdas de ERA5 con mas mar que tierra (fraccion de tierra < 0,5) usa cota 0; si no, el geopotencial (+-2 m)
+    return {k: (0.0 if v.get("tierra", 1.0) < 0.5 else v["cota_m"]) for k, v in d[COTA_KEY[product]].items()}
 
 
 def altitude_correction(h, z_cell, z_station):

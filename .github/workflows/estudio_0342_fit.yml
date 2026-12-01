@@ -1,0 +1,72 @@
+name: estudio_0342_fit
+
+# Estudio 03.4.2: ajuste de todas las celdas (HGB y Ridge) e informe en Actions, para no tener la sesion de Claude
+# esperando (decision de Josep, 2026-12-01). Mismas versiones fijadas que el 03.2 (check_env.py lo exige).
+# Reanudable: las celdas ya presentes en la rama se saltan. Lanzamiento:
+#   gh api repos/.../dispatches -f event_type=estudio-0342-fit
+on:
+  repository_dispatch:
+    types: [estudio-0342-fit]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  checks: write
+
+concurrency:
+  group: estudio-0342-fit
+  cancel-in-progress: false
+
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Entorno
+        run: |
+          pip install -q -r studies/03_2_loso_openmeteo_ml/requirements.txt
+          python studies/03_2_loso_openmeteo_ml/check_env.py
+          echo "nucleos: $(nproc)"
+      - name: Ajuste
+        id: fit
+        env:
+          PYTHONPATH: src
+        run: |
+          set -o pipefail
+          { python studies/03_4_2_fuentes_abiertas/run.py fit --list
+            timeout 320m python studies/03_4_2_fuentes_abiertas/run.py fit --workers "$(nproc)"
+            python studies/03_4_2_fuentes_abiertas/run.py fit --list; } 2>&1 | tee "$RUNNER_TEMP/fit.log"
+      - name: Informe
+        id: rep
+        if: steps.fit.outcome == 'success'
+        env:
+          PYTHONPATH: src
+        run: python studies/03_4_2_fuentes_abiertas/run.py report 2>&1 | tee -a "$RUNNER_TEMP/fit.log"
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/03_4_2_fuentes_abiertas/results studies/03_4_2_fuentes_abiertas/figures || true
+          if ! git diff --cached --quiet; then git commit -m "Estudio 03.4.2: celdas e informe (Actions)"; fi
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 10)); done
+      - name: Informe por la API de checks
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOMES: "ajuste=${{ steps.fit.outcome }} informe=${{ steps.rep.outcome }}"
+        run: |
+          python - <<'PY'
+          import json, os
+          p = os.path.join(os.environ["RUNNER_TEMP"], "fit.log")
+          t = open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else "(sin log)"
+          body = {"name": "estudio-0342-fit", "head_sha": os.environ["GITHUB_SHA"], "status": "completed",
+                  "conclusion": "neutral", "output": {"title": os.environ["OUTCOMES"], "summary": os.environ["OUTCOMES"],
+                  "text": "```\n" + t[-60000:] + "\n```"}}
+          json.dump(body, open("/tmp/informe.json", "w"))
+          PY
+          gh api repos/${{ github.repository }}/check-runs --input /tmp/informe.json > /dev/null

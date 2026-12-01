@@ -125,6 +125,13 @@ def sources_table():
         x = pd.read_csv(PROC / f"{prod}_d.csv.gz").drop(columns=["grid_lat", "grid_lon", "fetched_at_utc", "n_hours"])
         x = x.rename(columns={c: f"{pre}_{c}" for c in x.columns if c not in ("station_code", "date")})
         t = t.merge(x, on=["station_code", "date"], how="outer", validate="one_to_one")
+    # IB11: su celda de ERA5-Land es mar y no hay celda de tierra a menos de 16 km (celdas_om.json); como hace
+    # Open-Meteo (era5_seamless), se completa con ERA5 (aclaracion C)
+    miss = t["el_tmax_c"].isna() & (t.station_code == "IB11")
+    for c in [c for c in t.columns if c.startswith("el_")]:
+        e5 = "e5_" + c[3:]
+        if e5 in t:
+            t.loc[miss, c] = t.loc[miss, e5]
     ag = r341.agera5()
     rh = pd.read_csv(PROC / "agera5_rh.csv")[["station_code", "date"] + H_COLS["AG"]]
     t = t.merge(ag, on=["station_code", "date"], how="outer", validate="one_to_one")
