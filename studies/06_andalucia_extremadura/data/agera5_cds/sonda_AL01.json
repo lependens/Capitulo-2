@@ -1,0 +1,44 @@
+{
+ "punto": {
+  "peticion": {
+   "variable": [
+    "reference_evapotranspiration",
+    "2m_temperature_24_hour_maximum",
+    "2m_temperature_24_hour_minimum",
+    "vapour_pressure_24_hour_mean",
+    "10m_wind_speed_24_hour_mean",
+    "solar_radiation_flux",
+    "precipitation_flux"
+   ],
+   "area": [
+    36.7872,
+    -2.7042,
+    36.7872,
+    -2.7042
+   ],
+   "data_format": "csv"
+  },
+  "error": "400 Client Error: Bad Request for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/sis-agrometeorological-indicators-timeseries/execution\ninvalid request\nPlease specify a single date range using the format \"yyyy-mm-dd/yyyy-mm-dd\" or [\"yyyy-mm-dd\", \"yyyy-mm-dd\"]."
+ },
+ "celda": {
+  "peticion": {
+   "variable": [
+    "reference_evapotranspiration",
+    "2m_temperature_24_hour_maximum",
+    "2m_temperature_24_hour_minimum",
+    "vapour_pressure_24_hour_mean",
+    "10m_wind_speed_24_hour_mean",
+    "solar_radiation_flux",
+    "precipitation_flux"
+   ],
+   "area": [
+    36.8372,
+    -2.7542,
+    36.7372,
+    -2.6542
+   ],
+   "data_format": "csv"
+  },
+  "error": "400 Client Error: Bad Request for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/sis-agrometeorological-indicators-timeseries/execution\ninvalid request\nPlease specify a single date range using the format \"yyyy-mm-dd/yyyy-mm-dd\" or [\"yyyy-mm-dd\", \"yyyy-mm-dd\"]."
+ }
+}
