@@ -1,0 +1,66 @@
+name: probe_0342
+
+# Fase 0 del estudio 03.4.2: lista de variables del CDS (ERA5-Land, ERA5, AgERA5) y que modelo da Open-Meteo
+# best_match en cada periodo. No ajusta modelos. La clave del CDS sale del secreto CDSAPI_KEY y solo la lee cdsapi.
+# Lanzamiento: gh api repos/.../dispatches -f event_type=probe-0342
+on:
+  repository_dispatch:
+    types: [probe-0342]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  checks: write
+
+concurrency:
+  group: probe-0342
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar cdsapi
+        run: pip install "cdsapi>=0.7.4"
+      - name: Sondeo
+        id: sondeo
+        env:
+          PYTHONPATH: src
+          CDSAPI_URL: https://cds.climate.copernicus.eu/api
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          set -o pipefail
+          python -u tools/probe_0342.py 2>&1 | tee "$RUNNER_TEMP/probe.log"
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/probe_0342 || true
+          if ! git diff --cached --quiet; then git commit -m "data: sondeo fase 0 del 03.4.2 (Copernicus C3S CC-BY; Open-Meteo CC BY 4.0)"; fi
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 10)); done
+      - name: Informe por la API de checks (log saneado)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+          OUTCOME: ${{ steps.sondeo.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          k = os.environ.get("CDSAPI_KEY", "")
+          p = os.path.join(os.environ["RUNNER_TEMP"], "probe.log")
+          t = open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else "(sin log)"
+          if k:
+              t = t.replace(k, "***")
+          body = {"name": "probe-0342-informe", "head_sha": os.environ["GITHUB_SHA"], "status": "completed",
+                  "conclusion": "neutral", "output": {"title": "sondeo=" + os.environ["OUTCOME"],
+                  "summary": "sondeo=" + os.environ["OUTCOME"], "text": "```\n" + t[-60000:] + "\n```"}}
+          json.dump(body, open("/tmp/informe.json", "w"))
+          PY
+          gh api repos/${{ github.repository }}/check-runs --input /tmp/informe.json > /dev/null
