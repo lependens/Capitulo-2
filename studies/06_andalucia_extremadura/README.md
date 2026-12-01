@@ -1,6 +1,6 @@
 # Estudio 06: Andalucía y Extremadura — distancia de cruce, media modelo + red, terreno y fuente con licencia
 
-Estado: **PLAN**, criterios congelados en `config/thresholds_v6.json` al fusionar el PR que los crea (2026-12-01), **antes de que exista en el repo ningún dato de PM de estas regiones**. Prompt de ejecución en `PROMPT_CHAT.md`. **Adenda 1** (`config/thresholds_v6_1.json`, antes de ver ninguna PM): QA de estación automático y estructural (la auditoría forense de Capitulo-1 solo existe para Baleares), prefijos de provincia del catálogo SIAR y prefiltro de descarga por fechas de alta y baja.
+Estado: **PLAN**, criterios congelados en `config/thresholds_v6.json` al fusionar el PR que los crea (2026-12-01), **antes de que exista en el repo ningún dato de PM de estas regiones**. Prompt de ejecución en `PROMPT_CHAT.md`. **Adenda 1** (`config/thresholds_v6_1.json`, antes de ver ninguna PM): QA de estación automático y estructural (la auditoría forense de Capitulo-1 solo existe para Baleares), prefijos de provincia del catálogo SIAR y prefiltro de descarga por fechas de alta y baja. **Adenda 2** (`config/thresholds_v6_2.json`): informativo de cantidad de datos, HGB-S0 entrenado con 2000–2019 frente al principal (2004–2019), sin cambiar nada más.
 
 ## Por qué
 
