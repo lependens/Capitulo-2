@@ -62,6 +62,27 @@ Consecuencias para la sonda y cómo quedan:
   - **El cron de GitHub no es puntual.** La ejecución programada a las 12:41 del 01-12 salió a las 13:13. Las latencias son intervalos y se informan así.
 - **SIAR Sync no se toca.** Josep prefiere no modificarlo. Si hiciera falta medir bien las 12:00 o la tarde, la alternativa sería que SIAR Sync parase con unos 1.000 registros libres. Queda anotada, no aplicada.
 
+## Cambio del 01-12-2026 (noche): la sonda pasa al cron del servidor
+
+El cron de GitHub Actions no es fiable: el 01-12-2026 hubo una sola ejecución programada (la de las 13:13) en todo el día, de las ~8 que tocaban desde entonces. Medir la latencia con precisión de horas exige consultas a su hora, así que la captura pasa a `tools/siar_latency_server.py`, lanzado por cron en el servidor de Josep, minuto 41. Lo decidió Josep ese mismo día, sin haber mirado ninguna latencia. No cambia ni la pregunta, ni las consultas, ni el análisis, ni la lectura fijada.
+
+- **Credenciales.** Las de SIAR Sync, del mismo `.env`, leídas con `docker compose config --environment` (como hace SIAR Sync). Solo `SIAR_NIF` y `SIAR_PASSWORD`; nunca el `GITHUB_TOKEN` de SIAR Sync ni se imprime ningún valor.
+- **Cliente SIAR.** El `siar_worker.py` de SIAR Sync V3, que es byte a byte el del commit fijado de Capitulo-1. Se comprueba el md5 en cada ejecución y, si no coincide, no se consulta.
+- **Subida de datos.** `git push` por SSH con una **deploy key** propia de Capitulo-2 con permiso de escritura, no un token: solo sirve para ese repo y la clave privada no sale del servidor. El lanzador hace `pull --rebase` antes y después de capturar.
+- **Cuota.** Sigue la prioridad a la sonda y el margen de 1.000 registros diarios que Josep dejó en SIAR Sync ese día. El barrido sigue en la madrugada.
+- **Workflow de GitHub.** Se deja solo con `workflow_dispatch` (manual) cuando el servidor haya hecho su primera captura correcta, para que dos ejecuciones a la vez no choquen al subir los CSV.
+
+Puesta en marcha en el servidor (la hace Josep). La parte pública de la clave (`.pub`) va a GitHub, en Capitulo-2 > Settings > Deploy keys, con «Allow write access»:
+
+```bash
+ssh-keygen -t ed25519 -N "" -C "siar-latencia-servidor" -f ~/.ssh/capitulo2_deploy
+printf 'Host github-capitulo2\n  HostName github.com\n  User git\n  IdentityFile ~/.ssh/capitulo2_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config
+cat ~/.ssh/capitulo2_deploy.pub
+git clone git@github-capitulo2:lependens/Capitulo-2.git ~/capitulo-2-sonda
+python3 ~/capitulo-2-sonda/tools/siar_latency_server.py
+( crontab -l; echo '41 * * * * /usr/bin/flock -n /tmp/siar-latencia.lock /usr/bin/python3 /home/josep/capitulo-2-sonda/tools/siar_latency_server.py >> /home/josep/siar-latencia.log 2>&1 # O1_SONDA' ) | crontab -
+```
+
 ## Qué necesita Josep para activarlo
 
 1. **Credenciales.** Crear en Capitulo-2 los secrets `SIAR_NIF` y `SIAR_PASSWORD`, los de la cuenta REGEUS que usa SIAR Sync. Sin ellos el workflow no consulta ni escribe nada.
