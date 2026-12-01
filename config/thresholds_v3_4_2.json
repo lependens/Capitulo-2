@@ -132,9 +132,11 @@
   "aclaraciones_validacion_2026-12-01": {
     "_nota": "Aprobadas por Josep el 2026-12-01, tras la primera validacion del procesado y ANTES de ajustar ningun modelo. No cambian hipotesis, conjuntos ni regla.",
     "hallazgo": "La primera validacion paso en radiacion (RMSE 0,005), viento medio y maximo (0,007 y 0,027) y ET0 (0,099), y fallo en temperatura (desfase constante por estacion: ERA5 +0,76 en IB01 y -0,65 en IB04) y en HR (0,17-0,36). El dia de Open-Meteo es UTC+1 fijo, sin horario de verano.",
-    "A_altitud": "Temperatura y punto de rocio de ERA5 y ERA5-Land se llevan de la cota de la celda a la altitud de la estacion con -6,5 K/km, como Open-Meteo. Cotas: geopotencial invariante de ERA5 y orografia estatica de ERA5-Land (data/raw/probe_0342/cotas.json). Umbral de temperatura sin cambio (0,1).",
+    "A_altitud": "Temperatura y punto de rocio de ERA5 y ERA5-Land se llevan de la cota de la celda a la altitud de la estacion con -6,5 K/km, como Open-Meteo. Cotas: geopotencial invariante de ERA5 y orografia estatica de ERA5-Land (data/raw/probe_0342/cotas.json). Umbral de temperatura sin cambio (0,1). Cota como Open-Meteo (comprobado en las 9 estaciones): en celdas de ERA5 con fraccion de tierra < 0,5 usa 0 m, en las demas el geopotencial.",
     "B_humedad": "Umbral de la HR 0,5 % en lugar de 0,1: Open-Meteo publica la HR en % entero y el redondeo solo da un RMSE de ~0,29.",
-    "C_IB11": "La celda de ERA5-Land de IB11 (38,7; 1,4) es mar y no tiene datos: se usa la celda de tierra mas cercana, preferentemente la misma que elige Open-Meteo para era5_land.",
-    "ajuste": "El ajuste se ejecuta en GitHub Actions (o Kaggle) para no tener la sesion esperando; mismo codigo y semillas."
+    "C_IB11": "La celda de ERA5-Land de IB11 (38,7; 1,4) es mar y no hay celdas de tierra a menos de 16 km (Formentera es menor que la malla). Open-Meteo tampoco tiene ERA5-Land ahi y su era5_seamless usa ERA5: para IB11 ERA5L_CDS se completa con ERA5_CDS, igual que Open-Meteo.",
+    "ajuste": "El ajuste se ejecuta en GitHub Actions (o Kaggle) para no tener la sesion esperando; mismo codigo y semillas.",
+    "ventanas_diarias": "Ventanas diarias de Open-Meteo (comprobadas): dia en UTC+1 fijo; viento, HR, radiacion, lluvia y ET0 con las marcas 00..23; Tmax y Tmin con 01..24.",
+    "resultado_validacion": "Tras A, B, C y las ventanas: pasan 63 de 64 comprobaciones (ERA5 y ERA5-Land frente a su homologo de Open-Meteo, IB01 e IB04, 2010 y 2022). La unica que no: Tmax de ERA5 en IB01 2022, RMSE 0,121 (umbral 0,1) sin desfase (-0,03), atribuible a que Open-Meteo usa los extremos horarios de ERA5, que no estan en la serie temporal del CDS. Se registra como excepcion y se sigue; ET0 0,052, radiacion 0,005, viento 0,007/0,027, HR 0,07-0,32. Fichero: studies/03_4_2_fuentes_abiertas/results/validacion_procesado.csv."
   }
 }
