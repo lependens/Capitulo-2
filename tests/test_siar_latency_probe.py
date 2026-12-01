@@ -35,6 +35,7 @@ def fake_worker(published, nif="x", max_dia=10000, usados=0, reject_today=False)
     w.obtener_accesos = lambda t: {"NumAccesosDiaActual": usados, "MaxAccesosDia": max_dia,
                                    "RegistrosAcumuladosDia": 0, "MaxRegistrosDia": 100000}
     w._siar_timestamp_to_civil_date = lambda s: date.fromisoformat(s[:10])
+    w._message_looks_rate_error = lambda m: "cuota" in str(m).lower() or "accesos diarios" in str(m).lower()
 
     def fetch(est, a, b, tok):
         w.calls.append((est, a, b))
@@ -156,6 +157,49 @@ class TestCapture(unittest.TestCase):
         self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "cuota_agotada")
 
 
+class TestAuthentication(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.raw = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_message_instead_of_token_raises_with_safe_diagnostics(self):
+        w = fake_worker(pub_after(6))
+        w.SIAR_NIF, w.SIAR_PASSWORD = "12345678Z ", "secreto"
+        w.obtener_token_siar = lambda n, p: "Usuario o contrasena incorrectos"
+        with self.assertRaises(RuntimeError) as cm:
+            probe.capture(w, raw=self.raw, now=lambda: w.clock[0])
+        msg = str(cm.exception)
+        self.assertIn("no un token", msg)
+        self.assertIn("NIF: 10 caracteres, espacios al principio o al final: True", msg)
+        self.assertNotIn("12345678Z", msg)
+        self.assertNotIn("secreto", msg)
+        self.assertEqual(probe.read_csv(self.raw / "estado.csv")[0]["estado"], "error")
+
+    def test_quota_message_instead_of_token_stops_cleanly(self):
+        w = fake_worker(pub_after(6))
+        w.obtener_token_siar = lambda n, p: "Se ha superado el numero de accesos diarios"
+        self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "cuota_agotada")
+        self.assertEqual(w.calls, [])
+
+    def test_rejected_token_is_requested_again_once(self):
+        w = fake_worker(pub_after(6))
+        tokens = iter(["a" * 30, "b" * 30])
+        w.obtener_token_siar = lambda n, p: next(tokens)
+        ok = w.obtener_accesos
+        w.obtener_accesos = lambda t: {"error_token": "token inexistente"} if t == "a" * 30 else ok(t)
+        self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0], stations=["IB01"]), "ok")
+
+    def test_token_rejected_twice_raises(self):
+        w = fake_worker(pub_after(6))
+        w.obtener_accesos = lambda t: {"error_token": "token inexistente"}
+        with self.assertRaises(RuntimeError) as cm:
+            probe.capture(w, raw=self.raw, now=lambda: w.clock[0])
+        self.assertIn("Token de 30 caracteres", str(cm.exception))
+
+
 class TestAnalysis(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -234,7 +278,7 @@ class TestRealWorkerInterface(unittest.TestCase):
         except ImportError as exc:  # pandas/requests no instalados
             self.skipTest(str(exc))
         for name in ["CANONICAL_COLUMNS", "FIELD_ALIASES", "SIAR_NIF", "SIAR_PASSWORD", "SiarDailyLimitError",
-                     "obtener_token_siar", "obtener_accesos", "fetch_data_rango", "_siar_timestamp_to_civil_date"]:
+                     "obtener_token_siar", "obtener_accesos", "fetch_data_rango", "_siar_timestamp_to_civil_date", "_message_looks_rate_error"]:
             self.assertTrue(hasattr(w, name), name)
         for c in probe.COMPLETE_FIELDS:
             self.assertIn(c, w.CANONICAL_COLUMNS)
