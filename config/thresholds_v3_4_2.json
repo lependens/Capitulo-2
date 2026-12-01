@@ -120,5 +120,13 @@
     "sin_repeticion_obligatoria_en_06": "Josep (2026-12-01): no se exige repetir en el 06 para que una fuente cuente. Baleares da la comparativa con los demas modelos; que una fuente iguale o supere a la referencia la hace candidata, y la adopcion la decide Josep con los resultados. Repetirla en el 06 queda como recomendable, no obligatorio.",
     "referencia": "Josep confirma (2026-12-01): la referencia es HGB-S0, Open-Meteo en una estacion no vista (LOSO) con el modelo entrenado con las demas estaciones. La media HGB-S0 + IDW de la red SIAR del dia se anade como comparacion informativa por fuente (depende de que SIAR haya publicado; por eso no es la referencia del servicio).",
     "adelante": "Josep aprueba fusionar y ejecutar todas las fases, con descarga de datos cuando haga falta."
+  },
+  "fase0_2026-12-01": {
+    "_nota": "Resultado de la fase 0 (data/raw/probe_0342/summary.json). Aclaraciones de ejecucion, no cambios de hipotesis ni de regla; registradas antes de descargar las series completas.",
+    "openmeteo_best_match": "Verificado: en 2010 best_match coincide exactamente con era5_seamless (temperatura y HR de ERA5-Land; viento y radiacion de ERA5) y en 2022 coincide exactamente con ecmwf_ifs (horario). El HGB-S0 de referencia se entreno sobre todo con ERA5 y se evalua con IFS.",
+    "openmeteo_era5_land": "El modelo era5_land de Open-Meteo no trae viento ni radiacion; era5_seamless los toma de ERA5 (0,25 grados).",
+    "cds_variables": "ERA5-Land y ERA5 timeseries tienen las 6 variables previstas; ssrd y tp vienen ya por hora (no acumulados desde las 00 UTC). ERA5 tiene ademas rafaga (10m_wind_gust_since_previous_post_processing), que no se usa porque los conjuntos estan fijados. AgERA5: 2m_relative_humidity_at_06_00 ... 18_00 (hora local).",
+    "validacion_del_procesado": "Se hace por fuente homologa, que es mas estricto que contra la mezcla seamless: ERA5_CDS frente al modelo era5 de Open-Meteo (todas las variables y la ET0) y ERA5L_CDS frente al modelo era5_land de Open-Meteo (Tmax, Tmin y HR, las que este trae), con las respuestas de la fase 0 (IB01 e IB04, 2010 y 2022). Umbrales sin cambio (RMSE <= 0,1 en sus unidades, ET0 <= 0,10 mm/dia). Si falla solo por un desfase constante de temperatura explicable por la correccion de altitud que aplica Open-Meteo, se para y se propone.",
+    "crudo": "El crudo horario de ERA5L_CDS y ERA5_CDS va a la release datos-0342 (manifiesto en data/raw_0342/manifest.csv); el de OM_ERA5 (archive_era5s) y agera5_rh, de pocos MB, a data/raw como los anteriores."
   }
 }

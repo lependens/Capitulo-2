@@ -33,7 +33,7 @@ on:
         description: "Anios por peticion (0 = todo el periodo en una)"
         default: "0"
       product:
-        description: "agera5 (03.4) o agera5_hr (03.4.1: humedad relativa, T media, punto de rocio, VPD)"
+        description: "agera5 (03.4), agera5_hr (03.4.1) o agera5_rh (03.4.2: HR a 06, 09, 12, 15 y 18 h)"
         default: "agera5"
 
 permissions:
@@ -79,7 +79,7 @@ jobs:
                "product": "agera5"}
           d.update({k: str(v) for k, v in r.items() if k in d and v is not None})
           assert d["mode"] in ("fetch", "latency")
-          assert d["product"] in ("agera5", "agera5_hr")
+          assert d["product"] in ("agera5", "agera5_hr", "agera5_rh")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               for k, v in d.items():
                   f.write(f"{k}={v}\n")

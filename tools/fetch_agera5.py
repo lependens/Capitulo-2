@@ -73,8 +73,11 @@ VARIABLES_HR = {
     "2m_dewpoint_temperature_24_hour_mean": ("tdew_ag_c", "C", "K_to_C"),         # K
     "vapour_pressure_deficit_at_maximum_temperature": ("vpd_tmax_ag_hpa", "hPa", None),
 }
-PRODUCTS = {"agera5": VARIABLES, "agera5_hr": VARIABLES_HR}
-ALL_VARIABLES = {**VARIABLES, **VARIABLES_HR}
+# Producto agera5_rh (estudio 03.4.2, config/thresholds_v3_4_2.json -> features.S0H): HR a hora fija local.
+# Nombres de la API y columnas comprobados en la fase 0 (data/raw/probe_0342): Relative_Humidity_2m_06h, ...
+VARIABLES_RH = {f"2m_relative_humidity_at_{h:02d}_00": (f"rh{h:02d}_ag_pct", "%", None) for h in (6, 9, 12, 15, 18)}
+PRODUCTS = {"agera5": VARIABLES, "agera5_hr": VARIABLES_HR, "agera5_rh": VARIABLES_RH}
+ALL_VARIABLES = {**VARIABLES, **VARIABLES_HR, **VARIABLES_RH}
 OUT_COLS = [v[0] for v in VARIABLES.values()]
 PROCESSED = ROOT / "data/processed/agera5.csv"
 
@@ -195,6 +198,7 @@ ALIASES = {
                                              "dewpoint_temperature", "temperature_dew_point", "dew_point", "dewpoint"],
     "vapour_pressure_deficit_at_maximum_temperature": ["vapour_pressure_deficit_at_maximum_temperature",
                                                        "vapour_pressure_deficit", "vpd"],
+    **{f"2m_relative_humidity_at_{h:02d}_00": [f"relative_humidity_2m_{h:02d}h"] for h in (6, 9, 12, 15, 18)},
 }
 
 

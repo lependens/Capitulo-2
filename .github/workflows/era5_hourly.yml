@@ -1,0 +1,109 @@
+name: era5_hourly
+
+# Estudio 03.4.2: descarga horaria por punto de ERA5-Land y ERA5 (series temporales del CDS, Copernicus C3S /
+# ECMWF, CC-BY 4.0). El crudo NO va a git (config/thresholds_v3_4_2.json -> phases[2]): se sube como .tar a la
+# release datos-0342; el manifiesto con SHA256 va a data/raw_0342/manifest.csv. La clave del CDS sale del secreto
+# CDSAPI_KEY y solo la lee cdsapi del entorno.
+# Lanzamiento: gh api repos/.../dispatches -f event_type=era5-hourly -f client_payload[product]=era5land_h
+on:
+  repository_dispatch:
+    types: [era5-hourly]
+  workflow_dispatch:
+    inputs:
+      product:
+        type: choice
+        options: [era5land_h, era5_h]
+        default: era5land_h
+      stations:
+        default: ""
+      chunk_years:
+        default: "0"
+
+permissions:
+  contents: write
+  checks: write
+
+concurrency:
+  group: era5-hourly-${{ github.event.client_payload.product || inputs.product }}
+  cancel-in-progress: false
+
+jobs:
+  era5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      PRODUCT: ${{ github.event.client_payload.product || inputs.product }}
+      STATIONS: ${{ github.event.client_payload.stations || inputs.stations }}
+      CHUNK: ${{ github.event.client_payload.chunk_years || inputs.chunk_years || '0' }}
+      START: ${{ github.event.client_payload.start || '2003-12-31' }}
+      END: ${{ github.event.client_payload.end || '2026-10-31' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar cdsapi
+        id: inst
+        run: pip install "cdsapi>=0.7.4"
+      - name: Descargar
+        id: desc
+        env:
+          PYTHONPATH: src
+          CDSAPI_URL: https://cds.climate.copernicus.eu/api
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          set -o pipefail
+          case "$PRODUCT" in era5land_h|era5_h) ;; *) echo "producto no valido: $PRODUCT"; exit 1;; esac
+          mkdir -p "$RUNNER_TEMP/raw"
+          [ -f data/raw_0342/manifest.csv ] && cp data/raw_0342/manifest.csv "$RUNNER_TEMP/raw/manifest.csv"
+          {
+            echo "inicio $(date -u +%FT%TZ) producto=$PRODUCT estaciones=$STATIONS chunk=$CHUNK $START..$END"
+            if [ -z "$CDSAPI_KEY" ]; then echo "Falta el secreto CDSAPI_KEY"; exit 1; fi
+            python -u tools/fetch_era5_hourly.py fetch --product "$PRODUCT" --start "$START" --end "$END" \
+              --stations "$STATIONS" --chunk-years "$CHUNK" --raw-dir "$RUNNER_TEMP/raw"
+          } 2>&1 | tee "$RUNNER_TEMP/era5.log"
+      - name: Subir crudo a la release y manifiesto al repo
+        id: guardar
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/raw"
+          if [ -d "$PRODUCT" ]; then
+            name="${PRODUCT}_${GITHUB_RUN_ID}.tar"
+            tar -cf "$RUNNER_TEMP/$name" "$PRODUCT"
+            gh release view datos-0342 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+              gh release create datos-0342 -R "$GITHUB_REPOSITORY" --title "Datos del estudio 03.4.2" \
+                --notes "Crudo horario de ERA5-Land y ERA5 (Copernicus C3S / ECMWF, CC-BY 4.0). Manifiesto con SHA256 en data/raw_0342/manifest.csv."
+            gh release upload datos-0342 "$RUNNER_TEMP/$name" -R "$GITHUB_REPOSITORY" --clobber
+            echo "subido $name"
+          fi
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p data/raw_0342
+          [ -f "$RUNNER_TEMP/raw/manifest.csv" ] && cp "$RUNNER_TEMP/raw/manifest.csv" data/raw_0342/manifest.csv
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw_0342
+          if ! git diff --cached --quiet; then git commit -m "data: manifiesto $PRODUCT (ERA5, Copernicus C3S / ECMWF, CC-BY 4.0)"; fi
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 10)); done
+      - name: Informe por la API de checks (log saneado)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+          OUTCOMES: "descargar=${{ steps.desc.outcome }} guardar=${{ steps.guardar.outcome }}"
+        run: |
+          python - <<'PY'
+          import json, os
+          k = os.environ.get("CDSAPI_KEY", "")
+          p = os.path.join(os.environ["RUNNER_TEMP"], "era5.log")
+          t = open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else "(sin log)"
+          if k:
+              t = t.replace(k, "***")
+          title = os.environ["PRODUCT"] + " " + os.environ["OUTCOMES"]
+          body = {"name": "era5-informe-" + os.environ["PRODUCT"], "head_sha": os.environ["GITHUB_SHA"],
+                  "status": "completed", "conclusion": "neutral",
+                  "output": {"title": title[:200], "summary": title, "text": "```\n" + t[-60000:] + "\n```"}}
+          json.dump(body, open("/tmp/informe.json", "w"))
+          PY
+          gh api repos/${{ github.repository }}/check-runs --input /tmp/informe.json > /dev/null

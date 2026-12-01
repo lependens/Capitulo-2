@@ -39,6 +39,15 @@ PRODUCTS = {
         "hourly": [],
         "uses_dates": True,
     },
+    # Estudio 03.4.2 (diagnostico OM_ERA5): la misma peticion que "archive" con models=era5_seamless (ERA5-Land
+    # donde exista y ERA5 si no) y la temperatura y el punto de rocio horarios. Carpeta propia; "archive" no se toca.
+    "archive_era5s": {
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "daily": DAILY_VARS,
+        "hourly": HOURLY_VARS + ["temperature_2m", "dew_point_2m"],
+        "uses_dates": True,
+        "models": "era5_seamless",
+    },
     # Salidas de modelos operativos archivadas (datos desde 2022, segun la documentacion).
     "historical_forecast": {
         "url": "https://historical-forecast-api.open-meteo.com/v1/forecast",
@@ -76,6 +85,7 @@ def build_params(product, station, start=None, end=None, models=None, forecast_d
     else:
         params["forecast_days"] = str(forecast_days)
         params["past_days"] = str(past_days)
+    models = models or spec.get("models")
     if models:
         params["models"] = models
     return params
