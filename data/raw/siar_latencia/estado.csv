@@ -2,3 +2,4 @@ run_id,inicio_utc,fin_utc,hora_local,estado,barrido,detalle,peticiones_dia,max_p
 20261201T091551Z,2026-12-01T09:15:51Z,2026-12-01T09:15:59Z,2026-12-01 10:15,error,no,"ACCESOS: {'error_token': 'Falta el par&aacute;metro token o &eacute;ste representa a un token inexistente /api/Info/peticionInfo?token '}. Token de 824 caracteres. NIF: 9 caracteres, espacios al principio o al final: False; contrasena: 319 caracteres, espacios al principio o al final: False",,,,
 20261201T092510Z,2026-12-01T09:25:10Z,2026-12-01T09:34:05Z,2026-12-01 10:25,ok,no,,2486,7200,8317,10000
 20261201T121313Z,2026-12-01T12:13:13Z,2026-12-01T12:13:17Z,2026-12-01 13:13,cuota_reservada,si,registros: quedan -632 de 10000; hacen falta 324,3016,7200,10632,10000
+20261201T215323Z,2026-12-01T21:53:23Z,2026-12-01T21:53:25Z,2026-12-01 22:53,cuota_reservada,no,registros: quedan -635 de 10000; hacen falta 27,3019,7200,10635,10000
