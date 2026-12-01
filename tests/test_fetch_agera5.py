@@ -162,6 +162,42 @@ class DescargaTests(unittest.TestCase):
             self.assertIn("10.24381/f9c1f09d", json.loads(
                 (Path(tmp) / "agera5_latency/summary_2026-12-01.json").read_text())["source"])
 
+    def test_producto_hr_nombres_cds_previstos(self):
+        body = ("valid_time,Relative_Humidity_2m_Max_24h,Relative_Humidity_2m_Min_24h,Temperature_Air_2m_Mean_24h,"
+                "Dew_Point_Temperature_2m_Mean,Vapour_Pressure_Deficit_at_Maximum_Temperature,latitude,longitude\n"
+                "2004-01-01,95.0,60.0,288.15,281.15,7.5,39.0,1.4\n").encode()
+        rows, _ = fa.parse_response(body, "agera5_hr")
+        v = rows["2004-01-01"]
+        self.assertEqual(v["rhmax_ag_pct"], 95.0)
+        self.assertEqual(v["rhmin_ag_pct"], 60.0)
+        self.assertAlmostEqual(v["tmean_ag_c"], 15.0)
+        self.assertAlmostEqual(v["tdew_ag_c"], 8.0)
+        self.assertEqual(v["vpd_tmax_ag_hpa"], 7.5)
+
+    def test_producto_hr_no_confunde_con_agera5(self):
+        # el deficit de presion de vapor no debe leerse como presion de vapor, ni la T media como Tmax
+        self.assertEqual(fa._match_variable("Vapour_Pressure_Deficit_at_Maximum_Temperature", fa.VARIABLES_HR),
+                         "vapour_pressure_deficit_at_maximum_temperature")
+        self.assertEqual(fa._match_variable("Temperature_Air_2m_Mean_24h", fa.VARIABLES_HR),
+                         "2m_temperature_24_hour_mean")
+        self.assertIsNone(fa._match_variable("Temperature_Air_2m_Mean_24h", fa.VARIABLES))
+
+    def test_producto_hr_fetch_y_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            seen = []
+            body = ("valid_time,Relative_Humidity_2m_Max_24h,Relative_Humidity_2m_Min_24h,Temperature_Air_2m_Mean_24h,"
+                    "Dew_Point_Temperature_2m_Mean,Vapour_Pressure_Deficit_at_Maximum_Temperature,latitude,longitude\n"
+                    "2004-01-01,95.0,60.0,288.15,281.15,7.5,39.0,1.4\n").encode()
+            fa.run_fetch("2004-01-01", "2004-01-01", ["IB01"], raw_dir=Path(tmp), product="agera5_hr",
+                         retriever=lambda r: seen.append(r) or body, sleep=lambda s: None, out=lambda s: None)
+            self.assertEqual(seen[0]["variable"], list(fa.VARIABLES_HR))
+            self.assertEqual(store.read_manifest(Path(tmp))[0]["product"], "agera5_hr")
+            out, n = fa.build_table(Path(tmp), Path(tmp) / "hr.csv", "agera5_hr")
+            self.assertEqual(n, 1)
+            hdr = out.read_text().splitlines()[0].split(",")
+            self.assertIn("rhmax_ag_pct", hdr)
+            self.assertNotIn("et0_ag_mm", hdr)
+
 
 if __name__ == "__main__":
     unittest.main()

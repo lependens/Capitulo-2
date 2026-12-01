@@ -32,6 +32,9 @@ on:
       chunk_years:
         description: "Anios por peticion (0 = todo el periodo en una)"
         default: "0"
+      product:
+        description: "agera5 (03.4) o agera5_hr (03.4.1: humedad relativa, T media, punto de rocio, VPD)"
+        default: "agera5"
 
 permissions:
   contents: write
@@ -60,6 +63,7 @@ jobs:
           I_END: ${{ inputs.end }}
           I_STATIONS: ${{ inputs.stations }}
           I_CHUNK: ${{ inputs.chunk_years }}
+          I_PRODUCT: ${{ inputs.product }}
         run: |
           python - <<'PY'
           import json, os
@@ -70,9 +74,12 @@ jobs:
           else:
               r = {k: os.environ["I_" + k.upper()] for k in ("mode", "start", "end", "stations")}
               r["chunk_years"] = os.environ["I_CHUNK"]
-          d = {"mode": "fetch", "start": "2004-01-01", "end": "2026-10-31", "stations": "", "chunk_years": "0"}
+              r["product"] = os.environ.get("I_PRODUCT") or "agera5"
+          d = {"mode": "fetch", "start": "2004-01-01", "end": "2026-10-31", "stations": "", "chunk_years": "0",
+               "product": "agera5"}
           d.update({k: str(v) for k, v in r.items() if k in d and v is not None})
           assert d["mode"] in ("fetch", "latency")
+          assert d["product"] in ("agera5", "agera5_hr")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               for k, v in d.items():
                   f.write(f"{k}={v}\n")
@@ -92,17 +99,18 @@ jobs:
           END: ${{ steps.p.outputs.end }}
           STATIONS: ${{ steps.p.outputs.stations }}
           CHUNK: ${{ steps.p.outputs.chunk_years }}
+          PRODUCT: ${{ steps.p.outputs.product }}
         run: |
           set -o pipefail
           {
-            echo "inicio $(date -u +%FT%TZ) modo=$MODE inicio=$START fin=$END estaciones=$STATIONS"
+            echo "inicio $(date -u +%FT%TZ) modo=$MODE producto=$PRODUCT inicio=$START fin=$END estaciones=$STATIONS"
             if [ -z "$CDSAPI_KEY" ]; then echo "Falta el secreto CDSAPI_KEY"; exit 1; fi
             echo "clave presente (${#CDSAPI_KEY} caracteres)"
             python -c "import importlib.metadata as m; print('cdsapi', m.version('cdsapi'))"
             if [ "$MODE" = "latency" ]; then
               python -u tools/fetch_agera5.py latency
             else
-              python -u tools/fetch_agera5.py fetch --start "$START" --end "$END" --stations "$STATIONS" --chunk-years "$CHUNK"
+              python -u tools/fetch_agera5.py fetch --start "$START" --end "$END" --stations "$STATIONS" --chunk-years "$CHUNK" --product "$PRODUCT"
             fi
           } 2>&1 | tee "$RUNNER_TEMP/agera5.log"
       - name: Verificar hashes
@@ -117,6 +125,7 @@ jobs:
         env:
           PYTHONPATH: src
           MODE: ${{ steps.p.outputs.mode }}
+          PRODUCT: ${{ steps.p.outputs.product }}
           CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
         run: |
           git config user.name "github-actions[bot]"
@@ -136,14 +145,18 @@ jobs:
           fi
           git add data/raw
           if ! git diff --cached --quiet; then
-            git commit -m "data: AgERA5 $MODE (Copernicus C3S, DOI 10.24381/f9c1f09d)"
+            git commit -m "data: AgERA5 $MODE $PRODUCT (Copernicus C3S, DOI 10.24381/f9c1f09d)"
           fi
           git pull --rebase
-          if [ "$MODE" = "fetch" ] && grep -q ",agera5," data/raw/manifest.csv; then
-            python tools/fetch_agera5.py build
-            git add data/processed/agera5.csv
+          if [ "$MODE" = "fetch" ] && grep -q ",$PRODUCT," data/raw/manifest.csv; then
+            # si el parser no reconoce una columna nueva, el crudo ya esta guardado: se sube igualmente
+            if python tools/fetch_agera5.py build --product "$PRODUCT"; then
+              git add "data/processed/$PRODUCT.csv"
+            else
+              echo "build de $PRODUCT fallido: se sube solo el crudo"
+            fi
             if ! git diff --cached --quiet; then
-              git commit -m "data: tabla procesada AgERA5"
+              git commit -m "data: tabla procesada AgERA5 $PRODUCT"
             fi
           fi
           for i in 1 2 3 4 5; do
