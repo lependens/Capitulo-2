@@ -22,7 +22,7 @@ class DailyLimit(Exception):
     pass
 
 
-def fake_worker(published, nif="x", max_dia=10000, usados=0, reject_today=False):
+def fake_worker(published, nif="x", max_dia=10000, usados=0, reject_today=False, max_reg=100000, reg_usados=0):
     """published(estacion, fecha, now) -> dict de valores o None si SIAR aun no lo tiene."""
     w = types.SimpleNamespace()
     w.SIAR_NIF, w.SIAR_PASSWORD = nif, ("p" if nif else None)
@@ -33,7 +33,7 @@ def fake_worker(published, nif="x", max_dia=10000, usados=0, reject_today=False)
     w.clock = [datetime(2026, 12, 1, 9, 41, tzinfo=timezone.utc)]
     w.obtener_token_siar = lambda n, p: "tok" * 10
     w.obtener_accesos = lambda t: {"NumAccesosDiaActual": usados, "MaxAccesosDia": max_dia,
-                                   "RegistrosAcumuladosDia": 0, "MaxRegistrosDia": 100000}
+                                   "RegistrosAcumuladosDia": reg_usados, "MaxRegistrosDia": max_reg}
     w._siar_timestamp_to_civil_date = lambda s: date.fromisoformat(s[:10])
     w._message_looks_rate_error = lambda m: "cuota" in str(m).lower() or "accesos diarios" in str(m).lower()
 
@@ -112,10 +112,19 @@ class TestCapture(unittest.TestCase):
         self.assertEqual(w.calls, [])
         self.assertFalse(self.raw.exists() and any(self.raw.iterdir()))
 
-    def test_quota_reserve_skips(self):
-        w = fake_worker(pub_after(6), max_dia=1000, usados=790)
+    def test_skips_only_when_requests_do_not_cover_the_run(self):
+        w = fake_worker(pub_after(6), max_dia=1000, usados=990)  # hacen falta 20
         self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "cuota_reservada")
         self.assertEqual(w.calls, [])
+        w = fake_worker(pub_after(6), max_dia=1000, usados=980)
+        self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "ok")
+
+    def test_skips_only_when_records_do_not_cover_the_run(self):
+        w = fake_worker(pub_after(6), max_reg=10000, reg_usados=9990)  # hacen falta 27
+        self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "cuota_reservada")
+        self.assertIn("registros", probe.read_csv(self.raw / "estado.csv")[0]["detalle"])
+        w = fake_worker(pub_after(6), max_reg=10000, reg_usados=9000)
+        self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "ok")
 
     def test_ok_writes_raw_rows_and_station_status(self):
         w = fake_worker(pub_after(6))
