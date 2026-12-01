@@ -1,0 +1,54 @@
+{
+  "_comment": "Criterios del estudio 06 (Andalucia y Extremadura: distancia de cruce, media modelo + red, terreno y fuente con licencia). Se congelan al fusionar el PR que los crea (2026-12-01), ANTES de que exista en el repo ningun dato de PM de estas regiones. Descargar Open-Meteo o AgERA5 para las coordenadas antes de congelar no rompe el prerregistro (no contiene la referencia).",
+  "version": "6",
+  "status": "CONGELADO",
+  "reference": "PM_FAO56_V1 calculada con el mismo codigo de Capitulo-1 (siar_science) que Baleares. Control previo obligatorio: el mismo procedimiento reproduce reference_2020_2025.csv de Baleares (diferencia maxima <= 0,005 mm/dia).",
+  "stations": {
+    "universe": "todas las estaciones SIAR de Andalucia y Extremadura disponibles en datos_siar_v3",
+    "inclusion": "al menos 8 anios con >= 300 dias de PM valida en DESARROLLO 2004-2019 y al menos 3 anios con >= 300 dias en TEST 2020-2025; QA de estacion distinto de FAIL. La lista resultante se publica con su SHA256 ANTES de entrenar nada",
+    "radius_subset": "40 estaciones de evaluacion para la curva de exclusion por radio, elegidas al azar entre las incluidas con semilla 20261201, estratificadas por region (Andalucia/Extremadura) en proporcion a su numero"
+  },
+  "periods": {"development": ["2004-01-01", "2019-12-31"], "test": ["2020-01-01", "2025-12-31"], "confirmation_2026": ["2026-01-01", "2026-10-31"]},
+  "cohort": "como en Baleares: PM valida (quality_status/common_core equivalentes), entradas de la fuente validas y pool de red no vacio; todos los metodos sobre las mismas filas",
+  "sources": {
+    "OM": "Open-Meteo archive, mismas variables y normalizacion que data/processed/openmeteo_archive.csv (uso de investigacion, no comercial)",
+    "AG": "AgERA5 v2.0 timeseries (Copernicus, CC-BY), variables del estudio 03.4"
+  },
+  "features": {
+    "S0": "identico al 03.2 con la fuente OM",
+    "S0_AG": "identico al del 03.4 con la fuente AG",
+    "S2": "S0 + Tmax, Tmin y HR media del sensor SIAR",
+    "TERRENO": "S0 + altitud relativa (altitud de la estacion - altitud media de la celda de la fuente), pendiente, seno y coseno de la orientacion, TPI a 1, 5 y 20 km, log1p(distancia a la costa en km); derivados de Copernicus DEM GLO-30 (o SRTM si no hay acceso), calculados una vez y guardados con fuente y SHA256"
+  },
+  "model": {
+    "HGB": "HistGradientBoosting; hiperparametros elegidos UNA vez por validacion cruzada agrupada por estacion (5 grupos espaciales) en DESARROLLO con todas las estaciones incluidas, sobre la rejilla del 03.2, y fijos despues para todos los ajustes. ANN: ninguna (regla de coste de docs/IDEAS_Y_MEJORAS.md)",
+    "negatives": "recorte a 0 con recuento"
+  },
+  "design": {
+    "loso_r0": "leave-one-station-out con todas las estaciones incluidas (r = 0)",
+    "radius_exclusion": "para cada estacion del subconjunto de 40 y r en {25, 50, 75, 100} km: se quitan del entrenamiento del modelo, del pool de la IDW, de la estacion mas cercana y del AHC todas las estaciones a menos de r km",
+    "idw": "potencia 2 sobre el pool disponible ese dia, sin la estacion evaluada"
+  },
+  "methods": {
+    "OM_crudo": "", "AG_crudo": "ET0 de AgERA5 sin corregir",
+    "OM_AHC": "AHC mensual medio de las estaciones de entrenamiento", "PM_vecina": "", "IDW": "",
+    "HGB_S0": "", "HGB_S0_AG": "",
+    "media": "0,5 x HGB_S0 + 0,5 x IDW",
+    "media_wd": "w(d1) x HGB_S0 + (1 - w(d1)) x IDW, con w = 0,5 si d1 <= d0, rampa lineal hasta 1 en d1 >= dmax; d0 en {10, 25, 50} km y dmax en {50, 100, 150} km elegidos por validacion interna agrupada en DESARROLLO (r = 0), fijos despues",
+    "HGB_TERRENO": "", "HGB_S2": "", "media_S2": "0,5 x HGB_S2 + 0,5 x IDW",
+    "S0_IDW_sin_d1": "HGB con S0 + IDW_PM, sin d1_km (ablacion del 03.3, informativo)",
+    "LSA_SAF_METREF": "ET0 de satelite, comparador informativo si se puede obtener"
+  },
+  "statistics": {"paired_ci": "bootstrap de bloques estacion-anio, 2000 replicas, semilla 20261126", "practical_threshold_mm_dia": 0.05, "equivalence": "TOST IC90 +-0,05"},
+  "hypotheses": {
+    "H6_1_media_replica": "r = 0: media - HGB_S0 < 0 y media - IDW < 0, ambos con IC95 < 0",
+    "H6_2_cruce": "En el subconjunto de radio, para r >= 50 km: HGB_S0 - IDW < 0 con IC95 < 0. Se informa la distancia de cruce: el menor r con IDW - HGB_S0 >= +0,05 y su IC",
+    "H6_3_peso_distancia": "Para r >= 50 km: media_wd - media < 0 con IC95 < 0",
+    "H6_4_terreno": "r = 0: HGB_TERRENO - HGB_S0 < 0 con IC95 < 0 en el conjunto y en las estaciones de mas de 400 m de altitud",
+    "H6_5_fuente": "r = 0: HGB_S0_AG frente a HGB_S0, TOST +-0,05 (equivalentes) o HGB_S0_AG mejor",
+    "informativo": "por region, altitud, costa/interior y clima; HGB_S2 y media_S2; S0_IDW_sin_d1; METREF; confirmacion 2026 con modelos entrenados en DESARROLLO; balance hidrico del 05 sobre estas estaciones"
+  },
+  "interpretation_rule": "Tabla de decision del servicio, fijada antes: (1) si H6_2 se cumple, la distancia de cruce X se publica como 'si tu estacion SIAR esta a menos de X km, usa la media (o la red); si no, el modelo'; si no se cumple, el modelo no gana a la red ni lejos y el servicio solo aporta donde no hay red. (2) H6_1 confirma la media fuera de Baleares; si falla, la media queda limitada a Baleares. (3) H6_3: si se cumple, el servicio usa media_wd en lugar de la media fija. (4) H6_4: si se cumple con Delta <= -0,05 en las estaciones altas, el terreno entra en el modelo del servicio; si no, no. (5) H6_5: si se cumple, AgERA5 es la fuente del servicio (licencia CC-BY); si no, Open-Meteo sigue siendo solo de investigacion.",
+  "storage": "Los crudos de Open-Meteo y AgERA5 de estas regiones NO se guardan en git (cientos de MB): se guardan en el servidor (o como assets de una release) con su manifiesto y SHA256 en el repo; en el repo van solo tablas procesadas comprimidas",
+  "caveats": ["Referencia calculada.", "Estaciones SIAR en parcelas de regadio.", "Hiperparametros fijados una vez para todos los ajustes (por coste).", "Curva de radio sobre 40 estaciones, no todas."]
+}

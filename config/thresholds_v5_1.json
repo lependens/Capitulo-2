@@ -1,0 +1,25 @@
+{
+  "_comment": "Criterios del estudio 05.1 (lluvia corregida, Kc dual y error semanal). Hipotesis, metodos y regla congelados al fusionar el PR que los crea (2026-12-01), antes de calcular nada. La tabla de Kc dual (Kcb, TEW, REW, few, fc) la completa el chat de ejecucion desde FAO-56 con cita y Josep la aprueba en un PR propio ANTES de calcular; no puede cambiar nada mas.",
+  "version": "5.1",
+  "status": "CONGELADO (salvo la tabla de Kc dual, pendiente de aprobacion)",
+  "base": "estudio 05 (config/thresholds_v5.json): mismas unidades estacion-anio, cohorte, cultivos, suelos, metrica R y bootstrap",
+  "rain_sources": {
+    "SIAR": "lluvia de la propia estacion (referencia)",
+    "OM_cruda": "precipitation_sum de Open-Meteo archive",
+    "OM_umbral": "OM con los dias por debajo de un umbral u puestos a 0; u en {0.5, 1, 2, 3} mm elegido en DESARROLLO 2004-2019 para igualar la frecuencia de dias > 1 mm de SIAR en las estaciones de entrenamiento de cada particion",
+    "OM_cuantiles": "mapeo de cuantiles empirico mensual de OM a SIAR, ajustado en DESARROLLO con las estaciones de entrenamiento de cada particion (PRINCIPAL)",
+    "SIAR_IDW": "IDW (potencia 2) de la lluvia de las estaciones de entrenamiento del mismo dia (cerca de la red)",
+    "AG": "lluvia de AgERA5, cruda y con mapeo de cuantiles, si el 03.4 la ha descargado (informativo)"
+  },
+  "et0_source_for_rain_tests": "HGB-S0 (03.2), F1",
+  "kc_dual": "FAO-56 cap. 7: Kc = Ks x Kcb + Ke, con evaporacion del suelo (TEW, REW de la tabla 19), fraccion humedecida few (goteo en lenoso y tomate, aspersion en cesped) y fc por fase; parametros de las tablas 17, 19 y 20. Se repite el 05 entero con Kc dual",
+  "weekly": "error de las sumas de ET0 de 7 dias (semanas lunes-domingo completas) y mensuales para todas las fuentes de ET0 del 05 y del 03.5, en 2020-2025 (F1) y 2026: RMSE en mm y error relativo (%); descriptivo",
+  "statistics": {"paired_ci": "bootstrap de las unidades estacion-anio, 2000 replicas, semilla 20261126", "practical_threshold_pct": 3},
+  "hypotheses": {
+    "L1_lluvia_corregida": "Kc simple, F1, suelo franco-arenoso: error absoluto medio de e con HGB-S0 + OM_cuantiles menor que con HGB-S0 + OM_cruda, con IC95 < 0 y diferencia >= 3 puntos en al menos 4 de 6 cultivos",
+    "L2_kc_dual": "Con Kc dual, la diferencia de sesgo de riego entre lluvia OM_cruda y lluvia SIAR (con HGB-S0) se reduce en al menos la mitad respecto al Kc simple en al menos 4 de 6 cultivos (informativo con regla)",
+    "informativo": "OM_umbral, SIAR_IDW, AG, F2, error semanal y mensual, ranking de fuentes con Kc dual"
+  },
+  "interpretation_rule": "(1) Si L1 se cumple, el servicio corrige la lluvia con el mapeo de cuantiles (o la IDW de SIAR cerca de la red, si es mejor en el informativo). Si no, la lluvia de Open-Meteo se usa con un aviso. (2) Si L2 se cumple, el balance del servicio usa Kc dual y la conclusion del 05 sobre la lluvia se reescribe como efecto del modelo de Kc simple; si no, la conclusion del 05 se mantiene. (3) El error semanal se publica como la cifra de precision del servicio.",
+  "caveats": ["Riego neto, plena dotacion.", "Parametros de Kc dual tabulados.", "Lluvia SIAR como verdad, con sus propios errores de pluviometro."]
+}
