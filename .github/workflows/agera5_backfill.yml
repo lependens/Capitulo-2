@@ -10,6 +10,8 @@ on:
   push:
     branches: [main]
     paths: ["config/agera5_request.json"]
+  repository_dispatch:
+    types: [agera5-backfill]  # gh api repos/.../dispatches -f event_type=agera5-backfill -F client_payload[stations]=IB01
   workflow_dispatch:
     inputs:
       mode:
@@ -35,7 +37,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: data-commits
+  group: agera5-backfill
   cancel-in-progress: false
 
 jobs:
@@ -51,6 +53,7 @@ jobs:
         id: p
         env:
           EVENT: ${{ github.event_name }}
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
           I_MODE: ${{ inputs.mode }}
           I_START: ${{ inputs.start }}
           I_END: ${{ inputs.end }}
@@ -61,6 +64,8 @@ jobs:
           import json, os
           if os.environ["EVENT"] == "push":
               r = json.load(open("config/agera5_request.json"))
+          elif os.environ["EVENT"] == "repository_dispatch":
+              r = json.loads(os.environ.get("PAYLOAD") or "{}") or {}
           else:
               r = {k: os.environ["I_" + k.upper()] for k in ("mode", "start", "end", "stations")}
               r["chunk_years"] = os.environ["I_CHUNK"]
@@ -136,4 +141,7 @@ jobs:
               git commit -m "data: tabla procesada AgERA5"
             fi
           fi
-          git push
+          for i in 1 2 3 4 5; do
+            git push && break
+            sleep $((i * 10)); git pull --rebase
+          done
