@@ -1,0 +1,49 @@
+fold,scenario,model,n_train,params,cv_mean_rmse,negatives_clipped,n_2026,seconds
+F1_IB01,S0_AG,HGB,42958,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",0.456855,0,304,32.200000
+F1_IB01,S0_AG,Ridge,42958,"{""alpha"": 100}",0.523744,0,304,0.400000
+F1_IB01,S2_AG,HGB,42957,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.372302,0,304,41.700000
+F1_IB01,S2_AG,Ridge,42957,"{""alpha"": 100}",0.462646,0,304,0.400000
+F1_IB02,S0_AG,HGB,42791,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.456464,0,304,31.300000
+F1_IB02,S0_AG,Ridge,42791,"{""alpha"": 100}",0.479479,1,304,0.300000
+F1_IB02,S2_AG,HGB,42790,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.392036,0,304,41.200000
+F1_IB02,S2_AG,Ridge,42790,"{""alpha"": 100}",0.422710,9,304,0.400000
+F1_IB03,S0_AG,HGB,42792,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.486821,0,293,31.700000
+F1_IB03,S0_AG,Ridge,42792,"{""alpha"": 100}",0.519381,0,293,0.300000
+F1_IB03,S2_AG,HGB,42791,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.422069,0,293,41.500000
+F1_IB03,S2_AG,Ridge,42791,"{""alpha"": 100}",0.453319,7,293,0.400000
+F1_IB04,S0_AG,HGB,42883,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.472004,0,300,32.100000
+F1_IB04,S0_AG,Ridge,42883,"{""alpha"": 100}",0.537038,0,300,0.300000
+F1_IB04,S2_AG,HGB,42882,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.383128,0,300,41.400000
+F1_IB04,S2_AG,Ridge,42882,"{""alpha"": 100}",0.464129,4,300,0.400000
+F1_IB05,S0_AG,HGB,42794,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.464850,0,303,31.800000
+F1_IB05,S0_AG,Ridge,42794,"{""alpha"": 100}",0.548584,1,303,0.300000
+F1_IB05,S2_AG,HGB,42793,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",0.376807,0,303,40.700000
+F1_IB05,S2_AG,Ridge,42793,"{""alpha"": 100}",0.477153,4,303,0.400000
+F1_IB06,S0_AG,HGB,42800,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.449576,0,303,32.100000
+F1_IB06,S0_AG,Ridge,42800,"{""alpha"": 100}",0.535715,0,303,0.300000
+F1_IB06,S2_AG,HGB,42799,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.379806,0,303,41.100000
+F1_IB06,S2_AG,Ridge,42799,"{""alpha"": 100}",0.472321,6,303,0.400000
+F1_IB08,S0_AG,HGB,43512,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.450691,0,304,32.200000
+F1_IB08,S0_AG,Ridge,43512,"{""alpha"": 0.1}",0.487125,0,304,0.300000
+F1_IB08,S2_AG,HGB,43511,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.381095,0,304,41.600000
+F1_IB08,S2_AG,Ridge,43511,"{""alpha"": 0.1}",0.429594,0,304,0.400000
+F1_IB10,S0_AG,HGB,43589,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.466699,0,261,30.800000
+F1_IB10,S0_AG,Ridge,43589,"{""alpha"": 100}",0.527059,0,261,0.300000
+F1_IB10,S2_AG,HGB,43588,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.388127,0,261,39.600000
+F1_IB10,S2_AG,Ridge,43588,"{""alpha"": 100}",0.449959,1,261,0.400000
+F1_IB11,S0_AG,HGB,43641,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.426817,0,292,31.400000
+F1_IB11,S0_AG,Ridge,43641,"{""alpha"": 0.1}",0.480367,0,292,0.300000
+F1_IB11,S2_AG,HGB,43641,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.355251,0,292,39.500000
+F1_IB11,S2_AG,Ridge,43641,"{""alpha"": 0.1}",0.423566,2,292,0.400000
+F2_Ibiza,S0_AG,HGB,38129,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.431489,0,596,26.400000
+F2_Ibiza,S0_AG,Ridge,38129,"{""alpha"": 1}",0.499016,0,596,0.300000
+F2_Ibiza,S2_AG,HGB,38129,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.354439,0,596,32.000000
+F2_Ibiza,S2_AG,Ridge,38129,"{""alpha"": 1}",0.446843,3,596,0.300000
+F2_Menorca,S0_AG,HGB,43512,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.450691,0,304,31.200000
+F2_Menorca,S0_AG,Ridge,43512,"{""alpha"": 0.1}",0.487125,0,304,0.300000
+F2_Menorca,S2_AG,HGB,43511,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.381095,0,304,40.800000
+F2_Menorca,S2_AG,Ridge,43511,"{""alpha"": 0.1}",0.429594,0,304,0.400000
+F2_Mallorca_informativo,S0_AG,HGB,15299,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.577813,0,1764,7.500000
+F2_Mallorca_informativo,S0_AG,Ridge,15299,"{""alpha"": 100}",0.746266,139,1764,0.100000
+F2_Mallorca_informativo,S2_AG,HGB,15298,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.524789,0,1764,9.300000
+F2_Mallorca_informativo,S2_AG,Ridge,15298,"{""alpha"": 100}",0.762580,200,1764,0.100000

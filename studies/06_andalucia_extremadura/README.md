@@ -19,6 +19,7 @@ Baleares ha dado todo lo que podía: con 8 estaciones de entrenamiento, cualquie
 - **Validación:** leave-one-station-out con todas (r = 0) y, en 40 estaciones elegidas al azar (semilla fija), exclusión por radio de 25, 50, 75 y 100 km: se quitan del modelo, de la IDW, de la vecina y del AHC todas las estaciones a menos de r km.
 - **Modelos:** solo HGB, con hiperparámetros elegidos una vez en DESARROLLO. Sin ANN.
 - **Fuentes:** Open-Meteo (investigación) y AgERA5 (con licencia) en paralelo.
+  > **Aviso del 03.4 (2026-12-01):** AgERA5 **no** queda como fuente principal. En Baleares, HGB-S0 con AgERA5 empeora frente a Open-Meteo (0,516 frente a 0,433; Δ +0,083, IC 95 % [+0,064; +0,103]; 2026 +0,076), aunque crudo sea algo mejor. Por la regla del 03.4, la fuente principal del 06 sigue siendo **Open-Meteo**; AgERA5 se mantiene como brazo en paralelo para H6.5 (criterios del 06 sin cambios). La herramienta `tools/fetch_agera5.py` reconoce ya la columna real de la ET0 (`ReferenceET_PenmanMonteith_FAO56`, PR #55); conviene rehacer la tabla del 06 con esa versión. Ver [`studies/03_4_agera5/README.md`](../03_4_agera5/README.md).
 
 ### Métodos
 
