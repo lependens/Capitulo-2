@@ -1,0 +1,33 @@
+{
+  "study": "03.4.2",
+  "source": "Open-Meteo (CC BY 4.0); ERA5 y ERA5-Land (Copernicus C3S / ECMWF, CC-BY 4.0); AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI 10.24381/f9c1f09d)",
+  "criteria": "config/thresholds_v3_4_2.json",
+  "inputs": {
+    "data/processed/openmeteo_archive.csv": "6a2739f093b285ff2477e050bbe1cb5d13192c8c87f4a74959b7420b45bc2c2c",
+    "data/processed/openmeteo_archive_era5s.csv": "a067ebcd13c6d1deea00b7c760a058fdc8f6d1eaf1bc3a39a9014303764c11c3",
+    "data/processed/era5land_h_d.csv.gz": "6290686124d6d6fae62acfbd0a32bc19cf64f7a518ee16832f276ca734e5b26b",
+    "data/processed/era5_h_d.csv.gz": "aba96ba7f01588f03de8e11bf037aae87b862544ded0b64da31b5f51eb629868",
+    "data/processed/agera5.csv": "ef5d8db46a9bff5147f7c0ed7fbf88b1b35c11ae4671080e9feaa0c407d9d770",
+    "data/processed/agera5_hr.csv": "b05c1ac49298a368ea5ba1e63324197a3fb77d003d269b6863c20c3dbe0251c1",
+    "data/processed/agera5_rh.csv": "99ddad810da64bc56468e649d4f54fcc6a0ddcdb6205de84403b758accfe5fdf",
+    "config/thresholds_v3_4_2.json": "889c6420ce6cffcf55e04f949dc1ea1355923db2d63fbbe42d20ff8f2ceb2d9e",
+    "data/raw_0342/manifest.csv": "00bcc4914a6fee2948abd9363e18166e331471ef3442b42fc8183c276db05471"
+  },
+  "cohorts": {
+    "2020-2025_F1": 19251,
+    "2026_F1": 2664,
+    "2026_F1_fuera": 0
+  },
+  "bootstrap": {
+    "reps": 2000,
+    "seed": 20261126
+  },
+  "env": {
+    "python": "3.12.16",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpus": 4
+  }
+}

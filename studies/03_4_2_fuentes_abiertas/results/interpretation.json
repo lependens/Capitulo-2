@@ -1,0 +1,407 @@
+{
+  "criterios": "config/thresholds_v3_4_2.json (congelado 2026-12-01)",
+  "fuentes": "Open-Meteo (CC BY 4.0); ERA5 y ERA5-Land (Copernicus C3S / ECMWF, CC-BY 4.0); AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI 10.24381/f9c1f09d)",
+  "decisiones_de_Josep": {
+    "sin_repeticion_obligatoria_en_06": "Josep (2026-12-01): no se exige repetir en el 06 para que una fuente cuente. Baleares da la comparativa con los demas modelos; que una fuente iguale o supere a la referencia la hace candidata, y la adopcion la decide Josep con los resultados. Repetirla en el 06 queda como recomendable, no obligatorio.",
+    "referencia": "Josep confirma (2026-12-01): la referencia es HGB-S0, Open-Meteo en una estacion no vista (LOSO) con el modelo entrenado con las demas estaciones. La media HGB-S0 + IDW de la red SIAR del dia se anade como comparacion informativa por fuente (depende de que SIAR haya publicado; por eso no es la referencia del servicio).",
+    "adelante": "Josep aprueba fusionar y ejecutar todas las fases, con descarga de datos cuando haga falta."
+  },
+  "umbral_practico": 0.05,
+  "regla": "1) Si al menos una fuente abierta cumple Q1 y Q2 (y Q5 no la invalida): pasa a CANDIDATA a fuente del servicio. Si hay varias, la de menor RMSE; si difieren menos de 0,01, la de menor latencia y despues la de malla mas fina. La adopcion la decide Josep con los resultados (decision 2026-12-01); repetirla en el 06 sin reajustar es recomendable, porque los datos de Baleares 2020-2026 ya se han mirado muchas veces, pero no obligatorio. 2) Si ninguna cumple y Q4 dice que la ventaja viene del modelo IFS: la conclusion es que con datos de reanalisis abiertos no se iguala a Open-Meteo; se informa del coste en mm/dia de la mejor fuente abierta y se propone el estudio del IFS historico y del Open-Meteo autoalojado. 3) Si ninguna cumple y Q4 no encuentra ventaja del IFS (OM_ERA5 tambien iguala a OM_BM): la causa es el procesado o la malla y no el modelo; se para y se propone antes de seguir. 4) Q3 no cambia ninguna decision.",
+  "validacion_interna_HGB_F1": {
+    "AG-S0": 0.466,
+    "AG-S0H": 0.4687,
+    "AG-S2H": 0.3787,
+    "ERA5-S0": 0.435,
+    "ERA5-S0H": 0.4328,
+    "ERA5-S2": 0.3962,
+    "ERA5-S2H": 0.3938,
+    "ERA5L-S0": 0.4454,
+    "ERA5L-S0H": 0.4428,
+    "ERA5L-S2": 0.4029,
+    "ERA5L-S2H": 0.4009,
+    "OMBM-S0": 0.4237,
+    "OMBM-S0H": 0.4217,
+    "OMBM-S2H": 0.3848,
+    "OMERA5-S0": 0.435,
+    "OMERA5-S0H": 0.4333,
+    "OMERA5-S2": 0.3946,
+    "OMERA5-S2H": 0.3928
+  },
+  "version_elegida_por_validacion_interna": {
+    "OMBM": "S0H",
+    "OMERA5": "S0H",
+    "ERA5L": "S0H",
+    "ERA5": "S0H",
+    "AG": "S0"
+  },
+  "Q1": {
+    "ERA5L": {
+      "A": "HGB-ERA5L-S0H",
+      "B": "HGB-OMBM-S0",
+      "n": 19251,
+      "rmse_A": 0.48282303452299874,
+      "rmse_B": 0.4329475667441324,
+      "delta": 0.04987546777886631,
+      "ci95": [
+        0.022377963032698046,
+        0.0756155296808959
+      ],
+      "ci90": [
+        0.02725794864765162,
+        0.07160230357629836
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false,
+      "criterio": "Para cada fuente abierta s en {ERA5L_CDS, ERA5_CDS, AGERA5}: F1 2020-2025, HGB-S0(s) o HGB-S0H(s) (el elegido por validacion interna) frente a HGB-S0 de OM_BM: equivalentes por TOST (IC90 dentro de +-0,05) o mejor (IC95 < 0)",
+      "version": "S0H"
+    },
+    "ERA5": {
+      "A": "HGB-ERA5-S0H",
+      "B": "HGB-OMBM-S0",
+      "n": 19251,
+      "rmse_A": 0.4592172220054607,
+      "rmse_B": 0.4329475667441324,
+      "delta": 0.026269655261328295,
+      "ci95": [
+        -8.658542115651908e-05,
+        0.049922057443134826
+      ],
+      "ci90": [
+        0.004610131701457123,
+        0.04619607497804569
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": false,
+      "cumple": true,
+      "criterio": "Para cada fuente abierta s en {ERA5L_CDS, ERA5_CDS, AGERA5}: F1 2020-2025, HGB-S0(s) o HGB-S0H(s) (el elegido por validacion interna) frente a HGB-S0 de OM_BM: equivalentes por TOST (IC90 dentro de +-0,05) o mejor (IC95 < 0)",
+      "version": "S0H"
+    },
+    "AG": {
+      "A": "HGB-AG-S0",
+      "B": "HGB-OMBM-S0",
+      "n": 19251,
+      "rmse_A": 0.5195996667544853,
+      "rmse_B": 0.4329475667441324,
+      "delta": 0.086652100010353,
+      "ci95": [
+        0.06514598984066534,
+        0.10805530914073995
+      ],
+      "ci90": [
+        0.06899901922174521,
+        0.1046504927916079
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false,
+      "criterio": "Para cada fuente abierta s en {ERA5L_CDS, ERA5_CDS, AGERA5}: F1 2020-2025, HGB-S0(s) o HGB-S0H(s) (el elegido por validacion interna) frente a HGB-S0 de OM_BM: equivalentes por TOST (IC90 dentro de +-0,05) o mejor (IC95 < 0)",
+      "version": "S0"
+    }
+  },
+  "Q2": {
+    "ERA5L": {
+      "A": "HGB-ERA5L-S0H",
+      "B": "HGB-OMBM-S0",
+      "n": 2664,
+      "rmse_A": 0.4749505335731117,
+      "rmse_B": 0.43917091531232894,
+      "delta": 0.03577961826078274,
+      "ci95": [
+        0.0071017030863455306,
+        0.06538071176558918
+      ],
+      "ci90": [
+        0.011979908111715374,
+        0.06114274910385534
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false,
+      "contradice_Q1": true,
+      "criterio": "2026: Q1 repetida con los modelos de DESARROLLO; la contradice si la fuente es significativamente peor (extremo inferior del IC95 > 0)"
+    },
+    "ERA5": {
+      "A": "HGB-ERA5-S0H",
+      "B": "HGB-OMBM-S0",
+      "n": 2664,
+      "rmse_A": 0.4543057477982652,
+      "rmse_B": 0.43917091531232894,
+      "delta": 0.015134832485936334,
+      "ci95": [
+        -0.011750611283132656,
+        0.04318661517168127
+      ],
+      "ci90": [
+        -0.007344003878010213,
+        0.039517962436819556
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": false,
+      "cumple": true,
+      "contradice_Q1": false,
+      "criterio": "2026: Q1 repetida con los modelos de DESARROLLO; la contradice si la fuente es significativamente peor (extremo inferior del IC95 > 0)"
+    },
+    "AG": {
+      "A": "HGB-AG-S0",
+      "B": "HGB-OMBM-S0",
+      "n": 2664,
+      "rmse_A": 0.5213600867935975,
+      "rmse_B": 0.43917091531232894,
+      "delta": 0.08218917148126853,
+      "ci95": [
+        0.05438603220879061,
+        0.10920434127034992
+      ],
+      "ci90": [
+        0.05918517801199219,
+        0.10463018986331592
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false,
+      "contradice_Q1": true,
+      "criterio": "2026: Q1 repetida con los modelos de DESARROLLO; la contradice si la fuente es significativamente peor (extremo inferior del IC95 > 0)"
+    }
+  },
+  "Q3": {
+    "OMBM": {
+      "A": "HGB-OMBM-S0H",
+      "B": "HGB-OMBM-S0",
+      "n": 19251,
+      "rmse_A": 0.4314282983011423,
+      "rmse_B": 0.4329475667441324,
+      "delta": -0.001519268442990107,
+      "ci95": [
+        -0.0036552313441301373,
+        0.00044424734200582616
+      ],
+      "ci90": [
+        -0.0032764902957606755,
+        0.00011401640945484236
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": false,
+      "cumple": true
+    },
+    "OMERA5": {
+      "A": "HGB-OMERA5-S0H",
+      "B": "HGB-OMERA5-S0",
+      "n": 19251,
+      "rmse_A": 0.4815271982712814,
+      "rmse_B": 0.48131766732644593,
+      "delta": 0.00020953094483550094,
+      "ci95": [
+        -0.0028495843736249167,
+        0.0033214680195973005
+      ],
+      "ci90": [
+        -0.002356853824290725,
+        0.0027211243911254034
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": false,
+      "cumple": true
+    },
+    "ERA5L": {
+      "A": "HGB-ERA5L-S0H",
+      "B": "HGB-ERA5L-S0",
+      "n": 19251,
+      "rmse_A": 0.48282303452299874,
+      "rmse_B": 0.48166218900551094,
+      "delta": 0.0011608455174877963,
+      "ci95": [
+        -0.0009616439730548085,
+        0.0033267318894801175
+      ],
+      "ci90": [
+        -0.0006532388996528555,
+        0.002932682822401375
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": false,
+      "cumple": true
+    },
+    "ERA5": {
+      "A": "HGB-ERA5-S0H",
+      "B": "HGB-ERA5-S0",
+      "n": 19251,
+      "rmse_A": 0.4592172220054607,
+      "rmse_B": 0.4598334791490667,
+      "delta": -0.0006162571436060249,
+      "ci95": [
+        -0.0033473036032319117,
+        0.0020608796001653175
+      ],
+      "ci90": [
+        -0.0029294132250843345,
+        0.0016108609414323515
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": false,
+      "cumple": true
+    },
+    "AG": {
+      "A": "HGB-AG-S0H",
+      "B": "HGB-AG-S0",
+      "n": 19251,
+      "rmse_A": 0.5096625512240244,
+      "rmse_B": 0.5195996667544853,
+      "delta": -0.00993711553046106,
+      "ci95": [
+        -0.018947135631556193,
+        -0.0020308555563536813
+      ],
+      "ci90": [
+        -0.017254181583329364,
+        -0.002841751942365151
+      ],
+      "tost_equivalente": true,
+      "mejor": true,
+      "peor_significativo": false,
+      "cumple": true
+    }
+  },
+  "Q6": {
+    "OMERA5": {
+      "A": "media-OMERA5",
+      "B": "media-OMBM",
+      "n": 19251,
+      "rmse_A": 0.39896940821684435,
+      "rmse_B": 0.3769574953807868,
+      "delta": 0.022011912836057523,
+      "ci95": [
+        0.009253335743152666,
+        0.03513431400032229
+      ],
+      "ci90": [
+        0.011086761371970932,
+        0.03284475907303427
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": true
+    },
+    "ERA5L": {
+      "A": "media-ERA5L",
+      "B": "media-OMBM",
+      "n": 19251,
+      "rmse_A": 0.4002599485503979,
+      "rmse_B": 0.3769574953807868,
+      "delta": 0.023302453169611104,
+      "ci95": [
+        0.01091338677340528,
+        0.03591503914481109
+      ],
+      "ci90": [
+        0.012652624391703848,
+        0.03375683432634639
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": true
+    },
+    "ERA5": {
+      "A": "media-ERA5",
+      "B": "media-OMBM",
+      "n": 19251,
+      "rmse_A": 0.3940757425744556,
+      "rmse_B": 0.3769574953807868,
+      "delta": 0.01711824719366878,
+      "ci95": [
+        0.005134132490218232,
+        0.02910227705652835
+      ],
+      "ci90": [
+        0.006789150534212663,
+        0.02712866627604398
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": true
+    },
+    "AG": {
+      "A": "media-AG",
+      "B": "media-OMBM",
+      "n": 19251,
+      "rmse_A": 0.41143041542932235,
+      "rmse_B": 0.3769574953807868,
+      "delta": 0.03447292004853558,
+      "ci95": [
+        0.026401885635016005,
+        0.043346834645832055
+      ],
+      "ci90": [
+        0.027461863379500618,
+        0.041761101815339326
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": true
+    }
+  },
+  "Q4": {
+    "A": "HGB-OMERA5-S0",
+    "B": "HGB-OMBM-S0",
+    "n": 19251,
+    "rmse_A": 0.48131766732644593,
+    "rmse_B": 0.4329475667441324,
+    "delta": 0.0483701005823135,
+    "ci95": [
+      0.020965082956763387,
+      0.07387974412939183
+    ],
+    "ci90": [
+      0.02579575759737565,
+      0.06964733876119818
+    ],
+    "tost_equivalente": false,
+    "mejor": false,
+    "peor_significativo": true,
+    "cumple": false,
+    "ventaja_del_IFS": false
+  },
+  "Q5": {
+    "A": "HGB-ERA5L-S0",
+    "B": "HGB-OMERA5-S0",
+    "n": 19251,
+    "rmse_A": 0.48166218900551094,
+    "rmse_B": 0.48131766732644593,
+    "delta": 0.00034452167906501296,
+    "ci95": [
+      -0.00340808706910047,
+      0.003998429305131373
+    ],
+    "ci90": [
+      -0.0028046960147750876,
+      0.003401577278693987
+    ],
+    "tost_equivalente": true,
+    "mejor": false,
+    "peor_significativo": false,
+    "cumple": true,
+    "invalida_fuentes_CDS": false
+  },
+  "decision": {
+    "caso": 1,
+    "candidatas": [
+      "ERA5"
+    ],
+    "texto": "fuente(s) abierta(s) candidata(s): ERA5 (CDS); por RMSE, ERA5 (CDS). La adopcion la decide Josep con los resultados; repetirla en el 06 es recomendable"
+  }
+}
