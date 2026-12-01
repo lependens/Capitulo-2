@@ -3,12 +3,15 @@ name: backfill
 # Descarga historica manual (por estacion y anio). Es idempotente: lo ya descargado se omite.
 
 on:
+  # tambien por API: gh api repos/.../dispatches -f event_type=om-backfill -f client_payload[product]=archive_era5s ...
+  repository_dispatch:
+    types: [om-backfill]
   workflow_dispatch:
     inputs:
       product:
         description: "Producto de Open-Meteo"
         type: choice
-        options: [archive, archive_lluvia, historical_forecast]
+        options: [archive, archive_lluvia, archive_era5s, historical_forecast]
         default: archive
       start:
         description: "Fecha inicial (YYYY-MM-DD)"
@@ -31,7 +34,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,12 +43,14 @@ jobs:
       - name: Descargar
         env:
           PYTHONPATH: src
-          PRODUCT: ${{ inputs.product }}
-          START: ${{ inputs.start }}
-          END: ${{ inputs.end }}
-          STATIONS: ${{ inputs.stations }}
+          PRODUCT: ${{ inputs.product || github.event.client_payload.product }}
+          START: ${{ inputs.start || github.event.client_payload.start }}
+          END: ${{ inputs.end || github.event.client_payload.end }}
+          STATIONS: ${{ inputs.stations || github.event.client_payload.stations }}
+          HOURLY_WEIGHT: ${{ github.event.client_payload.hourly_weight || '4000' }}
         run: |
-          python -m openmeteo_et0 backfill --product "$PRODUCT" --start "$START" --end "$END" --stations "$STATIONS"
+          python -m openmeteo_et0 backfill --product "$PRODUCT" --start "$START" --end "$END" --stations "$STATIONS" \
+            --hourly-weight "$HOURLY_WEIGHT"
       - name: Verificar hashes
         if: always()
         env:
@@ -55,7 +60,7 @@ jobs:
         if: always()
         env:
           PYTHONPATH: src
-          PRODUCT: ${{ inputs.product }}
+          PRODUCT: ${{ inputs.product || github.event.client_payload.product }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
