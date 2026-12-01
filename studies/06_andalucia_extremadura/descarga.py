@@ -25,6 +25,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from openmeteo_et0 import cli, store  # noqa: E402
 from openmeteo_et0.stations import load_stations  # noqa: E402
 
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location("fetch_agera5", ROOT / "tools" / "fetch_agera5.py")
+fa = _ilu.module_from_spec(_spec)  # herramienta del estudio 03.4 (se importa, no se copia)
+_spec.loader.exec_module(fa)
+
 DATA = HERE / "data"
 RAW_OM = DATA / "raw_om"
 RAW_AG = DATA / "raw_ag"
@@ -49,9 +54,48 @@ def pending(raw_dir=RAW_OM, catalog=CATALOGO, product="archive", start=START, en
     return [c for c in expected_chunks(catalog, start, end) if c not in done]
 
 
-def pending_agera5(raw_dir=RAW_AG, catalog=CATALOGO, tag="serie_location"):
-    done = {r["station_code"] for r in store.read_manifest(raw_dir) if r["product"] == "agera5" and r["tag"] == tag}
+def pending_agera5(raw_dir=RAW_AG, catalog=CATALOGO, start=START, end=END):
+    tag = f"{start}_{end}"
+    done = {r["station_code"] for r in store.read_manifest(raw_dir) if r["product"] == fa.PRODUCT and r["tag"] == tag}
     return [st.code for st in load_stations(catalog) if st.code not in done]
+
+
+def fetch_agera5_parallel(catalog=CATALOGO, raw_dir=RAW_AG, start=START, end=END, workers=4, max_minutes=None,
+                          retriever=None, clock=None):
+    """Envoltorio del 06 sobre tools/fetch_agera5.py (03.4): misma peticion (fa.build_request, una por estacion con
+    todo el periodo), misma descripcion y mismo guardado que fa.run_fetch, pero con `workers` peticiones a la vez en
+    la cola del CDS y sin enviar nuevas pasados `max_minutes`. El guardado es secuencial (manifiesto)."""
+    import time as _t
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    retriever = retriever or fa.cds_retrieve
+    clock = clock or _t.monotonic
+    t0 = clock()
+    tag = f"{start}_{end}"
+    todo = [st for st in load_stations(catalog) if st.code in set(pending_agera5(raw_dir, catalog, start, end))]
+    print(f"AgERA5: {len(todo)} estaciones pendientes")
+    failures = []
+
+    def one(st):
+        if max_minutes is not None and clock() - t0 > max_minutes * 60:
+            return st, None, None
+        req = fa.build_request(st.latitude, st.longitude, start, end)
+        try:
+            return st, req, retriever(req)
+        except Exception as e:  # noqa: BLE001
+            return st, req, e
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        for fut in as_completed([ex.submit(one, st) for st in todo]):
+            st, req, res = fut.result()
+            if req is None:
+                continue
+            if isinstance(res, Exception):
+                failures.append(f"{st.code}: {type(res).__name__}: {str(res)[:300]}")
+                print(f"! {st.code}: {type(res).__name__}: {str(res)[:300]}", file=sys.stderr)
+                continue
+            p = store.save_raw(fa.PRODUCT, st.code, tag, fa.describe(req), res, raw_dir, ext=fa.sniff_ext(res))
+            print(f"+ {st.code}: {len(res)} bytes -> {p.name}")
+    return failures
 
 
 def present_files(raw_dir=RAW_OM):
@@ -117,6 +161,9 @@ def main(argv=None):
     e.add_argument("--antes", required=True)
     e.add_argument("--tar", required=True)
     e.add_argument("--asset", required=True)
+    g = sub.add_parser("agera5")
+    g.add_argument("--workers", type=int, default=4)
+    g.add_argument("--max-minutes", type=float)
     c = sub.add_parser("comprobar")
     c.add_argument("--dir", required=True)
     c.add_argument("--prefijo", default="")
@@ -126,6 +173,10 @@ def main(argv=None):
         print(len(pending_agera5() if a.fuente == "ag" else pending()))
     elif a.cmd == "lista":
         print("\n".join(present_files(raw)) if raw.exists() else "")
+    elif a.cmd == "agera5":
+        fails = fetch_agera5_parallel(workers=a.workers, max_minutes=a.max_minutes)
+        if fails:
+            print(f"{len(fails)} fallidas: se reintentan en la proxima ejecucion", file=sys.stderr)
     elif a.cmd == "empaquetar":
         before = Path(a.antes).read_text(encoding="utf-8").split() if Path(a.antes).exists() else []
         print(package(before, Path(a.tar), a.asset, raw_dir=raw))

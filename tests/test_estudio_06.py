@@ -148,48 +148,46 @@ class DescargaTest(unittest.TestCase):
                             r["station_code"])
 
 
-spec3 = importlib.util.spec_from_file_location("fetch_agera5", ROOT / "tools/fetch_agera5.py")
-ag = importlib.util.module_from_spec(spec3)
-spec3.loader.exec_module(ag)
-
-
 class Agera5Test(unittest.TestCase):
+    """La herramienta es la del 03.4 (tools/fetch_agera5.py); aqui solo el envoltorio paralelo del 06."""
+
     def test_variables_exist_in_cds_process(self):
         proc = json.loads((ROOT / "studies/06_andalucia_extremadura/data/agera5_cds/process_timeseries.json")
                           .read_text())
         allowed = set(proc["inputs"]["variable"]["schema"]["items"]["enum"])
-        self.assertTrue(set(ag.VARIABLES) <= allowed)
-        self.assertEqual(set(proc["inputs"]), {"variable", "area", "data_format"})
-        st = load_stations(codes=["IB02"])[0]
-        self.assertEqual(ag.build_request(st)["date"], "2004-01-01/2026-10-31")
+        self.assertTrue(set(des.fa.VARIABLES) <= allowed)
 
-    def test_request_and_store(self):
+    def test_parallel_fetch_with_failures_and_resume(self):
         import io as _io
         import zipfile as _zip
-        st = load_stations(codes=["IB02"])[0]
-        req = ag.build_request(st, "celda")
-        n, w, s, e = req["area"]
-        self.assertAlmostEqual(n - s, 0.1, places=6)
-        self.assertLess(w, st.longitude)
         buf = _io.BytesIO()
         with _zip.ZipFile(buf, "w") as z:
-            z.writestr("a.csv", "time,x\n2004-01-01,1\n")
+            z.writestr("a.csv", "valid_time,x\n2004-01-01,1\n")
         body = buf.getvalue()
         with tempfile.TemporaryDirectory() as td:
-            f = ag.fetch([st], Path(td), mode="celda", retrieve=lambda r: body)
-            self.assertEqual(f, [])
-            rows = __import__("openmeteo_et0").store.read_manifest(Path(td))
-            self.assertEqual(rows[0]["product"], "agera5")
-            self.assertTrue(rows[0]["file"].endswith(".zip.gz"))
+            csvp = Path(td) / "c.csv"
+            cat.write_csv(csvp, cat.build_rows(fake_catalog()))
+            raw = Path(td) / "raw"
+
+            def retr(req):
+                if req["location"]["latitude"] > 38:      # BA05 falla
+                    raise RuntimeError("cola")
+                return body
+            f = des.fetch_agera5_parallel(csvp, raw, workers=3, retriever=retr)
+            self.assertEqual(len(f), 1)
+            rows = __import__("openmeteo_et0").store.read_manifest(raw)
+            self.assertEqual(sorted(r["station_code"] for r in rows), ["AL01", "SE20"])
+            self.assertEqual(rows[0]["tag"], "2004-01-01_2026-10-31")
+            self.assertEqual(des.pending_agera5(raw, csvp), ["BA05"])
             self.assertNotIn("key", rows[0]["url"].lower())
-            ag.fetch([st], Path(td), mode="celda", retrieve=lambda r: 1 / 0)  # ya descargado: no llama
-            st2 = load_stations(codes=["IB03", "IB04", "IB05"])
-            f2 = ag.fetch(st2, Path(td), workers=3,
-                          retrieve=lambda r: (_ for _ in ()).throw(RuntimeError("cola")) if r["location"]["latitude"] < 39.5
-                          else body)
-            self.assertEqual(len(f2), 1)              # IB05 (39.47) falla, IB03 e IB04 se guardan
-            self.assertEqual(len(__import__("openmeteo_et0").store.read_manifest(Path(td))), 3)
-        self.assertEqual(ag.summarize(body)["ficheros"][0]["lineas"], 2)
+            calls = []
+            des.fetch_agera5_parallel(csvp, raw, workers=2, retriever=lambda r: calls.append(r) or body)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(des.pending_agera5(raw, csvp), [])
+            # sin tiempo: no envia ninguna
+            self.assertEqual(des.fetch_agera5_parallel(csvp, Path(td) / "raw2", max_minutes=0,
+                                                       retriever=lambda r: 1 / 0, clock=iter([0, 100, 100, 100]).__next__),
+                             [])
 
 
 spec4 = importlib.util.spec_from_file_location("referencia06", ROOT / "studies/06_andalucia_extremadura/referencia.py")

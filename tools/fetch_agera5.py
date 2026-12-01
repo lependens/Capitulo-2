@@ -1,185 +1,360 @@
-"""AgERA5 v2.0 en serie por punto (CDS de Copernicus, licencia CC-BY 4.0, DOI 10.24381/f9c1f09d).
+"""Descarga de AgERA5 v2.0 (Copernicus C3S) como serie por punto, con crudo inmutable, manifiesto y SHA256.
 
-Estudios 03.4 (Baleares) y 06 (Andalucia y Extremadura). Dataset `sis-agrometeorological-indicators-timeseries`.
-El proceso del CDS (api/retrieve/v1/processes/sis-agrometeorological-indicators-timeseries, consultado el
-2026-12-01 y guardado en studies/06_andalucia_extremadura/data/agera5_cds/) solo admite `variable`, `area`
-[N, O, S, E] y `data_format` (csv | netcdf) en su esquema, pero la ejecucion exige ademas `date` con un rango
-"aaaa-mm-dd/aaaa-mm-dd" (respuesta del CDS a la sonda del 2026-12-01). Hay UNA peticion por estacion con todo
-el periodo del estudio.
+Fuente: Copernicus Climate Change Service (C3S), "Agrometeorological indicators time-series from 1979 to present
+derived from reanalysis" (AgERA5 v2.0), Climate Data Store, dataset `sis-agrometeorological-indicators-timeseries`,
+licencia CC-BY 4.0, DOI 10.24381/f9c1f09d. Toda salida derivada debe citar esta fuente.
 
-    python tools/fetch_agera5.py fetch [--stations-csv C] [--raw-dir D] [--stations IB01,IB02] [--workers N]
-                                       [--max-minutes M] [--area-mode location|celda|punto]
-    Modo por defecto `location`: la celda de 0,1 grados mas cercana (sonda del 2026-12-01: 'punto' falla con
-    ArcoDataLakeNoDataError; 'celda' y 'location' devuelven la misma celda y serie 2004-01-01..2026-10-31).
-    python tools/fetch_agera5.py sonda --stations-csv C --station X   (prueba de una estacion: resumen, sin guardar)
+Que hace:
+- `fetch`: por punto (y por tramo de anios si --chunk-years > 0) pide al CDS la serie diaria de las variables de
+  config/thresholds_v3_4.json en CSV y guarda la respuesta tal cual (zip o csv) con store.save_raw:
+  <raw-dir>/agera5/<punto>/<inicio>_<fin>__<sello>.<ext>.gz y una fila en <raw-dir>/manifest.csv. Idempotente: lo
+  ya descargado se omite. Para el estudio 06 (cientos de puntos) se usa --points con otro catalogo y --raw-dir fuera
+  de git; el manifiesto queda junto a los crudos.
+- `build`: une los crudos en una tabla diaria (unidades del proyecto: grados C, MJ m-2, mm, hPa, m/s).
+- `latency`: mide el retraso real de publicacion: ultimo dia que ofrece el formulario del CDS y ultimo dia con dato
+  en una descarga de prueba de un punto, frente a la fecha de hoy. Se guarda en data/raw/agera5_latency/.
 
-La respuesta se guarda byte a byte (gzip determinista) con URL de la peticion, fecha y SHA256 en el manifiesto
-de store.save_raw (producto `agera5`). La clave del CDS se lee de la variable de entorno CDSAPI_KEY (secreto de
-GitHub); nunca se escribe en el repo ni en los logs.
+La clave: cdsapi la lee de las variables de entorno CDSAPI_URL y CDSAPI_KEY (en Actions, del secreto CDSAPI_KEY;
+en el servidor, de ~/.cdsapirc). Este programa nunca la lee, la escribe ni la imprime.
+
+Requisitos (solo para `fetch` y `latency`): pip install cdsapi.
+
+Uso:
+    PYTHONPATH=src python tools/fetch_agera5.py fetch --start 2004-01-01 --end 2026-10-31 [--stations IB01,IB02]
+    PYTHONPATH=src python tools/fetch_agera5.py fetch ... --dry-run          # solo muestra las peticiones
+    PYTHONPATH=src python tools/fetch_agera5.py build [--out data/processed/agera5.csv]
+    PYTHONPATH=src python tools/fetch_agera5.py latency
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import io
 import json
-import os
 import sys
+import tempfile
+import time
+import urllib.request
 import zipfile
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+
 from openmeteo_et0 import store  # noqa: E402
-from openmeteo_et0.stations import load_stations  # noqa: E402
+from openmeteo_et0.stations import STATIONS_CSV, load_stations  # noqa: E402
 
 DATASET = "sis-agrometeorological-indicators-timeseries"
-CDS_URL = "https://cds.climate.copernicus.eu/api"
 PRODUCT = "agera5"
-# Nombres exactos del proceso del CDS para las variables de thresholds_v3_4.json (source.variables).
-VARIABLES = [
-    "reference_evapotranspiration",
-    "2m_temperature_24_hour_maximum",
-    "2m_temperature_24_hour_minimum",
-    "vapour_pressure_24_hour_mean",
-    "10m_wind_speed_24_hour_mean",
-    "solar_radiation_flux",
-    "precipitation_flux",
-]
-HALF_CELL = 0.05  # rejilla de 0,1 grados
-DATE_RANGE = "2004-01-01/2026-10-31"
+LATENCY_PRODUCT = "agera5_latency"
+DOI = "10.24381/f9c1f09d"
+CITATION = ("Copernicus Climate Change Service (C3S): AgERA5 v2.0, Agrometeorological indicators time-series from "
+            "1979 to present derived from reanalysis. Climate Data Store, CC-BY 4.0, DOI 10.24381/f9c1f09d")
+CATALOGUE = f"https://cds.climate.copernicus.eu/api/catalogue/v1/collections/{DATASET}"
+
+# Nombres de la API (formulario del CDS, consultado 2026-12-01) -> columna del proyecto, conversion de unidades.
+# Orden y seleccion: config/thresholds_v3_4.json -> source.variables.
+VARIABLES = {
+    "reference_evapotranspiration": ("et0_ag_mm", "mm/dia", None),            # mm day-1
+    "2m_temperature_24_hour_maximum": ("tmax_ag_c", "C", "K_to_C"),          # K
+    "2m_temperature_24_hour_minimum": ("tmin_ag_c", "C", "K_to_C"),          # K
+    "vapour_pressure_24_hour_mean": ("vp_ag_hpa", "hPa", None),              # hPa
+    "10m_wind_speed_24_hour_mean": ("wind10_ag_ms", "m/s", None),            # m s-1
+    "solar_radiation_flux": ("rs_ag_mj_m2", "MJ m-2 dia-1", "J_to_MJ"),      # J m-2 day-1
+    "precipitation_flux": ("precip_ag_mm", "mm/dia", None),                  # mm day-1
+}
+OUT_COLS = [v[0] for v in VARIABLES.values()]
+PROCESSED = ROOT / "data/processed/agera5.csv"
 
 
-def area_for(st, mode="punto"):  # noqa: C901
-    """[N, O, S, E]. 'punto': area degenerada en la estacion (la celda que la contiene);
-    'celda': caja de 0,1 grados centrada en la estacion."""
-    lat, lon = round(st.latitude, 4), round(st.longitude, 4)
-    if mode == "punto":
-        return [lat, lon, lat, lon]
-    if mode == "celda":
-        return [round(lat + HALF_CELL, 4), round(lon - HALF_CELL, 4), round(lat - HALF_CELL, 4),
-                round(lon + HALF_CELL, 4)]
-    raise ValueError(mode)
+# ---------------------------------------------------------------- peticiones
+def build_request(lat, lon, start, end, variables=tuple(VARIABLES)):
+    """Peticion de serie por punto (formato de los conjuntos *-timeseries del CDS)."""
+    return {"variable": list(variables), "location": {"latitude": round(float(lat), 4),
+                                                      "longitude": round(float(lon), 4)},
+            "date": [f"{start}/{end}"], "data_format": "csv"}
 
 
-def build_request(st, mode="punto", date_range=DATE_RANGE):
-    if mode == "location":
-        geo = {"location": {"latitude": round(st.latitude, 4), "longitude": round(st.longitude, 4)}}
-    else:
-        geo = {"area": area_for(st, mode)}
-    return {"variable": list(VARIABLES), **geo, "date": date_range, "data_format": "csv"}
-
-
-def request_tag(req):
-    """Identificador legible y estable de la peticion para el manifiesto (sin clave)."""
-    return f"{DATASET}?" + json.dumps(req, sort_keys=True, separators=(",", ":"))
-
-
-def retrieve_bytes(req, client=None):
-    if client is None:
-        import cdsapi  # solo en Actions o en el servidor
-        if not os.environ.get("CDSAPI_KEY"):
-            raise RuntimeError("falta CDSAPI_KEY")
-        client = cdsapi.Client(url=os.environ.get("CDSAPI_URL", CDS_URL), key=os.environ["CDSAPI_KEY"],
-                               quiet=True, progress=False)
-    import tempfile
-    with tempfile.TemporaryDirectory() as td:
-        target = Path(td) / "respuesta"
-        client.retrieve(DATASET, req, str(target))
-        return target.read_bytes()
-
-
-def ext_of(body: bytes):
-    return "zip" if body[:2] == b"PK" else ("nc" if body[:3] == b"CDF" or body[:4] == b"\x89HDF" else "csv")
-
-
-def csv_members(body: bytes):
-    """Lista (nombre, texto) de los CSV de la respuesta (puede venir en zip)."""
-    if ext_of(body) == "zip":
-        with zipfile.ZipFile(io.BytesIO(body)) as z:
-            return [(n, z.read(n).decode("utf-8", "replace")) for n in z.namelist() if n.lower().endswith(".csv")]
-    return [("respuesta.csv", body.decode("utf-8", "replace"))]
-
-
-def fetch(stations, raw_dir, mode="location", client=None, retrieve=retrieve_bytes, force=False, workers=1,
-          max_minutes=None, clock=None):
-    """Una peticion por estacion; con workers > 1 las peticiones esperan en la cola del CDS en paralelo (el guardado
-    es secuencial). Con max_minutes no se envian peticiones nuevas pasado ese tiempo (las ya enviadas terminan)."""
-    import time as _t
-    from concurrent.futures import ThreadPoolExecutor, as_completed
-    clock = clock or _t.monotonic
-    t0 = clock()
-    tag = f"serie_{mode}"
-    todo = [st for st in stations if force or not store.already_fetched(PRODUCT, st.code, tag, raw_dir)]
-    print(f"{len(stations) - len(todo)} ya descargadas, {len(todo)} pendientes")
-    failures = []
-
-    def one(st):
-        if max_minutes is not None and clock() - t0 > max_minutes * 60:
-            return st, None, "sin tiempo"
-        req = build_request(st, mode)
-        try:
-            return st, req, retrieve(req, client) if client is not None else retrieve(req)
-        except Exception as e:  # noqa: BLE001  sigue con el resto
-            return st, req, e
-
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-        for fut in as_completed([ex.submit(one, st) for st in todo]):
-            st, req, res = fut.result()
-            if res == "sin tiempo":
-                continue
-            if isinstance(res, Exception):
-                failures.append(f"{st.code}: {str(res)[:300]}")
-                print(f"! {PRODUCT} {st.code}: {str(res)[:300]}", file=sys.stderr)
-                continue
-            store.save_raw(PRODUCT, st.code, tag, request_tag(req), res, raw_dir, ext=ext_of(res))
-            print(f"+ {PRODUCT} {st.code}: {len(res)} bytes")
-    return failures
-
-
-def summarize(body: bytes):
-    out = {"bytes": len(body), "formato": ext_of(body), "ficheros": []}
-    for name, text in csv_members(body):
-        lines = text.splitlines()
-        out["ficheros"].append({"nombre": name, "lineas": len(lines), "cabecera": lines[:3],
-                                "ultimas": lines[-2:]})
+def chunks(start, end, years=0):
+    """Tramos [inicio, fin]; years=0 -> un solo tramo con todo el periodo."""
+    s, e = date.fromisoformat(start), date.fromisoformat(end)
+    if e < s:
+        raise ValueError("end anterior a start")
+    if years <= 0:
+        return [(s.isoformat(), e.isoformat())]
+    out, y = [], s.year
+    while y <= e.year:
+        a = max(s, date(y, 1, 1))
+        b = min(e, date(y + years - 1, 12, 31))
+        out.append((a.isoformat(), b.isoformat()))
+        y += years
     return out
 
 
+def describe(request):
+    """Texto para el manifiesto y los logs: sin clave (la peticion no la contiene)."""
+    return f"cds:{DATASET}?" + json.dumps(request, sort_keys=True, separators=(",", ":"))
+
+
+def sniff_ext(body: bytes):
+    if body[:4] == b"PK\x03\x04":
+        return "zip"
+    if body[:4] in (b"\x89HDF", b"CDF\x01", b"CDF\x02"):
+        return "nc"
+    return "csv"
+
+
+def cds_retrieve(request):
+    """Descarga con cdsapi y devuelve los bytes. La clave la toma cdsapi del entorno o de ~/.cdsapirc."""
+    import cdsapi  # solo aqui: el resto del modulo (y los tests) no lo necesita
+
+    c = cdsapi.Client(quiet=True, progress=False)
+    with tempfile.TemporaryDirectory() as tmp:
+        target = Path(tmp) / "agera5.bin"
+        c.retrieve(DATASET, request, str(target))
+        return target.read_bytes()
+
+
+def run_fetch(start, end, codes=None, points=STATIONS_CSV, raw_dir=store.RAW_DIR, chunk_years=0, force=False,
+              dry_run=False, retriever=cds_retrieve, pause=1.0, sleep=time.sleep, out=print):
+    failures = []
+    for st in load_stations(points, codes=codes):
+        for a, b in chunks(start, end, chunk_years):
+            tag = f"{a}_{b}"
+            req = build_request(st.latitude, st.longitude, a, b)
+            if not force and store.already_fetched(PRODUCT, st.code, tag, raw_dir):
+                out(f"= {st.code} {tag}: ya descargado")
+                continue
+            if dry_run:
+                out(f"? {st.code} {tag}: {json.dumps(req)}")
+                continue
+            try:
+                body = retriever(req)
+                p = store.save_raw(PRODUCT, st.code, tag, describe(req), body, raw_dir, ext=sniff_ext(body))
+                out(f"+ {st.code} {tag}: {len(body)} bytes -> {p.name}")
+            except Exception as e:  # sigue con el resto y falla al final; el mensaje de cdsapi no lleva la clave
+                failures.append(f"{st.code} {tag}: {type(e).__name__}: {e}")
+                out(f"! {st.code} {tag}: {type(e).__name__}: {e}")
+            sleep(pause)
+    return failures
+
+
+# ---------------------------------------------------------------- lectura de la respuesta
+def _csv_texts(body: bytes):
+    if sniff_ext(body) == "zip":
+        with zipfile.ZipFile(io.BytesIO(body)) as z:
+            for n in sorted(z.namelist()):
+                if n.lower().endswith(".csv"):
+                    yield n, z.read(n).decode("utf-8-sig")
+    elif sniff_ext(body) == "csv":
+        yield "respuesta.csv", body.decode("utf-8-sig")
+    else:
+        raise ValueError("respuesta en NetCDF: pedir data_format=csv")
+
+
+DATE_KEYS = ("date", "time", "valid_time", "day")
+LAT_KEYS = ("latitude", "lat")
+LON_KEYS = ("longitude", "lon")
+
+
+# Nombres que AgERA5 usa en sus ficheros (v1.x: Temperature_Air_2m_Max_24h, ...), normalizados en minusculas con "_".
+ALIASES = {
+    "reference_evapotranspiration": ["reference_evapotranspiration", "et0"],
+    "2m_temperature_24_hour_maximum": ["temperature_air_2m_max_24h", "t2m_max", "tmax"],
+    "2m_temperature_24_hour_minimum": ["temperature_air_2m_min_24h", "t2m_min", "tmin"],
+    "vapour_pressure_24_hour_mean": ["vapour_pressure_mean", "vapour_pressure", "vp"],
+    "10m_wind_speed_24_hour_mean": ["wind_speed_10m_mean", "ws10_mean", "wind_speed"],
+    "solar_radiation_flux": ["solar_radiation_flux", "srf"],
+    "precipitation_flux": ["precipitation_flux", "prec", "pr"],
+}
+
+
+def _norm(s):
+    return s.strip().lower().replace("-", "_").replace(" ", "_")
+
+
+def _match_variable(col):
+    """Columna del CSV -> nombre de la API: nombre exacto, nombre que lo contenga o alias conocido."""
+    c = _norm(col)
+    for api in VARIABLES:
+        if c == api or api in c:
+            return api
+    for api, al in ALIASES.items():
+        if c in al or any(len(a) > 6 and a in c for a in al):
+            return api
+    return None
+
+
+def _var_from_filename(name):
+    hits = {api for api in VARIABLES if _match_variable(Path(name).stem) == api}
+    return hits.pop() if len(hits) == 1 else None
+
+
+def _convert(api, value):
+    if value is None or value == "" or value.lower() in ("nan", "--"):
+        return None
+    v = float(value)
+    conv = VARIABLES[api][2]
+    if conv == "K_to_C":
+        return v - 273.15
+    if conv == "J_to_MJ":
+        return v / 1e6
+    return v
+
+
+def parse_response(body: bytes):
+    """Devuelve ({fecha: {columna: valor}}, {"grid_lat":..., "grid_lon":...}).
+
+    Admite: un CSV ancho (una columna por variable), varios CSV (uno por variable, con la columna de valor con su
+    nombre corto o largo) o CSV largos con columna 'variable' y 'value'. Si una columna de valor no se reconoce y el
+    fichero es de una sola variable (por su nombre), se asigna a esa variable. Error si queda algo sin reconocer.
+    """
+    rows, grid = {}, {}
+    for name, text in _csv_texts(body):
+        lines = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
+        rd = csv.DictReader(lines)
+        cols = rd.fieldnames or []
+        low = {c.strip().lower(): c for c in cols}
+        dcol = next((low[k] for k in DATE_KEYS if k in low), None)
+        if dcol is None:
+            raise ValueError(f"{name}: sin columna de fecha ({cols})")
+        latc = next((low[k] for k in LAT_KEYS if k in low), None)
+        lonc = next((low[k] for k in LON_KEYS if k in low), None)
+        long_fmt = "variable" in low and "value" in low
+        skip = {dcol, latc, lonc} | {c for c in cols if c.strip().lower() in ("x", "y", "crs", "spatial_ref",
+                                                                                "station", "location", "point")}
+        value_cols = [c for c in cols if c not in skip]
+        file_var = _var_from_filename(name)
+        mapping = {}
+        if not long_fmt:
+            for c in value_cols:
+                api = _match_variable(c)
+                if api is None and file_var and len(value_cols) == 1:
+                    api = file_var
+                if api is None:
+                    raise ValueError(f"{name}: columna no reconocida {c!r} (columnas {cols})")
+                mapping[c] = api
+        for r in rd:
+            d = r[dcol].strip()[:10]
+            if latc and lonc and r.get(latc):
+                grid.setdefault("grid_lat", float(r[latc]))
+                grid.setdefault("grid_lon", float(r[lonc]))
+            out = rows.setdefault(d, {})
+            if long_fmt:
+                api = _match_variable(r[low["variable"]])
+                if api is None:
+                    raise ValueError(f"{name}: variable no reconocida {r[low['variable']]!r}")
+                out[VARIABLES[api][0]] = _convert(api, r[low["value"]])
+            else:
+                for c, api in mapping.items():
+                    out[VARIABLES[api][0]] = _convert(api, r[c])
+    return rows, grid
+
+
+def build_table(raw_dir=store.RAW_DIR, out_path=PROCESSED):
+    """Une los crudos (ultima captura por punto y tramo) en una tabla diaria ordenada. Devuelve (ruta, filas)."""
+    latest = {}
+    for r in store.read_manifest(raw_dir):
+        if r["product"] == PRODUCT:
+            k = (r["station_code"], r["tag"])
+            if k not in latest or r["fetched_at_utc"] > latest[k]["fetched_at_utc"]:
+                latest[k] = r
+    table = {}
+    for (code, _tag), r in sorted(latest.items()):
+        rows, grid = parse_response(store.load_raw(r["file"], raw_dir))
+        for d, vals in rows.items():
+            table[(code, d)] = {**vals, **grid, "fetched_at_utc": r["fetched_at_utc"]}
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fields = ["station_code", "date", *OUT_COLS, "grid_lat", "grid_lon", "fetched_at_utc"]
+    with open(out_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        for (code, d) in sorted(table):
+            v = table[(code, d)]
+            w.writerow({"station_code": code, "date": d,
+                        **{c: ("" if v.get(c) is None else round(v[c], 6)) for c in fields[2:-1]},
+                        "fetched_at_utc": v["fetched_at_utc"]})
+    return out_path, len(table)
+
+
+# ---------------------------------------------------------------- retraso de publicacion
+def catalogue_max_end(opener=urllib.request.urlopen):
+    """Ultimo dia que ofrece el formulario publico del CDS (sin clave)."""
+    with opener(CATALOGUE, timeout=60) as r:
+        coll = json.load(r)
+    form = next(l["href"] for l in coll["links"] if l.get("rel") == "form")
+    with opener(form, timeout=60) as r:
+        widgets = json.load(r)
+    w = next(w for w in widgets if w.get("name") == "date")
+    return w["details"]["maxEnd"]
+
+
+def run_latency(today=None, code="IB04", points=STATIONS_CSV, raw_dir=store.RAW_DIR, retriever=cds_retrieve,
+                max_end_fn=catalogue_max_end, window_days=60, out=print):
+    """Pide los ultimos `window_days` dias hasta el maxEnd del formulario (ET0 y Tmax) en un punto y registra el
+    ultimo dia con dato. Retraso = hoy - ultimo dia con dato. Guarda crudo y un resumen JSON."""
+    today = today or datetime.now(timezone.utc).date()
+    max_end = date.fromisoformat(max_end_fn())
+    start = date.fromordinal(max_end.toordinal() - window_days)
+    st = load_stations(points, codes=[code])[0]
+    req = build_request(st.latitude, st.longitude, start.isoformat(), max_end.isoformat(),
+                        ("reference_evapotranspiration", "2m_temperature_24_hour_maximum"))
+    body = retriever(req)
+    tag = f"probe_{today.isoformat()}"
+    store.save_raw(LATENCY_PRODUCT, st.code, tag, describe(req), body, raw_dir, ext=sniff_ext(body))
+    rows, _ = parse_response(body)
+    with_data = sorted(d for d, v in rows.items() if v.get("et0_ag_mm") is not None)
+    last = with_data[-1] if with_data else None
+    res = {"checked_on_utc": today.isoformat(), "station_code": st.code, "form_max_end": max_end.isoformat(),
+           "last_day_with_data": last,
+           "lag_days_form": (today - max_end).days,
+           "lag_days_data": (today - date.fromisoformat(last)).days if last else None,
+           "source": CITATION}
+    p = Path(raw_dir) / LATENCY_PRODUCT / f"summary_{today.isoformat()}.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out(json.dumps(res, ensure_ascii=False))
+    return res
+
+
+def _codes(v):
+    return [c.strip() for c in v.split(",") if c.strip()] if v else None
+
+
 def main(argv=None):
-    p = argparse.ArgumentParser()
-    sub = p.add_subparsers(dest="cmd", required=True)
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch")
-    f.add_argument("--stations-csv")
-    f.add_argument("--raw-dir", default=str(store.RAW_DIR))
-    f.add_argument("--stations")
-    f.add_argument("--area-mode", default="location", choices=["punto", "celda", "location"])
+    f.add_argument("--start", required=True)
+    f.add_argument("--end", required=True)
+    f.add_argument("--stations", default="")
+    f.add_argument("--points", default=str(STATIONS_CSV), help="CSV con el formato de config/stations.csv")
+    f.add_argument("--raw-dir", default=str(store.RAW_DIR), help="fuera de git para el estudio 06")
+    f.add_argument("--chunk-years", type=int, default=0, help="0 = todo el periodo en una peticion")
     f.add_argument("--force", action="store_true")
-    f.add_argument("--workers", type=int, default=1)
-    f.add_argument("--max-minutes", type=float)
-    s = sub.add_parser("sonda")
-    s.add_argument("--stations-csv")
-    s.add_argument("--station", required=True)
-    s.add_argument("--out", required=True)
-    a = p.parse_args(argv)
-    csvp = Path(a.stations_csv) if a.stations_csv else None
+    f.add_argument("--dry-run", action="store_true")
+    f.add_argument("--pause", type=float, default=1.0)
+    b = sub.add_parser("build")
+    b.add_argument("--raw-dir", default=str(store.RAW_DIR))
+    b.add_argument("--out", default=str(PROCESSED))
+    lt = sub.add_parser("latency")
+    lt.add_argument("--station", default="IB04")
+    lt.add_argument("--raw-dir", default=str(store.RAW_DIR))
+    a = ap.parse_args(argv)
     if a.cmd == "fetch":
-        codes = [c for c in (a.stations or "").split(",") if c] or None
-        sts = load_stations(csvp, codes=codes) if csvp else load_stations(codes=codes)
-        fails = fetch(sts, Path(a.raw_dir), a.area_mode, force=a.force, workers=a.workers,
-                      max_minutes=a.max_minutes)
+        fails = run_fetch(a.start, a.end, _codes(a.stations), Path(a.points), Path(a.raw_dir), a.chunk_years,
+                          a.force, a.dry_run, pause=a.pause)
         if fails:
-            print(f"{len(fails)} fallidas (se reintentan en la proxima ejecucion)", file=sys.stderr)
+            print(f"{len(fails)} descargas fallidas:", *fails, sep="\n  ", file=sys.stderr)
+            return 1
         return 0
-    st = (load_stations(csvp, codes=[a.station]) if csvp else load_stations(codes=[a.station]))[0]
-    res = {}
-    for mode in ("punto", "celda", "location"):
-        req = build_request(st, mode)
-        try:
-            res[mode] = {"peticion": req, **summarize(retrieve_bytes(req))}
-        except Exception as e:  # noqa: BLE001
-            res[mode] = {"peticion": req, "error": str(e)[:600]}
-    Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps(res, indent=1, ensure_ascii=False)[:3000])
+    if a.cmd == "build":
+        p, n = build_table(Path(a.raw_dir), Path(a.out))
+        print(f"{p}: {n} filas")
+        return 0
+    run_latency(code=a.station, raw_dir=Path(a.raw_dir))
     return 0
 
 

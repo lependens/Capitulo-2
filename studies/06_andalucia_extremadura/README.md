@@ -63,7 +63,7 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 |---|---|---|
 | 0. Catálogo | Hecho: Info/ESTACIONES (635 estaciones, SHA256 `031467e7…115d`); 181 en Andalucía y Extremadura, **130 con prefiltro** de fechas (94 + 36). `HU` es Huesca | `catalogo.py`, `data/catalogo_*.csv` |
 | 0. Open-Meteo | En marcha: workflow diario `estudio06-openmeteo` (8.500 llamadas ponderadas/día, cota conservadora de 26 por estación-año): 2.856 trozos, unos 9 días | crudos en la release `datos-06`; `data/raw_om/manifest.csv`, `data/assets.csv` |
-| 0. AgERA5 | En marcha: workflow diario `estudio06-agera5` (`tools/fetch_agera5.py`, celda de 0,1° más cercana, 2004-01-01..2026-10-31, 4 peticiones en paralelo) | release `datos-06`; `data/raw_ag/manifest.csv` |
+| 0. AgERA5 | En marcha: workflow diario `estudio06-agera5` (`tools/fetch_agera5.py` del 03.4 con un envoltorio paralelo en `descarga.py`, celda de 0,1° más cercana, 2004-01-01..2026-10-31, 4 peticiones en paralelo) | release `datos-06`; `data/raw_ag/manifest.csv` |
 | 2. Referencia | Código listo (`referencia.py`, reutiliza `tools/build_reference_from_raw.py`). **Control de Baleares superado:** 19.272 filas de 2020–2025 iguales, diferencia máxima 3·10⁻⁸ mm/día, metadatos del catálogo iguales a los de Capitulo-1 | `results/control_baleares.json` |
 | 3. Lista | Código listo (`lista.py`); espera a los crudos SIAR de estas regiones en `datos_siar_v3` | — |
 | 4. Terreno | Hecho para las 130: Copernicus DEM GLO-30 (25 tiles con SHA256) y costa de Natural Earth | `terreno.py`, `data/terreno.csv`, `data/terreno.manifest.json` |

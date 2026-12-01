@@ -1,6 +1,6 @@
 name: estudio06-agera5
 
-# Estudio 06 (y valido para el 03.4): AgERA5 v2.0 serie por punto (CDS de Copernicus, CC-BY 4.0,
+# Estudio 06: AgERA5 con tools/fetch_agera5.py del 03.4 (envoltorio paralelo en descarga.py). AgERA5 v2.0 serie por punto (CDS de Copernicus, CC-BY 4.0,
 # DOI 10.24381/f9c1f09d) para las estaciones de studies/06_andalucia_extremadura/data/catalogo_descarga.csv.
 # Una peticion por estacion (celda de 0,1 grados mas cercana, 2004-01-01..2026-10-31), 4 en paralelo en la cola
 # del CDS, y no envia peticiones nuevas pasadas 4,5 h; la siguiente ejecucion sigue. Crudos como .tar en la
@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 340
     env:
       CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+      CDSAPI_URL: https://cds.climate.copernicus.eu/api
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,8 +54,7 @@ jobs:
         if: steps.p.outputs.n != '0'
         run: |
           pip install --quiet cdsapi
-          python tools/fetch_agera5.py fetch --stations-csv "$D/data/catalogo_descarga.csv" --raw-dir "$D/data/raw_ag" \
-            --workers 4 --max-minutes 270
+          python $D/descarga.py agera5 --workers 4 --max-minutes 270
       - name: Subir crudos nuevos y guardar manifiestos
         if: always() && steps.p.outputs.n != '0'
         run: |
