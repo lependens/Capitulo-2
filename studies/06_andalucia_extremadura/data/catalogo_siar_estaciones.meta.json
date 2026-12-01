@@ -1,0 +1,8 @@
+{
+  "endpoint": "Info/ESTACIONES",
+  "api_base": "https://servicio.mapa.gob.es/siarapi/API/V1",
+  "fetched_at_utc": "2026-12-01T11:50:58Z",
+  "sha256_response": "031467e7432f1a4f14e80d51a0fcca96c107dcfcf603f1d626667ed429f1115d",
+  "bytes": 209203,
+  "n_registros": 635
+}

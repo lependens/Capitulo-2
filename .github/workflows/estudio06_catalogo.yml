@@ -1,0 +1,49 @@
+name: estudio06-catalogo
+
+# Estudio 06, fase 0: catalogo SIAR (Info/ESTACIONES, solo metadatos, sin PM). Una consulta.
+# Se lanza al subir este fichero a la rama del estudio (o a mano). Guarda la respuesta con su SHA256
+# en studies/06_andalucia_extremadura/data/ y la commitea en la misma rama.
+
+on:
+  push:
+    branches: [estudio-06-fase0]
+    paths: [.github/workflows/estudio06_catalogo.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SIAR_NIF: ${{ secrets.SIAR_NIF }}
+      SIAR_PASSWORD: ${{ secrets.SIAR_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cliente SIAR de Capitulo-1 (commit fijado, el mismo que O1)
+        uses: actions/checkout@v4
+        with:
+          repository: lependens/Capitulo-1
+          ref: cfb43bf6adeb453cead8ec5d0cf10011b2ea4cfd
+          path: _capitulo1
+          sparse-checkout: siar-sync
+          token: ${{ secrets.CAPITULO1_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Consultar Info/ESTACIONES
+        run: |
+          pip install --quiet requests pandas
+          python studies/06_andalucia_extremadura/catalogo.py capture --capitulo1 _capitulo1
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/06_andalucia_extremadura/data
+          git commit -m "data: catalogo SIAR Info/ESTACIONES (estudio 06)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done

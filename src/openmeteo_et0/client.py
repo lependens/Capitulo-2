@@ -81,6 +81,19 @@ def build_params(product, station, start=None, end=None, models=None, forecast_d
     return params
 
 
+def call_weight(params):
+    """Peso de una peticion en el limite gratuito de Open-Meteo (formula publicada por Open-Meteo:
+    localizaciones x dias/14 x variables/10, minimo 1). Es una cota conservadora para repartir la descarga."""
+    from datetime import date as _d
+    nvars = len([v for v in params.get("daily", "").split(",") if v]) + \
+        len([v for v in params.get("hourly", "").split(",") if v])
+    if "start_date" in params:
+        days = (_d.fromisoformat(params["end_date"]) - _d.fromisoformat(params["start_date"])).days + 1
+    else:
+        days = int(params.get("forecast_days", 7)) + int(params.get("past_days", 0))
+    return max(1.0, max(1.0, days / 14) * max(1.0, nvars / 10))
+
+
 def build_url(product, params):
     return PRODUCTS[product]["url"] + "?" + urllib.parse.urlencode(params, safe=",")
 

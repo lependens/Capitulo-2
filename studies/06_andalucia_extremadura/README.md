@@ -57,6 +57,23 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 
 **Almacenamiento:** los crudos de cientos de estaciones no caben bien en git. Se guardan en el servidor (o como assets de una release) con su manifiesto y SHA256 en el repo; en el repo, solo tablas procesadas comprimidas.
 
+## Estado de la ejecución (2026-12-01)
+
+| Fase | Estado | Dónde |
+|---|---|---|
+| 0. Catálogo | Hecho: Info/ESTACIONES (635 estaciones, SHA256 `031467e7…115d`); 181 en Andalucía y Extremadura, **130 con prefiltro** de fechas (94 + 36). `HU` es Huesca | `catalogo.py`, `data/catalogo_*.csv` |
+| 0. Open-Meteo | En marcha: workflow diario `estudio06-openmeteo` (8.500 llamadas ponderadas/día, cota conservadora de 26 por estación-año): 2.856 trozos, unos 9 días | crudos en la release `datos-06`; `data/raw_om/manifest.csv`, `data/assets.csv` |
+| 0. AgERA5 | En marcha: workflow diario `estudio06-agera5` (`tools/fetch_agera5.py` del 03.4 con un envoltorio paralelo en `descarga.py`, celda de 0,1° más cercana, 2004-01-01..2026-10-31, 4 peticiones en paralelo) | release `datos-06`; `data/raw_ag/manifest.csv` |
+| 2. Referencia | Código listo (`referencia.py`, reutiliza `tools/build_reference_from_raw.py`). **Control de Baleares superado:** 19.272 filas de 2020–2025 iguales, diferencia máxima 3·10⁻⁸ mm/día, metadatos del catálogo iguales a los de Capitulo-1 | `results/control_baleares.json` |
+| 3. Lista | Código listo (`lista.py`); espera a los crudos SIAR de estas regiones en `datos_siar_v3` | — |
+| 4. Terreno | Hecho para las 130: Copernicus DEM GLO-30 (25 tiles con SHA256) y costa de Natural Earth | `terreno.py`, `data/terreno.csv`, `data/terreno.manifest.json` |
+
+**Licencia del DEM:** *Licence for the use of the Copernicus WorldDEM-30*: gratuita, mundial, permite uso comercial; obliga a atribuir («produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved») y a incluir la exención de responsabilidad de los organismos de Copernicus. La costa de Natural Earth es de dominio público.
+
+**Decisiones de método del terreno (antes de ver la PM):** altitud relativa = altitud del catálogo − media del DEM en la caja de 0,1° × 0,1° centrada en la estación (Open-Meteo no devuelve su celda porque se le pasa la altitud); pendiente y orientación por Horn 3 × 3 en el píxel de la estación (orientación 0/0 si la pendiente < 0,5°); TPI = DEM en la estación − media del DEM en el círculo de 1, 5 y 20 km.
+
+**Siguiente paso de Josep:** cuando SIAR Sync tenga las estaciones de Andalucía y Extremadura en `datos_siar_v3` de Capitulo-1 (en GitHub), avisar: `referencia.py calcular` se ejecuta en el chat (salida fuera del repo) y solo se publican los recuentos de días válidos, el QA y la lista.
+
 ## Riesgos
 
 - Referencia calculada y estaciones en parcelas de regadío (como en Baleares).

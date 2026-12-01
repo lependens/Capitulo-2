@@ -1,2 +1,5 @@
 # Manifiesto append-only: dos workflows pueden anadir lineas a la vez; se conservan ambas.
 data/raw/manifest.csv merge=union
+studies/06_andalucia_extremadura/data/raw_om/manifest.csv merge=union
+studies/06_andalucia_extremadura/data/raw_ag/manifest.csv merge=union
+studies/06_andalucia_extremadura/data/assets.csv merge=union
