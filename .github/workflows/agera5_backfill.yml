@@ -35,6 +35,7 @@ on:
 
 permissions:
   contents: write
+  checks: write
 
 concurrency:
   group: agera5-backfill
@@ -78,8 +79,10 @@ jobs:
               print(d)
           PY
       - name: Instalar cdsapi
+        id: inst
         run: pip install "cdsapi>=0.7.4"
       - name: Descargar
+        id: desc
         env:
           PYTHONPATH: src
           CDSAPI_URL: https://cds.climate.copernicus.eu/api
@@ -103,11 +106,13 @@ jobs:
             fi
           } 2>&1 | tee "$RUNNER_TEMP/agera5.log"
       - name: Verificar hashes
+        id: verif
         if: always()
         env:
           PYTHONPATH: src
         run: python -m openmeteo_et0 verify
       - name: Guardar datos en el repositorio
+        id: guardar
         if: always()
         env:
           PYTHONPATH: src
@@ -145,3 +150,24 @@ jobs:
             git push && break
             sleep $((i * 10)); git pull --rebase
           done
+      - name: Informe legible desde la API de checks (log saneado)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+          OUTCOMES: "parametros=${{ steps.p.outcome }} instalar=${{ steps.inst.outcome }} descargar=${{ steps.desc.outcome }} verificar=${{ steps.verif.outcome }} guardar=${{ steps.guardar.outcome }}"
+        run: |
+          python - <<'PY'
+          import json, os
+          k = os.environ.get("CDSAPI_KEY", "")
+          p = os.path.join(os.environ["RUNNER_TEMP"], "agera5.log")
+          t = open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else "(sin log de descarga)"
+          if k:
+              t = t.replace(k, "***")
+          body = {"name": "agera5-informe", "head_sha": os.environ["GITHUB_SHA"], "status": "completed",
+                  "conclusion": "neutral",
+                  "output": {"title": os.environ["OUTCOMES"][:200], "summary": os.environ["OUTCOMES"],
+                             "text": "```\n" + t[-60000:] + "\n```"}}
+          json.dump(body, open("/tmp/informe.json", "w"))
+          PY
+          gh api repos/${{ github.repository }}/check-runs --input /tmp/informe.json > /dev/null
