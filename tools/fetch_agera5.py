@@ -158,9 +158,11 @@ LAT_KEYS = ("latitude", "lat")
 LON_KEYS = ("longitude", "lon")
 
 
-# Nombres que AgERA5 usa en sus ficheros (v1.x: Temperature_Air_2m_Max_24h, ...), normalizados en minusculas con "_".
+# Nombres de columna que devuelve el CDS en CSV (comprobado 2026-12-01: valid_time, Wind_Speed_10m_Mean_24h,
+# Temperature_Air_2m_Max_24h, Temperature_Air_2m_Min_24h, Precipitation_Flux, ReferenceET_PenmanMonteith_FAO56,
+# Solar_Radiation_Flux, Vapour_Pressure_Mean_24h, latitude, longitude), normalizados en minusculas con "_".
 ALIASES = {
-    "reference_evapotranspiration": ["reference_evapotranspiration", "et0"],
+    "reference_evapotranspiration": ["reference_evapotranspiration", "referenceet_penmanmonteith_fao56", "referenceet", "et0"],
     "2m_temperature_24_hour_maximum": ["temperature_air_2m_max_24h", "t2m_max", "tmax"],
     "2m_temperature_24_hour_minimum": ["temperature_air_2m_min_24h", "t2m_min", "tmin"],
     "vapour_pressure_24_hour_mean": ["vapour_pressure_mean", "vapour_pressure", "vp"],
