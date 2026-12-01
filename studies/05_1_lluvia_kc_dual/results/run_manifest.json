@@ -1,0 +1,34 @@
+{
+ "fecha_utc": "2026-12-01T13:24:59+00:00",
+ "commit": "569a353449e49669606788fcd9bcb091eb09a5e2",
+ "semilla": 20261126,
+ "replicas": 2000,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "agera5": "lluvia precip_ag_mm de data/processed/agera5.csv (03.4), informativa",
+ "entradas": {
+  "data/processed/agera5.csv": "ef5d8db46a9bff5147f7c0ed7fbf88b1b35c11ae4671080e9feaa0c407d9d770",
+  "studies/03_2_loso_openmeteo_ml/results/predictions_test.csv.gz": "a44f49bc611b85a98ef5ef446d141faacb4c60b0c9e577516cce5fde3a502be0",
+  "studies/03_3_om_red_residual/results/predictions_test.csv.gz": "3d7c81b6c861176e8077f71709ad8a3799eaee4e222d28e65c11569020300bba",
+  "data/reference/reference_2020_2025.csv": "ce90829304ca2b69b89ceee4c459cb204cdc83b76180d6e9a229308ddb779060",
+  "data/reference/siar_lluvia_2020_2025.csv": "72014c718b4c45900c9e2a4157e767273a542e8b52cf749eeba34a5fa691d039",
+  "data/processed/openmeteo_archive_lluvia.csv": "ad3a2fd332d42b3faa6276ff712dcddb2fd19202ca6816d69f929c851bfe1b17",
+  "data/reference/siar_lluvia_2004_2019.csv": "7ede57c564dc7a96a6eec62d6d1a02fdbf56228469ca5f8161bdcb77b07f3759",
+  "studies/03_5_confirmacion_2026/results/folds.json": "560d90f8dbfed16b635cab02b5cbfd0f6a7fd65043e32f6ebab8f23c9ae0536d",
+  "config/thresholds_v5_1.json": "65702834ea89168fec6f0dafec0f556804a00a7a4b0dd4f81220bf606e797ff7",
+  "config/thresholds_v5.json": "059883f7728970f6b20d95b0ab27ecfd26f72d44b2ba808b38ac1a6c587add92",
+  "studies/03_5_confirmacion_2026/results/predictions_2026.csv.gz": "98ce118f2448fecfb3e8101674e72aba717e4f8fd8721205599190a5d70e77bb"
+ },
+ "salidas": {
+  "error_semanal_mensual.csv": "503a4108f460f8f1c12cef99ce168049593bc96a6f5e24965ad98e7d234af7a3",
+  "interpretation.json": "c74f11a33eaf7a99ad45279cf87c6ed6d835fffcdb1164a2fc6f9aa2b6073477",
+  "lluvia_anual_2004_2025.csv": "c78cfc5c2fd8b1e74e54dc466857bdff17b6279bdc4cb2b5dbd80829b191b2c1",
+  "lluvia_descripcion.csv": "c1204a02527ecbcc8ca2032b4c8b740638080c21d4ff72377d1bf68d02d073f6",
+  "metrics_summary.csv": "0fb10d6ffe22497669992ac0da58858110d1057d6c9d0d780625b868ce874f05",
+  "paired_ci.csv": "13d368a21f9cbc8f6ddadf441ab8ac1782e41f71c1552604b92955380b9eaf50",
+  "rain_daily.csv.gz": "79c305dbcadfe0513121ae0e6cf3ba6f4e7680975e283ebc941058e8fbfe303b",
+  "rain_params.json": "de2b5122b3aeff036570fbf1e67f18dabe7dbe8dc7d407bec99fc9c9c201c45c",
+  "units.csv.gz": "6a7c4bae9340cfe1744a7cbe85bde51a380b1c1de0d8403634b9b1c4802bcdb2"
+ }
+}
