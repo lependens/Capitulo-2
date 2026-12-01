@@ -21,7 +21,7 @@ La pregunta no cambia. Cambia de dónde salen los datos: ahora de una consulta p
 - **Quién la hace.** El workflow `.github/workflows/siar_latencia.yml` de Capitulo-2 ejecuta `tools/siar_latency_probe.py capture`. El cliente de la API se importa del `siar_worker.py` de Capitulo-1, fijado en el commit `cfb43bf6`, sin copiarlo. Así se usan la autenticación (token con NIF y contraseña cifrados), la espera por cuota, los reintentos y las comprobaciones de fecha que ya funcionan en SIAR Sync.
 - **Estaciones.** IB01, IB02, IB03, IB04, IB05, IB06, IB08, IB10 e IB11, las 9 de F1.
 - **Consulta horaria.** El workflow se lanza cada hora, en el minuto 41. Para cada estación pide `Datos/Diarios/ESTACION` desde hoy−2 hasta hoy (hoy en hora peninsular) con `DatosCalculados=true`. Incluir hoy permite ver si SIAR publica un dato parcial del día en curso. Si SIAR rechaza la ventana con hoy, se repite hasta hoy−1 y queda anotado.
-- **Barrido diario de revisiones.** La primera ejecución de cada día con hora local ≥ 12 pide también desde hoy−35 hasta hoy−3, para ver si un dato cambia semanas después.
+- **Barrido diario de revisiones.** La primera ejecución de cada día con hora local ≥ 01 pide también desde hoy−35 hasta hoy−3, para ver si un dato cambia semanas después. Si la cuota no da para el barrido, se aplaza a la ejecución siguiente y la consulta horaria se hace igual. (Hasta el 01-12-2026 era a partir de las 12; ver «Cambio del 01-12-2026».)
 - **Qué se guarda.** Todo, sin filtrar:
   - `data/raw/siar_latencia/capturas/AAAA-MM-DD.csv`, por fecha UTC de la captura. Una fila por captura, estación y fecha, con la marca UTC real de la consulta, la fecha tal como la devuelve SIAR, la fecha civil (Europe/Madrid) y todas las variables tal como llegan.
   - `data/raw/siar_latencia/estado.csv`: una fila por ejecución, con el resultado y la cuota de SIAR (peticiones y registros del día y sus máximos).
@@ -44,6 +44,23 @@ La pregunta no cambia. Cambia de dónde salen los datos: ahora de una consulta p
   - `studies/03_5_confirmacion_2026/results/o1/latencia_por_dia.csv` (una fila por estación y día).
   - `o1_resumen.json`, con mediana, P90 y máximo de la latencia por estación y global, el % disponible a las 06, 08, 10 y 12, los días parciales y las revisiones.
 - **Lectura fijada antes de ver datos.** Si al menos el 90 % de los estación-días válidos están completos a las 08:00 de d+1, la media puede servir «la ET0 de ayer» a primera hora. Si no, se informa la primera hora de d+1 a la que se llega al 90 %. Si hay revisiones con |ΔEtPMon| > 0,05 mm/día, el servicio debe recalcular los días ya servidos.
+
+## Cambio del 01-12-2026: convivencia con SIAR Sync
+
+Decidido con Josep el 01-12-2026, con un solo día de capturas y **sin haber mirado ninguna latencia**. Revisé SIAR Sync V3 en el servidor, solo leyendo:
+
+- Cuando agota la cuota, se para hasta las **02:00 de Madrid** del día siguiente (`scheduler_v3.py`). Desde esa hora consulta sin pausa, a unos 800 registros por hora, y no deja reserva: `esperar_cuota` solo lo detiene cuando la siguiente consulta ya no cabe.
+- Según su registro de consultas, agota la cuota entre las 10 y las 12 locales. El 01-12 hizo su última consulta a las 12:10, y a las 13:13 SIAR marcaba 10.632 registros de 10.000.
+
+Consecuencias para la sonda y cómo quedan:
+
+- **Barrido.** A partir de las 12 ya no quedaba cuota, así que el barrido no se habría hecho nunca. Pasa a la primera ejecución con hora local ≥ 01, que es hacia las 01:41. A esa hora la cuota ya se ha reiniciado y SIAR Sync sigue parado. Si aun así no cabe, se aplaza sin quitar la consulta horaria. El momento del día no cambia lo que mide el barrido: revisiones de hoy−35 a hoy−3.
+- **Consultas horarias.** No cambian. Las de la madrugada y la mañana (hasta las ~11:41) suelen entrar, y son las que deciden la lectura fijada de las 08:00. Desde que SIAR Sync agota la cuota hasta la medianoche, la sonda devuelve `cuota_reservada`, y esas horas quedan sin medir.
+- **Qué afecta al análisis.** Las reglas no cambian, pero hay que leerlas con esto en mente:
+  - **Las 12:00** quedan mal cubiertas. Si a las 11:41 el dato aún no estaba, suele no haber otra consulta hasta la madrugada siguiente. El día queda «sin determinar» y cuenta como «no», así que el % a las 12 está sesgado a la baja. Se informará junto con el número de días sin determinar, y no se usará para decidir.
+  - **El mismo día d por la tarde** no se ve. Un dato publicado esa tarde aparece en la consulta de las 00:41 de d+1 y cuenta como disponible a esa hora. Esto no cambia la lectura de las 08:00.
+  - **El cron de GitHub no es puntual.** La ejecución programada a las 12:41 del 01-12 salió a las 13:13. Las latencias son intervalos y se informan así.
+- **SIAR Sync no se toca.** Josep prefiere no modificarlo. Si hiciera falta medir bien las 12:00 o la tarde, la alternativa sería que SIAR Sync parase con unos 1.000 registros libres. Queda anotada, no aplicada.
 
 ## Qué necesita Josep para activarlo
 

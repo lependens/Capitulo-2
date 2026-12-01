@@ -30,7 +30,7 @@ def fake_worker(published, nif="x", max_dia=10000, usados=0, reject_today=False,
     w.FIELD_ALIASES = {"humedadMin": "HumedadMin"}
     w.SiarDailyLimitError = DailyLimit
     w.calls = []
-    w.clock = [datetime(2026, 12, 1, 9, 41, tzinfo=timezone.utc)]
+    w.clock = [datetime(2026, 11, 30, 23, 41, tzinfo=timezone.utc)]  # 00:41 local del 1-12: sin barrido
     w.obtener_token_siar = lambda n, p: "tok" * 10
     w.obtener_accesos = lambda t: {"NumAccesosDiaActual": usados, "MaxAccesosDia": max_dia,
                                    "RegistrosAcumuladosDia": reg_usados, "MaxRegistrosDia": max_reg}
@@ -82,8 +82,10 @@ class TestWindows(unittest.TestCase):
         now = datetime(2026, 11, 30, 23, 30, tzinfo=timezone.utc)
         self.assertEqual(probe.windows(now, False), [("horaria", date(2026, 11, 29), date(2026, 12, 1))])
 
-    def test_sweep_after_noon_once(self):
-        now = datetime(2026, 12, 1, 11, 41, tzinfo=timezone.utc)  # 12:41 local
+    def test_sweep_from_1am_once(self):
+        # 01-12-2026: el barrido pasa a la madrugada, antes de que SIAR Sync arranque a las 02:00
+        self.assertEqual(len(probe.windows(datetime(2026, 11, 30, 23, 41, tzinfo=timezone.utc), False)), 1)
+        now = datetime(2026, 12, 1, 0, 41, tzinfo=timezone.utc)  # 01:41 local
         names = [n for n, _a, _b in probe.windows(now, False)]
         self.assertEqual(names, ["horaria", "barrido"])
         _n, a, b = probe.windows(now, False)[1]
@@ -127,9 +129,9 @@ class TestCapture(unittest.TestCase):
         self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "ok")
 
     def test_ok_writes_raw_rows_and_station_status(self):
-        w = fake_worker(pub_after(6))
+        w = fake_worker(pub_after(0))
         self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "ok")
-        self.assertEqual(len(w.calls), 9)  # 09:41 UTC = 10:41 local: sin barrido
+        self.assertEqual(len(w.calls), 9)  # 00:41 local: sin barrido
         caps = probe.load_captures(self.raw)
         self.assertEqual({r["fecha_civil"] for r in caps}, {"2026-11-29", "2026-11-30"})
         st = probe.read_csv(self.raw / "estado_estaciones.csv")
@@ -146,9 +148,24 @@ class TestCapture(unittest.TestCase):
 
     def test_sweep_runs_once_per_local_day(self):
         w = fake_worker(pub_after(6))
-        run_hours(w, self.raw, datetime(2026, 12, 1, 11, 41, tzinfo=timezone.utc), 3)
+        run_hours(w, self.raw, datetime(2026, 11, 30, 23, 41, tzinfo=timezone.utc), 4)
         st = probe.read_csv(self.raw / "estado_estaciones.csv")
         self.assertEqual(sum(r["consulta"] == "barrido" for r in st), 1)
+        self.assertEqual([r["barrido"] for r in self.state()], ["no", "si", "no", "no"])
+
+    def test_sweep_that_does_not_fit_is_postponed_without_losing_the_hour(self):
+        now = datetime(2026, 12, 1, 0, 41, tzinfo=timezone.utc)  # 01:41 local, toca barrido
+        w = fake_worker(pub_after(6), max_reg=10000, reg_usados=9900)  # caben 27, no 324
+        w.clock = [now]
+        self.assertEqual(probe.capture(w, raw=self.raw, now=lambda: w.clock[0]), "ok")
+        self.assertEqual(len(w.calls), 9)
+        st = self.state()[0]
+        self.assertEqual(st["barrido"], "no")
+        self.assertIn("barrido aplazado", st["detalle"])
+        w = fake_worker(pub_after(6))  # una hora despues ya cabe: se hace
+        w.clock = [now + timedelta(hours=1)]
+        probe.capture(w, raw=self.raw, now=lambda: w.clock[0])
+        self.assertEqual(self.state()[1]["barrido"], "si")
 
     def test_all_failures_raise(self):
         w = fake_worker(pub_after(6))
