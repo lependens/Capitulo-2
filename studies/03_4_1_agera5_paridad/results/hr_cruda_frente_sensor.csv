@@ -1,0 +1,7 @@
+variable,fuente,n,sesgo_pct,rmse_pct,r
+HR media,Open-Meteo,19251,-3.0754,7.3365,0.8010
+HR media,AgERA5,19251,-4.7700,8.9138,0.7352
+HR maxima,Open-Meteo,19251,-4.6971,8.5486,0.5557
+HR maxima,AgERA5,19251,-7.3464,11.2305,0.4986
+HR minima,Open-Meteo,19251,2.8244,10.0538,0.7742
+HR minima,AgERA5,19251,5.1836,11.7098,0.7024
