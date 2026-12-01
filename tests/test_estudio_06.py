@@ -1,4 +1,5 @@
 import importlib.util
+import math
 import json
 import tempfile
 import unittest
@@ -227,3 +228,51 @@ class ReferenciaTest(unittest.TestCase):
     def test_calcular_refuses_output_inside_repo(self):
         with self.assertRaises(SystemExit):
             ref06.cmd_calcular("/nonexistent", "x", ROOT / "studies")
+
+
+spec5 = importlib.util.spec_from_file_location("terreno06", ROOT / "studies/06_andalucia_extremadura/terreno.py")
+ter = importlib.util.module_from_spec(spec5)
+spec5.loader.exec_module(ter)
+
+
+class TerrenoTest(unittest.TestCase):
+    def test_tiles_and_names(self):
+        self.assertEqual(ter.tile_name(37, -6), "Copernicus_DSM_COG_10_N37_00_W006_00_DEM")
+        t = ter.tiles_for(37.5, -5.5)
+        self.assertIn((37, -6), t)
+        self.assertEqual(len(ter.tiles_for(37.02, -5.98)), 4)
+
+    def test_coast_distance(self):
+        lines = [[(-6.0, 36.0), (-5.0, 36.0)]]
+        self.assertAlmostEqual(ter.coast_distance_km(37.0, -5.5, lines), 111.19, delta=0.5)
+        self.assertAlmostEqual(ter.coast_distance_km(36.0, -5.5, lines), 0.0, places=6)
+        gj = json.dumps({"features": [{"geometry": {"type": "LineString", "coordinates": [[-6, 36], [-5, 36]]}},
+                                      {"geometry": {"type": "LineString", "coordinates": [[100, 0], [101, 0]]}}]})
+        self.assertEqual(len(ter.coast_lines(gj.encode())), 1)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "sin numpy")
+    def test_descriptors_on_synthetic_dem(self):
+        import numpy as np
+        res = 1 / 3600
+        n = 2 * 900 + 1                         # +-0,25 grados
+        lat0, lon0 = 37.25, -5.75               # esquina NO
+        lat, lon = 37.0 - res / 2, -5.5 + res / 2   # centro del pixel central
+        cols = lon0 + (np.arange(n) + 0.5) * res
+        rows = lat0 - (np.arange(n) + 0.5) * res
+        # plano que sube hacia el este: baja hacia el oeste (rumbo 270)
+        dx_km = (cols - lon) * math.pi / 180 * ter.R_EARTH_KM * math.cos(math.radians(lat))
+        z = np.tile(100 + 10 * dx_km, (n, 1))   # 10 m por km
+        d = ter.descriptors(z, lat0, lon0, res, res, lat, lon, altitude_m=150)
+        self.assertAlmostEqual(d["pendiente_deg"], math.degrees(math.atan(0.01)), places=3)
+        self.assertAlmostEqual(d["orient_sin"], -1.0, places=6)
+        self.assertAlmostEqual(d["orient_cos"], 0.0, places=6)
+        self.assertAlmostEqual(d["tpi_5km"], 0.0, delta=0.5)
+        self.assertAlmostEqual(d["alt_rel_m"], 50.0, delta=0.5)
+        # cono: cima en la estacion -> TPI > 0 y llano en la cima
+        yy = (rows[:, None] - lat) * math.pi / 180 * ter.R_EARTH_KM
+        xx = dx_km[None, :]
+        cone = 1000 - 20 * np.hypot(yy, xx)
+        d2 = ter.descriptors(cone, lat0, lon0, res, res, lat, lon, altitude_m=1000)
+        self.assertGreater(d2["tpi_20km"], d2["tpi_5km"])
+        self.assertGreater(d2["tpi_1km"], 0)
+        self.assertAlmostEqual(d2["tpi_5km"], 20 * 5 * 2 / 3, delta=2)   # media de un cono en un disco: 2r/3
