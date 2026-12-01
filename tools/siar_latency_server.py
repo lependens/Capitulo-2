@@ -44,7 +44,11 @@ def load_credentials(env_file=ENV_FILE, run=subprocess.run):
     env = {k: v for k, v in os.environ.items() if k not in WANTED + ("GITHUB_TOKEN",)}
     try:
         res = run(["docker", "compose", "--env-file", env_file, "config", "--environment"],
-                  capture_output=True, text=True, timeout=30, check=True, env=env)
+                  capture_output=True, text=True, timeout=30, check=True, env=env,
+                  cwd=str(Path(env_file).parent))   # compose busca docker-compose.yml en el directorio actual
+    except subprocess.CalledProcessError as exc:
+        # Sin stderr: podria incluir valores del .env.
+        raise RuntimeError(f"No se pudieron leer las credenciales SIAR (docker compose, codigo {exc.returncode})") from None
     except (OSError, subprocess.SubprocessError):
         raise RuntimeError("No se pudieron leer las credenciales SIAR") from None
     creds = parse_compose_env(res.stdout)

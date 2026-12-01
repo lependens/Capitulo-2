@@ -25,12 +25,13 @@ class TestCredentials(unittest.TestCase):
         seen = {}
 
         def run(cmd, **kw):
-            seen["cmd"], seen["env"] = cmd, kw["env"]
+            seen["cmd"], seen["env"], seen["cwd"] = cmd, kw["env"], kw["cwd"]
             return types.SimpleNamespace(stdout="SIAR_NIF=a\nSIAR_PASSWORD=b\nGITHUB_TOKEN=t\n")
         creds = srv.load_credentials("/x/.env", run=run)
         self.assertEqual(creds, {"SIAR_NIF": "a", "SIAR_PASSWORD": "b"})
         self.assertEqual(seen["cmd"][:3], ["docker", "compose", "--env-file"])
         self.assertNotIn("GITHUB_TOKEN", seen["env"])
+        self.assertEqual(seen["cwd"], "/x")   # compose necesita el docker-compose.yml de esa carpeta
 
     def test_missing_credentials_raise_without_values(self):
         run = lambda cmd, **kw: types.SimpleNamespace(stdout="SIAR_NIF=a\n")  # noqa: E731
@@ -44,6 +45,7 @@ class TestCredentials(unittest.TestCase):
         with self.assertRaises(RuntimeError) as cm:
             srv.load_credentials("/x/.env", run=run)
         self.assertNotIn("secreto", str(cm.exception))
+        self.assertIn("codigo 1", str(cm.exception))
 
 
 class TestWorkerCheck(unittest.TestCase):
