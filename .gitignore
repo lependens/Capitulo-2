@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 studies/**/results/_tmp*/
 .venv-03/
+.cache_0342/

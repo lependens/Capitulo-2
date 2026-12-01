@@ -1,7 +1,7 @@
 """Agregacion diaria de series horarias de ERA5 / ERA5-Land con la convencion de Open-Meteo (estudio 03.4.2).
 
 Criterios: config/thresholds_v3_4_2.json -> aggregation.
-- Dia civil local Europe/Madrid: horas con marca local 00..23; el valor de cada hora es el de la hora que acaba en la
+- Dia de Open-Meteo (UTC+1 fijo, sin horario de verano; ver TZ): horas con marca 00..23; el valor de cada hora es el de la hora que acaba en la
   marca (como `shortwave_radiation` de Open-Meteo y `ssrd` de ERA5).
 - tmax/tmin: maximo/minimo horario; viento medio y maximo: del modulo horario sqrt(u^2+v^2) a 10 m.
 - HR horaria = 100 * e0(Td) / e0(T) (FAO-56 ec. 11); max, min y media de las horas del dia; HR a 06, 09, 12, 15, 18 h.
@@ -29,7 +29,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 from openmeteo_et0 import store  # noqa: E402
 from openmeteo_et0.stations import load_stations  # noqa: E402
 
-TZ = "Europe/Madrid"
+# Dia de Open-Meteo: con timezone=Europe/Madrid su archivo devuelve 8760 horas con UTC+1 FIJO, sin horario de verano
+# (comprobado en la fase 1 con data/raw/probe_0342: con UTC+1 fijo el viento horario de su `era5` coincide con el del
+# CDS con RMSE 0,015 m/s; con la hora oficial de Madrid, 0,60). "Etc/GMT-1" es UTC+1 todo el anio.
+TZ = "Etc/GMT-1"
 FIX_HOURS = (6, 9, 12, 15, 18)
 OUT_COLS = ["et0_mm", "tmax_c", "tmin_c", "shortwave_sum_mj_m2", "wind10_mean_ms", "wind10_max_ms", "rh_max_pct",
             "rh_min_pct", "rh_mean_pct", "precip_mm"] + [f"rh{h:02d}_pct" for h in FIX_HOURS] + ["n_hours"]
@@ -108,6 +111,13 @@ def daily_from_hourly(h: pd.DataFrame, lat, lon, alt):
     return out[OUT_COLS]
 
 
+def expected_hours(dates):
+    """Horas del dia local en TZ (24 con UTC+1 fijo; 23 o 25 en los cambios de hora si TZ tuviera horario de verano)."""
+    d0 = pd.to_datetime(pd.Index(dates)).tz_localize(TZ)
+    d1 = (pd.to_datetime(pd.Index(dates)) + pd.Timedelta(days=1)).tz_localize(TZ)
+    return ((d1 - d0) / pd.Timedelta(hours=1)).to_numpy().astype(int)
+
+
 def hourly_frame(rows: dict) -> pd.DataFrame:
     h = pd.DataFrame.from_dict(rows, orient="index")
     h.index = pd.to_datetime(h.index)
@@ -116,7 +126,7 @@ def hourly_frame(rows: dict) -> pd.DataFrame:
 
 def build_table(product, raw_dir=store.RAW_DIR, out_path=None, points=None):
     import fetch_era5_hourly as fe
-    out_path = Path(out_path or ROOT / f"data/processed/{product}_d.csv")
+    out_path = Path(out_path or ROOT / f"data/processed/{product}_d.csv.gz")
     st = {s.code: s for s in (load_stations(points) if points else load_stations())}
     latest = {}
     for r in store.read_manifest(raw_dir):
@@ -131,8 +141,12 @@ def build_table(product, raw_dir=store.RAW_DIR, out_path=None, points=None):
         by_station.setdefault(code, [{}, grid, r["fetched_at_utc"]])[0].update(rows)
     for code, (rows, grid, fetched) in sorted(by_station.items()):
         s = st[code]
-        d = daily_from_hourly(hourly_frame(rows), s.latitude, s.longitude, s.altitude_m)
-        d = d[d.n_hours == 24].copy()     # dias completos (el primero y el ultimo pueden no estarlo)
+        h = hourly_frame(rows)
+        if h[["t2m", "d2m", "u10", "v10", "ssrd"]].isna().all().any():
+            print(f"{code}: celda sin datos (p. ej. mar en ERA5-Land, {grid}); se omite")
+            continue
+        d = daily_from_hourly(h.astype(float), s.latitude, s.longitude, s.altitude_m)
+        d = d[d.n_hours == expected_hours(d.index)].copy()   # dias completos (23 o 25 h en los cambios de hora)
         d.insert(0, "station_code", code)
         d["grid_lat"], d["grid_lon"], d["fetched_at_utc"] = grid.get("grid_lat"), grid.get("grid_lon"), fetched
         parts.append(d.reset_index().rename(columns={"index": "date"}))
