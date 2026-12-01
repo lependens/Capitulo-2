@@ -95,7 +95,7 @@ jobs:
             echo "inicio $(date -u +%FT%TZ) modo=$MODE inicio=$START fin=$END estaciones=$STATIONS"
             if [ -z "$CDSAPI_KEY" ]; then echo "Falta el secreto CDSAPI_KEY"; exit 1; fi
             echo "clave presente (${#CDSAPI_KEY} caracteres)"
-            python -c "import cdsapi; print('cdsapi', cdsapi.__version__)"
+            python -c "import importlib.metadata as m; print('cdsapi', m.version('cdsapi'))"
             if [ "$MODE" = "latency" ]; then
               python -u tools/fetch_agera5.py latency
             else
