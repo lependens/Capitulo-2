@@ -19,7 +19,7 @@
    "date": "2004-01-01/2026-10-31",
    "data_format": "csv"
   },
-  "error": "400 Client Error: Bad Request for url: https://cds.climate.copernicus.eu/api/retrieve/v1/jobs/e57602d1-2681-4e8b-88ab-f2b6073dd8e0/results\nThe job has failed\nThe job failed with: ArcoDataLakeNoDataError\nNo data found for indexers={'latitude': slice(36.7872, 36.7872, None), 'longitude': slice(-2.7042, -2.7042, None)}."
+  "error": "400 Client Error: Bad Request for url: https://cds.climate.copernicus.eu/api/retrieve/v1/jobs/39d06169-41fb-4d84-a24c-e0ea55925e56/results\nThe job has failed\nThe job failed with: ArcoDataLakeNoDataError\nNo data found for indexers={'latitude': slice(36.7872, 36.7872, None), 'longitude': slice(-2.7042, -2.7042, None)}."
  },
  "celda": {
   "peticion": {
