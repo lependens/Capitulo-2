@@ -1,0 +1,34 @@
+{
+  "source": "studies/06_andalucia_extremadura/data/catalogo_siar_estaciones.json.gz",
+  "sha256_response": "031467e7432f1a4f14e80d51a0fcca96c107dcfcf603f1d626667ed429f1115d",
+  "csv": "studies/06_andalucia_extremadura/data/catalogo_estaciones.csv",
+  "sha256_csv": "49404d1b87ff343eda0db97e01ecd7276cde8ce42c50679072429102f65c67b5",
+  "csv_descarga": "studies/06_andalucia_extremadura/data/catalogo_descarga.csv",
+  "sha256_csv_descarga": "d8544ccef9bfc9d7b41ae82f27515d36c4b06cd257966e420e3b2ab462c8c49a",
+  "regions": {
+    "Andalucia": [
+      "AL",
+      "CA",
+      "CO",
+      "GR",
+      "H",
+      "J",
+      "MA",
+      "SE"
+    ],
+    "Extremadura": [
+      "BA",
+      "CC"
+    ]
+  },
+  "prefiltro": {
+    "last_install": "2012-03-07",
+    "first_baja": "2022-10-28"
+  },
+  "n": {
+    "Andalucia_prefiltro0": 31,
+    "Andalucia_prefiltro1": 94,
+    "Extremadura_prefiltro0": 20,
+    "Extremadura_prefiltro1": 36
+  }
+}

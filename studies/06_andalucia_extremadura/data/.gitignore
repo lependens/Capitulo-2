@@ -1,0 +1,6 @@
+# Crudos fuera de git (assets de la release datos-06); en git solo los manifiestos.
+raw_om/*
+!raw_om/manifest.csv
+raw_ag/*
+!raw_ag/manifest.csv
+*.tar

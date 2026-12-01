@@ -1,0 +1,45 @@
+name: estudio06-agera5-sonda
+
+# Estudio 06 / 03.4: descarga el formulario publico del CDS del conjunto AgERA5 en serie por punto
+# (nombres exactos de variables y parametros) para escribir tools/fetch_agera5.py sin adivinarlos.
+# Sin credenciales: es el catalogo publico. Una vez.
+
+on:
+  push:
+    branches: [estudio-06-fase0]
+    paths: [.github/workflows/estudio06_agera5_sonda.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Formulario y restricciones del CDS
+        run: |
+          O=studies/06_andalucia_extremadura/data/agera5_cds
+          mkdir -p "$O"
+          B=https://cds.climate.copernicus.eu/api/catalogue/v1/collections
+          for ds in sis-agrometeorological-indicators-timeseries sis-agrometeorological-indicators; do
+            for f in form.json constraints.json; do
+              curl -sS -m 60 -o "$O/${ds}__${f}" -w "$ds $f %{http_code}\n" "$B/$ds/$f" || true
+            done
+            curl -sS -m 60 -o "$O/${ds}__collection.json" "$B/$ds" || true
+          done
+          curl -sS -m 60 -o "$O/process_timeseries.json" \
+            https://cds.climate.copernicus.eu/api/retrieve/v1/processes/sis-agrometeorological-indicators-timeseries || true
+          ls -la "$O"
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/06_andalucia_extremadura/data/agera5_cds
+          git commit -m "data: formulario CDS de AgERA5 (sonda estudio 06)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done

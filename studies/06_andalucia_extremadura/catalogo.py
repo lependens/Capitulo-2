@@ -34,10 +34,11 @@ RAW = DATA / "catalogo_siar_estaciones.json.gz"
 RAW_META = DATA / "catalogo_siar_estaciones.meta.json"
 OUT = DATA / "catalogo_estaciones.csv"
 OUT_MANIFEST = DATA / "catalogo_estaciones.manifest.json"
+OUT_DESCARGA = DATA / "catalogo_descarga.csv"  # solo prefiltro = 1: lo que se descarga de Open-Meteo y AgERA5
 
 # Prefijos de codigo SIAR por provincia. Se comprueban con `resumen` sobre la respuesta real antes de usarlos.
 REGIONS = {
-    "Andalucia": ["AL", "CA", "CO", "GR", "H", "HU", "J", "MA", "SE"],
+    "Andalucia": ["AL", "CA", "CO", "GR", "H", "J", "MA", "SE"],  # HU es Huesca, no Huelva (H),
     "Extremadura": ["BA", "CC"],
 }
 LAST_INSTALL = date(2012, 3, 7)   # 8 x 300 dias de 2012-03-07 a 2019-12-31 es el limite (ver docstring)
@@ -167,9 +168,12 @@ def cmd_build():
     body, meta = load_raw()
     rows = build_rows(body)
     write_csv(OUT, rows)
+    write_csv(OUT_DESCARGA, [r for r in rows if r["prefiltro"] == 1])
     by = collections.Counter((r["region"], r["prefiltro"]) for r in rows)
     man = {"source": RAW.relative_to(ROOT).as_posix(), "sha256_response": meta["sha256_response"],
            "csv": OUT.relative_to(ROOT).as_posix(), "sha256_csv": sha256_bytes(OUT.read_bytes()),
+           "csv_descarga": OUT_DESCARGA.relative_to(ROOT).as_posix(),
+           "sha256_csv_descarga": sha256_bytes(OUT_DESCARGA.read_bytes()),
            "regions": REGIONS, "prefiltro": {"last_install": LAST_INSTALL.isoformat(),
                                              "first_baja": FIRST_BAJA.isoformat()},
            "n": {f"{reg}_prefiltro{p}": c for (reg, p), c in sorted(by.items())}}

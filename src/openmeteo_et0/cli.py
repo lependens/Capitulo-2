@@ -130,7 +130,8 @@ def main(argv=None):
     t.add_argument("--raw-dir", help="carpeta de crudos alternativa")
     t.add_argument("--out-dir", help="carpeta de salida alternativa")
 
-    sub.add_parser("verify", help="comprueba hashes de data/raw")
+    v = sub.add_parser("verify", help="comprueba hashes de data/raw")
+    v.add_argument("--raw-dir", help="carpeta de crudos alternativa")
 
     a = p.parse_args(argv)
     if a.cmd == "backfill":
@@ -152,7 +153,8 @@ def main(argv=None):
         print(f"{path}: {n} filas")
         return 0
     else:
-        errs = store.verify()
+        from pathlib import Path
+        errs = store.verify(Path(a.raw_dir)) if a.raw_dir else store.verify()
         for e in errs:
             print(e, file=sys.stderr)
         print("OK" if not errs else f"{len(errs)} errores")

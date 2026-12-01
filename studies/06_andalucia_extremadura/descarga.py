@@ -1,0 +1,129 @@
+"""Estudio 06, fase 0: crudos de Open-Meteo fuera de git (assets de la release `datos-06`).
+
+Los crudos (gzip, uno por estacion y anio) viven en data/raw_om/ dentro del runner y se suben como un .tar por
+ejecucion a la release; en git solo quedan data/raw_om/manifest.csv (URL, fecha de consulta y SHA256 de cada
+respuesta) y data/assets.csv (SHA256 de cada .tar). Lo lanza .github/workflows/estudio06_openmeteo.yml.
+
+    pendientes [--start --end]     cuantos trozos estacion-anio faltan (0 = descarga completa)
+    empaquetar --antes LISTA --tar SALIDA --asset NOMBRE
+                                   mete en SALIDA los crudos que no estaban en LISTA y anota el asset
+    lista                          ficheros crudos presentes (para LISTA)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import sys
+import tarfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from openmeteo_et0 import cli, store  # noqa: E402
+from openmeteo_et0.stations import load_stations  # noqa: E402
+
+DATA = HERE / "data"
+RAW_OM = DATA / "raw_om"
+CATALOGO = DATA / "catalogo_descarga.csv"
+ASSETS = DATA / "assets.csv"
+ASSET_FIELDS = ["asset", "sha256", "n_ficheros", "bytes", "creado_utc"]
+START, END = "2004-01-01", "2026-10-31"
+
+
+def expected_chunks(catalog=CATALOGO, start=START, end=END):
+    out = []
+    for st in load_stations(catalog):
+        for a, b in cli.year_chunks(start, end):
+            if (st.active_from and b < st.active_from) or (st.active_to and a > st.active_to):
+                continue
+            out.append((st.code, f"{a}_{b}"))
+    return out
+
+
+def pending(raw_dir=RAW_OM, catalog=CATALOGO, product="archive", start=START, end=END):
+    done = {(r["station_code"], r["tag"]) for r in store.read_manifest(raw_dir) if r["product"] == product}
+    return [c for c in expected_chunks(catalog, start, end) if c not in done]
+
+
+def present_files(raw_dir=RAW_OM):
+    return sorted(p.relative_to(raw_dir).as_posix() for p in raw_dir.rglob("*.gz"))
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def package(before, tar_path, asset, raw_dir=RAW_OM, assets_csv=ASSETS, now=None):
+    """Empaqueta (tar sin comprimir: los crudos ya van en gzip) los ficheros nuevos. Devuelve cuantos."""
+    new = [f for f in present_files(raw_dir) if f not in set(before)]
+    if not new:
+        return 0
+    with tarfile.open(tar_path, "w", format=tarfile.PAX_FORMAT) as tar:
+        for f in new:
+            info = tar.gettarinfo(str(raw_dir / f), arcname=f)
+            info.mtime, info.uid, info.gid, info.uname, info.gname = 0, 0, 0, "", ""
+            with open(raw_dir / f, "rb") as fh:
+                tar.addfile(info, fh)
+    now = now or datetime.now(timezone.utc)
+    first = not assets_csv.exists()
+    with open(assets_csv, "a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=ASSET_FIELDS, lineterminator="\n")
+        if first:
+            w.writeheader()
+        w.writerow({"asset": asset, "sha256": sha256_file(tar_path), "n_ficheros": len(new),
+                    "bytes": Path(tar_path).stat().st_size, "creado_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")})
+    return len(new)
+
+
+def check_assets(dir_with_tars, assets_csv=ASSETS):
+    """Comprueba los .tar descargados de la release contra assets.csv. Devuelve errores."""
+    errs = []
+    if not assets_csv.exists():
+        return errs
+    with open(assets_csv, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            p = Path(dir_with_tars) / r["asset"]
+            if not p.exists():
+                errs.append(f"falta {r['asset']}")
+            elif sha256_file(p) != r["sha256"]:
+                errs.append(f"SHA256 distinto: {r['asset']}")
+    return errs
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("pendientes")
+    sub.add_parser("lista")
+    e = sub.add_parser("empaquetar")
+    e.add_argument("--antes", required=True)
+    e.add_argument("--tar", required=True)
+    e.add_argument("--asset", required=True)
+    c = sub.add_parser("comprobar")
+    c.add_argument("--dir", required=True)
+    a = p.parse_args(argv)
+    if a.cmd == "pendientes":
+        n = len(pending())
+        print(n)
+    elif a.cmd == "lista":
+        print("\n".join(present_files()))
+    elif a.cmd == "empaquetar":
+        before = Path(a.antes).read_text(encoding="utf-8").split() if Path(a.antes).exists() else []
+        print(package(before, Path(a.tar), a.asset))
+    else:
+        errs = check_assets(a.dir)
+        for x in errs:
+            print(x, file=sys.stderr)
+        return 1 if errs else 0
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

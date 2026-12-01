@@ -105,3 +105,43 @@ class BackfillBudgetTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+spec2 = importlib.util.spec_from_file_location("descarga06", ROOT / "studies/06_andalucia_extremadura/descarga.py")
+des = importlib.util.module_from_spec(spec2)
+spec2.loader.exec_module(des)
+
+
+class DescargaTest(unittest.TestCase):
+    def test_pending_and_package(self):
+        import tarfile
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            csvp = td / "c.csv"
+            cat.write_csv(csvp, [r for r in cat.build_rows(fake_catalog()) if r["prefiltro"] == 1])
+            raw = td / "raw"
+            exp = des.expected_chunks(csvp, "2004-01-01", "2005-12-31")
+            self.assertEqual(exp, [("AL01", "2004-01-01_2004-12-31"), ("AL01", "2005-01-01_2005-12-31")])
+            self.assertEqual(len(des.pending(raw, csvp, start="2004-01-01", end="2005-12-31")), 2)
+            before = des.present_files(raw) if raw.exists() else []
+            cli.run_backfill("archive", "2004-01-01", "2004-12-31", raw_dir=raw, stations_csv=csvp,
+                             fetcher=lambda u: b'{"daily": {"time": []}}', sleep=lambda s: None)
+            self.assertEqual(len(des.pending(raw, csvp, start="2004-01-01", end="2005-12-31")), 1)
+            assets = td / "assets.csv"
+            n = des.package(before, td / "a.tar", "a.tar", raw_dir=raw, assets_csv=assets)
+            self.assertEqual(n, 1)
+            with tarfile.open(td / "a.tar") as t:
+                self.assertTrue(t.getnames()[0].startswith("archive/AL01/2004-01-01_2004-12-31__"))
+            self.assertEqual(des.check_assets(td, assets), [])
+            (td / "a.tar").write_bytes(b"x")
+            self.assertEqual(len(des.check_assets(td, assets)), 1)
+            self.assertEqual(des.package(des.present_files(raw), td / "b.tar", "b.tar", raw_dir=raw,
+                                         assets_csv=assets), 0)
+
+    def test_real_catalog_regions(self):
+        rows = list(__import__("csv").DictReader(open(ROOT / "studies/06_andalucia_extremadura/data/catalogo_estaciones.csv")))
+        self.assertFalse(any(r["station_code"].startswith("HU") for r in rows))  # Huesca
+        self.assertTrue(all(r["region"] in ("Andalucia", "Extremadura") for r in rows))
+        for r in rows:
+            self.assertTrue(35.9 < float(r["latitude_deg"]) < 40.6 and -7.6 < float(r["longitude_deg_derived"]) < -1.5,
+                            r["station_code"])
