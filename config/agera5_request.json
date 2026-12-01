@@ -1,0 +1,8 @@
+{
+  "_comment": "Peticion para el workflow agera5_backfill: al cambiar este fichero en main se lanza la descarga. AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI 10.24381/f9c1f09d).",
+  "mode": "fetch",
+  "start": "2004-01-01",
+  "end": "2026-10-31",
+  "stations": "IB01",
+  "chunk_years": 0
+}
