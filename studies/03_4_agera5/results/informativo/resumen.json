@@ -1,0 +1,16 @@
+{
+  "fuente": "AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI 10.24381/f9c1f09d)",
+  "pareada_2020_2025": {
+    "comparacion": "RMSE(AgERA5 crudo) - RMSE(Open-Meteo crudo), cohorte common_core 2020-2025",
+    "n": 19251,
+    "delta": -0.04035626278000004,
+    "ic95": [
+      -0.0698415292673138,
+      -0.0101190742667665
+    ],
+    "bloques": 54
+  },
+  "control_pm_mae": 4.3807887951832664e-07,
+  "pm_propia_vs_et0_agera5_mae": 0.04887718091695357,
+  "n_cohorte_inputs": 19251
+}
