@@ -1,6 +1,11 @@
 # Estudio 03.4.1: AgERA5 frente a Open-Meteo con los mismos inputs
 
-Estado: **PLAN, criterios PROPUESTOS** en `config/thresholds_v3_4_1.json` (2026-12-01), pendientes de la aprobación de Josep. Se congelan al fusionar el PR que los crea, antes de descargar las variables nuevas de AgERA5 o de ajustar ningún modelo.
+Estado: **PLAN, criterios CONGELADOS** en `config/thresholds_v3_4_1.json` (aprobados por Josep el 2026-12-01, antes de descargar las variables nuevas de AgERA5 o de ajustar ningún modelo).
+
+**Decisiones de Josep (2026-12-01), registradas en el bloque `decisions` del JSON:**
+1. La HR media de AgERA5 se calcula con la presión de vapor media y la temperatura media: HR = 100 × e_a / e0(T media), con e0 de la ecuación 11 de FAO-56. Se descarta promediar las 5 HR a horas fijas (06–18 h) porque solo cubren el día.
+2. P2 decide: AgERA5 con 8 variables frente al HGB-S0 de Open-Meteo con 9. Es lo que hay, porque AgERA5 no publica viento máximo.
+3. Se acepta la advertencia post hoc: los conjuntos quedan fijados por la regla de paridad y no se prueba ninguno más.
 
 Fuente: AgERA5 v2.0, Copernicus Climate Change Service (C3S), CC-BY 4.0, DOI [10.24381/f9c1f09d](https://doi.org/10.24381/f9c1f09d).
 
