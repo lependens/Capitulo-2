@@ -1,0 +1,28 @@
+{
+  "_comment": "Adenda 1 a thresholds_v6.json (estudio 06). Se congela al fusionar su PR (2026-12-01), ANTES de que exista en el repo ninguna PM de Andalucia o Extremadura y antes de calcular ninguna. Solo concreta lo que v6 no podia aplicarse tal cual; no cambia hipotesis, metodos, periodos ni estadistica.",
+  "version": "6.1",
+  "status": "CONGELADO",
+  "amends": "config/thresholds_v6.json",
+  "why": [
+    "La regla de inclusion de v6 pide 'QA de estacion distinto de FAIL', pero la auditoria QA POST de Capitulo-1 (forense, hecha a mano) solo existe para Baleares, y siar_science solo calcula la PM si quality_status es PASS o WARN.",
+    "El universo de v6 son las estaciones de Andalucia y Extremadura: hay que fijar como se reconocen en el catalogo SIAR.",
+    "La descarga de Open-Meteo y AgERA5 tiene que limitarse a las estaciones que pueden cumplir la regla de inclusion."
+  ],
+  "universe": {
+    "catalog": "Info/ESTACIONES de la API SIAR consultado el 2026-12-01 (studies/06_andalucia_extremadura/data/catalogo_siar_estaciones.json.gz, SHA256 de la respuesta en su .meta.json)",
+    "prefixes": {"Andalucia": ["AL", "CA", "CO", "GR", "H", "J", "MA", "SE"], "Extremadura": ["BA", "CC"]},
+    "note": "HU es Huesca (Aragon), no Huelva (H). Se incluyen las dos redes del catalogo (Ministerio y autonomica) si estan en datos_siar_v3."
+  },
+  "qa_automatico": {
+    "station_status": "FAIL si el fichero crudo <codigo>_datos_completos.csv de datos_siar_v3 falla alguna comprobacion estructural de tools/build_reference_from_raw.py (esquema de 23 columnas, fecha valida, Estacion igual al codigo, sin fechas duplicadas) en 2004-01-01..2026-10-31; en otro caso PASS. Es un QA estructural automatico, NO la auditoria forense de Baleares; se declara como salvedad",
+    "row_status": "quality_status de cada fila = estado de su estacion (como en Baleares); observation_status = OBSERVED entre la fecha de alta del catalogo y la de baja (o 2026-10-31)",
+    "station_metadata": "latitud y altitud del catalogo SIAR; viento a 2 m por la convencion SIAR (wind_height_m = 2, la misma que Baleares en Capitulo-1)",
+    "valid_pm_day": "como en Baleares: ET0_PM_FAO56_V1 finita y >= 0 con quality_status PASS (target_ok de loso_common)"
+  },
+  "prefilter_download": {
+    "rule": "Solo se descargan Open-Meteo y AgERA5 de las estaciones con alta <= 2012-03-07 y sin baja o baja >= 2022-10-27 (metadatos del catalogo). Es condicion necesaria de la regla de inclusion (8 anios de >= 300 dias en 2004-2019 y 3 en 2020-2025), no la sustituye: la lista final sigue saliendo de la regla de v6 con los datos de datos_siar_v3",
+    "n": "130 estaciones (94 Andalucia, 36 Extremadura) de 181"
+  },
+  "fuente_AG_2026": "La serie por punto de AgERA5 en el CDS termina el 2026-01-04 (extension temporal del catalogo, consultada el 2026-12-01). H6.5 (r = 0 en TEST 2020-2025) no se ve afectada; la confirmacion 2026 con AgERA5 (informativa) se hace solo con los dias disponibles cuando se calcule, y se dice cuales",
+  "caveats_extra": ["QA de estacion automatico y estructural en Andalucia y Extremadura, frente a la auditoria forense de Baleares."]
+}
