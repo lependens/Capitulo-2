@@ -4,5 +4,6 @@
   "start": "2004-01-01",
   "end": "2026-10-31",
   "stations": "IB01",
-  "chunk_years": 0
+  "chunk_years": 0,
+  "intento": 2
 }
