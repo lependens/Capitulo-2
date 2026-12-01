@@ -60,8 +60,11 @@ class FaoHorariaTests(unittest.TestCase):
         self.assertAlmostEqual(r.shortwave_sum_mj_m2, 24.0)
         self.assertAlmostEqual(r.precip_mm, 24.0)
         self.assertAlmostEqual(r.rh12_pct, 100 * float(self.A.e0(10) / self.A.e0(20)), places=6)
-        # en verano Madrid = UTC+2: el 1 de julio local empieza a las 22 UTC del 30 de junio, que no esta
-        self.assertEqual(int(d.loc["2024-07-01"].n_hours), 22)
+        # dia de Open-Meteo = UTC+1 fijo: el 1 de julio empieza a las 23 UTC del 30 de junio, que no esta
+        self.assertEqual(int(d.loc["2024-07-01"].n_hours), 23)
+
+    def test_horas_esperadas_en_cambio_de_hora(self):
+        self.assertEqual(list(self.A.expected_hours(["2024-03-31", "2024-07-01", "2024-10-27"])), [24, 24, 24])
 
 
 class ParseHorarioTests(unittest.TestCase):
