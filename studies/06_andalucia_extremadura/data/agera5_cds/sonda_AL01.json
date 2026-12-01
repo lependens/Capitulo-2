@@ -16,9 +16,10 @@
     36.7872,
     -2.7042
    ],
+   "date": "2004-01-01/2026-10-31",
    "data_format": "csv"
   },
-  "error": "400 Client Error: Bad Request for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/sis-agrometeorological-indicators-timeseries/execution\ninvalid request\nPlease specify a single date range using the format \"yyyy-mm-dd/yyyy-mm-dd\" or [\"yyyy-mm-dd\", \"yyyy-mm-dd\"]."
+  "error": "400 Client Error: Bad Request for url: https://cds.climate.copernicus.eu/api/retrieve/v1/jobs/e57602d1-2681-4e8b-88ab-f2b6073dd8e0/results\nThe job has failed\nThe job failed with: ArcoDataLakeNoDataError\nNo data found for indexers={'latitude': slice(36.7872, 36.7872, None), 'longitude': slice(-2.7042, -2.7042, None)}."
  },
  "celda": {
   "peticion": {
@@ -37,8 +38,61 @@
     36.7372,
     -2.6542
    ],
+   "date": "2004-01-01/2026-10-31",
    "data_format": "csv"
   },
-  "error": "400 Client Error: Bad Request for url: https://cds.climate.copernicus.eu/api/retrieve/v1/processes/sis-agrometeorological-indicators-timeseries/execution\ninvalid request\nPlease specify a single date range using the format \"yyyy-mm-dd/yyyy-mm-dd\" or [\"yyyy-mm-dd\", \"yyyy-mm-dd\"]."
+  "bytes": 972611,
+  "formato": "csv",
+  "ficheros": [
+   {
+    "nombre": "respuesta.csv",
+    "lineas": 8341,
+    "cabecera": [
+     "valid_time,latitude,longitude,Wind_Speed_10m_Mean_24h,Temperature_Air_2m_Max_24h,Temperature_Air_2m_Min_24h,Precipitation_Flux,ReferenceET_PenmanMonteith_FAO56,Solar_Radiation_Flux,Vapour_Pressure_Mean_24h",
+     "2004-01-01,36.800000000003024,-2.7000000000100783,1.7594107,288.7338,282.67184,0.0,1.2602475,1.0603258e+07,9.513488",
+     "2004-01-02,36.800000000003024,-2.7000000000100783,1.3228463,288.04688,283.1396,0.0,1.086377,9.109384e+06,10.045698"
+    ],
+    "ultimas": [
+     "2026-10-30,36.800000000003024,-2.7000000000100783,1.344984,294.75214,288.8654,0.0,1.9728684,1.2487356e+07,14.95321",
+     "2026-10-31,36.800000000003024,-2.7000000000100783,2.1116607,294.66818,288.48413,6.84,2.247832,1.3940211e+07,14.825876"
+    ]
+   }
+  ]
+ },
+ "location": {
+  "peticion": {
+   "variable": [
+    "reference_evapotranspiration",
+    "2m_temperature_24_hour_maximum",
+    "2m_temperature_24_hour_minimum",
+    "vapour_pressure_24_hour_mean",
+    "10m_wind_speed_24_hour_mean",
+    "solar_radiation_flux",
+    "precipitation_flux"
+   ],
+   "location": {
+    "latitude": 36.7872,
+    "longitude": -2.7042
+   },
+   "date": "2004-01-01/2026-10-31",
+   "data_format": "csv"
+  },
+  "bytes": 972611,
+  "formato": "csv",
+  "ficheros": [
+   {
+    "nombre": "respuesta.csv",
+    "lineas": 8341,
+    "cabecera": [
+     "valid_time,Wind_Speed_10m_Mean_24h,Temperature_Air_2m_Max_24h,Temperature_Air_2m_Min_24h,Precipitation_Flux,ReferenceET_PenmanMonteith_FAO56,Solar_Radiation_Flux,Vapour_Pressure_Mean_24h,latitude,longitude",
+     "2004-01-01,1.7594107,288.7338,282.67184,0.0,1.2602475,1.0603258e+07,9.513488,36.800000000003024,-2.7000000000100783",
+     "2004-01-02,1.3228463,288.04688,283.1396,0.0,1.086377,9.109384e+06,10.045698,36.800000000003024,-2.7000000000100783"
+    ],
+    "ultimas": [
+     "2026-10-30,1.344984,294.75214,288.8654,0.0,1.9728684,1.2487356e+07,14.95321,36.800000000003024,-2.7000000000100783",
+     "2026-10-31,2.1116607,294.66818,288.48413,6.84,2.247832,1.3940211e+07,14.825876,36.800000000003024,-2.7000000000100783"
+    ]
+   }
+  ]
  }
 }
