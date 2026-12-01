@@ -2,7 +2,7 @@ name: estudio06-agera5-sonda
 
 # Estudio 06 / 03.4. 1) Formulario publico del proceso del CDS (nombres exactos). 2) Peticion de prueba de UNA
 # estacion (AL01) con las dos formas de area (punto y celda de 0,1 grados): solo se guarda un resumen
-# (formato, columnas, primeras y ultimas lineas), no el crudo. La clave sale del secreto CDSAPI_KEY.
+# (formato, columnas, primeras y ultimas lineas), no el crudo. Variantes: punto, celda y location; con date. La clave sale del secreto CDSAPI_KEY.
 
 on:
   push:

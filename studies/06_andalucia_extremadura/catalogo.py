@@ -11,7 +11,7 @@ tools/siar_latency_probe.py; aqui no se copia. Solo libreria estandar fuera de `
 
 Prefiltro por fechas del catalogo (metadato, no mira la PM): la regla de inclusion de thresholds_v6.json exige
 8 anios con >= 300 dias en 2004-2019 y 3 en 2020-2025. Una estacion dada de alta despues del 2012-03-07 no puede
-tener 8 anios de 300 dias en 2004-2019, y una dada de baja antes del 2022-10-28 no puede tener 3 en 2020-2025:
+tener 8 anios de 300 dias en 2004-2019, y una dada de baja antes del 2022-10-27 no puede tener 3 en 2020-2025:
 se marcan prefiltro=0 y no se descargan. Es una condicion necesaria de la regla, no la regla.
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ REGIONS = {
     "Extremadura": ["BA", "CC"],
 }
 LAST_INSTALL = date(2012, 3, 7)   # 8 x 300 dias de 2012-03-07 a 2019-12-31 es el limite (ver docstring)
-FIRST_BAJA = date(2022, 10, 28)   # 3 x 300 dias de 2020-01-01 al 2022-10-28
+FIRST_BAJA = date(2022, 10, 27)   # 2020, 2021 y 300 dias de 2022 (1-ene..27-oct), contando el dia de baja
 FIELDS = ["station_code", "name", "latitude_deg", "longitude_deg_derived", "altitude_m", "longitude_catalog",
           "latitude_catalog", "region", "termino", "fecha_instalacion", "fecha_baja", "prefiltro"]
 

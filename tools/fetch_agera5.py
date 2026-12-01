@@ -3,8 +3,9 @@
 Estudios 03.4 (Baleares) y 06 (Andalucia y Extremadura). Dataset `sis-agrometeorological-indicators-timeseries`.
 El proceso del CDS (api/retrieve/v1/processes/sis-agrometeorological-indicators-timeseries, consultado el
 2026-12-01 y guardado en studies/06_andalucia_extremadura/data/agera5_cds/) solo admite `variable`, `area`
-[N, O, S, E] y `data_format` (csv | netcdf): no hay parametro de fechas, devuelve la serie entera de la celda o
-celdas del area. Por eso hay UNA peticion por estacion; el recorte a 2004-01-01..2026-10-31 se hace al procesar.
+[N, O, S, E] y `data_format` (csv | netcdf) en su esquema, pero la ejecucion exige ademas `date` con un rango
+"aaaa-mm-dd/aaaa-mm-dd" (respuesta del CDS a la sonda del 2026-12-01). Hay UNA peticion por estacion con todo
+el periodo del estudio.
 
     python tools/fetch_agera5.py fetch [--stations-csv C] [--raw-dir D] [--stations IB01,IB02] [--area-mode M]
     python tools/fetch_agera5.py sonda --stations-csv C --station X   (prueba de una estacion: resumen, sin guardar)
@@ -42,9 +43,10 @@ VARIABLES = [
     "precipitation_flux",
 ]
 HALF_CELL = 0.05  # rejilla de 0,1 grados
+DATE_RANGE = "2004-01-01/2026-10-31"
 
 
-def area_for(st, mode="punto"):
+def area_for(st, mode="punto"):  # noqa: C901
     """[N, O, S, E]. 'punto': area degenerada en la estacion (la celda que la contiene);
     'celda': caja de 0,1 grados centrada en la estacion."""
     lat, lon = round(st.latitude, 4), round(st.longitude, 4)
@@ -56,8 +58,12 @@ def area_for(st, mode="punto"):
     raise ValueError(mode)
 
 
-def build_request(st, mode="punto"):
-    return {"variable": list(VARIABLES), "area": area_for(st, mode), "data_format": "csv"}
+def build_request(st, mode="punto", date_range=DATE_RANGE):
+    if mode == "location":
+        geo = {"location": {"latitude": round(st.latitude, 4), "longitude": round(st.longitude, 4)}}
+    else:
+        geo = {"area": area_for(st, mode)}
+    return {"variable": list(VARIABLES), **geo, "date": date_range, "data_format": "csv"}
 
 
 def request_tag(req):
@@ -125,7 +131,7 @@ def main(argv=None):
     f.add_argument("--stations-csv")
     f.add_argument("--raw-dir", default=str(store.RAW_DIR))
     f.add_argument("--stations")
-    f.add_argument("--area-mode", default="punto", choices=["punto", "celda"])
+    f.add_argument("--area-mode", default="punto", choices=["punto", "celda", "location"])
     f.add_argument("--force", action="store_true")
     s = sub.add_parser("sonda")
     s.add_argument("--stations-csv")
@@ -143,7 +149,7 @@ def main(argv=None):
         return 0
     st = (load_stations(csvp, codes=[a.station]) if csvp else load_stations(codes=[a.station]))[0]
     res = {}
-    for mode in ("punto", "celda"):
+    for mode in ("punto", "celda", "location"):
         req = build_request(st, mode)
         try:
             res[mode] = {"peticion": req, **summarize(retrieve_bytes(req))}

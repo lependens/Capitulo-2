@@ -58,7 +58,7 @@ class CatalogoTest(unittest.TestCase):
         from datetime import date
         # 8 anios completos de 300 dias caben justo: 2012 desde el 7 de marzo tiene 300 dias
         self.assertEqual((date(2012, 12, 31) - cat.LAST_INSTALL).days + 1, 300)
-        self.assertEqual((cat.FIRST_BAJA - date(2022, 1, 1)).days + 1, 301)
+        self.assertEqual((cat.FIRST_BAJA - date(2022, 1, 1)).days + 1, 300)
 
 
 class BackfillBudgetTest(unittest.TestCase):
@@ -159,6 +159,8 @@ class Agera5Test(unittest.TestCase):
         allowed = set(proc["inputs"]["variable"]["schema"]["items"]["enum"])
         self.assertTrue(set(ag.VARIABLES) <= allowed)
         self.assertEqual(set(proc["inputs"]), {"variable", "area", "data_format"})
+        st = load_stations(codes=["IB02"])[0]
+        self.assertEqual(ag.build_request(st)["date"], "2004-01-01/2026-10-31")
 
     def test_request_and_store(self):
         import io as _io
