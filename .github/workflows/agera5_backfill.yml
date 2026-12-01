@@ -4,7 +4,12 @@ name: agera5_backfill
 # SHA256. Idempotente: lo ya descargado se omite. La clave del CDS sale del secreto CDSAPI_KEY y solo la lee cdsapi
 # desde el entorno; no se escribe en ningun fichero ni se imprime. Requisito: licencia del conjunto aceptada en el CDS.
 
+# Dos formas de lanzarlo: a mano (Run workflow) o con un push a main que cambie config/agera5_request.json
+# (mismas claves que los inputs: mode, start, end, stations, chunk_years). La segunda permite lanzarlo desde git.
 on:
+  push:
+    branches: [main]
+    paths: ["config/agera5_request.json"]
   workflow_dispatch:
     inputs:
       mode:
@@ -42,6 +47,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Parametros
+        id: p
+        env:
+          EVENT: ${{ github.event_name }}
+          I_MODE: ${{ inputs.mode }}
+          I_START: ${{ inputs.start }}
+          I_END: ${{ inputs.end }}
+          I_STATIONS: ${{ inputs.stations }}
+          I_CHUNK: ${{ inputs.chunk_years }}
+        run: |
+          python - <<'PY'
+          import json, os
+          if os.environ["EVENT"] == "push":
+              r = json.load(open("config/agera5_request.json"))
+          else:
+              r = {k: os.environ["I_" + k.upper()] for k in ("mode", "start", "end", "stations")}
+              r["chunk_years"] = os.environ["I_CHUNK"]
+          d = {"mode": "fetch", "start": "2004-01-01", "end": "2026-10-31", "stations": "", "chunk_years": "0"}
+          d.update({k: str(v) for k, v in r.items() if k in d and v is not None})
+          assert d["mode"] in ("fetch", "latency")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              for k, v in d.items():
+                  f.write(f"{k}={v}\n")
+              print(d)
+          PY
       - name: Instalar cdsapi
         run: pip install "cdsapi>=0.7.4"
       - name: Descargar
@@ -49,11 +79,11 @@ jobs:
           PYTHONPATH: src
           CDSAPI_URL: https://cds.climate.copernicus.eu/api
           CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
-          MODE: ${{ inputs.mode }}
-          START: ${{ inputs.start }}
-          END: ${{ inputs.end }}
-          STATIONS: ${{ inputs.stations }}
-          CHUNK: ${{ inputs.chunk_years }}
+          MODE: ${{ steps.p.outputs.mode }}
+          START: ${{ steps.p.outputs.start }}
+          END: ${{ steps.p.outputs.end }}
+          STATIONS: ${{ steps.p.outputs.stations }}
+          CHUNK: ${{ steps.p.outputs.chunk_years }}
         run: |
           if [ -z "$CDSAPI_KEY" ]; then echo "Falta el secreto CDSAPI_KEY"; exit 1; fi
           if [ "$MODE" = "latency" ]; then
@@ -70,7 +100,7 @@ jobs:
         if: always()
         env:
           PYTHONPATH: src
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ steps.p.outputs.mode }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
