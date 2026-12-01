@@ -1,0 +1,209 @@
+{
+  "criterios": "config/thresholds_v3_4_1.json (congelado 2026-12-01)",
+  "fuente": "AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI 10.24381/f9c1f09d)",
+  "decisiones_de_Josep": {
+    "HR_media_AgERA5": "Aprobado por Josep (2026-12-01): la HR media de AgERA5 se calcula como 100 x vapour_pressure_24_hour_mean / e0(2m_temperature_24_hour_mean), con e0 de FAO-56 ec. 11. Descartado: promediar las 5 HR a horas fijas (06-18 h) porque solo cubre las horas de dia.",
+    "P2_decide": "Aprobado por Josep (2026-12-01): P2 compara AgERA5 con 8 variables frente al HGB-S0 de Open-Meteo con 9, porque es lo que hay (AgERA5 no publica viento maximo) y es el modelo que usaria el servicio.",
+    "post_hoc": "Aprobado por Josep (2026-12-01): se acepta la advertencia post hoc; los conjuntos de variables quedan fijados por la regla de paridad y no se prueba ninguno mas."
+  },
+  "umbral_practico": 0.05,
+  "regla": "1) Si P2 se cumple y P3 no la contradice: AgERA5 pasa a ser la fuente del servicio y del estudio 06, con atribucion a Copernicus (sustituye la conclusion del 03.4). 2) Si P1 se cumple pero P2 no: las dos fuentes son equivalentes con los mismos inputs y la ventaja de Open-Meteo es el viento maximo, que AgERA5 no tiene; AgERA5 no se adopta y se documenta el coste en mm/dia de pasar a una fuente con licencia. 3) Si P1 no se cumple: AgERA5 es peor incluso en igualdad de inputs y la conclusion del 03.4 se mantiene. S0X_AG no cambia ninguna de estas decisiones.",
+  "hipotesis": {
+    "P1": {
+      "A": "HGB-S0P_AG",
+      "B": "HGB-S0P_OM",
+      "n": 19251,
+      "bloques": 54,
+      "rmse_A": 0.5195996663373889,
+      "rmse_B": 0.4331072760911536,
+      "delta": 0.08649239024623528,
+      "ci95": [
+        0.06518291025358632,
+        0.10800122318623831
+      ],
+      "ci90": [
+        0.06888089004743626,
+        0.10434143476280563
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false,
+      "criterio": "F1 2020-2025: HGB-S0P_AG frente a HGB-S0P_OM: equivalentes por TOST o HGB-S0P_AG mejor (IC95 < 0)"
+    },
+    "P2": {
+      "A": "HGB-S0P_AG",
+      "B": "HGB-S0",
+      "n": 19251,
+      "bloques": 54,
+      "rmse_A": 0.5195996663373889,
+      "rmse_B": 0.4329475667441324,
+      "delta": 0.08665209959325643,
+      "ci95": [
+        0.0651459892052097,
+        0.10805531153343657
+      ],
+      "ci90": [
+        0.06899902036287316,
+        0.10465049331231255
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false,
+      "criterio": "F1 2020-2025: HGB-S0P_AG frente a HGB-S0 (Open-Meteo, 9 variables, el modelo de referencia del 03.2): equivalentes por TOST o HGB-S0P_AG mejor (IC95 < 0)"
+    },
+    "P3": {
+      "A": "HGB-S0P_AG",
+      "B": "HGB-S0",
+      "n": 2664,
+      "bloques": 90,
+      "rmse_A": 0.5213600848627545,
+      "rmse_B": 0.43917091531232894,
+      "delta": 0.0821891695504256,
+      "ci95": [
+        0.05438602787345185,
+        0.10920433933015909
+      ],
+      "ci90": [
+        0.05918518164698687,
+        0.10463018889640724
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false,
+      "criterio": "2026: P2 repetida con los modelos de DESARROLLO; la contradice si HGB-S0P_AG es significativamente peor (extremo inferior del IC95 > 0)",
+      "contradice_P2": true
+    },
+    "P1_2026_informativo": {
+      "A": "HGB-S0P_AG",
+      "B": "HGB-S0P_OM",
+      "n": 2664,
+      "bloques": 90,
+      "rmse_A": 0.5213600848627545,
+      "rmse_B": 0.44070373993587586,
+      "delta": 0.08065634492687868,
+      "ci95": [
+        0.05384113446290608,
+        0.10763096056513405
+      ],
+      "ci90": [
+        0.05757996663248659,
+        0.10276451324308648
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false,
+      "nota": "informativo"
+    }
+  },
+  "lecturas_fijadas_antes_de_calcular": [
+    "cumple = equivalente por TOST (IC 90 % dentro de +-0,05) o significativamente mejor (IC 95 % < 0)",
+    "P3 contradice P2 solo si el extremo inferior del IC 95 % de 2026 es > 0",
+    "orden: caso 1 si P2 y P3 no contradice; si no, caso 2 si P1; si no, caso 3"
+  ],
+  "decision": {
+    "caso": 3,
+    "fuente_principal": "sin cambio (Open-Meteo)",
+    "texto": "AgERA5 es peor incluso en igualdad de inputs: la conclusion del 03.4 se mantiene",
+    "P2_cumple_pero_P3_contradice": false
+  },
+  "coste_en_mm_dia": {
+    "AgERA5_8_frente_a_OpenMeteo_9 (P2)": 0.08665209959325643,
+    "quitar_viento_max_a_OpenMeteo (HGB-S0P_OM - HGB-S0)": 0.00015970934702114192,
+    "ci95_viento_max": [
+      -0.001929227602206139,
+      0.00215363756848842
+    ],
+    "fuente_con_mismos_inputs (P1)": 0.08649239024623528
+  },
+  "informativo": {
+    "efecto_de_anadir_HR_a_AgERA5 (HGB-S0P_AG - HGB-S0_AG del 03.4)": {
+      "A": "HGB-S0P_AG",
+      "B": "HGB-S0_AG_03.4",
+      "n": 19251,
+      "bloques": 54,
+      "rmse_A": 0.5195996663373889,
+      "rmse_B": 0.5161668412565357,
+      "delta": 0.0034328250808531857,
+      "ci95": [
+        -0.0068625622673144865,
+        0.015200595534482535
+      ],
+      "ci90": [
+        -0.005378661566355255,
+        0.013502093695297056
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": false,
+      "cumple": true
+    },
+    "S0X_AG_vs_S0P_AG": {
+      "A": "HGB-S0X_AG",
+      "B": "HGB-S0P_AG",
+      "n": 19251,
+      "bloques": 54,
+      "rmse_A": 0.5059761209869081,
+      "rmse_B": 0.5195996663373889,
+      "delta": -0.013623545350480715,
+      "ci95": [
+        -0.02515882397833263,
+        -0.003593790156547545
+      ],
+      "ci90": [
+        -0.023511896877155027,
+        -0.0048413139376198245
+      ],
+      "tost_equivalente": true,
+      "mejor": true,
+      "peor_significativo": false,
+      "cumple": true
+    },
+    "S2P_AG_vs_S2P_OM": {
+      "A": "HGB-S2P_AG",
+      "B": "HGB-S2P_OM",
+      "n": 19251,
+      "bloques": 54,
+      "rmse_A": 0.41893986475613837,
+      "rmse_B": 0.3966628177186772,
+      "delta": 0.022277047037461195,
+      "ci95": [
+        0.0032447143001462287,
+        0.04197094683446594
+      ],
+      "ci90": [
+        0.006042499238458806,
+        0.03896396519794662
+      ],
+      "tost_equivalente": true,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": true
+    },
+    "Ridge_P1": {
+      "A": "Ridge-S0P_AG",
+      "B": "Ridge-S0P_OM",
+      "n": 19251,
+      "bloques": 54,
+      "rmse_A": 0.5758883815192886,
+      "rmse_B": 0.4844431713140446,
+      "delta": 0.09144521020524404,
+      "ci95": [
+        0.06888003960074003,
+        0.11620865780991192
+      ],
+      "ci90": [
+        0.07257295969098321,
+        0.11182808916438816
+      ],
+      "tost_equivalente": false,
+      "mejor": false,
+      "peor_significativo": true,
+      "cumple": false
+    },
+    "nota": "S0X_AG no cambia ninguna decision"
+  }
+}

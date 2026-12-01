@@ -1,0 +1,35 @@
+{
+  "study": "03.4.1",
+  "source": "AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI 10.24381/f9c1f09d)",
+  "criteria": "config/thresholds_v3_4_1.json",
+  "inputs": {
+    "data/processed/agera5.csv": "ef5d8db46a9bff5147f7c0ed7fbf88b1b35c11ae4671080e9feaa0c407d9d770",
+    "data/processed/agera5_hr.csv": "b05c1ac49298a368ea5ba1e63324197a3fb77d003d269b6863c20c3dbe0251c1",
+    "studies/03_2_loso_openmeteo_ml/results/predictions_test.csv.gz": "a44f49bc611b85a98ef5ef446d141faacb4c60b0c9e577516cce5fde3a502be0",
+    "studies/03_5_confirmacion_2026/results/predictions_2026.csv.gz": "98ce118f2448fecfb3e8101674e72aba717e4f8fd8721205599190a5d70e77bb",
+    "studies/03_4_agera5/results/predictions_test.csv.gz": "584455ba812c8d8c69108b8e6f60114e64fc995f84a8206304b07da25bfe2952",
+    "studies/03_4_agera5/results/predictions_2026.csv.gz": "afddfc91f8a60da28149fa266fbaa085642600730e2b9e09d0584f782e47ef79",
+    "config/thresholds_v3_4_1.json": "c75e62c03bf46a8f8636b876b33be5791cd30baf925660ce8a34b98cd07263dd"
+  },
+  "cohorts": {
+    "2020-2025_F1": 19251,
+    "2026_F1": 2664,
+    "2026_F1_fuera_por_AgERA5": 0
+  },
+  "bootstrap": {
+    "reps": 2000,
+    "seed": 20261126,
+    "blocks": {
+      "2020-2025": "estacion-anio",
+      "2026": "estacion-mes"
+    }
+  },
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpus": 2
+  }
+}

@@ -20,6 +20,7 @@ Baleares ha dado todo lo que podía: con 8 estaciones de entrenamiento, cualquie
 - **Modelos:** solo HGB, con hiperparámetros elegidos una vez en DESARROLLO. Sin ANN.
 - **Fuentes:** Open-Meteo (investigación) y AgERA5 (con licencia) en paralelo.
   > **Aviso del 03.4 (2026-12-01):** AgERA5 **no** queda como fuente principal. En Baleares, HGB-S0 con AgERA5 empeora frente a Open-Meteo (0,516 frente a 0,433; Δ +0,083, IC 95 % [+0,064; +0,103]; 2026 +0,076), aunque crudo sea algo mejor. Por la regla del 03.4, la fuente principal del 06 sigue siendo **Open-Meteo**; AgERA5 se mantiene como brazo en paralelo para H6.5 (criterios del 06 sin cambios). La herramienta `tools/fetch_agera5.py` reconoce ya la columna real de la ET0 (`ReferenceET_PenmanMonteith_FAO56`, PR #55); conviene rehacer la tabla del 06 con esa versión. Ver [`studies/03_4_agera5/README.md`](../03_4_agera5/README.md).
+  > **Aviso del 03.4.1 (2026-12-01):** con los mismos inputs que Open-Meteo (HR máxima, mínima y media; sin viento máximo en ninguno) AgERA5 sigue peor (+0,086, 2026 +0,082). **Se confirma: AgERA5 no pasa a fuente principal del 06.** Si el 06 quiere comparar AgERA5 en paridad, `tools/fetch_agera5.py` tiene ya el producto `agera5_hr` (`--product agera5_hr`); es opcional y no cambia sus criterios. Ver [`studies/03_4_1_agera5_paridad/README.md`](../03_4_1_agera5_paridad/README.md).
 
 ### Métodos
 
