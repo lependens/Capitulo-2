@@ -36,11 +36,21 @@ jobs:
           SCRIPT: ${{ github.event.client_payload.script }}
         run: |
           set -o pipefail
-          if [ "$SCRIPT" = "cotas" ]; then f=tools/probe_0342_cotas.py; else f=tools/probe_0342.py; fi
-          python -u "$f" 2>&1 | tee "$RUNNER_TEMP/probe.log"
+          mkdir -p "$RUNNER_TEMP/raw"; cp data/raw_0342/manifest.csv "$RUNNER_TEMP/raw/" 2>/dev/null || true
+          case "$SCRIPT" in cotas) f=tools/probe_0342_cotas.py;; celdas) f=tools/probe_0342_celdas.py;; *) f=tools/probe_0342.py;; esac
+          python -u "$f" "$RUNNER_TEMP/raw" 2>&1 | tee "$RUNNER_TEMP/probe.log"
       - name: Guardar
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if [ -d "$RUNNER_TEMP/raw/era5land_h" ]; then
+            n="era5land_h_IB11_${GITHUB_RUN_ID}.tar"
+            tar -cf "$RUNNER_TEMP/$n" -C "$RUNNER_TEMP/raw" era5land_h
+            gh release upload datos-0342 "$RUNNER_TEMP/$n" -R "$GITHUB_REPOSITORY" --clobber
+            cp "$RUNNER_TEMP/raw/manifest.csv" data/raw_0342/manifest.csv
+            git add data/raw_0342
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/raw/probe_0342 || true

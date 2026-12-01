@@ -128,5 +128,13 @@
     "cds_variables": "ERA5-Land y ERA5 timeseries tienen las 6 variables previstas; ssrd y tp vienen ya por hora (no acumulados desde las 00 UTC). ERA5 tiene ademas rafaga (10m_wind_gust_since_previous_post_processing), que no se usa porque los conjuntos estan fijados. AgERA5: 2m_relative_humidity_at_06_00 ... 18_00 (hora local).",
     "validacion_del_procesado": "Se hace por fuente homologa, que es mas estricto que contra la mezcla seamless: ERA5_CDS frente al modelo era5 de Open-Meteo (todas las variables y la ET0) y ERA5L_CDS frente al modelo era5_land de Open-Meteo (Tmax, Tmin y HR, las que este trae), con las respuestas de la fase 0 (IB01 e IB04, 2010 y 2022). Umbrales sin cambio (RMSE <= 0,1 en sus unidades, ET0 <= 0,10 mm/dia). Si falla solo por un desfase constante de temperatura explicable por la correccion de altitud que aplica Open-Meteo, se para y se propone.",
     "crudo": "El crudo horario de ERA5L_CDS y ERA5_CDS va a la release datos-0342 (manifiesto en data/raw_0342/manifest.csv); el de OM_ERA5 (archive_era5s) y agera5_rh, de pocos MB, a data/raw como los anteriores."
+  },
+  "aclaraciones_validacion_2026-12-01": {
+    "_nota": "Aprobadas por Josep el 2026-12-01, tras la primera validacion del procesado y ANTES de ajustar ningun modelo. No cambian hipotesis, conjuntos ni regla.",
+    "hallazgo": "La primera validacion paso en radiacion (RMSE 0,005), viento medio y maximo (0,007 y 0,027) y ET0 (0,099), y fallo en temperatura (desfase constante por estacion: ERA5 +0,76 en IB01 y -0,65 en IB04) y en HR (0,17-0,36). El dia de Open-Meteo es UTC+1 fijo, sin horario de verano.",
+    "A_altitud": "Temperatura y punto de rocio de ERA5 y ERA5-Land se llevan de la cota de la celda a la altitud de la estacion con -6,5 K/km, como Open-Meteo. Cotas: geopotencial invariante de ERA5 y orografia estatica de ERA5-Land (data/raw/probe_0342/cotas.json). Umbral de temperatura sin cambio (0,1).",
+    "B_humedad": "Umbral de la HR 0,5 % en lugar de 0,1: Open-Meteo publica la HR en % entero y el redondeo solo da un RMSE de ~0,29.",
+    "C_IB11": "La celda de ERA5-Land de IB11 (38,7; 1,4) es mar y no tiene datos: se usa la celda de tierra mas cercana, preferentemente la misma que elige Open-Meteo para era5_land.",
+    "ajuste": "El ajuste se ejecuta en GitHub Actions (o Kaggle) para no tener la sesion esperando; mismo codigo y semillas."
   }
 }

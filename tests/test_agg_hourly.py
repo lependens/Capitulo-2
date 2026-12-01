@@ -67,6 +67,17 @@ class FaoHorariaTests(unittest.TestCase):
         self.assertEqual(list(self.A.expected_hours(["2024-03-31", "2024-07-01", "2024-10-27"])), [24, 24, 24])
 
 
+@unittest.skipUnless(HAVE, "numpy/pandas no instalados")
+class AltitudTests(unittest.TestCase):
+    def test_correccion_de_altitud(self):
+        import agg_hourly as A
+        import pandas as pd
+        h = pd.DataFrame({"t2m": [290.0], "d2m": [280.0]})
+        c = A.altitude_correction(h, z_cell=0.0, z_station=100.0)
+        self.assertAlmostEqual(float(c.t2m[0]), 290.0 - 0.65)
+        self.assertAlmostEqual(float(c.d2m[0]), 280.0 - 0.65)
+
+
 class ParseHorarioTests(unittest.TestCase):
     def test_zip_de_varios_csv(self):
         import fetch_era5_hourly as fe

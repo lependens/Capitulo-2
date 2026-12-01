@@ -1,8 +1,11 @@
 """Agregacion diaria de series horarias de ERA5 / ERA5-Land con la convencion de Open-Meteo (estudio 03.4.2).
 
 Criterios: config/thresholds_v3_4_2.json -> aggregation.
-- Dia de Open-Meteo (UTC+1 fijo, sin horario de verano; ver TZ): horas con marca 00..23; el valor de cada hora es el de la hora que acaba en la
-  marca (como `shortwave_radiation` de Open-Meteo y `ssrd` de ERA5).
+- Dia de Open-Meteo (UTC+1 fijo, sin horario de verano; ver TZ): marcas locales 00..23, salvo Tmax y Tmin, con 01..24
+  (ver daily_from_hourly); el valor de cada hora es el de la hora que acaba en la marca (como `shortwave_radiation` de Open-Meteo y `ssrd` de ERA5). La
+  HR a hora fija es la instantanea de la marca 06, 09, 12, 15 o 18 h.
+- Temperatura y punto de rocio llevados de la cota de la celda a la de la estacion con -6,5 K/km, como Open-Meteo
+  (aclaracion A del 2026-12-01; cotas en data/raw/probe_0342/cotas.json).
 - tmax/tmin: maximo/minimo horario; viento medio y maximo: del modulo horario sqrt(u^2+v^2) a 10 m.
 - HR horaria = 100 * e0(Td) / e0(T) (FAO-56 ec. 11); max, min y media de las horas del dia; HR a 06, 09, 12, 15, 18 h.
 - Radiacion: suma de ssrd (J m-2 por hora) -> MJ m-2 dia-1.
@@ -38,6 +41,26 @@ OUT_COLS = ["et0_mm", "tmax_c", "tmin_c", "shortwave_sum_mj_m2", "wind10_mean_ms
             "rh_min_pct", "rh_mean_pct", "precip_mm"] + [f"rh{h:02d}_pct" for h in FIX_HOURS] + ["n_hours"]
 GSC = 0.0820                 # MJ m-2 min-1
 SIGMA_H = 4.903e-9 / 24      # MJ K-4 m-2 h-1
+LAPSE = 0.0065               # K/m: correccion de altitud de la temperatura, como Open-Meteo (aclaracion A)
+COTAS = ROOT / "data/raw/probe_0342/cotas.json"
+COTA_KEY = {"era5_h": "era5", "era5land_h": "era5land"}
+
+
+def load_cotas(product, path=COTAS):
+    """Cota (m) de la celda de cada estacion, del geopotencial de ERA5 o la orografia de ERA5-Land."""
+    import json
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {k: v["cota_m"] for k, v in d[COTA_KEY[product]].items()}
+
+
+def altitude_correction(h, z_cell, z_station):
+    """Temperatura y punto de rocio de la cota de la celda a la de la estacion (-6,5 K/km): misma correccion que
+    aplica Open-Meteo al pasarle `elevation`. Desplazar los dos por igual mantiene la HR casi igual."""
+    dt = -LAPSE * (z_station - z_cell)
+    h = h.copy()
+    h["t2m"] = h["t2m"] + dt
+    h["d2m"] = h["d2m"] + dt
+    return h
 
 
 def e0(t_c):
@@ -98,11 +121,16 @@ def daily_from_hourly(h: pd.DataFrame, lat, lon, alt):
     rh = np.minimum(100 * e0(td) / e0(t), 100.0)
     et = et0_hourly(t, td, ws, rs, ra, alt)
     loc = h.index.tz_localize("UTC").tz_convert(TZ)
-    df = pd.DataFrame({"date": loc.strftime("%Y-%m-%d"), "hour": loc.hour, "t": t, "rh": rh, "ws": ws, "rs": rs,
-                       "et": et, "tp": h["tp"].to_numpy() * 1000})
+    # Ventanas de Open-Meteo (comprobadas en la validacion con su `era5`): viento, HR, radiacion, lluvia y ET0 con las
+    # marcas locales 00..23; Tmax y Tmin con las marcas 01..24 (horas que acaban en el dia): su Tmin diaria coincide
+    # asi con RMSE 0,07 y con 00..23 con 0,16 (probablemente usa los extremos horarios de ERA5, que no estan en la
+    # serie temporal del CDS).
+    df = pd.DataFrame({"date": loc.strftime("%Y-%m-%d"), "date_end": (loc - pd.Timedelta(hours=1)).strftime("%Y-%m-%d"),
+                       "hour": loc.hour, "t": t, "rh": rh, "ws": ws, "rs": rs, "et": et, "tp": h["tp"].to_numpy() * 1000})
     g = df.groupby("date")
+    ge = df.groupby("date_end")
     out = pd.DataFrame({
-        "et0_mm": g.et.sum(), "tmax_c": g.t.max(), "tmin_c": g.t.min(), "shortwave_sum_mj_m2": g.rs.sum(),
+        "et0_mm": g.et.sum(), "tmax_c": ge.t.max(), "tmin_c": ge.t.min(), "shortwave_sum_mj_m2": g.rs.sum(),
         "wind10_mean_ms": g.ws.mean(), "wind10_max_ms": g.ws.max(), "rh_max_pct": g.rh.max(),
         "rh_min_pct": g.rh.min(), "rh_mean_pct": g.rh.mean(), "precip_mm": g.tp.sum(), "n_hours": g.t.count()})
     fix = df[df.hour.isin(FIX_HOURS)].pivot_table(index="date", columns="hour", values="rh", aggfunc="first")
@@ -124,10 +152,11 @@ def hourly_frame(rows: dict) -> pd.DataFrame:
     return h
 
 
-def build_table(product, raw_dir=store.RAW_DIR, out_path=None, points=None):
+def build_table(product, raw_dir=store.RAW_DIR, out_path=None, points=None, cotas=None):
     import fetch_era5_hourly as fe
     out_path = Path(out_path or ROOT / f"data/processed/{product}_d.csv.gz")
     st = {s.code: s for s in (load_stations(points) if points else load_stations())}
+    cotas = load_cotas(product) if cotas is None else cotas
     latest = {}
     for r in store.read_manifest(raw_dir):
         if r["product"] == product:
@@ -145,10 +174,12 @@ def build_table(product, raw_dir=store.RAW_DIR, out_path=None, points=None):
         if h[["t2m", "d2m", "u10", "v10", "ssrd"]].isna().all().any():
             print(f"{code}: celda sin datos (p. ej. mar en ERA5-Land, {grid}); se omite")
             continue
-        d = daily_from_hourly(h.astype(float), s.latitude, s.longitude, s.altitude_m)
+        h = altitude_correction(h.astype(float), cotas[code], s.altitude_m)
+        d = daily_from_hourly(h, s.latitude, s.longitude, s.altitude_m)
         d = d[d.n_hours == expected_hours(d.index)].copy()   # dias completos (23 o 25 h en los cambios de hora)
         d.insert(0, "station_code", code)
         d["grid_lat"], d["grid_lon"], d["fetched_at_utc"] = grid.get("grid_lat"), grid.get("grid_lon"), fetched
+        d["cota_celda_m"] = cotas[code]
         parts.append(d.reset_index().rename(columns={"index": "date"}))
     tab = pd.concat(parts, ignore_index=True).sort_values(["station_code", "date"])
     out_path.parent.mkdir(parents=True, exist_ok=True)
