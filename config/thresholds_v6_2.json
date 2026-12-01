@@ -1,0 +1,14 @@
+{
+  "_comment": "Adenda 2 a thresholds_v6.json (estudio 06), pedida por Josep el 2026-12-01. Se congela al fusionar su PR, ANTES de que exista en el repo o se haya calculado ninguna PM de Andalucia o Extremadura. Anade UN analisis informativo; no cambia periodos, hipotesis, metodos, regla de inclusion ni regla de interpretacion.",
+  "version": "6.2",
+  "status": "CONGELADO",
+  "amends": ["config/thresholds_v6.json", "config/thresholds_v6_1.json"],
+  "why": "En Baleares las estaciones empiezan en 2004; en Andalucia y Extremadura muchas tienen datos desde 1999-2000. Se quiere ver el efecto de la cantidad de datos de entrenamiento sin tocar el diseno principal (DESARROLLO 2004-2019).",
+  "informativo_cantidad_de_datos": {
+    "metodo": "HGB_S0_2000: HGB con el feature set S0 (fuente OM), los MISMOS hiperparametros elegidos una vez en DESARROLLO 2004-2019 y las MISMAS estaciones incluidas, entrenado con 2000-01-01..2019-12-31 en lugar de 2004-01-01..2019-12-31",
+    "evaluacion": "LOSO r = 0 en TEST 2020-2025, misma cohorte que el analisis principal",
+    "comparacion": "HGB_S0_2000 - HGB_S0 con el bootstrap pareado de v6 (bloques estacion-anio, 2000 replicas, semilla 20261126); se informa tambien el numero de filas de entrenamiento anadidas",
+    "datos_2000_2003": "PM con el mismo procedimiento y el QA automatico de la adenda 1 aplicado al tramo 2000-2003 por separado: una estacion con problemas estructurales solo en 2000-2003 queda fuera de la ampliacion, no del analisis principal. Open-Meteo archive 2000-2003 para las estaciones dadas de alta antes de 2004 (se descarga despues de completar 2004-2026). Sin AgERA5",
+    "decision": "ninguna: es informativo. No entra en H6.1-H6.5 ni en la tabla de decision del servicio"
+  }
+}
