@@ -10,6 +10,8 @@ on:
   schedule:
     - cron: "47 3 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [estudio06-agera5]  # lanzable con gh api repos/.../dispatches (Claude no llega al API de Actions)
 
 permissions:
   contents: write

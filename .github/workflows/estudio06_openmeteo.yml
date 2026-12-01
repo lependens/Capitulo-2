@@ -11,6 +11,8 @@ on:
   schedule:
     - cron: "23 1 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [estudio06-openmeteo]  # lanzable con gh api repos/.../dispatches (Claude no llega al API de Actions)
 
 permissions:
   contents: write
