@@ -1,0 +1,89 @@
+{
+  "criterios": "config/thresholds_v3_4.json (congelado 2026-12-01)",
+  "fuente": "AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI 10.24381/f9c1f09d)",
+  "umbral_practico": 0.05,
+  "regla": "Si A1 se cumple (y A3 no lo contradice), AgERA5 pasa a ser la fuente del servicio y del estudio 06, con atribucion a Copernicus. Si AgERA5 es peor en mas de 0,05, Open-Meteo queda para investigacion y el servicio necesita la suscripcion comercial de Open-Meteo o un servidor propio. Si el retraso de AgERA5 es de varios dias, el servicio usa la prevision de ECMWF abierta (estudio 04) para los dias recientes.",
+  "hipotesis": {
+    "A1": {
+      "A": "HGB-S0_AG",
+      "B": "HGB-S0",
+      "n": 19251,
+      "bloques": 54,
+      "rmse_A": 0.5161668429710936,
+      "rmse_B": 0.4329475667441324,
+      "delta": 0.08321927622696118,
+      "ci95": [
+        0.06418372102661248,
+        0.10318376910657902
+      ],
+      "ci90": [
+        0.06722377839845041,
+        0.09933013670824926
+      ],
+      "tost_equivalente": false,
+      "criterio": "F1: HGB-S0_AG frente a HGB-S0 (Open-Meteo): equivalentes por TOST o HGB-S0_AG mejor (IC95 < 0)",
+      "mejor": false,
+      "cumple": false
+    },
+    "A2": {
+      "A": "media_S0_AG",
+      "B": "HGB-S0_AG",
+      "n": 19251,
+      "bloques": 54,
+      "rmse_A": 0.4116050897680362,
+      "rmse_B": 0.5161668429710936,
+      "delta": -0.10456175320305738,
+      "ci95": [
+        -0.12188094646216027,
+        -0.08731366230376875
+      ],
+      "ci90": [
+        -0.11926272119154582,
+        -0.08991188439793905
+      ],
+      "tost_equivalente": false,
+      "criterio": "F1: 0,5 x HGB-S0_AG + 0,5 x IDW frente a HGB-S0_AG: IC95 < 0",
+      "cumple": true
+    },
+    "A3": {
+      "A": "HGB-S0_AG",
+      "B": "HGB-S0",
+      "n": 2664,
+      "bloques": 90,
+      "rmse_A": 0.5155897099468456,
+      "rmse_B": 0.43917091531232894,
+      "delta": 0.07641879463451678,
+      "ci95": [
+        0.04818850802694633,
+        0.10517054490315461
+      ],
+      "ci90": [
+        0.05134186299684645,
+        0.09997664869404359
+      ],
+      "tost_equivalente": false,
+      "criterio": "2026: A1 repetida con los modelos de DESARROLLO (sin reentrenar)",
+      "mejor": false,
+      "cumple": false,
+      "contradice_A1": true,
+      "lectura_contradecir": "fijada antes de calcular: A3 contradice A1 solo si en 2026 HGB-S0_AG es significativamente peor que HGB-S0 (extremo inferior del IC 95 % > 0)"
+    }
+  },
+  "decision": {
+    "caso": "AgERA5 peor en mas de 0,05",
+    "fuente_principal": "sin cambio",
+    "texto": "AgERA5 es peor en mas de 0,05: Open-Meteo queda para investigacion y el servicio necesita la suscripcion comercial de Open-Meteo o un servidor propio"
+  },
+  "retraso_publicacion": {
+    "checked_on_utc": "2026-12-01",
+    "station_code": "IB04",
+    "form_max_end": "2026-11-23",
+    "last_day_with_data": "2026-11-23",
+    "lag_days_form": 8,
+    "lag_days_data": 8,
+    "source": "Copernicus Climate Change Service (C3S): AgERA5 v2.0, Agrometeorological indicators time-series from 1979 to present derived from reanalysis. Climate Data Store, CC-BY 4.0, DOI 10.24381/f9c1f09d",
+    "varios_dias": true,
+    "consecuencia": "el servicio usa la prevision de ECMWF abierta (estudio 04) para los dias recientes"
+  },
+  "A2_nota": "A2 no decide la fuente; dice si la media con la red sigue sirviendo con AgERA5"
+}
