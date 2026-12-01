@@ -1,0 +1,4 @@
+inicio 2026-12-01T13:11:14Z modo=latency inicio=2004-01-01 fin=2026-10-31 estaciones=
+clave presente (36 caracteres)
+cdsapi 0.7.7
+{"checked_on_utc": "2026-12-01", "station_code": "IB04", "form_max_end": "2026-11-23", "last_day_with_data": "2026-11-23", "lag_days_form": 8, "lag_days_data": 8, "source": "Copernicus Climate Change Service (C3S): AgERA5 v2.0, Agrometeorological indicators time-series from 1979 to present derived from reanalysis. Climate Data Store, CC-BY 4.0, DOI 10.24381/f9c1f09d"}
