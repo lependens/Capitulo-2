@@ -1,0 +1,26 @@
+{
+  "_comment": "Criterios del estudio 03.4: AgERA5 (Copernicus, CC-BY) como fuente con licencia comercial en lugar de Open-Meteo, en Baleares. Se congelan al fusionar el PR que los crea (2026-12-01), antes de descargar AgERA5.",
+  "version": "3.4",
+  "status": "CONGELADO",
+  "reference": "PM_FAO56_V1 (data/reference, 2004-2025 y 2026)",
+  "source": {
+    "dataset": "sis-agrometeorological-indicators-timeseries (AgERA5 v2.0), CDS de Copernicus, licencia CC-BY, DOI 10.24381/f9c1f09d",
+    "points": "las 9 estaciones de config/stations.csv (y, para el 06, las de Andalucia y Extremadura)",
+    "period": ["2004-01-01", "2026-10-31"],
+    "variables": "ET0 FAO-56, temperatura maxima y minima 24 h, presion de vapor media, viento medio a 10 m, flujo de radiacion solar, precipitacion"
+  },
+  "features": {
+    "S0_AG": "ET0_AG, Tmax_24h, Tmin_24h, radiacion solar, viento medio 10 m, presion de vapor media + sin/cos del dia del anio + Ra + altitud",
+    "S2_AG": "S0_AG + Tmax, Tmin y HR media del sensor SIAR"
+  },
+  "protocol": "identico al 03.2: DESARROLLO 2004-2019, TEST 2020-2025, cohorte comun, F1 y F2 (folds.json del 03.2), HGB primario con la rejilla y la validacion interna del 03.2, Ridge secundario; confirmacion 2026 con los modelos de DESARROLLO",
+  "statistics": {"paired_ci": "bootstrap de bloques estacion-anio (2020-2025) y estacion-mes (2026), 2000 replicas, semilla 20261126", "practical_threshold_mm_dia": 0.05, "equivalence": "TOST IC90 +-0,05"},
+  "hypotheses": {
+    "A1_fuente_equivalente": "F1: HGB-S0_AG frente a HGB-S0 (Open-Meteo): equivalentes por TOST o HGB-S0_AG mejor (IC95 < 0)",
+    "A2_media": "F1: 0,5 x HGB-S0_AG + 0,5 x IDW frente a HGB-S0_AG: IC95 < 0",
+    "A3_confirmacion_2026": "2026: A1 repetida con los modelos de DESARROLLO (sin reentrenar)",
+    "informativo": "AgERA5 crudo frente a PM y frente a Open-Meteo crudo (sesgo y causa por variable, como el estudio 01); S2_AG; F2; retraso real de publicacion de AgERA5 (dias entre la fecha y su disponibilidad)"
+  },
+  "interpretation_rule": "Si A1 se cumple (y A3 no lo contradice), AgERA5 pasa a ser la fuente del servicio y del estudio 06, con atribucion a Copernicus. Si AgERA5 es peor en mas de 0,05, Open-Meteo queda para investigacion y el servicio necesita la suscripcion comercial de Open-Meteo o un servidor propio. Si el retraso de AgERA5 es de varios dias, el servicio usa la prevision de ECMWF abierta (estudio 04) para los dias recientes.",
+  "caveats": ["AgERA5 corrige ERA5 a 0,1 grados con regresiones; en costa e islas puede fallar.", "Referencia calculada."]
+}

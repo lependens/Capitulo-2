@@ -4,7 +4,7 @@ Documento **vivo e interno**. Recoge lo que se ha aprendido, las líneas que se 
 
 **Cómo se mantiene:** al cerrar cada estudio se actualizan «Lo que sabemos hoy» y el estado de las líneas afectadas, y se añade una línea al registro de cambios del final. Las propuestas detalladas siguen en cada estudio (03.1 Parte V, 03.2 Parte V, 03.1.2); aquí solo se resumen y se priorizan.
 
-Última actualización: 2026-12-01: cierre del estudio 03.5 (confirmación 2026; O1 en curso). Antes, 2026-12-01: cierre del estudio 05 (balance hídrico, L1). Antes, 2026-11-30: 03.5 (confirmación 2026) preparado, fuentes del 05 ampliadas y prioridades revisadas. Antes, 2026-11-28: cierre del 03.3 (L3 y L5); 04 (fase A) y 05 preparados con sus prompts. Cómo se mantiene este documento: `docs/COMO_ACTUALIZAR.md`.
+Última actualización: 2026-12-01: estudios 06 (Andalucía y Extremadura), 03.4 (AgERA5) y 05.1 (lluvia, Kc dual, error semanal) preparados con criterios congelados. Antes, 2026-12-01: cierre del estudio 03.5 (confirmación 2026; O1 en curso). Antes, 2026-12-01: cierre del estudio 05 (balance hídrico, L1). Antes, 2026-11-30: 03.5 (confirmación 2026) preparado, fuentes del 05 ampliadas y prioridades revisadas. Antes, 2026-11-28: cierre del 03.3 (L3 y L5); 04 (fase A) y 05 preparados con sus prompts. Cómo se mantiene este documento: `docs/COMO_ACTUALIZAR.md`.
 
 ## 1. Lo que sabemos hoy
 
@@ -82,18 +82,26 @@ Satélite y radar mejoran sobre todo la **nubosidad y la lluvia** (previsión a 
 | 03.5 confirmación 2026 | L3, L4 | **ejecutado** (2026-12-01, PR #36 datos, #38 resultados, #39 sonda O1): C1, C2 y C3 se cumplen (caso 1, con interés práctico); O2 usable (+0,023); O3 no sirve (+0,139); **O1 en curso** (28 días de capturas propias) | no (local) |
 | 05 balance hídrico | L1 | **ejecutado** (2026-11-30, criterios PR #35, código PR #37, resultados PR #40): B5.1, B5.2 y B5.3 no se cumplen (B5.1 por 0,004 puntos en el tomate arcilloso); B5.4: las medias no cambian el riego | hecho (local) |
 | 04 fase A previsión | L2 | prompt listo | probablemente no |
-| **03.4 fuente con licencia comercial** (propuesto) | L14 | idea: repetir lo esencial del 03.2/03.3 con ERA5 de Copernicus (descarga con cuenta gratuita del CDS) y comprobar si el `archive` de Open-Meteo y ERA5 dan lo mismo | no |
-| Andalucía, distancia de cruce | L4 | espera datos | sí |
+| **03.4 AgERA5** (Copernicus, CC-BY) | L14 | **plan, criterios congelados, prompt listo (2026-12-01)**: HGB-S0 con AgERA5 frente a Open-Meteo en Baleares (A1, equivalencia), media y confirmación 2026. Necesita la cuenta del CDS de Josep (secreto `CDSAPI_KEY`) | no |
+| **06 Andalucía y Extremadura** | L4, L17, L21, L14 | **plan, criterios congelados antes de los datos, prompt listo (2026-12-01)**: distancia de cruce con exclusión por radio, réplica de la media, peso según distancia, terreno y AgERA5 en paralelo. Fase 0 (catálogo y descargas de Open-Meteo y AgERA5) puede empezar ya | sí (HGB con ~1 M de filas) |
+| **05.1 lluvia corregida, Kc dual y error semanal** | L1 | **plan, criterios congelados salvo la tabla de Kc dual, prompt listo (2026-12-01)** | no |
 
-**Orden recomendado (2026-11-30, tras el 03.1.2 y el 03.3):**
-1. ~~**05, balance hídrico**~~ **hecho (2026-11-30)**: las diferencias entre métodos corregidos no importan en litros (caben en la incertidumbre del Kc); se deja de refinar el método de ET0 y se pasa al servicio. Nuevo pendiente: la fuente de lluvia del servicio (radar o SIAR cercana, L18).
-2. ~~**03.5, confirmación 2026**~~ **hecho (2026-12-01)**: la media modelo + IDW queda confirmada y HGB-S0 vale con la Open-Meteo del día; falta O1 (latencia de SIAR), que se mide hasta enero.
-3. **Prototipo personal** (sin anuncios): ET0 de ayer con la media (confirmada en el 03.5) cuando SIAR haya publicado el día y HGB-S0 con la Open-Meteo del día mientras tanto, más la previsión; por estación y para un punto libre; con aviso de dominio. Saca a la luz los problemas reales del servicio.
-4. **04 fase A** (previsión), con las capturas oficiales de SIAR y AEMET ya entrando.
-5. **L4, Andalucía**, cuando haya datos: la media como brazo principal prerregistrado, el peso según distancia (L21), la exclusión por radio, la ablación de `d1_km` y el terreno (L17). Todo lo que depende del sitio se prueba allí: con 8 estaciones de entrenamiento cualquier dato que cambie por estación actúa como identificador (altitud, coordenadas, costa, `d1_km`).
-6. **03.4 (ERA5)**, cuando se decida la vía de licencia.
+**Orden recomendado (2026-12-01, tras el 05 y el 03.5):**
 
-**Regla de coste:** no se prerregistran brazos de ANN salvo con contexto temporal o espacial (L13). En el 03.1.2 costaron 12,8 h de Kaggle sin que ningún veredicto dependiera de ellas.
+La ET0 de Baleares está resuelta en lo que importa para regar: corregir Open-Meteo quita el 10–29 % de riego de más, y entre correcciones las diferencias caben en la incertidumbre del Kc. Lo que queda por ganar está en **otra región** (06), en **la licencia** (03.4), en **la lluvia** (05.1) y en **la previsión** (04).
+
+1. **Ya, en paralelo:** 03.4 (AgERA5 en Baleares; espera la cuenta del CDS), 05.1 (lluvia, Kc dual y error semanal) y la **fase 0 del 06** (catálogo y descargas de Open-Meteo y AgERA5 para Andalucía y Extremadura, que llevan días).
+2. **06, Andalucía y Extremadura**, en cuanto llegue la PM: criterios ya congelados.
+3. **O1** (latencia de SIAR, ~28 días): decide si el servicio ofrece la media o solo HGB-S0. **Propuesta para el servicio: HGB-S0 por defecto** (no depende de SIAR y da el mismo riego; 05, B5.4); la media, como opción diaria cerca de la red cuando SIAR haya publicado.
+4. **Prototipo personal** con HGB-S0, la previsión y el balance, sobre AgERA5 si el 03.4 sale bien.
+5. **04 fase A** (previsión).
+
+**Regla de coste:** no se prerregistran brazos de ANN salvo con contexto temporal o espacial (L13).
+
+**Ideas nuevas (2026-12-01), sin estudio todavía:**
+- **Calibración de finca:** el error de riego por finca es mayor que el medio (IB08, IB11: hasta ±20 %). Medir cuánto baja con pocas semanas de datos del sitio y, a largo plazo, con un sensor de humedad del suelo barato del usuario, que mide el resultado real (ET0 × Kc).
+- **Lluvia de satélite y radar** para el servicio: IMERG (NASA, ~10 km, desde 1998; la versión final llega con meses de retraso, sirve para entrenar) y el radar de AEMET (licencia e histórico por verificar). Entran si el 05.1 muestra que la lluvia corregida importa.
+- **Producto «cuánto regar esta semana»:** previsión (04) + balance con lluvia corregida (05.1) + error semanal publicado.
 
 ### No recomendado
 
@@ -172,3 +180,4 @@ Camino para un servicio de pago o con anuncios: entrenar con ERA5, predecir con 
 | 2026-11-30 | Revisión tras el 03.1.2 y el 03.3: estudio 03.5 (confirmación 2026 de las medias y comprobaciones operativas O1–O3) con criterios congelados; fuentes del 05 ampliadas (medias y `residuo_IDW`, B5.4); 03.3.1 absorbido por el 03.5 o aparcado; nuevo orden recomendado; regla de coste de ANN; contexto del sitio solo en Andalucía |
 | 2026-12-01 | Cierre del estudio 05 (PR #35 criterios, #37 datos y código, #40 resultados): puntos 1, 3 y 8 de «Lo que sabemos hoy» reescritos con el balance y punto 11 nuevo (la lluvia manda tras corregir la ET0); L1 ejecutada; radar de lluvia (L18) sube de prioridad; pregunta abierta sobre la lluvia del servicio; orden recomendado actualizado |
 | 2026-12-01 | Cierre del estudio 03.5 (PR #36 datos, #38 reajuste y resultados, #39 sonda O1): punto 9 de «Lo que sabemos hoy» reescrito (la media se confirma en 2026) y punto 12 nuevo (cómo servir la ET0 de ayer); L3 pasa la media a brazo principal de L4; O1 cambia a una consulta propia a SIAR cada hora (aprobado por Josep) y sigue en curso; pregunta abierta de la latencia actualizada; orden recomendado actualizado |
+| 2026-12-01 | Revisión tras el 05 y el 03.5: estudios 06 (Andalucía y Extremadura, criterios congelados antes de los datos), 03.4 (AgERA5, Copernicus CC-BY) y 05.1 (lluvia corregida, Kc dual, error semanal) con prompts; nuevo orden; HGB-S0 propuesto como método por defecto del servicio; ideas: calibración de finca, lluvia de satélite y radar, producto semanal |
