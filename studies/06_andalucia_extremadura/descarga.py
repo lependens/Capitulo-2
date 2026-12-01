@@ -27,6 +27,7 @@ from openmeteo_et0.stations import load_stations  # noqa: E402
 
 DATA = HERE / "data"
 RAW_OM = DATA / "raw_om"
+RAW_AG = DATA / "raw_ag"
 CATALOGO = DATA / "catalogo_descarga.csv"
 ASSETS = DATA / "assets.csv"
 ASSET_FIELDS = ["asset", "sha256", "n_ficheros", "bytes", "creado_utc"]
@@ -46,6 +47,11 @@ def expected_chunks(catalog=CATALOGO, start=START, end=END):
 def pending(raw_dir=RAW_OM, catalog=CATALOGO, product="archive", start=START, end=END):
     done = {(r["station_code"], r["tag"]) for r in store.read_manifest(raw_dir) if r["product"] == product}
     return [c for c in expected_chunks(catalog, start, end) if c not in done]
+
+
+def pending_agera5(raw_dir=RAW_AG, catalog=CATALOGO, tag="serie_location"):
+    done = {r["station_code"] for r in store.read_manifest(raw_dir) if r["product"] == "agera5" and r["tag"] == tag}
+    return [st.code for st in load_stations(catalog) if st.code not in done]
 
 
 def present_files(raw_dir=RAW_OM):
@@ -82,13 +88,15 @@ def package(before, tar_path, asset, raw_dir=RAW_OM, assets_csv=ASSETS, now=None
     return len(new)
 
 
-def check_assets(dir_with_tars, assets_csv=ASSETS):
-    """Comprueba los .tar descargados de la release contra assets.csv. Devuelve errores."""
+def check_assets(dir_with_tars, assets_csv=ASSETS, prefix=""):
+    """Comprueba los .tar descargados de la release (los que empiezan por prefix) contra assets.csv."""
     errs = []
     if not assets_csv.exists():
         return errs
     with open(assets_csv, newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
+            if not r["asset"].startswith(prefix):
+                continue
             p = Path(dir_with_tars) / r["asset"]
             if not p.exists():
                 errs.append(f"falta {r['asset']}")
@@ -100,25 +108,29 @@ def check_assets(dir_with_tars, assets_csv=ASSETS):
 def main(argv=None):
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("pendientes")
-    sub.add_parser("lista")
+    pe = sub.add_parser("pendientes")
+    pe.add_argument("--fuente", choices=["om", "ag"], default="om")
+    li = sub.add_parser("lista")
+    li.add_argument("--fuente", choices=["om", "ag"], default="om")
     e = sub.add_parser("empaquetar")
+    e.add_argument("--fuente", choices=["om", "ag"], default="om")
     e.add_argument("--antes", required=True)
     e.add_argument("--tar", required=True)
     e.add_argument("--asset", required=True)
     c = sub.add_parser("comprobar")
     c.add_argument("--dir", required=True)
+    c.add_argument("--prefijo", default="")
     a = p.parse_args(argv)
+    raw = RAW_AG if getattr(a, "fuente", "om") == "ag" else RAW_OM
     if a.cmd == "pendientes":
-        n = len(pending())
-        print(n)
+        print(len(pending_agera5() if a.fuente == "ag" else pending()))
     elif a.cmd == "lista":
-        print("\n".join(present_files()))
+        print("\n".join(present_files(raw)) if raw.exists() else "")
     elif a.cmd == "empaquetar":
         before = Path(a.antes).read_text(encoding="utf-8").split() if Path(a.antes).exists() else []
-        print(package(before, Path(a.tar), a.asset))
+        print(package(before, Path(a.tar), a.asset, raw_dir=raw))
     else:
-        errs = check_assets(a.dir)
+        errs = check_assets(a.dir, prefix=a.prefijo)
         for x in errs:
             print(x, file=sys.stderr)
         return 1 if errs else 0

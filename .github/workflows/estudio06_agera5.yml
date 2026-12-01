@@ -1,0 +1,72 @@
+name: estudio06-agera5
+
+# Estudio 06 (y valido para el 03.4): AgERA5 v2.0 serie por punto (CDS de Copernicus, CC-BY 4.0,
+# DOI 10.24381/f9c1f09d) para las estaciones de studies/06_andalucia_extremadura/data/catalogo_descarga.csv.
+# Una peticion por estacion (celda de 0,1 grados mas cercana, 2004-01-01..2026-10-31), 4 en paralelo en la cola
+# del CDS, y no envia peticiones nuevas pasadas 4,5 h; la siguiente ejecucion sigue. Crudos como .tar en la
+# release `datos-06`; en git solo data/raw_ag/manifest.csv y data/assets.csv. La clave sale de CDSAPI_KEY.
+
+on:
+  schedule:
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio06-agera5
+  cancel-in-progress: false
+
+env:
+  D: studies/06_andalucia_extremadura
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
+
+jobs:
+  agera5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pendientes
+        id: p
+        run: echo "n=$(python $D/descarga.py pendientes --fuente ag)" >> "$GITHUB_OUTPUT"
+      - name: Recuperar crudos de la release
+        if: steps.p.outputs.n != '0'
+        run: |
+          gh release view datos-06 >/dev/null 2>&1 || gh release create datos-06 --prerelease \
+            --title "Estudio 06: crudos de Open-Meteo y AgERA5" \
+            --notes "Crudos fuera de git. Manifiestos y SHA256 en studies/06_andalucia_extremadura/data/."
+          mkdir -p _tars "$D/data/raw_ag"
+          gh release download datos-06 --pattern "agera5_*.tar" --dir _tars || true
+          python $D/descarga.py comprobar --dir _tars --prefijo agera5_
+          for t in _tars/*.tar; do [ -e "$t" ] && tar -xf "$t" -C "$D/data/raw_ag"; done
+          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_ag"
+          python $D/descarga.py lista --fuente ag > _antes.txt
+      - name: Descargar
+        if: steps.p.outputs.n != '0'
+        run: |
+          pip install --quiet cdsapi
+          python tools/fetch_agera5.py fetch --stations-csv "$D/data/catalogo_descarga.csv" --raw-dir "$D/data/raw_ag" \
+            --workers 4 --max-minutes 270
+      - name: Subir crudos nuevos y guardar manifiestos
+        if: always() && steps.p.outputs.n != '0'
+        run: |
+          ASSET="agera5_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/descarga.py empaquetar --fuente ag --antes _antes.txt --tar "_tars/$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" != "0" ]; then gh release upload datos-06 "_tars/$ASSET"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/data"
+          git commit -m "data: estudio 06 AgERA5 ($N crudos nuevos)" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 15
+          done

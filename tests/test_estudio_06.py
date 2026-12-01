@@ -176,13 +176,19 @@ class Agera5Test(unittest.TestCase):
             z.writestr("a.csv", "time,x\n2004-01-01,1\n")
         body = buf.getvalue()
         with tempfile.TemporaryDirectory() as td:
-            f = ag.fetch([st], Path(td), retrieve=lambda r: body)
+            f = ag.fetch([st], Path(td), mode="celda", retrieve=lambda r: body)
             self.assertEqual(f, [])
             rows = __import__("openmeteo_et0").store.read_manifest(Path(td))
             self.assertEqual(rows[0]["product"], "agera5")
             self.assertTrue(rows[0]["file"].endswith(".zip.gz"))
             self.assertNotIn("key", rows[0]["url"].lower())
-            ag.fetch([st], Path(td), retrieve=lambda r: 1 / 0)  # ya descargado: no llama
+            ag.fetch([st], Path(td), mode="celda", retrieve=lambda r: 1 / 0)  # ya descargado: no llama
+            st2 = load_stations(codes=["IB03", "IB04", "IB05"])
+            f2 = ag.fetch(st2, Path(td), workers=3,
+                          retrieve=lambda r: (_ for _ in ()).throw(RuntimeError("cola")) if r["location"]["latitude"] < 39.5
+                          else body)
+            self.assertEqual(len(f2), 1)              # IB05 (39.47) falla, IB03 e IB04 se guardan
+            self.assertEqual(len(__import__("openmeteo_et0").store.read_manifest(Path(td))), 3)
         self.assertEqual(ag.summarize(body)["ficheros"][0]["lineas"], 2)
 
 

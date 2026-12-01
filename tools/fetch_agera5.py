@@ -7,7 +7,10 @@ El proceso del CDS (api/retrieve/v1/processes/sis-agrometeorological-indicators-
 "aaaa-mm-dd/aaaa-mm-dd" (respuesta del CDS a la sonda del 2026-12-01). Hay UNA peticion por estacion con todo
 el periodo del estudio.
 
-    python tools/fetch_agera5.py fetch [--stations-csv C] [--raw-dir D] [--stations IB01,IB02] [--area-mode M]
+    python tools/fetch_agera5.py fetch [--stations-csv C] [--raw-dir D] [--stations IB01,IB02] [--workers N]
+                                       [--max-minutes M] [--area-mode location|celda|punto]
+    Modo por defecto `location`: la celda de 0,1 grados mas cercana (sonda del 2026-12-01: 'punto' falla con
+    ArcoDataLakeNoDataError; 'celda' y 'location' devuelven la misma celda y serie 2004-01-01..2026-10-31).
     python tools/fetch_agera5.py sonda --stations-csv C --station X   (prueba de una estacion: resumen, sin guardar)
 
 La respuesta se guarda byte a byte (gzip determinista) con URL de la peticion, fecha y SHA256 en el manifiesto
@@ -97,21 +100,39 @@ def csv_members(body: bytes):
     return [("respuesta.csv", body.decode("utf-8", "replace"))]
 
 
-def fetch(stations, raw_dir, mode="punto", client=None, retrieve=retrieve_bytes, force=False):
+def fetch(stations, raw_dir, mode="location", client=None, retrieve=retrieve_bytes, force=False, workers=1,
+          max_minutes=None, clock=None):
+    """Una peticion por estacion; con workers > 1 las peticiones esperan en la cola del CDS en paralelo (el guardado
+    es secuencial). Con max_minutes no se envian peticiones nuevas pasado ese tiempo (las ya enviadas terminan)."""
+    import time as _t
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    clock = clock or _t.monotonic
+    t0 = clock()
+    tag = f"serie_{mode}"
+    todo = [st for st in stations if force or not store.already_fetched(PRODUCT, st.code, tag, raw_dir)]
+    print(f"{len(stations) - len(todo)} ya descargadas, {len(todo)} pendientes")
     failures = []
-    for st in stations:
-        tag = f"serie_{mode}"
-        if not force and store.already_fetched(PRODUCT, st.code, tag, raw_dir):
-            print(f"= {PRODUCT} {st.code}: ya descargado")
-            continue
+
+    def one(st):
+        if max_minutes is not None and clock() - t0 > max_minutes * 60:
+            return st, None, "sin tiempo"
         req = build_request(st, mode)
         try:
-            body = retrieve(req, client) if client is not None else retrieve(req)
-            store.save_raw(PRODUCT, st.code, tag, request_tag(req), body, raw_dir, ext=ext_of(body))
-            print(f"+ {PRODUCT} {st.code}: {len(body)} bytes")
+            return st, req, retrieve(req, client) if client is not None else retrieve(req)
         except Exception as e:  # noqa: BLE001  sigue con el resto
-            failures.append(f"{st.code}: {str(e)[:300]}")
-            print(f"! {PRODUCT} {st.code}: {str(e)[:300]}", file=sys.stderr)
+            return st, req, e
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        for fut in as_completed([ex.submit(one, st) for st in todo]):
+            st, req, res = fut.result()
+            if res == "sin tiempo":
+                continue
+            if isinstance(res, Exception):
+                failures.append(f"{st.code}: {str(res)[:300]}")
+                print(f"! {PRODUCT} {st.code}: {str(res)[:300]}", file=sys.stderr)
+                continue
+            store.save_raw(PRODUCT, st.code, tag, request_tag(req), res, raw_dir, ext=ext_of(res))
+            print(f"+ {PRODUCT} {st.code}: {len(res)} bytes")
     return failures
 
 
@@ -131,8 +152,10 @@ def main(argv=None):
     f.add_argument("--stations-csv")
     f.add_argument("--raw-dir", default=str(store.RAW_DIR))
     f.add_argument("--stations")
-    f.add_argument("--area-mode", default="punto", choices=["punto", "celda", "location"])
+    f.add_argument("--area-mode", default="location", choices=["punto", "celda", "location"])
     f.add_argument("--force", action="store_true")
+    f.add_argument("--workers", type=int, default=1)
+    f.add_argument("--max-minutes", type=float)
     s = sub.add_parser("sonda")
     s.add_argument("--stations-csv")
     s.add_argument("--station", required=True)
@@ -142,10 +165,10 @@ def main(argv=None):
     if a.cmd == "fetch":
         codes = [c for c in (a.stations or "").split(",") if c] or None
         sts = load_stations(csvp, codes=codes) if csvp else load_stations(codes=codes)
-        fails = fetch(sts, Path(a.raw_dir), a.area_mode, force=a.force)
+        fails = fetch(sts, Path(a.raw_dir), a.area_mode, force=a.force, workers=a.workers,
+                      max_minutes=a.max_minutes)
         if fails:
-            print(f"{len(fails)} fallidas", file=sys.stderr)
-            return 1
+            print(f"{len(fails)} fallidas (se reintentan en la proxima ejecucion)", file=sys.stderr)
         return 0
     st = (load_stations(csvp, codes=[a.station]) if csvp else load_stations(codes=[a.station]))[0]
     res = {}

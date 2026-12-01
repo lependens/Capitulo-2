@@ -44,7 +44,7 @@ jobs:
             --notes "Crudos fuera de git. Manifiestos y SHA256 en studies/06_andalucia_extremadura/data/."
           mkdir -p _tars "$D/data/raw_om"
           gh release download datos-06 --pattern "openmeteo_*.tar" --dir _tars || true
-          python $D/descarga.py comprobar --dir _tars
+          python $D/descarga.py comprobar --dir _tars --prefijo openmeteo_
           for t in _tars/*.tar; do [ -e "$t" ] && tar -xf "$t" -C "$D/data/raw_om"; done
           python -m openmeteo_et0 verify --raw-dir "$D/data/raw_om"
           python $D/descarga.py lista > _antes.txt
