@@ -1,0 +1,935 @@
+{
+  "study": "03.4.2",
+  "phase": 0,
+  "open_meteo": {
+    "IB01_2010": {
+      "sin_models": {
+        "grid_lat": 38.980667,
+        "grid_lon": 1.479452,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "best_match": {
+        "grid_lat": 38.980667,
+        "grid_lon": 1.479452,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "ecmwf_ifs": {
+        "grid_lat": 38.980667,
+        "grid_lon": 1.479452,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": null,
+          "shortwave_radiation_sum": null
+        }
+      },
+      "ecmwf_ifs_analysis_long_window": {
+        "grid_lat": 38.980667,
+        "grid_lon": 1.479452,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": null,
+          "shortwave_radiation_sum": null
+        }
+      },
+      "era5_seamless": {
+        "grid_lat": 39.0,
+        "grid_lon": 1.4000092,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0029,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "era5": {
+        "grid_lat": 39.0,
+        "grid_lon": 1.5,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.1867,
+          "temperature_2m_max": 0.8214,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "era5_land": {
+        "grid_lat": 39.0,
+        "grid_lon": 1.4000092,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": null
+        }
+      }
+    },
+    "IB01_2022": {
+      "sin_models": {
+        "grid_lat": 38.980667,
+        "grid_lon": 1.479452,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "best_match": {
+        "grid_lat": 38.980667,
+        "grid_lon": 1.479452,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "ecmwf_ifs": {
+        "grid_lat": 38.980667,
+        "grid_lon": 1.479452,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": null,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "ecmwf_ifs_analysis_long_window": {
+        "grid_lat": 38.980667,
+        "grid_lon": 1.479452,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": null,
+          "shortwave_radiation_sum": null
+        }
+      },
+      "era5_seamless": {
+        "grid_lat": 39.0,
+        "grid_lon": 1.4000092,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.4558,
+          "temperature_2m_max": 1.0749,
+          "shortwave_radiation_sum": 1.3451
+        }
+      },
+      "era5": {
+        "grid_lat": 39.0,
+        "grid_lon": 1.5,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.4618,
+          "temperature_2m_max": 0.835,
+          "shortwave_radiation_sum": 1.3451
+        }
+      },
+      "era5_land": {
+        "grid_lat": 39.0,
+        "grid_lon": 1.4000092,
+        "elevation": 120.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": 1.0749,
+          "shortwave_radiation_sum": null
+        }
+      }
+    },
+    "IB04_2010": {
+      "sin_models": {
+        "grid_lat": 39.543056,
+        "grid_lon": 2.7423823,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "best_match": {
+        "grid_lat": 39.543056,
+        "grid_lon": 2.7423823,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "ecmwf_ifs": {
+        "grid_lat": 39.543056,
+        "grid_lon": 2.7423823,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": null,
+          "shortwave_radiation_sum": null
+        }
+      },
+      "ecmwf_ifs_analysis_long_window": {
+        "grid_lat": 39.543056,
+        "grid_lon": 2.7423823,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": null,
+          "shortwave_radiation_sum": null
+        }
+      },
+      "era5_seamless": {
+        "grid_lat": 39.600006,
+        "grid_lon": 2.699997,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.003,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "era5": {
+        "grid_lat": 39.5,
+        "grid_lon": 2.75,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.1837,
+          "temperature_2m_max": 1.0574,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "era5_land": {
+        "grid_lat": 39.600006,
+        "grid_lon": 2.699997,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": null
+        }
+      }
+    },
+    "IB04_2022": {
+      "sin_models": {
+        "grid_lat": 39.543056,
+        "grid_lon": 2.7423823,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "best_match": {
+        "grid_lat": 39.543056,
+        "grid_lon": 2.7423823,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": 0.0,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "ecmwf_ifs": {
+        "grid_lat": 39.543056,
+        "grid_lon": 2.7423823,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.0,
+          "temperature_2m_max": null,
+          "shortwave_radiation_sum": 0.0
+        }
+      },
+      "ecmwf_ifs_analysis_long_window": {
+        "grid_lat": 39.543056,
+        "grid_lon": 2.7423823,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": null,
+          "shortwave_radiation_sum": null
+        }
+      },
+      "era5_seamless": {
+        "grid_lat": 39.600006,
+        "grid_lon": 2.699997,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.3368,
+          "temperature_2m_max": 1.1839,
+          "shortwave_radiation_sum": 1.6012
+        }
+      },
+      "era5": {
+        "grid_lat": 39.5,
+        "grid_lon": 2.75,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": 0.306,
+          "temperature_2m_max": 1.6228,
+          "shortwave_radiation_sum": 1.6012
+        }
+      },
+      "era5_land": {
+        "grid_lat": 39.600006,
+        "grid_lon": 2.699997,
+        "elevation": 8.0,
+        "daily_keys": [
+          "et0_fao_evapotranspiration",
+          "shortwave_radiation_sum",
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "time",
+          "wind_speed_10m_max",
+          "wind_speed_10m_mean"
+        ],
+        "hourly_keys": [
+          "dew_point_2m",
+          "relative_humidity_2m",
+          "shortwave_radiation",
+          "temperature_2m",
+          "time",
+          "wind_speed_10m"
+        ],
+        "rmse_frente_a_sin_models": {
+          "et0_fao_evapotranspiration": null,
+          "temperature_2m_max": 1.1839,
+          "shortwave_radiation_sum": null
+        }
+      }
+    }
+  },
+  "cds": {
+    "era5_land": {
+      "dataset": "reanalysis-era5-land-timeseries",
+      "form_variables": {
+        "2m_dewpoint_temperature": "2m dewpoint temperature",
+        "2m_temperature": "2m temperature",
+        "surface_pressure": "Surface pressure",
+        "total_precipitation": "Total precipitation (de-accumulated)",
+        "surface_solar_radiation_downwards": "Surface solar radiation downwards (de-accumulated)",
+        "surface_thermal_radiation_downwards": "Surface thermal radiation downwards (de-accumulated)",
+        "skin_temperature": "Skin temperature",
+        "snow_cover": "Snow cover",
+        "snow_depth": "Snow depth",
+        "snowfall": "Snowfall (de-accumulated)",
+        "soil_temperature_level_1": "Soil temperature level 1",
+        "soil_temperature_level_2": "Soil temperature level 2",
+        "soil_temperature_level_3": "Soil temperature level 3",
+        "soil_temperature_level_4": "Soil temperature level 4",
+        "volumetric_soil_water_level_1": "Volumetric soil water level 1",
+        "volumetric_soil_water_level_2": "Volumetric soil water level 2",
+        "volumetric_soil_water_level_3": "Volumetric soil water level 3",
+        "volumetric_soil_water_level_4": "Volumetric soil water level 4",
+        "10m_u_component_of_wind": "10m u-component of wind",
+        "10m_v_component_of_wind": "10m v-component of wind"
+      },
+      "requested": [
+        "2m_temperature",
+        "2m_dewpoint_temperature",
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "surface_solar_radiation_downwards",
+        "total_precipitation"
+      ],
+      "missing": [],
+      "bytes": 3732,
+      "zip_members": [
+        "reanalysis-era5-land-timeseries-sfc-windqbf6z8_n.csv",
+        "reanalysis-era5-land-timeseries-sfc-2m-temperature97nhz1hg.csv",
+        "reanalysis-era5-land-timeseries-sfc-radiation-heathj8rvn0_.csv",
+        "reanalysis-era5-land-timeseries-sfc-pressure-precipitationgujv1wwc.csv"
+      ],
+      "head": {
+        "reanalysis-era5-land-timeseries-sfc-windqbf6z8_n.csv": [
+          "valid_time,u10,v10,latitude,longitude",
+          "2024-07-01 00:00:00,-1.1469574,2.8928375,39.00000000000112,1.4000000000000057",
+          "2024-07-01 01:00:00,-0.348114,2.2514496,39.00000000000112,1.4000000000000057",
+          "2024-07-01 02:00:00,0.6104126,1.0579834,39.00000000000112,1.4000000000000057"
+        ],
+        "reanalysis-era5-land-timeseries-sfc-2m-temperature97nhz1hg.csv": [
+          "valid_time,d2m,t2m,latitude,longitude",
+          "2024-07-01 00:00:00,292.62817,295.9193,39.00000000000112,1.4000000000000057",
+          "2024-07-01 01:00:00,292.92737,295.71884,39.00000000000112,1.4000000000000057",
+          "2024-07-01 02:00:00,292.98065,295.4722,39.00000000000112,1.4000000000000057"
+        ],
+        "reanalysis-era5-land-timeseries-sfc-radiation-heathj8rvn0_.csv": [
+          "valid_time,ssrd,latitude,longitude",
+          "2024-07-01 00:00:00,0.0,39.00000000000112,1.4000000000000057",
+          "2024-07-01 01:00:00,0.0,39.00000000000112,1.4000000000000057",
+          "2024-07-01 02:00:00,0.0,39.00000000000112,1.4000000000000057"
+        ],
+        "reanalysis-era5-land-timeseries-sfc-pressure-precipitationgujv1wwc.csv": [
+          "valid_time,tp,latitude,longitude",
+          "2024-07-01 00:00:00,1.9783784e-09,39.00000000000112,1.4000000000000057",
+          "2024-07-01 01:00:00,0.0,39.00000000000112,1.4000000000000057",
+          "2024-07-01 02:00:00,0.0,39.00000000000112,1.4000000000000057"
+        ]
+      }
+    },
+    "era5": {
+      "dataset": "reanalysis-era5-single-levels-timeseries",
+      "form_variables": {
+        "100m_u_component_of_wind": "100m u-component of wind",
+        "100m_v_component_of_wind": "100m v-component of wind",
+        "10m_u_component_of_wind": "10m u-component of wind",
+        "10m_v_component_of_wind": "10m v-component of wind",
+        "10m_wind_gust_since_previous_post_processing": "10m wind gust since previous post-processing",
+        "2m_dewpoint_temperature": "2m dewpoint temperature",
+        "2m_temperature": "2m temperature",
+        "boundary_layer_height": "Boundary layer height",
+        "cloud_base_height": "Cloud base height",
+        "mean_sea_level_pressure": "Mean sea level pressure",
+        "mean_wave_direction": "Mean wave direction",
+        "mean_wave_period": "Mean wave period",
+        "sea_surface_temperature": "Sea surface temperature",
+        "significant_height_of_combined_wind_waves_and_swell": "Significant height of combined wind waves and swell",
+        "skin_temperature": "Skin temperature",
+        "surface_latent_heat_flux": "Surface latent heat flux",
+        "surface_pressure": "Surface pressure",
+        "surface_sensible_heat_flux": "Surface sensible heat flux",
+        "surface_solar_radiation_downwards": "Surface solar radiation downwards",
+        "surface_thermal_radiation_downwards": "Surface thermal radiation downwards",
+        "total_cloud_cover": "Total cloud cover",
+        "total_precipitation": "Total precipitation",
+        "total_sky_direct_solar_radiation_at_surface": "Total sky direct solar radiation at surface"
+      },
+      "requested": [
+        "2m_temperature",
+        "2m_dewpoint_temperature",
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "surface_solar_radiation_downwards",
+        "total_precipitation"
+      ],
+      "missing": [],
+      "bytes": 2278,
+      "zip_members": [
+        "reanalysis-era5-single-levels-timeseries-sfc4uqhlhxm.csv"
+      ],
+      "head": {
+        "reanalysis-era5-single-levels-timeseries-sfc4uqhlhxm.csv": [
+          "valid_time,u10,v10,d2m,t2m,ssrd,tp,latitude,longitude",
+          "2024-07-01 00:00:00,-0.35621643,4.4092865,292.69775,296.52908,0.0,0.0,39.0,1.5",
+          "2024-07-01 01:00:00,0.7976532,3.3197174,292.8634,296.3899,0.0,0.0,39.0,1.5",
+          "2024-07-01 02:00:00,2.2647095,-0.40481567,292.85233,296.2367,0.0,0.0,39.0,1.5"
+        ]
+      }
+    },
+    "agera5": {
+      "dataset": "sis-agrometeorological-indicators-timeseries",
+      "form_variables": {
+        "2m_dewpoint_temperature_24_hour_mean": "2m_dewpoint_temperature_24_hour_mean",
+        "2m_temperature_24_hour_maximum": "2m_temperature_24_hour_maximum",
+        "2m_temperature_day_time_maximum": "2m_temperature_day_time_maximum",
+        "2m_temperature_24_hour_mean": "2m_temperature_24_hour_mean",
+        "2m_temperature_day_time_mean": "2m_temperature_day_time_mean",
+        "2m_temperature_night_time_mean": "2m_temperature_night_time_mean",
+        "2m_temperature_24_hour_minimum": "2m_temperature_24_hour_minimum",
+        "2m_temperature_night_time_minimum": "2m_temperature_night_time_minimum",
+        "precipitation_duration_fraction": "precipitation_duration_fraction",
+        "precipitation_flux": "precipitation_flux",
+        "liquid_precipitation_duration_fraction": "liquid_precipitation_duration_fraction",
+        "solid_precipitation_duration_fraction": "solid_precipitation_duration_fraction",
+        "derived_2m_relative_humidity_24_hour_maximum": "derived_2m_relative_humidity_24_hour_maximum",
+        "derived_2m_relative_humidity_24_hour_minimum": "derived_2m_relative_humidity_24_hour_minimum",
+        "2m_relative_humidity_at_06_00": "2m_relative_humidity_at_06_00",
+        "2m_relative_humidity_at_09_00": "2m_relative_humidity_at_09_00",
+        "2m_relative_humidity_at_12_00": "2m_relative_humidity_at_12_00",
+        "2m_relative_humidity_at_15_00": "2m_relative_humidity_at_15_00",
+        "2m_relative_humidity_at_18_00": "2m_relative_humidity_at_18_00",
+        "vapour_pressure_deficit_at_maximum_temperature": "vapour_pressure_deficit_at_maximum_temperature",
+        "vapour_pressure_24_hour_mean": "vapour_pressure_24_hour_mean",
+        "cloud_cover_24_hour_mean": "cloud_cover_24_hour_mean",
+        "solar_radiation_flux": "solar_radiation_flux",
+        "snow_thickness_lwe_24_hour_mean": "snow_thickness_lwe_24_hour_mean",
+        "snow_thickness_24_hour_mean": "snow_thickness_24_hour_mean",
+        "10m_wind_speed_24_hour_mean": "10m_wind_speed_24_hour_mean",
+        "reference_evapotranspiration": "reference_evapotranspiration"
+      },
+      "requested": [
+        "2m_relative_humidity_at_06_00",
+        "2m_relative_humidity_at_09_00",
+        "2m_relative_humidity_at_12_00",
+        "2m_relative_humidity_at_15_00",
+        "2m_relative_humidity_at_18_00"
+      ],
+      "missing": [],
+      "bytes": 436,
+      "head": [
+        "valid_time,Relative_Humidity_2m_06h,Relative_Humidity_2m_09h,Relative_Humidity_2m_12h,Relative_Humidity_2m_15h,Relative_Humidity_2m_18h,latitude,longitude",
+        "2024-07-01,82.56961,59.2981,62.183678,63.57717,71.36728,39.0000000000029,1.3999999999896886",
+        "2024-07-02,79.01528,47.63599,50.22664,48.46244,60.541588,39.0000000000029,1.3999999999896886",
+        "2024-07-03,82.467995,48.884735,41.237022,40.656292,52.27812,39.0000000000029,1.3999999999896886"
+      ]
+    }
+  }
+}
