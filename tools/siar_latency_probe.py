@@ -135,6 +135,45 @@ def load_worker(capitulo1):
     return siar_worker
 
 
+class QuotaMessage(Exception):
+    pass
+
+
+def looks_like_token(text):
+    t = str(text or "")
+    return len(t) >= 20 and not any(ch.isspace() for ch in t) and not any(ch in t for ch in "<>{}")
+
+
+def credential_diagnostics(worker):
+    """Solo longitudes y si hay espacios: nunca los valores."""
+    nif, pwd = str(worker.SIAR_NIF or ""), str(worker.SIAR_PASSWORD or "")
+    return (f"NIF: {len(nif)} caracteres, espacios al principio o al final: {nif != nif.strip()}; "
+            f"contrasena: {len(pwd)} caracteres, espacios al principio o al final: {pwd != pwd.strip()}")
+
+
+def authenticate(worker, attempts=2):
+    """Token + ACCESOS. SIAR puede devolver un mensaje (cuota, credenciales) donde iria el token:
+    se distingue para no tratarlo como token. Un token rechazado se pide de nuevo una vez."""
+    last = None
+    for _ in range(attempts):
+        token = worker.obtener_token_siar(worker.SIAR_NIF, worker.SIAR_PASSWORD)  # SiarAuthError -> falla
+        if not looks_like_token(token):
+            msg = str(token)[:200]
+            if worker._message_looks_rate_error(msg):
+                raise QuotaMessage(f"obtenerToken: {msg}")
+            raise RuntimeError(f"obtenerToken devolvio un mensaje, no un token: {msg!r}. "
+                               + credential_diagnostics(worker))
+        info = worker.obtener_accesos(token)
+        if "error_rate_limit" in info:
+            raise QuotaMessage(f"ACCESOS: {info['error_rate_limit']}"[:300])
+        if "error_token" not in info and "error" not in info:
+            return token, info
+        last = info
+        if "error_token" not in info:
+            break
+    raise RuntimeError(f"ACCESOS: {last}. Token de {len(token)} caracteres. " + credential_diagnostics(worker))
+
+
 def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
     """Una ejecucion. Devuelve el estado. Solo eleva en errores reales (el workflow falla)."""
     start = now()
@@ -159,10 +198,13 @@ def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
         # No se escribe nada: sin secrets el workflow no debe llenar main de commits vacios.
         return "sin_credenciales"
 
-    token = worker.obtener_token_siar(worker.SIAR_NIF, worker.SIAR_PASSWORD)  # SiarAuthError -> falla
-    info = worker.obtener_accesos(token)
-    if "error" in info or "error_token" in info:
-        raise RuntimeError(f"ACCESOS: {info}")
+    try:
+        token, info = authenticate(worker)
+    except QuotaMessage as exc:
+        return finish("cuota_agotada", str(exc))
+    except Exception as exc:
+        finish("error", str(exc))
+        raise
     state.update(peticiones_dia=info.get("NumAccesosDiaActual", ""),
                  max_peticiones_dia=info.get("MaxAccesosDia", ""),
                  registros_dia=info.get("RegistrosAcumuladosDia", ""),
