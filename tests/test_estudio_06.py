@@ -145,3 +145,39 @@ class DescargaTest(unittest.TestCase):
         for r in rows:
             self.assertTrue(35.9 < float(r["latitude_deg"]) < 40.6 and -7.6 < float(r["longitude_deg_derived"]) < -1.5,
                             r["station_code"])
+
+
+spec3 = importlib.util.spec_from_file_location("fetch_agera5", ROOT / "tools/fetch_agera5.py")
+ag = importlib.util.module_from_spec(spec3)
+spec3.loader.exec_module(ag)
+
+
+class Agera5Test(unittest.TestCase):
+    def test_variables_exist_in_cds_process(self):
+        proc = json.loads((ROOT / "studies/06_andalucia_extremadura/data/agera5_cds/process_timeseries.json")
+                          .read_text())
+        allowed = set(proc["inputs"]["variable"]["schema"]["items"]["enum"])
+        self.assertTrue(set(ag.VARIABLES) <= allowed)
+        self.assertEqual(set(proc["inputs"]), {"variable", "area", "data_format"})
+
+    def test_request_and_store(self):
+        import io as _io
+        import zipfile as _zip
+        st = load_stations(codes=["IB02"])[0]
+        req = ag.build_request(st, "celda")
+        n, w, s, e = req["area"]
+        self.assertAlmostEqual(n - s, 0.1, places=6)
+        self.assertLess(w, st.longitude)
+        buf = _io.BytesIO()
+        with _zip.ZipFile(buf, "w") as z:
+            z.writestr("a.csv", "time,x\n2004-01-01,1\n")
+        body = buf.getvalue()
+        with tempfile.TemporaryDirectory() as td:
+            f = ag.fetch([st], Path(td), retrieve=lambda r: body)
+            self.assertEqual(f, [])
+            rows = __import__("openmeteo_et0").store.read_manifest(Path(td))
+            self.assertEqual(rows[0]["product"], "agera5")
+            self.assertTrue(rows[0]["file"].endswith(".zip.gz"))
+            self.assertNotIn("key", rows[0]["url"].lower())
+            ag.fetch([st], Path(td), retrieve=lambda r: 1 / 0)  # ya descargado: no llama
+        self.assertEqual(ag.summarize(body)["ficheros"][0]["lineas"], 2)

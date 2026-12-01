@@ -1,13 +1,13 @@
 name: estudio06-agera5-sonda
 
-# Estudio 06 / 03.4: descarga el formulario publico del CDS del conjunto AgERA5 en serie por punto
-# (nombres exactos de variables y parametros) para escribir tools/fetch_agera5.py sin adivinarlos.
-# Sin credenciales: es el catalogo publico. Una vez.
+# Estudio 06 / 03.4. 1) Formulario publico del proceso del CDS (nombres exactos). 2) Peticion de prueba de UNA
+# estacion (AL01) con las dos formas de area (punto y celda de 0,1 grados): solo se guarda un resumen
+# (formato, columnas, primeras y ultimas lineas), no el crudo. La clave sale del secreto CDSAPI_KEY.
 
 on:
   push:
     branches: [estudio-06-fase0]
-    paths: [.github/workflows/estudio06_agera5_sonda.yml]
+    paths: [.github/workflows/estudio06_agera5_sonda.yml, tools/fetch_agera5.py]
   workflow_dispatch:
 
 permissions:
@@ -16,29 +16,28 @@ permissions:
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
+    env:
+      CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - name: Formulario y restricciones del CDS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Peticion de prueba
         run: |
+          pip install --quiet cdsapi
           O=studies/06_andalucia_extremadura/data/agera5_cds
           mkdir -p "$O"
-          B=https://cds.climate.copernicus.eu/api/catalogue/v1/collections
-          for ds in sis-agrometeorological-indicators-timeseries sis-agrometeorological-indicators; do
-            for f in form.json constraints.json; do
-              curl -sS -m 60 -o "$O/${ds}__${f}" -w "$ds $f %{http_code}\n" "$B/$ds/$f" || true
-            done
-            curl -sS -m 60 -o "$O/${ds}__collection.json" "$B/$ds" || true
-          done
-          curl -sS -m 60 -o "$O/process_timeseries.json" \
-            https://cds.climate.copernicus.eu/api/retrieve/v1/processes/sis-agrometeorological-indicators-timeseries || true
-          ls -la "$O"
+          python tools/fetch_agera5.py sonda --stations-csv studies/06_andalucia_extremadura/data/catalogo_descarga.csv \
+            --station AL01 --out "$O/sonda_AL01.json"
       - name: Guardar
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add studies/06_andalucia_extremadura/data/agera5_cds
-          git commit -m "data: formulario CDS de AgERA5 (sonda estudio 06)" || exit 0
+          git commit -m "data: sonda AgERA5 (estudio 06)" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 10
