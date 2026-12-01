@@ -64,8 +64,23 @@ VARIABLES = {
     "solar_radiation_flux": ("rs_ag_mj_m2", "MJ m-2 dia-1", "J_to_MJ"),      # J m-2 day-1
     "precipitation_flux": ("precip_ag_mm", "mm/dia", None),                  # mm day-1
 }
+# Producto agera5_hr (estudio 03.4.1, config/thresholds_v3_4_1.json -> source.new_variables): humedad relativa y lo
+# necesario para la HR media de 24 h (presion de vapor del producto agera5 y temperatura media de este).
+VARIABLES_HR = {
+    "derived_2m_relative_humidity_24_hour_maximum": ("rhmax_ag_pct", "%", None),
+    "derived_2m_relative_humidity_24_hour_minimum": ("rhmin_ag_pct", "%", None),
+    "2m_temperature_24_hour_mean": ("tmean_ag_c", "C", "K_to_C"),                 # K
+    "2m_dewpoint_temperature_24_hour_mean": ("tdew_ag_c", "C", "K_to_C"),         # K
+    "vapour_pressure_deficit_at_maximum_temperature": ("vpd_tmax_ag_hpa", "hPa", None),
+}
+PRODUCTS = {"agera5": VARIABLES, "agera5_hr": VARIABLES_HR}
+ALL_VARIABLES = {**VARIABLES, **VARIABLES_HR}
 OUT_COLS = [v[0] for v in VARIABLES.values()]
 PROCESSED = ROOT / "data/processed/agera5.csv"
+
+
+def processed_path(product):
+    return ROOT / f"data/processed/{product}.csv"
 
 
 # ---------------------------------------------------------------- peticiones
@@ -117,13 +132,14 @@ def cds_retrieve(request):
 
 
 def run_fetch(start, end, codes=None, points=STATIONS_CSV, raw_dir=store.RAW_DIR, chunk_years=0, force=False,
-              dry_run=False, retriever=cds_retrieve, pause=1.0, sleep=time.sleep, out=print):
+              dry_run=False, retriever=cds_retrieve, pause=1.0, sleep=time.sleep, out=print, product=PRODUCT):
+    variables = tuple(PRODUCTS[product])
     failures = []
     for st in load_stations(points, codes=codes):
         for a, b in chunks(start, end, chunk_years):
             tag = f"{a}_{b}"
-            req = build_request(st.latitude, st.longitude, a, b)
-            if not force and store.already_fetched(PRODUCT, st.code, tag, raw_dir):
+            req = build_request(st.latitude, st.longitude, a, b, variables)
+            if not force and store.already_fetched(product, st.code, tag, raw_dir):
                 out(f"= {st.code} {tag}: ya descargado")
                 continue
             if dry_run:
@@ -131,7 +147,7 @@ def run_fetch(start, end, codes=None, points=STATIONS_CSV, raw_dir=store.RAW_DIR
                 continue
             try:
                 body = retriever(req)
-                p = store.save_raw(PRODUCT, st.code, tag, describe(req), body, raw_dir, ext=sniff_ext(body))
+                p = store.save_raw(product, st.code, tag, describe(req), body, raw_dir, ext=sniff_ext(body))
                 out(f"+ {st.code} {tag}: {len(body)} bytes -> {p.name}")
             except Exception as e:  # sigue con el resto y falla al final; el mensaje de cdsapi no lleva la clave
                 failures.append(f"{st.code} {tag}: {type(e).__name__}: {e}")
@@ -169,6 +185,16 @@ ALIASES = {
     "10m_wind_speed_24_hour_mean": ["wind_speed_10m_mean", "ws10_mean", "wind_speed"],
     "solar_radiation_flux": ["solar_radiation_flux", "srf"],
     "precipitation_flux": ["precipitation_flux", "prec", "pr"],
+    # producto agera5_hr: nombres previstos por la nomenclatura del CDS (Temperature_Air_2m_Mean_24h, ...)
+    "derived_2m_relative_humidity_24_hour_maximum": ["relative_humidity_2m_max_24h", "relative_humidity_2m_max",
+                                                     "relative_humidity_max", "rh_max", "rhmax"],
+    "derived_2m_relative_humidity_24_hour_minimum": ["relative_humidity_2m_min_24h", "relative_humidity_2m_min",
+                                                     "relative_humidity_min", "rh_min", "rhmin"],
+    "2m_temperature_24_hour_mean": ["temperature_air_2m_mean_24h", "temperature_air_2m_mean", "t2m_mean", "tmean"],
+    "2m_dewpoint_temperature_24_hour_mean": ["dew_point_temperature_2m_mean", "dew_point_temperature",
+                                             "dewpoint_temperature", "temperature_dew_point", "dew_point", "dewpoint"],
+    "vapour_pressure_deficit_at_maximum_temperature": ["vapour_pressure_deficit_at_maximum_temperature",
+                                                       "vapour_pressure_deficit", "vpd"],
 }
 
 
@@ -176,28 +202,31 @@ def _norm(s):
     return s.strip().lower().replace("-", "_").replace(" ", "_")
 
 
-def _match_variable(col):
-    """Columna del CSV -> nombre de la API: nombre exacto, nombre que lo contenga o alias conocido."""
+def _match_variable(col, variables=VARIABLES):
+    """Columna del CSV -> nombre de la API, solo entre las variables del producto: nombre o alias exacto primero y,
+    si no, el nombre o alias mas largo que contenga la columna."""
     c = _norm(col)
-    for api in VARIABLES:
-        if c == api or api in c:
+    for api in variables:
+        if c == api or c in ALIASES.get(api, ()):
             return api
-    for api, al in ALIASES.items():
-        if c in al or any(len(a) > 6 and a in c for a in al):
-            return api
-    return None
+    best = None
+    for api in variables:
+        for a in (api, *ALIASES.get(api, ())):
+            if (a == api or len(a) > 6) and a in c and (best is None or len(a) > best[0]):
+                best = (len(a), api)
+    return best[1] if best else None
 
 
-def _var_from_filename(name):
-    hits = {api for api in VARIABLES if _match_variable(Path(name).stem) == api}
-    return hits.pop() if len(hits) == 1 else None
+def _var_from_filename(name, variables=VARIABLES):
+    api = _match_variable(Path(name).stem, variables)
+    return api
 
 
 def _convert(api, value):
     if value is None or value == "" or value.lower() in ("nan", "--"):
         return None
     v = float(value)
-    conv = VARIABLES[api][2]
+    conv = ALL_VARIABLES[api][2]
     if conv == "K_to_C":
         return v - 273.15
     if conv == "J_to_MJ":
@@ -205,13 +234,14 @@ def _convert(api, value):
     return v
 
 
-def parse_response(body: bytes):
+def parse_response(body: bytes, product=PRODUCT):
     """Devuelve ({fecha: {columna: valor}}, {"grid_lat":..., "grid_lon":...}).
 
     Admite: un CSV ancho (una columna por variable), varios CSV (uno por variable, con la columna de valor con su
     nombre corto o largo) o CSV largos con columna 'variable' y 'value'. Si una columna de valor no se reconoce y el
     fichero es de una sola variable (por su nombre), se asigna a esa variable. Error si queda algo sin reconocer.
     """
+    variables = PRODUCTS[product]
     rows, grid = {}, {}
     for name, text in _csv_texts(body):
         lines = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
@@ -227,11 +257,11 @@ def parse_response(body: bytes):
         skip = {dcol, latc, lonc} | {c for c in cols if c.strip().lower() in ("x", "y", "crs", "spatial_ref",
                                                                                 "station", "location", "point")}
         value_cols = [c for c in cols if c not in skip]
-        file_var = _var_from_filename(name)
+        file_var = _var_from_filename(name, variables)
         mapping = {}
         if not long_fmt:
             for c in value_cols:
-                api = _match_variable(c)
+                api = _match_variable(c, variables)
                 if api is None and file_var and len(value_cols) == 1:
                     api = file_var
                 if api is None:
@@ -244,32 +274,34 @@ def parse_response(body: bytes):
                 grid.setdefault("grid_lon", float(r[lonc]))
             out = rows.setdefault(d, {})
             if long_fmt:
-                api = _match_variable(r[low["variable"]])
+                api = _match_variable(r[low["variable"]], variables)
                 if api is None:
                     raise ValueError(f"{name}: variable no reconocida {r[low['variable']]!r}")
-                out[VARIABLES[api][0]] = _convert(api, r[low["value"]])
+                out[variables[api][0]] = _convert(api, r[low["value"]])
             else:
                 for c, api in mapping.items():
-                    out[VARIABLES[api][0]] = _convert(api, r[c])
+                    out[variables[api][0]] = _convert(api, r[c])
     return rows, grid
 
 
-def build_table(raw_dir=store.RAW_DIR, out_path=PROCESSED):
+def build_table(raw_dir=store.RAW_DIR, out_path=None, product=PRODUCT):
     """Une los crudos (ultima captura por punto y tramo) en una tabla diaria ordenada. Devuelve (ruta, filas)."""
+    out_path = out_path or processed_path(product)
+    out_cols = [v[0] for v in PRODUCTS[product].values()]
     latest = {}
     for r in store.read_manifest(raw_dir):
-        if r["product"] == PRODUCT:
+        if r["product"] == product:
             k = (r["station_code"], r["tag"])
             if k not in latest or r["fetched_at_utc"] > latest[k]["fetched_at_utc"]:
                 latest[k] = r
     table = {}
     for (code, _tag), r in sorted(latest.items()):
-        rows, grid = parse_response(store.load_raw(r["file"], raw_dir))
+        rows, grid = parse_response(store.load_raw(r["file"], raw_dir), product)
         for d, vals in rows.items():
             table[(code, d)] = {**vals, **grid, "fetched_at_utc": r["fetched_at_utc"]}
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fields = ["station_code", "date", *OUT_COLS, "grid_lat", "grid_lon", "fetched_at_utc"]
+    fields = ["station_code", "date", *out_cols, "grid_lat", "grid_lon", "fetched_at_utc"]
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -338,22 +370,24 @@ def main(argv=None):
     f.add_argument("--force", action="store_true")
     f.add_argument("--dry-run", action="store_true")
     f.add_argument("--pause", type=float, default=1.0)
+    f.add_argument("--product", choices=sorted(PRODUCTS), default=PRODUCT)
     b = sub.add_parser("build")
     b.add_argument("--raw-dir", default=str(store.RAW_DIR))
-    b.add_argument("--out", default=str(PROCESSED))
+    b.add_argument("--out", default="", help="por defecto data/processed/<producto>.csv")
+    b.add_argument("--product", choices=sorted(PRODUCTS), default=PRODUCT)
     lt = sub.add_parser("latency")
     lt.add_argument("--station", default="IB04")
     lt.add_argument("--raw-dir", default=str(store.RAW_DIR))
     a = ap.parse_args(argv)
     if a.cmd == "fetch":
         fails = run_fetch(a.start, a.end, _codes(a.stations), Path(a.points), Path(a.raw_dir), a.chunk_years,
-                          a.force, a.dry_run, pause=a.pause)
+                          a.force, a.dry_run, pause=a.pause, product=a.product)
         if fails:
             print(f"{len(fails)} descargas fallidas:", *fails, sep="\n  ", file=sys.stderr)
             return 1
         return 0
     if a.cmd == "build":
-        p, n = build_table(Path(a.raw_dir), Path(a.out))
+        p, n = build_table(Path(a.raw_dir), Path(a.out) if a.out else None, a.product)
         print(f"{p}: {n} filas")
         return 0
     run_latency(code=a.station, raw_dir=Path(a.raw_dir))
