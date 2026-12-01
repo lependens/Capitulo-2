@@ -3,7 +3,7 @@
 config/thresholds_v3_4_2.json -> aggregation.validation_before_use y fase0_2026-12-01.validacion_del_procesado:
 ERA5_CDS frente al modelo `era5` de Open-Meteo (todas las variables y la ET0) y ERA5L_CDS frente al modelo
 `era5_land` de Open-Meteo (Tmax, Tmin y HR), con las respuestas de la fase 0 (IB01 e IB04, 2010 y 2022).
-Umbral: RMSE diario <= 0,1 en sus unidades (ET0 <= 0,10 mm/dia). Escribe results/validacion_procesado.csv.
+Umbral: RMSE diario <= 0,1 en sus unidades (ET0 <= 0,10 mm/dia); HR <= 0,5 % (aclaracion B, 2026-12-01). Escribe results/validacion_procesado.csv.
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PROBE = ROOT / "data/raw/probe_0342"
 THR = 0.10
+THR_RH = 0.5     # aclaracion B (2026-12-01): Open-Meteo da la HR en % entero; el redondeo solo ya da RMSE ~0,29
 
 
 def om_daily(code, year, model):
@@ -58,7 +59,8 @@ def main():
                     rows.append({"producto": prod, "modelo_open_meteo": model, "estacion": code, "anio": year,
                                  "variable": v, "n": int(ok.sum()), "sesgo": float(e.mean()),
                                  "rmse": float(np.sqrt((e ** 2).mean())), "r": float(np.corrcoef(a[ok], b[ok])[0, 1]),
-                                 "pasa": bool(np.sqrt((e ** 2).mean()) <= THR)})
+                                 "umbral": THR_RH if v.startswith("rh_") else THR,
+                                 "pasa": bool(np.sqrt((e ** 2).mean()) <= (THR_RH if v.startswith("rh_") else THR))})
     t = pd.DataFrame(rows)
     (HERE / "results").mkdir(parents=True, exist_ok=True)
     t.to_csv(HERE / "results/validacion_procesado.csv", index=False, float_format="%.4f")
