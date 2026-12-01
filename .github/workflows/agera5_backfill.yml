@@ -1,0 +1,89 @@
+name: agera5_backfill
+
+# Descarga manual de AgERA5 v2.0 (Copernicus C3S, CC-BY 4.0, DOI 10.24381/f9c1f09d) por punto, con manifiesto y
+# SHA256. Idempotente: lo ya descargado se omite. La clave del CDS sale del secreto CDSAPI_KEY y solo la lee cdsapi
+# desde el entorno; no se escribe en ningun fichero ni se imprime. Requisito: licencia del conjunto aceptada en el CDS.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "fetch = serie por punto; latency = retraso real de publicacion"
+        type: choice
+        options: [fetch, latency]
+        default: fetch
+      start:
+        description: "Fecha inicial (YYYY-MM-DD)"
+        default: "2004-01-01"
+      end:
+        description: "Fecha final (YYYY-MM-DD)"
+        default: "2026-10-31"
+      stations:
+        description: "Estaciones separadas por comas (vacio = todas)"
+        required: false
+        default: ""
+      chunk_years:
+        description: "Anios por peticion (0 = todo el periodo en una)"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  agera5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar cdsapi
+        run: pip install "cdsapi>=0.7.4"
+      - name: Descargar
+        env:
+          PYTHONPATH: src
+          CDSAPI_URL: https://cds.climate.copernicus.eu/api
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+          MODE: ${{ inputs.mode }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          STATIONS: ${{ inputs.stations }}
+          CHUNK: ${{ inputs.chunk_years }}
+        run: |
+          if [ -z "$CDSAPI_KEY" ]; then echo "Falta el secreto CDSAPI_KEY"; exit 1; fi
+          if [ "$MODE" = "latency" ]; then
+            python tools/fetch_agera5.py latency
+          else
+            python tools/fetch_agera5.py fetch --start "$START" --end "$END" --stations "$STATIONS" --chunk-years "$CHUNK"
+          fi
+      - name: Verificar hashes
+        if: always()
+        env:
+          PYTHONPATH: src
+        run: python -m openmeteo_et0 verify
+      - name: Guardar datos en el repositorio
+        if: always()
+        env:
+          PYTHONPATH: src
+          MODE: ${{ inputs.mode }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          if ! git diff --cached --quiet; then
+            git commit -m "data: AgERA5 $MODE (Copernicus C3S, DOI 10.24381/f9c1f09d)"
+          fi
+          git pull --rebase
+          if [ "$MODE" = "fetch" ]; then
+            python tools/fetch_agera5.py build
+            git add data/processed/agera5.csv
+            if ! git diff --cached --quiet; then
+              git commit -m "data: tabla procesada AgERA5"
+            fi
+          fi
+          git push
