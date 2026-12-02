@@ -35,6 +35,7 @@ Origen de los modelos y la referencia: [Capitulo-1](https://github.com/lependens
 | `config/thresholds_v5.json` | Criterios del estudio 05 (congelados en el PR #35, con la tabla de cultivos y suelos de FAO-56) |
 | `studies/05_balance_hidrico/` | Estudio 05 (ejecutado): cuánto cambia el riego según la fuente de ET0 (balance FAO-56, 6 cultivos, 2 suelos) |
 | `tools/export_siar_lluvia.py` | Exporta la lluvia diaria SIAR de Capitulo-1 a `data/reference/` con SHA256 (estudio 05) |
+| `docs/TRASPASO_DIRECTOR.md` | Resumen para el chat director o revisor: papel, metodología, estado y próximos pasos |
 | `docs/COMO_ACTUALIZAR.md` | Qué se actualiza (README de estudio, README principal, ideas) en cada avance |
 | `docs/IDEAS_Y_MEJORAS.md` | Documento vivo: lo aprendido, líneas de investigación, publicación y cómo rentabilizar |
 | `studies/04_prevision_et0/` | Estudio 04 (fase A preparada): previsión de ET0 a 1–7 días; prompt en `PROMPT_CHAT.md` |
