@@ -333,7 +333,7 @@ spec8 = importlib.util.spec_from_file_location("era5_06", ROOT / "studies/06_and
 
 
 class RiegoTest(unittest.TestCase):
-    def test_pick_items(self):
+    def test_pick_items(self):  # sin dependencias
         items = [{"id": f"a{i}", "epsg": 32630, "cloud": float(i), "year": 2018} for i in range(10)] + \
                 [{"id": "b", "epsg": 32629, "cloud": 0.0, "year": 2018}, {"id": "c", "epsg": 32630, "cloud": 1.0, "year": 2019}]
         epsg, ch = rie.pick_items(items)
@@ -366,6 +366,7 @@ class RiegoTest(unittest.TestCase):
 
 
 class Era5Test(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("pandas"), "sin pandas (CI minima)")
     def test_parallel_fetch_and_cells(self):
         import io as _io
         import zipfile as _zip
