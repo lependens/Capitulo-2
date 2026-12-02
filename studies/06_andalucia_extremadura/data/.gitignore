@@ -4,3 +4,5 @@ raw_om/*
 raw_ag/*
 !raw_ag/manifest.csv
 *.tar
+raw_e5/*
+!raw_e5/manifest.csv

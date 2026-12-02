@@ -24,7 +24,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-EXPECTED = {"HGB_S0": 0.433, "IDW": 0.434, "media": 0.377}
+EXPECTED = {"HGB_S0": 0.433, "IDW": 0.434, "media": 0.377, "HGB_S0_E5": 0.459}
 
 
 def build_data(d: Path):
@@ -35,6 +35,8 @@ def build_data(d: Path):
     inp.to_csv(d / "siar_inputs_ae.csv", index=False)
     pd.read_csv(ROOT / "data/processed/openmeteo_archive.csv").to_csv(d / "openmeteo_archive.csv", index=False)
     pd.read_csv(ROOT / "data/processed/agera5.csv").to_csv(d / "agera5.csv", index=False)
+    # ERA5 del CDS del 03.4.2 (adenda 3, I1); IB11 sin completar con ERA5-Land, que aqui no se usa
+    pd.read_csv(ROOT / "data/processed/era5_h_d.csv.gz").to_csv(d / "era5_h_d.csv", index=False)
     st = pd.read_csv(ROOT / "config/stations.csv")
     st.assign(region="Baleares")[["station_code", "latitude_deg", "longitude_deg_derived", "altitude_m", "region"]] \
         .to_csv(d / "estaciones.csv", index=False)
@@ -65,6 +67,8 @@ def main(argv=None):
            "H6_1_en_Baleares": interp["hipotesis"]["H6_1"]["cumple"],
            "media_vs_HGB_S0": interp["hipotesis"]["H6_1"]["media_vs_HGB_S0"],
            "H6_5_en_Baleares": interp["hipotesis"]["H6_5"],
+           "I1_E5_vs_S0_en_Baleares (03.4.2: +0,026)": interp["informativo"]["I1_HGB_S0_E5_vs_HGB_S0"],
+           "I2_2017_vs_S0_en_Baleares": interp["informativo"]["I2_HGB_S0_2017_vs_HGB_S0"],
            "seleccion": {"hgb_params": sel["hgb_params"], "media_wd": {k: sel["media_wd"][k] for k in ("d0_km", "dmax_km")},
                          "grupos": sel["grupos"]}}
     (HERE / "results").mkdir(exist_ok=True)
