@@ -1,0 +1,34 @@
+# Estado del proyecto: dónde está cada cosa y quién la mueve
+
+**Léelo primero si vuelves tras unos días.** Es la única página que dice qué está en marcha, quién lo lleva y a qué espera. Los resultados no están aquí: están en el README de cada estudio y, resumidos, en [`docs/IDEAS_Y_MEJORAS.md`](docs/IDEAS_Y_MEJORAS.md).
+
+Última actualización: 2026-12-02 (chat director).
+
+## En marcha y pendiente (por prioridad)
+
+**Espera a:**
+- **Josep:** datos, una decisión o abrir un chat.
+- **Tiempo:** una descarga o una captura que tiene que acumular días.
+- **Ejecución:** el chat ya tiene lo necesario.
+- **Director:** hay que preparar el plan o los criterios.
+
+| # | Qué | Para qué sirve | Chat a cargo | Espera a | Siguiente acción | Actualizado |
+|---|---|---|---|---|---|---|
+| 1 | [06 Andalucía y Extremadura](studies/06_andalucia_extremadura/README.md) | Saber si funciona fuera de Baleares y a qué distancia de una estación compensa el modelo | chat del 06 | **Josep** (PM de Andalucía en `datos_siar_v3`) y **tiempo** (Open-Meteo: 656 de 2.856 trozos; ~10 dic) | Avisar al chat del 06 cuando la PM esté en Capitulo-1 | 2026-12-02 |
+| 2 | [07 Validación externa](studies/07_validacion_externa/README.md) | Saber si sirve en toda España sin reentrenar y si el error anunciado es fiable | chat del 07 (**sin abrir**) | **Josep**: fusionar el PR #82 (congela los criterios) y abrir el chat con `PROMPT_CHAT.md` | Fase 0: catálogo y ERA5 ya; Open-Meteo cuando acabe la del 06. **No calcular la PM de CLM, Murcia ni Galicia** | 2026-12-02 |
+| 3 | Fuente con licencia: ERA5 (en el 06 y el 07) y archivo ECMWF propio (L26) | Poder poner anuncios o cobrar | director | **director** (propuesta de captura ECMWF a 0,1°, publicada desde el 20 de octubre de 2026) | Preparar el cambio de `ecmwf_forecast` a 0,1° | 2026-12-02 |
+| 4 | O1 latencia de SIAR → L25 error semanal operativo | Decidir qué se ofrece cada lunes (modelo o media) | servidor (automático); después, director | **tiempo** (sonda horaria desde el 1 dic; ~29 dic) | Al acabar, preparar L25 | 2026-12-02 |
+| 5 | [04 Previsión, fase A](studies/04_prevision_et0/README.md) | Decir cuánto regar la semana que viene (suponer «como la semana pasada» falla ~17 % en Baleares, prueba exploratoria) | chat del 04 (**sin abrir**) | **Josep** (abrir el chat con su `PROMPT_CHAT.md`) | — | 2026-12-02 |
+| 6 | Prototipo personal (Baleares, sin anuncios) | Probarlo de verdad: ET0 de la semana, previsión, balance | sin chat | **director** (después del 06 y de O1) | — | 2026-12-02 |
+| 7 | Lluvia observada (radar AEMET, SIAR + AEMET) | Completar el balance de riego donde no hay estación | sin chat | **director** (idea; licencia e histórico del radar por verificar) | — | 2026-12-02 |
+| — | Capturas diarias: `daily_forecast`, `ecmwf_forecast`, `oficial_forecast` | Datos que no se pueden reconstruir (04 fase B, L26) | Actions (automático) | — | Revisar si un workflow falla | 2026-12-02 |
+
+## Cerrado (detalle en cada estudio)
+
+01, 02, 03.1, 03.1.2, 03.2, 03.3, 03.4, 03.4.1, 03.4.2, 03.5, 05 y 05.1: ver la hoja de ruta del [README](README.md).
+
+## Cómo se mantiene esta página
+
+- **Cada chat actualiza su fila** al acabar una fase, en el mismo PR que la cierra: columnas «Espera a», «Siguiente acción» y «Actualizado». Si un estudio se cierra, su fila pasa a «Cerrado».
+- **El chat director** añade filas para lo nuevo, reordena prioridades y comprueba en cada revisión que ninguna fila tiene más de 7 días sin tocar sin una explicación.
+- Una fila es una línea. Lo que no quepa va al README del estudio.

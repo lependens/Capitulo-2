@@ -12,6 +12,10 @@ Regla general: **cada avance entra por un PR**, y el PR que cierra un estudio de
 | **Se cierra el estudio** | Resultados, hipótesis, regla aplicada, salvedades | Fila: resultado clave en una frase y estado «Ejecutado (PR #n)»; «Lectura rápida» si cambia el rumbo | «Lo que sabemos hoy» (añadir o corregir puntos), estado de las líneas, ideas nuevas, preguntas abiertas resueltas, registro de cambios |
 | Cambia el rumbo o una licencia | — | «Rumbo actual» o «Licencias» | Sección 4 y registro de cambios |
 
+## `ESTADO.md`: el tablero
+
+[`ESTADO.md`](../ESTADO.md) dice qué está en marcha, quién lo lleva y a qué espera. **Cada chat actualiza su fila al acabar cada fase** (en el mismo PR), y el chat director añade, reordena y revisa que no haya filas paradas sin explicación. Es lo primero que se lee al volver al proyecto.
+
 ## Reglas
 
 - **Los resultados se escriben una vez y donde nacen:** en el README del estudio. El README principal y las ideas solo los resumen (una frase o una cifra) y enlazan.
