@@ -15,3 +15,4 @@ run_id,inicio_utc,fin_utc,hora_local,estado,barrido,detalle,peticiones_dia,max_p
 20261202T074105Z,2026-12-02T07:41:05Z,2026-12-02T07:45:05Z,2026-12-02 08:41,ok,no,,1935,7200,5966,10000
 20261202T084104Z,2026-12-02T08:41:04Z,2026-12-02T08:45:09Z,2026-12-02 09:41,ok,no,,1958,7200,5998,10000
 20261202T094104Z,2026-12-02T09:41:04Z,2026-12-02T09:45:05Z,2026-12-02 10:41,ok,no,,1981,7200,6030,10000
+20261202T104119Z,2026-12-02T10:41:19Z,2026-12-02T10:42:00Z,2026-12-02 11:41,error,no,"Error obteniendo token: HTTPSConnectionPool(host='servicio.mapa.gob.es', port=443): Read timed out. (read timeout=20)",,,,
