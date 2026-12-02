@@ -33,6 +33,8 @@ _spec.loader.exec_module(fa)
 DATA = HERE / "data"
 RAW_OM = DATA / "raw_om"
 RAW_AG = DATA / "raw_ag"
+RAW_E5 = DATA / "raw_e5"
+RAWS = {"om": RAW_OM, "ag": RAW_AG, "e5": RAW_E5}
 CATALOGO = DATA / "catalogo_descarga.csv"
 ASSETS = DATA / "assets.csv"
 ASSET_FIELDS = ["asset", "sha256", "n_ficheros", "bytes", "creado_utc"]
@@ -163,13 +165,13 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     pe = sub.add_parser("pendientes")
-    pe.add_argument("--fuente", choices=["om", "ag"], default="om")
+    pe.add_argument("--fuente", choices=["om", "ag", "e5"], default="om")
     pe.add_argument("--tramo", choices=["principal", "ampliacion", "siguiente"], default="principal",
                     help="siguiente: imprime 'inicio fin n' del tramo que toca (solo om)")
     li = sub.add_parser("lista")
-    li.add_argument("--fuente", choices=["om", "ag"], default="om")
+    li.add_argument("--fuente", choices=["om", "ag", "e5"], default="om")
     e = sub.add_parser("empaquetar")
-    e.add_argument("--fuente", choices=["om", "ag"], default="om")
+    e.add_argument("--fuente", choices=["om", "ag", "e5"], default="om")
     e.add_argument("--antes", required=True)
     e.add_argument("--tar", required=True)
     e.add_argument("--asset", required=True)
@@ -180,7 +182,7 @@ def main(argv=None):
     c.add_argument("--dir", required=True)
     c.add_argument("--prefijo", default="")
     a = p.parse_args(argv)
-    raw = RAW_AG if getattr(a, "fuente", "om") == "ag" else RAW_OM
+    raw = RAWS[getattr(a, "fuente", "om")]
     if a.cmd == "pendientes":
         if a.fuente == "ag":
             print(len(pending_agera5()))

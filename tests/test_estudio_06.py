@@ -324,3 +324,67 @@ class ListaTest(unittest.TestCase):
         self.assertEqual(alloc, {"Andalucia": 30, "Extremadura": 10})
         self.assertEqual(a, b)                       # no depende del orden de entrada
         self.assertEqual(len({r["station_code"] for r in a}), 40)
+
+
+spec7 = importlib.util.spec_from_file_location("riego06", ROOT / "studies/06_andalucia_extremadura/riego.py")
+rie = importlib.util.module_from_spec(spec7)
+spec7.loader.exec_module(rie)
+spec8 = importlib.util.spec_from_file_location("era5_06", ROOT / "studies/06_andalucia_extremadura/era5.py")
+
+
+class RiegoTest(unittest.TestCase):
+    def test_pick_items(self):  # sin dependencias
+        items = [{"id": f"a{i}", "epsg": 32630, "cloud": float(i), "year": 2018} for i in range(10)] + \
+                [{"id": "b", "epsg": 32629, "cloud": 0.0, "year": 2018}, {"id": "c", "epsg": 32630, "cloud": 1.0, "year": 2019}]
+        epsg, ch = rie.pick_items(items)
+        self.assertEqual(epsg, 32630)
+        self.assertEqual([c["id"] for c in ch], [f"a{i}" for i in range(8)] + ["c"])
+        self.assertEqual(rie.pick_items([]), (None, []))
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "sin numpy")
+    def test_ndvi_composite_and_circles(self):
+        import numpy as np
+        n = 2 * 520 + 1
+        b04 = np.full((n, n), 1000, dtype="uint16")
+        b08 = np.full((n, n), 2000, dtype="uint16")           # NDVI 1/3 (seco)
+        yy, xx = np.indices((n, n))
+        near = np.hypot(xx - 520, yy - 520) * 10 <= 1000
+        b08[near] = 5000                                       # NDVI 2/3 (verde) en el primer km
+        scl = np.full((n, n), 4, dtype="uint8")
+        nubes = scl.copy()
+        nubes[:100] = 9                                        # nube alta en una escena
+        s1 = rie.ndvi(b04, b08, scl)
+        s2 = rie.ndvi(b04, b08, nubes)
+        self.assertTrue(np.isnan(s2[:100]).all())
+        comp = rie.composite([s1, s2])
+        st = rie.circle_stats(comp, 520, 520)
+        self.assertAlmostEqual(st["ndvi_verano_1km"], 2 / 3, places=4)
+        self.assertEqual(st["frac_verde_1km"], 1.0)
+        self.assertAlmostEqual(st["frac_verde_5km"], (1 / 5) ** 2, delta=0.01)
+        off = rie.ndvi(b04 + 1000, b08 + 1000, scl, offset=1000)
+        self.assertAlmostEqual(float(np.nanmean(off - s1)), 0.0, places=6)
+
+
+class Era5Test(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("pandas"), "sin pandas (CI minima)")
+    def test_parallel_fetch_and_cells(self):
+        import io as _io
+        import zipfile as _zip
+        e5 = importlib.util.module_from_spec(spec8)
+        spec8.loader.exec_module(e5)
+        buf = _io.BytesIO()
+        with _zip.ZipFile(buf, "w") as z:
+            z.writestr("a.csv", "valid_time,t2m,d2m,u10,v10,ssrd,tp,latitude,longitude\n"
+                                "2004-01-01 00:00:00,280,275,1,1,0,0,37.0,-6.0\n")
+        body = buf.getvalue()
+        with tempfile.TemporaryDirectory() as td:
+            csvp = Path(td) / "c.csv"
+            cat.write_csv(csvp, cat.build_rows(fake_catalog()))
+            raw = Path(td) / "raw"
+            reqs = []
+            f = e5.fetch(raw, csvp, workers=2, retriever=lambda r: reqs.append(r) or body)
+            self.assertEqual(f, [])
+            self.assertEqual(len(reqs), 3)
+            self.assertEqual(reqs[0]["date"], ["2003-12-31/2026-10-31"])
+            self.assertEqual(e5.pending(raw, csvp), [])
+            self.assertEqual(e5.cells(raw)["AL01"], [37.0, -6.0])

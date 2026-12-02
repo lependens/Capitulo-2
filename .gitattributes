@@ -4,3 +4,4 @@ studies/06_andalucia_extremadura/data/raw_om/manifest.csv merge=union
 studies/06_andalucia_extremadura/data/raw_ag/manifest.csv merge=union
 studies/06_andalucia_extremadura/data/assets.csv merge=union
 data/raw_0342/manifest.csv merge=union
+studies/06_andalucia_extremadura/data/raw_e5/manifest.csv merge=union

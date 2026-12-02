@@ -70,6 +70,7 @@ nw = _load("estudio03_1_2_network", STUDIES / "03_1_2_loso_sensor_red/network.py
 r32 = _load("estudio03_2_run", STUDIES / "03_2_loso_openmeteo_ml/run.py")
 r34 = _load("estudio03_4_run", STUDIES / "03_4_agera5/run.py")
 rp34 = _load("estudio03_4_report", STUDIES / "03_4_agera5/report.py")
+r342 = _load("estudio03_4_2_run", STUDIES / "03_4_2_fuentes_abiertas/run.py")
 
 THR = json.loads((ROOT / "config/thresholds_v6.json").read_text(encoding="utf-8"))
 DATA = Path(os.environ.get("E06_DATA", HERE / "data"))
@@ -88,14 +89,24 @@ HIGH_ALT = 400
 SENSOR_V2 = ["TempMax", "TempMin", "HumedadMedia", "Radiacion"]
 TERRAIN = ["alt_rel_m", "pendiente_deg", "orient_sin", "orient_cos", "tpi_1km", "tpi_5km", "tpi_20km",
            "log1p_costa_km"]
-R0_MODELS = ["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "HGB_S0_2000"]
+RIEGO = ["ndvi_verano_1km", "ndvi_verano_5km", "frac_verde_1km", "frac_verde_5km"]
+# Adenda 3 (thresholds_v6_3.json): I1 HGB_S0_E5, I2 HGB_S0_2017, I3 HGB_S0_RIEGO y HGB_TERRENO_RIEGO
+R0_MODELS = ["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "HGB_S0_2000",
+             "HGB_S0_E5", "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO"]
+TRAIN_START = {"HGB_S0_2017": "2017-01-01"}
 RADIUS_MODELS = ["HGB_S0"]
 
 
 # ---------------------------------------------------------------- features
 def feature_names(model):
-    if model in ("HGB_S0", "HGB_S0_2000"):
+    if model in ("HGB_S0", "HGB_S0_2000", "HGB_S0_2017"):
         return list(r32.feature_names("S0"))
+    if model == "HGB_S0_E5":
+        return list(r342.feature_names("ERA5-S0H"))       # la version elegida en el 03.4.2
+    if model == "HGB_S0_RIEGO":
+        return list(r32.feature_names("S0")) + RIEGO
+    if model == "HGB_TERRENO_RIEGO":
+        return list(r32.feature_names("S0")) + TERRAIN + RIEGO
     if model == "HGB_S2":
         return list(r32.feature_names("S2"))
     if model == "HGB_S0_AG":
@@ -140,6 +151,12 @@ def stations():
     else:
         for c in TERRAIN:
             st[c] = np.nan
+    rg = _read("riego.csv", required=False)
+    if rg is not None:
+        st = st.join(rg.set_index("station_code")[RIEGO], how="left")
+    else:
+        for c in RIEGO:
+            st[c] = np.nan
     return st
 
 
@@ -179,12 +196,22 @@ def panel():
     else:
         for c in r34.AG_COLS:
             df[c] = np.nan
+    e5 = _read("era5_h_d.csv", required=False)
+    e5_cols = [c for c in feature_names("HGB_S0_E5") if c.startswith("e5_")]
+    if e5 is not None:
+        e5 = e5.drop(columns=["grid_lat", "grid_lon", "fetched_at_utc", "n_hours", "cota_celda_m"], errors="ignore")
+        e5 = e5.rename(columns={c: f"e5_{c}" for c in e5.columns if c not in ("station_code", "date")})
+        df = df.merge(e5[["station_code", "date"] + e5_cols], on=["station_code", "date"], how="left",
+                      validate="one_to_one")
+    else:
+        for c in e5_cols:
+            df[c] = np.nan
     st = stations()
     df["lat"] = df.station_code.map(st.latitude_deg).astype(float)
     df["lon"] = df.station_code.map(st.longitude_deg_derived).astype(float)
     df["altitude_m"] = df.station_code.map(st.altitude_m).astype(float)
     df["region"] = df.station_code.map(st.region)
-    for c in TERRAIN:
+    for c in TERRAIN + RIEGO:
         df[c] = df.station_code.map(st[c]).astype(float)
     dt = pd.to_datetime(df.date)
     df["doy"], df["month"], df["year"] = dt.dt.dayofyear, dt.dt.month, dt.dt.year
@@ -210,8 +237,21 @@ def core_models(df=None):
     return ["HGB_S0", "HGB_S0_AG"] + (["HGB_TERRENO"] if has_terrain() else [])
 
 
+def _has(cols):
+    st = stations()
+    return bool(np.isfinite(st[cols].to_numpy(dtype=float)).any())
+
+
 def r0_models():
-    return [m for m in R0_MODELS if m != "HGB_TERRENO" or has_terrain()]
+    """Sin terreno.csv o riego.csv (prueba con Baleares) se omiten los brazos que los necesitan."""
+    out = []
+    for m in R0_MODELS:
+        if "TERRENO" in m and not has_terrain():
+            continue
+        if "RIEGO" in m and not _has(RIEGO):
+            continue
+        out.append(m)
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -261,6 +301,8 @@ def train_rows(model, train):
     df = panel()
     periods = ["EXT", "DEV"] if model == "HGB_S0_2000" else ["DEV"]
     tr = df[df.period.isin(periods) & df.target_ok & df.station_code.isin(train)]
+    if model in TRAIN_START:
+        tr = tr[tr.date >= TRAIN_START[model]]
     if model == "S0_IDW_sin_d1":
         tr = tr.assign(IDW_PM=net(tr, train)["IDW_PM"].to_numpy())
     X = features(model, tr)
@@ -352,6 +394,8 @@ def fit_cell(fold, model, deadline=None):
     t0 = time.time()
     if model == "HGB_S0_2000" and not (panel().period == "EXT").any():
         return "OMITIDA (sin datos 2000-2003)", 0.0
+    if model == "HGB_S0_E5" and not np.isfinite(panel()["e5_et0_mm"]).any():
+        return "OMITIDA (sin tabla de ERA5)", 0.0
     tr, X = train_rows(model, fold["train"])
     ev, Xe = eval_rows(model, fold)
     assert fold["test"] not in set(tr.station_code), "estacion evaluada en el entrenamiento"
@@ -440,11 +484,15 @@ def fold_predictions(fold):
     out["media_wd"] = media_wd(out.HGB_S0, out.IDW, out.d1_km, cut["d0_km"], cut["dmax_km"])
     if "HGB_S2" in out:
         out["media_S2"] = 0.5 * out.HGB_S2 + 0.5 * out.IDW
+    out["E5_crudo"] = ev["e5_et0_mm"].to_numpy() if "e5_et0_mm" in ev else np.nan
+    if "HGB_S0_E5" in out:
+        out["media_E5"] = 0.5 * out.HGB_S0_E5 + 0.5 * out.IDW
     return out
 
 
-R0_METHODS = ["OM_crudo", "AG_crudo", "OM_AHC", "PM_vecina", "IDW", "HGB_S0", "HGB_S0_AG", "media", "media_wd",
-              "HGB_TERRENO", "HGB_S2", "media_S2", "S0_IDW_sin_d1", "HGB_S0_2000"]
+R0_METHODS = ["OM_crudo", "AG_crudo", "E5_crudo", "OM_AHC", "PM_vecina", "IDW", "HGB_S0", "HGB_S0_AG", "media",
+              "media_wd", "HGB_TERRENO", "HGB_S2", "media_S2", "S0_IDW_sin_d1", "HGB_S0_2000", "HGB_S0_E5", "media_E5",
+              "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO"]
 RADIUS_METHODS = ["OM_crudo", "OM_AHC", "PM_vecina", "IDW", "HGB_S0", "media", "media_wd"]
 REQUIRED_R0 = ["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "IDW", "OM_crudo", "AG_crudo"]
 
@@ -550,7 +598,13 @@ def informative(r0, rad):
                          "S0_IDW_sin_d1_vs_HGB_S0": ("S0_IDW_sin_d1", "HGB_S0"),
                          "S0_IDW_sin_d1_vs_media": ("S0_IDW_sin_d1", "media"),
                          "HGB_S0_2000_vs_HGB_S0": ("HGB_S0_2000", "HGB_S0"),
-                         "AG_crudo_vs_OM_crudo": ("AG_crudo", "OM_crudo")}.items():
+                         "AG_crudo_vs_OM_crudo": ("AG_crudo", "OM_crudo"),
+                         # adenda 3
+                         "I1_HGB_S0_E5_vs_HGB_S0": ("HGB_S0_E5", "HGB_S0"), "I1_media_E5_vs_media": ("media_E5", "media"),
+                         "I1_E5_crudo_vs_OM_crudo": ("E5_crudo", "OM_crudo"),
+                         "I2_HGB_S0_2017_vs_HGB_S0": ("HGB_S0_2017", "HGB_S0"),
+                         "I3_HGB_S0_RIEGO_vs_HGB_S0": ("HGB_S0_RIEGO", "HGB_S0"),
+                         "I3_HGB_TERRENO_RIEGO_vs_HGB_TERRENO": ("HGB_TERRENO_RIEGO", "HGB_TERRENO")}.items():
         sub = t0[np.isfinite(t0[a]) & np.isfinite(t0[b])] if a in t0 and b in t0 else t0.iloc[:0]
         out[name] = compare(sub, a, b, T) if len(sub) else None
     c26 = r0[r0.period == "C26"]
@@ -559,7 +613,67 @@ def informative(r0, rad):
                                                   "media_vs_IDW": ("media", "IDW"),
                                                   "HGB_S0_AG_vs_HGB_S0": ("HGB_S0_AG", "HGB_S0")}.items()}
     out["METREF"] = "no obtenido (comparador informativo opcional)"
+    out["I1_por_region"] = {reg: compare(g[np.isfinite(g.HGB_S0_E5)], "HGB_S0_E5", "HGB_S0", T)
+                            for reg, g in t0.groupby("region")} if "HGB_S0_E5" in t0 else {}
+    out["I1_estaciones_donde_E5_pierde"] = _losses(t0, "HGB_S0_E5", "HGB_S0")
+    out["I2_tramos_entrenamiento"] = {m: _train_rows_n(m) for m in ("HGB_S0_2017", "HGB_S0", "HGB_S0_2000")}
+    out["I3_spearman_sesgo_HGB_S0_frac_verde_1km"] = _spearman_bias(t0)
+    out["I4_sesgo_por_estacion"] = bias_summary(t0)
     return out
+
+
+def _losses(t0, a, b):
+    if a not in t0 or not np.isfinite(t0[a]).any():
+        return None
+    g = t0[np.isfinite(t0[a])].groupby("station_code")
+    rm = g.apply(lambda d: pd.Series({"a": lc.metrics(d[a].to_numpy(), d.pm.to_numpy())["rmse"],
+                                      "b": lc.metrics(d[b].to_numpy(), d.pm.to_numpy())["rmse"]}))
+    return {"pierde": int((rm.a > rm.b).sum()), "de": int(len(rm))}
+
+
+def _train_rows_n(model):
+    """Filas de entrenamiento del modelo con todas las incluidas (orden de magnitud del tramo)."""
+    tr, _ = train_rows(model, included())
+    return {"filas": int(len(tr)), "desde": str(tr.date.min()) if len(tr) else None}
+
+
+def _spearman_bias(t0):
+    bias = (t0.HGB_S0 - t0.pm).groupby(t0.station_code).mean()
+    fv = stations()["frac_verde_1km"].reindex(bias.index)
+    ok = np.isfinite(fv.to_numpy(dtype=float))
+    if ok.sum() < 5:
+        return None
+    rho = pd.Series(bias[ok]).rank().corr(pd.Series(fv[ok]).rank())
+    return {"rho": float(rho), "n_estaciones": int(ok.sum())}
+
+
+def bias_summary(t0):
+    out = {}
+    for m in R0_METHODS:
+        if m in t0 and np.isfinite(t0[m]).any():
+            d = t0[np.isfinite(t0[m])]
+            b = (d[m] - d.pm).groupby(d.station_code).mean()
+            out[m] = {"mediana": float(b.median()), "p10": float(b.quantile(0.1)), "p90": float(b.quantile(0.9)),
+                      "n_mas_0_2": int((b.abs() > 0.2).sum()), "n_estaciones": int(len(b))}
+    return out
+
+
+def weekly_error(t0):
+    """I4, como el 05.1: semanas lunes-domingo completas (7 dias en la cohorte) por estacion; RMSE de la suma de 7
+    dias en mm y relativo a la ET0 semanal media de la PM (%)."""
+    rows = []
+    d = t0.assign(semana=pd.to_datetime(t0.date).dt.to_period("W-SUN"))
+    for m in R0_METHODS:
+        if m not in d or not np.isfinite(d[m]).any():
+            continue
+        x = d[np.isfinite(d[m])]
+        g = x.groupby(["station_code", "semana"]).agg(n=("pm", "size"), pm=("pm", "sum"), p=(m, "sum"))
+        g = g[g.n == 7]
+        if len(g):
+            rmse = float(np.sqrt(((g.p - g.pm) ** 2).mean()))
+            rows.append({"method": m, "semanas_estacion": int(len(g)), "rmse_mm": rmse,
+                         "rmse_rel_pct": 100 * rmse / float(g.pm.mean()), "sesgo_mm": float((g.p - g.pm).mean())})
+    return pd.DataFrame(rows)
 
 
 def strata(t0):
@@ -587,6 +701,7 @@ def cmd_report():
     for s, g in t0.groupby("station_code"):
         by_st += [{"station_code": s, **r} for r in metric_rows(g, R0_METHODS, "r0_TEST")]
     pd.DataFrame(by_st).to_csv(RES / "metrics_by_station.csv", index=False, float_format="%.6f")
+    weekly_error(t0).to_csv(RES / "error_semanal.csv", index=False, float_format="%.6f")
     curve = pd.DataFrame([{"r_km": r, "method": m, **lc.metrics(g[m].to_numpy(), g.pm.to_numpy())}
                           for r, g in trad.groupby("r") for m in RADIUS_METHODS if np.isfinite(g[m]).all()])
     curve.to_csv(RES / "curva_radio.csv", index=False, float_format="%.6f")

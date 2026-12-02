@@ -1,0 +1,45 @@
+name: estudio06-riego
+
+# Estudio 06, adenda 3 (I3): NDVI de verano de Sentinel-2 L2A (jul-ago 2018-2019) en 1 y 5 km de cada estacion
+# (studies/06_andalucia_extremadura/riego.py). Sin PM. Catalogo STAC publico de Microsoft Planetary Computer.
+# Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio06-riego
+
+on:
+  push:
+    branches: [estudio-06-adenda3-codigo]
+    paths: [.github/workflows/estudio06_riego.yml, studies/06_andalucia_extremadura/riego.py]
+  repository_dispatch:
+    types: [estudio06-riego]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  riego:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calcular
+        env:
+          GDAL_HTTP_MAX_RETRY: "5"
+          GDAL_HTTP_RETRY_DELAY: "2"
+          GDAL_DISABLE_READDIR_ON_OPEN: EMPTY_DIR
+          VSI_CACHE: "TRUE"
+        run: |
+          pip install --quiet numpy rasterio pystac-client planetary-computer
+          python studies/06_andalucia_extremadura/riego.py calcular --workers 8
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/06_andalucia_extremadura/data/riego.csv studies/06_andalucia_extremadura/data/riego.manifest.json
+          git commit -m "data: entorno regado (NDVI de verano, Copernicus Sentinel-2) estudio 06" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done

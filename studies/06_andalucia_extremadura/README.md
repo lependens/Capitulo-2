@@ -96,7 +96,9 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 
 **Validación con Baleares** (`validacion_baleares.py`, `results/validacion_baleares.json`): el mismo `run.py` sobre las 9 estaciones de Baleares reproduce lo conocido en la misma cohorte (19.251 filas): HGB-S0 0,428 (03.2: 0,433, aquí con hiperparámetros fijos), IDW 0,435 (0,434), media 0,376 (0,377), AgERA5 crudo 0,711 (0,711) y HGB-S0_AG − HGB-S0 +0,085 (03.4: +0,083).
 
-**Coste:** unas 820 celdas (6 modelos × estaciones incluidas en r = 0 y 160 de radio). El ajuste de HGB con ~650.000 filas tarda unos 7 s; se espera una sesión de Kaggle de 2–4 h (4 procesos de 1 hilo).
+**Adenda 3 en el código (2026-12-02, antes de ver ninguna PM):** brazos `HGB_S0_E5` (S0H de ERA5 del CDS, la versión del 03.4.2), `HGB_S0_2017` (entrenado con 2017–2019), `HGB_S0_RIEGO` y `HGB_TERRENO_RIEGO`; `media_E5`; error semanal (`results/error_semanal.csv`) y sesgo por estación en `interpretation.json`. ERA5: `era5.py` y workflow `estudio06-era5` (herramientas del 03.4.2 sin cambios; cotas de celda del geopotencial invariante en la caja de Andalucía y Extremadura). Entorno regado: `riego.py` y workflow `estudio06-riego` (Sentinel-2 L2A de Planetary Computer; detalles de implementación en el docstring). Con Baleares, el brazo de ERA5 reproduce el 03.4.2: 0,456 (03.4.2: 0,459), Δ frente a HGB-S0 +0,029 (+0,026), ET0 cruda 0,839 (0,839).
+
+**Coste:** unas 1.200 celdas (10 modelos × estaciones incluidas en r = 0 y 160 de radio). El ajuste de HGB con ~650.000 filas tarda unos 7 s; se espera una sesión de Kaggle de 2–4 h (4 procesos de 1 hilo).
 
 **Nota sobre H6.5:** el 03.4 ya ha concluido en Baleares que AgERA5 empeora el modelo (+0,083). H6.5 se calcula igual, porque está en los criterios congelados; si sale lo mismo, Open-Meteo sigue siendo solo de investigación.
 

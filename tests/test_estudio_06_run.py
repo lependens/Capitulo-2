@@ -54,6 +54,15 @@ def synthetic(d: Path, n_st=8, seed=0):
                         "orient_sin": 0.0, "orient_cos": 1.0, "tpi_1km": 0.0, "tpi_5km": 1.0, "tpi_20km": 2.0,
                         "log1p_costa_km": np.linspace(1, 5, n_st)})
     ter.to_csv(d / "terreno.csv", index=False)
+    pd.DataFrame({"station_code": codes, "ndvi_verano_1km": np.linspace(0.2, 0.7, n_st), "ndvi_verano_5km": 0.3,
+                  "frac_verde_1km": np.linspace(0, 0.9, n_st), "frac_verde_5km": 0.2}).to_csv(d / "riego.csv", index=False)
+    e5 = pd.concat(om)[["station_code", "date", "et0_om_mm", "tmax_c", "tmin_c", "shortwave_sum_mj_m2",
+                        "wind10_mean_ms", "wind10_max_ms", "rh_max_pct", "rh_min_pct", "rh_mean_pct"]]
+    e5 = e5.rename(columns={"et0_om_mm": "et0_mm"})
+    for h in (6, 9, 12, 15, 18):
+        e5[f"rh{h:02d}_pct"] = 60.0
+    e5["grid_lat"], e5["grid_lon"], e5["fetched_at_utc"], e5["n_hours"], e5["cota_celda_m"] = 37.0, -6.0, "x", 24, 10.0
+    e5.to_csv(d / "era5_h_d.csv", index=False)
     st[["station_code"]].to_csv(d / "estaciones_incluidas.csv", index=False)
     st[["station_code"]].iloc[[0, 3, 7]].to_csv(d / "subconjunto_radio.csv", index=False)
     return codes
@@ -112,6 +121,9 @@ class Run06Test(unittest.TestCase):
         r.cmd_fit([], [], 1, None, False)
         self.assertEqual(len(list(r.CELLS.glob("*.json.gz"))),
                          len(self.codes) * (len(r.R0_MODELS) - 1) + 3 * len(r.RADII))  # sin HGB_S0_2000
+        c17 = json.loads(__import__("gzip").open(r.cell_path("R0_SE00", "HGB_S0_2017"), "rt").read())
+        c04 = json.loads(__import__("gzip").open(r.cell_path("R0_SE00", "HGB_S0"), "rt").read())
+        self.assertLess(c17["n_train"], c04["n_train"] / 4)
         out = r.cmd_report()
         self.assertEqual(set(out["hipotesis"]), {"H6_1", "H6_2", "H6_3", "H6_4", "H6_5"})
         self.assertEqual([x["regla"] for x in out["decision_servicio"]], [1, 2, 3, 4, 5])
@@ -121,6 +133,15 @@ class Run06Test(unittest.TestCase):
         self.assertGreater(out["cohorte"]["r0_TEST"], 0)
         js = json.loads((r.RES / "interpretation.json").read_text())
         self.assertIsNone(js["informativo"]["HGB_S0_2000_vs_HGB_S0"])  # sin datos 2000-2003
+        inf = js["informativo"]
+        for k in ("I1_HGB_S0_E5_vs_HGB_S0", "I1_media_E5_vs_media", "I2_HGB_S0_2017_vs_HGB_S0",
+                  "I3_HGB_S0_RIEGO_vs_HGB_S0", "I3_HGB_TERRENO_RIEGO_vs_HGB_TERRENO"):
+            self.assertIsNotNone(inf[k], k)
+        self.assertEqual(inf["I1_estaciones_donde_E5_pierde"]["de"], len(self.codes))
+        self.assertIn("HGB_S0", inf["I4_sesgo_por_estacion"])
+        w = pd.read_csv(r.RES / "error_semanal.csv")
+        self.assertIn("media_E5", set(w.method))
+        self.assertTrue((w.semanas_estacion > 0).all())
 
 
 if __name__ == "__main__":

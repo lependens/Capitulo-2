@@ -4,11 +4,13 @@
   "esperado_03_2_03_3": {
     "HGB_S0": 0.433,
     "IDW": 0.434,
-    "media": 0.377
+    "media": 0.377,
+    "HGB_S0_E5": 0.459
   },
   "rmse": {
     "OM_crudo": 0.7516,
     "AG_crudo": 0.7113,
+    "E5_crudo": 0.839,
     "OM_AHC": 0.4828,
     "PM_vecina": 0.4839,
     "IDW": 0.4345,
@@ -18,12 +20,16 @@
     "media_wd": 0.3728,
     "HGB_S2": 0.3937,
     "media_S2": 0.3566,
-    "S0_IDW_sin_d1": 0.3933
+    "S0_IDW_sin_d1": 0.3933,
+    "HGB_S0_E5": 0.4563,
+    "media_E5": 0.393,
+    "HGB_S0_2017": 0.4444
   },
   "diferencia_con_esperado": {
     "HGB_S0": -0.0055,
     "IDW": 0.0005,
-    "media": -0.0014
+    "media": -0.0014,
+    "HGB_S0_E5": -0.0027
   },
   "H6_1_en_Baleares": true,
   "media_vs_HGB_S0": {
@@ -62,6 +68,40 @@
       "tost_equivalente": false
     },
     "cumple": false
+  },
+  "I1_E5_vs_S0_en_Baleares (03.4.2: +0,026)": {
+    "a": "HGB_S0_E5",
+    "b": "HGB_S0",
+    "n": 19251,
+    "delta": 0.02885760879554239,
+    "ci95": [
+      0.004288448685447918,
+      0.05094353437352128
+    ],
+    "ci90": [
+      0.008468181941731812,
+      0.04729076847582213
+    ],
+    "mejor": false,
+    "peor": true,
+    "tost_equivalente": true
+  },
+  "I2_2017_vs_S0_en_Baleares": {
+    "a": "HGB_S0_2017",
+    "b": "HGB_S0",
+    "n": 19251,
+    "delta": 0.016896513548564307,
+    "ci95": [
+      0.00713047338709231,
+      0.026643413818801042
+    ],
+    "ci90": [
+      0.008249446101202373,
+      0.02499435296467738
+    ],
+    "mejor": false,
+    "peor": true,
+    "tost_equivalente": true
   },
   "seleccion": {
     "hgb_params": {
