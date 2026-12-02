@@ -118,7 +118,7 @@ La ET0 de Baleares está resuelta en lo que importa para regar: corregir Open-Me
 
 **Hallazgo que orienta todo:** el error que queda es **sesgo local persistente**, no ruido. El error semanal de HGB-S0 es de 2,2 mm; con errores diarios independientes sería ~1,1 mm (05.1). La siguiente mejora tiene que venir de información sobre el sitio (terreno L17, entorno regado L22, red cercana), no de más variables meteorológicas.
 
-1. **Adenda 3 del 06** (solo informativos, sin cambiar hipótesis). **Ojo: debe fusionarse antes de calcular ninguna PM de Andalucía o Extremadura**; si no, queda como *post hoc* en esas regiones.
+1. **Adenda 3 del 06** — **congelada el 2026-12-02** (`config/thresholds_v6_3.json`). (solo informativos, sin cambiar hipótesis). **Ojo: debe fusionarse antes de calcular ninguna PM de Andalucía o Extremadura**; si no, queda como *post hoc* en esas regiones.
    - Brazo ERA5 del CDS, para confirmar fuera de Baleares la vía con licencia (03.4.2: equivalente por poco, gracias sobre todo a IB11; pierde en 8 de 9 estaciones y tiene más sesgo).
    - HGB-S0 entrenado solo con 2017–2019 (régimen IFS, L23), junto a la adenda 2 (2000–2019): «¿más datos o datos homogéneos?».
    - Entorno regado de la estación (L22), en ablación junto al terreno.
