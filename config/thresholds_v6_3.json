@@ -1,0 +1,35 @@
+{
+  "_comment": "Adenda 3 a thresholds_v6.json (estudio 06), propuesta en docs/IDEAS_Y_MEJORAS.md (2026-12-02) y aprobada por Josep el 2026-12-02 ('prepara y congela'). Se congela al fusionar su PR, ANTES de que exista en el repo o se haya calculado ninguna PM de Andalucia o Extremadura. Solo anade analisis INFORMATIVOS; no cambia periodos, hipotesis H6.1-H6.5, metodos principales, regla de inclusion ni regla de interpretacion.",
+  "version": "6.3",
+  "status": "CONGELADO",
+  "amends": ["config/thresholds_v6.json", "config/thresholds_v6_1.json", "config/thresholds_v6_2.json"],
+  "comun": "Todo con el protocolo de v6: hiperparametros de HGB elegidos UNA vez en DESARROLLO (seleccion.json), LOSO r = 0 en TEST 2020-2025 sobre la cohorte r = 0 (D4) restringida a las filas donde el brazo informativo es finito (se informa n), bootstrap pareado de bloques estacion-anio (2000 replicas, semilla 20261126), TOST +-0,05 con el IC 90 %. Ninguno entra en H6.1-H6.5 ni en la tabla de decision del servicio.",
+  "I1_ERA5_CDS": {
+    "pregunta": "Confirmar fuera de Baleares la candidata del 03.4.2 (ERA5 horario del CDS, CC-BY): alli quedo a +0,026 [IC90 +0,005; +0,046], equivalente por poco, peor en 8 de 9 estaciones y con mas sesgo",
+    "fuente": "reanalysis-era5-single-levels-timeseries por punto (coordenadas del catalogo), 2003-12-31..2026-10-31, tools/fetch_era5_hourly.py; agregado al dia con tools/agg_hourly.py del 03.4.2 SIN cambios (UTC+1 fijo, correccion de altitud -6,5 K/km con la cota de la celda: geopotencial invariante de ERA5, 0 m si la fraccion de tierra < 0,5)",
+    "brazo": "HGB_S0_E5: la version elegida en el 03.4.2 (S0H de ERA5: las 9 variables diarias + HR a las 06, 09, 12, 15 y 18 h + calendario, Ra y altitud), mismos hiperparametros que HGB_S0. Tambien media_E5 = 0,5 HGB_S0_E5 + 0,5 IDW",
+    "comparaciones": ["HGB_S0_E5 frente a HGB_S0 (Open-Meteo): delta, IC95, IC90/TOST, por region y numero de estaciones donde pierde", "media_E5 frente a media", "ET0 cruda de ERA5 frente a la de Open-Meteo"],
+    "lectura": "Si es equivalente (TOST) o mejor, la candidata se confirma fuera de Baleares; si es peor en mas de 0,05 con IC95 > 0, no. La adopcion la decide Josep"
+  },
+  "I2_homogeneidad_fuente": {
+    "pregunta": "Mas datos o datos homogeneos (L23): best_match de Open-Meteo seria ERA5/ERA5-Land hasta ~2016 e IFS 9 km desde 2017, y el TEST es IFS",
+    "brazo": "HGB_S0_2017: HGB-S0 entrenado solo con 2017-01-01..2019-12-31 (mismos hiperparametros, mismas estaciones)",
+    "comparaciones": ["HGB_S0_2017 frente a HGB_S0 (2004-2019)", "junto a HGB_S0_2000 de la adenda 2 (2000-2019): tabla de tres tramos de entrenamiento con sus filas"]
+  },
+  "I3_entorno_regado": {
+    "pregunta": "Entorno regado de la estacion (L22, 'efecto oasis'), en ablacion junto al terreno",
+    "descriptores": {
+      "fuente": "Sentinel-2 L2A (Copernicus, licencia libre con atribucion) via el catalogo STAC publico de Microsoft Planetary Computer",
+      "compuesto": "por pixel de 10 m, mediana del NDVI = (B08 - B04) / (B08 + B04) en las escenas de julio y agosto de 2018 y 2019 (DESARROLLO) con nube de escena < 20 %, enmascarando con la SCL las clases 0, 1, 3, 8, 9, 10 y 11; como mucho 8 escenas por anio, las de menos nube",
+      "variables": ["ndvi_verano_1km y ndvi_verano_5km: media del compuesto en el circulo de 1 y 5 km", "frac_verde_1km y frac_verde_5km: fraccion de pixeles validos del circulo con NDVI de verano >= 0,4 (vegetacion verde en pleno verano, mayoritariamente regadio en estas regiones; el bosque perennifolio tambien cuenta y se declara como salvedad)"],
+      "calculo": "antes de calcular ninguna PM, como el terreno; fichero data/riego.csv con su manifiesto (escenas usadas y SHA256)"
+    },
+    "brazos": ["HGB_S0_RIEGO = S0 + las 4 variables de riego", "HGB_TERRENO_RIEGO = TERRENO + las 4 variables de riego"],
+    "comparaciones": ["HGB_S0_RIEGO frente a HGB_S0", "HGB_TERRENO_RIEGO frente a HGB_TERRENO", "correlacion de Spearman entre el sesgo por estacion de HGB_S0 y frac_verde_1km (descriptiva)"]
+  },
+  "I4_error_semanal_y_sesgo": {
+    "semanal": "como en el 05.1: error de las sumas de ET0 de 7 dias (semanas lunes-domingo completas en la cohorte) en TEST 2020-2025, RMSE en mm y error relativo (%), para todos los metodos de r = 0; descriptivo",
+    "sesgo_por_estacion": "media de (prediccion - PM) por estacion y metodo en TEST, con su distribucion (mediana, p10, p90) y el numero de estaciones con |sesgo| > 0,2 mm/dia; descriptivo"
+  },
+  "coste": "I1: una descarga del CDS por estacion (~30 s, ~5 MB cada una) en Actions, crudos a la release datos-06. I2 e I3: 3 celdas mas por estacion en r = 0 (HGB_S0_2017, HGB_S0_RIEGO, HGB_TERRENO_RIEGO) y 1 de ERA5 (HGB_S0_E5)."
+}
