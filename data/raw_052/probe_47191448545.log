@@ -1,0 +1,28 @@
+===== opera2
+OPERA 2020/01/01: 576 ficheros; productos ['ACRR_QIND.h5', 'ACRR_QIND.tiff', 'DBZH_QIND.h5', 'DBZH_QIND.tiff', 'QIND_RATE.h5', 'QIND_RATE.tiff']; ACRR.h5: 0 (MB medio 0.00); ej. []
+   ACRR.tiff: 0; ej. []
+OPERA 2021/07/01: 576 ficheros; productos ['ACRR_QIND.h5', 'ACRR_QIND.tiff', 'DBZH_QIND.h5', 'DBZH_QIND.tiff', 'QIND_RATE.h5', 'QIND_RATE.tiff']; ACRR.h5: 0 (MB medio 0.00); ej. []
+   ACRR.tiff: 0; ej. []
+OPERA 2023/01/15: 576 ficheros; productos ['ACRR_QIND.h5', 'ACRR_QIND.tiff', 'DBZH_QIND.h5', 'DBZH_QIND.tiff', 'QIND_RATE.h5', 'QIND_RATE.tiff']; ACRR.h5: 0 (MB medio 0.00); ej. []
+   ACRR.tiff: 0; ej. []
+OPERA 2024/06/01: 576 ficheros; productos ['ACRR_QIND.h5', 'ACRR_QIND.tiff', 'DBZH_QIND.h5', 'DBZH_QIND.tiff', 'QIND_RATE.h5', 'QIND_RATE.tiff']; ACRR.h5: 0 (MB medio 0.00); ej. []
+   ACRR.tiff: 0; ej. []
+OPERA 2026/10/31: 480 ficheros; productos ['ACRR.h5', 'DBZH.h5', 'RATE.h5']; ACRR.h5: 96 (MB medio 1.56); ej. [('2026/10/31/OPERA/COMP/OPERA@20261031T0000@0@ACRR.h5', 1521984), ('2026/10/31/OPERA/COMP/OPERA@20261031T0015@0@ACRR.h5', 1522216)]
+   ACRR.tiff: 0; ej. []
+OPERA fichero https://s3.waw3-1.cloudferro.com/openradar-archive/2026/10/31/OPERA/COMP/OPERA@20261031T1200@0@ACRR.h5: HTTP 200, 1581003 bytes
+  where: {'LL_lat': np.float64(31.7462153182675), 'LL_lon': np.float64(-10.4345768386404), 'LR_lat': np.float64(31.987650276733), 'LR_lon': np.float64(29.421038635578), 'UL_lat': np.float64(67.0228327624372), 'UL_lon': np.float64(-39.5357864125034), 'UR_lat': np.float64(67.6210371071631), 'UR_lon': np.float64(57.8119647501499), 'projdef': '+proj=laea +lat_0=55.0 +lon_0=10.0 +x_0=1950000.0 +y_0=-2100000.0 +units=m +ellps=WGS84', 'xscale': np.float64(2000.0), 'xsize': np.int64(1900), 'yscale': np.float64(2000.0), 'ysize': np.int64(2200)}
+  dataset1/what: {'enddate': '20261031', 'endtime': '120000', 'prodname': 'OPERA NIMBUS 1-hour accumulation composite', 'product': 'PPI', 'startdate': '20261031', 'starttime': '110000'}
+  IB01: fila 1914 col 601 valor crudo -9999000.0
+  IB02: fila 1884 col 669 valor crudo -8888000.0
+  IB03: fila 1892 col 679 valor crudo -8888000.0
+  IB04: fila 1890 col 660 valor crudo -8888000.0
+  IB05: fila 1896 col 675 valor crudo 0.02
+  IB06: fila 1878 col 675 valor crudo 0.04
+  IB08: fila 1871 col 721 valor crudo -8888000.0
+  IB10: fila 1889 col 648 valor crudo -8888000.0
+  IB11: fila 1929 col 598 valor crudo -9999000.0
+===== euradclim2
+EURADCLIM v3.0 24 h: HTTP 429; 0 ficheros; primero []; ultimo []
+  2020: 0; tamanos MB []
+===== imerg2
+IMERG subconjunto sin credenciales: HTTP 401; b'HTTP Basic: Access denied.\n'
