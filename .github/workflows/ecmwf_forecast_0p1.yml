@@ -1,0 +1,46 @@
+name: ecmwf-forecast-0p1
+
+# Captura de la prevision de ECMWF (datos abiertos, CC-BY-4.0) en los puntos de las estaciones.
+# Fuente con licencia que permite uso comercial citando a ECMWF; la serie "tal como se emitio" no se puede reconstruir.
+# Rejilla de 0,1 grados (publicada desde el 20-10-2026, ~2 h despues de la de 0,25). Archivo propio para L26.
+# Dos emisiones al dia (00z y 12z).
+
+on:
+  schedule:
+    - cron: "40 11 * * *"  # emision 00z
+    - cron: "40 23 * * *" # emision 12z
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar cliente y lector GRIB
+        run: pip install ecmwf-opendata eccodes
+      - name: Capturar ultima emision
+        env:
+          PYTHONPATH: src
+        run: python tools/capture_ecmwf.py --resol 0p1
+      - name: Guardar datos en el repositorio
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          if ! git diff --cached --quiet; then
+            git commit -m "data: captura ECMWF 0p1 $(date -u +%F-%H)"
+          fi
+          git pull --rebase
+          git push
