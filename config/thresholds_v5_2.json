@@ -1,0 +1,42 @@
+{
+  "_comment": "Criterios del estudio 05.2 (lluvia de una finca sin pluviometro, Baleares). Pedido por Josep el 2026-12-03. Se congelan al fusionar el PR que los crea, ANTES de comparar ninguna fuente nueva (AEMET, radar, satelite) con la lluvia SIAR. La lluvia SIAR de Baleares, la de Open-Meteo y la IDW de SIAR ya son conocidas (05, 05.1 y una prueba exploratoria del director el 2026-12-03: RMSE semanal 11,6 / 11,6 / 10,1 mm para Open-Meteo / SIAR vecina / IDW SIAR, MAE 5,8 / 4,9 / 4,5): esos brazos son de referencia, no hallazgos. Descargar las fuentes nuevas antes de congelar no rompe el prerregistro; compararlas, si.",
+  "version": "5.2",
+  "status": "CONGELADO",
+  "question": "Cual es la mejor estimacion de la lluvia de una finca de Baleares sin pluviometro, con fuentes que el servicio pueda usar, y cuanto mejora el riego frente a la lluvia de Open-Meteo?",
+  "truth": "Lluvia diaria del pluviometro SIAR de la estacion evaluada (data/reference de Capitulo-2, export del 05), dia civil 00-24 hora local, cohorte del 05.1 (en_cohorte)",
+  "stations": "Las 9 estaciones SIAR de Baleares, leave-one-station-out: la estacion evaluada nunca entra en ninguna fuente que use pluviometros. Ademas, para simular una finca sin pluviometro, se excluye cualquier pluviometro AEMET a menos de 2 km de la estacion evaluada (se informa cuantos)",
+  "periods": {"test": ["2020-01-01", "2025-12-31"], "confirmation_2026": ["2026-01-01", "2026-10-31"], "note": "EURADCLIM llega solo hasta 2023: sus comparaciones se hacen en 2020-2023 y se dice"},
+  "sources": {
+    "R0_OM": "precipitation_sum de Open-Meteo archive (referencia conocida; la del servicio hoy, con aviso)",
+    "R1_SIAR_vecina": "pluviometro SIAR mas cercano (referencia conocida)",
+    "R2_SIAR_IDW": "IDW potencia 2 de los pluviometros SIAR (referencia conocida)",
+    "R3_AEMET_IDW": "IDW potencia 2 de los pluviometros AEMET de Baleares: valores climatologicos diarios de AEMET OpenData (API con la clave del secreto AEMET_API_KEY), reutilizacion citando a AEMET. OJO: el dia pluviometrico de AEMET va de 07 h a 07 h del dia siguiente; se asigna al dia en que empieza y la comparacion principal es semanal",
+    "R4_SIAR_AEMET_IDW": "IDW potencia 2 con los pluviometros SIAR y AEMET juntos (CANDIDATA PRINCIPAL de pluviometros)",
+    "R5_EURADCLIM": "EURADCLIM v3 de KNMI (radar OPERA ajustado con pluviometros de ECA&D, 2 km, CC-BY 4.0), acumulados de 24 h 00-24 UTC, 2020-2023; celda que contiene la estacion. Techo de radar + pluviometros, NO operativo (termina en 2023). Salvedad: ECA&D puede incluir estaciones AEMET de Baleares; no incluye pluviometros SIAR, que son la verdad",
+    "R6_OPERA": "composicion OPERA de EUMETNET (Open Radar Data), acumulado horario ACRR sumado a 00-24 UTC, celda de la estacion. Operativo. La literatura dice que infraestima decenas de por ciento",
+    "R6a_OPERA_ajustado": "R6 x factor de la semana: suma de los pluviometros (SIAR + AEMET, sin la estacion evaluada ni los de menos de 2 km) en un radio de 50 km dividida por la suma de R6 en sus celdas en la misma semana; si la suma de R6 < 1 mm o no hay pluviometros, factor 1. Ajuste de sesgo de campo medio, sin parametros que estimar",
+    "R7_IMERG": "IMERG V07 Late (operativo, ~14 h de retraso) diario, celda de 0,1 grados; informativo",
+    "R8_mejor_operativa": "la mejor de R3, R4, R6, R6a e IMERG por MAE semanal en 2020-2022 (seleccion declarada antes); se evalua en 2023-2025 y 2026"
+  },
+  "licences_to_verify": "Fase 0: el chat comprueba y documenta la licencia y el acceso historico de AEMET OpenData (valores climatologicos), OPERA Open Radar Data (archivo) e IMERG. Si una fuente no tiene historico accesible o su licencia no permite el uso, se omite y se dice; no se sustituye por otra sin adenda",
+  "metrics": {
+    "primary": "error de la lluvia SEMANAL (lunes-domingo, 7 dias en la cohorte): MAE en mm/semana; RMSE y sesgo tambien",
+    "riego": "riego neto anual R del balance del 05 (mismos 6 cultivos, 2 suelos, Kc simple) con la ET0 de HGB-S0 del 03.2 (F1) y la lluvia de cada fuente, frente al balance con PM y lluvia SIAR de la estacion: error absoluto medio de e = R_fuente / R_ref - 1 (como el 05)",
+    "secondary": "deteccion de dias de lluvia >= 1 mm (POD, FAR), sesgo relativo de la lluvia anual, error diario solo para fuentes con dia 00-24 (R0, R1, R2, R5, R6, R6a, R7)"
+  },
+  "practical_thresholds": {
+    "lluvia_semanal_mm": 1.0,
+    "riego_puntos": 2,
+    "justification": "1 mm/semana: por debajo de la dosis de un riego y del umbral habitual de lluvia efectiva (lluvias de pocos mm apenas cuentan en el balance); 2 puntos de error de riego: menos de la mitad de la diferencia que dejan las fuentes de ET0 corregidas entre si (05) y muy por debajo de la incertidumbre del Kc (10-20 %). Son elecciones declaradas, no estandares"
+  },
+  "statistics": {"paired_ci": "bootstrap de bloques estacion-anio, 2000 replicas, semilla 20261126; IC 95 %", "note": "solo 9 estaciones: IC anchos; ninguna conclusion por estacion"},
+  "hypotheses": {
+    "H52_1_red_densa": "R4 (SIAR + AEMET) - R2 (solo SIAR) en MAE semanal < 0 con IC95 < 0 y |Delta| >= 1 mm/semana: la red densa de AEMET mejora a la red SIAR sola",
+    "H52_2_radar_aporta": "R6a (radar ajustado) - R4 en MAE semanal < 0 con IC95 < 0: el radar aporta sobre los pluviometros",
+    "H52_3_riego": "R8 (mejor operativa) frente a R0 (Open-Meteo) en el error de riego: mejora >= 2 puntos en al menos 4 de 6 cultivos con el suelo franco",
+    "informativo": "R5 EURADCLIM como techo de radar + pluviometros (2020-2023); IMERG; cada fuente por estacion, isla, estacion del anio e intensidad; deteccion de dias de lluvia; 2026 con todas las fuentes operativas"
+  },
+  "interpretation_rule": "(1) H52_3 se cumple -> el servicio usa R8 como lluvia del balance y publica su error semanal; si no, sigue con la de Open-Meteo con aviso (regla del 05.1). (2) H52_1 se cumple -> vale la pena incorporar la red AEMET al servicio (y extender esta prueba a la peninsula); si no, basta la red SIAR. (3) H52_2 se cumple -> el radar entra en el servicio (operativo: OPERA ajustado); si no, no compensa su complejidad. (4) Si ninguna fuente supera a la IDW de SIAR en mas de 1 mm/semana, la lluvia de una finca sin pluviometro no se puede mejorar con datos abiertos en Baleares y se dice asi en el servicio.",
+  "storage": "Crudos de AEMET (pequenos) en git con manifiesto; los de radar y EURADCLIM, solo las series extraidas en los 9 puntos y los pluviometros, con manifiesto y SHA256 de los ficheros de origen; nada de rejillas completas en git",
+  "caveats": ["9 estaciones de verdad: poca potencia.", "Dia pluviometrico distinto en AEMET (07-07).", "La lluvia SIAR tambien tiene errores (pluviometro de cazoletas, infraestima en lluvias intensas).", "Baleares tiene cobertura de radar propia (Palma); la peninsula puede ser peor o mejor."]
+}
