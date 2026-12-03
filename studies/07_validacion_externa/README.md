@@ -2,6 +2,8 @@
 
 Estado: **PLAN, criterios congelados** en [`config/thresholds_v7.json`](../../config/thresholds_v7.json) al fusionar el PR que los crea (2026-12-02). Se congeló **antes de calcular ninguna PM de estas tres regiones y antes de conocer ningún resultado del 06**. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
+**Ejecución (2026-12-03): fase 0.** Catálogo en `data/` (`datos.py catalogo`, del Info/ESTACIONES guardado por el 06): 41 CLM, 38 MU y 4 Galicia tras el prefiltro, como en el JSON. ERA5 del CDS con `.github/workflows/estudio07_era5.yml` (crudos en la release `datos-07`). Open-Meteo espera al 06. Ninguna PM calculada.
+
 ## Por qué
 
 El 06 mide el modelo dentro de Andalucía y Extremadura, dejando fuera una estación cada vez. Pero el servicio tendrá que dar la ET0 en regiones donde el modelo **no ha visto ninguna estación**. La pregunta que decide si se puede extender a toda España es:

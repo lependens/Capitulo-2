@@ -2,7 +2,7 @@
 
 **Léelo primero si vuelves tras unos días.** Es la única página que dice qué está en marcha, quién lo lleva y a qué espera. Los resultados no están aquí: están en el README de cada estudio y, resumidos, en [`docs/IDEAS_Y_MEJORAS.md`](docs/IDEAS_Y_MEJORAS.md).
 
-Última actualización: 2026-12-03 (chat director).
+Última actualización: 2026-12-03 (chat del 07).
 
 ## En marcha y pendiente (por prioridad)
 
@@ -15,7 +15,7 @@
 | # | Qué | Para qué sirve | Chat a cargo | Espera a | Siguiente acción | Actualizado |
 |---|---|---|---|---|---|---|
 | 1 | [06 Andalucía y Extremadura](studies/06_andalucia_extremadura/README.md) | Saber si funciona fuera de Baleares y a qué distancia de una estación compensa el modelo | chat del 06 | **Josep** (PM de Andalucía en `datos_siar_v3`) y **tiempo** (Open-Meteo: 656 de 2.856 trozos; ~10 dic) | Avisar al chat del 06 cuando la PM esté en Capitulo-1 | 2026-12-02 |
-| 2 | [07 Validación externa](studies/07_validacion_externa/README.md) | Saber si sirve en toda España sin reentrenar y si el error anunciado es fiable | chat del 07 (**sin abrir**) | **Josep**: fusionar el PR #82 (congela los criterios) y abrir el chat con `PROMPT_CHAT.md` | Fase 0: catálogo y ERA5 ya; Open-Meteo cuando acabe la del 06. **No calcular la PM de CLM, Murcia ni Galicia** | 2026-12-02 |
+| 2 | [07 Validación externa](studies/07_validacion_externa/README.md) | Saber si sirve en toda España sin reentrenar y si el error anunciado es fiable | chat del 07 | **tiempo** (ERA5 del CDS en marcha; Open-Meteo del 06: 1.873 trozos pendientes) y **Josep** (SARAH-3: cuenta CM SAF o se omite; crudos SIAR de CLM, MU y Galicia) | Fase 0 hecha: catálogo 41/38/4. Fase 0b (Open-Meteo) al acabar la del 06. **No calcular la PM de CLM, Murcia ni Galicia** | 2026-12-03 |
 | 3 | Fuente con licencia: ERA5 (en el 06 y el 07) y archivo ECMWF propio (L26) | Poder poner anuncios o cobrar | director | **director** (propuesta de captura ECMWF a 0,1°, publicada desde el 20 de octubre de 2026) | Preparar el cambio de `ecmwf_forecast` a 0,1° | 2026-12-02 |
 | 4 | O1 latencia de SIAR → L25 error semanal operativo | Decidir qué se ofrece cada lunes (modelo o media) | servidor (automático); después, director | **tiempo** (sonda horaria desde el 1 dic; ~29 dic) | Al acabar, preparar L25 | 2026-12-02 |
 | 5 | [04 Previsión, fase A](studies/04_prevision_et0/README.md) | Decir cuánto regar la semana que viene (suponer «como la semana pasada» falla ~17 % en Baleares; mezclarla con la climatología, ~14 %: prueba exploratoria) | chat del 04 (**sin abrir**) | **Josep** (abrir el chat con su `PROMPT_CHAT.md`) | Avisarle de que, hasta que acabe la descarga del 06 (~10 dic), la cuota de Open-Meteo es compartida: descargas pequeñas | 2026-12-03 |
