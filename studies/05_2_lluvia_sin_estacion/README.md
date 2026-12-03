@@ -1,6 +1,6 @@
 # Estudio 05.2: la lluvia de una finca sin pluviómetro (Baleares)
 
-Estado: **PLAN**. Los criterios se congelan al fusionar el PR que crea [`config/thresholds_v5_2.json`](../../config/thresholds_v5_2.json). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **FASE 0 HECHA (2026-12-03); en espera de decisiones de Josep antes de las descargas de radar y satélite** (ver «Fase 0»). Los criterios se congelan al fusionar el PR que crea [`config/thresholds_v5_2.json`](../../config/thresholds_v5_2.json). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -52,6 +52,26 @@ Verdad: el pluviómetro SIAR de la estación evaluada, que nunca entra en ningun
 | 0 | Inventario y licencias: pluviómetros AEMET de Baleares (cuántos, desde cuándo, huecos), acceso al archivo OPERA, EURADCLIM e IMERG |
 | 1 | Descargas, solo en los puntos y los pluviómetros, con manifiesto y SHA256 |
 | 2 | Cálculo (pequeño: 9 estaciones; local) e informe; cierre según `docs/COMO_ACTUALIZAR.md` y fila de `ESTADO.md` |
+
+## Fase 0: inventario y licencias (2026-12-03)
+
+Sondas en Actions (`tools/probe_052.py`, workflow `estudio052_probe`; logs en `data/raw_052/probe_*.log`). **Nada se ha comparado con la lluvia SIAR.**
+
+| Fuente | Acceso histórico | Licencia | Comprobado | No comprobado / problema |
+|---|---|---|---|---|
+| **AEMET OpenData**, valores climatológicos diarios | Sí, con la clave del secreto `AEMET_API_KEY` | Uso libre citando a AEMET como autora | **44 estaciones** de Baleares en el inventario (926 en España). Descargadas ya 2020-01-01 a 2026-10-31 (crudos en `data/raw_052/aemet/`, manifiesto con SHA256). 37 cubren todo el periodo; huecos: B051A y B870C desde mediados de 2020, B275E desde 2021-07, B640X desde 2021-02, B398A desde 2020-05, B346X hasta 2022-07 y su sustituta B341X desde 2022-07, B691 hasta 2026-07. Valores «Ip» (inapreciable) en ~1 % de días | **Son solo estaciones automáticas y principales**: los pluviómetros manuales de colaboradores **no están en OpenData** (el README suponía que sí). El día pluviométrico 07–07 está documentado por AEMET pero no se puede verificar en los datos |
+| Pluviómetros AEMET a < 2 km (excluidos en LOSO) | — | — | 3: B278 (0,9 km de IB04), B825B (1,8 km de IB08), B158X (0,2 km de IB10). Con 50 km de radio (R6a): 5 en Ibiza, Formentera y Menorca; 18–32 en Mallorca | — |
+| **OPERA** (Open Radar Data, EUMETNET) | Sí: bucket S3 anónimo `openradar-archive` (CloudFerro), 2012–, ruta `AAAA/MM/DD/OPERA/COMP/` | CC BY 4.0 | Acumulado de 1 h (ACRR) en rejilla LAEA de 2 km, ficheros cada 15 min. Hasta 2024–2025: producto ODYSSEY (`ACRR_QIND.h5`, ventana hh−1:05–hh:05). En 2026: NIMBUS (`ACRR.h5`, ventana hh−1:00–hh:00, Z-R a=200 b=1,6). Lectura de píxeles de las 9 estaciones correcta | **Ibiza (IB01, IB11) sin dato en NIMBUS** (24 de 24 h sin dato el 2026-10-20 y el 31-10); con ODYSSEY (2020, 2022) sí hay dato. Menorca (IB08) con 7–12 h sin dato por día en ODYSSEY. Fecha exacta del cambio de producto: por ver en la descarga. Volumen: ~59.000 horas × 1,5 MB; se leerán solo los bloques de los píxeles |
+| **EURADCLIM v3** (KNMI) | Sí, KNMI Data Platform, 24 h 00–24 UTC, **2013–2023** (no 2024+) | CC BY 4.0 | Existencia, periodo y formato (zip mensual de HDF5) | La clave anónima de KNMI está saturada (HTTP 429 en 7 intentos): **hace falta una clave registrada** (gratis, con correo) |
+| **IMERG V07 Late** diario (GES DISC) | Metadatos sí; **datos no sin credenciales** (HTTP 401) | Datos públicos de NASA, sin restricciones | Que existe GPM_3IMERGDL V07 por OPeNDAP | **Hace falta una cuenta Earthdata** y su token en un secreto (`EARTHDATA_TOKEN`) |
+
+### Errores del plan detectados en la fase 0
+
+1. **«Suelo franco» (H52.3) no existe en el balance del 05**: los suelos son `franco_arenoso` y `franco_arcilloso`. Propuesta: `franco_arenoso`, el principal del 05.1.
+2. **2026 no tiene verdad ni R0 en Capitulo-2:** la lluvia SIAR de 2026 está en Capitulo-1 (`datos_siar_v3/IBxx_datos_completos.csv`, hasta 2026-10-31) y hay que exportarla con `tools/export_siar_lluvia.py`; la lluvia de Open-Meteo solo llega a 2025-12-31, así que R0 en 2026 necesita 9 peticiones pequeñas a Open-Meteo (o quitar R0 de 2026).
+3. **OPERA no cubre Ibiza desde el cambio a NIMBUS:** R6/R6a no tendrán valor en IB01 e IB11 en parte del periodo. Propuesta: cada fuente se evalúa en las semanas en que tiene dato, las comparaciones pareadas solo en semanas comunes, y se informa la cobertura.
+4. **La red «densa» de AEMET es de 44 automáticas**, no incluye colaboradores. H52.1 se prueba igual, pero con esa red.
+5. **EURADCLIM e IMERG necesitan credenciales** que solo puede crear Josep; si no, se omiten y se dice (lo permite el JSON).
 
 ## Riesgos
 
