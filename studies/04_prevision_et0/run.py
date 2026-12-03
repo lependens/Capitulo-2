@@ -273,7 +273,7 @@ def main(product, out_dir):
         info.append(inf)
         print(f["id"], inf["params"], len(te), flush=True)
     res = pd.concat(parts, ignore_index=True)
-    allm = res[METHODS].notna().all(1)
+    allm = res[METHODS].notna().all(axis=1)
     print("filas sin algún método (fuera de la cohorte común):", int((~allm).sum()))
     res = res[allm].reset_index(drop=True)
     assert res.date.max() < PHASE_B_START
