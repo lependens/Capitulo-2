@@ -1,0 +1,76 @@
+===== opera
+OPERA S3 openradar-archive prefix='': HTTP 200; ['', '2012/', '2013/', '2014/', '2015/', '2016/', '2017/', '2018/', '2019/']
+OPERA S3 openradar-archive prefix='2020/01/01/OPERA/COMP/': HTTP 200; ['2020/01/01/OPERA/COMP/', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@ACRR_QIND.h5', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@ACRR_QIND.tiff', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@DBZH_QIND.h5', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@DBZH_QIND.tiff', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@QIND_RATE.h5']
+OPERA S3 openradar-archive prefix='2020/': HTTP 200; ['2020/', '2020/01/', '2020/02/', '2020/03/', '2020/04/', '2020/05/', '2020/06/', '2020/07/', '2020/08/']
+OPERA S3 openradar-24h prefix='': HTTP 200; ['', '2026/']
+OPERA S3 openradar-24h prefix='2020/01/01/OPERA/COMP/': HTTP 200; ['2020/01/01/OPERA/COMP/']
+OPERA S3 openradar-24h prefix='2020/': HTTP 200; ['2020/']
+OPERA S3 openradar prefix='': HTTP 404; []
+OPERA S3 openradar prefix='2020/01/01/OPERA/COMP/': HTTP 404; []
+OPERA S3 openradar prefix='2020/': HTTP 404; []
+OPERA S3 opera-archive prefix='': HTTP 404; []
+OPERA S3 opera-archive prefix='2020/01/01/OPERA/COMP/': HTTP 404; []
+OPERA S3 opera-archive prefix='2020/': HTTP 404; []
+OPERA S3 openradar-composites prefix='': HTTP 404; []
+OPERA S3 openradar-composites prefix='2020/01/01/OPERA/COMP/': HTTP 404; []
+OPERA S3 openradar-composites prefix='2020/': HTTP 404; []
+OPERA API 2020-01-01T00:00:00Z/2020-01-01T02:00:00Z: HTTP 204; ratelimit-remaining=None; 0 enlaces; []; inicio=''
+OPERA API 2023-06-01T00:00:00Z/2023-06-01T02:00:00Z: HTTP 204; ratelimit-remaining=None; 0 enlaces; []; inicio=''
+OPERA API 2025-06-01T00:00:00Z/2025-06-01T02:00:00Z: HTTP 204; ratelimit-remaining=None; 0 enlaces; []; inicio=''
+/home/runner/work/Capitulo-2/Capitulo-2/tools/probe_052.py:143: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  y = dt.datetime.utcnow() - dt.timedelta(hours=6)
+OPERA fichero https://s3.waw3-1.cloudferro.com/openradar-24h/2026/12/03/OPERA/COMP/OPERA@20261203T1200@0@ACRR.h5: HTTP 404, 252 bytes
+===== euradclim
+KNMI portal: HTTP 200; 0 claves anonimas encontradas
+===== imerg
+IMERG sin credenciales: HTTP 200; b'Dataset {\n    Grid {\n      Array:\n        Float32 precipitation[time = 1][lon = 3600][lat = 1800];\n      Maps:\n        Float64 time[time = 1];\n        Float32 lon[lon = 3600];\n        Float64 lat[lat '
+IMERG: no hay secreto EARTHDATA_TOKEN
+===== aemet
+AEMET inventario: 200 exito
+AEMET: 926 estaciones en el inventario; 44 en Baleares
+/home/runner/work/Capitulo-2/Capitulo-2/tools/probe_052.py:113: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "descargado_utc": dt.datetime.utcnow().isoformat(timespec="seconds")})
+  B013X ESCORCA, LLUC: 2491 dias, 2419 con prec, ['2020-01-01']..['2026-10-31']
+  B051A SÓLLER, PUERTO: 2287 dias, 2280 con prec, ['2020-07-28']..['2026-10-31']; avisos: 1
+  B087X BANYALBUFAR: 2491 dias, 2490 con prec, ['2020-01-01']..['2026-10-31']
+  B103B ANDRATX - SANT ELM: 2469 dias, 2453 con prec, ['2020-01-01']..['2026-10-31']
+  B158X CALVIÀ, ES CAPDELLÀ: 2485 dias, 2478 con prec, ['2020-01-01']..['2026-10-31']
+  B228 PALMA, PUERTO: 2496 dias, 2492 con prec, ['2020-01-01']..['2026-10-31']
+  B236C PALMA, UNIVERSITAT: 2496 dias, 2493 con prec, ['2020-01-01']..['2026-10-31']
+  B248 SIERRA DE ALFABIA, BUNYOLA: 2408 dias, 2406 con prec, ['2020-01-01']..['2026-10-31']
+  B275E SON BONET, AEROPUERTO: 1938 dias, 1929 con prec, ['2021-07-10']..['2026-10-31']; avisos: 3
+  B278 PALMA DE MALLORCA, AEROPUERTO: 2496 dias, 2496 con prec, ['2020-01-01']..['2026-10-31']
+  B301 LLUCMAJOR, RADAR: 2496 dias, 2496 con prec, ['2020-01-01']..['2026-10-31']
+  B334X LLUCMAJOR: 2495 dias, 2483 con prec, ['2020-01-01']..['2026-10-31']
+  B341X PORRERES: 1559 dias, 1555 con prec, ['2022-07-26']..['2026-10-31']; avisos: 5
+  B346X PORRERES: 931 dias, 929 con prec, ['2020-01-01']..['2022-07-25']; avisos: 8
+  B362X CAMPOS, CAN SION: 2491 dias, 2488 con prec, ['2020-01-01']..['2026-10-31']
+  B373X CAMPOS, SALINES LLEVANT: 2495 dias, 2491 con prec, ['2020-01-01']..['2026-10-31']
+  B398A CABRERA, PARQUE NACIONAL DE CABRERA: 1713 dias, 1699 con prec, ['2020-05-01']..['2026-10-31']; avisos: 2
+  B410B SANTANYÍ: 2489 dias, 2478 con prec, ['2020-01-01']..['2026-10-31']
+  B434X PORTOCOLOM  : 2413 dias, 2408 con prec, ['2020-01-01']..['2026-10-31']
+  B496X SON SERVERA: 2496 dias, 2492 con prec, ['2020-01-01']..['2026-10-31']
+  B526X ARTÀ: 2496 dias, 2478 con prec, ['2020-01-01']..['2026-10-31']
+  B569X CAPDEPERA: 2450 dias, 2441 con prec, ['2020-01-01']..['2026-10-31']
+  B603X ARTÀ-COLÒNIA DE SANT PERE: 2486 dias, 2452 con prec, ['2020-01-01']..['2026-10-31']
+  B605X MURO, S'ALBUFERA: 2496 dias, 2484 con prec, ['2020-01-01']..['2026-10-31']
+  B614E MANACOR: 2495 dias, 2492 con prec, ['2020-01-01']..['2026-10-31']
+  B640X PETRA: 2054 dias, 2050 con prec, ['2021-02-13']..['2026-10-31']; avisos: 2
+  B644B SINEU: 2468 dias, 2454 con prec, ['2020-01-01']..['2026-10-31']
+  B656A SANTA MARÍA DEL CAMÍ: 2492 dias, 2485 con prec, ['2020-01-01']..['2026-10-31']
+  B662X BINISSALEM: 2482 dias, 2437 con prec, ['2020-01-01']..['2026-10-31']
+  B684A ESCORCA, SON TORRELLA: 2483 dias, 2467 con prec, ['2020-01-01']..['2026-10-31']
+  B691 LA PUEBLA (SA CANOVA): 2391 dias, 2353 con prec, ['2020-01-01']..['2026-07-31']
+  B691Y SA POBLA: 2473 dias, 2456 con prec, ['2020-01-01']..['2026-10-30']
+  B760X POLLENÇA: 2485 dias, 2483 con prec, ['2020-01-01']..['2026-10-31']
+  B780X PORT DE POLLENÇA: 2482 dias, 2476 con prec, ['2020-01-01']..['2026-10-31']
+  B800X LA MOLA, MAÓ: 2372 dias, 2242 con prec, ['2020-01-01']..['2026-10-31']
+  B825B ES MERCADAL: 2490 dias, 2488 con prec, ['2020-01-01']..['2026-10-31']
+  B860X CIUTADELLA: 2485 dias, 2482 con prec, ['2020-01-01']..['2026-10-31']
+  B870C CIUTADELLA, CALA GALDANA: 2287 dias, 2280 con prec, ['2020-06-29']..['2026-10-31']; avisos: 1
+  B893 MENORCA, AEROPUERTO: 2496 dias, 2496 con prec, ['2020-01-01']..['2026-10-31']
+  B908X SANT JOAN DE LABRITJA: 2496 dias, 2489 con prec, ['2020-01-01']..['2026-10-31']
+  B925 SANT ANTONI DE PORTMANY: 2487 dias, 2461 con prec, ['2020-01-01']..['2026-10-31']
+  B954 IBIZA, AEROPUERTO: 2496 dias, 2496 con prec, ['2020-01-01']..['2026-10-31']
+  B957 EIVISSA: 2487 dias, 2454 con prec, ['2020-01-01']..['2026-10-31']
+  B986 FORMENTERA: 2491 dias, 2481 con prec, ['2020-01-01']..['2026-10-31']
