@@ -110,7 +110,7 @@ def aemet(out):
         manifest.append({"file": fn, "indicativo": idema, "nombre": e.get("nombre"), "sha256_json": sha256(raw),
                          "n_dias": len(rows), "n_prec": len(prec), "primera": fechas[0] if fechas else None,
                          "ultima": fechas[-1] if fechas else None, "avisos": notes,
-                         "descargado_utc": dt.datetime.utcnow().isoformat(timespec="seconds")})
+                         "descargado_utc": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds")})
         log(f"  {idema} {e.get('nombre')}: {len(rows)} dias, {len(prec)} con prec, {fechas[:1]}..{fechas[-1:]}"
             f"{'; avisos: ' + str(len(notes)) if notes else ''}")
     with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8") as f:
@@ -140,7 +140,7 @@ def opera(out):
         if hrefs:
             opera_file(hrefs[0])
     # un fichero conocido del cache de 24 h (ayer) para ver la rejilla
-    y = dt.datetime.utcnow() - dt.timedelta(hours=6)
+    y = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=6)
     url = f"{s3}/openradar-24h/{y:%Y/%m/%d}/OPERA/COMP/OPERA@{y:%Y%m%dT%H}00@0@ACRR.h5"
     opera_file(url)
 
@@ -204,12 +204,68 @@ def imerg(out):
         log(f"IMERG {name}: HTTP {s}; {(b or b'')[:200]!r}")
 
 
+# ------------------------------------------------------------------- segunda sonda (fase 0b)
+KNMI_ANON = ("eyJvcmciOiI1ZTU1NGUxOTI3NGE5NjAwMDEyYTNlYjEiLCJpZCI6IjUzYTg1ZDBhMmQ5YzRkYzJiYWNlNzQ4NTQ2Zjk4ODExIiwiaCI6"
+             "Im11cm11cjEyOCJ9")  # clave anonima publica del portal de KNMI (valida hasta 2027-08-01)
+S3 = "https://s3.waw3-1.cloudferro.com"
+
+
+def s3_list(bucket, prefix):
+    keys, token = [], None
+    while True:
+        q = {"list-type": "2", "prefix": prefix, "max-keys": "1000"}
+        if token:
+            q["continuation-token"] = token
+        s, _h, b = get(f"{S3}/{bucket}/?{parse.urlencode(q)}", attempts=3)
+        txt = b.decode("utf-8", "replace")
+        keys += list(zip(re.findall(r"<Key>([^<]*)</Key>", txt), map(int, re.findall(r"<Size>(\d+)</Size>", txt))))
+        m = re.search(r"<NextContinuationToken>([^<]*)<", txt)
+        if not m:
+            return keys
+        token = m.group(1)
+
+
+def opera2(out):
+    for day in ("2020/01/01", "2021/07/01", "2023/01/15", "2024/06/01", "2026/10/31"):
+        ks = s3_list("openradar-archive", f"{day}/OPERA/COMP/")
+        acrr = [(k, z) for k, z in ks if k.endswith("@ACRR.h5")]
+        prods = sorted({k.split("@")[-1] for k, _ in ks})
+        log(f"OPERA {day}: {len(ks)} ficheros; productos {prods}; ACRR.h5: {len(acrr)} (MB medio "
+            f"{sum(z for _, z in acrr) / max(1, len(acrr)) / 1e6:.2f}); ej. {acrr[:2]}")
+        tif = [(k, z) for k, z in ks if k.endswith("@ACRR.tiff")]
+        log(f"   ACRR.tiff: {len(tif)}; ej. {tif[:1]}")
+        if acrr:
+            opera_file(f"{S3}/openradar-archive/{acrr[len(acrr) // 2][0]}")
+
+
+def euradclim2(out):
+    base = "https://api.dataplatform.knmi.nl/open-data/v1/datasets/RAD_OPERA_24H_RAINFALL_ACCUMULATION_EURADCLIM/versions/3.0"
+    s, _h, b = get(f"{base}/files?" + parse.urlencode({"maxKeys": "500", "orderBy": "filename"}), {"Authorization": KNMI_ANON})
+    try:
+        files = json.loads(b).get("files", [])
+    except Exception:  # noqa: BLE001
+        log(f"EURADCLIM: HTTP {s}; {b[:300]!r}")
+        return
+    log(f"EURADCLIM v3.0 24 h: HTTP {s}; {len(files)} ficheros; primero {files[:1]}; ultimo {files[-1:]}")
+    f2020 = [f for f in files if "2020" in f["filename"]]
+    log(f"  2020: {len(f2020)}; tamanos MB {[round(f.get('size', 0) / 1e6) for f in f2020]}")
+
+
+def imerg2(out):
+    base = "https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGDL.07/2020/01/"
+    fn = "3B-DAY-L.MS.MRG.3IMERG.20200101-S000000-E235959.V07B.nc4"
+    # celda de IB04 (lon 2.7258, lat 39.5622): indices lon (2.7258+180)/0.1, lat (39.5622+90)/0.1
+    s, _h, b = get(base + fn + ".ascii?precipitation[0][1827:1827][1295:1295]", attempts=2)
+    log(f"IMERG subconjunto sin credenciales: HTTP {s}; {(b or b'')[:300]!r}")
+
+
 def main():
     out = sys.argv[1]
     what = sys.argv[2] if len(sys.argv) > 2 else "todo"
     os.makedirs(out, exist_ok=True)
-    for name, fn in (("opera", opera), ("euradclim", euradclim), ("imerg", imerg), ("aemet", aemet)):
-        if what in (name, "todo"):
+    for name, fn in (("opera", opera), ("euradclim", euradclim), ("imerg", imerg), ("aemet", aemet),
+                     ("opera2", opera2), ("euradclim2", euradclim2), ("imerg2", imerg2)):
+        if what == name or (what == "todo" and not name.endswith("2")) or (what == "fase0b" and name.endswith("2")):
             log(f"===== {name}")
             try:
                 fn(out)
