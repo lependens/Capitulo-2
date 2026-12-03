@@ -1,0 +1,35 @@
+name: estudio04-probe
+
+# Estudio 04, fase A: sonda de inventario de previsiones historicas de Open-Meteo (no guarda crudos).
+# El informe sale como artefacto del workflow.
+on:
+  push:
+    branches: [estudio04-fase-a]
+    paths: [studies/04_prevision_et0/inventario/probe_openmeteo.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sonda
+        timeout-minutes: 22
+        env:
+          PYTHONPATH: src
+        run: python -u studies/04_prevision_et0/inventario/probe_openmeteo.py studies/04_prevision_et0/inventario/inventario.json
+      - name: Guardar el informe en la rama
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/04_prevision_et0/inventario/inventario.json
+          if ! git diff --cached --quiet; then git commit -m "estudio 04: informe de la sonda de inventario"; fi
+          git pull --rebase && git push

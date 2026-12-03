@@ -22,6 +22,9 @@ DAILY_VARS = [
 ]
 # La humedad diaria no tiene nombre confirmado: se baja horaria y se agrega en normalize.py.
 HOURLY_VARS = ["relative_humidity_2m", "wind_speed_10m"]
+# Estudio 04 (previous runs): variables horarias que se agregan a diario por horizonte.
+PREV_HOURLY = ["et0_fao_evapotranspiration", "temperature_2m", "relative_humidity_2m", "wind_speed_10m",
+               "shortwave_radiation", "precipitation"]
 
 PRODUCTS = {
     # Reanalisis (ERA5 y similares): serie homogenea para el test retrospectivo.
@@ -55,6 +58,23 @@ PRODUCTS = {
         "hourly": HOURLY_VARS,
         "uses_dates": True,
     },
+    # Estudio 04: previsiones por horizonte (Previous Runs API, desde 2024-01). Cada variable horaria con sufijo
+    # _previous_dayN es la serie continua de lo previsto N dias antes; la agregacion diaria se hace en normalize.py.
+    # La version sin sufijo es la costura de pasadas recientes (horizonte ~0). Solo investigacion (API no comercial).
+    "previous_runs": {
+        "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+        "daily": [],
+        "hourly": [f"{v}{s}" for v in PREV_HOURLY for s in [""] + [f"_previous_day{n}" for n in range(1, 8)]],
+        "uses_dates": True,
+    },
+    # El mismo producto fijando el modelo ECMWF IFS 0,25 grados (el de la captura propia con licencia comercial).
+    "previous_runs_ifs025": {
+        "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+        "daily": [],
+        "hourly": [f"{v}{s}" for v in PREV_HOURLY for s in [""] + [f"_previous_day{n}" for n in range(1, 8)]],
+        "uses_dates": True,
+        "models": "ecmwf_ifs025",
+    },
     # Prevision actual: se guarda una captura diaria (no se puede reconstruir despues).
     "forecast": {
         "url": "https://api.open-meteo.com/v1/forecast",
@@ -73,8 +93,9 @@ def build_params(product, station, start=None, end=None, models=None, forecast_d
         "elevation": f"{station.altitude_m:g}",
         "timezone": TIMEZONE,
         "wind_speed_unit": "ms",
-        "daily": ",".join(spec["daily"]),
     }
+    if spec["daily"]:
+        params["daily"] = ",".join(spec["daily"])
     if spec["hourly"]:
         params["hourly"] = ",".join(spec["hourly"])
     if spec["uses_dates"]:

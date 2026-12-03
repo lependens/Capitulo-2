@@ -34,6 +34,8 @@ jobs:
         run: python tools/capture_ecmwf.py
       - name: Guardar datos en el repositorio
         if: always()
+        env:
+          PYTHONPATH: src
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,4 +44,10 @@ jobs:
             git commit -m "data: captura ECMWF $(date -u +%F-%H)"
           fi
           git pull --rebase
+          # tabla diaria por horizonte (estudio 04): se regenera desde lo crudo ya integrado
+          python -m openmeteo_et0 build-processed --product ecmwf_ifs
+          git add data/processed
+          if ! git diff --cached --quiet; then
+            git commit -m "data: tabla diaria ECMWF"
+          fi
           git push
