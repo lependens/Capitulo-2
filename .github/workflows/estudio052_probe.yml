@@ -1,0 +1,66 @@
+name: estudio052_probe
+
+# Fase 0 (y descarga AEMET) del estudio 05.2. No compara nada con SIAR. La clave de AEMET sale del secreto AEMET_API_KEY.
+# Lanzamiento: gh api repos/lependens/capitulo-2/dispatches -f event_type=estudio052 -F client_payload[what]=todo
+on:
+  repository_dispatch:
+    types: [estudio052]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  checks: write
+
+concurrency:
+  group: estudio052
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: pip install h5py numpy pyproj
+      - name: Sondeo
+        id: sondeo
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+          WHAT: ${{ github.event.client_payload.what }}
+        run: |
+          set -o pipefail
+          python -u tools/probe_052.py data/raw_052 "${WHAT:-todo}" 2>&1 | tee "$RUNNER_TEMP/probe.log"
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/raw_052 && cp "$RUNNER_TEMP/probe.log" data/raw_052/probe_${GITHUB_RUN_ID}.log
+          git add data/raw_052
+          if ! git diff --cached --quiet; then git commit -m "data: fase 0 del 05.2 (AEMET OpenData, (c) AEMET)"; fi
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 10)); done
+      - name: Informe por la API de checks (log saneado)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+          OUTCOME: ${{ steps.sondeo.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          k = os.environ.get("AEMET_API_KEY", "")
+          p = os.path.join(os.environ["RUNNER_TEMP"], "probe.log")
+          t = open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else "(sin log)"
+          if k:
+              t = t.replace(k, "***")
+          body = {"name": "probe-052-informe", "head_sha": os.environ["GITHUB_SHA"], "status": "completed",
+                  "conclusion": "neutral", "output": {"title": "sondeo=" + os.environ["OUTCOME"],
+                  "summary": "sondeo=" + os.environ["OUTCOME"], "text": "```\n" + t[-60000:] + "\n```"}}
+          json.dump(body, open("/tmp/informe.json", "w"))
+          PY
+          gh api repos/${{ github.repository }}/check-runs --input /tmp/informe.json > /dev/null
