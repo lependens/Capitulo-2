@@ -51,7 +51,17 @@ def _load(name, path):
 
 cat06 = _load("catalogo", S06 / "catalogo.py")
 des06 = _load("descarga", S06 / "descarga.py")
-e506 = _load("era5", S06 / "era5.py")
+
+
+def _era5():
+    """era5.py del 06 se carga solo al usarlo: importa numpy y pandas (agg_hourly), que el CI de tests no tiene."""
+    global e506
+    if e506 is None:
+        e506 = _load("era5", S06 / "era5.py")
+    return e506
+
+
+e506 = None
 
 
 def build_catalog(body):
@@ -108,13 +118,13 @@ def cmd_cotas():
             g.write(body)
         res = {"study": "07 (fase 0)", "AREA": req["area"], "peticion": req,
                "sha256_nc": hashlib.sha256(body).hexdigest(),
-               "era5": e506.cotas_from_dataset(xr.open_dataset(t), e506.cells(RAW_E5))}
+               "era5": _era5().cotas_from_dataset(xr.open_dataset(t), _era5().cells(RAW_E5))}
     COTAS.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"cotas de {len(res['era5'])} celdas")
 
 
 def cmd_era5_build():
-    path, n = e506.ah.build_table(e506.PRODUCT, raw_dir=RAW_E5, out_path=OUT_E5, points=CATALOGO,
+    path, n = _era5().ah.build_table(e506.PRODUCT, raw_dir=RAW_E5, out_path=OUT_E5, points=CATALOGO,
                                   cotas=e506.ah.load_cotas(e506.PRODUCT, COTAS))
     print(f"{path}: {n} filas")
 
@@ -143,6 +153,7 @@ def main(argv=None):
     if a.cmd == "catalogo":
         cmd_catalogo()
     elif a.cmd == "era5":
+        _era5()
         if a.accion == "fetch":
             fails = e506.fetch(raw_dir=RAW_E5, catalog=CATALOGO, workers=a.workers, max_minutes=a.max_minutes)
             if fails:
@@ -154,6 +165,7 @@ def main(argv=None):
         else:
             cmd_era5_build()
     elif a.cmd == "pendientes":
+        _era5()
         print(len(e506.pending(RAW_E5, CATALOGO)) if a.fuente == "e5"
               else len(des06.pending(RAW_OM, CATALOGO)))
     elif a.cmd == "lista":
