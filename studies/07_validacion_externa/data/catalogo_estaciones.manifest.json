@@ -1,0 +1,37 @@
+{
+  "source": "studies/06_andalucia_extremadura/data/catalogo_siar_estaciones.json.gz",
+  "sha256_response": "031467e7432f1a4f14e80d51a0fcca96c107dcfcf603f1d626667ed429f1115d",
+  "csv": "studies/07_validacion_externa/data/catalogo_estaciones.csv",
+  "sha256_csv": "cc39cbf65d47fb8edad33cad3cdabd2b897e1d2e169bc48416e30f998552210c",
+  "csv_descarga": "studies/07_validacion_externa/data/catalogo_descarga.csv",
+  "sha256_csv_descarga": "2a139cafcb8ff53c957b21444e7ed0bf71f9b40a8ef7ab517e9e7321c5d96b38",
+  "regions": {
+    "CLM": [
+      "AB",
+      "CR",
+      "CU",
+      "GU",
+      "TO"
+    ],
+    "MU": [
+      "MU"
+    ],
+    "GAL": [
+      "C",
+      "LU",
+      "OR",
+      "PO"
+    ]
+  },
+  "prefiltro": {
+    "last_install": "2012-03-07",
+    "first_baja": "2022-10-27"
+  },
+  "n": {
+    "CLM_prefiltro0": 13,
+    "CLM_prefiltro1": 41,
+    "GAL_prefiltro1": 4,
+    "MU_prefiltro0": 8,
+    "MU_prefiltro1": 38
+  }
+}

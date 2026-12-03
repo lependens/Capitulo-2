@@ -1,0 +1,75 @@
+name: estudio07-era5
+
+# Estudio 07, fase 0: ERA5 horario del CDS (Copernicus C3S / ECMWF, CC-BY 4.0) para las 83 estaciones de
+# studies/07_validacion_externa/data/catalogo_descarga.csv (CLM, Murcia, Galicia), con las herramientas del 03.4.2
+# y del 06 sin cambios (era5.py del 06 importado desde datos.py). Una peticion por estacion (2003-12-31..2026-10-31),
+# 4 a la vez; no envia nuevas pasadas 4,5 h y se puede relanzar. Crudos como .tar en la release datos-07.
+# Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio07-era5
+
+on:
+  repository_dispatch:
+    types: [estudio07-era5]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio07-era5
+  cancel-in-progress: false
+
+env:
+  D: studies/07_validacion_externa
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
+
+jobs:
+  era5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      CDSAPI_URL: https://cds.climate.copernicus.eu/api
+      CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias y crudos ya subidos
+        run: |
+          pip install --quiet "cdsapi>=0.7.4" pandas numpy xarray netCDF4
+          gh release view datos-07 >/dev/null 2>&1 || gh release create datos-07 --prerelease \
+            --title "Estudio 07: crudos de ERA5, Open-Meteo y SARAH-3" \
+            --notes "Crudos fuera de git. Manifiestos y SHA256 en studies/07_validacion_externa/data/."
+          mkdir -p _tars "$D/data/raw_e5"
+          gh release download datos-07 --pattern "era5_*.tar" --dir _tars || true
+          python $D/datos.py comprobar --dir _tars --prefijo era5_
+          for t in _tars/era5_*.tar; do [ -e "$t" ] && tar -xf "$t" -C "$D/data/raw_e5"; done
+          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_e5"
+          python $D/datos.py lista --fuente e5 > _antes.txt
+      - name: Descargar
+        run: python $D/datos.py era5 fetch --workers 4 --max-minutes 270
+      - name: Subir crudos nuevos
+        if: always()
+        run: |
+          ASSET="era5_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/datos.py empaquetar --fuente e5 --antes _antes.txt --tar "_tars/$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" != "0" ]; then gh release upload datos-07 "_tars/$ASSET"; fi
+      - name: Cotas de celda y tabla diaria (cuando esta completo)
+        if: always()
+        run: |
+          [ "$(python $D/datos.py era5 pendientes)" = "0" ] || { echo "faltan estaciones"; exit 0; }
+          [ -f "$D/data/cotas_era5.json" ] || python $D/datos.py era5 cotas
+          python $D/datos.py era5 build
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/data"
+          git commit -m "data: estudio 07 ERA5 del CDS (C3S/ECMWF, CC-BY 4.0)" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 15
+          done
