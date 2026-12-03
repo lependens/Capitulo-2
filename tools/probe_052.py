@@ -259,13 +259,84 @@ def imerg2(out):
     log(f"IMERG subconjunto sin credenciales: HTTP {s}; {(b or b'')[:300]!r}")
 
 
+def opera_h5_summary(url, full=False):
+    import io
+    import h5py
+    from pyproj import Proj
+    s, _h, b = get(url, attempts=3)
+    if s != 200:
+        log(f"  {url}: HTTP {s}")
+        return None
+    f = h5py.File(io.BytesIO(b), "r")
+    if full:
+        f.visititems(lambda n, o: log("   ", n, dict((k, (v.decode() if isinstance(v, bytes) else v))
+                                                    for k, v in o.attrs.items()) if o.attrs else "",
+                                      getattr(o, "shape", "")))
+    w = {k: (v.decode() if isinstance(v, bytes) else v) for k, v in f["where"].attrs.items()}
+    p = Proj(w["projdef"])
+    ulx, uly = p(float(w["UL_lon"]), float(w["UL_lat"]))
+    arr = f["dataset1/data1/data"][()]
+    wh = {k: (v.decode() if isinstance(v, bytes) else v) for k, v in f["dataset1/data1/what"].attrs.items()} \
+        if "what" in f["dataset1/data1"] else {}
+    if not wh and "what" in f["dataset1"]:
+        wh = {k: (v.decode() if isinstance(v, bytes) else v) for k, v in f["dataset1/what"].attrs.items()}
+    vals = {}
+    for code, (lat, lon) in STATIONS.items():
+        x, y = p(lon, lat)
+        j, i = int((x - ulx) / float(w["xscale"])), int((uly - y) / float(w["yscale"]))
+        vals[code] = float(arr[i, j])
+    return w, wh, vals
+
+
+def opera3(out):
+    import collections
+    for day, prod in (("2020/01/20", "ACRR_QIND"), ("2022/10/15", "ACRR_QIND"), ("2026/10/20", "ACRR")):
+        ks = [k for k, _ in s3_list("openradar-archive", f"{day}/OPERA/COMP/") if k.endswith(f"@{prod}.h5")]
+        log(f"OPERA {day} {prod}: {len(ks)} ficheros; {ks[:3]}")
+        nod = collections.Counter()
+        tot = collections.defaultdict(float)
+        hourly = [k for k in ks if re.search(r"T\d\d00@", k)]
+        for n, k in enumerate(hourly):
+            r = opera_h5_summary(f"{S3}/openradar-archive/{k}", full=(n == 0))
+            if r is None:
+                continue
+            w, wh, vals = r
+            if n == 0:
+                log("  where:", {a: w[a] for a in ("projdef", "xsize", "ysize", "xscale", "UL_lon", "UL_lat")})
+                log("  what:", wh)
+            for c, v in vals.items():
+                gain, off = float(wh.get("gain", 1)), float(wh.get("offset", 0))
+                if v in (float(wh.get("nodata", -9999000)), -9999000.0):
+                    nod[c] += 1
+                elif v not in (float(wh.get("undetect", -8888000)), -8888000.0):
+                    tot[c] += v * gain + off
+        log(f"  {len(hourly)} horas; horas sin dato por estacion {dict(nod)}; suma cruda {dict((c, round(v, 2)) for c, v in tot.items())}")
+
+
+def euradclim3(out):
+    for i in range(6):
+        time.sleep(60 * i)
+        base = "https://api.dataplatform.knmi.nl/open-data/v1/datasets/RAD_OPERA_24H_RAINFALL_ACCUMULATION_EURADCLIM/versions/3.0"
+        s, h, b = get(f"{base}/files?" + parse.urlencode({"maxKeys": "500"}), {"Authorization": KNMI_ANON}, attempts=1)
+        if s == 200:
+            files = json.loads(b).get("files", [])
+            log(f"EURADCLIM: {len(files)} ficheros; {files[:2]}; {files[-1:]}")
+            f0 = files[len(files) // 2]["filename"] if files else None
+            if f0:
+                s2, _h2, b2 = get(f"{base}/files/{parse.quote(f0)}/url", {"Authorization": KNMI_ANON}, attempts=2)
+                log(f"  url de {f0}: HTTP {s2}; {b2[:200]!r}")
+            return
+        log(f"EURADCLIM intento {i}: HTTP {s}; {h.get('Retry-After')} {b[:200]!r}")
+
+
 def main():
     out = sys.argv[1]
     what = sys.argv[2] if len(sys.argv) > 2 else "todo"
     os.makedirs(out, exist_ok=True)
     for name, fn in (("opera", opera), ("euradclim", euradclim), ("imerg", imerg), ("aemet", aemet),
-                     ("opera2", opera2), ("euradclim2", euradclim2), ("imerg2", imerg2)):
-        if what == name or (what == "todo" and not name.endswith("2")) or (what == "fase0b" and name.endswith("2")):
+                     ("opera2", opera2), ("euradclim2", euradclim2), ("imerg2", imerg2),
+                     ("opera3", opera3), ("euradclim3", euradclim3)):
+        if what == name or (what == "todo" and not name.endswith("2")) or (what == "fase0b" and name.endswith("2")) or (what == "fase0c" and name.endswith("3")):
             log(f"===== {name}")
             try:
                 fn(out)
