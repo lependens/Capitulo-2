@@ -11,3 +11,6 @@
 - [ ] README principal: fila de la hoja de ruta y estado
 - [ ] `docs/IDEAS_Y_MEJORAS.md`: «Lo que sabemos hoy», estado de las líneas y registro de cambios
 - [ ] Tests pasan (`PYTHONPATH=src python3 -m unittest discover -s tests`)
+
+## Siempre
+- [ ] Fila de `ESTADO.md` actualizada (espera a, siguiente acción, fecha), si el PR cambia el estado de algo
