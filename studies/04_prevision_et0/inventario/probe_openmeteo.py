@@ -9,6 +9,8 @@ Productos sondeados:
 - historical_forecast: diaria y horaria (sin horizonte: costura de las primeras horas de cada pasada).
 - single runs (single-runs-api): una pasada concreta de ECMWF IFS (run=AAAA-MM-DDT00:00).
 
+El workflow estudio04-probe guarda el informe en inventario.json (en esta carpeta).
+
 Uso: PYTHONPATH=src python studies/04_prevision_et0/inventario/probe_openmeteo.py salida.json
 """
 import json
