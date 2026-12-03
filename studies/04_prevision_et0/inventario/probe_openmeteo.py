@@ -26,17 +26,19 @@ HIST = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 SINGLE = "https://single-runs-api.open-meteo.com/v1/forecast"
 HVARS = ["et0_fao_evapotranspiration", "temperature_2m", "relative_humidity_2m", "dew_point_2m",
          "wind_speed_10m", "shortwave_radiation", "precipitation"]
-MODELS = ["best_match", "ecmwf_ifs025", "ecmwf_ifs", "icon_seamless", "meteofrance_seamless", "gfs_seamless"]
-WINDOWS = [("2022-07-01", "2022-07-07"), ("2023-07-01", "2023-07-07"), ("2024-01-10", "2024-01-16"),
-           ("2024-07-01", "2024-07-07"), ("2025-01-10", "2025-01-16"), ("2025-07-01", "2025-07-07")]
+MODELS = ["best_match", "ecmwf_ifs025", "ecmwf_ifs", "icon_seamless", "meteofrance_seamless"]
+WINDOWS = [("2023-07-01", "2023-07-03"), ("2024-01-10", "2024-01-12"), ("2024-07-01", "2024-07-03"),
+           ("2025-07-01", "2025-07-03")]
 
 
 def get(url, params):
     full = url + "?" + urllib.parse.urlencode(params, safe=",")
     try:
-        body = client.fetch(full, retries=2, backoff=3)
+        body = client.fetch(full, retries=1, backoff=3, timeout=40)
+        print("ok ", url.split("//")[1][:12], params.get("models"), params.get("start_date") or params.get("run"), flush=True)
         return json.loads(body), None
     except Exception as e:  # la sonda registra el error y sigue
+        print("ERR", url.split("//")[1][:12], params.get("models"), str(e)[:150], flush=True)
         return None, str(e)[:300]
 
 
@@ -52,6 +54,9 @@ def base(st, start, end):
 
 
 def main(out):
+    def dump():
+        Path(out).write_text(json.dumps(rep, indent=1), encoding="utf-8")
+
     stations = load_stations()
     rep = {"previous_runs_hourly": [], "previous_runs_daily": [], "historical_forecast": [], "single_runs": [],
            "points": {}}
@@ -70,13 +75,14 @@ def main(out):
             time.sleep(0.5)
     for st in stations:
         for model in ("best_match", "ecmwf_ifs025"):
-            p = base(st, "2025-07-01", "2025-07-07") | {"hourly": ",".join(hv), "models": model}
+            p = base(st, "2025-07-01", "2025-07-03") | {"hourly": ",".join(hv), "models": model}
             d, err = get(PREV, p)
             rep["points"].setdefault(st.code, {})[model] = (
                 {"error": err} if not d else
                 {"lat": d.get("latitude"), "lon": d.get("longitude"), "elevation": d.get("elevation"),
                  "frac_min": min(frac(d["hourly"].get(k)) for k in hv)})
             time.sleep(0.5)
+    dump()
     # 2) previous runs diaria con sufijo (puede no existir)
     dv = ["et0_fao_evapotranspiration_previous_day1", "temperature_2m_max_previous_day1",
           "shortwave_radiation_sum_previous_day1"]
@@ -84,6 +90,7 @@ def main(out):
         d, err = get(PREV, base(stations[0], "2025-07-01", "2025-07-07") | {"daily": ",".join(dv), "models": model})
         rep["previous_runs_daily"].append({"model": model, "error": err,
                                            "frac": {k: frac(d.get("daily", {}).get(k)) for k in dv} if d else None})
+    dump()
     # 3) historical_forecast: desde cuando hay datos por modelo
     for model in MODELS:
         for a, b in WINDOWS:
@@ -95,6 +102,7 @@ def main(out):
                                                         | {k: frac(v) for k, v in d.get("hourly", {}).items() if k != "time"})
                                                if d else None})
             time.sleep(0.5)
+    dump()
     # 4) single runs: ECMWF IFS, una pasada 00z en 2024 y 2025
     for model in ("ecmwf_ifs025", "ecmwf_ifs"):
         for run in ("2024-02-15T00:00", "2024-04-15T00:00", "2025-07-01T00:00"):
@@ -107,7 +115,7 @@ def main(out):
                                        "frac": ({k: frac(v) for k, v in d.get("daily", {}).items() if k != "time"}
                                                 if d else None)})
             time.sleep(0.5)
-    Path(out).write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    dump()
     print(json.dumps({k: len(v) for k, v in rep.items()}))
 
 

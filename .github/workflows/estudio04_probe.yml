@@ -21,6 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Sonda
+        timeout-minutes: 22
         env:
           PYTHONPATH: src
         run: python -u studies/04_prevision_et0/inventario/probe_openmeteo.py inventario.json

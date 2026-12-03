@@ -11,7 +11,7 @@ on:
       product:
         description: "Producto de Open-Meteo"
         type: choice
-        options: [archive, archive_lluvia, archive_era5s, historical_forecast]
+        options: [archive, archive_lluvia, archive_era5s, historical_forecast, previous_runs, previous_runs_ifs025]
         default: archive
       start:
         description: "Fecha inicial (YYYY-MM-DD)"
