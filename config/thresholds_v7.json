@@ -1,0 +1,86 @@
+{
+  "_comment": "Criterios del estudio 07 (validacion externa: modelo entrenado en Andalucia y Extremadura aplicado SIN reentrenar en Castilla-La Mancha, Murcia y Galicia). Se congelan al fusionar el PR que los crea (2026-12-02), ANTES de que exista en el repo o se haya calculado ninguna PM de esas tres regiones y ANTES de conocer ningun resultado del 06. Aprobado por Josep el 2026-12-02 (Galicia descriptiva; margen semanal del 5 % con revision bibliografica). Descargar Open-Meteo, ERA5 o SARAH-3 para las coordenadas antes de calcular la PM no rompe el prerregistro. Los ficheros crudos de SIAR ya traen la columna EtPMon (ET0 calculada por SIAR): el ciego es de procedimiento; nadie la mira ni la resume hasta que la lista de estaciones este publicada.",
+  "version": "7",
+  "status": "CONGELADO",
+  "depends_on": {
+    "06": "Usa la lista de estaciones incluidas del 06, sus hiperparametros de HGB (seleccion.json, D2), su procedimiento de referencia (referencia.py, adenda 1) y su tabla de decision. El calculo del 07 empieza cuando el 06 este cerrado. Nada de lo que salga del 06 cambia este JSON: los brazos que dependen del 06 estan fijados abajo como condicionales."
+  },
+  "question": "Un modelo entrenado con las estaciones SIAR de Andalucia y Extremadura, sirve sin reentrenar en regiones que nunca ha visto? Hace falta entrenar con estaciones de cada region para extender el servicio a toda Espana? Es correcto el error que anunciariamos?",
+  "reference": "PM_FAO56_V1 con el mismo procedimiento que el 06 (studies/06_andalucia_extremadura/referencia.py: build_reference_from_raw.py + siar_science de Capitulo-1, QA automatico estructural de la adenda 1, metadatos del catalogo SIAR, viento a 2 m). Control previo obligatorio: el mismo camino reproduce reference_2020_2025.csv de Baleares (diferencia maxima <= 0,005 mm/dia).",
+  "stations": {
+    "catalog": "Info/ESTACIONES guardado por el 06 (studies/06_andalucia_extremadura/data/catalogo_siar_estaciones.json.gz, SHA256 031467e7...115d)",
+    "regions": {
+      "CLM": {"prefixes": ["AB", "CR", "CU", "GU", "TO"], "role": "confirmatoria", "prefilter_n": 41},
+      "MU": {"prefixes": ["MU"], "role": "confirmatoria; resultados tambien por red (Region de Murcia / Ministerio)", "prefilter_n": 38},
+      "GAL": {"prefixes": ["C (seguido de digitos)", "LU", "OR", "PO"], "role": "DESCRIPTIVA: solo hay 4 estaciones SIAR (C01, C02, LU01, LU02; 331-412 m; alta en 2005). No entra en ninguna hipotesis", "prefilter_n": 4}
+    },
+    "prefilter_download": "el del 06 (adenda 1): alta <= 2012-03-07 y sin baja o baja >= 2022-10-27. Prefijo C solo si le siguen digitos (CA, CC, CR, CS, CU son otras provincias)",
+    "inclusion": "CLM y MU: la regla del 06 (al menos 8 anios con >= 300 dias de PM valida en 2004-2019 y al menos 3 con >= 300 dias en 2020-2025; QA distinto de FAIL). GAL: al menos 3 anios con >= 300 dias en 2020-2025 y QA distinto de FAIL. La lista se publica con su SHA256 ANTES de calcular ninguna metrica",
+    "minimum": "Si CLM o MU quedan con menos de 10 estaciones incluidas, esa region pasa a descriptiva y se dice en el informe"
+  },
+  "periods": {"training": ["2004-01-01", "2019-12-31"], "test": ["2020-01-01", "2025-12-31"], "confirmation_2026": ["2026-01-01", "2026-10-31"]},
+  "cohort": "Por region: PM valida, entradas S0 de Open-Meteo finitas, pool de red no vacio y todas las predicciones de los metodos principales presentes; todos los metodos sobre las mismas filas. Semanas: lunes a domingo con los 7 dias en la cohorte",
+  "sources": {
+    "OM": "Open-Meteo archive, mismas variables y normalizacion que el 06 (uso de investigacion, no comercial)",
+    "E5": "ERA5 horario del CDS (CC-BY) agregado al dia con las herramientas del 03.4.2 sin cambios, como el brazo I1 del 06",
+    "SARAH3": "radiacion en superficie CM SAF SARAH-3 (EUMETSAT), solo Galicia y solo informativo; si la descarga no es viable se dice y se omite"
+  },
+  "metrics": {
+    "primary": {
+      "error_semanal": "RMSE de la suma de ET0 de 7 dias (semanas lunes-domingo completas) en TEST 2020-2025, en mm/semana y relativo (RMSE / media de la suma semanal de PM de la cohorte de la region, %)",
+      "sesgo_por_estacion": "media de (prediccion - PM) por estacion en TEST, en mm/dia; se informan mediana de |sesgo|, p10, p90 y el porcentaje de estaciones con |sesgo| > 0,2 mm/dia (1,4 mm/semana)"
+    },
+    "secondary": "RMSE diario (mm/dia), MAE y sesgo global; por estacion, mes, altitud y red (Murcia)"
+  },
+  "equivalence_margin": {
+    "value": "5 % de la ET0 semanal media de la cohorte de la region en TEST (se calcula una vez sobre la cohorte, se informa en mm y queda fijo en el bootstrap)",
+    "justification": [
+      "La propia referencia tiene incertidumbre: el ruido de los sensores de una estacion agroclimatica hace variar la ET0 diaria menos de un 5 %, que los autores consideran aceptable, y en torno al +-1 % a escala anual (Moratiel, Martinez-Cob y Latorre, 2013, NHESS 13:1401). Pedir equivalencia mas fina que el 5 % semanal es pedir mas de lo que garantiza la estacion en un dia",
+      "El error de la aplicacion del riego supera al de la ET estimada (Jensen y Wright, Trans. ASAE); los servicios de asesoramiento asumen eficiencias del 80 % en aspersion y del 90 % en riego localizado (IFAPA, Sistema de Asesoramiento al Regante)",
+      "La incertidumbre del Kc es del 10-20 % (docs/IDEAS_Y_MEJORAS.md, punto 8; estudio 05)",
+      "En Baleares el 5 % de la ET0 semanal media (20,2 mm) es ~1,0 mm/semana, unas 0,14 mm/dia: casi el triple del umbral diario de 0,05 que se usaba y que no cambia el riego (05)"
+    ],
+    "note": "El umbral diario de 0,05 mm/dia y el TOST +-0,05 se siguen informando como secundarios para comparar con los estudios anteriores"
+  },
+  "model": {
+    "HGB": "HistGradientBoosting con los hiperparametros elegidos por el 06 (seleccion.json), sin volver a elegirlos. Sin ANN (regla de coste)",
+    "negatives": "recorte a 0 con recuento",
+    "domain_control": "se marca cada fila con algun input fuera del rango (p1-p99) de entrenamiento de Andalucia y Extremadura; se informa el porcentaje por region y el error dentro y fuera de dominio"
+  },
+  "methods": {
+    "OM_crudo": "ET0 de Open-Meteo sin corregir",
+    "HGB_S0_T": "PRINCIPAL. HGB con S0 (identico al 03.2 y al 06) entrenado con TODAS las estaciones incluidas del 06 en 2004-2019; se aplica sin reentrenar a cada estacion de CLM, MU y GAL",
+    "HGB_S0_L": "TECHO LOCAL. HGB S0 entrenado solo con las estaciones de la propia region en 2004-2019, dejando fuera la evaluada (LOSO dentro de la region); mismos hiperparametros",
+    "HGB_S0_TL": "AMPLIADO. HGB S0 entrenado con las del 06 + las de la propia region salvo la evaluada; mismos hiperparametros",
+    "IDW": "PM de la red del dia con potencia 2; pool = todas las estaciones incluidas del 06 y del 07 salvo la evaluada (lo que tendria el servicio)",
+    "PM_vecina": "PM del dia de la estacion mas cercana del mismo pool",
+    "media_T": "0,5 x HGB_S0_T + 0,5 x IDW",
+    "OM_AHC_T": "informativo: AHC mensual medio de las estaciones del 06, aplicado sin reentrenar",
+    "OM_AHC_vecina": "informativo: AHC mensual de la estacion mas cercana del pool",
+    "HGB_S0_E5_T": "informativo: la version de ERA5 del 06 (I1) entrenada con las del 06 y aplicada sin reentrenar; media_E5_T = 0,5 HGB_S0_E5_T + 0,5 IDW",
+    "condicionales_del_06": "Se calculan siempre; pasan a ser el metodo del servicio solo si la tabla de decision del 06 los adopta: media_wd_T (cortes d0 y dmax del 06) si H6.3 se cumple; HGB_TERRENO_T (descriptores con el mismo terreno.py y el mismo DEM) si H6.4 se cumple. Si el 06 adopta alguno, la hipotesis H7.1 se repite con el como informativo; las hipotesis confirmatorias siguen siendo las de HGB_S0_T"
+  },
+  "statistics": {
+    "paired_ci": "por region, bootstrap de bloques estacion-anio, 2000 replicas, semilla 20261126; diferencias pareadas sobre las mismas semanas",
+    "ic": "IC 95 % para superioridad; IC 90 % para TOST",
+    "multiplicity": "dos regiones confirmatorias (CLM, MU); cada hipotesis se evalua por region y se informa por separado, sin agregar"
+  },
+  "hypotheses": {
+    "H7_0_corrige": "Por region: RMSE semanal de HGB_S0_T - OM_crudo < 0 con IC95 < 0 (control basico: el modelo transferido corrige la rejilla)",
+    "H7_1_transfiere": "Por region: HGB_S0_T frente a HGB_S0_L en RMSE semanal, TOST con el margen del 5 % (equivalentes) o HGB_S0_T mejor (IC95 < 0)",
+    "H7_2_red": "Por region: media_T - IDW < 0 y media_T - HGB_S0_T < 0 en RMSE semanal, ambos con IC95 < 0 (la media se replica fuera de la zona de entrenamiento)",
+    "H7_3_error_anunciado": "Por region, el error que anunciariamos con el 06 vale: (a) RMSE semanal relativo de HGB_S0_T <= 1,25 x el RMSE semanal relativo de HGB_S0 en el LOSO r = 0 del 06 (error semanal del I4) y (b) el porcentaje de estaciones con |sesgo| > 0,2 mm/dia no supera al del 06 en mas de 15 puntos",
+    "prediccion_registrada": "Antes de calcular, el chat de ejecucion escribe en el README, en un commit propio, la prediccion numerica del RMSE semanal relativo de HGB_S0_T por region (= el del 06 en r = 0, sin ajustar); despues se compara con lo observado",
+    "informativo": "HGB_S0_TL frente a HGB_S0_T (cuanto aporta anadir la region); AHC; ERA5; Murcia por red; Galicia completa (todos los metodos, por estacion, sin IC); SARAH-3 en Galicia (RMSE de la radiacion diaria de Open-Meteo y de SARAH-3 frente al piranometro SIAR); control de dominio; confirmacion 2026 con los modelos de 2004-2019 sin reentrenar; transferencia a Baleares (L24): HGB_S0_T aplicado a las 9 estaciones de Baleares frente al HGB-S0 LOSO del 03.2 en la cohorte de 19.251 filas (la PM de Baleares ya es conocida: se declara)"
+  },
+  "interpretation_rule": "Tabla de decision del servicio, fijada antes: (1) H7_1 se cumple en una region -> esa region se sirve con el modelo peninsular sin estaciones locales de entrenamiento; si en CLM y MU se cumple, la regla por defecto para una region nueva es 'modelo peninsular + validacion descriptiva con sus estaciones'. Si HGB_S0_L gana por encima del margen, el servicio necesita entrenar con estaciones de cada region antes de cubrirla, y HGB_S0_TL (informativo) dice si basta con anadirlas al conjunto. (2) H7_2 se cumple -> la media se ofrece cerca de la red tambien fuera de la zona de entrenamiento; si no, solo HGB_S0_T. (3) H7_3 se cumple -> el servicio puede publicar el error del 06 como error esperado en regiones nuevas; si no, solo publica el error medido en cada region. (4) H7_0 no se cumple en una region -> esa region no se sirve. (5) Galicia: si el RMSE semanal relativo de HGB_S0_T supera el doble del de HGB_S0 en el 06, el servicio no cubre el clima atlantico sin validacion propia (descriptivo, sin IC). (6) Si el 06 concluye que el modelo no gana a la red ni lejos (H6.2 falla), el 07 se ejecuta igual: la pregunta de transferencia sigue siendo necesaria para cualquier region sin red.",
+  "storage": "Como el 06: crudos de Open-Meteo, ERA5 y SARAH-3 fuera de git (release datos-07) con manifiesto y SHA256; la PM de estas regiones fuera del repo hasta publicar la lista; en el repo solo tablas procesadas y resultados",
+  "caveats": [
+    "Referencia calculada, como en todos los estudios.",
+    "Estaciones SIAR en parcelas de regadio.",
+    "Galicia solo tiene 4 estaciones SIAR: descriptiva.",
+    "Murcia mezcla dos redes con mantenimiento distinto.",
+    "Hiperparametros heredados del 06, sin volver a elegirlos.",
+    "El margen del 5 % es una eleccion justificada, no un estandar: no hay una cifra unica aceptada en la bibliografia."
+  ]
+}

@@ -1,0 +1,89 @@
+# Estudio 07: validación externa en Castilla-La Mancha, Murcia y Galicia
+
+Estado: **PLAN, criterios congelados** en [`config/thresholds_v7.json`](../../config/thresholds_v7.json) al fusionar el PR que los crea (2026-12-02). Se congeló **antes de calcular ninguna PM de estas tres regiones y antes de conocer ningún resultado del 06**. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+
+## Por qué
+
+El 06 mide el modelo dentro de Andalucía y Extremadura, dejando fuera una estación cada vez. Pero el servicio tendrá que dar la ET0 en regiones donde el modelo **no ha visto ninguna estación**. La pregunta que decide si se puede extender a toda España es:
+
+1. **¿Sirve el modelo peninsular sin reentrenar en otra región?** ¿O hay que entrenar con estaciones de cada región (techo local)?
+2. **¿Se mantiene la media modelo + red** fuera de la zona de entrenamiento?
+3. **¿Es correcto el error que anunciaríamos?** El producto promete un error conocido: hay que comprobar que el error medido en el 06 predice el de una región nueva.
+
+## Diseño (detalle en el JSON)
+
+- **Entrenamiento:** las estaciones incluidas del 06, 2004–2019, con los hiperparámetros que eligió el 06. No se vuelve a elegir nada.
+- **Regiones de prueba:**
+
+| Región | Estaciones (prefiltro de fechas del 06) | Papel |
+|---|---|---|
+| Castilla-La Mancha (AB, CR, CU, GU, TO) | 41, de 365 a 1.109 m (dentro del rango de altitud del 06, 1–1.201 m) | confirmatoria |
+| Murcia (MU) | 38: 24 de la red regional y 14 del Ministerio | confirmatoria, también por red |
+| Galicia (C0, LU) | 4: C01, C02, LU01, LU02 (331–412 m, desde 2005) | **descriptiva** |
+
+- **Métricas principales:** error de la **ET0 semanal** (suma lunes–domingo, en mm y %) y **sesgo por estación**. El RMSE diario pasa a secundario (lo pedía el traspaso: 0,05 mm/día no cambia el riego).
+- **Margen de equivalencia: 5 % de la ET0 semanal media** de cada región (en Baleares sería ~1 mm/semana). No hay un estándar único en la bibliografía. Se justifica con tres argumentos:
+  - el ruido de sensores de la propia estación mueve la ET0 diaria menos de un 5 % (Moratiel et al., 2013, NHESS);
+  - el error de aplicación del riego supera al de la ET (Jensen y Wright), y los servicios de asesoramiento asumen eficiencias del 80–90 % (IFAPA);
+  - el Kc tiene una incertidumbre del 10–20 %.
+
+### Métodos
+
+| Método | Qué es |
+|---|---|
+| OM crudo | la rejilla sin corregir |
+| **HGB-S0-T** | **principal**: entrenado en Andalucía y Extremadura, aplicado sin reentrenar |
+| HGB-S0-L | techo local: entrenado con las demás estaciones de la misma región |
+| HGB-S0-TL | ampliado: Andalucía y Extremadura + la región (informativo) |
+| IDW, PM vecina | la red (todas las estaciones incluidas salvo la evaluada) |
+| media-T | 0,5 × HGB-S0-T + 0,5 × IDW |
+| AHC transferido y AHC vecina | informativos (¿basta un coeficiente mensual?) |
+| ERA5 | informativo (vía con licencia) |
+| media_wd, terreno | condicionales: entran solo si el 06 los adopta |
+
+### Hipótesis (por región; CLM y MU)
+
+| | Pregunta | Se cumple si |
+|---|---|---|
+| H7.0 | ¿Corrige la rejilla? | HGB-S0-T < OM crudo (IC 95 % < 0) |
+| H7.1 | ¿Transfiere sin reentrenar? | HGB-S0-T equivalente al techo local (TOST, margen del 5 %) o mejor |
+| H7.2 | ¿Se replica la media? | media-T gana a la IDW y a HGB-S0-T |
+| H7.3 | ¿Vale el error anunciado? | error semanal ≤ 1,25 × el del 06, y estaciones con sesgo > 0,2 mm/día como mucho 15 puntos más que en el 06 |
+
+**Predicción registrada:** antes de calcular, el chat de ejecución escribe aquí la predicción numérica del error semanal de HGB-S0-T en cada región: el del 06, sin ajustar. Después se compara con lo observado.
+
+### Informativos
+
+- Galicia completa, por estación y sin IC.
+- SARAH-3 en Galicia: ¿mejora la radiación de satélite a la de Open-Meteo en el clima nublado?
+- Murcia por red.
+- Control de dominio (inputs fuera del rango de entrenamiento).
+- Confirmación 2026.
+- **Transferencia a Baleares (L24):** el modelo peninsular aplicado a las 9 de Baleares frente al HGB-S0 del 03.2. La PM de Baleares ya es conocida: se declara.
+
+### Regla de interpretación (tabla de decisión del servicio)
+
+1. **H7.1 sí:** la región se sirve con el modelo peninsular. Si se cumple en CLM y MU, la regla para una región nueva es: modelo peninsular + validación descriptiva con sus estaciones. **H7.1 no:** hay que entrenar con estaciones de cada región; HGB-S0-TL dice si basta con añadirlas.
+2. **H7.2 sí:** la media también cerca de la red en regiones nuevas; si no, solo HGB-S0-T.
+3. **H7.3 sí:** se puede publicar el error del 06 como error esperado; si no, solo el medido en cada región.
+4. **H7.0 no:** esa región no se sirve.
+5. **Galicia:** si su error semanal supera el doble del del 06, el servicio no cubre el clima atlántico sin validación propia.
+
+## Ejecución prevista
+
+| Paso | Qué | Cuándo |
+|---|---|---|
+| 0 | Catálogo de las tres regiones (del catálogo guardado por el 06) y descargas de **ERA5** (cuota del CDS, independiente) y **SARAH-3** (Galicia) | ya |
+| 0b | Descarga de **Open-Meteo** para las ~83 estaciones | cuando acabe la del 06 (hacia el 10 de diciembre), para no restarle cuota |
+| 1 | Referencia PM con el procedimiento del 06 y control de Baleares; lista de incluidas publicada con SHA256 | cuando Josep tenga los crudos SIAR de las tres regiones **y** el 06 esté cerrado |
+| 2 | Predicción registrada (commit propio) | antes del cálculo |
+| 3 | Cálculo: un ajuste de HGB-S0-T y LOSO dentro de cada región | local o Kaggle (es pequeño: ~80 estaciones) |
+| 4 | Informe y cierre según `docs/COMO_ACTUALIZAR.md` | — |
+
+## Riesgos
+
+- **El ciego es de procedimiento.** Los crudos de SIAR traen la ET0 de SIAR (`EtPMon`); nadie la mira hasta publicar la lista.
+- **Depende del 06:** si el 06 se retrasa, el 07 espera; si el 06 cambia de método del servicio, entra como condicional, sin tocar este plan.
+- **Galicia:** con 4 estaciones solo es descriptiva. Usar otra red (MeteoGalicia) sería otro estudio, con otra referencia y otra licencia sin verificar.
+- **Murcia:** dos redes con mantenimiento distinto; por eso se informa por red.
+- **Solape con una posible comparación en la cuenca del Júcar (L27):** incluye estaciones de Albacete y Cuenca. Para no romper el ciego del 07, esa comparación va **después** del 07.
