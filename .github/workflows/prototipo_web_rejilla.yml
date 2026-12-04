@@ -1,0 +1,41 @@
+name: prototipo-web-rejilla
+
+# Prototipo web, fase 1: rejilla de puntos de tierra de Baleares (0,05 grados) con la altitud del Copernicus DEM
+# GLO-30 y la estacion SIAR mas cercana. Se calcula una vez (o si cambia rejilla.py) y se guarda en la rama.
+
+on:
+  push:
+    branches: [prototipo-web-fase1]
+    paths: [.github/workflows/prototipo_web_rejilla.yml, prototipo_web/rejilla.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  rejilla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calcular
+        run: |
+          pip install --quiet numpy rasterio
+          python prototipo_web/rejilla.py calcular
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototipo_web/datos/rejilla.csv prototipo_web/datos/rejilla.manifest.json
+          git commit -m "data: rejilla del prototipo web (Copernicus DEM GLO-30)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done
