@@ -54,3 +54,4 @@ footer li { margin-bottom: 0.2rem; }
 .priv { margin: 0.3rem 0; }
 .est { color: var(--azul); font-size: 14px; line-height: 14px; text-align: center; text-shadow: 0 0 2px #fff; }
 a { color: var(--azul); }
+[hidden] { display: none !important; }
