@@ -33,6 +33,7 @@ Origen de los modelos y la referencia: [Capitulo-1](https://github.com/lependens
 | `config/thresholds_v5_2.json`, `studies/05_2_lluvia_sin_estacion/` | Estudio 05.2 (plan): la lluvia de una finca sin pluviometro en Baleares (AEMET, radar, satelite) |
 | `config/thresholds_v6.json`, `studies/06_andalucia_extremadura/` | Estudio 06 (plan): Andalucia y Extremadura |
 | `config/thresholds_v7.json`, `studies/07_validacion_externa/` | Estudio 07 (plan, criterios congelados): validacion externa en Castilla-La Mancha, Murcia y Galicia |
+| `prototipo_web/` | Prototipo web Baleares (plan): «cuánto regar esta semana», gratis y sin anuncios |
 | `config/thresholds_v4.json` | Criterios de la fase B del estudio 04 (PROPUESTA; se congelan antes de evaluar con las capturas) |
 | `config/thresholds_v5.json` | Criterios del estudio 05 (congelados en el PR #35, con la tabla de cultivos y suelos de FAO-56) |
 | `studies/05_balance_hidrico/` | Estudio 05 (ejecutado): cuánto cambia el riego según la fuente de ET0 (balance FAO-56, 6 cultivos, 2 suelos) |
