@@ -59,11 +59,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--time", type=int, choices=[0, 12], default=None, help="hora de la emision (0 o 12); por defecto la ultima")
     ap.add_argument("--stations", nargs="*", default=None)
+    ap.add_argument("--resol", choices=["0p25", "0p1"], default="0p25",
+                    help="rejilla: 0p25 (serie historica) o 0p1 (desde el 20-10-2026, misma prevision de ~9 km, L26)")
     a = ap.parse_args(argv)
 
     from ecmwf.opendata import Client
 
-    client = Client(source=SOURCE)
+    product = PRODUCT if a.resol == "0p25" else f"{PRODUCT}_0p1"
+    grid = "0.25deg" if a.resol == "0p25" else "0.1deg"
+    client = Client(source=SOURCE, resol=a.resol)
     req = dict(type="fc", stream="oper", step=STEPS, param=PARAMS)
     if a.time is not None:
         req["time"] = a.time
@@ -71,7 +75,7 @@ def main(argv=None):
     tag = f"{latest:%Y-%m-%d}_{latest:%H}z"
     stations = load_stations(codes=a.stations)
 
-    if all(store.already_fetched(PRODUCT, s.code, tag) for s in stations):
+    if all(store.already_fetched(product, s.code, tag) for s in stations):
         print(f"= {tag}: ya capturada")
         return 0
 
@@ -80,17 +84,17 @@ def main(argv=None):
         client.retrieve(date=latest.strftime("%Y-%m-%d"), time=latest.hour, target=str(target), **req)
         fields = _collect(target, stations)
 
-    url = f"ecmwf-opendata source={SOURCE} stream=oper type=fc run={tag} params={','.join(PARAMS)}"
+    url = f"ecmwf-opendata source={SOURCE} resol={a.resol} stream=oper type=fc run={tag} params={','.join(PARAMS)}"
     fails = 0
     for code, payload in fields.items():
-        payload.update({"run": tag, "license": LICENSE_NOTE, "grid": "0.25deg", "params": PARAMS})
+        payload.update({"run": tag, "license": LICENSE_NOTE, "grid": grid, "params": PARAMS})
         if not payload["fields"]:
             print(f"! {code} {tag}: sin campos", file=sys.stderr)
             fails += 1
             continue
         body = json.dumps(payload, sort_keys=True).encode("utf-8")
-        store.save_raw(PRODUCT, code, tag, url, body)
-        print(f"+ {PRODUCT} {code} {tag}: {len(body)} bytes")
+        store.save_raw(product, code, tag, url, body)
+        print(f"+ {product} {code} {tag}: {len(body)} bytes")
     return 1 if fails else 0
 
 
