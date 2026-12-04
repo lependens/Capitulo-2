@@ -1,0 +1,365 @@
+"""Prototipo web, fase 1: descarga y calculo semanal («cuanto regar esta semana»).
+
+Producto, no estudio: aplica el modelo de servicio (prototipo_web/modelo/, HGB-S0 del 03.2) a la Open-Meteo de la
+rejilla y escribe ficheros pequenos para la pagina. No recalcula errores: los publicados estan en la ficha del modelo.
+
+    python prototipo_web/semanal.py descargar [--fecha AAAA-MM-DD]   # Open-Meteo forecast, crudo + manifiesto
+    python prototipo_web/semanal.py calcular  [--fecha AAAA-MM-DD]   # site/data/semana_<fecha>.json + ultimo.json
+
+Semanas: con la fecha F de la ejecucion (dia local de Europe/Madrid; el lunes en el workflow), «semana pasada» son
+F-7 .. F-1 y «semana proxima» F .. F+6. Un lunes coinciden con las semanas ISO (lunes-domingo).
+
+Descarga: api.open-meteo.com/v1/forecast con past_days=7 y forecast_days=7, las variables diarias y horarias de S0
+(las mismas que el producto archive con el que se entreno, client.DAILY_VARS y client.HOURLY_VARS) mas
+precipitation_sum, timezone Europe/Madrid, viento en m/s y elevation = altitud del DEM del punto (como el 03.2 pasaba
+la altitud de la estacion). Por lotes de LOTE coordenadas. Las respuestas se guardan tal cual en
+prototipo_web/datos/semanas/ con el manifiesto de src/openmeteo_et0/store.py (igual que las capturas).
+
+Calculo por punto y dia: entradas S0 (normalize.parse_response y run.features del 03.2), HGB-S0, recorte a 0.
+- ET0 corregida de la semana pasada y de la proxima (la proxima es prevision: EXPERIMENTAL hasta que el 04 la valide).
+- ET0 de Open-Meteo cruda (para el aviso de +19 %).
+- Lluvia de la semana pasada (precipitation_sum de Open-Meteo, con el aviso del 05.1).
+- Referencia de la semana proxima: para cada dia, 0,5 x (media diaria de la ET0 corregida de la semana pasada)
+  + 0,5 x (climatologia: media de la PM_FAO56_V1 de la estacion SIAR mas cercana en esa semana ISO, 2004-2019).
+- Kc de cada cultivo y dia segun el calendario de config/thresholds_v5.json (balance.kc_series del 05).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import importlib.util
+import json
+import sys
+import time
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "src"))
+from openmeteo_et0 import client, normalize, store  # noqa: E402
+
+REJILLA = HERE / "datos" / "rejilla.csv"
+RAW_DIR = HERE / "datos" / "semanas"
+SITE_DATA = HERE / "site" / "data"
+MODEL_DIR = HERE / "modelo"
+PRODUCT = "forecast_rejilla"
+URL = client.PRODUCTS["forecast"]["url"]
+DAILY = client.DAILY_VARS + ["precipitation_sum"]
+HOURLY = client.HOURLY_VARS
+PAST_DAYS, FORECAST_DAYS = 7, 7
+LOTE = 50
+MAX_PESO = 1000          # tope de llamadas ponderadas por ejecucion (la rejilla pesa ~200; el 06 comparte la cuota)
+PAUSA_S = 3.0
+TZ = "Europe/Madrid"
+ARCHIVE_EJEMPLO = ROOT / "data" / "raw"   # una respuesta de archive del repo para comparar variables y unidades
+
+
+def _load(key, path):
+    if key in sys.modules:
+        return sys.modules[key]
+    spec = importlib.util.spec_from_file_location(key, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[key] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def balance05():
+    return _load("estudio05_balance", ROOT / "studies/05_balance_hidrico/balance.py")
+
+
+# ---------------------------------------------------------------- fechas y rejilla (sin dependencias)
+
+def hoy_local():
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo(TZ)).date()
+
+
+def ventanas(f: date):
+    """(dias de la semana pasada, dias de la proxima) para la fecha de ejecucion f."""
+    return [f - timedelta(days=7 - i) for i in range(7)], [f + timedelta(days=i) for i in range(7)]
+
+
+def leer_rejilla(path=REJILLA):
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def lotes(puntos, n=LOTE):
+    return [puntos[i:i + n] for i in range(0, len(puntos), n)]
+
+
+def params_lote(lote):
+    return {"latitude": ",".join(f"{float(p['lat']):.4f}" for p in lote),
+            "longitude": ",".join(f"{float(p['lon']):.4f}" for p in lote),
+            "elevation": ",".join(f"{float(p['altitud_m']):g}" for p in lote),
+            "timezone": TZ, "wind_speed_unit": "ms", "daily": ",".join(DAILY), "hourly": ",".join(HOURLY),
+            "past_days": str(PAST_DAYS), "forecast_days": str(FORECAST_DAYS)}
+
+
+def peso_lote(params):
+    """Peso en la cuota de Open-Meteo: el de una localizacion (client.call_weight) por el numero de localizaciones."""
+    n = len(params["latitude"].split(","))
+    uno = dict(params, latitude="0", longitude="0")
+    return n * client.call_weight(uno)
+
+
+def respuestas_por_punto(body: bytes, n: int):
+    """Open-Meteo devuelve una lista con varias coordenadas y un objeto con una sola."""
+    data = json.loads(body)
+    items = data if isinstance(data, list) else [data]
+    if len(items) != n:
+        raise ValueError(f"se esperaban {n} localizaciones y llegan {len(items)}")
+    return items
+
+
+def comprobar_variables(item_forecast: dict, item_archive: dict):
+    """Compara nombres y unidades de las variables de S0 entre forecast y archive. Devuelve lista de diferencias."""
+    dif = []
+    for bloque, vars_ in (("daily", client.DAILY_VARS), ("hourly", client.HOURLY_VARS)):
+        uf, ua = item_forecast.get(f"{bloque}_units", {}), item_archive.get(f"{bloque}_units", {})
+        for v in vars_:
+            if v not in uf:
+                dif.append(f"{bloque}.{v}: falta en forecast")
+            elif v not in ua:
+                dif.append(f"{bloque}.{v}: falta en archive")
+            elif uf[v] != ua[v]:
+                dif.append(f"{bloque}.{v}: unidad {uf[v]} (forecast) frente a {ua[v]} (archive)")
+    return dif
+
+
+def archive_de_ejemplo(raw_dir=ARCHIVE_EJEMPLO):
+    for r in store.read_manifest(raw_dir):
+        if r["product"] == "archive":
+            return json.loads(store.load_raw(r["file"], raw_dir)), r["file"]
+    return None, None
+
+
+# ---------------------------------------------------------------- climatologia y agregados (sin dependencias)
+
+def climatologia_iso(path=ROOT / "data/reference/reference_2004_2019.csv", desde="2004-01-01", hasta="2019-12-31"):
+    """{estacion: {semana ISO: media diaria de ET0_PM_FAO56_V1}} con la regla de objetivo valido del 03.2 (PM finita
+    y >= 0). La semana 53 se completa con la 52 si una estacion no la tiene."""
+    acc = {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if not (desde <= r["date"] <= hasta):
+                continue
+            try:
+                v = float(r["ET0_PM_FAO56_V1"])
+            except ValueError:
+                continue
+            if not (v >= 0) or v != v or v == float("inf"):
+                continue
+            w = date.fromisoformat(r["date"]).isocalendar()[1]
+            a = acc.setdefault(r["station_code"], {}).setdefault(w, [0.0, 0])
+            a[0] += v
+            a[1] += 1
+    out = {}
+    for s, ws in acc.items():
+        out[s] = {w: round(t / n, 4) for w, (t, n) in ws.items() if n}
+        if 53 not in out[s] and 52 in out[s]:
+            out[s][53] = out[s][52]
+    return out
+
+
+def referencia(et0_pasada, clim_dias):
+    """Por dia de la semana proxima: 0,5 x media diaria de la semana pasada + 0,5 x climatologia de ese dia."""
+    if any(v is None for v in et0_pasada):
+        return [None] * len(clim_dias)
+    m = sum(et0_pasada) / len(et0_pasada)
+    return [round(0.5 * m + 0.5 * c, 3) for c in clim_dias]
+
+
+def suma(vals):
+    return None if any(v is None for v in vals) else round(sum(vals), 2)
+
+
+def cultivos_json():
+    """Tabla de cultivos y suelos de thresholds_v5.json (Kc FAO-56) tal cual la usa el 05."""
+    _, crops, soils = balance05().load_config()
+    keep = ("tipo", "Kc_ini", "Kc_mid", "Kc_end", "fases_dias", "inicio", "Kc_fuera_temporada", "Zr_m", "p")
+    return ({k: {c: v.get(c) for c in keep} for k, v in crops.items()},
+            {k: {"agua_disponible_mm_por_m": v["agua_disponible_mm_por_m"], "clase_T19": v["T19_clase"]}
+             for k, v in soils.items()})
+
+
+def kc_semanas(pasada, proxima):
+    """Kc por cultivo y dia (balance.kc_series del 05) y fase de cada dia."""
+    B = balance05()
+    _, crops, _ = B.load_config()
+    out = {}
+    for name, crop in crops.items():
+        o = {}
+        for lab, dias in (("pasada", pasada), ("proxima", proxima)):
+            kc, act, _ = B.kc_series(crop, dias)
+            o[lab] = [round(k, 4) if a else None for k, a in zip(kc, act)]
+            o[f"fase_{lab}"] = [fase_del_dia(crop, d) for d in dias]
+        out[name] = o
+    return out
+
+
+def fase_del_dia(crop, d: date):
+    if crop.get("fases_dias") is None:
+        return "permanente"
+    mm, dd = (int(x) for x in crop["inicio"].split("-"))
+    k = (d - date(d.year, mm, dd)).days + 1
+    li, ld, lm, ll = crop["fases_dias"]
+    for lim, nombre in ((li, "inicial"), (li + ld, "desarrollo"), (li + ld + lm, "media"), (li + ld + lm + ll, "final")):
+        if 1 <= k <= lim:
+            return nombre
+    if sum(crop["fases_dias"]) >= 365:
+        return "final"
+    return "fuera" if crop.get("Kc_fuera_temporada") is not None else "sin_cultivo"
+
+
+# ---------------------------------------------------------------- descarga
+
+def cmd_descargar(f: date, fetcher=client.fetch, sleep=time.sleep, raw_dir=RAW_DIR, rejilla=REJILLA):
+    puntos = leer_rejilla(rejilla)
+    tag = f.isoformat()
+    usados, fallos = 0.0, []
+    for k, lote in enumerate(lotes(puntos)):
+        code = f"lote{k:02d}"
+        if store.already_fetched(PRODUCT, code, tag, raw_dir):
+            print(f"= {code} {tag}: ya descargado")
+            continue
+        p = params_lote(lote)
+        w = peso_lote(p)
+        if usados + w > MAX_PESO:
+            raise SystemExit(f"tope de cuota alcanzado ({usados:.0f} + {w:.0f} > {MAX_PESO})")
+        url = URL + "?" + __import__("urllib.parse").parse.urlencode(p, safe=",")
+        try:
+            body = fetcher(url)
+            respuestas_por_punto(body, len(lote))
+            store.save_raw(PRODUCT, code, tag, url, body, raw_dir)
+            usados += w
+            print(f"+ {code} {tag}: {len(lote)} puntos, {len(body)} bytes (peso {w:.0f}, acumulado {usados:.0f})")
+        except Exception as e:  # noqa: BLE001
+            fallos.append(f"{code}: {e}")
+            print(f"! {code}: {e}", file=sys.stderr)
+        sleep(PAUSA_S)
+    if fallos:
+        raise SystemExit("fallos: " + "; ".join(fallos))
+
+
+# ---------------------------------------------------------------- calculo
+
+def _modelo():
+    import joblib
+    import sklearn
+    ficha = json.loads((MODEL_DIR / "ficha.json").read_text(encoding="utf-8"))
+    path = ROOT / ficha["fichero"]
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    if sha != ficha["sha256"]:
+        raise SystemExit(f"SHA256 del modelo distinto del de la ficha: {sha}")
+    if sklearn.__version__ != ficha["entorno"]["scikit-learn"]:
+        raise SystemExit(f"scikit-learn {sklearn.__version__} distinto del del modelo ({ficha['entorno']['scikit-learn']})")
+    return joblib.load(path), ficha
+
+
+def filas_semana(f: date, raw_dir=RAW_DIR, rejilla=REJILLA):
+    """Filas diarias (punto, fecha, entradas de Open-Meteo, lluvia) de la descarga de la fecha f. Devuelve tambien la
+    comprobacion de variables con archive."""
+    puntos = leer_rejilla(rejilla)
+    por_lote = {f"lote{k:02d}": l for k, l in enumerate(lotes(puntos))}
+    man = [r for r in store.read_manifest(raw_dir) if r["product"] == PRODUCT and r["tag"] == f.isoformat()]
+    man.sort(key=lambda r: r["fetched_at_utc"])   # si se repitio un lote, gana la ultima descarga
+    ultimos = {r["station_code"]: r for r in man}
+    faltan = sorted(set(por_lote) - set(ultimos))
+    if faltan:
+        raise SystemExit(f"faltan lotes de {f}: {faltan}")
+    arch, arch_file = archive_de_ejemplo()
+    check = None
+    filas = []
+    for code, r in sorted(ultimos.items()):
+        items = respuestas_por_punto(store.load_raw(r["file"], raw_dir), len(por_lote[code]))
+        if check is None and arch is not None:
+            check = {"archive_de_referencia": arch_file, "diferencias": comprobar_variables(items[0], arch),
+                     "forecast_daily_units": items[0].get("daily_units"),
+                     "forecast_hourly_units": items[0].get("hourly_units")}
+        for p, it in zip(por_lote[code], items):
+            rows, elev = normalize.parse_response(json.dumps(it).encode())
+            for d, v in rows.items():
+                filas.append({"punto_id": p["punto_id"], "lat": float(p["lat"]), "lon": float(p["lon"]),
+                              "altitude_m": float(p["altitud_m"]), "api_elevation_m": elev, "date": d, **v})
+    return filas, check
+
+
+def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA):
+    import numpy as np
+    import pandas as pd
+
+    r03 = _load("estudio03_2_run", ROOT / "studies/03_2_loso_openmeteo_ml/run.py")
+    model, ficha = _modelo()
+    pasada, proxima = ventanas(f)
+    filas, check = filas_semana(f, raw_dir, rejilla)
+    d = pd.DataFrame(filas)
+    d = d[d.date.isin([x.isoformat() for x in pasada + proxima])].copy()
+    for c in r03.OM_COLS + ["precip_mm"]:
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    dt = pd.to_datetime(d.date)
+    d["doy"] = dt.dt.dayofyear
+    d["Ra"] = r03.lc.ra_fao56(d.lat.to_numpy(), d.doy.to_numpy())
+    X = r03.features("S0", d)
+    ok = np.isfinite(X).all(1)
+    pred = np.full(len(d), np.nan)
+    if ok.any():
+        pred[ok], _ = r03.lm.clip_negative(model.predict(X[ok]))
+    d["et0_corr"] = pred
+    clim = climatologia_iso()
+    rej = {p["punto_id"]: p for p in leer_rejilla(rejilla)}
+
+    def serie(g, col, dias, nd=3):
+        m = dict(zip(g.date, g[col]))
+        return [None if (x.isoformat() not in m or pd.isna(m[x.isoformat()])) else round(float(m[x.isoformat()]), nd)
+                for x in dias]
+
+    puntos = []
+    for pid, g in d.groupby("punto_id", sort=True):
+        p = rej[pid]
+        est = p["estacion_cercana"]
+        cl = [clim[est][x.isocalendar()[1]] for x in proxima]
+        e_pas = serie(g, "et0_corr", pasada)
+        puntos.append({
+            "id": pid, "lat": float(p["lat"]), "lon": float(p["lon"]), "alt": float(p["altitud_m"]),
+            "dominio": p["dominio"], "est": est, "dist_km": float(p["dist_estacion_km"]),
+            "et0_pasada": e_pas, "et0_proxima": serie(g, "et0_corr", proxima),
+            "om_pasada": serie(g, "et0_om_mm", pasada, 2), "om_proxima": serie(g, "et0_om_mm", proxima, 2),
+            "lluvia_pasada": serie(g, "precip_mm", pasada, 1),
+            "ref_proxima": referencia(e_pas, cl), "clim_proxima": [round(c, 3) for c in cl],
+        })
+    crops, soils = cultivos_json()
+    out = {
+        "version": 1, "fecha_calculo": f.isoformat(),
+        "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "dias_pasada": [x.isoformat() for x in pasada], "dias_proxima": [x.isoformat() for x in proxima],
+        "modelo": {"sha256": ficha["sha256"], "hiperparametros": ficha["hiperparametros"],
+                   "dominio_altitud_m": [ficha["dominio"]["altitud_m"]["min"], ficha["dominio"]["altitud_m"]["max"]]},
+        "errores_publicados": ficha["errores_publicados"],
+        "comprobacion_variables": check,
+        "cultivos": crops, "suelos": soils, "kc": kc_semanas(pasada, proxima),
+        "estaciones": {s["code"]: {"nombre": s["name"], "lat": s["lat"], "lon": s["lon"], "alt": s["alt"]}
+                       for s in _load("prototipo_rejilla", HERE / "rejilla.py").load_stations()},
+        "puntos": puntos,
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    txt = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    (out_dir / f"semana_{f.isoformat()}.json").write_text(txt, encoding="utf-8")
+    (out_dir / "ultimo.json").write_text(txt, encoding="utf-8")
+    semanas = sorted(p.name[7:17] for p in out_dir.glob("semana_*.json"))
+    (out_dir / "semanas.json").write_text(json.dumps(semanas) + "\n", encoding="utf-8")
+    n_ok = sum(all(v is not None for v in x["et0_pasada"]) for x in puntos)
+    print(json.dumps({"fecha": f.isoformat(), "puntos": len(puntos), "puntos_semana_pasada_completa": n_ok,
+                      "diferencias_variables": check and check["diferencias"], "bytes": len(txt)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("etapa", choices=["descargar", "calcular"])
+    ap.add_argument("--fecha", default="", help="fecha de ejecucion (por defecto hoy en Europe/Madrid)")
+    a = ap.parse_args()
+    fecha = date.fromisoformat(a.fecha) if a.fecha else hoy_local()
+    (cmd_descargar if a.etapa == "descargar" else cmd_calcular)(fecha)

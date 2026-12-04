@@ -1,0 +1,103 @@
+{
+  "rejilla": {
+    "paso_grados": 0.05,
+    "caja": [
+      1.1,
+      38.6,
+      4.4,
+      40.15
+    ],
+    "nodos": 2144,
+    "puntos_tierra": 186,
+    "descartados": {
+      "mar_poligono": 1927,
+      "sin_tile": 0,
+      "dem_no_positivo": 31
+    },
+    "dominio": {
+      "dentro": 104,
+      "fuera_bajo": 6,
+      "fuera_alto": 76
+    },
+    "rango_altitud_m": [
+      4.0,
+      120.0
+    ]
+  },
+  "altitud": "pixel del Copernicus DEM GLO-30 en el nodo (rasterio sample, sin interpolar)",
+  "dem": "Copernicus DEM GLO-30 (COG, s3://copernicus-dem-30m), como el estudio 06",
+  "atribucion_dem": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "tiles": {
+    "Copernicus_DSM_COG_10_N38_00_E001_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E001_00_DEM/Copernicus_DSM_COG_10_N38_00_E001_00_DEM.tif",
+      "sha256": "6d3ce0ad8f68b9757d8fd4cc2d275222512b0a7fc7c34035468873d26b9f007b",
+      "bytes": 2345157
+    },
+    "Copernicus_DSM_COG_10_N38_00_E002_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E002_00_DEM/Copernicus_DSM_COG_10_N38_00_E002_00_DEM.tif",
+      "sha256": null,
+      "nota": "no disponible (HTTP Error 404: Not Found): mar"
+    },
+    "Copernicus_DSM_COG_10_N38_00_E003_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E003_00_DEM/Copernicus_DSM_COG_10_N38_00_E003_00_DEM.tif",
+      "sha256": null,
+      "nota": "no disponible (HTTP Error 404: Not Found): mar"
+    },
+    "Copernicus_DSM_COG_10_N38_00_E004_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E004_00_DEM/Copernicus_DSM_COG_10_N38_00_E004_00_DEM.tif",
+      "sha256": null,
+      "nota": "no disponible (HTTP Error 404: Not Found): mar"
+    },
+    "Copernicus_DSM_COG_10_N39_00_E001_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E001_00_DEM/Copernicus_DSM_COG_10_N39_00_E001_00_DEM.tif",
+      "sha256": "fc55a7492d1eddfd4f2775f601bd246deff55c297a4b59e14837eb1ebd70b137",
+      "bytes": 1423898
+    },
+    "Copernicus_DSM_COG_10_N39_00_E002_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E002_00_DEM/Copernicus_DSM_COG_10_N39_00_E002_00_DEM.tif",
+      "sha256": "26bce19901034e8c109ef0fc3cc9c3c23305ffd83106fdd443f770664806e52b",
+      "bytes": 10131396
+    },
+    "Copernicus_DSM_COG_10_N39_00_E003_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E003_00_DEM/Copernicus_DSM_COG_10_N39_00_E003_00_DEM.tif",
+      "sha256": "5163e18c62f47d53979f004c0fd18d7f38e0fb66954c28bca76b19b5c2f071c1",
+      "bytes": 9557701
+    },
+    "Copernicus_DSM_COG_10_N39_00_E004_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E004_00_DEM/Copernicus_DSM_COG_10_N39_00_E004_00_DEM.tif",
+      "sha256": "f524e10820a1fedc53da03dc9ab81eeffffc9980483958726116225171a176f9",
+      "bytes": 2139508
+    },
+    "Copernicus_DSM_COG_10_N40_00_E001_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E001_00_DEM/Copernicus_DSM_COG_10_N40_00_E001_00_DEM.tif",
+      "sha256": null,
+      "nota": "no disponible (HTTP Error 404: Not Found): mar"
+    },
+    "Copernicus_DSM_COG_10_N40_00_E002_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E002_00_DEM/Copernicus_DSM_COG_10_N40_00_E002_00_DEM.tif",
+      "sha256": null,
+      "nota": "no disponible (HTTP Error 404: Not Found): mar"
+    },
+    "Copernicus_DSM_COG_10_N40_00_E003_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E003_00_DEM/Copernicus_DSM_COG_10_N40_00_E003_00_DEM.tif",
+      "sha256": "5054d8627e0e47481d0d224ffb1627b7b1968aa0018ba178994c26427987c050",
+      "bytes": 656353
+    },
+    "Copernicus_DSM_COG_10_N40_00_E004_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E004_00_DEM/Copernicus_DSM_COG_10_N40_00_E004_00_DEM.tif",
+      "sha256": "1fdad8de6b93193f98a9d5ac48dadda65dd0b385aa760e8acabb9c8ce729d0d5",
+      "bytes": 709498
+    }
+  },
+  "tierra": {
+    "fuentes": {
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_minor_islands.geojson": "8c933ca7a4760256bdc46408355706e39764b0fa01c160c28888b90b4faec29f"
+    },
+    "licencia": "Natural Earth, dominio publico"
+  },
+  "estaciones": "config/stations.csv (9 de Baleares), distancia haversine",
+  "ficha_sha256": "431271d444a682ef3e36c28192726a60a2dde3b1d7f81226726ee6180e68b6f1",
+  "csv": "prototipo_web/datos/rejilla.csv",
+  "sha256_csv": "ed37248c8269573f71d88025e0e160465d501f74e830d98e1c6ec60a28fa7903"
+}

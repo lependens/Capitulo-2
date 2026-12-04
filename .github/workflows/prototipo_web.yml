@@ -1,0 +1,78 @@
+name: prototipo-web
+
+# Prototipo web Baleares («cuanto regar esta semana»), fase 1.
+# Cada lunes: descarga Open-Meteo forecast (past_days=7, forecast_days=7) de la rejilla, aplica el modelo de servicio,
+# guarda lo crudo y los JSON de la pagina en el repo y despliega prototipo_web/site en GitHub Pages.
+# Peso en la cuota de Open-Meteo: ~190 llamadas ponderadas por semana (una por punto); el 06 comparte la cuota.
+
+on:
+  schedule:
+    - cron: "15 5 * * 1" # lunes 05:15 UTC
+  workflow_dispatch:
+    inputs:
+      solo_desplegar:
+        description: "Solo desplegar la pagina, sin descargar ni calcular"
+        type: boolean
+        default: false
+  push:
+    branches: [prototipo-web-fase1]   # prueba en la rama antes de fusionar (sin desplegar)
+    paths: [.github/workflows/prototipo_web.yml, prototipo_web/semanal.py]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  semanal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: ${{ !inputs.solo_desplegar }}
+        with:
+          python-version: "3.13"
+      - name: Dependencias (versiones del modelo, ver prototipo_web/modelo/ficha.json)
+        if: ${{ !inputs.solo_desplegar }}
+        run: pip install --quiet scikit-learn==1.9.1 numpy==2.5.3 pandas==3.0.5 joblib==1.6.0
+      - name: Descargar Open-Meteo
+        if: ${{ !inputs.solo_desplegar }}
+        env:
+          PYTHONPATH: src
+        run: python prototipo_web/semanal.py descargar
+      - name: Calcular
+        if: ${{ !inputs.solo_desplegar }}
+        env:
+          PYTHONPATH: src
+        run: python prototipo_web/semanal.py calcular
+      - name: Guardar en el repositorio
+        if: ${{ !inputs.solo_desplegar }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototipo_web/datos/semanas prototipo_web/site/data
+          git commit -m "data: semana del prototipo web $(date -u +%F)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ github.ref == 'refs/heads/main' }}
+        with:
+          path: prototipo_web/site
+
+  desplegar:
+    needs: semanal
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

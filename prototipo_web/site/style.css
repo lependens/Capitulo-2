@@ -1,0 +1,56 @@
+:root {
+  --tinta: #1d2a24; --suave: #5b6b63; --fondo: #f6f7f2; --papel: #ffffff; --linea: #d9ded6;
+  --verde: #2e7d32; --naranja: #b85c00; --azul: #1f5f8b; --aviso-fondo: #fff4e5; --info-fondo: #eaf3fa;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--fondo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.45; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.2rem;
+         background: var(--papel); border-bottom: 1px solid var(--linea); }
+h1 { margin: 0; font-size: 1.35rem; }
+.sub { margin: 0.1rem 0 0; color: var(--suave); font-size: 0.9rem; }
+.idioma button { border: 1px solid var(--linea); background: var(--papel); padding: 0.3rem 0.6rem; cursor: pointer; font: inherit; }
+.idioma button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr); gap: 1rem; padding: 1rem 1.2rem; max-width: 1300px; margin: 0 auto; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+#mapa { height: 520px; border: 1px solid var(--linea); border-radius: 6px; background: #dfe8ee; }
+@media (max-width: 860px) { #mapa { height: 360px; } }
+.coords { display: flex; gap: 0.5rem; align-items: end; flex-wrap: wrap; margin-top: 0.6rem; }
+.coords label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--suave); }
+input, select { font: inherit; padding: 0.35rem 0.45rem; border: 1px solid var(--linea); border-radius: 4px; background: #fff; }
+.coords input { width: 7.5rem; }
+button#ir { font: inherit; padding: 0.38rem 0.9rem; border: 0; border-radius: 4px; background: var(--azul); color: #fff; cursor: pointer; }
+.ayuda { font-size: 0.85rem; color: var(--suave); }
+.panel { background: var(--papel); border: 1px solid var(--linea); border-radius: 6px; padding: 0.9rem 1rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 0.8rem; display: grid; gap: 0.5rem; }
+legend { font-weight: 600; margin-bottom: 0.3rem; }
+fieldset > label { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 0.5rem; font-size: 0.92rem; }
+.radio { display: flex; gap: 1rem; font-size: 0.92rem; }
+.fila { display: flex; gap: 0.4rem; align-items: center; }
+.fila input { width: 5.5rem; }
+.meta { color: var(--suave); font-size: 0.88rem; margin: 0.3rem 0; }
+table.res { width: 100%; border-collapse: collapse; margin: 0.6rem 0; font-size: 0.93rem; }
+table.res caption { text-align: left; font-weight: 600; padding-bottom: 0.2rem; }
+table.res th { text-align: left; font-weight: 400; padding: 0.25rem 0.4rem 0.25rem 0; border-top: 1px solid var(--linea); }
+table.res td { padding: 0.25rem 0.4rem; border-top: 1px solid var(--linea); }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+td.nota, p.nota { color: var(--suave); font-size: 0.82rem; }
+.aviso { background: var(--aviso-fondo); border-left: 4px solid var(--naranja); padding: 0.5rem 0.7rem; margin: 0.5rem 0; font-size: 0.9rem; }
+.aviso.suave { font-size: 0.85rem; }
+.info { background: var(--info-fondo); border-left: 4px solid var(--azul); padding: 0.5rem 0.7rem; margin: 0.5rem 0; font-size: 0.9rem; }
+.vacio { color: var(--suave); }
+h3 { margin: 1rem 0 0.2rem; font-size: 1.05rem; }
+.riego { border: 1px solid var(--linea); border-radius: 6px; padding: 0.5rem 0.7rem; margin: 0.5rem 0; }
+.riego.pasada { border-left: 4px solid var(--verde); }
+.riego.experimental { border-left: 4px dashed var(--naranja); }
+.riego .rt { margin: 0; font-size: 0.88rem; color: var(--suave); }
+.riego .rv { margin: 0.1rem 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.riego p.nota { margin: 0; }
+.honestidad, footer { max-width: 1300px; margin: 0 auto; padding: 0 1.2rem 1rem; }
+.honestidad h2 { font-size: 1.05rem; }
+.honestidad li { margin-bottom: 0.25rem; }
+footer { font-size: 0.82rem; color: var(--suave); border-top: 1px solid var(--linea); padding-top: 0.8rem; }
+footer li { margin-bottom: 0.2rem; }
+.priv { margin: 0.3rem 0; }
+.est { color: var(--azul); font-size: 14px; line-height: 14px; text-align: center; text-shadow: 0 0 2px #fff; }
+a { color: var(--azul); }

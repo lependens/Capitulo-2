@@ -1,0 +1,313 @@
+{
+  "modelo": "HGB-S0 de servicio (HistGradientBoostingRegressor)",
+  "creado_utc": "2026-12-04T07:56:51Z",
+  "fichero": "prototipo_web/modelo/hgb_s0.joblib",
+  "sha256": "ad51b45d1596e8dd78ccbe6ba9ebf887cd0aab9104b1f640da016a01c9568b7d",
+  "entorno": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "joblib": "1.6.0",
+    "aviso": "cargar solo con la misma version de scikit-learn (joblib/pickle no es portable entre versiones)"
+  },
+  "entradas": [
+    "et0_om_mm",
+    "tmax_c",
+    "tmin_c",
+    "shortwave_sum_mj_m2",
+    "wind10_mean_ms",
+    "wind10_max_ms",
+    "rh_mean_pct",
+    "rh_max_pct",
+    "rh_min_pct",
+    "doy_sin",
+    "doy_cos",
+    "Ra",
+    "altitude_m"
+  ],
+  "entradas_origen": {
+    "et0_om_mm": "Open-Meteo daily et0_fao_evapotranspiration",
+    "tmax_c": "daily temperature_2m_max",
+    "tmin_c": "daily temperature_2m_min",
+    "shortwave_sum_mj_m2": "daily shortwave_radiation_sum",
+    "wind10_max_ms": "daily wind_speed_10m_max",
+    "wind10_mean_ms": "media de hourly wind_speed_10m (dia local)",
+    "rh_mean_pct": "media de hourly relative_humidity_2m",
+    "rh_max_pct": "max de hourly relative_humidity_2m",
+    "rh_min_pct": "min de hourly relative_humidity_2m",
+    "doy_sin": "sin(2 pi doy / 365,25)",
+    "doy_cos": "cos(2 pi doy / 365,25)",
+    "Ra": "radiacion extraterrestre FAO-56 (lat, doy)",
+    "altitude_m": "altitud del punto (m)",
+    "_peticion": "timezone=Europe/Madrid, wind_speed_unit=ms, elevation=altitud del punto (como el 03.2)"
+  },
+  "objetivo": "ET0_PM_FAO56_V1 de la estacion SIAR (mm/dia); predicciones negativas se recortan a 0",
+  "hiperparametros": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "max_iter": 500,
+    "early_stopping": false,
+    "random_state": 0
+  },
+  "seleccion_hiperparametros": {
+    "regla": "configuracion mas elegida por la seleccion LOSO interna del 03.2 en S0|HGB",
+    "elegida_en": 10,
+    "particiones": 12,
+    "recuento": {
+      "{\"learning_rate\": 0.1, \"max_leaf_nodes\": 31}": 10,
+      "{\"learning_rate\": 0.1, \"max_leaf_nodes\": 15}": 1,
+      "{\"learning_rate\": 0.03, \"max_leaf_nodes\": 15}": 1
+    },
+    "por_particion": {
+      "F1_IB01": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F1_IB02": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F1_IB03": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 15
+      },
+      "F1_IB04": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F1_IB05": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F1_IB06": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F1_IB08": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F1_IB10": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F1_IB11": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F2_Ibiza": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      },
+      "F2_Mallorca_informativo": {
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 15
+      },
+      "F2_Menorca": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31
+      }
+    }
+  },
+  "entrenamiento": {
+    "estaciones": [
+      "IB01",
+      "IB02",
+      "IB03",
+      "IB04",
+      "IB05",
+      "IB06",
+      "IB08",
+      "IB10",
+      "IB11"
+    ],
+    "periodo": [
+      "2004-01-01",
+      "2025-12-31"
+    ],
+    "filas": 67721,
+    "fecha_min": "2004-03-30",
+    "fecha_max": "2025-12-31",
+    "filas_por_periodo": {
+      "DEV": 48470,
+      "TEST": 19251
+    },
+    "filtro": "objetivo valido (PM finita y >= 0, regla del 03.2) e inputs S0 finitos"
+  },
+  "dominio": {
+    "altitud_m": {
+      "min": 4.0,
+      "max": 120.0,
+      "estaciones": {
+        "IB01": 120.0,
+        "IB02": 78.0,
+        "IB03": 79.0,
+        "IB04": 8.0,
+        "IB05": 82.0,
+        "IB06": 4.0,
+        "IB08": 40.0,
+        "IB10": 30.0,
+        "IB11": 7.0
+      }
+    },
+    "rango_entradas": {
+      "et0_om_mm": {
+        "min": 0.39,
+        "max": 9.22,
+        "p01": 0.92,
+        "p99": 6.81
+      },
+      "tmax_c": {
+        "min": 3.8,
+        "max": 42.5,
+        "p01": 9.9,
+        "p99": 34.9
+      },
+      "tmin_c": {
+        "min": -1.5,
+        "max": 29.8,
+        "p01": 4.1,
+        "p99": 25.3
+      },
+      "shortwave_sum_mj_m2": {
+        "min": 0.84,
+        "max": 30.05,
+        "p01": 3.6,
+        "p99": 29.04
+      },
+      "wind10_mean_ms": {
+        "min": 0.5204,
+        "max": 18.3,
+        "p01": 1.13122,
+        "p99": 10.47568000000002
+      },
+      "wind10_max_ms": {
+        "min": 0.94,
+        "max": 23.74,
+        "p01": 2.0,
+        "p99": 13.91800000000003
+      },
+      "rh_mean_pct": {
+        "min": 28.3333,
+        "max": 96.9167,
+        "p01": 48.466640000000005,
+        "p99": 91.0417
+      },
+      "rh_max_pct": {
+        "min": 45.0,
+        "max": 100.0,
+        "p01": 63.0,
+        "p99": 100.0
+      },
+      "rh_min_pct": {
+        "min": 8.0,
+        "max": 93.0,
+        "p01": 25.0,
+        "p99": 83.0
+      },
+      "doy_sin": {
+        "min": -0.9999994220246925,
+        "max": 0.9999855506507186,
+        "p01": -0.9994446170919858,
+        "p99": 0.9995786855478958
+      },
+      "doy_cos": {
+        "min": -0.9999791929590823,
+        "max": 0.9999907524084426,
+        "p01": -0.999609314096404,
+        "p99": 0.9994082116062598
+      },
+      "Ra": {
+        "min": 13.51525269101316,
+        "max": 41.87548255658503,
+        "p01": 13.715768598781805,
+        "p99": 41.85712030660394
+      },
+      "altitude_m": {
+        "min": 4.0,
+        "max": 120.0,
+        "p01": 4.0,
+        "p99": 120.0
+      }
+    },
+    "regla": "fuera de dominio si la altitud del punto queda fuera de [min, max] de las estaciones"
+  },
+  "comprobacion_cohorte": {
+    "que": "modelo de servicio aplicado a la cohorte TEST del 03.2 (common_core, 19.251 filas)",
+    "aviso": "EN MUESTRA: la cohorte esta dentro del entrenamiento, asi que el error sale mejor que el publicado. No es una medida de error; el error que se publica es el de los estudios.",
+    "n": 19251,
+    "mae": 0.207,
+    "rmse": 0.285,
+    "bias": 0.0141,
+    "r2": 0.9722,
+    "negativos_recortados": 0,
+    "rmse_publicado_03_2_loso": 0.433
+  },
+  "errores_publicados": [
+    {
+      "que": "ET0 diaria, estacion no vista (LOSO, F1)",
+      "metrica": "RMSE",
+      "valor": 0.433,
+      "unidad": "mm/dia",
+      "estudio": "03.2",
+      "fuente": "studies/03_2_loso_openmeteo_ml/results/metrics_global.csv (F1, S0|HGB)"
+    },
+    {
+      "que": "ET0 diaria, isla no vista (Ibiza, F2)",
+      "metrica": "RMSE",
+      "valor": 0.509,
+      "unidad": "mm/dia",
+      "estudio": "03.2",
+      "fuente": "studies/03_2_loso_openmeteo_ml/results/metrics_global.csv (F2_Ibiza, S0|HGB)"
+    },
+    {
+      "que": "ET0 diaria con la Open-Meteo del mismo dia (historical_forecast) en vez de archive, 2026",
+      "metrica": "RMSE",
+      "valor": 0.462,
+      "unidad": "mm/dia",
+      "estudio": "03.5 (O2)",
+      "fuente": "studies/03_5_confirmacion_2026/README.md"
+    },
+    {
+      "que": "ET0 de la semana (lunes-domingo), 2020-2025, archive",
+      "metrica": "RMSE relativo a la suma media de la PM",
+      "valor": 10.6,
+      "unidad": "% (2,2 mm)",
+      "estudio": "05.1",
+      "fuente": "studies/05_1_lluvia_kc_dual/README.md"
+    },
+    {
+      "que": "ET0 de la semana con la Open-Meteo del dia (O2), 2026",
+      "metrica": "RMSE relativo a la suma media de la PM",
+      "valor": 9.5,
+      "unidad": "% (2,4 mm)",
+      "estudio": "05.1 / 03.5",
+      "fuente": "studies/05_1_lluvia_kc_dual/README.md"
+    },
+    {
+      "que": "ET0 prevista de la semana D+1..D+7, HGB-S0 del 03.2 aplicado a la prevision (best_match), exploratorio",
+      "metrica": "MAE relativo a la PM media",
+      "valor": 8.9,
+      "unidad": "% (1,78 mm)",
+      "estudio": "04 fase A (exploratoria)",
+      "fuente": "studies/04_prevision_et0/README.md"
+    },
+    {
+      "que": "Referencia de la semana proxima: promedio de la semana pasada y la climatologia",
+      "metrica": "error semanal",
+      "valor": 14,
+      "unidad": "% (aprox.)",
+      "estudio": "prueba exploratoria del 2026-12-03",
+      "fuente": "prototipo_web/README.md"
+    },
+    {
+      "que": "Open-Meteo sin corregir en Baleares",
+      "metrica": "sobreestimacion de la ET0",
+      "valor": 19,
+      "unidad": "%",
+      "estudio": "01",
+      "fuente": "docs/IDEAS_Y_MEJORAS.md (punto 1)"
+    }
+  ]
+}

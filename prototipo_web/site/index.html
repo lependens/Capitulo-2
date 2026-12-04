@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cuánto regar esta semana · Baleares (prototipo)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="titulo">
+    <h1 data-t="titulo">Cuánto regar esta semana</h1>
+    <p class="sub" data-t="subtitulo">Baleares · prototipo gratuito, sin anuncios, sin cookies y sin datos personales</p>
+  </div>
+  <div class="idioma" role="group" aria-label="Idioma / Idioma">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="ca" aria-pressed="false">CA</button>
+  </div>
+</header>
+
+<main>
+  <section class="mapa-col">
+    <div id="mapa" role="application" aria-label="Mapa de Baleares"></div>
+    <form id="coords" class="coords" onsubmit="return false">
+      <label><span data-t="lat">Latitud</span> <input id="lat" inputmode="decimal" placeholder="39.55"></label>
+      <label><span data-t="lon">Longitud</span> <input id="lon" inputmode="decimal" placeholder="2.73"></label>
+      <button type="button" id="ir" data-t="ir">Ir</button>
+    </form>
+    <p class="ayuda" data-t="ayuda_mapa">Pincha en el mapa o escribe las coordenadas. Puntos verdes: dentro del rango del modelo; naranjas: fuera de dominio (altitud); triángulos: estaciones SIAR.</p>
+  </section>
+
+  <section class="panel">
+    <fieldset>
+      <legend data-t="tu_finca">Tu finca</legend>
+      <label><span data-t="cultivo">Cultivo</span>
+        <select id="cultivo"></select></label>
+      <label><span data-t="kc_modo">Fase del cultivo</span>
+        <select id="fase">
+          <option value="calendario" data-t="fase_calendario">Según la fecha (calendario FAO-56)</option>
+          <option value="inicial" data-t="fase_inicial">Inicial</option>
+          <option value="desarrollo" data-t="fase_desarrollo">Desarrollo</option>
+          <option value="media" data-t="fase_media">Media (plena)</option>
+          <option value="final" data-t="fase_final">Final</option>
+          <option value="fuera" data-t="fase_fuera">Fuera de temporada / reposo</option>
+        </select></label>
+      <label><span data-t="suelo">Suelo</span>
+        <select id="suelo">
+          <option value="franco_arenoso" data-t="franco_arenoso">Franco-arenoso</option>
+          <option value="franco_arcilloso" data-t="franco_arcilloso">Franco-arcilloso</option>
+        </select></label>
+      <label><span data-t="sistema">Sistema de riego</span>
+        <select id="sistema">
+          <option value="goteo" data-t="goteo">Goteo (eficiencia 90 %)</option>
+          <option value="aspersion" data-t="aspersion">Aspersión (75 %)</option>
+          <option value="superficie" data-t="superficie_riego">Superficie / a manta (60 %)</option>
+          <option value="otra" data-t="otra">Otra eficiencia…</option>
+        </select></label>
+      <label id="ef_otra" hidden><span data-t="eficiencia">Eficiencia (%)</span>
+        <input id="eficiencia" type="number" min="10" max="100" step="1" value="85"></label>
+      <div class="radio">
+        <label><input type="radio" name="area" value="marco" checked> <span data-t="marco">Marco de plantación</span></label>
+        <label><input type="radio" name="area" value="superficie"> <span data-t="superficie">Superficie</span></label>
+      </div>
+      <div id="area_marco" class="fila">
+        <label><input id="marco_a" type="number" min="0.1" step="0.1" value="6"> m</label> ×
+        <label><input id="marco_b" type="number" min="0.1" step="0.1" value="6"> m</label>
+      </div>
+      <div id="area_sup" class="fila" hidden>
+        <label><input id="sup" type="number" min="1" step="1" value="100"> m²</label>
+      </div>
+    </fieldset>
+
+    <div id="resultado" aria-live="polite">
+      <p class="vacio" data-t="elige_punto">Elige un punto de Baleares en el mapa.</p>
+    </div>
+  </section>
+</main>
+
+<section class="honestidad">
+  <h2 data-t="honestidad_t">Lo que debes saber</h2>
+  <ul>
+    <li data-t="h1">La ET0 de una semana tiene un error típico de un 10 % (estudio 05.1). Más allá de eso, lo que más se equivoca es la lluvia y el Kc.</li>
+    <li data-t="h2">La previsión de la semana que viene es experimental hasta que el estudio 04 la valide.</li>
+    <li data-t="h3">Open-Meteo sin corregir sobreestima la ET0 un ~19 % en Baleares (estudio 01); los riegos «inteligentes» que lo usan riegan de más.</li>
+    <li data-t="h4">Son necesidades netas a plena dotación con Kc tabulados de FAO-56. Es una herramienta de apoyo: no sustituye al asesoramiento técnico.</li>
+    <li data-t="h5">Fuera de Baleares no hay error conocido: todavía no está disponible.</li>
+  </ul>
+</section>
+
+<footer>
+  <p><strong data-t="fuentes">Fuentes y licencias</strong></p>
+  <ul>
+    <li><b>SiAR</b>, Ministerio de Agricultura, Pesca y Alimentación: <span data-t="f_siar">datos de las estaciones y referencia de entrenamiento.</span> <a href="https://servicio.mapa.gob.es/websiar/" rel="noopener">servicio.mapa.gob.es/websiar</a></li>
+    <li><b>Open-Meteo.com</b>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; <span data-t="f_om">API gratuita de uso no comercial. Por eso no hay anuncios ni cobro.</span> <a href="https://open-meteo.com/" rel="noopener">open-meteo.com</a></li>
+    <li><b>ECMWF</b> <span data-t="f_ecmwf">y los demás modelos meteorológicos que sirve Open-Meteo.</span></li>
+    <li><b>Copernicus DEM</b> (altitud): produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</li>
+    <li><b>Natural Earth</b> <span data-t="f_ne">(línea de costa, dominio público).</span></li>
+    <li><b>OpenStreetMap</b> <span data-t="f_osm">(mapa)</span>: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, ODbL. <b>Leaflet</b> (BSD-2).</li>
+    <li><b>FAO-56</b>: Allen et al. (1998), <span data-t="f_fao">Crop evapotranspiration, Kc de los cultivos.</span> <span data-t="f_ef">Eficiencias orientativas: FAO, Irrigation Water Management, Training manual 4 (1989).</span></li>
+    <li><span data-t="f_proy">Proyecto ET0 (TFG/TFM de Josep):</span> <a href="https://github.com/lependens/Capitulo-2" rel="noopener">github.com/lependens/Capitulo-2</a></li>
+  </ul>
+  <p class="priv" data-t="privacidad">Esta página no usa cookies, analítica ni formularios que envíen datos: todo se calcula en tu navegador. El mapa descarga teselas de OpenStreetMap y la biblioteca Leaflet de unpkg.com.</p>
+  <p class="priv" id="actualizado"></p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="balance.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
