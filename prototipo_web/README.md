@@ -1,6 +1,6 @@
 # Prototipo web Baleares: «cuánto regar esta semana»
 
-Estado: **PLAN** (2026-12-04, aprobado por Josep). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **FASE 1 EN MARCHA** (2026-12-04). Plan aprobado por Josep el 2026-12-04; prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md). Cómo está hecha la fase 1: sección [«Fase 1: cómo está hecho»](#fase-1-cómo-está-hecho).
 
 No es un estudio prerregistrado: es un **producto de prueba** que usa lo que ya está decidido. No se sacan conclusiones científicas de él. Los errores que publica son los medidos en los estudios (03.2, 05.1, 03.5); el prototipo no los recalcula.
 
@@ -57,3 +57,27 @@ Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica
 - La previsión es experimental.
 - Es una herramienta de apoyo, no sustituye al asesoramiento técnico.
 - Fuera de Baleares no hay error conocido.
+
+## Fase 1: cómo está hecho
+
+| Pieza | Fichero | Notas |
+|---|---|---|
+| Modelo de servicio | [`modelo/entrenar.py`](modelo/entrenar.py) → `modelo/hgb_s0.joblib` + [`modelo/ficha.json`](modelo/ficha.json) | HGB-S0 con las 13 entradas S0 del 03.2 (su código, importado sin tocarlo), 9 estaciones, 67.721 días válidos de 2004–2025. Hiperparámetros: `learning_rate` 0,1 y `max_leaf_nodes` 31, los que eligió la selección LOSO del 03.2 en 10 de 12 particiones (IB03: 15 hojas; Mallorca informativo: 0,03 y 15); resto como en el 03.2 (500 iteraciones, sin parada temprana, `random_state` 0). scikit-learn 1.9.1 (la del 03.2), SHA256 en la ficha y comprobado antes de cada uso |
+| Rejilla | [`rejilla.py`](rejilla.py) → [`datos/rejilla.csv`](datos/rejilla.csv) + manifiesto | Workflow `prototipo-web-rejilla`. Nodos múltiplos de 0,05°; tierra = polígonos de Natural Earth 1:10m y DEM > 0. 186 puntos: **104 dentro del dominio** (4–120 m), 76 por encima de 120 m (interior de Mallorca y Tramuntana) y 6 por debajo de 4 m |
+| Semanal | [`semanal.py`](semanal.py) + workflow `prototipo-web` (lunes 05:15 UTC y a mano) | Descarga cruda en `datos/semanas/` con el manifiesto de las capturas; ficheros de la página en `site/data/` (`semana_<fecha>.json`, `ultimo.json`, `semanas.json`; ~95 kB por semana). Peso en la cuota de Open-Meteo: 186 llamadas ponderadas por semana |
+| Página | [`site/`](site/) | Leaflet + OSM; balance en [`site/balance.js`](site/balance.js), probado con node en `tests/test_prototipo_web.py`; castellano y catalán |
+| Respaldo en casa | [`servidor/README.md`](servidor/README.md) | Cron de solo lectura, sin puertos; solo descarga si GitHub no ha salido |
+
+**Comprobación del modelo.** Aplicado a la cohorte del 03.2 da RMSE 0,285 mm/día frente a 0,433 publicado: mismo orden de magnitud, **mejor porque la cohorte está dentro del entrenamiento**. No es un error y no se publica; la página usa solo los errores de los estudios (lista en la ficha).
+
+**Variables de `forecast` frente a `archive`.** Mismos nombres y unidades en las 5 diarias y las 2 horarias de S0 (`semanal.py` lo comprueba en cada descarga contra una respuesta de `archive` del repo y lo deja en el JSON de la semana; primera descarga: sin diferencias). Lo que sí cambia es el **modelo meteorológico** detrás: `archive` es reanálisis y `forecast` es `best_match` operativo (sus `past_days` son análisis y previsiones a corto plazo). El 03.5 midió ese cambio para el día pasado (O2: +0,023 mm/día con `historical_forecast`; 9,5 % semanal en 2026), y el 04 para la previsión (HGB-S0 transferido: 8,9 % semanal, exploratorio; peor en D+5–7). Son los errores que muestra la página.
+
+**Decisiones del producto** (no estaban fijadas en el plan; son reglas sencillas y citables, no resultados):
+
+1. **Semanas.** Con la fecha F de la ejecución, semana pasada = F−7…F−1 y próxima = F…F+6 (un lunes, semanas ISO).
+2. **Referencia de la semana próxima** = para cada día, 0,5 × media diaria de la ET0 corregida de la semana pasada + 0,5 × climatología de su semana ISO. Climatología: media de `ET0_PM_FAO56_V1` (la referencia del proyecto, calculada con los datos SIAR) de la estación más cercana, 2004–2019, misma regla de objetivo válido que el 03.2.
+3. **Lluvia efectiva:** la lluvia de un día cuenta si es ≥ 0,2 × ET0 de ese día; por debajo se evapora (FAO-56, cap. 8).
+4. **Riego** con Kc del calendario del 05 (`thresholds_v5.json`, `balance.kc_series`) o de la fase que elija el usuario (desarrollo y final: media de los Kc de sus extremos). Semana pasada: neto = máx(0, ETc − lluvia efectiva). Semana próxima: neto = máx(0, ETc − sobrante), donde el sobrante es la lluvia efectiva de la semana pasada que excede su ETc, con tope en RAW = p × TAW (FAO-56 ec. 82–83; Zr, p y suelo del 05). Bruto = neto / eficiencia; 1 mm = 1 L/m².
+5. **Eficiencias orientativas:** goteo 90 %, aspersión 75 %, superficie 60 % (FAO, *Irrigation Water Management*, Training manual 4, 1989), o la que ponga el usuario.
+6. **Punto del usuario →** punto de rejilla más cercano (hasta 4,5 km; si no, «sin dato»); fuera de la caja de Baleares, «no disponible». A menos de 1 km de una estación SIAR, aviso con enlace a la web de SiAR (fase 1b: sus datos). El enlace es a la portada de SiAR: no hay una URL por estación comprobada.
+7. **Sin cookies ni almacenamiento**: el idioma y el formulario no se guardan. Leaflet se carga de unpkg.com con SRI.
