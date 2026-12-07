@@ -19,8 +19,12 @@ Calculo por punto y dia: entradas S0 (normalize.parse_response y run.features de
 - ET0 corregida de la semana pasada y de la proxima (la proxima es prevision: EXPERIMENTAL hasta que el 04 la valide).
 - ET0 de Open-Meteo cruda (para el aviso de +19 %).
 - Lluvia de la semana pasada (precipitation_sum de Open-Meteo, con el aviso del 05.1).
-- Referencia de la semana proxima: para cada dia, 0,5 x (media diaria de la ET0 corregida de la semana pasada)
-  + 0,5 x (climatologia: media de la PM_FAO56_V1 de la estacion SIAR mas cercana en esa semana ISO, 2004-2019).
+- Prevision de la semana proxima (2026-12-07, tras la fase A del 04): ET0 prevista de Open-Meteo x coeficiente mensual
+  AHC (media de las 9 estaciones de Baleares en 2004-2019, como RAW_AHC del 04). Fase A: error semanal ~8,6 % (MAE de
+  la suma D+1..D+7). Se sigue guardando la del HGB-S0 del reanalisis (et0_proxima) para comparar, pero no se muestra:
+  se degrada desde D+4.
+- Referencia de la semana proxima: climatologia (media de la PM_FAO56_V1 de la estacion SIAR mas cercana en esa
+  semana ISO, 2004-2019); fase A: ~12,5 %. La mezcla con la semana pasada (ref_proxima) se guarda, no se muestra.
 - Kc de cada cultivo y dia segun el calendario de config/thresholds_v5.json (balance.kc_series del 05).
 """
 from __future__ import annotations
@@ -173,6 +177,18 @@ def referencia(et0_pasada, clim_dias):
     return [round(0.5 * m + 0.5 * c, 3) for c in clim_dias]
 
 
+def ahc_mensual():
+    """Coeficiente AHC mensual medio de las 9 estaciones (DESARROLLO 2004-2019), como RAW_AHC del estudio 04."""
+    import numpy as np
+    r03 = _load("estudio03_2_run", ROOT / "studies/03_2_loso_openmeteo_ml/run.py")
+    lc = r03.lc
+    arch = lc.load_panel()
+    dev = arch[(arch.period == "DEV") & arch.target_ok]
+    dev = dev[np.isfinite(r03.features("S0", dev)).all(1)]
+    est = sorted(dev.station_code.unique())
+    return {int(k): v for k, v in lc.mean_coefs(lc.ahc_by_station(dev, "et0_om_mm", "monthly"), est).items()}
+
+
 def suma(vals):
     return None if any(v is None for v in vals) else round(sum(vals), 2)
 
@@ -310,6 +326,8 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA):
         pred[ok], _ = r03.lm.clip_negative(model.predict(X[ok]))
     d["et0_corr"] = pred
     clim = climatologia_iso()
+    ahc = ahc_mensual()
+    d["et0_ahc"] = d["et0_om_mm"] * pd.to_datetime(d.date).dt.month.map(ahc)
     rej = {p["punto_id"]: p for p in leer_rejilla(rejilla)}
 
     def serie(g, col, dias, nd=3):
@@ -328,12 +346,13 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA):
             "dominio": p["dominio"], "est": est, "dist_km": float(p["dist_estacion_km"]),
             "et0_pasada": e_pas, "et0_proxima": serie(g, "et0_corr", proxima),
             "om_pasada": serie(g, "et0_om_mm", pasada, 2), "om_proxima": serie(g, "et0_om_mm", proxima, 2),
+            "ahc_proxima": serie(g, "et0_ahc", proxima),
             "lluvia_pasada": serie(g, "precip_mm", pasada, 1),
             "ref_proxima": referencia(e_pas, cl), "clim_proxima": [round(c, 3) for c in cl],
         })
     crops, soils = cultivos_json()
     out = {
-        "version": 1, "fecha_calculo": f.isoformat(),
+        "version": 2, "ahc_mensual": {str(k): round(v, 4) for k, v in ahc.items()}, "fecha_calculo": f.isoformat(),
         "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dias_pasada": [x.isoformat() for x in pasada], "dias_proxima": [x.isoformat() for x in proxima],
         "modelo": {"sha256": ficha["sha256"], "hiperparametros": ficha["hiperparametros"],
