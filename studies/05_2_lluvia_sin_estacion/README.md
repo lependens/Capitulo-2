@@ -79,3 +79,7 @@ Sondas en Actions (`tools/probe_052.py`, workflow `estudio052_probe`; logs en `d
 - **Distinto día pluviométrico:** AEMET mide de 07 h a 07 h. Por eso la comparación principal es semanal.
 - **El pluviómetro SIAR no es perfecto** (infraestima en lluvias intensas).
 - **Lo que vale aquí puede no valer en la península:** Baleares tiene el radar de Palma cerca.
+
+## Adenda 1 (2026-12-07, congelada antes de comparar fuentes)
+
+[`config/thresholds_v5_2_1.json`](../../config/thresholds_v5_2_1.json) corrige los 5 errores de la fase 0: suelo `franco_arenoso`; verdad y R0 de 2026; cada fuente en sus semanas y comparaciones pareadas solo en semanas comunes; red AEMET de 44 automáticas; EURADCLIM e IMERG solo si hay credenciales.

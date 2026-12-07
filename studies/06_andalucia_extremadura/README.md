@@ -108,3 +108,7 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 - Hiperparámetros fijos para todos los ajustes: por coste; declarado.
 - La curva de radio usa 40 estaciones; sus IC lo reflejan.
 - Descargar Open-Meteo para cientos de puntos y 22 años lleva días con la API gratuita: hay que empezar ya.
+
+## Adenda 4 (2026-12-07, congelada antes de calcular la PM)
+
+[`config/thresholds_v6_4.json`](../../config/thresholds_v6_4.json): se excluyen del universo las estaciones **bajo plástico** (H102 y H103 pasaban el prefiltro y podían entrar, porque aquí la PM se calcula con las variables). Regla sobre el nombre del catálogo; vale también para el 07. Las sustituciones en el mismo sitio no filtran información (solo una de cada pareja pasa el prefiltro). Los valores extremos de J01 no se tocan; informativo sin J01.
