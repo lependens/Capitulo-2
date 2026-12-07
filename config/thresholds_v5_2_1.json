@@ -1,0 +1,13 @@
+{
+  "_comment": "Adenda 1 a thresholds_v5_2.json (estudio 05.2), aprobada por Josep el 2026-12-07. Corrige los 5 errores del plan detectados en la fase 0 (README del estudio), ANTES de comparar ninguna fuente nueva con la lluvia SIAR. No cambia hipotesis ni regla.",
+  "version": "5.2.1",
+  "status": "CONGELADO",
+  "amends": "config/thresholds_v5_2.json",
+  "corrections": {
+    "1_suelo": "H52_3 se evalua con el suelo franco_arenoso (el principal del 05.1); 'franco' no existe en el balance del 05",
+    "2_datos_2026": "La verdad de 2026 se exporta de Capitulo-1 con tools/export_siar_lluvia.py (hasta 2026-10-31). R0 en 2026 con 9 peticiones pequenas a Open-Meteo archive",
+    "3_cobertura": "Cada fuente se evalua en las semanas en que tiene dato (OPERA no cubre Ibiza en parte del periodo, tras el cambio a NIMBUS). Las comparaciones pareadas de H52_1 a H52_3 usan solo semanas comunes a las fuentes comparadas. Se informa la cobertura de cada fuente por estacion",
+    "4_red_AEMET": "La red AEMET disponible son 44 estaciones automaticas (sin colaboradores). H52_1 se prueba con esa red y el informe lo dice",
+    "5_credenciales": "EURADCLIM (clave de KNMI) e IMERG (cuenta Earthdata) entran si Josep crea las credenciales; si no, se omiten y se dice"
+  }
+}
