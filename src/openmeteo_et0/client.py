@@ -76,10 +76,12 @@ PRODUCTS = {
         "models": "ecmwf_ifs025",
     },
     # Prevision actual: se guarda una captura diaria (no se puede reconstruir despues).
+    # Desde 2026-12-08 la captura pide tambien HR y viento horarios (inputs S0 del HGB del estudio 04, igual que
+    # previous runs); las capturas anteriores solo tienen las diarias.
     "forecast": {
         "url": "https://api.open-meteo.com/v1/forecast",
         "daily": DAILY_VARS,
-        "hourly": [],
+        "hourly": HOURLY_VARS,
         "uses_dates": False,
     },
 }
