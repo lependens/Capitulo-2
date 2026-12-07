@@ -1,0 +1,40 @@
+{
+  "regla": "thresholds_v6.json stations.inclusion + QA de thresholds_v6_1.json; universo sin las estaciones bajo plastico (thresholds_v6_4.json)",
+  "excluidas_adenda_4": [
+    "H102",
+    "H103",
+    "H104",
+    "H105",
+    "H106",
+    "H107"
+  ],
+  "semilla": 20261201,
+  "n_subconjunto": 40,
+  "asignacion": {
+    "Andalucia": 29,
+    "Extremadura": 11
+  },
+  "n_incluidas": {
+    "Andalucia": 91,
+    "Extremadura": 36
+  },
+  "sha256": {
+    "estaciones_incluidas.csv": "2bf62f7569ba76063f8c6f9d7040a21ca850261ff210ed258910ddd1c3fb7e4c",
+    "subconjunto_radio.csv": "a4df0c7d77c91622be053b1bfa5586aff768568faa5e3fbea21427d8834cbdb6",
+    "conteos_pm_validos.csv": "6de7cb8e65ccfe315ff87d453a1ee264d1180b7c2ec8f080f4c755bb7bffd709",
+    "qa_automatico.csv": "854b02f728597fa55998eeda6db61cbebe47bb7ad5c84f6168de3638468f483f",
+    "catalogo_descarga.csv": "d933c65423f6e6b0e76fd69c39827c359658cbf1810f86cf0a2ccb33c151133b"
+  },
+  "pm_fuera_del_repo": {
+    "reference_ae.csv": "7323eb39af9938abb5afef61dba0671e6ddb7bde0dac0f1ad3430fe4b4af7505",
+    "siar_inputs_ae.csv": "15ccc2a559bb1af6504b43cee331942ae5ab0678c3cd312f93f81464ef6a1e87",
+    "reference_ae_2000_2003.csv": "b190f76b26a27b26097e7c582622de577533506bee632548713082dc4185f395",
+    "siar_inputs_ae_2000_2003.csv": "ee4f51fdfe7d59468837571f18adb0145f97c6cc63418b3b57b86d3c1c03ffee"
+  },
+  "capitulo1_git_sha": "e747fe2bfc851121c488e3c75e15e62dfffcc785",
+  "siar_science_version": "0.1.0",
+  "fuera_por_la_regla": [
+    "CA10"
+  ],
+  "calculada_utc": "2026-12-07T23:06Z"
+}
