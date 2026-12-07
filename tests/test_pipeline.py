@@ -58,7 +58,8 @@ class ClientTest(unittest.TestCase):
         p = client.build_params("forecast", st)
         self.assertNotIn("start_date", p)
         self.assertEqual(p["forecast_days"], "16")
-        self.assertNotIn("hourly", p)
+        # desde 2026-12-08: HR y viento horarios (inputs S0 del estudio 04)
+        self.assertEqual(p["hourly"], "relative_humidity_2m,wind_speed_10m")
 
     def test_archive_needs_dates(self):
         with self.assertRaises(ValueError):

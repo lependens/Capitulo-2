@@ -18,7 +18,8 @@ ARCHIVE_FIELDS = [
 LLUVIA_FIELDS = ["station_code", "date", "product", "precip_mm", "api_elevation_m", "fetched_at_utc"]
 FORECAST_FIELDS = [
     "station_code", "issue_date", "date", "lead_days", "et0_om_mm", "tmax_c", "tmin_c",
-    "shortwave_sum_mj_m2", "wind10_max_ms", "api_elevation_m", "fetched_at_utc",
+    "shortwave_sum_mj_m2", "wind10_max_ms", "wind10_mean_ms", "rh_max_pct", "rh_min_pct", "rh_mean_pct",
+    "rh_hours", "api_elevation_m", "fetched_at_utc",
 ]
 PREV_FIELDS = [
     "station_code", "date", "lead_days", "product", "et0_om_mm", "tmax_c", "tmin_c", "shortwave_sum_mj_m2",
@@ -101,6 +102,9 @@ def build_forecast(raw_dir=store.RAW_DIR):
                 "station_code": r["station_code"], "issue_date": issue, "date": d, "lead_days": lead,
                 "et0_om_mm": v["et0_om_mm"], "tmax_c": v["tmax_c"], "tmin_c": v["tmin_c"],
                 "shortwave_sum_mj_m2": v["shortwave_sum_mj_m2"], "wind10_max_ms": v["wind10_max_ms"],
+                "wind10_mean_ms": v.get("wind10_mean_ms", ""), "rh_max_pct": v.get("rh_max_pct", ""),
+                "rh_min_pct": v.get("rh_min_pct", ""), "rh_mean_pct": v.get("rh_mean_pct", ""),
+                "rh_hours": v.get("rh_hours", ""),
                 "api_elevation_m": elev, "fetched_at_utc": r["fetched_at_utc"],
             })
     out.sort(key=lambda x: (x["station_code"], x["issue_date"], x["date"]))
