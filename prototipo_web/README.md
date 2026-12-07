@@ -1,6 +1,6 @@
 # Prototipo web Baleares: «cuánto regar esta semana»
 
-Estado: **FASE 1 EN MARCHA** (2026-12-04). Plan aprobado por Josep el 2026-12-04; prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md). Cómo está hecha la fase 1: sección [«Fase 1: cómo está hecho»](#fase-1-cómo-está-hecho).
+Estado: **FASE 1c EN MARCHA** (2026-12-08; fase 1 publicada el 2026-12-04). Sección [«Fase 1c»](#fase-1c-previsión-diaria-ajuste-a-mitad-de-semana-y-marcador). Plan aprobado por Josep el 2026-12-04; prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md). Cómo está hecha la fase 1: sección [«Fase 1: cómo está hecho»](#fase-1-cómo-está-hecho).
 
 No es un estudio prerregistrado: es un **producto de prueba** que usa lo que ya está decidido. No se sacan conclusiones científicas de él. Los errores que publica son los medidos en los estudios (03.2, 05.1, 03.5); el prototipo no los recalcula.
 
@@ -81,3 +81,24 @@ Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica
 5. **Eficiencias orientativas:** goteo 90 %, aspersión 75 %, superficie 60 % (FAO, *Irrigation Water Management*, Training manual 4, 1989), o la que ponga el usuario.
 6. **Punto del usuario →** punto de rejilla más cercano (hasta 4,5 km; si no, «sin dato»); fuera de la caja de Baleares, «no disponible». A menos de 1 km de una estación SIAR, aviso con enlace a la web de SiAR (fase 1b: sus datos). El enlace es a la portada de SiAR: no hay una URL por estación comprobada.
 7. **Sin cookies ni almacenamiento**: el idioma y el formulario no se guardan. Leaflet se carga de unpkg.com con SRI.
+
+## Fase 1c: previsión diaria, ajuste a mitad de semana y marcador
+
+Prompt: [`PROMPT_FASE_1C.md`](PROMPT_FASE_1C.md). Los números del marcador son **descriptivos**; el veredicto sobre la previsión lo da la fase B del 04 (`config/thresholds_v4.json`, congelado).
+
+| Pieza | Fichero | Notas |
+|---|---|---|
+| Ejecución diaria | workflow `prototipo-web`, 05:15 UTC todos los días | Misma descarga (`past_days=7`, `forecast_days=7`) más un lote con las 9 estaciones SIAR en su posición y altitud: 195 llamadas ponderadas al día. Crudo en `datos/semanas/` (~200 kB al día comprimido) |
+| Registro | [`registro.py`](registro.py) → `site/data/registro/AAAA-MM-DD.json` + `indice.json` | Una emisión por día y punto: `e` ET0 estimada HGB-S0 de los 7 días pasados, `oe` Open-Meteo cruda de esos días, `l` lluvia, `p` ET0 prevista × AHC de hoy a +6, `o` prevista cruda, `h` HGB-S0 sobre la previsión (no se muestra). ~52 kB. **Se escribe una vez y no se borra.** Rellenado hacia atrás con las descargas del 4 y el 7 de diciembre (sin estaciones: aún no se descargaban) |
+| Esta semana | `semanal.py` (`ficha_punto`) | Lunes–domingo en curso. «Actualizada hoy»: días ya pasados con la estimación de la emisión de hoy + días que faltan con su previsión × AHC. «Previsión del lunes»: la emisión del lunes. Semana pasada (ISO): para cada día, la estimación de la emisión más reciente que lo cubre |
+| Riego de la semana | [`site/balance.js`](site/balance.js) (`semanaEnCurso`) | Neto = ETc lunes–domingo − sobrante de la semana pasada (tope RAW) − lluvia efectiva de los días ya pasados. La lluvia prevista no se cuenta |
+| Verdad | [`verdad.py`](verdad.py) | `EtPMon` de la **sonda O1** (`data/raw/siar_latencia/capturas/`), la última captura de cada estación y fecha civil. Los datos SIAR de Capitulo-1 no se usan: no se actualizan solos |
+| Marcador | [`marcador.py`](marcador.py) → `site/data/marcador.json`; pestaña «¿Cómo acertamos?» | Solo en las 9 estaciones. Semana cerrada y con verdad de los 7 días. Métodos: (a) lunes, (b) miércoles, (c) viernes, (d) climatología, (e) como la semana pasada, (f) estimación HGB-S0 al acabar la semana. MAE de la suma semanal en mm y en % de la suma real media; acumulado y «ajuste a mitad de semana» con solo los pares que tienen las tres versiones |
+| Estaciones en la página | `app.js` | A menos de 1 km de una estación, la semana pasada muestra la ET0 y la lluvia de SIAR (con su atribución) en vez del modelo, si SIAR tiene los 7 días |
+| Puntos amarillos | `app.js` | Por encima de 120 m: el valor con «sin error conocido: el modelo no se ha probado a esta altitud» y sin cifra de error. Los de menos de 4 m (naranjas), igual: sin cifra de error |
+
+Decisiones de esta fase:
+1. **«Como la semana pasada» (e)** = la estimación HGB-S0 de la semana anterior que había el lunes (lo que el producto sabe al emitir), no el dato SIAR.
+2. **Climatología (d)** = la misma referencia de la página: media de `PM_FAO56_V1` de la estación, 2004–2019, por semana ISO. La verdad es `EtPMon`; las dos son PM de SIAR con pequeñas diferencias de cálculo.
+3. **Primera semana puntuable con las tres versiones**: del 14 al 20 de diciembre (el lunes 7 aún no había estaciones en la descarga). La del 7 al 13 tendrá miércoles, viernes, climatología y estimación final, pero no la del lunes.
+4. **El cron de GitHub se retrasa** (el lunes 7 la ejecución de las 05:15 salió a las 16:54 UTC). La fecha de emisión es la del día local de la ejecución; si un día no sale, no hay emisión y ese método no se puntúa esa semana.

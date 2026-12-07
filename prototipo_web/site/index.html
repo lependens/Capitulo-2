@@ -21,7 +21,13 @@
   </div>
 </header>
 
-<main>
+<nav class="pestanas" role="tablist">
+  <button type="button" role="tab" id="tab_riego" aria-selected="true" data-t="tab_riego">Riego</button>
+  <button type="button" role="tab" id="tab_marcador" aria-selected="false" data-t="tab_marcador">¿Cómo acertamos?</button>
+</nav>
+<section id="marcador" class="marcador" hidden></section>
+
+<main id="vista_riego">
   <section class="mapa-col">
     <div id="mapa" role="application" aria-label="Mapa de Baleares"></div>
     <form id="coords" class="coords" onsubmit="return false">

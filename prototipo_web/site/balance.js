@@ -90,6 +90,28 @@
     return out;
   }
 
-  return { UMBRAL_LLUVIA: UMBRAL_LLUVIA, EFICIENCIAS: EFICIENCIAS, suma: suma, etc: etc,
+  /* Semana en curso (lunes-domingo), fase 1c:
+   *  neto = max(0, ETc de la semana - sobrante de la semana pasada - lluvia efectiva de los dias ya pasados).
+   *  La lluvia prevista no se cuenta. e: {et0Pasada, kcPasada, lluviaPasada, raw, et0Semana[7], kcSemana[7],
+   *  lluviaSemana[7] (null en los dias que faltan), eficiencia, superficieM2} */
+  function semanaEnCurso(e) {
+    var ant = necesidad({ et0Pasada: e.et0Pasada, kcPasada: e.kcPasada, lluviaPasada: e.lluviaPasada,
+                          et0Proxima: e.et0Pasada, kcProxima: e.kcPasada, raw: e.raw, eficiencia: e.eficiencia,
+                          superficieM2: 0 });
+    var out = { sobrante: ant.sobrante, etcSemana: etc(e.kcSemana, e.et0Semana), lluviaEfectiva: 0,
+                neta: null, bruta: null, litros: null };
+    if (out.etcSemana === null || out.sobrante === null) return out;
+    for (var i = 0; i < 7; i++) {
+      var l = e.lluviaSemana ? e.lluviaSemana[i] : null;
+      if (l !== null && l !== undefined && l > 0 && l >= UMBRAL_LLUVIA * e.et0Semana[i]) out.lluviaEfectiva += l;
+    }
+    out.neta = Math.max(0, out.etcSemana - out.sobrante - out.lluviaEfectiva);
+    if (!(e.eficiencia > 0 && e.eficiencia <= 1)) throw new Error("eficiencia fuera de (0, 1]");
+    out.bruta = out.neta / e.eficiencia;
+    if (e.superficieM2 > 0) out.litros = out.bruta * e.superficieM2;
+    return out;
+  }
+
+  return { semanaEnCurso: semanaEnCurso, UMBRAL_LLUVIA: UMBRAL_LLUVIA, EFICIENCIAS: EFICIENCIAS, suma: suma, etc: etc,
            lluviaEfectiva: lluviaEfectiva, raw: raw, kcDeFase: kcDeFase, necesidad: necesidad };
 });

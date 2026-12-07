@@ -1,0 +1,16 @@
+[
+ {
+  "emision": "2026-12-04",
+  "fichero": "2026-12-04.json",
+  "puntos": 186,
+  "estaciones": [],
+  "sha256": "69d5a79bc90f63dfda19b12f64c94bba1460d22d7a63a48f1cfe40a0d66f0307"
+ },
+ {
+  "emision": "2026-12-07",
+  "fichero": "2026-12-07.json",
+  "puntos": 186,
+  "estaciones": [],
+  "sha256": "7b106bb6863e154010f6a111c0dcb24dc531e34108e394ece59b6545d0357804"
+ }
+]

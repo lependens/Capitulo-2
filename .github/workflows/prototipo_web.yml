@@ -1,22 +1,20 @@
 name: prototipo-web
 
-# Prototipo web Baleares («cuanto regar esta semana»), fase 1.
-# Cada lunes: descarga Open-Meteo forecast (past_days=7, forecast_days=7) de la rejilla, aplica el modelo de servicio,
-# guarda lo crudo y los JSON de la pagina en el repo y despliega prototipo_web/site en GitHub Pages.
-# Peso en la cuota de Open-Meteo: ~190 llamadas ponderadas por semana (una por punto); el 06 comparte la cuota.
+# Prototipo web Baleares («cuanto regar esta semana»), fases 1 y 1c.
+# Cada dia (05:15 UTC): descarga Open-Meteo forecast (past_days=7, forecast_days=7) de la rejilla y de las 9
+# estaciones SIAR, aplica el modelo de servicio, guarda lo crudo, la emision del dia en el registro (nunca se borra)
+# y los JSON de la pagina, recalcula el marcador con la verdad de la sonda O1 y despliega prototipo_web/site.
+# Peso en la cuota de Open-Meteo: 195 llamadas ponderadas al dia (una por punto); el 06 comparte la cuota.
 
 on:
   schedule:
-    - cron: "15 5 * * 1" # lunes 05:15 UTC
+    - cron: "15 5 * * *" # todos los dias, 05:15 UTC
   workflow_dispatch:
     inputs:
       solo_desplegar:
         description: "Solo desplegar la pagina, sin descargar ni calcular"
         type: boolean
         default: false
-  push:
-    branches: [prototipo-web-fase1]   # prueba en la rama antes de fusionar (sin desplegar)
-    paths: [.github/workflows/prototipo_web.yml, prototipo_web/semanal.py]
 
 permissions:
   contents: write
@@ -50,6 +48,12 @@ jobs:
         env:
           PYTHONPATH: src
         run: python prototipo_web/semanal.py calcular
+      - name: Marcador
+        if: ${{ !inputs.solo_desplegar }}
+        env:
+          PYTHONPATH: src
+        run: |
+          python prototipo_web/semanal.py marcador
       - name: Guardar en el repositorio
         if: ${{ !inputs.solo_desplegar }}
         run: |

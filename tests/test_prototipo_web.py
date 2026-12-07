@@ -159,31 +159,41 @@ class DescargaSimulada(unittest.TestCase):
                 return json.dumps([_item(pas + prox, et0=1.2, lluvia=2.0)] * n).encode()
 
             S.cmd_descargar(f, fetcher=fetch, sleep=lambda s: None, raw_dir=tmp / "raw", rejilla=rej)
-            self.assertEqual(len(urls), 1)
+            self.assertEqual(len(urls), 2)                      # un lote de rejilla + el de las 9 estaciones
             self.assertIn("past_days=7", urls[0])
             self.assertIn("forecast_days=7", urls[0])
+            self.assertEqual(urls[1].split("latitude=")[1].split("&")[0].count(","), 8)
             # una segunda ejecucion no vuelve a descargar
             S.cmd_descargar(f, fetcher=fetch, sleep=lambda s: None, raw_dir=tmp / "raw", rejilla=rej)
-            self.assertEqual(len(urls), 1)
+            self.assertEqual(len(urls), 2)
             filas, check = S.filas_semana(f, tmp / "raw", rej)
-            self.assertEqual(len(filas), 3 * 14)
+            self.assertEqual(len(filas), (3 + 9) * 14)
             self.assertEqual(check["diferencias"], [])
             r = filas[0]
             self.assertEqual(r["rh_mean_pct"], 75.0)
             self.assertEqual(r["wind10_mean_ms"], 3.0)
             self.assertEqual(r["precip_mm"], 2.0)
             if HAVE_ML:
-                S.cmd_calcular(f, raw_dir=tmp / "raw", out_dir=tmp / "out", rejilla=rej)
+                cap = tmp / "capturas"
+                cap.mkdir()
+                S.cmd_calcular(f, raw_dir=tmp / "raw", out_dir=tmp / "out", rejilla=rej, reg_dir=tmp / "reg",
+                               capturas=cap)
                 d = json.loads((tmp / "out" / "ultimo.json").read_text(encoding="utf-8"))
-                self.assertEqual(len(d["puntos"]), 3)
+                self.assertEqual(len(d["puntos"]), 3 + 9)
                 p = d["puntos"][0]
                 self.assertEqual(len(p["et0_pasada"]), 7)
-                self.assertTrue(all(v is not None and v >= 0 for v in p["et0_pasada"] + p["et0_proxima"]))
+                self.assertTrue(all(v is not None and v >= 0 for v in p["et0_pasada"] + p["semana_hoy"]))
                 self.assertEqual(p["lluvia_pasada"], [2.0] * 7)
                 self.assertEqual(p["om_pasada"], [1.2] * 7)
-                m = sum(p["et0_pasada"]) / 7
-                self.assertAlmostEqual(p["ref_proxima"][0], 0.5 * m + 0.5 * p["clim_proxima"][0], places=2)
+                # un lunes: la semana de hoy es la del lunes, toda prevista (prevista cruda 1,2 x AHC de diciembre)
+                self.assertEqual(p["semana_hoy"], p["semana_lunes"])
+                self.assertEqual(p["semana_hoy_tipo"], ["prev"] * 7)
+                self.assertAlmostEqual(p["semana_hoy"][0], round(1.2 * d["ahc_mensual"]["12"], 3), places=3)
                 self.assertEqual(json.loads((tmp / "out" / "semanas.json").read_text()), ["2026-12-07"])
+                self.assertTrue((tmp / "reg" / "2026-12-07.json").exists())
+                self.assertIn("IB04", json.loads((tmp / "reg" / "2026-12-07.json").read_text())["puntos"])
+                est = [x for x in d["puntos"] if x["id"] == "IB04"][0]
+                self.assertFalse(est["siar_pasada"]["completa"])   # sin capturas: no hay SIAR
 
 
 class Rejilla(unittest.TestCase):
@@ -210,7 +220,8 @@ class Rejilla(unittest.TestCase):
         self.assertLess(d, 0.01)
 
     def test_rejilla_guardada(self):
-        rows = list(csv.DictReader(open(PW / "datos/rejilla.csv", encoding="utf-8")))
+        with open(PW / "datos/rejilla.csv", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
         self.assertGreater(len(rows), 150)
         amin, amax = R.altitude_range()
         for r in rows:

@@ -71,6 +71,29 @@ crontab -l
 Si un lunes GitHub falla, la página se puede publicar a mano con lo de `salida/<fecha>/site` (copiando
 `site/data/` en una rama y abriendo un PR), o relanzando el workflow (Actions → prototipo-web → Run workflow).
 
+## Verdad del marcador cuando acabe O1 (~29 de diciembre)
+
+El marcador («¿Cómo acertamos?») y los datos SIAR de las estaciones en la página leen la `EtPMon` de la sonda O1
+(`data/raw/siar_latencia/capturas/`), que ahora lanza cada hora en el minuto 41 el cron del servidor
+(`tools/siar_latency_server.py`). Cuando O1 tenga sus 28 días y se apague, hace falta seguir con **una captura ligera
+al día**. Es el mismo script, sin tocar nada, solo con otra frecuencia: cada ejecución pide `hoy−2..hoy` de las 9
+estaciones (9 consultas) y, la primera del día, el barrido `hoy−35..hoy−3` (unos 300 registros), que recoge las
+revisiones de SIAR. SIAR Sync no se modifica.
+
+Josep, al apagar O1:
+
+```bash
+crontab -l                                   # localiza la línea horaria de siar_latency_server.py (minuto 41)
+crontab -e                                   # cámbiala por la diaria de abajo
+```
+
+```cron
+# Verdad del marcador del prototipo web: una captura SIAR al día (09:41 hora local, cuando ya está el dato de ayer)
+41 9 * * * TZ=Europe/Madrid cd $HOME/Capitulo-2 && /usr/bin/python3 tools/siar_latency_server.py >> $HOME/siar_diaria.log 2>&1
+```
+
+Ajusta la ruta del repo a la que use hoy el cron horario. Pega aquí la salida de `crontab -l` cuando esté.
+
 ## Fase 1b (todavía no)
 
 El servidor aportará los datos SIAR de la semana para mostrarlos en las estaciones y, cuando lo decidan O1 y L25, la
