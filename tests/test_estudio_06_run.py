@@ -105,6 +105,18 @@ class Run06Test(unittest.TestCase):
                 self.assertEqual(f["models"], ["HGB_S0"])
         self.assertIn("HGB_TERRENO", folds[0]["models"])
 
+    def test_1b_adenda4_rejects_bajo_plastico(self):
+        r = self.m
+        orig = r.excluded_a4
+        try:
+            r.excluded_a4 = lambda: {"SE00"}
+            r.included.cache_clear()
+            with self.assertRaises(ValueError):
+                r.included()
+        finally:
+            r.excluded_a4 = orig
+            r.included.cache_clear()
+
     def test_2_wd_weight(self):
         import numpy as np
         w = self.m.wd_weight(np.array([5, 25, 87.5, 150, 300]), 25, 150)
@@ -142,6 +154,10 @@ class Run06Test(unittest.TestCase):
         w = pd.read_csv(r.RES / "error_semanal.csv")
         self.assertIn("media_E5", set(w.method))
         self.assertTrue((w.semanas_estacion > 0).all())
+        self.assertTrue({"mae_mm", "mae_rel_pct"} <= set(w.columns))
+        self.assertIn("informativo_sin_J01", js)
+        m = pd.read_csv(r.RES / "metrics.csv")
+        self.assertIn("r0_TEST_sin_J01", set(m.scope))
 
 
 if __name__ == "__main__":

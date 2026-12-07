@@ -29,6 +29,24 @@ def fake_catalog():
 
 
 class CatalogoTest(unittest.TestCase):
+    def test_adenda4_bajo_plastico(self):
+        body = json.dumps({"datos": json.loads(fake_catalog())["datos"] + [
+            {"Estacion": "Almonte BAJO  PLÁSTICO", "Codigo": "H103", "Termino": "a", "Longitud": "063100000W",
+             "Latitud": "371500000N", "Altitud": 30, "Fecha_Instalacion": "2004-01-01T00:00:00", "Fecha_Baja": None},
+            {"Estacion": "Plasticos del Sur", "Codigo": "H200", "Termino": "a", "Longitud": "063100000W",
+             "Latitud": "371500000N", "Altitud": 30, "Fecha_Instalacion": "2004-01-01T00:00:00", "Fecha_Baja": None}]}).encode()
+        codes = [r["station_code"] for r in cat.build_rows(body)]
+        self.assertNotIn("H103", codes)
+        self.assertIn("H200", codes)                      # solo «bajo plastico», no cualquier «plastico»
+        self.assertEqual(cat.excluded_codes(body), ["H103"])
+
+    def test_adenda4_real_catalog(self):
+        body, _ = cat.load_raw()
+        self.assertEqual(cat.excluded_codes(body), ["H102", "H103", "H104", "H105", "H106", "H107"])
+        for f in ("catalogo_estaciones.csv", "catalogo_descarga.csv"):
+            rows = list(__import__("csv").DictReader(open(ROOT / "studies/06_andalucia_extremadura/data" / f)))
+            self.assertFalse({"H102", "H103"} & {r["station_code"] for r in rows}, f)
+
     def test_dms(self):
         self.assertAlmostEqual(cat.dms("390036000N"), 39.01, places=4)
         self.assertAlmostEqual(cat.dms("012623000E"), 1 + 26 / 60 + 23 / 3600, places=6)

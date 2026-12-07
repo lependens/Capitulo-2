@@ -99,11 +99,14 @@ def main(argv=None):
     shutil.copyfile(a.qa, DATA / "qa_automatico.csv")
     catalog = read_csv(DATA / "catalogo_descarga.csv")
     inc = include(catalog, read_csv(DATA / "conteos_pm_validos.csv"), read_csv(DATA / "qa_automatico.csv"))
+    excl = set(json.loads((DATA / "catalogo_estaciones.manifest.json").read_text())["excluidas_adenda_4_bajo_plastico"])
+    assert not excl & {r["station_code"] for r in inc}, "estacion bajo plastico en la lista (adenda 4)"
     write(DATA / "estaciones_incluidas.csv", inc,
           ["station_code", "region", "anios_dev_300", "anios_test_300", "qa_status"])
     sub, alloc = radius_subset(inc)
     write(DATA / "subconjunto_radio.csv", sub, ["station_code", "region"])
-    man = {"regla": "thresholds_v6.json stations.inclusion + QA de thresholds_v6_1.json",
+    man = {"regla": "thresholds_v6.json stations.inclusion + QA de thresholds_v6_1.json; universo sin las estaciones "
+                    "bajo plastico (thresholds_v6_4.json)", "excluidas_adenda_4": sorted(excl),
            "semilla": SEED, "n_subconjunto": N_SUBSET, "asignacion": alloc,
            "n_incluidas": {reg: sum(r["region"] == reg for r in inc) for reg in ("Andalucia", "Extremadura")},
            "sha256": {p: sha256(DATA / p) for p in ("estaciones_incluidas.csv", "subconjunto_radio.csv",
