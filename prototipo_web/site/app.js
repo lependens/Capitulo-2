@@ -20,7 +20,7 @@
       marco: "Marco de plantación", superficie: "Superficie", elige_punto: "Elige un punto de Baleares en el mapa.",
       honestidad_t: "Lo que debes saber",
       h1: "La ET0 de una semana tiene un error típico de un 10 % (estudio 05.1). Más allá de eso, lo que más se equivoca es la lluvia y el Kc.",
-      h2: "La previsión de la semana que viene es experimental hasta que el estudio 04 la valide.",
+      h2: "La previsión de la semana que viene es la ET0 prevista por Open-Meteo corregida con un coeficiente mensual; es experimental hasta que el estudio 04 (fase B) la valide.",
       h3: "Open-Meteo sin corregir sobreestima la ET0 un ~19 % en Baleares (estudio 01); los riegos «inteligentes» que lo usan riegan de más.",
       h4: "Son necesidades netas a plena dotación con Kc tabulados de FAO-56. Es una herramienta de apoyo: no sustituye al asesoramiento técnico.",
       h5: "Fuera de Baleares no hay error conocido: todavía no está disponible.",
@@ -43,12 +43,12 @@
       ficha_siar: "web de SiAR",
       sem_pasada: "Semana pasada", sem_proxima: "Semana próxima",
       et0_corr: "ET0 corregida", et0_om: "ET0 de Open-Meteo sin corregir", lluvia: "Lluvia",
-      lluvia_ef: "de ella, efectiva", et0_prev: "ET0 prevista (experimental)", et0_ref: "Referencia: semana pasada + climatología",
-      error_semana: "error típico ≈ 10 %", error_prev: "experimental; error exploratorio ≈ 9 %", error_ref: "error ≈ 14 % (prueba exploratoria)",
+      lluvia_ef: "de ella, efectiva", et0_prev: "ET0 prevista (experimental)", et0_ref: "Referencia: lo normal en esta semana (climatología)",
+      error_semana: "error típico ≈ 10 %", error_prev: "experimental; error semanal exploratorio ≈ 9 %", error_ref: "error semanal ≈ 12 %",
       aviso_om: "Open-Meteo sin corregir da {p} respecto a la ET0 corregida (en Baleares, de media, +19 %).",
       aviso_lluvia: "La lluvia es la de Open-Meteo: reparte la lluvia en más días que un pluviómetro (estudio 05.1). Si tienes pluviómetro, fíate más de él.",
       riego: "Riego", riego_pasada: "Lo que necesitaba la semana pasada", riego_proxima_prev: "Para la semana próxima (con la previsión, experimental)",
-      riego_proxima_ref: "Para la semana próxima (con la referencia)", neto: "neto", bruto: "con la eficiencia del riego",
+      riego_proxima_ref: "Para la semana próxima (con lo normal de esta semana)", neto: "neto", bruto: "con la eficiencia del riego",
       por_arbol: "por árbol o planta", total: "en la superficie", kc: "Kc", fase: "fase",
       sobrante: "Lluvia de la semana pasada que queda en el suelo para la próxima: {v} mm (máximo {r} mm, el agua fácilmente utilizable).",
       sin_cultivo: "El cultivo no está en campo estos días (fuera de ciclo).",
@@ -68,7 +68,7 @@
       marco: "Marc de plantació", superficie: "Superfície", elige_punto: "Tria un punt de les Balears al mapa.",
       honestidad_t: "El que has de saber",
       h1: "L'ET0 d'una setmana té un error típic d'un 10 % (estudi 05.1). Més enllà d'això, el que més s'equivoca és la pluja i el Kc.",
-      h2: "La previsió de la setmana que ve és experimental fins que l'estudi 04 la validi.",
+      h2: "La previsió de la setmana que ve és l'ET0 prevista per Open-Meteo corregida amb un coeficient mensual; és experimental fins que l'estudi 04 (fase B) la validi.",
       h3: "Open-Meteo sense corregir sobreestima l'ET0 un ~19 % a les Balears (estudi 01); els regs «intel·ligents» que l'empren reguen de més.",
       h4: "Són necessitats netes a plena dotació amb Kc tabulats de FAO-56. És una eina de suport: no substitueix l'assessorament tècnic.",
       h5: "Fora de les Balears no hi ha error conegut: encara no està disponible.",
@@ -91,12 +91,12 @@
       ficha_siar: "web de SiAR",
       sem_pasada: "Setmana passada", sem_proxima: "Setmana que ve",
       et0_corr: "ET0 corregida", et0_om: "ET0 d'Open-Meteo sense corregir", lluvia: "Pluja",
-      lluvia_ef: "d'aquesta, efectiva", et0_prev: "ET0 prevista (experimental)", et0_ref: "Referència: setmana passada + climatologia",
-      error_semana: "error típic ≈ 10 %", error_prev: "experimental; error exploratori ≈ 9 %", error_ref: "error ≈ 14 % (prova exploratòria)",
+      lluvia_ef: "d'aquesta, efectiva", et0_prev: "ET0 prevista (experimental)", et0_ref: "Referència: el normal d'aquesta setmana (climatologia)",
+      error_semana: "error típic ≈ 10 %", error_prev: "experimental; error setmanal exploratori ≈ 9 %", error_ref: "error setmanal ≈ 12 %",
       aviso_om: "Open-Meteo sense corregir dona {p} respecte de l'ET0 corregida (a les Balears, de mitjana, +19 %).",
       aviso_lluvia: "La pluja és la d'Open-Meteo: reparteix la pluja en més dies que un pluviòmetre (estudi 05.1). Si tens pluviòmetre, fia-te'n més.",
       riego: "Reg", riego_pasada: "El que necessitava la setmana passada", riego_proxima_prev: "Per a la setmana que ve (amb la previsió, experimental)",
-      riego_proxima_ref: "Per a la setmana que ve (amb la referència)", neto: "net", bruto: "amb l'eficiència del reg",
+      riego_proxima_ref: "Per a la setmana que ve (amb el normal d'aquesta setmana)", neto: "net", bruto: "amb l'eficiència del reg",
       por_arbol: "per arbre o planta", total: "a la superfície", kc: "Kc", fase: "fase",
       sobrante: "Pluja de la setmana passada que queda al sòl per a la que ve: {v} mm (màxim {r} mm, l'aigua fàcilment utilitzable).",
       sin_cultivo: "El cultiu no és al camp aquests dies (fora de cicle).",
@@ -211,7 +211,8 @@
       h.push("<p class='aviso'>" + t("fuera_dominio", { a: fmt(p.alt, 0), min: fmt(dm[0], 0), max: fmt(dm[1], 0) }) + "</p>");
     }
     var ePas = Balance.suma(p.et0_pasada), oPas = Balance.suma(p.om_pasada), lPas = Balance.suma(p.lluvia_pasada);
-    var ePrev = Balance.suma(p.et0_proxima), eRef = Balance.suma(p.ref_proxima);
+    var prevS = p.ahc_proxima || p.et0_proxima, refS = p.clim_proxima || p.ref_proxima;
+    var ePrev = Balance.suma(prevS), eRef = Balance.suma(refS);
     var pe = Balance.lluviaEfectiva(p.lluvia_pasada, p.et0_pasada);
     h.push("<table class='res'><caption>" + t("sem_pasada") + " (" + datos.dias_pasada[0] + " – " + datos.dias_pasada[6] + ")</caption>");
     h.push(fila(t("et0_corr"), fmt(ePas, 1) + " mm", t("error_semana") + " (05.1)"));
@@ -231,8 +232,8 @@
     var kp = kcs(cultivo, "pasada"), kn = kcs(cultivo, "proxima");
     var base = { et0Pasada: p.et0_pasada, kcPasada: kp, lluviaPasada: p.lluvia_pasada,
                  raw: Balance.raw(cdef, suelo), eficiencia: eficiencia(), superficieM2: superficie() };
-    var rPrev = Balance.necesidad(Object.assign({}, base, { et0Proxima: p.et0_proxima, kcProxima: kn }));
-    var rRef = Balance.necesidad(Object.assign({}, base, { et0Proxima: p.ref_proxima, kcProxima: kn }));
+    var rPrev = Balance.necesidad(Object.assign({}, base, { et0Proxima: prevS, kcProxima: kn }));
+    var rRef = Balance.necesidad(Object.assign({}, base, { et0Proxima: refS, kcProxima: kn }));
     var faseTxt = $("fase").value === "calendario" ? T[lang].fases[datos.kc[cultivo].fase_proxima[0]] : t("fase_" + $("fase").value).toLowerCase();
     var kcMed = kn.filter(function (x) { return x !== null; });
     h.push("<h3>" + t("riego") + " · " + esc(T[lang].cultivos[cultivo]) + "</h3>");
