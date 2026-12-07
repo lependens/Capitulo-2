@@ -103,6 +103,22 @@ def records(body: bytes):
     return datos
 
 
+def _plain(text):
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFD", str(text)) if unicodedata.category(ch) != "Mn").lower()
+
+
+def bajo_plastico(name):
+    """Adenda 4 (thresholds_v6_4.json): estacion dentro de invernadero segun el nombre del catalogo."""
+    return "bajo plastico" in " ".join(_plain(name).split())
+
+
+def excluded_codes(body: bytes):
+    """Codigos fuera del universo por la adenda 4 (solo metadatos)."""
+    return sorted(str(r.get("Codigo", "")).strip().upper() for r in records(body)
+                  if region_of(str(r.get("Codigo", ""))) and bajo_plastico(r.get("Estacion", "")))
+
+
 def build_rows(body: bytes):
     rows = []
     for r in records(body):
@@ -110,6 +126,8 @@ def build_rows(body: bytes):
         region = region_of(code)
         if region is None:
             continue
+        if bajo_plastico(r.get("Estacion", "")):
+            continue  # adenda 4: fuera del universo
         alta, baja = civil_date(r.get("Fecha_Instalacion")), civil_date(r.get("Fecha_Baja"))
         pre = int(bool(alta) and date.fromisoformat(alta) <= LAST_INSTALL
                   and (not baja or date.fromisoformat(baja) >= FIRST_BAJA))
@@ -174,7 +192,8 @@ def cmd_build():
            "csv": OUT.relative_to(ROOT).as_posix(), "sha256_csv": sha256_bytes(OUT.read_bytes()),
            "csv_descarga": OUT_DESCARGA.relative_to(ROOT).as_posix(),
            "sha256_csv_descarga": sha256_bytes(OUT_DESCARGA.read_bytes()),
-           "regions": REGIONS, "prefiltro": {"last_install": LAST_INSTALL.isoformat(),
+           "regions": REGIONS,
+           "excluidas_adenda_4_bajo_plastico": excluded_codes(body), "prefiltro": {"last_install": LAST_INSTALL.isoformat(),
                                              "first_baja": FIRST_BAJA.isoformat()},
            "n": {f"{reg}_prefiltro{p}": c for (reg, p), c in sorted(by.items())}}
     OUT_MANIFEST.write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

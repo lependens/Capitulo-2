@@ -95,6 +95,7 @@ R0_MODELS = ["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "H
              "HGB_S0_E5", "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO"]
 TRAIN_START = {"HGB_S0_2017": "2017-01-01"}
 RADIUS_MODELS = ["HGB_S0"]
+SIN = "J01"  # adenda 4: informativo sin esta estacion
 
 
 # ---------------------------------------------------------------- features
@@ -160,9 +161,24 @@ def stations():
     return st
 
 
+EXCLUDED_A4_FILE = HERE / "data/catalogo_estaciones.manifest.json"
+
+
+def excluded_a4():
+    """Adenda 4: estaciones bajo plastico, fuera del universo (entrenamiento, evaluacion, red, grupos)."""
+    try:
+        return set(json.loads(EXCLUDED_A4_FILE.read_text(encoding="utf-8"))["excluidas_adenda_4_bajo_plastico"])
+    except (FileNotFoundError, KeyError):
+        return set()
+
+
 @lru_cache(maxsize=1)
 def included():
-    return sorted(_read("estaciones_incluidas.csv").station_code)
+    inc = sorted(_read("estaciones_incluidas.csv").station_code)
+    bad = excluded_a4() & set(inc)
+    if bad:
+        raise ValueError(f"estaciones bajo plastico en la lista (adenda 4): {sorted(bad)}")
+    return inc
 
 
 @lru_cache(maxsize=1)
@@ -660,7 +676,8 @@ def bias_summary(t0):
 
 def weekly_error(t0):
     """I4, como el 05.1: semanas lunes-domingo completas (7 dias en la cohorte) por estacion; RMSE de la suma de 7
-    dias en mm y relativo a la ET0 semanal media de la PM (%)."""
+    dias en mm y relativo a la ET0 semanal media de la PM (%). Ademas MAE de la suma semanal en % (MAE / media de la
+    suma semanal de PM), la metrica de referencia del proyecto para comunicar errores."""
     rows = []
     d = t0.assign(semana=pd.to_datetime(t0.date).dt.to_period("W-SUN"))
     for m in R0_METHODS:
@@ -671,8 +688,11 @@ def weekly_error(t0):
         g = g[g.n == 7]
         if len(g):
             rmse = float(np.sqrt(((g.p - g.pm) ** 2).mean()))
+            mae = float((g.p - g.pm).abs().mean())
             rows.append({"method": m, "semanas_estacion": int(len(g)), "rmse_mm": rmse,
-                         "rmse_rel_pct": 100 * rmse / float(g.pm.mean()), "sesgo_mm": float((g.p - g.pm).mean())})
+                         "rmse_rel_pct": 100 * rmse / float(g.pm.mean()), "sesgo_mm": float((g.p - g.pm).mean()),
+                         # metrica de referencia del proyecto (Baleares, semana pasada con HGB-S0: 7,9 %)
+                         "mae_mm": mae, "mae_rel_pct": 100 * mae / float(g.pm.mean())})
     return pd.DataFrame(rows)
 
 
@@ -696,17 +716,32 @@ def cmd_report():
     for r in [0] + RADII:
         rows += metric_rows(trad[trad.r == r], RADIUS_METHODS, f"radio_r{r}_TEST")
     rows += strata(t0)
+    # adenda 4: informativo con las metricas principales sin J01 (Huesa, 70 dias con EtPMon > 12; no se toca)
+    rows += metric_rows(t0[t0.station_code != SIN], R0_METHODS, f"r0_TEST_sin_{SIN}")
+    for r in [0] + RADII:
+        rows += metric_rows(trad[(trad.r == r) & (trad.station_code != SIN)], RADIUS_METHODS,
+                            f"radio_r{r}_TEST_sin_{SIN}")
     pd.DataFrame(rows).to_csv(RES / "metrics.csv", index=False, float_format="%.6f")
     by_st = []
     for s, g in t0.groupby("station_code"):
         by_st += [{"station_code": s, **r} for r in metric_rows(g, R0_METHODS, "r0_TEST")]
     pd.DataFrame(by_st).to_csv(RES / "metrics_by_station.csv", index=False, float_format="%.6f")
     weekly_error(t0).to_csv(RES / "error_semanal.csv", index=False, float_format="%.6f")
+    weekly_error(t0[t0.station_code != SIN]).to_csv(RES / f"error_semanal_sin_{SIN}.csv", index=False,
+                                                    float_format="%.6f")
     curve = pd.DataFrame([{"r_km": r, "method": m, **lc.metrics(g[m].to_numpy(), g.pm.to_numpy())}
                           for r, g in trad.groupby("r") for m in RADIUS_METHODS if np.isfinite(g[m]).all()])
     curve.to_csv(RES / "curva_radio.csv", index=False, float_format="%.6f")
     h = hypotheses(r0, rad)
+    sin = r0.station_code != SIN
+    t_sin = t0[t0.station_code != SIN]
     out = {"hipotesis": h, "decision_servicio": decision(h), "informativo": informative(r0, rad),
+           f"informativo_sin_{SIN}": {"presente_en_cohorte": bool((~sin).any()),
+                                      "media_vs_HGB_S0": compare(t_sin, "media", "HGB_S0", "2020-2025"),
+                                      "media_vs_IDW": compare(t_sin, "media", "IDW", "2020-2025"),
+                                      "HGB_TERRENO_vs_HGB_S0": compare(t_sin, "HGB_TERRENO", "HGB_S0", "2020-2025")
+                                      if "HGB_TERRENO" in t_sin else None,
+                                      "HGB_S0_AG_vs_HGB_S0": compare(t_sin, "HGB_S0_AG", "HGB_S0", "2020-2025")},
            "cohorte": {"r0_TEST": int(len(t0)), "r0_estaciones": int(t0.station_code.nunique()),
                        "r0_2026": int((r0.period == "C26").sum()), "radio_TEST_por_r": int(len(trad) // (len(RADII) + 1))
                        if len(trad) else 0, "radio_estaciones": int(trad.station_code.nunique())},
