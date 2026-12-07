@@ -1,0 +1,55 @@
+name: estudio06-pm-release
+
+# Estudio 06: recalcula la referencia PM de Andalucia y Extremadura con el MISMO commit de Capitulo-1 que la lista
+# publicada (lista.manifest.json), comprueba que los SHA256 coinciden y sube los .csv.gz a la release datos-06 para
+# Kaggle. Solo despues de publicar la lista (regla de oro). No se commitea ninguna PM en git.
+# Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio06-pm-release
+
+on:
+  repository_dispatch:
+    types: [estudio06-pm-release]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      D: studies/06_andalucia_extremadura
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit de Capitulo-1 de la lista
+        id: c1
+        run: echo "sha=$(python3 -c "import json;print(json.load(open('$D/data/lista.manifest.json'))['capitulo1_git_sha'])")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: lependens/Capitulo-1
+          ref: ${{ steps.c1.outputs.sha }}
+          path: _c1
+          sparse-checkout: |
+            datos_siar_v3
+            scientific_pipeline
+            data_quality
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calcular, comprobar y subir
+        run: |
+          pip install --quiet numpy pandas
+          python $D/referencia.py calcular --capitulo1 _c1 --out "$RUNNER_TEMP/pm"
+          python3 - "$RUNNER_TEMP/pm" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          d = Path(sys.argv[1])
+          man = json.load(open("studies/06_andalucia_extremadura/data/lista.manifest.json"))["pm_fuera_del_repo"]
+          bad = [f for f, h in man.items() if hashlib.sha256((d / f).read_bytes()).hexdigest() != h]
+          print("SHA256 de la PM:", "IGUALES" if not bad else f"DISTINTOS {bad}")
+          sys.exit(1 if bad else 0)
+          PY
+          cd "$RUNNER_TEMP/pm" && for f in reference_ae.csv siar_inputs_ae.csv reference_ae_2000_2003.csv siar_inputs_ae_2000_2003.csv; do gzip -n -9 -f $f; done
+          sha256sum *.csv.gz
+          gh release upload datos-06 *.csv.gz --clobber -R "$GITHUB_REPOSITORY"
