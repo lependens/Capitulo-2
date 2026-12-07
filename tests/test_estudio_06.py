@@ -406,3 +406,26 @@ class Era5Test(unittest.TestCase):
             self.assertEqual(reqs[0]["date"], ["2003-12-31/2026-10-31"])
             self.assertEqual(e5.pending(raw, csvp), [])
             self.assertEqual(e5.cells(raw)["AL01"], [37.0, -6.0])
+
+
+class ReferenciaTandasTest(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("pandas"), "sin pandas")
+    def test_batched_equals_single(self):
+        """Por tandas sale lo mismo que de golpe (Baleares, 2020, con el Capitulo-1 local si esta)."""
+        c1 = Path("/home/claude/Capitulo-1")
+        if not (c1 / "datos_siar_v3/IB01_datos_completos.csv").exists():
+            self.skipTest("sin Capitulo-1 local")
+        codes = ["IB01", "IB02", "IB03", "IB04", "IB05"]
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            old = ref06.BATCH
+            try:
+                ref06.BATCH = 2
+                ref06.build_batched(c1, "datos_siar_v3", "2020-01-01", "2020-12-31", codes, td, "ae", "_t")
+                ref06.BATCH = 99
+                (td / "uno").mkdir()
+                ref06.build_batched(c1, "datos_siar_v3", "2020-01-01", "2020-12-31", codes, td / "uno", "ae", "_t")
+            finally:
+                ref06.BATCH = old
+            for k in ("reference", "siar_inputs"):
+                self.assertEqual((td / f"{k}_ae_t.csv").read_text(), (td / "uno" / f"{k}_ae_t.csv").read_text())

@@ -121,6 +121,39 @@ def cmd_control(c1, raw_subdir, out_json):
         raise SystemExit("CONTROL FALLIDO: se para.")
 
 
+BATCH = 16  # estaciones por tanda: la PM es por estacion y dia, asi que el resultado no depende de la tanda
+
+
+def build_batched(c1, raw_subdir, start, end, codes, out_dir, tag, suffix):
+    """build + export por tandas de BATCH estaciones (las 128 de golpe pasan de 6 GB de memoria) y concatena."""
+    parts = {"reference": [], "siar_inputs": []}
+    infos = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for i in range(0, len(codes), BATCH):
+            chunk = codes[i:i + BATCH]
+            combined, info = build(c1, raw_subdir, start, end, chunk, {c: "PASS" for c in chunk},
+                                   catalog_metadata(chunk), tmp, f"{tag}_{i:03d}")
+            for kind, keep in (("reference", br.REF_KEEP), ("siar_inputs", br.INP_KEEP)):
+                p = Path(tmp) / f"{kind}_{i:03d}.csv"
+                br.export(combined, p, keep, start, end)
+                parts[kind].append(p)
+            combined.unlink()
+            infos.append(info)
+            print(f"tanda {i // BATCH + 1}: {len(chunk)} estaciones", flush=True)
+        for kind, files in parts.items():  # concatena el texto tal cual (mismo formato que export_reference)
+            with open(out_dir / f"{kind}_ae{suffix}.csv", "w", encoding="utf-8", newline="") as out_f:
+                for j, f in enumerate(files):
+                    lines = Path(f).read_text(encoding="utf-8").splitlines(keepends=True)
+                    out_f.writelines(lines if j == 0 else lines[1:])
+    out = {k: v for k, v in infos[0].items() if k not in ("raw_files_sha256", "quality_status_by_station",
+                                                          "station_metadata", "rows", "combined_csv",
+                                                          "combined_csv_sha256")}
+    out["raw_files_sha256"] = {k: v for i in infos for k, v in i["raw_files_sha256"].items()}
+    out["rows"] = sum(i["rows"] for i in infos)
+    out["tandas"] = len(infos)
+    return out
+
+
 def valid_counts(reference_csv):
     """Dias con PM valida (finita y >= 0, quality_status PASS) por estacion y anio. No devuelve valores de PM."""
     import pandas as pd
@@ -145,11 +178,7 @@ def cmd_calcular(c1, raw_subdir, out_dir):
         for c in codes:
             w.writerow([c, qa[c]["status"], qa[c]["problemas"], qa[c]["detalle"], qa[c]["sha256"]])
     ok = [c for c in codes if qa[c]["status"] == "PASS"]
-    status = {c: "PASS" for c in ok}
-    with tempfile.TemporaryDirectory() as tmp:
-        combined, info = build(c1, raw_subdir, START, END, ok, status, catalog_metadata(ok), tmp, "ae")
-        br.export(combined, out_dir / "reference_ae.csv", br.REF_KEEP, START, END)
-        br.export(combined, out_dir / "siar_inputs_ae.csv", br.INP_KEEP, START, END)
+    info = build_batched(c1, raw_subdir, START, END, ok, out_dir, "ae", "")
     valid_counts(out_dir / "reference_ae.csv").to_csv(out_dir / "conteos_pm_validos.csv", index=False,
                                                        lineterminator="\n")
     info["qa"] = {c: qa[c]["status"] for c in codes}
@@ -161,11 +190,7 @@ def cmd_calcular(c1, raw_subdir, out_dir):
         w.writerow(["station_code", "qa_status", "problemas", "detalle"])
         for c in ok:
             w.writerow([c, qa_ext[c]["status"], qa_ext[c]["problemas"], qa_ext[c]["detalle"]])
-    with tempfile.TemporaryDirectory() as tmp:
-        combined, info_ext = build(c1, raw_subdir, START_EXT, END_EXT, ok_ext, {c: "PASS" for c in ok_ext},
-                                   catalog_metadata(ok_ext), tmp, "ae_2000_2003")
-        br.export(combined, out_dir / "reference_ae_2000_2003.csv", br.REF_KEEP, START_EXT, END_EXT)
-        br.export(combined, out_dir / "siar_inputs_ae_2000_2003.csv", br.INP_KEEP, START_EXT, END_EXT)
+    info_ext = build_batched(c1, raw_subdir, START_EXT, END_EXT, ok_ext, out_dir, "ae_2000_2003", "_2000_2003")
     info["ampliacion_2000_2003"] = {k: v for k, v in info_ext.items() if k != "station_metadata"}
     (out_dir / "build_info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"QA: {sum(v['status'] == 'PASS' for v in qa.values())} PASS, "

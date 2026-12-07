@@ -68,7 +68,7 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 | 0. Open-Meteo | En marcha: workflow diario `estudio06-openmeteo` (8.500 llamadas ponderadas/día, cota conservadora de 26 por estación-año): 2.856 trozos, unos 9 días | crudos en la release `datos-06`; `data/raw_om/manifest.csv`, `data/assets.csv` |
 | 0. AgERA5 | En marcha: workflow diario `estudio06-agera5` (`tools/fetch_agera5.py` del 03.4 con un envoltorio paralelo en `descarga.py`, celda de 0,1° más cercana, 2004-01-01..2026-10-31, 4 peticiones en paralelo) | release `datos-06`; `data/raw_ag/manifest.csv` |
 | 2. Referencia | Código listo (`referencia.py`, reutiliza `tools/build_reference_from_raw.py`). **Control de Baleares superado:** 19.272 filas de 2020–2025 iguales, diferencia máxima 3·10⁻⁸ mm/día, metadatos del catálogo iguales a los de Capitulo-1 | `results/control_baleares.json` |
-| 3. Lista | Código listo (`lista.py`); espera a los crudos SIAR de estas regiones en `datos_siar_v3` | — |
+| 3. Lista | **Publicada (2026-12-07):** PM calculada fuera del repo (QA automático: 128 PASS); **127 incluidas** (91 + 36; fuera CA10 por la regla); subconjunto de radio 29 + 11 (semilla 20261201) | `data/estaciones_incluidas.csv`, `data/subconjunto_radio.csv`, `data/lista.manifest.json` (SHA256, también de la PM) |
 | 5. Cálculo | Código listo y validado con Baleares (ver abajo) | `run.py`, `kaggle_session.sh` |
 | 4. Terreno | Hecho para las 130: Copernicus DEM GLO-30 (25 tiles con SHA256) y costa de Natural Earth | `terreno.py`, `data/terreno.csv`, `data/terreno.manifest.json` |
 
