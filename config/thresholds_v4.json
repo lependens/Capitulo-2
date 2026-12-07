@@ -1,7 +1,7 @@
 {
-  "_comment": "Criterios de la FASE B (confirmatoria) del estudio 04, prevision de ET0. PROPUESTA revisada por la fase A (2026-12-03, exploratoria): se congelan con un PR aprobado por el usuario ANTES de evaluar ninguna fila del periodo de captura. La fase A no tiene veredicto.",
+  "_comment": "Criterios de la FASE B (confirmatoria) del estudio 04, prevision de ET0. Revisada por la fase A (2026-12-03, exploratoria) y por el chat director (2026-12-07: metrica principal semanal, margen del 5 % como en el 07, regla fijada). Se congelan al fusionar el PR que pone status CONGELADO, aprobado por Josep, ANTES de evaluar ninguna fila del periodo de captura. La fase A no tiene veredicto.",
   "version": "4",
-  "status": "PROPUESTA",
+  "status": "CONGELADO",
   "reference": "PM_FAO56_V1 de SIAR del dia D+L",
   "horizons_days": [
     1,
@@ -36,16 +36,18 @@
   "statistics": {
     "paired_ci": "bootstrap de bloques estacion-mes (108 en un anio), 2000 replicas, semilla 20261126; sensibilidad con bloques semana ISO de toda la red (obligatoria en las comparaciones con la persistencia, cuyo error va junto entre estaciones)",
     "practical_threshold_mm_dia": 0.05,
-    "practical_threshold_semanal_pct": 5
+    "practical_threshold_semanal_pct": 5,
+    "margin": "5 % de la media de la suma semanal de PM de la cohorte de test (se calcula una vez, se informa en mm y queda fijo en el bootstrap); misma justificacion que config/thresholds_v7.json (equivalence_margin)"
   },
   "hypotheses": {
-    "P4_1": "Para L = 1..7: HGB - persistencia operativa (PERS_Dm1) < 0 con IC95 < 0 (suelo minimo: la fase A la gana por 0,36-0,40 mm/dia)",
-    "P4_2": "Para L = 1..7: HGB - ET0 prevista cruda < 0 con IC95 < 0",
-    "P4_3": "Para L = 1..3: HGB - ET0 prevista x AHC (RAW_AHC) < 0 con IC95 < 0 (fase A: -0,05 a -0,07, en el limite del umbral practico)",
-    "P4_4": "Suma semanal: error relativo de HGB menor que el de la prevision oficial (SIAR/AEMET) donde haya captura",
-    "informativo": "habilidad frente a climatologia por horizonte; RAW_AHC en L = 4..7; ECMWF captura propia frente a Open-Meteo; HGB_L frente a HGB por horizonte; F2; por estacion; error semanal por estacion del anio; degradacion respecto a la fase A (efecto del plazo efectivo de previous_dayN)"
+    "P4_1": "Semana: MAE(HGB) - MAE(PERS_Dm1) < 0 con IC95 < 0 (suelo; tambien con bloques semana de red)",
+    "P4_2": "Semana: MAE(HGB) - MAE(RAW) < 0 con IC95 < 0",
+    "P4_3": "Semana: HGB frente a RAW_AHC. SUPERIOR si la diferencia de MAE es <= -margen y su IC95 < 0; EQUIVALENTE si el TOST (IC90) cae dentro de +-margen; en otro caso, no concluyente",
+    "P4_4": "Semana: MAE relativo del metodo elegido menor que el de la prevision oficial (SIAR/AEMET) donde haya captura, IC95 < 0",
+    "P4_5_via_comercial": "Semana: el metodo elegido aplicado a la captura ECMWF propia (ecmwf_ifs, 0,25 grados; 0,1 grados informativo desde el 2026-12-04) tiene un MAE relativo como mucho 2 puntos peor que con Open-Meteo best_match (diferencia y su IC95 informados; se cumple si el extremo superior del IC95 <= 2 puntos)",
+    "informativo": "P4_3 diaria en L = 1..3 (la de la propuesta anterior); habilidad frente a climatologia por horizonte; HGB_L frente a HGB por horizonte; F2; por estacion y estacion del anio; degradacion respecto a la fase A (efecto del plazo efectivo de previous_dayN); HGB-S0 del 03.2 aplicado a la prevision"
   },
-  "interpretation_rule": "A fijar al congelar. Propuesta: P4_1 y P4_2 son condicion necesaria. Si ademas P4_3 se cumple hasta L = 3 con diferencia >= 0,05, el servicio ofrece el modelo diario a 3 dias y la suma semanal a 7; si P4_3 no se cumple o la diferencia es < 0,05, el servicio usa ET0 prevista x AHC (mas simple) con el error anunciado del modelo que gane, y la suma semanal. Si solo P4_4 mejora a la oficial, el servicio ofrece la prevision semanal.",
+  "interpretation_rule": "(1) P4_1 y P4_2 son condicion necesaria: si no se cumplen, el servicio no ofrece prevision y muestra la climatologia. (2) P4_3 SUPERIOR -> el servicio usa HGB por horizonte; EQUIVALENTE o no concluyente -> usa ET0 prevista x AHC (mas simple de mantener y auditar). (3) El error que se anuncia es el MAE semanal relativo observado del metodo elegido, con su IC95. (4) P4_4 -> el servicio puede decir que mejora la prevision oficial; si no, no lo dice. (5) P4_5 se cumple -> la prevision del servicio puede salir de la captura ECMWF propia (licencia CC-BY) sin Open-Meteo. (6) Seguimiento en vivo: desde la congelacion, el error semanal de las semanas ya cerradas se puede publicar cada semana (web y ESTADO) como descriptivo; ningun corte intermedio cambia metodos, margen ni regla, y el veredicto solo se da con el anio completo (2027-11-30).",
   "caveats": [
     "Referencia calculada.",
     "Un solo anio de test: cubre las estaciones del anio una vez.",
@@ -61,5 +63,10 @@
     "error_reciente": "HGB con el error reciente de la red no aporta: se quita de los inputs",
     "bloques": "autocorrelacion del error 0,3 a 1 dia, 0,15 a 7, 0,10 a 30; correlacion entre estaciones 0,03-0,15 para HGB. Estacion-anio deja 9 bloques en un anio",
     "entrenamiento": "previous runs empieza en 2024; anadir 2026-01..11 (antes del test) da separacion temporal y un tercer invierno"
+  },
+  "metrics": {
+    "primary": "error de la ET0 SEMANAL prevista: suma D+1..D+7 de cada emision con los 7 horizontes frente a la suma de PM; MAE en mm/semana y relativo (MAE / media de la suma semanal de PM de la cohorte, %). Es la metrica de referencia del proyecto para comunicar el error (la fase A la usa: 8,1 % HGB_PL, 8,6 % RAW_AHC, 12,5 % climatologia, 17,7 % persistencia)",
+    "co_primary": "sesgo por estacion de la suma semanal (mm/semana); se informan mediana de |sesgo| y estaciones con |sesgo| > 1,4 mm/semana",
+    "secondary": "RMSE semanal; RMSE y MAE diarios por horizonte L = 1..7 (las tablas de la fase A); por estacion del anio"
   }
 }
