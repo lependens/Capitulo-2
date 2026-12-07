@@ -76,6 +76,8 @@ Open-Meteo: datos CC BY 4.0, API gratuita solo no comercial. ECMWF datos abierto
 
 ## Fase A: informe exploratorio (2026-12-03)
 
+> Versión en lenguaje llano: [FASE_A_ANALISIS_SENCILLO.md](FASE_A_ANALISIS_SENCILLO.md).
+
 > **Exploratorio. Sin veredicto.** Todo lo de esta sección es fase A: se miró todo lo que se quiso y no decide nada. No se ha usado ninguna fila desde 2026-12-01 ni ninguna captura propia (salvo para comprobar que la captura ECMWF se lee; tests en `tests/test_ecmwf_daily.py`).
 
 ### Qué se hizo
