@@ -33,6 +33,21 @@ for z in glob.glob(os.path.join(src, "**", "celdas_06*.zip"), recursive=True):
                 n += 1
 print(f"ficheros recuperados de sesiones anteriores: {n}")
 PY
+# PM (fuera de git, assets de la release datos-06; publica): se descarga y se comprueba contra lista.manifest.json
+REL=https://github.com/lependens/Capitulo-2/releases/download/datos-06
+for f in reference_ae.csv siar_inputs_ae.csv reference_ae_2000_2003.csv siar_inputs_ae_2000_2003.csv; do
+  [ -f "$D/data/$f.gz" ] || curl -sSfL -o "$D/data/$f.gz" "$REL/$f.gz" || { echo "no se pudo bajar $f.gz (activa Internet en el cuaderno)"; exit 1; }
+done
+python - "$D/data" <<'PY' || exit 1
+import gzip, hashlib, json, sys
+from pathlib import Path
+d = Path(sys.argv[1])
+man = json.load(open(d / "lista.manifest.json"))["pm_fuera_del_repo"]
+bad = [f for f, h in man.items() if hashlib.sha256(gzip.open(d / (f + ".gz")).read()).hexdigest() != h]
+print("PM:", "SHA256 iguales a la lista publicada" if not bad else f"SHA256 DISTINTOS {bad}")
+sys.exit(1 if bad else 0)
+PY
+[ -f "$D/data/openmeteo_archive.csv.gz" ] || { echo "falta la tabla de Open-Meteo: la descarga no ha terminado"; exit 1; }
 export OMP_NUM_THREADS=1
 [ -f "$D/results/seleccion.json" ] || OMP_NUM_THREADS=$(nproc) python "$D/run.py" select || exit 1
 python "$D/run.py" fit --list
