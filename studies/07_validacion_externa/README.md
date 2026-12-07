@@ -89,3 +89,7 @@ El 06 mide el modelo dentro de Andalucía y Extremadura, dejando fuera una estac
 - **Galicia:** con 4 estaciones solo es descriptiva. Usar otra red (MeteoGalicia) sería otro estudio, con otra referencia y otra licencia sin verificar.
 - **Murcia:** dos redes con mantenimiento distinto; por eso se informa por red.
 - **Solape con una posible comparación en la cuenca del Júcar (L27):** incluye estaciones de Albacete y Cuenca. Para no romper el ciego del 07, esa comparación va **después** del 07.
+
+## Adenda 4 del 06 (2026-12-07)
+
+La exclusión de estaciones **bajo plástico** ([`config/thresholds_v6_4.json`](../../config/thresholds_v6_4.json)) se aplica también al catálogo de Castilla-La Mancha, Murcia y Galicia antes de publicar la lista.

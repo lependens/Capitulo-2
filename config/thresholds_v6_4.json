@@ -1,0 +1,17 @@
+{
+  "_comment": "Adenda 4 a thresholds_v6.json (estudio 06), del chat director el 2026-12-07 tras el inventario de datos de Andalucia y Extremadura (Capitulo-1, data_quality/siar/inventario-andalucia-extremadura-20261206, que solo cuenta registros y rangos). Se congela al fusionar su PR, ANTES de que exista en el repo o se haya calculado ninguna PM de Andalucia o Extremadura. Corrige el universo de estaciones; no cambia hipotesis, metodos, periodos ni estadistica.",
+  "version": "6.4",
+  "status": "CONGELADO",
+  "amends": ["config/thresholds_v6.json", "config/thresholds_v6_1.json", "config/thresholds_v7.json (mismo procedimiento de referencia y universo)"],
+  "why": "Hay estaciones SIAR instaladas DENTRO de invernaderos (nombre del catalogo con 'bajo plastico'). No representan una superficie de referencia al aire libre. SIAR casi nunca publica su EtPMon, pero el 06 calcula la PM con las variables, asi que H102 (desde 2008) y H103 (desde 2011) pasan el prefiltro de fechas y podrian cumplir la regla de inclusion y entrar en el entrenamiento, en la red de la IDW y en la evaluacion.",
+  "universe_exclusion": {
+    "rule": "Se excluye del universo (entrenamiento, evaluacion, pool de la IDW y de la estacion vecina, grupos espaciales) toda estacion cuyo nombre en el catalogo SIAR contenga 'bajo plastico' (sin distinguir mayusculas ni tildes). Regla sobre metadatos, sin mirar ningun valor",
+    "afectadas_06": ["H102 (IFAPA Centro Huelva. El Cebollar Bajo Plastico)", "H103 (Almonte bajo plastico)"],
+    "afectadas_fuera_del_prefiltro": ["H104", "H105", "H106", "H107 (ya fuera por fechas)"],
+    "07": "La misma regla se aplica al catalogo de Castilla-La Mancha, Murcia y Galicia antes de publicar su lista"
+  },
+  "lo_que_no_cambia": [
+    "Las sustituciones en el mismo sitio (BA03 -> BA08, CC08 -> CC18, J10 -> J16) no filtran informacion: solo la nueva de cada pareja pasa el prefiltro.",
+    "Los 121 dias con EtPMon > 12 (70 en J01, Huesa) y los 124 con humedad > 100 % no se tocan: el QA sigue siendo el de la adenda 1. Informativo: el informe repite las metricas principales sin J01 y lo dice."
+  ]
+}
