@@ -5,7 +5,7 @@ name: estudio052_descargas
 #   gh api repos/lependens/capitulo-2/dispatches -f event_type=estudio052_descargas
 on:
   repository_dispatch:
-    types: [estudio052_descargas]
+    types: [estudio052_descargas, estudio052_imerg]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   opera:
+    if: github.event.action != 'estudio052_imerg'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -39,6 +40,7 @@ jobs:
           path: out
 
   otras:
+    if: github.event.action != 'estudio052_imerg'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -65,8 +67,32 @@ jobs:
           name: ${{ matrix.what }}
           path: out
 
+  imerg:
+    if: github.event.action == 'estudio052_imerg'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_API_KEY }}
+        run: python -u tools/download_052.py out imerg ${{ matrix.year }} 2>&1 | tee out_log_imerg_${{ matrix.year }}.txt
+      - if: always()
+        run: mkdir -p out && cp out_log_*.txt out/
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: imerg-${{ matrix.year }}
+          path: out
+
   guardar:
-    needs: [opera, otras]
+    needs: [opera, otras, imerg]
     if: always()
     runs-on: ubuntu-latest
     steps:

@@ -121,6 +121,14 @@ def load_points(path, col="point"):
     return d.pivot_table(index="date", columns=col, values="precip_mm", aggfunc="first")
 
 
+def load_imerg():
+    fs = sorted((RAW / "imerg").glob("imerg_daily*.csv.gz"))
+    if not fs:
+        return None
+    d = pd.concat(pd.read_csv(f) for f in fs).drop_duplicates(["point", "date"])
+    return d.pivot_table(index="date", columns="point", values="precip_mm", aggfunc="first")
+
+
 def load_opera(cal):
     fs = sorted((RAW / "opera").glob("opera_daily_*.csv.gz"))
     if not fs:
@@ -149,7 +157,7 @@ def build_sources(cal):
     om = load_om(cal)
     opera = load_opera(cal)
     eur = load_points(RAW / "euradclim/euradclim_daily.csv.gz")
-    imerg = load_points(RAW / "imerg/imerg_daily.csv.gz")
+    imerg = load_imerg()
     coh = cohort(cal, stations)
     allpos = {**pos, **apos}
     frames, excl = [], {}
