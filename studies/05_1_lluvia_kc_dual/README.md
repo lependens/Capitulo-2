@@ -127,6 +127,33 @@ Todas las fuentes de los dos periodos están en `results/error_semanal_mensual.c
 
 ![Error de la ET0 semanal](figures/error_et0_semanal.png)
 
+### Añadido post hoc (2026-12-08): MAE relativo e intervalos de confianza
+
+**No es un criterio congelado.** Lo pidió Josep para el informe técnico y la comunicación, que usan como métrica principal el MAE de la suma semanal en %. [`semanal_mae.py`](semanal_mae.py) reutiliza las mismas sumas que `semanal.py` (mismas 2.719 y 353 semanas; comprobado que el RMSE y el MAE en mm coinciden con `error_semanal_mensual.csv`) y no cambia ninguna salida anterior. MAE relativo = MAE de la suma / suma media de la PM de la cohorte. IC 95 % de las diferencias pareadas por bootstrap de bloques estación-año en 2020–2025 (54 bloques, como el 07) y estación-mes en 2026 (como el 03.5), 2.000 réplicas, semilla 20261126.
+
+MAE de la ET0 semanal (F1), en % de la suma media de la PM (entre paréntesis, mm):
+
+| Fuente | 2020–2025 | 2026 |
+|---|---|---|
+| Open-Meteo crudo | 20,3 % (4,10) | 12,0 % (3,00) |
+| PM estación más cercana | 10,4 % (2,10) | 8,6 % (2,14) |
+| IDW mismo día | 9,1 % (1,85) | 7,5 % (1,86) |
+| OM + AHC mensual | 9,0 % (1,83) | 8,5 % (2,12) |
+| **HGB-S0** | **7,9 % (1,60)** | **6,9 % (1,73)** |
+| media S0 (HGB-S0 + IDW) | 7,4 % (1,51) | 6,1 % (1,53) |
+
+Diferencias pareadas en MAE semanal (puntos de %, IC 95 %):
+
+| A − B | 2020–2025 | 2026 |
+|---|---|---|
+| HGB-S0 − Open-Meteo crudo | −12,4 [−14,1; −10,8] | −5,1 [−6,9; −3,3] |
+| HGB-S0 − estación más cercana | −2,4 [−3,4; −1,5] | −1,7 [−2,7; −0,5] |
+| HGB-S0 − IDW mismo día | −1,2 [−2,1; −0,4] | −0,5 [−1,5; +0,4] |
+| HGB-S0 − OM + AHC mensual | −1,1 [−1,9; −0,4] | −1,6 [−2,4; −0,7] |
+| media S0 − HGB-S0 | −0,5 [−0,9; −0,01] | −0,8 [−1,4; −0,3] |
+
+Todas las fuentes, el periodo mensual y la misma tabla con el RMSE de la suma están en `results/error_semanal_mae.csv` y `results/error_semanal_ic.csv`. Lectura: con el MAE, el error semanal de HGB-S0 es de ~8 % (7 % en 2026); gana a la estación más cercana en los dos periodos con IC por debajo de 0, y a la IDW solo en 2020–2025.
+
 ## Informativos
 
 **Otras lluvias** (HGB-S0, F1, franco-arenoso, error absoluto medio de e en %):
