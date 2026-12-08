@@ -58,7 +58,7 @@ En F1 la estación de entrenamiento más cercana está a 10–32 km, salvo IB08 
 | Afirmación | Nivel de evidencia |
 |---|---|
 | Open-Meteo crudo sobreestima la ET0 en Baleares, sobre todo por el viento | Planificado (01), en las 9 estaciones y los 12 meses |
-| HGB-S0 gana a la corrección mensual transferida y a la estación más cercana en estación no vista | Planificado (03.2, H1 y H2), por muy poco sobre el umbral práctico; con la estación como unidad, en el límite (08): vale para estos 9 sitios, no se generaliza |
+| HGB-S0 gana a la corrección mensual transferida y a la estación más cercana en estación no vista | Planificado (03.2, H1 y H2): H1 significativa pero pequeña (0,0002 por debajo del umbral práctico) y H2 0,001 por encima; ningún IC queda entero por debajo de −0,05; con la estación como unidad, en el límite (08): vale para estos 9 sitios, no se generaliza |
 | La ganancia viene del modelo no lineal, no de usar más variables | HGB-S0 − Ridge −0,051, la única que aguanta los tres IC por estación (03.2, 08) |
 | HGB-S0 gana lejos de la red | Secundario prerregistrado (03.2, F2), 3 estaciones: indicio |
 | La media HGB-S0 + IDW mejora a los dos | **Confirmado** en datos nuevos (03.5) tras ser *post hoc* (03.2, 03.3) |

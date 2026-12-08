@@ -8,7 +8,7 @@ Cada estudio con veredicto tiene un fichero `config/thresholds*.json` que fija, 
 
 Cada README de estudio separa tres cosas:
 
-- **Planificado:** las hipótesis y la regla aplicadas tal cual, aunque el resultado quede a milésimas del umbral (por ejemplo, H1 del 03.2 cumple el umbral práctico por 0,0002 mm/día y B5.1 del 05 falla por 0,004 puntos). Los veredictos de este informe son esos.
+- **Planificado:** las hipótesis y la regla aplicadas tal cual, aunque el resultado quede a milésimas del umbral (por ejemplo, H1 del 03.2 se queda 0,0002 mm/día por debajo del umbral práctico, |Δ| = 0,0498, y es «significativa pero pequeña»; H2 lo supera por 0,001 mm/día y B5.1 del 05 falla por 0,004 puntos). Los veredictos de este informe son esos.
 - **Decisiones de implementación:** lo que los criterios no fijaban y hubo que decidir al programar, declarado antes de ver resultados.
 - ***Post hoc*:** lo que se calculó después de ver los datos. Sirve para generar ideas, no confirma nada. Las ideas *post hoc* más prometedoras se confirmaron después con datos nuevos (2026) y criterios propios (estudio 03.5).
 
