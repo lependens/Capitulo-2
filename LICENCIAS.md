@@ -1,0 +1,17 @@
+# Licencias y condiciones de los datos
+
+Propuesta del chat director (2026-12-08, E5 de la revisión externa 1). La decide Josep.
+
+| Qué | Licencia | Notas |
+|---|---|---|
+| Código propio (`src/`, `tools/`, `studies/**/*.py`, `prototipo_web/`) | **Apache-2.0** (fichero `LICENSE`, a añadir desde GitHub: *Add file → Create new file → `LICENSE` → Choose a license template*) | Permite cualquier uso, también el comercial, con atribución; incluye cláusula de patentes |
+| Documentos, criterios (`config/`), informes y datos derivados propios (métricas, predicciones, tablas) | **CC BY 4.0** | Cita: el DOI de Zenodo |
+| Respuestas de **Open-Meteo** (crudos de la API en el repo y en las *releases*) | **CC BY 4.0** de Open-Meteo.com, con su atribución | La licencia de los **datos** es CC BY 4.0. El uso **gratuito de la API** es solo no comercial: eso limita cómo se consultan, no la redistribución de lo descargado con atribución |
+| Datos **SiAR** (MAPA) | Condiciones del MAPA | El manual de la Web API de SiAR autoriza el uso y la reproducción **citando expresamente como fuente el SiAR del MAPA**; los datos del día en curso no están validados del todo. No menciona el uso comercial. Cita: «Fuente: SiAR, Ministerio de Agricultura, Pesca y Alimentación» |
+| ERA5, ERA5-Land, AgERA5 (Copernicus) y DEM de Copernicus | Licencia de Copernicus (CC BY 4.0 para ERA5), con su atribución | — |
+| ECMWF datos abiertos | CC BY 4.0, con su atribución | — |
+| AEMET OpenData | Reutilización citando a AEMET como fuente | — |
+
+**Sello de tiempo de los criterios:** cada *release* archivada en Zenodo lleva DOI y fecha. Lo que la fecha puede probar:
+- **Criterios todavía sin datos** (07 y adenda 7.1, 03.6, 05.2.1, 04 v4/v4.1): el sello de Zenodo es un prerregistro externo de verdad. Hay que archivar ya.
+- **Estudios ya ejecutados:** la fecha de cada criterio está en el historial de commits y PR de GitHub, que es interno. La comunicación lo dice así, sin llamarlo prerregistro externo.

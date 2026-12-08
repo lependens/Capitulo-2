@@ -1,0 +1,10 @@
+{
+  "_comment": "Adenda 1 a thresholds_v7.json (estudio 07), del chat director el 2026-12-08, ANTES de que exista o se haya calculado ninguna PM de Castilla-La Mancha, Murcia o Galicia. Motivo: la revision externa 1 de la comunicacion mostro (lectura de 03.3/paired_ci.csv) que en Baleares, sin la altitud como entrada, HGB-S0 deja de ganar a la estacion mas cercana y pierde frente a la IDW: con 8 estaciones de entrenamiento la altitud puede actuar como identificador del sitio. En el 07 el modelo se entrena en otras regiones, donde eso no puede ayudar, pero conviene medirlo. Solo anade un brazo INFORMATIVO; no cambia hipotesis, metodos principales ni regla.",
+  "version": "7.1",
+  "status": "CONGELADO",
+  "amends": "config/thresholds_v7.json",
+  "informativo": {
+    "HGB_S0_T_sin_altitud": "HGB S0 sin la altitud como entrada, entrenado con las estaciones incluidas del 06 (2004-2019) y aplicado sin reentrenar, mismos hiperparametros",
+    "comparaciones": ["HGB_S0_T_sin_altitud - HGB_S0_T (error semanal y RMSE diario, IC95 de bloques estacion-anio)", "frente a IDW y PM_vecina", "por banda de altitud (< 400, 400-800, > 800 m)"]
+  }
+}
