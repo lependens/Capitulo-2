@@ -1,0 +1,29 @@
+{
+  "_comment": "Criterios del estudio 03.6 (L25: ET0 semanal operativa con las latencias reales de SIAR), aprobado por Josep el 2026-12-08 ('L25 adelante'). Se congelan al fusionar el PR que los crea, ANTES de analizar las capturas de O1 (sonda de latencia en curso desde el 2026-12-01, ~28 dias). Lo conocido: los errores de HGB-S0, IDW y media en 2020-2025 y 2026 (03.2, 03.5, 05.1). Lo nuevo y desconocido: la latencia y las revisiones de SIAR. Por eso el estudio solo decide como se monta el servicio, no que metodo es mejor en abstracto.",
+  "version": "3.6",
+  "status": "CONGELADO",
+  "question": "El lunes por la manana, con los datos SIAR que de verdad estan publicados a esa hora, la ET0 de la semana pasada calculada con la media HGB-S0 + IDW sigue ganando a HGB-S0 solo? A que hora conviene calcular? Y el 'ayer' de la actualizacion diaria?",
+  "data": {
+    "latencia": "capturas de la sonda O1 (data/raw/siar_latencia/, O1_DISENO.md del 03.5): para cada estacion y dia civil d, primera hora local en que aparece el registro diario y si cambia despues (revision). Periodo: 2026-12-01 a la fecha de cierre de O1 (>= 28 dias validos)",
+    "errores": "predicciones F1 de 2020-2025 del 03.2 (HGB-S0, IDW potencia 2, PM) y las de 2026 del 03.5, cohorte comun de Baleares"
+  },
+  "simulation": {
+    "hours_local": [6, 8, 10, 12],
+    "rule": "Para cada semana lunes-domingo, estacion evaluada y hora T del lunes siguiente: un dia d de otra estacion entra en la IDW solo si, segun O1, esa estacion habia publicado el dia con ese retraso (dias desde d hasta el lunes) a la hora T. Se usa la proporcion empirica por estacion y retraso: principal = disponible si lo estuvo en >= 90 % de los casos de O1; sensibilidad = remuestreo Monte Carlo (1.000 sorteos, semilla 20261126) de los dias de O1 de cada estacion",
+    "methods": {
+      "HGB_S0": "HGB-S0 solo (no depende de SIAR)",
+      "MEDIA_IDEAL": "0,5 HGB-S0 + 0,5 IDW con toda la red (lo de los estudios)",
+      "MEDIA_OPER_T": "por dia: media con la IDW de las estaciones disponibles a la hora T; si no hay ninguna, HGB-S0"
+    },
+    "ayer": "informativo: lo mismo para el dia d-1 calculado el dia d a la hora T (la web se actualiza a diario)"
+  },
+  "metrics": {"primary": "MAE de la suma semanal en % (MAE de la suma lunes-domingo / media de la suma de PM), metrica de referencia del proyecto", "secondary": "RMSE semanal, sesgo por estacion, % de estacion-dias disponibles por hora y retraso"},
+  "statistics": {"paired_ci": "bootstrap de bloques estacion-anio, 2.000 replicas, semilla 20261126; IC 95 %", "margin": "5 % de la media de la suma semanal de PM (como el 07 y el 04)"},
+  "hypotheses": {
+    "H36_1": "MAE semanal de MEDIA_OPER_08 - HGB_S0 < 0 con IC95 < 0 (2020-2025); confirmacion descriptiva en 2026",
+    "H36_2": "MEDIA_OPER_08 equivalente a MEDIA_IDEAL (TOST IC90 dentro de +-margen): la latencia no estropea la media en la semana",
+    "informativo": "todas las horas T; el 'ayer' de la actualizacion diaria; magnitud de las revisiones de SIAR en O1 (diferencia entre el primer valor publicado y el ultimo, en ET0 y en las variables) y su efecto en la semana; por estacion (IB08 Menorca)"
+  },
+  "interpretation_rule": "(1) H36_1 se cumple -> el servicio da la semana pasada con la media operativa, calculada el lunes a la primera hora T con H36_2 cumplida (si ninguna, a las 12); si no se cumple, HGB-S0 solo: no se depende de SIAR para la semana. (2) Para el 'ayer' diario: si a las 08 hay < 50 % de estaciones con el dia de ayer, la web usa HGB-S0 para ayer y lo sustituye cuando llegue el dato. (3) Si O1 muestra revisiones que cambian la ET0 semanal en mas de un 1 %, el servicio recalcula la semana pasada cuando SIAR revisa y lo indica. (4) Nada de esto cambia los resultados de los estudios anteriores.",
+  "caveats": ["O1 mide un mes de invierno; la latencia puede cambiar en verano o en festivos: se repetira la medida con la captura diaria que sustituya a O1.", "Baleares: 9 estaciones."]
+}
