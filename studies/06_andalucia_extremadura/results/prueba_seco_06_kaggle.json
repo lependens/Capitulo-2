@@ -1,0 +1,24 @@
+{
+  "descripcion": "Estudio 06: prueba en seco en Kaggle (pedida por Josep el 2026-12-08). Solo comprueba que el pipeline corre y\ncuanto tarda; NO imprime ni guarda ninguna metrica.",
+  "estaciones": [
+    "AL01",
+    "AL02",
+    "AL04",
+    "AL05",
+    "AL06"
+  ],
+  "dev": "2019",
+  "test": "2020",
+  "descarga_s": 7.8,
+  "openmeteo_s": 0.2,
+  "select_s": 42.4,
+  "fit_s": 38.8,
+  "celdas_hechas": 61,
+  "celdas_omitidas": 9,
+  "nucleos": 4,
+  "ajuste_real_1hilo_s": 11.4,
+  "celdas_sesion_completa": 1430,
+  "estimacion_sesion_completa_h": 1.5,
+  "nota_estimacion": "celdas x ajuste sintetico de 650.000 filas x 1,3 (lectura, prediccion) / nucleos; HGB_S0_2000 tiene ~25 % mas filas",
+  "total_s": 107.3
+}
