@@ -1,0 +1,26 @@
+{
+  "_comment": "Criterios del estudio 08 (robustez para la comunicacion al Congreso Nacional de Riegos), POST HOC: responde a la revision externa 1 (articulo/REVISION_EXTERNA_1.md, E2, E3 y E4) con datos de Baleares que ya se han visto. Se fijan por escrito ANTES de ejecutar estos analisis concretos, para que no se elijan despues los que salgan mejor; se congelan al fusionar el PR. No cambia ningun veredicto de los estudios 03.2, 03.3, 03.5, 05 ni 05.1: todo lo de aqui se publica como sensibilidad o descriptivo post hoc, y se publica todo, salga como salga.",
+  "version": "8",
+  "status": "CONGELADO (post hoc declarado)",
+  "data": "Predicciones y resultados ya guardados: 03.2 (predictions_test.csv.gz, celdas), 03.3 (celdas S0 sin altitud y paired_ci.csv), 03.5 (2026), 05 (units.csv.gz, errors_by_unit.csv.gz) y 05.1. Unico computo nuevo de modelos: E3 (HGB-S0 reentrenado con 2017-2019) y el comparador PM con el viento corregido (E4.7)",
+  "E2_bootstrap_por_estacion": {
+    "que": "Sensibilidad de los IC de H1 y H2 de la comunicacion, HGB - IDW y HGB - Ridge (RMSE diario 2020-2025, F1)",
+    "metodos": ["bootstrap de conglomerados por estacion: remuestreo con reemplazo de las 9 estaciones, 2.000 replicas, semilla 20261126, IC percentil 95 %", "jackknife por estacion (9 deltas dejando fuera una estacion) con IC de jackknife", "signo por estacion: en cuantas de 9 gana HGB y prueba de signos (binomial, bilateral)"],
+    "lectura": "Con 9 conglomerados el bootstrap es poco fiable; se informan los tres. La comunicacion dice si alguna conclusion deja de sostenerse con el IC por estacion"
+  },
+  "E3_homogeneidad_best_match": {
+    "que": "HGB-S0 entrenado solo con 2017-01-01..2019-12-31 (IFS 9 km en best_match), mismos hiperparametros y mismo LOSO F1, evaluado en 2020-2025 y 2026",
+    "comparaciones": ["HGB_S0_2017 - HGB_S0 (2004-2019), RMSE diario con IC95 de bloques estacion-anio y TOST +-0,05", "lo mismo en MAE semanal %"],
+    "nota": "Mismo diseno que el I2 del 06 (Andalucia y Extremadura), que da la respuesta con 127 estaciones para la revista"
+  },
+  "E4_descriptivos": {
+    "1_ridge_semanal": "MAE semanal % de Ridge-S0 (03.2), junto a HGB-S0, IDW, estacion mas cercana, AHC y Open-Meteo crudo",
+    "2_temporada": "MAE semanal % de abril a septiembre y por estacion del anio (DEF, MAM, JJA, SON), 2020-2025 y 2026; y 2026 reponderado con la mezcla de meses de 2020-2025",
+    "3_sin_altitud_por_estacion": "RMSE diario por estacion de HGB-S0 sin altitud (celdas del 03.3) frente a HGB-S0, IDW y estacion mas cercana; en cuantas de 9 gana",
+    "4_peor_finca": "error de riego del 05 por estacion-anio y cultivo: mediana, p90 y maximo de |e|, por fuente",
+    "5_descomposicion": "descomposicion del error semanal de HGB-S0 e IDW en sesgo por estacion, estacion x temporada y residuo (suma de cuadrados), con su porcentaje",
+    "6_ic_tabla3": "IC95 (bloques estacion-anio) de las diferencias de error de riego de la tabla 3 de la comunicacion",
+    "7_pm_om_viento": "Recomendable: PM FAO-56 con las entradas de Open-Meteo y el viento multiplicado por el cociente medio mensual SIAR/Open-Meteo de las OTRAS estaciones en 2004-2019 (LOSO), como comparador fisico sencillo; RMSE diario y MAE semanal"
+  },
+  "interpretation_rule": "Ninguno de estos analisis cambia los veredictos prerregistrados. La comunicacion: (1) da el IC por estacion junto al de bloques y, si H1 o H2 dejan de tener el IC por debajo de 0 con el, lo dice; (2) si HGB_S0_2017 empeora en mas de 0,05 (IC95 > 0) o mejora, lo declara como limitacion o como hallazgo, y la revista se apoya en el I2 del 06; (3) los descriptivos se publican todos en el informe tecnico; en la comunicacion entran los que pide el revisor (temporada y peor finca)."
+}
