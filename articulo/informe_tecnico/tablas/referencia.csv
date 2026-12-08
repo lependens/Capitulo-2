@@ -1,0 +1,4 @@
+fichero,filas,codigos,desde,hasta,filas_9_activas,pm_valida_9_activas,codigos_inactivos
+reference_2004_2019.csv,56224,12,2004-03-30,2019-12-31,48606,48470,"IB07,IB09,IB101"
+reference_2020_2025.csv,19272,9,2020-01-01,2025-12-31,19272,19251,
+reference_2026.csv,2736,9,2026-01-01,2026-10-31,2736,2664,
