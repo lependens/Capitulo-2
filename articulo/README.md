@@ -1,6 +1,6 @@
 # Artículo sobre Baleares: plan
 
-Estado: **EN REDACCIÓN** (2026-12-08; índices aprobados en [`INDICE.md`](INDICE.md)). Objetivo: un texto para que Josep lo enseñe a su tutor y, si él lo ve bien, publicarlo con él como coautor. Prompt de redacción en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **BORRADORES HECHOS** (2026-12-08): [informe técnico](informe_tecnico/README.md), [comunicación al Congreso de Riegos](articulo/comunicacion_riegos.md) y [lista para el tutor](REVISION_TUTOR.md). Índices en [`INDICE.md`](INDICE.md). Objetivo: un texto para que Josep lo enseñe a su tutor y, si él lo ve bien, publicarlo con él como coautor. Prompt de redacción en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Dos documentos, no uno
 

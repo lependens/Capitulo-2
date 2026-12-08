@@ -1,0 +1,53 @@
+# Lo que debe revisar el tutor
+
+Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el borrador de la comunicación al 41 Congreso Nacional de Riegos ([`articulo/comunicacion_riegos.md`](articulo/comunicacion_riegos.md)). Preparado el 2026-12-08. Ordenado de lo que hay que decidir a lo que hay que comprobar. Las respuestas pueden ir aquí mismo con `>> TUTOR:`.
+
+## 1. Decisiones
+
+1. **Autoría y afiliación.** Josep como primer autor; quién más firma. Josep no tiene afiliación institucional ahora: ¿cómo se firma (independiente, UIB a través del coautor, o el programa de doctorado si se matricula antes)?
+2. **Dónde enviar.** Propuesta: comunicación al 41 Congreso Nacional de Riegos (resumen hasta el 12 de marzo de 2027, texto hasta el 21 de mayo; área 1, programación del riego, o área 3, inteligencia artificial y apoyo a la decisión). Después, un artículo de revista con Andalucía y Extremadura (estudios 06 y 07). ¿Está bien el orden? ¿Encaja con otros trabajos del grupo en preparación, para no solaparse ni competir?
+3. **Originalidad.** Las actas del congreso se publican con identificador permanente. ¿Qué se reserva para la revista (la península) para que el artículo aporte datos nuevos?
+4. **Informe técnico en Zenodo** (con DOI, para citarlo desde la comunicación): ¿se publica, con qué autoría y cuándo? Falta también la licencia del repositorio.
+5. **Declaración de uso de IA.** Texto en el capítulo 0 del informe y en la comunicación. ¿Es suficiente para el congreso y para las revistas del área?
+
+## 2. Puntos científicos que un revisor atacará
+
+1. **Referencia calculada, no medida.** Toda la validación es contra la PM FAO-56 calculada con los sensores de la estación. ¿Hay acceso a datos de lisímetro del grupo para una validación, aunque sea parcial (línea L10)?
+2. **La métrica principal se eligió después.** Los contrastes prerregistrados son de RMSE diario (03.2, 03.5) y de riego (05). El MAE semanal y sus IC se añadieron *post hoc* el 2026-12-08, a petición de Josep. El RMSE semanal era descriptivo planificado (05.1). La comunicación lo declara. ¿Es aceptable presentar el MAE semanal como métrica principal, o mejor el RMSE diario prerregistrado?
+3. **Resultados en el borde del umbral práctico** (0,05 mm/día), que se informan tal cual:
+   - 03.2: H1 lo cumple por 0,0002 y H2 por 0,001. Sin IB01 (la estación que hace fallar a las redes neuronales), H2 baja a −0,032.
+   - 03.5: C1 lo pasa por 0,002; el interés práctico se apoya en C2.
+   - 03.4.2: ERA5 es equivalente con 0,004 de margen, gracias sobre todo a IB11.
+   - 05: B5.1 falla por 0,004 puntos (11 de 12 combinaciones).
+4. **HGB-S0 empata con la IDW del día** en RMSE diario; en la semana le gana en 2020–2025 pero no en 2026. Su ventaja real está lejos de la red y en la previsión. ¿Está bien contado así?
+5. **El mismo TEST (2020–2025) se ha mirado en todos los estudios** desde el 03.2, y no se corrige por multiplicidad (39 hipótesis en 10 estudios). Lo importante se confirmó en 2026 (03.5). ¿Basta?
+6. **Pocas estaciones lejos de la red.** F2 tiene 3 particiones con 1–2 estaciones en las islas pequeñas. IB11 está en Formentera y se agrupa con Ibiza.
+7. **Altura del anemómetro.** Se toma 2 m en todas las estaciones SIAR (convención de Capitulo-1), sin verificar estación por estación. El diagnóstico del sesgo de Open-Meteo (estudio 01) depende de ello.
+8. **Qué modelo hay detrás de Open-Meteo `best_match`.** Según su documentación, IFS a 9 km desde 2017 y ERA5 antes; no está verificado. La lluvia muestra un cambio de régimen hacia 2017–2018 (05.1). Si es así, el modelo se entrenó con una mezcla de fuentes.
+9. **Entorno regado de las estaciones.** La rejilla no simula el riego; parte del sesgo de Open-Meteo puede deberse a ese contraste, y una parcela de secano podría tener otro. Es el terreno del grupo: ¿cómo citarlo y tratarlo?
+10. **Balance hídrico simplificado.** Plena dotación (Ks = 1), eficiencia 1, Kc de FAO-56 sin ajuste local; la fracción de cobertura del almendro y la viña en el Kc dual, sin cita directa de FAO-56 (05.1, PR #46).
+11. **Referencia de 2026.** Se construyó con `tools/build_reference_from_raw.py` sobre los datos de SIAR Sync, porque la cadena de Capitulo-1 acaba en 2025. Reproduce 2025 y 2020–2025 con diferencia máxima de 2,7·10⁻¹⁵ mm/día.
+
+## 3. Cifras y textos que conviene corregir o aclarar
+
+1. Las **78.232 filas** de la referencia que cita el plan incluyen 7.618 de tres estaciones inactivas (IB07, IB09, IB101); las 9 activas tienen 70.385 con PM válida (informe, capítulo 2).
+2. El prototipo web dice que Open-Meteo sobreestima un «~19 %» citando el estudio 01; la cifra está en el 05.1 (sesgo de la suma semanal, +18,7 %). El 01 da el sesgo en mm/día (+0,542).
+3. Los títulos del TFG y del TFM no aparecen en el informe (opcional).
+
+## 4. Bibliografía
+
+1. Las referencias marcadas con † en [`informe_tecnico/referencias.md`](informe_tecnico/referencias.md) están incompletas en los README o se completaron de memoria: hay que comprobar autores, títulos, páginas y DOI.
+2. **Posicionamiento frente a la literatura.** El estudio de *Agronomy* 16(2), 253 (2026), en Turquía, corrige ERA5-Land con RF y XGBoost frente a la PM de 33 estaciones (RMSE 0,43 mm/día, con separación temporal). ¿Qué más hay sobre corrección de reanálisis o previsión para ET0 con validación espacial, y sobre productos tipo AgERA5 o ERA5-Land en España?
+3. **Trabajos del grupo** que deberían citarse (representatividad de las estaciones, sesgo de los productos en rejilla en zonas regadas).
+
+## 5. Licencias
+
+1. **SiAR:** uso con cita; el uso comercial no se menciona. Confirmar con el MAPA antes de cualquier servicio de pago.
+2. **Open-Meteo:** datos CC BY 4.0, API gratuita no comercial. Los resultados se presentan como investigación.
+3. **ERA5 (Copernicus):** CC BY 4.0, uso comercial con atribución; es la candidata para un servicio con licencia.
+
+## 6. Comunicación: lo que falta
+
+- Extensión, plantilla y forma de envío: en el tercer anuncio de AERYD (antes del 15 de enero de 2027). El borrador tiene unas 3.300 palabras, una figura y tres tablas; se recortará cuando se sepa el límite.
+- Revisión simulada en un chat externo con [`PROMPT_REVISOR.md`](PROMPT_REVISOR.md) antes de enviarla al tutor, como prevé el plan.
+- Inscripción de al menos un autor antes del 21 de mayo de 2027.
