@@ -1,0 +1,3 @@
+datos,periodo,metrica,a,b,n,n_bloques,suma_media_pm_mm,dif_mm,ic_lo_mm,ic_hi_mm,dif_pts,ic_lo_pts,ic_hi_pts
+2020-2025,semana,MAE,S0|HGB,S0|Ridge,2719,54,20.235992,-0.433493,-0.598674,-0.271512,-2.142190,-2.958460,-1.341727
+2020-2025,semana,RMSE,S0|HGB,S0|Ridge,2719,54,20.235992,-0.493322,-0.655200,-0.323868,-2.437842,-3.237795,-1.600456

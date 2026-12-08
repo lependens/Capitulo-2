@@ -1,0 +1,9 @@
+periodo,fuente,componente,n_semanas,suma_cuadrados_mm2,pct_del_total,rms_equivalente_mm
+2020-2025,S0|HGB,sesgo_estacion,2719,4630.811613,36.829189,1.305040
+2020-2025,S0|HGB,estacion_x_temporada,2719,1542.585811,12.268299,0.753217
+2020-2025,S0|HGB,residuo,2719,6400.356675,50.902512,1.534255
+2020-2025,S0|HGB,total,2719,12573.754099,100.000000,2.150443
+2020-2025,PM_IDW_estaciones_entrenamiento_mismo_dia,sesgo_estacion,2719,7757.243421,51.919024,1.689076
+2020-2025,PM_IDW_estaciones_entrenamiento_mismo_dia,estacion_x_temporada,2719,1183.050799,7.918128,0.659625
+2020-2025,PM_IDW_estaciones_entrenamiento_mismo_dia,residuo,2719,6000.748207,40.162848,1.485587
+2020-2025,PM_IDW_estaciones_entrenamiento_mismo_dia,total,2719,14941.042427,100.000000,2.344152

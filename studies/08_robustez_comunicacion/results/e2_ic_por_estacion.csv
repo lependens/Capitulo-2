@@ -1,0 +1,5 @@
+comparacion,A,B,n,rmse_A,rmse_B,delta_rmse,ic95_bloques_lo,ic95_bloques_hi,n_bloques,ic95_cluster_estacion_lo,ic95_cluster_estacion_hi,jackknife_ee,ic95_jackknife_lo,ic95_jackknife_hi,estaciones_gana_A,estaciones_con_signo,p_signos_bilateral,ic_bloques_bajo_0,ic_cluster_bajo_0,ic_jackknife_bajo_0
+H1,S0|HGB,OM_AHC_mensual_medio_entrenamiento,19251,0.432948,0.482757,-0.049809,-0.068926,-0.029069,54,-0.087877,-0.004582,0.022348,-0.101343,0.001725,7,9,0.179688,True,True,False
+H2,S0|HGB,PM_estacion_mas_cercana_mismo_dia,19251,0.432948,0.483912,-0.050964,-0.083996,-0.018149,54,-0.100065,-0.002132,0.027796,-0.115062,0.013134,7,9,0.179688,True,True,False
+HGB-IDW,S0|HGB,PM_IDW_estaciones_entrenamiento_mismo_dia,19251,0.432948,0.434489,-0.001541,-0.030073,0.026342,54,-0.049582,0.047198,0.026395,-0.062409,0.059327,4,9,1.000000,False,False,False
+HGB-Ridge,S0|HGB,S0|Ridge,19251,0.432948,0.484437,-0.051489,-0.070428,-0.032207,54,-0.091088,-0.011571,0.021594,-0.101285,-0.001693,6,9,0.507812,True,True,True

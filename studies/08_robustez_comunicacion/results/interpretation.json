@@ -1,0 +1,36 @@
+{
+  "post_hoc": true,
+  "criterios": "config/thresholds_v8.json",
+  "E2": {
+    "H1": {
+      "ic_bloques_bajo_0": true,
+      "ic_cluster_bajo_0": true,
+      "ic_jackknife_bajo_0": false,
+      "estaciones_gana_HGB": 7,
+      "p_signos": 0.1796875
+    },
+    "H2": {
+      "ic_bloques_bajo_0": true,
+      "ic_cluster_bajo_0": true,
+      "ic_jackknife_bajo_0": false,
+      "estaciones_gana_HGB": 7,
+      "p_signos": 0.1796875
+    },
+    "HGB-IDW": {
+      "ic_bloques_bajo_0": false,
+      "ic_cluster_bajo_0": false,
+      "ic_jackknife_bajo_0": false,
+      "estaciones_gana_HGB": 4,
+      "p_signos": 1.0
+    },
+    "HGB-Ridge": {
+      "ic_bloques_bajo_0": true,
+      "ic_cluster_bajo_0": true,
+      "ic_jackknife_bajo_0": true,
+      "estaciones_gana_HGB": 6,
+      "p_signos": 0.5078125
+    }
+  },
+  "E3": "empeora (IC95 > 0) pero menos de 0,05: limitacion pequena; equivalente con TOST +-0,05",
+  "regla": "Ninguno de estos analisis cambia los veredictos prerregistrados. La comunicacion: (1) da el IC por estacion junto al de bloques y, si H1 o H2 dejan de tener el IC por debajo de 0 con el, lo dice; (2) si HGB_S0_2017 empeora en mas de 0,05 (IC95 > 0) o mejora, lo declara como limitacion o como hallazgo, y la revista se apoya en el I2 del 06; (3) los descriptivos se publican todos en el informe tecnico; en la comunicacion entran los que pide el revisor (temporada y peor finca)."
+}
