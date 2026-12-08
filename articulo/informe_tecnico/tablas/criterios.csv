@@ -1,0 +1,24 @@
+fichero,estudio,region,primera_version_en_main,hipotesis_con_veredicto,nombres
+thresholds.json,01,Baleares,2026-11-25,0,
+thresholds_v2.json,02,Baleares,2026-11-26,0,
+thresholds_v3.json,03.2,Baleares,2026-11-26,4,H1_principal H2 H3 H4
+thresholds_v3_1.json,03.1,Baleares,2026-11-26,3,H1_degradacion H2_vs_estacion_cercana H3_vs_openmeteo
+thresholds_v3_1_2.json,03.1.2,Baleares,2026-11-27,5,G1_sensor_aporta_sobre_red G2_red_aporta_sobre_sensor G3_ml_mejora_idw P1_prevision_gana_persistencia P2_sensor_aporta_en_prevision
+thresholds_v3_3.json,03.3,Baleares,2026-11-27,5,H33_1_red_mejora_a_OM_ML H33_2_OM_ML_mejora_a_la_red H33_3_robustez_lejos H5_1_residual_arregla_ANN H5_2_residual_en_HGB
+thresholds_v3_4.json,03.4,Baleares,2026-12-01,3,A1_fuente_equivalente A2_media A3_confirmacion_2026
+thresholds_v3_4_1.json,03.4.1,Baleares,2026-12-01,3,P1_paridad P2_operativa P3_confirmacion_2026
+thresholds_v3_4_2.json,03.4.2,Baleares,2026-12-01,6,Q1_fuente_abierta Q2_confirmacion_2026 Q3_humedades_horarias Q4_diagnostico_modelo Q5_validacion_del_procesado Q6_media_con_red
+thresholds_v3_5.json,03.5,Baleares,2026-11-30,4,C1 C2 C3 C4_estabilidad
+thresholds_v3_6.json,03.6,Baleares,2026-12-08,2,H36_1 H36_2
+thresholds_v4.json,04 (fase B),Baleares,2026-11-27,5,P4_1 P4_2 P4_3 P4_4 P4_5_via_comercial
+thresholds_v4_1.json,"04 (fase B, adenda)",Baleares,2026-12-08,0,
+thresholds_v5.json,05,Baleares,2026-11-27,4,B5_1_OM_crudo_riega_de_mas B5_2_HGB_S0_mas_fiel B5_3_corregir_basta B5_4_medias
+thresholds_v5_1.json,05.1,Baleares,2026-12-01,2,L1_lluvia_corregida L2_kc_dual
+thresholds_v5_2.json,05.2,Baleares,2026-12-03,3,H52_1_red_densa H52_2_radar_aporta H52_3_riego
+thresholds_v5_2_1.json,05.2 (adenda),Baleares,2026-12-07,0,
+thresholds_v6.json,06,península,2026-12-01,5,H6_1_media_replica H6_2_cruce H6_3_peso_distancia H6_4_terreno H6_5_fuente
+thresholds_v6_1.json,06 (adenda),península,2026-12-01,0,
+thresholds_v6_2.json,06 (adenda),península,2026-12-01,0,
+thresholds_v6_3.json,06 (adenda),península,2026-12-02,0,
+thresholds_v6_4.json,06 (adenda),península,2026-12-07,0,
+thresholds_v7.json,07,península,2026-12-02,4,H7_0_corrige H7_1_transfiere H7_2_red H7_3_error_anunciado

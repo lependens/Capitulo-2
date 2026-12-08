@@ -1,0 +1,15 @@
+estudio,criterios,filas_ic_pareados,filas_ic_post_hoc_articulo
+01,thresholds.json,0,0
+02,thresholds_v2.json,18,0
+03.1,thresholds_v3_1.json,968,0
+03.1.2,thresholds_v3_1_2.json,780,0
+03.2,thresholds_v3.json,904,0
+03.3,thresholds_v3_3.json,460,0
+03.4,thresholds_v3_4.json,80,0
+03.4.1,thresholds_v3_4_1.json,96,0
+03.4.2,thresholds_v3_4_2.json,224,0
+03.5,thresholds_v3_5.json,228,0
+04 (fase A),(exploratorio),0,0
+05,thresholds_v5.json,2789,0
+05.1,thresholds_v5_1.json,216,48
+TOTAL,,6763,48
