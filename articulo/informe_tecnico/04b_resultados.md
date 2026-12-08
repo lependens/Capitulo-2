@@ -139,7 +139,7 @@ Mismo formato y convenciones que [4.1–4.6](04a_resultados.md). En 2026 el IC 9
 | ET0 prevista × AHC | 8,6 % | 6,6 % | 10,4 % | 9,6 % |
 | **HGB por horizonte** | **8,1 %** (1,64 mm) | **6,5 %** | **9,0 %** | **7,6 %** |
 
-Por estación del año (`best_match`, HGB por horizonte): invierno 12,2 %, primavera 7,0 %, verano 6,5 % y otoño 11,6 %. Coincide con el rango de la literatura (8–11 % semanal; Medina y Tian, 2020).
+Por estación del año (`best_match`, HGB por horizonte): invierno 12,2 %, primavera 7,0 %, verano 6,5 % y otoño 11,6 %. No se compara con la literatura: Medina y Tian (2020) trabajan con otra región, otro producto y otra referencia, y la cifra no es comparable directamente.
 
 **Lectura exploratoria.**
 1. La persistencia no es rival: la red de ayer ya es peor que la climatología en D+1. **El rival real es la ET0 prevista × AHC mensual:** el HGB por horizonte le saca −0,05 en D+1–2 (IC por bloques estación-mes [−0,067; −0,031]), −0,07 a −0,08 en D+3–4 y −0,13 a −0,30 en D+5–7.
@@ -183,7 +183,7 @@ Sesgo de Open-Meteo crudo: de +10,2 % (tomate) a +29,2 % (cítricos) en el franc
 **Veredicto (regla literal).**
 - **B5.1: no se cumple (11 de 12).** Falla solo el tomate en suelo franco-arcilloso, con +9,996 %, a 0,004 puntos del umbral. La regla dice: «si B5.1 no se cumple, el argumento del riego de más no se sostiene y se dice así». Lectura que no cambia el veredicto: en las otras 11 combinaciones Open-Meteo crudo riega un 15–29 % de más (el tomate arenoso, +10,2 %), con todos los IC por encima de +5 %. El umbral de «todas las combinaciones» se fijó al congelar.
 - **B5.2: no se cumple (3 de 6; hacían falta 4).** HGB-S0 tiene menos error que la IDW y que la estación más cercana en los seis cultivos, pero con IC < 0 en las dos comparaciones solo en césped, almendro y cítricos. Ninguna diferencia llega a 5 puntos.
-- **B5.3: no se cumple (9 de 12).** La que se aleja es siempre **la PM de la estación más cercana**, lo que hace la aplicación SiAR: 10,4 puntos en el olivo arcilloso, 5,3 en la viña arcillosa y en los cítricos arenosos. Entre OM + AHC, IDW, HGB-S0 y HGB-S2, menos de 5 puntos en todos los casos.
+- **B5.3: no se cumple (9 de 12).** La que se aleja es siempre **la PM de la estación más cercana**: 10,4 puntos en el olivo arcilloso, 5,3 en la viña arcillosa y en los cítricos arenosos. Entre OM + AHC, IDW, HGB-S0 y HGB-S2, menos de 5 puntos en todos los casos.
 - **B5.4:** las medias del 03.3 quedan a menos de 2,1 puntos de HGB-S0, todos los IC incluyen 0. **La mejora de RMSE de la media no se nota en litros.**
 
 ![Error de riego por fuente y cultivo](../../studies/05_balance_hidrico/figures/error_riego_por_fuente_y_cultivo.png)

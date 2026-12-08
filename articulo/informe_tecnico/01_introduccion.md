@@ -8,7 +8,7 @@ El regante cuya parcela no tiene una estación al lado tiene, en la práctica, c
 
 | Opción | Qué hace | Coste para el usuario |
 |---|---|---|
-| Estación más cercana | Usa la ET0 de la estación SIAR más próxima (lo que hace la aplicación SiAR) | Ninguno |
+| Estación más cercana | Usa la ET0 de la estación SIAR más próxima | Ninguno |
 | Interpolar la red | Media de las estaciones ponderada por el inverso de la distancia (IDW) | Ninguno; necesita los datos del día |
 | Rejilla meteorológica | ET0 de un modelo meteorológico en su punto (por ejemplo, Open-Meteo, gratis y con previsión) | Ninguno |
 | Sensor propio | Termómetro o termohigrómetro en la parcela con una fórmula o un modelo de pocos *inputs* | Compra y mantenimiento |
