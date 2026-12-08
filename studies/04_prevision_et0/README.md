@@ -1,6 +1,6 @@
 # Estudio 04: previsión de ET0 a 0–7 días (enfoque)
 
-Estado: **FASE B EN CURSO (captura; sin veredicto hasta el 2027-11-30)**. Criterios congelados: `config/thresholds_v4.json` y su adenda `config/thresholds_v4_1.json`. Modelos entrenados (2026-12-08); seguimiento semanal descriptivo preparado. Sección «Fase B». La fase A (exploratoria, 2026-12-03) está más abajo.
+Estado: **FASE B EN CURSO (captura; sin veredicto hasta el 2027-11-30)**. Criterios congelados: `config/thresholds_v4.json` y su adenda `config/thresholds_v4_1.json` (congelada el 2026-12-08, PR #117). Modelos entrenados (2026-12-08); seguimiento semanal descriptivo preparado. Sección «Fase B». La fase A (exploratoria, 2026-12-03) está más abajo.
 
 ## Dos fases
 
