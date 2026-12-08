@@ -1,0 +1,89 @@
+name: estudio052_descargas
+
+# Descargas del estudio 05.2 (OPERA, EURADCLIM, IMERG y R0 de 2026). Solo series en puntos, con manifiesto y SHA256.
+# No compara nada con la lluvia SIAR. Lanzamiento:
+#   gh api repos/lependens/capitulo-2/dispatches -f event_type=estudio052_descargas
+on:
+  repository_dispatch:
+    types: [estudio052_descargas]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio052_descargas
+  cancel-in-progress: false
+
+jobs:
+  opera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install h5py numpy pyproj
+      - run: python -u tools/download_052.py out opera ${{ matrix.year }} 2>&1 | tee out_log_opera_${{ matrix.year }}.txt
+      - if: always()
+        run: mkdir -p out && cp out_log_*.txt out/
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opera-${{ matrix.year }}
+          path: out
+
+  otras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [euradclim, imerg, om2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install h5py numpy pyproj
+      - env:
+          KNMI_API_KEY: ${{ secrets.KNMI_API_KEY }}
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_API_KEY }}
+        run: |
+          set -o pipefail
+          python -u tools/download_052.py out ${{ matrix.what }} 2>&1 | tee out_log_${{ matrix.what }}.txt
+      - if: always()
+        run: mkdir -p out && cp out_log_*.txt out/
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.what }}
+          path: out
+
+  guardar:
+    needs: [opera, otras]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: arts
+      - name: Copiar y publicar
+        run: |
+          mkdir -p data/raw_052/logs_descargas
+          for d in arts/*; do
+            cp "$d"/out_log_*.txt data/raw_052/logs_descargas/ 2>/dev/null || true
+            rm -f "$d"/out_log_*.txt
+            cp -r "$d"/* data/raw_052/ 2>/dev/null || true
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw_052
+          if ! git diff --cached --quiet; then git commit -m "data: descargas del 05.2 (OPERA CC BY 4.0 EUMETNET; EURADCLIM CC BY 4.0 KNMI; IMERG NASA; Open-Meteo)"; fi
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 10)); done
