@@ -2,7 +2,7 @@
 
 Revisión hecha el 2026-12-08 en un chat nuevo con [`PROMPT_REVISOR.md`](PROMPT_REVISOR.md), sobre el borrador 0.3 y el informe técnico (con el estudio 08). Los informes de revisión no están en el repositorio. El revisor avisa de que es el mismo modelo que ayudó a hacer el trabajo, así que no es del todo ciego. **Dictamen:** revisión mayor para una revista; aceptable para el congreso tras una revisión menor-moderada.
 
-El revisor de la ronda 1 no devolvió una segunda ronda sobre el 0.3: el PDF solo tiene su revisión del 0.1 y un enlace vacío.
+**Revisor 1, segunda ronda sobre el 0.3** (llegó después, en un PDF aparte): **revisión menor para el congreso**. Da 20 de sus 23 puntos graves por resueltos y 3 a medias (la altitud en el resumen, el comparador físico y el DOI). Con lo obligatorio resuelto, recomienda aceptar sin otra ronda. Sus puntos se responden en la sección 2b, y el resultado es el **borrador 0.5**.
 
 Criterio, igual que en la ronda 1: se corrige en el texto lo que se puede con cifras que ya están en el repositorio. Lo que necesita un análisis nuevo, un cambio en el repositorio o una decisión **se eleva al chat director** (sección 3). Resultado: **borrador 0.4**, figura 1 rehecha y ajustes en el informe técnico (resumen ejecutivo, 3.1, síntesis 5.4, limitaciones y referencias).
 
@@ -45,6 +45,32 @@ Estado: **C** = corregido en el texto; **P** = en parte, el resto se eleva; **E*
 | Bibliografía | P | Añadidos y verificados: Paredes et al. (2018), Martins et al. (2017), Tomas-Burguera et al. (2018) y Martí et al. (2015). Falta el DOI de Paredes (2018). Muhammad et al. (2025) quitado del texto, como sugiere el revisor. Martí y Gasque (2010) y Shiri et al. (2013), sin verificar: **E13**. **Ojo:** el estudio de *Hydrology* 2025 que el revisor sitúa en Portugal es de Guinea-Bisáu (doi:10.3390/hydrology12070161); no se cita |
 | Novedad | C | La introducción sitúa a Paredes et al. (2018) como precedente del coeficiente mensual, y la aportación se formula con los cuatro puntos del revisor |
 
+## 2b. Segunda ronda del revisor 1
+
+| Punto | Estado | Qué se hizo |
+|---|---|---|
+| 1. H1 y H2 en 2026 con IC (obligatorio) | P | Tabla 2 y resumen: −0,064 [−0,089; −0,039] y −0,083 [−0,127; −0,036], con IC de bloques estación-mes (ya en el 03.5). Por estación en 2026: **E9** |
+| 2. El comparador físico cambia el mensaje | C | Ya existía el contraste: HGB − físico −0,030 [−0,064; +0,003], y físico − coeficiente mensual −0,020 [−0,051; +0,007] (`e4_7_pm_viento_ic.csv`). Va en la tabla 2, en el resumen, en la discusión y en la conclusión 2: corregir solo el viento consigue la mayor parte de la mejora. Se quita «la ganancia viene del modelo no lineal» como lectura general. Por estación, en 2026, en abril-septiembre y en el riego: **E16** |
+| 3. Altitud en el resumen y en la conclusión | C | Resumen y conclusión 4 |
+| 4. L77: el comparador físico sigue suponiendo los 2 m | C | 3.1 |
+| 5. L117: la asimilación no explica los +0,023 | C | 3.2: es la diferencia entre reanálisis y previsión a muy corto plazo. La asimilación queda en Limitaciones |
+| 6. L175: «la misma corrección para previsión» | C | «una corrección análoga, entrenada con previsiones»; el modelo de reanálisis solo vale hasta D+3–4 (informe, 4.9) |
+| 7. Cómo se calculan los IC por estación; Media − HGB por estación | P | Método en 2.5 y en el pie de la tabla 2. IC por estación de Media − HGB: **E17** |
+| 8. TOST de `best_match` en 2026 | C | También equivalente (IC 90 % [+0,016; +0,048]; `e3_comparaciones.csv`) |
+| 9. Celdas «n. d.» | P | Tabla 1 sin «n. d.» (Ridge y el físico pasan al texto y a S2). Ridge en 2026 y en abril-septiembre, físico en 2026 y abril-septiembre: **E16** y **E18** |
+| 10. Resumen largo y orden | P | Reordenado: sesgo y viento, cualquier corrección (incluida la física), la estación más cercana es la peor, la media confirmada, y HGB pequeño y frágil. Tiene unas 345 palabras: recortar con el tercer anuncio |
+| 11. Justificación del umbral de B5 | C | Ya en el 0.4 |
+| 12. Comparador físico en el riego (tabla 4) | E | **E16** |
+| 13. Separar la tabla 1 | C | Tabla 1 diaria y semanal de abril-septiembre (3 columnas); completa en S2 |
+| 14. Climatología semanal como referencia (*skill*) | E | **E19** |
+| 15. Fases del almendro y Kc fuera de temporada | C | Comprobado en `config/thresholds_v5.json`: FAO-56 tabla 11 no tiene fila de almendro, y se usó «Deciduous Orchard», fila de California (30–50–130–30). La que cita el revisor (20–70–120–60) es la de latitudes bajas. Kc fuera de temporada: tabla 12, notas 18 y 24, y la viña por analogía. Explicado en el pie de la tabla S1 |
+| Figura 1: falta el coeficiente mensual; pie; solapamientos | C | Ya rehecha en el 0.4 con el coeficiente mensual y la media. El pie explica marcadores, línea gris y días por estación. El desplazamiento vertical es fijo por serie |
+| Figura 1: ordenar por distancia a la red, con km | E | Las distancias por estación no están en los resultados: **E20**. Sí se añade la lectura «centro de Mallorca frente a periferia» en 3.2 |
+| Carricondo-Antón et al. (2023) | C | Citado en la introducción (doi:10.17561/XXXIX_CNR.B-05-2023, verificado) |
+| Referencia SiAR sin año ni URL | C | Completada |
+| DOI de Zenodo y respuestas crudas | E | E5, pendiente |
+| Líneas «[PENDIENTE]» | — | Son del tutor y de Josep; se quitan antes del envío |
+
 ## Respuestas a las preguntas del revisor 2
 
 1. **¿Por qué el texto decía que H1 supera el umbral?** Fue un error de redacción en el 0.2 y el 0.3. El repositorio siempre la clasificó como «significativa pero pequeña». Corregido.
@@ -70,17 +96,24 @@ Estado: **C** = corregido en el texto; **P** = en parte, el resto se eleva; **E*
 | E13 | Verificar Martí y Gasque (2010), Martí et al. (2010, JIDE) y Shiri et al. (2013), y el DOI de Paredes et al. (2018) | Bibliografía | No |
 | E14 | Definición del día de SiAR (preguntar al MAPA o mirar la API) y distancia de la superficie regada de SIGPAC a la estación SiAR más cercana | Dato nuevo | No |
 | E15 | Josep: ¿acepta el nuevo título y el encuadre? | Decisión | Sí |
+| E16 | Comparador físico completo: por estación, en 2026, en abril-septiembre, en el riego (tabla 4) y frente a HGB por estación. El revisor 1 propone además darle un brazo propio en el estudio peninsular (06), porque no depende de la altitud | Análisis post hoc; propuesta de diseño | Sí (lo pide el revisor 1 como recomendable para aceptar) |
+| E17 | IC por estación (*bootstrap* y *jackknife*) de Media − HGB, en 2020–2025 y 2026 | Análisis post hoc | Recomendable |
+| E18 | Ridge en 2026 y en abril-septiembre | Análisis post hoc | No |
+| E19 | Climatología semanal como referencia del error semanal (*skill*) | Análisis post hoc | No |
+| E20 | Distancia de cada estación a la estación de entrenamiento más cercana, para ordenar la figura 1 | Dato derivado | No |
 
 ### Prompt para el chat director
 
-> Soy Josep. El chat del artículo ha pasado la revisión externa 2 (borrador 0.3) y ha dejado el borrador 0.4 con lo que se podía corregir en el texto (`articulo/REVISION_EXTERNA_2.md` en lependens/Capitulo-2). Había un error: H1 no supera el umbral de 0,05 (|Δ| = 0,0498), y la comunicación decía que sí. Ya está corregido. El revisor pide además cambiar el encuadre: el resultado central es el sesgo de Open-Meteo y la media con la IDW, y HGB queda como opción equivalente. Está aplicado en el 0.4, pendiente de que yo lo acepte (E15).
+> Soy Josep. El chat del artículo ha pasado la revisión externa 2 (un revisor nuevo y la segunda ronda del revisor 1, que recomienda revisión menor) y ha dejado el borrador 0.5 con lo que se podía corregir en el texto (`articulo/REVISION_EXTERNA_2.md` en lependens/Capitulo-2). Había un error: H1 no supera el umbral de 0,05 (|Δ| = 0,0498), y la comunicación decía que sí. Ya está corregido. El revisor pide además cambiar el encuadre: el resultado central es el sesgo de Open-Meteo y la media con la IDW, y HGB queda como opción equivalente. Está aplicado en el 0.4, pendiente de que yo lo acepte (E15).
 >
-> Quedan E8–E14 (sección 3 del fichero). Necesito que los repartas:
+> Un hallazgo que cambia el mensaje, con cifras que ya estaban en el 08: corregir solo el viento (PM con viento corregido) deja el RMSE en 0,463 mm/día, y HGB solo le saca −0,030 [−0,064; +0,003].
 >
-> 1. **E9 y E11** (lo que el revisor pide para aceptar): ¿un estudio 08.1 *post hoc*, con sus reglas fijadas antes, que añada el *jackknife* de 2026, los IC del MAE de abril-septiembre, la IDW de los coeficientes mensuales y la regresión con término independiente? Propón el criterio JSON.
+> Quedan E8–E20 (sección 3 del fichero). Necesito que los repartas:
+>
+> 1. **E9, E11, E16, E17 y E18** (lo que los dos revisores piden para aceptar): ¿un estudio 08.1 *post hoc*, con sus reglas fijadas antes, que añada el *jackknife* de 2026, los IC del MAE de abril-septiembre, la IDW de los coeficientes mensuales, la regresión con término independiente, el comparador físico completo (por estación, 2026, abril-septiembre y riego), el IC por estación de Media − HGB y Ridge en 2026? Propón el criterio JSON. E19 (*skill* frente a climatología semanal) y E20 (distancias) pueden ir dentro.
 > 2. **E10 y E14** (viento SiAR, AEMET, definición del día, SIGPAC): ¿qué se hace antes del congreso y qué queda como limitación?
 > 3. **E12** (estabilidad del sesgo y ciclos del IFS): ¿dentro del 08.1 o aparte?
-> 4. **E8** (modelo mixto): para la revista, con Andalucía y Extremadura. ¿Lo añadimos al diseño del 06?
+> 4. **E8** (modelo mixto) y el **brazo físico en el 06** (E16): para la revista, con Andalucía y Extremadura. ¿Los añadimos al diseño del 06 como adenda, antes de calcular nada?
 > 5. **E13**: verificar la bibliografía.
 >
 > Plazos: resumen al congreso hasta el 12 de marzo de 2027; texto completo hasta el 21 de mayo.
