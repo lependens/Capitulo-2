@@ -59,12 +59,19 @@ jobs:
           PYTHONPATH: src
         run: |
           python prototipo_web/semanal.py marcador
+      - name: Boletin de los lunes (solo si BOLETIN_ACTIVO = si; boletin.py comprueba lunes y una vez por semana)
+        if: ${{ !inputs.solo_desplegar && vars.BOLETIN_ACTIVO == 'si' }}
+        continue-on-error: true   # si falla no se envia nada y el resto del dia (datos y pagina) sigue
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: python prototipo_web/boletin.py enviar
       - name: Guardar en el repositorio
         if: ${{ !inputs.solo_desplegar }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add prototipo_web/datos/semanas prototipo_web/site/data
+          git add prototipo_web/datos/boletin_envios.json 2>/dev/null || true
           git commit -m "data: semana del prototipo web $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
