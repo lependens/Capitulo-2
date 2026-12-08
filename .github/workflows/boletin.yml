@@ -1,0 +1,37 @@
+name: boletin
+
+# Boletin de los lunes (prototipo_web/BOLETIN.md, boletin.py). A mano:
+#   preparar: crea en Brevo la lista y los atributos (una vez).
+#   prueba:   todo el proceso, pero el correo solo va a BOLETIN_CORREO_PRUEBA.
+# El envio real lo hace el workflow prototipo-web los lunes cuando la variable del repo BOLETIN_ACTIVO vale «si».
+# Nunca se imprimen ni se guardan correos ni datos de contactos.
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "preparar o prueba"
+        type: choice
+        options: [prueba, preparar]
+        default: prueba
+
+permissions:
+  contents: read
+
+jobs:
+  boletin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Boletin (${{ inputs.modo }})
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BOLETIN_CORREO_PRUEBA: ${{ secrets.BOLETIN_CORREO_PRUEBA }}
+        run: python prototipo_web/boletin.py "${{ inputs.modo }}"

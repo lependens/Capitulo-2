@@ -1,6 +1,6 @@
 # Boletín de los lunes (fase 2 del prototipo web): plan
 
-Estado: **PLAN** (2026-12-08). Se construye cuando Josep lo apruebe. Prompt al final.
+Estado: **EN CONSTRUCCIÓN** (2026-12-08). Sección [«Fase 2: cómo está hecho»](#fase-2-cómo-está-hecho). Prompt al final.
 
 ## Qué recibe el suscriptor
 
@@ -36,6 +36,32 @@ Cada lunes por la mañana, un correo corto **para cada una de sus parcelas** (ha
 1. Crear una cuenta gratuita en Brevo y verificar un remitente: un correo tuyo, o mejor uno dedicado al proyecto.
 2. Crear la API key y guardarla como secreto `BREVO_API_KEY` en Capitulo-2.
 3. Revisar y aprobar la política de privacidad que prepare el chat.
+
+## Fase 2: cómo está hecho
+
+**Decisión (Josep, 2026-12-08): campaña de Brevo, no correo transaccional.** Los transaccionales no llevan baja con un clic y la web no tiene servidor que la procese. Por eso cada lunes `boletin.py` escribe las cifras de la semana en atributos del contacto (`B1_…`–`B3_…`) y envía **una campaña a la lista con un correo por suscriptor y sus hasta 3 parcelas**. La campaña lleva la baja de Brevo con un clic (`{{ unsubscribe }}`) y el pie «Sent with Brevo».
+
+| Pieza | Fichero | Notas |
+|---|---|---|
+| Cálculo | [`boletin_calc.js`](boletin_calc.js) | El mismo balance de la página (`site/balance.js`), sin duplicarlo. Suelo franco-arenoso |
+| Montaje y envío | [`boletin.py`](boletin.py) | `preparar` (lista y atributos), `prueba` (solo a `BOLETIN_CORREO_PRUEBA`; la campaña se borra después), `enviar` (solo lunes con el cálculo del lunes, una vez por semana: `datos/boletin_envios.json` guarda fecha, id de campaña y recuentos, sin correos) |
+| Nada a medias | `boletin.py` | Calcula todo primero; si falla la escritura de atributos, no crea la campaña. Los errores de la API no muestran el cuerpo ni la ruta del contacto |
+| Workflows | `boletin.yml` (a mano: `preparar`, `prueba`) y paso nuevo en `prototipo-web` | El envío real solo corre si la variable del repo `BOLETIN_ACTIVO` vale `si`; con `continue-on-error`, un fallo no tumba los datos del día |
+| Alta | [`site/boletin_alta.js`](site/boletin_alta.js) + [`site/boletin_config.js`](site/boletin_config.js) | Añade hasta 3 parcelas desde la ficha (punto de rejilla, nunca la estación ni la ubicación exacta), correo, casilla de consentimiento, y envía el formulario **directamente a Brevo**. Oculto mientras `BOLETIN_FORM_ACCION` esté vacío |
+| Privacidad | `site/privacidad.html` | Borrador es/ca; se publica cuando Josep lo apruebe |
+| Tests | `tests/test_boletin.py` | Caso a mano, fuera de dominio/fuera de ciclo, envío simulado, fallo sin envío, prueba solo a un correo y ningún «@» en salidas ni estado |
+
+### Qué tiene que hacer Josep en Brevo (una vez)
+
+1. **Actions → boletin → Run workflow → `preparar`.** Crea la lista «Boletin ET0 Baleares» y los atributos (`P1_PUNTO`, `P1_CULTIVO`, `P1_FASE`, `P1_RIEGO`, `P1_AREA`, igual con P2 y P3, y los `B…` de la semana).
+2. **Contactos → Formularios → Crear formulario de suscripción**, con estos ajustes:
+   - Lista: «Boletin ET0 Baleares».
+   - Campos: `EMAIL` y, como **campos ocultos**, los 15 `P1_…`–`P3_…` (atributo con el mismo nombre, sin valor por defecto). La página los rellena antes de enviar.
+   - Bloque **RGPD / casilla de consentimiento** obligatorio, que enlace a `https://lependens.github.io/Capitulo-2/privacidad.html`.
+   - **Confirmación: doble opt-in**, con la plantilla de confirmación de Brevo y página de gracias por defecto.
+3. Guardar, ir a **Compartir → Insertar (HTML)** y pegarme la URL del `action="https://…sibforms.com/serve/…"` del formulario. Yo la pongo en `boletin_config.js` y la sección aparece en la web.
+4. Darte de alta tú con el formulario y confirmar. Guardar tu correo como secreto `BOLETIN_CORREO_PRUEBA` y lanzar **boletin → `prueba`**.
+5. Cuando el correo de prueba esté bien: variable del repo `BOLETIN_ACTIVO` = `si` (Settings → Secrets and variables → Actions → Variables). Desde el lunes siguiente, envío real.
 
 ---
 

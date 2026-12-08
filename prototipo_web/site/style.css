@@ -72,3 +72,10 @@ svg.grafico text { font-size: 11px; fill: var(--suave); }
 svg.grafico .rej { stroke: var(--linea); stroke-width: 1; }
 .leyenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.82rem; color: var(--suave); }
 .leyenda i, i.punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.35rem; vertical-align: middle; }
+/* fase 2: boletin */
+.boletin { border-top: 1px solid var(--linea); margin-top: 1rem; padding-top: 0.6rem; }
+.boletin .boton, .boletin button[type=submit] { font: inherit; padding: 0.4rem 0.8rem; border: 0; border-radius: 4px; background: var(--azul); color: #fff; cursor: pointer; }
+.boletin label { display: block; margin: 0.5rem 0; font-size: 0.9rem; }
+.boletin input[type=email] { width: 100%; max-width: 22rem; }
+.boletin .oculto { position: absolute; left: -9999px; }
+.b_lista { font-size: 0.88rem; padding-left: 1.2rem; }
