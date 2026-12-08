@@ -1,0 +1,5 @@
+periodo,metrica,A,B,n,n_bloques,bloques,valor_A,valor_B,delta,ic95_lo,ic95_hi,ic90_lo,ic90_hi,tost_equivalente_005
+2020-2025,RMSE diario (mm/dia),S0_2017|HGB,S0|HGB,19251,54,estacion-anio,0.449724,0.432948,0.016777,0.007124,0.026506,0.008618,0.024977,True
+2020-2025,MAE semanal (puntos de %),S0_2017|HGB,S0|HGB,2719,54,estacion-anio,8.135138,7.909373,0.225764,-0.114727,0.574505,,,
+2026,RMSE diario (mm/dia),S0_2017|HGB,S0|HGB,2664,90,estacion-mes,0.471558,0.439171,0.032387,0.013806,0.051944,0.016376,0.048409,True
+2026,MAE semanal (puntos de %),S0_2017|HGB,S0|HGB,353,89,estacion-mes,7.430185,6.922819,0.507366,-0.039050,1.101861,,,

@@ -1,0 +1,6 @@
+A,B,estaciones_gana_A,estaciones,p_signos_bilateral
+S0_sin_alt|HGB,S0|HGB,6,9,0.507812
+S0_sin_alt|HGB,PM_IDW_estaciones_entrenamiento_mismo_dia,1,9,0.039062
+S0_sin_alt|HGB,PM_estacion_mas_cercana_mismo_dia,4,9,1.000000
+S0|HGB,PM_IDW_estaciones_entrenamiento_mismo_dia,4,9,1.000000
+S0|HGB,PM_estacion_mas_cercana_mismo_dia,7,9,0.179688

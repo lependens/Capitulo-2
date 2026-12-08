@@ -1,0 +1,7 @@
+periodo,fuente,n_semanas,suma_media_pm_mm,mae_mm,mae_rel_pct
+2020-2025,S0|Ridge,2719,20.235992,2.034034,10.051563
+2020-2025,S0|HGB,2719,20.235992,1.600540,7.909373
+2020-2025,PM_IDW_estaciones_entrenamiento_mismo_dia,2719,20.235992,1.845685,9.120804
+2020-2025,PM_estacion_mas_cercana_mismo_dia,2719,20.235992,2.096241,10.358975
+2020-2025,OM_AHC_mensual_medio_entrenamiento,2719,20.235992,1.830193,9.044246
+2020-2025,OM_crudo,2719,20.235992,4.102418,20.272878

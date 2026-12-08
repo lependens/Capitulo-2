@@ -1,0 +1,7 @@
+metrica,A,B,delta,ic95_lo,ic95_hi
+RMSE diario (mm/dia),PM_OM_viento_corregido,OM_crudo,-0.288843,-0.313151,-0.263755
+RMSE diario (mm/dia),PM_OM_viento_corregido,OM_AHC_mensual_medio_entrenamiento,-0.019988,-0.051432,0.007319
+RMSE diario (mm/dia),PM_OM_viento_corregido,S0|HGB,0.029821,-0.003159,0.063911
+MAE semanal (puntos de %),PM_OM_viento_corregido,OM_crudo,-11.069589,-11.987641,-10.102238
+MAE semanal (puntos de %),PM_OM_viento_corregido,OM_AHC_mensual_medio_entrenamiento,0.159043,-0.734205,0.957784
+MAE semanal (puntos de %),PM_OM_viento_corregido,S0|HGB,1.293916,0.168683,2.491736
