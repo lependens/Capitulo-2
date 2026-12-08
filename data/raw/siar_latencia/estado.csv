@@ -160,3 +160,4 @@ run_id,inicio_utc,fin_utc,hora_local,estado,barrido,detalle,peticiones_dia,max_p
 20261208T124104Z,2026-12-08T12:41:04Z,2026-12-08T12:41:07Z,2026-12-08 13:41,cuota_reservada,no,registros: quedan 18 de 10000; hacen falta 27,1275,7200,9982,10000
 20261208T134104Z,2026-12-08T13:41:04Z,2026-12-08T13:41:07Z,2026-12-08 14:41,cuota_reservada,no,registros: quedan 17 de 10000; hacen falta 27,1276,7200,9983,10000
 20261208T144104Z,2026-12-08T14:41:04Z,2026-12-08T14:41:07Z,2026-12-08 15:41,cuota_reservada,no,registros: quedan 16 de 10000; hacen falta 27,1277,7200,9984,10000
+20261208T154106Z,2026-12-08T15:41:06Z,2026-12-08T15:41:08Z,2026-12-08 16:41,cuota_reservada,no,registros: quedan 15 de 10000; hacen falta 27,1278,7200,9985,10000
