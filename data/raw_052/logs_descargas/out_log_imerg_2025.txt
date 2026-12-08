@@ -1,0 +1,13 @@
+  IMERG 2025-01-01 V07B: HTTP 0 en 320 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-02-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-03-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-04-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-05-01 V07B: HTTP 401 en 0 s; b'<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>401 Unauthorized</title>\n</head><body>\n<h1>Unauth'
+  IMERG 2025-06-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-07-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-08-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-09-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-10-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-11-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+  IMERG 2025-12-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
+IMERG: 0 punto-dias; dias sin fichero 365
