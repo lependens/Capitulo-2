@@ -8,7 +8,7 @@ Todo lo hecho en Baleares en Capitulo-2 (estudios 01 a 05.1), salga bien o mal, 
 | [1. Introducción](01_introduccion.md) | borrador (PR 1) |
 | [2. Datos e inventario](02_datos.md) | borrador (PR 1) |
 | [3. Métodos comunes](03_metodos.md) | borrador (PR 1) |
-| 4. Resultados, estudio a estudio (4.1–4.6) | PR 2 |
+| [4. Resultados, estudio a estudio (4.1–4.6): 01, 02, 03.1, 03.2, 03.1.2, 03.3](04a_resultados.md) | borrador (PR 2) |
 | 4. Resultados, estudio a estudio (4.7–4.11) | PR 3 |
 | 5. Síntesis · 6. Lo descartado · 7. Limitaciones · 8. En curso · 9. Licencias y créditos · Anexos | PR 4 |
 | [Referencias](referencias.md) | se amplía en cada PR |
