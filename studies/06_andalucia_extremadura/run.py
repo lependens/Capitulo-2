@@ -92,7 +92,8 @@ TERRAIN = ["alt_rel_m", "pendiente_deg", "orient_sin", "orient_cos", "tpi_1km", 
 RIEGO = ["ndvi_verano_1km", "ndvi_verano_5km", "frac_verde_1km", "frac_verde_5km"]
 # Adenda 3 (thresholds_v6_3.json): I1 HGB_S0_E5, I2 HGB_S0_2017, I3 HGB_S0_RIEGO y HGB_TERRENO_RIEGO
 R0_MODELS = ["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "HGB_S0_2000",
-             "HGB_S0_E5", "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO"]
+             "HGB_S0_E5", "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO",
+             "HGB_S0_SIN_ALT"]  # post hoc declarado el 2026-12-08: S0 sin altitude_m
 TRAIN_START = {"HGB_S0_2017": "2017-01-01"}
 RADIUS_MODELS = ["HGB_S0"]
 SIN = "J01"  # adenda 4: informativo sin esta estacion
@@ -102,6 +103,8 @@ SIN = "J01"  # adenda 4: informativo sin esta estacion
 def feature_names(model):
     if model in ("HGB_S0", "HGB_S0_2000", "HGB_S0_2017"):
         return list(r32.feature_names("S0"))
+    if model == "HGB_S0_SIN_ALT":
+        return [c for c in r32.feature_names("S0") if c != "altitude_m"]
     if model == "HGB_S0_E5":
         return list(r342.feature_names("ERA5-S0H"))       # la version elegida en el 03.4.2
     if model == "HGB_S0_RIEGO":
@@ -510,7 +513,7 @@ def fold_predictions(fold):
 
 R0_METHODS = ["OM_crudo", "AG_crudo", "E5_crudo", "OM_AHC", "PM_vecina", "IDW", "HGB_S0", "HGB_S0_AG", "media",
               "media_wd", "HGB_TERRENO", "HGB_S2", "media_S2", "S0_IDW_sin_d1", "HGB_S0_2000", "HGB_S0_E5", "media_E5",
-              "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO"]
+              "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO", "HGB_S0_SIN_ALT"]
 RADIUS_METHODS = ["OM_crudo", "OM_AHC", "PM_vecina", "IDW", "HGB_S0", "media", "media_wd"]
 REQUIRED_R0 = ["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "IDW", "OM_crudo", "AG_crudo"]
 
@@ -721,6 +724,25 @@ def servicio_baleares(t0):
     return out, tab
 
 
+def sin_altitud(t0):
+    """POST HOC, declarado el 2026-12-08 (peticion de Josep) antes de ver ningun resultado del 06; informativo, no
+    decide nada. HGB_S0_SIN_ALT = HGB-S0 sin la variable altitude_m (mismos hiperparametros, LOSO r = 0), frente a
+    HGB_S0 en TEST 2020-2025: global y por clase de altitud (0-200, 200-400, 400-800, > 800 m), con el bootstrap
+    pareado; error diario y MAE de la suma semanal en %."""
+    if "HGB_S0_SIN_ALT" not in t0 or not np.isfinite(t0.HGB_S0_SIN_ALT).any():
+        return {"omitido": "sin predicciones de HGB_S0_SIN_ALT"}
+    d = t0[np.isfinite(t0.HGB_S0_SIN_ALT)]
+    d = d.assign(alt_clase=pd.cut(d.altitude_m, ALT_BINS, labels=ALT_LABELS, right=False).astype(str))
+    out = {"declaracion": "post hoc (2026-12-08), informativo, no decide nada",
+           "global": compare(d, "HGB_S0_SIN_ALT", "HGB_S0", "2020-2025"), "por_altitud": {}}
+    for k, g in d.groupby("alt_clase"):
+        w = weekly_error(g, ["HGB_S0_SIN_ALT", "HGB_S0"]).set_index("method")
+        out["por_altitud"][k] = {"n_estaciones": int(g.station_code.nunique()),
+                                 "sin_alt_menos_S0": compare(g, "HGB_S0_SIN_ALT", "HGB_S0", "2020-2025"),
+                                 "mae_semanal_pct": {m: float(w.loc[m, "mae_rel_pct"]) for m in w.index}}
+    return out
+
+
 def hashlib_sha256(path):
     import hashlib
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -807,6 +829,7 @@ def cmd_report():
     if sb_tab is not None:
         sb_tab.to_csv(RES / "post_hoc_servicio_baleares.csv", index=False, float_format="%.6f")
     out["post_hoc_servicio_baleares"] = sb
+    out["post_hoc_HGB_S0_sin_altitud"] = sin_altitud(t0)
     (RES / "interpretation.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float) + "\n",
                                              encoding="utf-8")
     preds.to_csv(RES / "predictions.csv.gz", index=False, float_format="%.5f")
