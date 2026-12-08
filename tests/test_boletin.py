@@ -87,6 +87,12 @@ class Parcelas(unittest.TestCase):
         self.assertEqual(len(p), 1)
         self.assertEqual((p[0]["fase"], p[0]["area_m2"]), ("calendario", 0.0))
 
+    def test_atributo_parcelas_del_formulario(self):
+        p = B.parcelas_de({"PARCELAS": "P39.55_2.95|olivo|media|goteo|36;P39.60_3.00|cesped|calendario|aspersion|100;"
+                                        "X|kiwi|media|goteo|1;Y|olivo|media|goteo|1"})
+        self.assertEqual([(x["n"], x["punto"], x["cultivo"], x["area_m2"]) for x in p],
+                         [(1, "P39.55_2.95", "olivo", 36.0), (2, "P39.60_3.00", "cesped", 100.0)])
+
     def test_plantilla(self):
         h = B.plantilla()
         self.assertIn("{{ unsubscribe }}", h)

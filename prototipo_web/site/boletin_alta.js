@@ -51,13 +51,10 @@
              p.lat.toFixed(2) + ", " + p.lon.toFixed(2) + " <button type='button' data-quitar='" + i + "'>" + t("quitar") + "</button></li>");
     });
     h.push("</ol><form id='b_form' method='POST' target='_blank' action='" + ACCION.replace(/'/g, "") + "'>");
-    for (var i = 0; i < MAX; i++) {
-      var p = parcelas[i] || {};
-      ["PUNTO", "CULTIVO", "FASE", "RIEGO", "AREA"].forEach(function (k) {
-        var v = { PUNTO: p.punto, CULTIVO: p.cultivo, FASE: p.fase, RIEGO: p.riego, AREA: p.area }[k];
-        h.push("<input type='hidden' name='P" + (i + 1) + "_" + k + "' value='" + (v === undefined ? "" : String(v).replace(/'/g, "")) + "'>");
-      });
-    }
+    var cod = parcelas.map(function (p) {
+      return [p.punto, p.cultivo, p.fase, p.riego, p.area].map(function (x) { return String(x).replace(/[|;'"<>]/g, ""); }).join("|");
+    }).join(";");
+    h.push("<input type='hidden' name='PARCELAS' value='" + cod + "'>");
     h.push("<label class='b_correo'>" + t("correo") + " <input type='email' name='EMAIL' required autocomplete='email'></label>",
            "<label class='b_ok'><input type='checkbox' name='OPT_IN' value='1' required> " + t("consiento") +
            " <a href='privacidad.html' target='_blank' rel='noopener'>" + t("politica") + "</a>.</label>",

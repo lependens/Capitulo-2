@@ -51,11 +51,23 @@ def fmt(x, d=1):
     return f"{x:,.{d}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
 
 
+def _grupos(attrs: dict):
+    """Parcelas en bruto: del atributo PARCELAS («punto|cultivo|fase|riego|area;...», el que rellena el formulario de
+    la web) o, si no existe, de los atributos P1_..P3_."""
+    txt = attrs.get("PARCELAS")
+    if txt:
+        out = []
+        for trozo in str(txt).split(";")[:MAX_PARCELAS]:
+            v = (trozo.split("|") + [""] * 5)[:5]
+            out.append(dict(zip(ATR_PARCELA, [x.strip() for x in v])))
+        return out
+    return [{k: attrs.get(f"P{i}_{k}") for k in ATR_PARCELA} for i in range(1, MAX_PARCELAS + 1)]
+
+
 def parcelas_de(attrs: dict):
-    """Parcelas validas del contacto (P1_..P3_). Las incompletas o con valores desconocidos se ignoran."""
+    """Parcelas validas del contacto. Las incompletas o con valores desconocidos se ignoran."""
     out = []
-    for i in range(1, MAX_PARCELAS + 1):
-        g = {k: attrs.get(f"P{i}_{k}") for k in ATR_PARCELA}
+    for i, g in enumerate(_grupos(attrs), start=1):
         if not g["PUNTO"] or g["CULTIVO"] not in CULTIVOS or g["RIEGO"] not in RIEGOS:
             continue
         fase = g["FASE"] if g["FASE"] in FASES else "calendario"
@@ -199,7 +211,7 @@ def remitente():
 
 
 def cmd_preparar():
-    tipos = {"BOL_SEMANA": "text", "BOL_PARCELAS": "float"}
+    tipos = {"BOL_SEMANA": "text", "BOL_PARCELAS": "float", "PARCELAS": "text"}
     for i in range(1, MAX_PARCELAS + 1):
         for k in ATR_PARCELA:
             tipos[f"P{i}_{k}"] = "float" if k == "AREA" else "text"
