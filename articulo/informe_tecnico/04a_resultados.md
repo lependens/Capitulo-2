@@ -182,7 +182,7 @@ El diseño se escribió **después** de una prueba exploratoria con otro corte t
 | **H3** HGB-S2 − HGB-S0 | −0,037 [−0,062; −0,012] | **Se cumple**, significativa pero pequeña |
 | **H4** L1 − S0 / L2 − S0 | +0,235 [+0,199; +0,274] / +0,120 [+0,079; +0,162] | **Se cumple** |
 
-**Veredicto.** El cambio de rumbo se sostiene, **con ganancias modestas** (−10 % frente a las alternativas sencillas). Lo que no entraba en las hipótesis y hay que decir: **la IDW del mismo día empata con HGB-S0** (−0,002 [−0,030; +0,026]); solo S2 la supera, y por poco (−0,039 [−0,074; −0,003]). Sin sensor, el modelo iguala a interpolar la red del día; su ventaja es que no necesita esa red (vale lejos de ella y con previsión). Al completar RF y las ANN el veredicto no cambia.
+**Veredicto.** El cambio de rumbo se sostiene, **con ganancias modestas** (−10 % frente a las alternativas sencillas). Lo que no entraba en las hipótesis y hay que decir: **la IDW del mismo día empata con HGB-S0** (−0,002 [−0,030; +0,026]); solo S2 la supera, y por poco (−0,039 [−0,074; −0,003]). Sin sensor, el modelo iguala a interpolar la red del día; su ventaja es que no necesita esa red (vale lejos de ella y con previsión). Al completar RF y las ANN el veredicto no cambia. **Añadido (estudio 08, post hoc; 4.12):** con la estación como unidad, H1 y H2 se sostienen con el *bootstrap* por estación pero no con el *jackknife* (hasta +0,002 y +0,013): valen para estos 9 sitios, sin generalizar.
 
 ![RMSE por escenario y modelo](../../studies/03_2_loso_openmeteo_ml/figures/01_rmse_escenario_modelo.png)
 

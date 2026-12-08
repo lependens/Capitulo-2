@@ -68,7 +68,8 @@ Latitud y longitud no entran: con 9 estaciones actúan como identificador de est
 - **Superioridad:** A mejor que B si el extremo superior del IC 95 % de A − B es menor que 0.
 - **Equivalencia (TOST):** A equivalente a B si el IC 90 % de A − B queda dentro de ±0,05 mm/día (03.1.2, 03.3, 03.4, 03.4.1, 03.4.2, 03.5).
 - **Multiplicidad:** no se corrige. Cada estudio tiene pocas hipótesis con veredicto (de 2 a 6) fijadas de antemano, cada una se juzga contra su criterio por separado y el resto de comparaciones se informa sin veredicto. El 03.4.2 lo declara de forma explícita (cada fuente se juzga contra el margen fijo, no entre ellas). Con 39 hipótesis en 10 estudios, alguna podría cumplirse por azar; por eso las ideas más importantes se confirmaron en 2026 (03.5).
-- **Limitaciones del IC:** no recoge la incertidumbre del entrenamiento (un solo ajuste por celda, salvo las 5 semillas de las redes neuronales) ni la de la propia referencia.
+- **Limitaciones del IC:** no recoge la incertidumbre del entrenamiento (un solo ajuste por celda, salvo las 5 semillas de las redes neuronales) ni la de la propia referencia. Los bloques estación-año remuestrean años dentro de 9 estaciones fijas: dicen cuánto cambiaría el resultado en otros años en estos sitios, no en otros emplazamientos.
+- **IC por estación** (estudio 08, *post hoc*): *bootstrap* de las 9 estaciones, *jackknife* dejando fuera una estación (Δ ± t(0,975; 8) × EE) y prueba de signos. Con 9 estaciones tienen poca potencia; se informan los tres.
 
 ## 3.6 Cómputo y reproducibilidad
 
