@@ -1,0 +1,27 @@
+# 9. Licencias, créditos y agradecimientos
+
+## Fuentes de datos
+
+| Fuente | Uso en este informe | Licencia y condiciones | Cómo se cita |
+|---|---|---|---|
+| **SiAR**, Ministerio de Agricultura, Pesca y Alimentación | Datos de las 9 estaciones de Baleares con los que se calcula la referencia PM, la lluvia y los *inputs* de sensor; previsión de ET0 (captura) | Uso permitido citando la fuente; el uso comercial no se menciona de forma explícita: confirmar con el MAPA antes de cobrar | «Fuente: SiAR, Ministerio de Agricultura, Pesca y Alimentación» |
+| **Open-Meteo.com** | ET0 y variables de rejilla (`archive`, `historical_forecast`, *previous runs*, `forecast`), lluvia | Datos CC BY 4.0; API gratuita solo **no comercial** (menos de 10.000 llamadas al día). Cuenta como comercial cualquier web o app con suscripciones o anuncios; las donaciones voluntarias sí se permiten | Zippenfenig, P. (2023). Open-Meteo.com Weather API. Zenodo. doi:10.5281/zenodo.7970649 |
+| **ECMWF**, datos abiertos en tiempo real | Previsión IFS (captura propia, estudio 04) | CC BY 4.0 desde octubre de 2025; permite uso comercial con atribución | «Fuente: ECMWF» |
+| **Copernicus Climate Change Service**: ERA5 y ERA5-Land | Fuentes con licencia candidatas (estudio 03.4.2) | CC BY 4.0, uso comercial con atribución | «ECMWF Reanalysis data (ERA5), © ECMWF, retrieved via the Copernicus Climate Data Store. Licensed under CC-BY-4.0» |
+| **Copernicus Climate Change Service**: AgERA5 v2.0 | Fuente con licencia (03.4, 03.4.1, 03.4.2) y lluvia (05.1) | CC BY 4.0 | C3S, AgERA5 v2.0, doi:10.24381/f9c1f09d |
+| **AEMET OpenData** | Previsión municipal (captura, comparador del 04 fase B) y pluviómetros (05.2) | Reutilización, incluida la comercial, citando la fuente y sin sugerir aval | «Fuente: AEMET» |
+| Natural Earth | Línea de costa (03.1.2, variante A) | Dominio público | — |
+
+Los resultados derivados (tablas, figuras, modelos) **modifican los datos originales**: agregación diaria, cálculo de la ET0, corrección con modelos y sumas semanales, como exige CC BY 4.0.
+
+## Software
+
+Python, numpy, pandas, scikit-learn (Pedregosa et al., 2011) y matplotlib. Cómputo en GitHub Actions y Kaggle.
+
+## Agradecimientos
+
+Al SiAR del Ministerio de Agricultura, Pesca y Alimentación por mantener y publicar la red agroclimática; a Open-Meteo, ECMWF y el Copernicus Climate Change Service por los datos abiertos. [PENDIENTE: agradecimientos personales y al tutor, si procede.]
+
+## Código y datos
+
+Código, criterios, datos procesados y resultados: repositorio público [`lependens/Capitulo-2`](https://github.com/lependens/Capitulo-2). Referencia PM y modelos V2: [`lependens/Capitulo-1`](https://github.com/lependens/Capitulo-1). [PENDIENTE: licencia del repositorio y DOI de Zenodo del informe.]
