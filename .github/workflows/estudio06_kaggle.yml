@@ -39,7 +39,7 @@ jobs:
       - name: Cliente de Kaggle
         run: |
           [ -n "$KAGGLE_API_TOKEN" ] || { echo "Falta el secreto KAGGLE_API_TOKEN"; exit 1; }
-          pip install --quiet --upgrade kaggle
+          pip install --quiet --upgrade kaggle six
           kaggle --version
           U=$(python - <<'PY'
           from kaggle.api.kaggle_api_extended import KaggleApi
