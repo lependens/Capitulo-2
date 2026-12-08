@@ -73,6 +73,19 @@ Sondas en Actions (`tools/probe_052.py`, workflow `estudio052_probe`; logs en `d
 4. **La red «densa» de AEMET es de 44 automáticas**, no incluye colaboradores. H52.1 se prueba igual, pero con esa red.
 5. **EURADCLIM e IMERG necesitan credenciales** que solo puede crear Josep; si no, se omiten y se dice (lo permite el JSON).
 
+## Cálculo: reglas fijadas antes de ver resultados (2026-12-08)
+
+Código: `run.py` (importa el balance y el bootstrap del 05 y la IDW del 05.1); descargas: `tools/download_052.py`.
+
+- **Extracción.** OPERA: día 00–24 UTC = suma de los 24 ACRR horarios que acaban entre D 01:00 y D+1 00:00 (ACRR.h5 si existe; si no, ACRR_QIND.h5); `undetect` = 0; el día solo vale con 24/24 horas. EURADCLIM e IMERG: celda que contiene el punto. AEMET: «Ip» = 0, «Acum» = sin dato, día 07–07 asignado al día en que empieza. Open-Meteo 2026: la misma petición que el producto `archive_lluvia` del 05.
+- **LOSO.** Ninguna fuente de pluviómetros usa la estación evaluada ni los AEMET a menos de 2 km (B278 para IB04, B825B para IB08, B158X para IB10).
+- **R1** = SIAR más cercano con dato ese día; **R2/R3/R4** = IDW potencia 2 de los que tienen dato ese día.
+- **R6a**: factor semanal = suma de los pluviómetros permitidos a ≤ 50 km ÷ suma de R6 en sus celdas, en los pares pluviómetro-día con ambos datos; factor 1 si esa suma de R6 < 1 mm o no hay pares.
+- **Semanas** lunes–domingo con los 7 días en la cohorte (05.1 en 2020–2025; 03.5 en 2026) y la fuente con los 7 días. Cada fuente, en sus semanas; las comparaciones pareadas, solo en las semanas comunes.
+- **R8** = la de menor MAE semanal en 2020–2022 entre R3, R4, R6, R6a y R7, en las semanas comunes a todas.
+- **Periodos.** H52.1 y H52.2: 2020–2025. H52.3: 2023–2025 (años no usados para elegir R8). 2026: confirmación descriptiva.
+- **Balance.** El del 05 (Kc simple, 6 cultivos, 2 suelos) con la ET0 de HGB-S0 (F1) y cada lluvia, frente a PM y la lluvia SIAR (relleno del 05). 2020–2025 seguido; 2026 desde Dr = 0 hasta el 31 de octubre. Los huecos de una fuente se rellenan con R2 y se cuentan: el año-estación con más de 18 días rellenos queda fuera para esa fuente. Unidades válidas como en el 05 (≤ 36 días fuera de la cohorte). H52.3, con `franco_arenoso` y en las unidades comunes a R8 y R0.
+
 ## Riesgos
 
 - **Solo 9 estaciones de verdad:** intervalos anchos.
