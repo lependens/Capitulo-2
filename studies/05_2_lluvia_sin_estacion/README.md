@@ -77,7 +77,7 @@ Sondas en Actions (`tools/probe_052.py`, workflow `estudio052_probe`; logs en `d
 
 Código: `run.py` (importa el balance y el bootstrap del 05 y la IDW del 05.1); descargas: `tools/download_052.py`.
 
-- **Extracción.** OPERA: día 00–24 UTC = suma de los 24 ACRR horarios que acaban entre D 01:00 y D+1 00:00 (ACRR.h5 si existe; si no, ACRR_QIND.h5); `undetect` = 0; el día solo vale con 24/24 horas. EURADCLIM e IMERG: celda que contiene el punto. AEMET: «Ip» = 0, «Acum» = sin dato, día 07–07 asignado al día en que empieza. Open-Meteo 2026: la misma petición que el producto `archive_lluvia` del 05.
+- **Extracción.** OPERA: día 00–24 UTC = suma de los 24 ACRR horarios que acaban entre D 01:00 y D+1 00:00 (ACRR.h5 si existe; si no, ACRR_QIND.h5); `undetect` = 0; el día solo vale con 24/24 horas. EURADCLIM: v3 trae acumulados de 24 h móviles cada hora; el día D es la ventana que empieza en D 00:05 UTC (desfase de ODYSSEY), celda que contiene el punto. IMERG: celda que contiene el punto. AEMET: «Ip» = 0, «Acum» = sin dato, día 07–07 asignado al día en que empieza. Open-Meteo 2026: la misma petición que el producto `archive_lluvia` del 05.
 - **LOSO.** Ninguna fuente de pluviómetros usa la estación evaluada ni los AEMET a menos de 2 km (B278 para IB04, B825B para IB08, B158X para IB10).
 - **R1** = SIAR más cercano con dato ese día; **R2/R3/R4** = IDW potencia 2 de los que tienen dato ese día.
 - **R6a**: factor semanal = suma de los pluviómetros permitidos a ≤ 50 km ÷ suma de R6 en sus celdas, en los pares pluviómetro-día con ambos datos; factor 1 si esa suma de R6 < 1 mm o no hay pares.

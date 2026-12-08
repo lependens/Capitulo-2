@@ -121,6 +121,19 @@ def load_points(path, col="point"):
     return d.pivot_table(index="date", columns=col, values="precip_mm", aggfunc="first")
 
 
+def load_euradclim():
+    """EURADCLIM v3 trae acumulados de 24 h moviles cada hora: dia D = la ventana que empieza en D 00:00 UTC
+    (00:05 por el desfase de ODYSSEY)."""
+    path = RAW / "euradclim/euradclim_daily.csv.gz"
+    if not path.exists():
+        return None
+    d = pd.read_csv(path)
+    v = d.ventana_utc.astype(str)
+    d = d[v.str[8:14].isin(["000500", "000000"])].copy()
+    d["date"] = pd.to_datetime(v[d.index].str[:8]).dt.strftime("%Y-%m-%d")
+    return d.pivot_table(index="date", columns="point", values="precip_mm", aggfunc="first")
+
+
 def load_imerg():
     fs = sorted((RAW / "imerg").glob("imerg_daily*.csv.gz"))
     if not fs:
@@ -156,7 +169,7 @@ def build_sources(cal):
     aem, apos = load_aemet(cal)
     om = load_om(cal)
     opera = load_opera(cal)
-    eur = load_points(RAW / "euradclim/euradclim_daily.csv.gz")
+    eur = load_euradclim()
     imerg = load_imerg()
     coh = cohort(cal, stations)
     allpos = {**pos, **apos}
