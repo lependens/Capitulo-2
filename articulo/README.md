@@ -1,0 +1,42 @@
+# Artículo sobre Baleares: plan
+
+Estado: **PLAN** (2026-12-08). Objetivo: un texto para que Josep lo enseñe a su tutor y, si él lo ve bien, publicarlo con él como coautor. Prompt de redacción en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+
+## Dos documentos, no uno
+
+| Documento | Para qué | Qué incluye |
+|---|---|---|
+| **Informe técnico completo** (`informe_tecnico/`) | Enseñar la envergadura y que el tutor saque sus conclusiones | **Todo** lo hecho en Baleares, salga bien o mal: estudios 01 a 05.1 y 03.6 cuando acabe, con hipótesis, resultados, lo descartado (ANN, AgERA5, red como input, termohigrómetro, ERA5-Land) y por qué. Inventario de datos, fuentes y parámetros. Metodología (prerregistro, LOSO, bootstrap, TOST). Se puede publicar en Zenodo con DOI (gratis) |
+| **Artículo** (`articulo/`) | Publicar | Una sola historia, sin repetir el informe: «corregir una rejilla meteorológica abierta con ML entrenado en la red SIAR da la ET0 de una finca sin estación con un error semanal de ~8 %, mejor que la estación más cercana, y evita regar un 10–29 % de más». Lo descartado va en una tabla o en el material suplementario |
+
+Un artículo no puede contarlo todo: los revisores piden una pregunta y una respuesta. Lo completo va en el informe, citado desde el artículo.
+
+## Envergadura (datos del repo a 2026-12-08; el chat de redacción los actualiza)
+
+- **Referencia SIAR de Baleares:** 9 estaciones y 78.232 filas diarias de PM FAO-56 calculada (2004–2026); cohorte común del protocolo, 19.251 filas.
+- **Fuentes contrastadas:** Open-Meteo (`archive`, `historical_forecast`, *previous runs*, `best_match` e IFS), ERA5 horario, ERA5-Land, AgERA5, previsiones oficiales de SIAR y AEMET y captura ECMWF propia.
+- **Trabajo hecho:** 17 carpetas de estudio, 22 ficheros de criterios congelados antes de ver datos y más de 120 PR revisados.
+- **Métodos:** Ridge, HGB, ANN; AHC, IDW, media modelo + red; balance hídrico FAO-56 (6 cultivos y 2 suelos).
+
+## Dónde publicar (comprobado el 2026-12-08)
+
+| Opción | Coste | Plazo | Encaje |
+|---|---|---|---|
+| **III Congreso Internacional Tribunal de las Aguas** (UPV, Valencia, 15–17 de abril de 2027): actas en acceso abierto con DOI | inscripción 50 € general, 0 € agricultores | envío de comunicaciones **hasta el 15 de enero de 2027** | Lo organiza la UPV, cerca del grupo del tutor. Plazo justo pero posible |
+| **41 Congreso Nacional de Riegos** (AERYD, Pamplona, 23–25 de junio de 2027) | inscripción (por confirmar) | plazo de resúmenes en el tercer anuncio (antes del 15 de enero de 2027) | El público natural: regantes, técnicos y administración |
+| **Spanish Journal of Agricultural Research** (CSIC-INIA): acceso abierto diamante, sin cobro por publicar, sección de gestión del agua | 0 € | revisión de varios meses | Exige innovación metodológica o interés fuera de la zona: mejor con Andalucía y Extremadura (06) |
+| Revista internacional (por ejemplo *Agricultural Water Management*) | 0 € sin acceso abierto; miles de euros con él | 6–12 meses | Más prestigio; mejor con el 06 y el 07 |
+
+**Propuesta:** comunicación a un congreso de 2027 con Baleares (rápido y barato) y, después, artículo en revista con la península (06 y 07).
+
+## Tiempo y dinero (estimación)
+
+- **Informe técnico:** 1–2 semanas de chat de redacción; 0 €.
+- **Comunicación a congreso:** 2–3 semanas incluida la revisión del tutor. Coste: la inscripción y el viaje si se presenta en persona.
+- **Revista:** 1–2 meses de redacción y revisiones del tutor; la revista tarda de 3 a 12 meses. 0 € en SJAR.
+
+## Cuestiones que debe decidir el tutor
+
+- **Autoría y afiliación:** Josep como primer autor; el tutor y quien él diga.
+- **Uso de IA:** las revistas piden declarar el uso de herramientas de IA en la redacción y el análisis. Hay que decirlo con claridad.
+- **Referencia calculada:** la PM es FAO-56 calculada con los datos SIAR, no lisímetro. El grupo del tutor tiene lisímetros: puede ser una colaboración natural.
