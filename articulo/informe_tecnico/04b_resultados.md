@@ -1,4 +1,4 @@
-# 4. Resultados, estudio a estudio (4.7–4.11)
+# 4. Resultados, estudio a estudio (4.7–4.12)
 
 Mismo formato y convenciones que [4.1–4.6](04a_resultados.md). En 2026 el IC 95 % usa bloques estación-mes (90 bloques) y la cohorte F1 tiene 2.664 filas (enero-octubre).
 
@@ -193,7 +193,9 @@ Sesgo de Open-Meteo crudo: de +10,2 % (tomate) a +29,2 % (cítricos) en el franc
 - **Con la lluvia de Open-Meteo para el usuario y la PM con lluvia SIAR como referencia**, el caso real: todas las fuentes corregidas riegan **un 2–12 % de menos** (HGB-S0 de −3,5 a −9,5 %) y su error por finca sube a 7–15 %. Open-Meteo crudo queda en +5 a +17 % porque sus dos errores se compensan en parte. **Corregida la ET0, la lluvia pesa tanto como la ET0.**
 - Con las 54 unidades (incluidas las de más de 36 días rellenados), B5.2 se cumpliría (4 de 6) y B5.1 fallaría en el tomate con los dos suelos.
 
-**Lectura del README.** Corregir Open-Meteo es lo que importa (sin corregir, +10 a +29 % de media y hasta +57 % en la peor estación, IB08, cítricos). Entre correcciones, las diferencias caben en la incertidumbre del Kc. El error por finca es mayor que el medio: en IB08 e IB11 las fuentes corregidas se desvían entre −21 y +27 % en el total de 2020–2025.
+**Añadido (estudio 08, post hoc; 4.12):** IC de la tabla, percentil 90 por estación-año (HGB-S0: 15–26 %) y mediana (2–8 %). Frente al coeficiente mensual, HGB-S0 no se distingue en ningún cultivo.
+
+**Lectura del README.** Corregir Open-Meteo es lo que importa (sin corregir, +10 a +29 % de media y hasta +57 % en la peor estación, IB08, cítricos). Entre correcciones, las diferencias caben en la incertidumbre del Kc (frase del README del 05, sin cita; la comunicación no la usa). El error por finca es mayor que el medio: en IB08 e IB11 las fuentes corregidas se desvían entre −21 y +27 % en el total de 2020–2025.
 
 **Salvedades.** Necesidades netas a plena dotación (Ks = 1) y eficiencia 1; en olivo, almendro y viña el riego real en Baleares suele ser deficitario. Kc tabulados de FAO-56 sin ajuste local. El riego por umbral es discreto: con 4–5 riegos al año un riego más o menos mueve mucho e. Reanálisis, no previsión.
 
@@ -242,14 +244,49 @@ El RMSE es el descriptivo planificado del 05.1. El **MAE relativo y sus IC se a�
 
 **Lectura.**
 - **Cifra del servicio:** con HGB-S0, la ET0 de una semana se equivoca en unos 1,6 mm de MAE (7,9 %; 6,9 % en 2026), o 2,2 mm de RMSE (10,6 %). Gana a la estación más cercana en los dos periodos con IC por debajo de 0; a la IDW, solo en 2020–2025.
-- **Acumular apenas reduce el error relativo** (RMSE del 10,6 % semanal al 9,3 % mensual). Con errores diarios independientes, el RMSE semanal de HGB-S0 sería de ~1,1 mm, no 2,2: **el error es sobre todo sesgo local que persiste**. La siguiente mejora tiene que venir de información sobre el sitio, no de más variables meteorológicas.
+- **Acumular apenas reduce el error relativo** (RMSE del 10,6 % semanal al 9,3 % mensual). **El error es en buena parte sesgo propio de cada sitio que persiste**: la descomposición del 08 (4.12) le atribuye casi la mitad de la suma de cuadrados (sesgo de la estación 37 % y estación × temporada 12 %). El argumento anterior, con errores diarios independientes, no tenía en cuenta la autocorrelación del error y se ha quitado. La siguiente mejora tiene que venir de información sobre el sitio, no de más variables meteorológicas.
 - En la suma semanal, la media con la red **de ayer** sigue mejorando a HGB-S0 (8,1 % frente a 8,7 % de RMSE en 2026), al contrario que en el RMSE diario (O3 del 03.5).
 
 **Salvedades.** Lluvia SIAR como verdad, con sus errores de pluviómetro. Kc dual con parámetros tabulados (la fracción de cobertura del almendro y la viña, sin cita directa de FAO-56). El cambio de régimen de la lluvia de Open-Meteo se vio al mirar los resultados: es una explicación, no un criterio. 9 estaciones, 6 años, F1 optimista.
 
 ---
 
-## Resumen de 4.7–4.11
+## 4.12 Estudio 08: robustez para la comunicación (post hoc)
+
+**Pregunta.** Responde a E2, E3 y E4 de la revisión externa 1 de la comunicación ([`../REVISION_EXTERNA_1.md`](../REVISION_EXTERNA_1.md)): ¿se sostienen los contrastes principales cuando la unidad es la estación? ¿Perjudica el cambio de modelo de `best_match` hacia 2017? ¿Cómo es el error en la temporada de riego y en la finca peor servida?
+
+**Criterio** (`config/thresholds_v8.json`, 2026-12-08). **Todo es post hoc:** la lista de análisis y sus reglas de lectura se cerraron antes de calcularlos, pero sobre 2020–2025 y 2026, que ya se habían mirado. **Ningún veredicto prerregistrado cambia.** Es un estudio aparte para que no se mezcle con lo prerregistrado de 03.2, 03.3, 05 y 05.1. `run.py` importa el código de esos estudios. Controles: reproduce los IC de bloques de H1 y H2, el MAE semanal del 05.1, un IC del 05 y el RMSE sin altitud del 03.3 (`results/run_manifest.json`).
+
+**E2. IC por estación** (RMSE diario, F1, 2020–2025; `results/e2_ic_por_estacion.csv`):
+
+| A − B | Δ | IC bloques (54) | IC *bootstrap* por estación (9) | IC *jackknife* (9) | Gana HGB | p signos |
+|---|---|---|---|---|---|---|
+| **H1:** HGB-S0 − OM + AHC | −0,050 | [−0,069; −0,029] | [−0,088; −0,005] | [−0,101; +0,002] | 7 de 9 | 0,18 |
+| **H2:** HGB-S0 − estación más cercana | −0,051 | [−0,084; −0,018] | [−0,100; −0,002] | [−0,115; +0,013] | 7 de 9 | 0,18 |
+| HGB-S0 − IDW | −0,002 | [−0,030; +0,026] | [−0,050; +0,047] | [−0,062; +0,059] | 4 de 9 | 1,00 |
+| HGB-S0 − Ridge | −0,051 | [−0,070; −0,032] | [−0,091; −0,012] | [−0,101; −0,002] | 6 de 9 | 0,51 |
+
+H1 y H2 se sostienen con el *bootstrap* por estación, por muy poco, pero **no con el *jackknife***. Valen para estos 9 sitios; no se puede afirmar que se extiendan a otros emplazamientos de la red. Con 9 estaciones, ninguna prueba por estación tiene mucha potencia: la de signos no puede dar p < 0,05 con 7 de 9. HGB − Ridge es la única diferencia que mantiene el IC por debajo de 0 con los tres métodos.
+
+**E3. `best_match`: HGB-S0 entrenado solo con 2017–2019** (`results/e3_comparaciones.csv`). 2020–2025: 0,450 frente a 0,433 (+0,017 [+0,007; +0,027], equivalente por TOST ±0,05); 2026: +0,032 [+0,014; +0,052]. En la semana, +0,2 y +0,5 puntos (IC con 0). Si el cambio de modelo perjudicara, entrenar con el periodo homogéneo debería mejorar, y no lo hace. La prueba mezcla la homogeneidad con tener 5 veces menos datos.
+
+**E4. Comprobaciones descriptivas:**
+
+- **Ridge semanal** (E4.1): MAE semanal del 10,1 %, peor que el coeficiente mensual (9,0 %) y casi igual que la estación más cercana (10,4 %). HGB-S0 − Ridge: −2,1 puntos [−3,0; −1,3].
+- **Temporada** (E4.2; `e4_2_temporada.csv`): de abril a septiembre, MAE semanal de HGB-S0 7,0 %, IDW 7,2 %, OM + AHC 7,8 %, estación más cercana 8,3 %, Open-Meteo crudo 12,4 % y media 6,2 % (1.348 semanas). En invierno (DEF), Open-Meteo crudo llega al 54 % y HGB-S0 al 12,0 %. En verano (JJA), la IDW iguala o mejora a HGB-S0 (6,6 frente a 6,8 %). 2026 sale mejor por el año, no por su calendario: reponderado con los meses de 2020–2025 da lo mismo (6,9 %), y 2020–2025 de enero a octubre da 7,5 %.
+- **Sin altitud, por estación** (E4.3): quitar la altitud mejora 6 de 9 estaciones, pero empeora mucho IB08 (+0,136) e IB10 (+0,101), y eso decide el global (+0,026). Sin altitud, HGB-S0 gana a la IDW en 1 de 9 estaciones (p = 0,04 en contra) y a la estación más cercana en 4 de 9. La altitud ayuda sobre todo a identificar IB08 e IB10.
+- **Peor finca** (E4.4; `e4_4_peor_finca.csv`): percentil 90 de |e| del riego anual por estación-año, franco-arenoso. HGB-S0: césped 16,5; almendro 14,9; olivo 26,3; viña 24,1; cítricos 24,6; tomate 15,4 %. Open-Meteo crudo: 24–52 %. Máximo de HGB-S0: 39,2 % (viña, IB05 2024). Mediana de HGB-S0: 2–8 %. El error típico es bajo, pero la cola es ancha y se concentra en pocas estación-años.
+- **Descomposición del error semanal** (E4.5): HGB-S0 = sesgo de la estación 36,8 % + estación × temporada 12,3 % + residuo 50,9 % de la suma de cuadrados; IDW 51,9 / 7,9 / 40,2 %. Lo que HGB-S0 gana a la IDW en la semana viene del sesgo por estación; en el residuo, la IDW es algo mejor.
+- **IC de la tabla del riego** (E4.6; `e4_6_ic_tabla3.csv`): HGB-S0 gana con IC < 0 a Open-Meteo crudo en los 6 cultivos, a la estación más cercana en 4 (no en viña ni tomate) y a la IDW en 3 (césped, almendro, cítricos). **Frente al coeficiente mensual, en ningún cultivo**, y la media empata con HGB-S0 en todos.
+- **Comparador físico: PM con Open-Meteo y viento corregido** (E4.7): cociente mensual entre el viento SIAR y el de Open-Meteo a 10 m de las otras 8 estaciones, sin el 0,748. RMSE 0,463 mm/día, sesgo +0,128 (el 76 % menos que Open-Meteo crudo) y MAE semanal del 9,2 %. Frente a HGB-S0: +0,030 [−0,003; +0,064] diario y +1,3 [+0,2; +2,5] puntos semanal; empata con el coeficiente mensual. El sesgo que queda encaja con el rango diurno estrecho de la rejilla (4.1), que no se corrige.
+
+**Salvedades.** Todo post hoc; 9 estaciones (el *bootstrap* de conglomerados es poco fiable con tan pocos grupos, por eso se dan los tres métodos); E3 mezcla homogeneidad y tamaño del entrenamiento; E4.7 usa la PM de `src/openmeteo_et0/pm.py` y el viento SIAR a 2 m (capítulo 2).
+
+**Lectura para el informe.** Lo que cambia es el alcance, no los veredictos. Las ventajas de HGB-S0 sobre la corrección mensual y la estación más cercana son reales en estas 9 estaciones, pero no se pueden generalizar a otros sitios, y en el riego no se distinguen del coeficiente mensual. El diagnóstico del viento se confirma con un método que no usa el 0,748. El error útil para el regante es del 7 % semanal en la temporada de riego, con una cola del 15–26 % en la finca peor servida.
+
+---
+
+## Resumen de 4.7–4.12
 
 | Estudio | Veredicto | Consecuencia |
 |---|---|---|
@@ -259,3 +296,4 @@ El RMSE es el descriptivo planificado del 05.1. El **MAE relativo y sus IC se a�
 | 04 fase A | HGB por horizonte, 8,1 % de error semanal (exploratorio) | Fase B con capturas reales hasta noviembre de 2027 |
 | 05 | B5.1 falla por 0,004 puntos (11 de 12); B5.2 y B5.3 fallan; la estación más cercana es la peor corrección | Corregir importa; elegir entre correcciones, poco; la lluvia pasa a mandar |
 | 05.1 | La lluvia de Open-Meteo no se corrige con su histórico (cambio de régimen hacia 2017–2018); Kc dual no cambia la conclusión; ET0 semanal con HGB-S0: MAE 7,9 % | El servicio usa la lluvia de Open-Meteo con aviso y publica el error semanal |
+| 08 (post hoc) | H1 y H2 no se sostienen con el *jackknife* por estación; `best_match` no perjudica (+0,017, equivalente); abril–septiembre 7,0 %; p90 de riego por finca 15–26 %; en el riego HGB-S0 no se distingue del coeficiente mensual; la PM con viento corregido quita el 76 % del sesgo | Las ventajas valen para estos 9 sitios, sin generalizar; se cuentan así en la comunicación 0.3 |

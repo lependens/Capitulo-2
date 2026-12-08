@@ -2,9 +2,11 @@
 
 **La referencia es calculada, no medida.** Todo el informe mide el parecido con la PM FAO-56 calculada con los sensores de cada estación SIAR (PM_FAO56_V1), no con la evapotranspiración real (lisímetro). Los errores de los sensores de la propia estación entran en la referencia: según Moratiel et al. (2013), hacen variar la ET0 diaria menos de un 5 % y en torno a un ±1 % a escala anual. Validar con lisímetro sería una colaboración natural con el grupo del tutor (línea L10).
 
-**Nueve estaciones, bajas, costeras y en regadío.** Ninguna supera los 120 m; todas están a menos de 21 km de la costa (IB11, a 0,04 km; estudio 03.1.2) y en zonas regadas y bien mantenidas. Con 8 estaciones de entrenamiento, cualquier dato fijo por estación (altitud, coordenadas, costa, distancia a la red) actúa como identificador, y no se puede estudiar el efecto del sitio. Se ve en la altitud: sin ella, HGB-S0 deja de ganar a la estación más cercana y pierde frente a la IDW (estudio 03.3, `paired_ci.csv`; capítulo 4). Los resultados no dicen nada de la Serra de Tramuntana ni del interior peninsular: eso es el estudio 06.
+**Nueve estaciones, bajas, costeras y en regadío.** Ninguna supera los 120 m; todas están a menos de 21 km de la costa (IB11, a 0,04 km; estudio 03.1.2) y en zonas regadas y bien mantenidas. Con 8 estaciones de entrenamiento, cualquier dato fijo por estación (altitud, coordenadas, costa, distancia a la red) actúa como identificador, y no se puede estudiar el efecto del sitio. Se ve en la altitud: sin ella, HGB-S0 deja de ganar a la estación más cercana y pierde frente a la IDW (estudio 03.3, `paired_ci.csv`); por estación, quitarla mejora 6 de 9, pero empeora mucho IB08 e IB10, que es lo que decide el global (estudio 08). Los resultados no dicen nada de la Serra de Tramuntana ni del interior peninsular: eso es el estudio 06.
 
 **F1 es optimista.** La estación evaluada está casi siempre a 10–32 km de otra de la red. Una parcela cualquiera puede estar más lejos, en otro entorno (secano, ladera, abrigo) y con peor exposición. F2 es más realista, pero solo tiene 3 particiones y 1–2 estaciones en las islas pequeñas.
+
+**Altura del anemómetro.** Se toma 2 m. El manual de la web SiAR lo da para la red, pero las fichas de las estaciones no indican la altura (capítulo 2). El diagnóstico del viento (01) depende de ello; el comparador físico del 08, que no usa el 0,748, lo confirma.
 
 **Sensores calibrados.** Los escenarios con sensor usan los sensores SIAR. Un sensor de usuario (peor calibrado, mal ventilado, al sol) daría más error: S1, S2 y los modelos de sensor son un límite superior.
 
@@ -14,13 +16,13 @@
 
 **Datos mirados muchas veces.** El TEST 2020–2025 se ha mirado en todos los estudios desde el 03.2. Los criterios se fijan antes de cada estudio, pero las ideas nuevas salen de mirar ese mismo periodo. Por eso las conclusiones principales se confirmaron en 2026 (03.5) y las fuentes candidatas deben repetirse en otra región.
 
-**Multiplicidad sin corregir.** 39 hipótesis en 10 estudios, cada una con su criterio; alguna podría cumplirse por azar. Además, varios resultados quedan a milésimas del umbral (H1 del 03.2, C1 del 03.5, ERA5 del 03.4.2, B5.1 del 05).
+**Multiplicidad sin corregir.** 39 hipótesis en 10 estudios, cada una con su criterio; alguna podría cumplirse por azar. El 08 añade comprobaciones *post hoc* sin hipótesis. Además, varios resultados quedan a milésimas del umbral (H1 del 03.2, C1 del 03.5, ERA5 del 03.4.2, B5.1 del 05).
 
-**El IC no recoge toda la incertidumbre.** El *bootstrap* de bloques no incluye la incertidumbre del entrenamiento (un solo ajuste por celda) ni la de la referencia. Las diferencias por estación tienen solo 6 bloques-año.
+**El IC no recoge toda la incertidumbre.** El *bootstrap* de bloques no incluye la incertidumbre del entrenamiento (un solo ajuste por celda) ni la de la referencia. Las diferencias por estación tienen solo 6 bloques-año. Y los bloques remuestrean años en 9 estaciones fijas: con la estación como unidad (08), H1 y H2 quedan en el límite y no se pueden generalizar a otros sitios.
 
 **Balance hídrico simplificado.** Necesidades netas a plena dotación (Ks = 1), eficiencia 1, Kc tabulados de FAO-56 sin ajuste local, sin escorrentía y la lluvia SIAR como verdad. En olivo, almendro y viña el riego real en Baleares suele ser deficitario.
 
-**Open-Meteo, de uso no comercial.** La API gratuita solo permite uso no comercial; sus datos son CC BY 4.0. El modelo del proyecto está entrenado con ella. Un servicio con anuncios o de pago necesitaría su suscripción, un servidor propio o una fuente con licencia: la candidata es ERA5 del CDS (03.4.2), equivalente por poco. Además, `best_match` cambia de modelo con el tiempo sin avisar: la lluvia ya muestra un cambio hacia 2017–2018 (05.1).
+**Open-Meteo, de uso no comercial.** La API gratuita solo permite uso no comercial; sus datos son CC BY 4.0. El modelo del proyecto está entrenado con ella. Un servicio con anuncios o de pago necesitaría su suscripción, un servidor propio o una fuente con licencia: la candidata es ERA5 del CDS (03.4.2), equivalente por poco. Además, `best_match` cambia de modelo con el tiempo sin avisar: la lluvia ya muestra un cambio hacia 2017–2018 (05.1). En la ET0 no hay indicio de que perjudique (08: entrenar solo con 2017–2019 da +0,017, equivalente), aunque esa prueba mezcla la homogeneidad con tener menos datos.
 
 **SiAR.** El uso de los datos se permite citando la fuente; el uso comercial no se menciona de forma explícita y hay que confirmarlo con el MAPA antes de cobrar.
 
