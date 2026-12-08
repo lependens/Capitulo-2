@@ -46,7 +46,7 @@ Control: las fórmulas de V2 sin ajustar reproducen los RMSE publicados (0,949 y
 ![Sustitución de inputs](../../studies/01_et0_vs_pm/figures/04_sustitucion_inputs.png)
 
 **Salvedades.**
-- La diferencia de viento mezcla el efecto de la rejilla (mar y tierra, rugosidad) con la altura real del anemómetro de cada estación, que no está verificada (se toma 2 m, convención de Capitulo-1).
+- La diferencia de viento mezcla el efecto de la rejilla (mar y tierra, rugosidad) con la altura real del anemómetro de cada estación. Se toma 2 m, como dice el manual de la web SiAR para la red, pero las fichas de las estaciones no dan la altura (capítulo 2).
 - La ET0 nativa de Open-Meteo no es idéntica a la PM recalculada con sus *inputs* diarios (RMSE 0,23, correlación 0,992): su documentación dice que se calcula por horas y se suma.
 - La comparación con los modelos AHC, ML y ANN de V2 sobre las mismas claves quedó para el estudio 02.
 

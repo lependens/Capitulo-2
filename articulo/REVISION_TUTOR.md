@@ -1,6 +1,6 @@
 # Lo que debe revisar el tutor
 
-Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el borrador de la comunicación al 41 Congreso Nacional de Riegos ([`articulo/comunicacion_riegos.md`](articulo/comunicacion_riegos.md)). Preparado el 2026-12-08 y actualizado el mismo día tras la revisión externa 1 ([`REVISION_EXTERNA_1.md`](REVISION_EXTERNA_1.md); la comunicación pasa al borrador 0.2). Ordenado de lo que hay que decidir a lo que hay que comprobar. Las respuestas pueden ir aquí mismo con `>> TUTOR:`.
+Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el borrador de la comunicación al 41 Congreso Nacional de Riegos ([`articulo/comunicacion_riegos.md`](articulo/comunicacion_riegos.md)). Preparado el 2026-12-08 y actualizado el mismo día tras la revisión externa 1 ([`REVISION_EXTERNA_1.md`](REVISION_EXTERNA_1.md); la comunicación pasa al borrador 0.2, y al 0.3 con el estudio 08 y las decisiones E6–E7). Ordenado de lo que hay que decidir a lo que hay que comprobar. Las respuestas pueden ir aquí mismo con `>> TUTOR:`.
 
 ## 1. Decisiones
 
@@ -22,7 +22,7 @@ Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el 
 4. **HGB-S0 empata con la IDW del día** en RMSE diario; en la semana le gana en 2020–2025 pero no en 2026. Su ventaja real está lejos de la red y en la previsión. ¿Está bien contado así?
 5. **El mismo TEST (2020–2025) se ha mirado en todos los estudios** desde el 03.2, y no se corrige por multiplicidad (39 hipótesis en 10 estudios). Lo importante se confirmó en 2026 (03.5). ¿Basta?
 6. **Pocas estaciones lejos de la red.** F2 tiene 3 particiones con 1–2 estaciones en las islas pequeñas. IB11 está en Formentera y se agrupa con Ibiza.
-7. **Altura del anemómetro.** Se toma 2 m en todas las estaciones SIAR (convención de Capitulo-1), sin verificar estación por estación. El diagnóstico del sesgo de Open-Meteo (estudio 01) depende de ello.
+7. **Altura del anemómetro.** Se toma 2 m. El manual de la web SiAR lo dice para la red (sept. 2025, p. 70), pero las fichas de las estaciones no dan la altura (IB01, IB05, IB08 e IB11 consultadas): documentado, no verificado estación por estación. El diagnóstico del sesgo de Open-Meteo (estudio 01) depende de ello; el comparador físico del 08 (viento corregido con el cociente SiAR/Open-Meteo, sin el 0,748) lo confirma.
 8. **Qué modelo hay detrás de Open-Meteo `best_match`.** Según su documentación, IFS a 9 km desde 2017 y ERA5 antes; no está verificado. La lluvia muestra un cambio de régimen hacia 2017–2018 (05.1). Si es así, el modelo se entrenó con una mezcla de fuentes.
 9. **Entorno regado de las estaciones.** La rejilla no simula el riego; parte del sesgo de Open-Meteo puede deberse a ese contraste, y una parcela de secano podría tener otro. Es el terreno del grupo: ¿cómo citarlo y tratarlo?
 10. **Balance hídrico simplificado.** Plena dotación (Ks = 1), eficiencia 1, Kc de FAO-56 sin ajuste local; la fracción de cobertura del almendro y la viña en el Kc dual, sin cita directa de FAO-56 (05.1, PR #46).
