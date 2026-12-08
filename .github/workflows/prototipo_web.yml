@@ -8,7 +8,12 @@ name: prototipo-web
 
 on:
   schedule:
-    - cron: "15 5 * * *" # todos los dias, 05:15 UTC
+    # Varias horas por si GitHub retrasa o se salta una: la primera que sale cada dia hace la emision (el registro
+    # se escribe una vez y la descarga del dia no se repite); las siguientes solo refrescan el marcador y la pagina.
+    - cron: "15 5 * * *"
+    - cron: "15 8 * * *"
+    - cron: "15 12 * * *"
+    - cron: "15 17 * * *"
   workflow_dispatch:
     inputs:
       solo_desplegar:
