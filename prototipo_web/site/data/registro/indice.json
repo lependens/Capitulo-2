@@ -12,5 +12,22 @@
   "puntos": 186,
   "estaciones": [],
   "sha256": "7b106bb6863e154010f6a111c0dcb24dc531e34108e394ece59b6545d0357804"
+ },
+ {
+  "emision": "2026-12-08",
+  "fichero": "2026-12-08.json",
+  "puntos": 195,
+  "estaciones": [
+   "IB01",
+   "IB02",
+   "IB03",
+   "IB04",
+   "IB05",
+   "IB06",
+   "IB08",
+   "IB10",
+   "IB11"
+  ],
+  "sha256": "d456f0335a1916d57fdab108caf4a4c781558340dd7ca194eba65d44f1982478"
  }
 ]
