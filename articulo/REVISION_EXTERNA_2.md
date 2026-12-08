@@ -104,7 +104,7 @@ Estado: **C** = corregido en el texto; **P** = en parte, el resto se eleva; **E*
 
 ### Prompt para el chat director
 
-> Soy Josep. El chat del artículo ha pasado la revisión externa 2 (un revisor nuevo y la segunda ronda del revisor 1, que recomienda revisión menor) y ha dejado el borrador 0.5 con lo que se podía corregir en el texto (`articulo/REVISION_EXTERNA_2.md` en lependens/Capitulo-2). Había un error: H1 no supera el umbral de 0,05 (|Δ| = 0,0498), y la comunicación decía que sí. Ya está corregido. El revisor pide además cambiar el encuadre: el resultado central es el sesgo de Open-Meteo y la media con la IDW, y HGB queda como opción equivalente. Está aplicado en el 0.4, pendiente de que yo lo acepte (E15).
+> Soy Josep. El chat del artículo ha pasado la revisión externa 2 (un revisor nuevo y la segunda ronda del revisor 1, que recomienda revisión menor) y ha dejado el borrador 0.5 con lo que se podía corregir en el texto (`articulo/REVISION_EXTERNA_2.md` en lependens/Capitulo-2). Había un error: H1 no supera el umbral de 0,05 (|Δ| = 0,0498), y la comunicación decía que sí. Ya está corregido. El revisor pide además cambiar el encuadre: el resultado central es el sesgo de Open-Meteo y la media con la IDW, y HGB queda como opción equivalente. Está aplicado desde el 0.4, pendiente de que yo lo acepte (E15).
 >
 > Un hallazgo que cambia el mensaje, con cifras que ya estaban en el 08: corregir solo el viento (PM con viento corregido) deja el RMSE en 0,463 mm/día, y HGB solo le saca −0,030 [−0,064; +0,003].
 >
