@@ -1,0 +1,38 @@
+{
+  "_comment": "Adenda 4.1 a config/thresholds_v4.json (estudio 04, fase B), para que los criterios congelados se puedan aplicar tal cual. Se redacta despues de congelar la v4 y ANTES de evaluar ningun dia del test (no hay ninguna fila con fecha objetivo >= 2026-12-02 evaluada). Solo cambia lo que dice; todo lo demas de la v4 sigue igual. Se congela al fusionar el PR que la crea, con la aprobacion de Josep.",
+  "version": "4.1",
+  "amends": "config/thresholds_v4.json",
+  "status": "CONGELADO al fusionar (aprobacion de Josep en el chat del 04, 2026-12-08)",
+  "changes": {
+    "1_entrenamiento": {
+      "v4": "previous runs hasta 2026-11-30",
+      "v4_1": "previous runs best_match (desde 2024-01-20) y ecmwf_ifs025 (desde 2024-03-07) hasta 2026-10-31, fecha objetivo",
+      "por_que": "la PM SIAR de referencia del repo acaba el 2026-10-31; las previsiones de noviembre se descargaron (hash en el manifiesto) pero no entran en el entrenamiento",
+      "nota": "ecmwf_ifs025 no tiene el 2026-04-17 a 2026-04-23 (hueco de la API)"
+    },
+    "2_inicio_del_test": {
+      "v4": "fechas objetivo 2026-12-02 a 2027-11-30",
+      "v4_1": "fechas objetivo 2026-12-09 a 2027-11-30",
+      "por_que": "hasta la captura del 2026-12-08 la captura diaria de Open-Meteo no pedia la HR ni el viento horarios, que son inputs del HGB (PR #106). Para no tratar distinto las dos vias, el inicio vale tambien para ECMWF"
+    },
+    "3_emision_y_horizonte": {
+      "open_meteo": "emision = la captura diaria `forecast` (la primera del dia local Europe/Madrid si hay varias), con su hora real (fetched_at_utc del manifiesto); L = fecha local prevista - fecha local de captura",
+      "ecmwf": "emision = la pasada 00z de la captura `ecmwf_ifs`; L = fecha local prevista - fecha de la pasada (ecmwf_daily.py). Si falta la 00z de un dia, falta esa emision: no se sustituye por la 12z del dia anterior",
+      "sensibilidad": "las hipotesis P4_1 a P4_5 se repiten solo con las emisiones de Open-Meteo capturadas antes de las 09:00 UTC; se informa junto al resultado principal y no cambia la regla de interpretacion",
+      "por_que": "GitHub retrasa el cron: las capturas reales van de las 03:57 a las 15:37 UTC, no a las 04:17"
+    },
+    "4_semana_a_mitad_de_semana": {
+      "v4": "lunes D+1..D+7, miercoles 2 pasados + D+1..D+5, viernes 4 pasados + D+1..D+3",
+      "v4_1": "semana lunes-domingo: lunes = emision del lunes con L = 0..6; miercoles = lunes y martes estimados + emision del miercoles L = 0..4; viernes = lunes a jueves estimados + emision del viernes L = 0..2",
+      "modelo_L0": "se entrena tambien un HGB de L = 0 (previous runs sin sufijo, misma rejilla y seleccion del 03.2)",
+      "dias_pasados": "ET0 estimada del servicio: HGB-S0 del 03.2 (modelo de servicio prototipo_web/modelo/hgb_s0.joblib) aplicado al valor L = -1 de la captura del dia siguiente",
+      "estado": "INFORMATIVO, como en la v4"
+    },
+    "5_P4_5_via_comercial": {
+      "v4_1": "se aplica el metodo elegido, entrenado con previous runs ecmwf_ifs025, a la captura ECMWF propia procesada con ecmwf_daily.py sin ajustar nada",
+      "salvedad_de_entradas": "las entradas no se calculan igual: Open-Meteo agrega desde datos horarios y la captura propia desde pasos de 3 h (6 h desde D+6), asi que Tmax y Tmin salen algo mas estrechas; el viento maximo es el maximo de los pasos. La perdida que cause esta diferencia cuenta en contra de la via comercial (prueba conservadora)",
+      "informativo": "ET0 propia x AHC mensual, que no depende de esas entradas"
+    }
+  },
+  "unchanged": "metrica principal semanal, margen del 5 %, P4_1 a P4_5 (salvo lo dicho en 5), bloques estacion-mes, semilla 20261126, regla de interpretacion y fecha del veredicto (anio completo, 2027-11-30)"
+}
