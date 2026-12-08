@@ -1,6 +1,6 @@
 # Estudio 04: previsión de ET0 a 0–7 días (enfoque)
 
-Estado: **FASE A ejecutada (exploratoria, 2026-12-03; sin veredicto)**: informe más abajo, en «Fase A: informe exploratorio». La fase B (confirmatoria) tiene criterios en `config/thresholds_v4.json` en estado PROPUESTA (revisados por la fase A en un PR aparte): se congelan **antes** de evaluar con las capturas propias.
+Estado: **FASE B EN CURSO (captura; sin veredicto hasta el 2027-11-30)**. Criterios congelados: `config/thresholds_v4.json` y su adenda `config/thresholds_v4_1.json`. Modelos entrenados (2026-12-08); seguimiento semanal descriptivo preparado. Sección «Fase B». La fase A (exploratoria, 2026-12-03) está más abajo.
 
 ## Dos fases
 
@@ -73,6 +73,22 @@ Comprobado (fase A): descarga los 6 parámetros y 65 pasos (0–144 h cada 3 h, 
 ## Licencias
 
 Open-Meteo: datos CC BY 4.0, API gratuita solo no comercial. ECMWF datos abiertos: CC-BY-4.0 (citar a ECMWF). SiAR (MAPA): citar la fuente; uso comercial por confirmar con el MAPA.
+
+## Fase B: preparación (2026-12-08)
+
+Criterios: `config/thresholds_v4.json` (congelado) + adenda `config/thresholds_v4_1.json`: entrenamiento hasta el 2026-10-31 (la PM de referencia acaba ahí), test desde la fecha objetivo **2026-12-09** hasta el 2027-11-30, emisión = hora real de captura, mitad de semana con L = 0, salvedad de entradas en P4_5.
+
+**Antes de congelar**: *previous runs* `best_match` e `ecmwf_ifs025` de 2026-01-01 a 2026-11-30 descargadas con `backfill` (hash en el manifiesto). Entrenamiento disponible: `best_match` 2024-01-20 → 2026-10-31 sin huecos; `ecmwf_ifs025` 2024-03-07 → 2026-10-31 salvo el 17–23 de abril de 2026 (hueco de la API). La captura `forecast` pide la HR y el viento horarios desde el 2026-12-08 (PR #106): antes no se podía aplicar el HGB.
+
+**Modelos** (`faseB/entrenar.py`, salida en `faseB/modelos/`, SHA256 y parámetros en `faseB/modelos/manifest.json`): un HGB por horizonte L = 0..7 y por producto (`previous_runs`, `previous_runs_ifs025`); entradas S0 del 03.2 sobre la variable prevista + sin/cos del día del año, Ra y altitud; rejilla y selección del 03.2 (LOSO interno). Por cada (producto, L): `final` (9 estaciones: servicio y seguimiento) y `pliegue_IBxx` (sin IBxx, con su propia selección: evaluación LOSO de la fase B). scikit-learn 1.9.1. En el repo van los 16 `final` (7,9 MB) y el manifiesto con el SHA256 de los 160; los 144 de los pliegues (~68 MB) no se suben: `entrenar.py` los regenera **bit a bit** en el mismo entorno (comprobado el 2026-12-08 con dos modelos) y se verifican contra el manifiesto antes de la evaluación.
+
+**Seguimiento semanal descriptivo** (`faseB/seguimiento.py`, cada lunes): para cada semana lunes–domingo cerrada desde el 2026-12-14, el error de la suma con la emisión del lunes (L = 0..6), HGB final y Open-Meteo crudo, por estación. Verdad: PM_FAO56_V1 cuando esté en `data/reference`; mientras tanto, la EtPMon que publica SIAR (sonda O1 del servidor), marcada como tal. Salida en `results/seguimiento/`. No evalúa hipótesis: es la regla 6 de la v4.
+
+**Para la web**: `src/openmeteo_et0/prevision04.py` (`cargar_modelos`, `filas_captura`, `predecir`, `acierto_semana`). `acierto_semana(lunes, modelos)` devuelve un dict listo para JSON con, por estación, la previsión diaria, la real, las sumas, el error y el aviso de que no es el veredicto.
+
+**Captura ECMWF**: `ecmwf_daily.py` saca también el viento máximo (máximo de los pasos), input del HGB (adenda 4.1).
+
+**Pendiente**: la PM SIAR de 2026-11 en adelante en `data/reference` (Capitulo-1); el código de la evaluación final (se escribe antes del 2027-11-30 y no se ejecuta hasta entonces).
 
 ## Fase A: informe exploratorio (2026-12-03)
 

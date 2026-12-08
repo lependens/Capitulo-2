@@ -1,0 +1,3 @@
+# Modelos de los pliegues LOSO (144 ficheros, ~68 MB): no se suben. Se regeneran bit a bit con
+# entrenar.py (mismo entorno) y se verifican con el SHA256 de manifest.json.
+pliegue_*.joblib

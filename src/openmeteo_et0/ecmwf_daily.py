@@ -7,7 +7,8 @@ Decisiones (estudio 04, fase A; ver studies/04_prevision_et0/README.md):
   el dia. Tmax y Tmin son el maximo y el minimo de esos pasos (8 con pasos de 3 h, 4 con pasos de 6 h): el extremo
   real puede caer entre pasos, asi que el rango diurno sale algo estrecho.
 - HR de cada paso desde T y Td (Magnus FAO-56: 100 e0(Td)/e0(T)); HRmax y HRmin de los pasos; HR media.
-- Viento a 10 m = sqrt(u^2 + v^2) en cada paso; media diaria; a 2 m con FAO-56 ec. 47 (x 0,748).
+- Viento a 10 m = sqrt(u^2 + v^2) en cada paso; media diaria (a 2 m con FAO-56 ec. 47, x 0,748) y maximo de los
+  pasos (adenda 4.1: input del HGB; sale menor que el maximo horario de Open-Meteo).
 - Acumuladas (ssrd en J/m2, tp en m, acumuladas desde el paso 0): valor del dia = A(24:00 local) - A(00:00 local),
   con A interpolada linealmente en el tiempo entre pasos. Rs en MJ m-2 dia-1, lluvia en mm.
 - Un dia solo se da si su intervalo completo esta dentro de [paso 0, ultimo paso] y tiene al menos 4 pasos
@@ -27,7 +28,7 @@ INST = ("2t", "2d", "10u", "10v")
 ACC = ("ssrd", "tp")
 DAILY_FIELDS = [
     "station_code", "run", "issue_date", "run_hour", "date", "lead_days", "n_steps",
-    "tmax_c", "tmin_c", "rh_max_pct", "rh_min_pct", "rh_mean_pct", "wind10_mean_ms", "u2_ms",
+    "tmax_c", "tmin_c", "rh_max_pct", "rh_min_pct", "rh_mean_pct", "wind10_mean_ms", "wind10_max_ms", "u2_ms",
     "rs_mj_m2", "precip_mm", "et0_pm_mm", "fetched_at_utc",
 ]
 
@@ -104,7 +105,7 @@ def daily_from_payload(payload, lat, alt_m):
         rec = {
             "date": d.isoformat(), "lead_days": (d - run.date()).days, "n_steps": len(sts),
             "tmax_c": max(T), "tmin_c": min(T), "rh_max_pct": max(rh), "rh_min_pct": min(rh),
-            "rh_mean_pct": sum(rh) / len(rh), "wind10_mean_ms": sum(w10) / len(w10),
+            "rh_mean_pct": sum(rh) / len(rh), "wind10_mean_ms": sum(w10) / len(w10), "wind10_max_ms": max(w10),
             "u2_ms": sum(w10) / len(w10) * pm.WIND_10M_TO_2M, "rs_mj_m2": rs,
             "precip_mm": max(0.0, (p1 - p0) * 1000),
         }
