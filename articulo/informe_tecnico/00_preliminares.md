@@ -2,11 +2,11 @@
 
 **Título:** La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico completo de los estudios 01 a 05.1 (Capitulo-2).
 
-**Autor:** Josep [PENDIENTE JOSEP: apellidos y afiliación]. **Coautoría o revisión:** [PENDIENTE: tutor].
+**Autor:** Josep Maria Iglesias Franco, graduado en Ingeniería Agroalimentaria y del Medio Rural (UIB, 2018) y máster en Ingeniería Agronómica (UIB, 2021). Sin afiliación institucional por ahora [PENDIENTE: decidir con el tutor la afiliación que se pone en los envíos]. **Revisión y posible coautoría:** el tutor [PENDIENTE: nombre y conformidad del tutor antes de publicarlo].
 
 **Versión:** borrador 0.1, 2026-12-08. Repositorio: [`lependens/Capitulo-2`](https://github.com/lependens/Capitulo-2). Cifras tomadas del repositorio a fecha de 2026-12-08.
 
-**Cómo citarlo (provisional, hasta tener DOI de Zenodo):** Josep [apellidos] (2026). *La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico.* Repositorio Capitulo-2, GitHub.
+**Cómo citarlo (provisional, hasta tener DOI de Zenodo):** Iglesias Franco, J. M. (2026). *La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico.* Repositorio Capitulo-2, GitHub.
 
 ---
 
@@ -37,7 +37,7 @@
 
 ## Declaración de uso de inteligencia artificial
 
-Este trabajo se ha hecho con ayuda de modelos de lenguaje de Anthropic (Claude) y, en la fase inicial, de OpenAI (ChatGPT) [PENDIENTE JOSEP: confirmar qué herramientas y en qué fases]. La IA ha intervenido en:
+Este trabajo se ha hecho con ayuda de modelos de lenguaje: **ChatGPT (OpenAI)** en Capitulo-1, donde se construyeron la referencia PM y los modelos ET0 V2, y **Claude (Anthropic)** en Capitulo-2, que reúne todos los estudios de este informe y el propio informe. La IA ha intervenido en:
 
 - **Código:** descarga y procesado de datos, entrenamiento y evaluación de modelos, bootstrap y figuras.
 - **Diseño de los estudios:** propuesta de hipótesis, criterios y regla de interpretación, que Josep aprobó antes de cada ejecución.
