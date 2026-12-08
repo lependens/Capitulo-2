@@ -299,6 +299,7 @@ Antes de ajustar ningún modelo se fijaron cuatro aclaraciones, entre ellas cóm
 - **L3, caso (4): la red no aporta como *input*.** S0+R1 no mejora a HGB-S0 ni a la IDW y empeora mucho fuera de la isla. **Se queda HGB-S0.**
 - **L5: las ANN quedan aparcadas.** El objetivo residual apenas mejora la ANN (de 1,020 a 0,996) y queda a +0,563 de HGB-S0. El fallo es la altitud, no el objetivo: sin altitud la ANN da 0,452, no se rompe en IB01 (0,375) y es estable entre semillas, pero sigue peor que HGB.
 - **Control de dominio, adoptado:** marca el 32,1 % de las filas de F1 (casi todo por altitud). Separa exactamente los fallos de la ANN (dentro 0,432, fuera 1,686); con HGB el error es el mismo dentro y fuera (0,433).
+- **HGB sin altitud frente a los comparadores** (lectura añadida el 2026-12-08 a raíz de la revisión externa; filas ya presentes en `results/paired_ci.csv`): sigue ganando a OM + AHC (−0,024 [−0,039; −0,010]), pero **ya no a la estación más cercana** (−0,025 [−0,057; +0,003], el IC cruza 0) y **pierde frente a la IDW** (+0,024 [+0,006; +0,042]). Parte de la ventaja de HGB-S0 sobre la estación más cercana puede venir de la altitud como identificador parcial del sitio; en otra región no tiene por qué repetirse.
 
 ![Δ frente a HGB-S0](../../studies/03_3_om_red_residual/figures/01_delta_vs_hgb_s0_F1.png)
 

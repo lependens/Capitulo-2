@@ -9,7 +9,7 @@ Las mismas fuentes, medidas de tres formas, en estación no vista (F1). Diario y
 | Fuente | Qué necesita el usuario | RMSE diario 2020–25 / 2026 (mm/día) | MAE semanal 2020–25 / 2026 | Sesgo semanal 2020–25 | Error de riego (05) |
 |---|---|---|---|---|---|
 | Open-Meteo crudo | nada | 0,752 / 0,638 | 20,3 % / 12,0 % | +18,7 % | 12,6–29,9 % |
-| PM de la estación más cercana (app SiAR) | nada | 0,484 / 0,522 | 10,4 % / 8,6 % | +1,3 % | 8,4–14,4 % |
+| PM de la estación más cercana | nada | 0,484 / 0,522 | 10,4 % / 8,6 % | +1,3 % | 8,4–14,4 % |
 | Open-Meteo + AHC mensual transferido | nada | 0,483 / 0,503 | 9,0 % / 8,5 % | −0,1 % | 7,5–11,2 % |
 | IDW de la red del día | nada (la red del día) | 0,434 / 0,457 | 9,1 % / 7,5 % | +1,6 % | 6,9–12,3 % |
 | **HGB-S0** | **nada** | **0,433 / 0,439** | **7,9 % / 6,9 %** | +1,4 % | **6,3–9,1 %** |

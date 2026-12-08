@@ -1,6 +1,6 @@
 # Referencias
 
-Referencias citadas en el informe y en los README de los estudios. **†** = cita incompleta en el repositorio o completada de memoria al redactar: hay que comprobarla (título, páginas, DOI) antes de publicar. Va en la lista del tutor.
+Referencias citadas en el informe y en los README de los estudios. **†** = cita incompleta en el repositorio o completada de memoria al redactar: hay que comprobarla (título, páginas, DOI) antes de publicar. Va en la lista del tutor. Las entradas sin † se verificaron en la web el 2026-12-08 (revisión externa 1); Allen (1996), Roberts (2017), Tomas-Burguera (2019), Tunca (2026), Vanella (2022) y Yang (2021) se añadieron para la comunicación.
 
 ## Datos y software
 
@@ -15,18 +15,23 @@ Referencias citadas en el informe y en los README de los estudios. **†** = cit
 
 ## Bibliografía
 
+- Allen, R. G. (1996). Assessing integrity of weather data for reference evapotranspiration estimation. *Journal of Irrigation and Drainage Engineering*, 122(2), 97–106. doi:10.1061/(ASCE)0733-9437(1996)122:2(97)
 - Allen, R. G., Pereira, L. S., Raes, D., y Smith, M. (1998). *Crop evapotranspiration: guidelines for computing crop water requirements.* FAO Irrigation and Drainage Paper 56. FAO, Roma.
 - Ahmadi et al. (2024). SolarET. *Agricultural Water Management*. (Entrenamiento con 114 estaciones de California y prueba en 17 no vistas; estudio 03.1.) †
-- Fan et al. (2019). *Agricultural Water Management*, 225, 105758. (LightGBM con datos locales y de otras estaciones, China; estudio 03.1.) †
+- Fan, J., Ma, X., Wu, L., Zhang, F., Yu, X., y Zeng, W. (2019). Light Gradient Boosting Machine: an efficient soft computing model for estimating daily reference evapotranspiration with local and external meteorological data. *Agricultural Water Management*, 225, 105758. doi:10.1016/j.agwat.2019.105758 (estudio 03.1).
 - Gomariz-Castillo et al. (2018). *Earth Science Informatics*, 11, 325–340. (Calibración espacial de Hargreaves en el sureste español; estudio 03.1.2.) †
 - Hargreaves, G. H., y Samani, Z. A. (1985). Reference crop evapotranspiration from temperature. *Applied Engineering in Agriculture*, 1(2), 96–99. †
 - Matsui (2005). Ajuste regional del parámetro de Hargreaves con la proximidad a la costa, Japón (estudio 03.1.2). †
-- Medina, H., y Tian, D. (2020). [Título por comprobar: posprocesado de previsiones numéricas de ET0 diaria y semanal en EE. UU.]. *Hydrology and Earth System Sciences*, 24. †
+- Medina, H., y Tian, D. (2020). Comparison of probabilistic post-processing approaches for improving numerical weather prediction-based daily and weekly reference evapotranspiration forecasts. *Hydrology and Earth System Sciences*, 24, 1011–1030. doi:10.5194/hess-24-1011-2020
 - Moratiel, R., Martínez-Cob, A., y Latorre, B. (2013). [Título por comprobar: efecto del error de los sensores de una estación agroclimática en la ET0]. *Natural Hazards and Earth System Sciences*, 13, 1401. †
+- Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40, 913–929. doi:10.1111/ecog.02881
+- Tomas-Burguera, M., Vicente-Serrano, S. M., Beguería, S., Reig, F., y Latorre, B. (2019). Reference crop evapotranspiration database in Spain (1961–2014). *Earth System Science Data*, 11, 1917–1930. doi:10.5194/essd-11-1917-2019
+- Tunca, E., Novák, V., Šařec, P., y Köksal, E. S. (2026). Optimizing reference evapotranspiration estimation in data-scarce regions using ERA5 reanalysis and machine learning. *Agronomy*, 16(2), 253. doi:10.3390/agronomy16020253
 - Valiantzas, J. D. (2013). Simplified forms for the standardized FAO-56 Penman-Monteith reference evapotranspiration using limited weather data. *Journal of Hydrology*, 505, 13–23. †
 - Vanderlinden, Giráldez y Van Meirvenne (2004). *Journal of Irrigation and Drainage Engineering*, 130(3), 184–191. (Sesgo de Hargreaves en Andalucía; estudio 03.1.2.) †
-- Wang et al. (2019). *Agricultural Water Management*. doi:10.1016/j.agwat.2019.03.027 (RF y GEP con pocos datos climáticos, generalización fuera de la estación). †
-- [Autores pendientes] (2026). Corrección de ERA5-Land con RF y XGBoost frente a la PM de 33 estaciones en Turquía. *Agronomy*, 16(2), 253. †
+- Vanella, D., et al. (2022). Comparing the use of ERA5 reanalysis dataset and ground-based agrometeorological data under different climates and topography in Italy. *Journal of Hydrology: Regional Studies*, 42, 101182. doi:10.1016/j.ejrh.2022.101182
+- Wang, S., Lian, J., Peng, Y., Hu, B., y Chen, H. (2019). Generalized reference evapotranspiration models with limited climatic data based on random forest and gene expression programming in Guangxi, China. *Agricultural Water Management*, 221, 220–230. doi:10.1016/j.agwat.2019.03.027
+- Yang, Q., Wang, Q. J., Hakala, K., y Tang, Y. (2021). Bias-correcting input variables enhances forecasting of reference crop evapotranspiration. *Hydrology and Earth System Sciences*, 25, 4773–4788. doi:10.5194/hess-25-4773-2021
 
 ## Citadas en los README sin referencia completa (no se citan en el texto del informe)
 

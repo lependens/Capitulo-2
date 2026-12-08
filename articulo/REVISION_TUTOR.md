@@ -1,6 +1,6 @@
 # Lo que debe revisar el tutor
 
-Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el borrador de la comunicación al 41 Congreso Nacional de Riegos ([`articulo/comunicacion_riegos.md`](articulo/comunicacion_riegos.md)). Preparado el 2026-12-08. Ordenado de lo que hay que decidir a lo que hay que comprobar. Las respuestas pueden ir aquí mismo con `>> TUTOR:`.
+Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el borrador de la comunicación al 41 Congreso Nacional de Riegos ([`articulo/comunicacion_riegos.md`](articulo/comunicacion_riegos.md)). Preparado el 2026-12-08 y actualizado el mismo día tras la revisión externa 1 ([`REVISION_EXTERNA_1.md`](REVISION_EXTERNA_1.md); la comunicación pasa al borrador 0.2). Ordenado de lo que hay que decidir a lo que hay que comprobar. Las respuestas pueden ir aquí mismo con `>> TUTOR:`.
 
 ## 1. Decisiones
 
@@ -13,9 +13,9 @@ Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el 
 ## 2. Puntos científicos que un revisor atacará
 
 1. **Referencia calculada, no medida.** Toda la validación es contra la PM FAO-56 calculada con los sensores de la estación. ¿Hay acceso a datos de lisímetro del grupo para una validación, aunque sea parcial (línea L10)?
-2. **La métrica principal se eligió después.** Los contrastes prerregistrados son de RMSE diario (03.2, 03.5) y de riego (05). El MAE semanal y sus IC se añadieron *post hoc* el 2026-12-08, a petición de Josep. El RMSE semanal era descriptivo planificado (05.1). La comunicación lo declara. ¿Es aceptable presentar el MAE semanal como métrica principal, o mejor el RMSE diario prerregistrado?
+2. **La métrica principal se eligió después.** Los contrastes prerregistrados son de RMSE diario (03.2, 03.5) y de riego (05). El MAE semanal y sus IC se añadieron *post hoc* el 2026-12-08, a petición de Josep. El RMSE semanal era descriptivo planificado (05.1). **Tras la revisión externa, la comunicación 0.2 usa como principal el RMSE diario prerregistrado y presenta el MAE semanal como descriptivo** (condición obligatoria del revisor). ¿De acuerdo?
 3. **Resultados en el borde del umbral práctico** (0,05 mm/día), que se informan tal cual:
-   - 03.2: H1 lo cumple por 0,0002 y H2 por 0,001. Sin IB01 (la estación que hace fallar a las redes neuronales), H2 baja a −0,032.
+   - 03.2: H1 lo cumple por 0,0002 y H2 por 0,001. Sin IB01 (la estación que hace fallar a las redes neuronales), H2 baja a −0,032. **Sin la altitud como entrada**, HGB-S0 ya no gana a la estación más cercana (−0,025 [−0,057; +0,003]) y pierde frente a la IDW (+0,024 [+0,006; +0,042]) (03.3, `paired_ci.csv`).
    - 03.5: C1 lo pasa por 0,002; el interés práctico se apoya en C2.
    - 03.4.2: ERA5 es equivalente con 0,004 de margen, gracias sobre todo a IB11.
    - 05: B5.1 falla por 0,004 puntos (11 de 12 combinaciones).
@@ -39,6 +39,8 @@ Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el 
 1. Las referencias marcadas con † en [`informe_tecnico/referencias.md`](informe_tecnico/referencias.md) están incompletas en los README o se completaron de memoria: hay que comprobar autores, títulos, páginas y DOI.
 2. **Posicionamiento frente a la literatura.** El estudio de *Agronomy* 16(2), 253 (2026), en Turquía, corrige ERA5-Land con RF y XGBoost frente a la PM de 33 estaciones (RMSE 0,43 mm/día, con separación temporal). ¿Qué más hay sobre corrección de reanálisis o previsión para ET0 con validación espacial, y sobre productos tipo AgERA5 o ERA5-Land en España?
 3. **Trabajos del grupo** que deberían citarse (representatividad de las estaciones, sesgo de los productos en rejilla en zonas regadas).
+4. El revisor externo sugiere además Pelosi (2023), Ippolito et al. (2024), el preprint de Irlanda egusphere-2025-4221 y Peddinti (2026, AWM). Sin verificar.
+5. **Umbrales del riego (B5.1–B5.3).** El revisor pregunta por qué B5.1 exigía «todas» las combinaciones y de dónde salen los 5 puntos. No está justificado por escrito.
 
 ## 5. Licencias
 
@@ -48,6 +50,6 @@ Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el 
 
 ## 6. Comunicación: lo que falta
 
-- Extensión, plantilla y forma de envío: en el tercer anuncio de AERYD (antes del 15 de enero de 2027). El borrador tiene unas 3.300 palabras, una figura y tres tablas; se recortará cuando se sepa el límite.
-- Revisión simulada en un chat externo con [`PROMPT_REVISOR.md`](PROMPT_REVISOR.md) antes de enviarla al tutor, como prevé el plan.
+- Extensión, plantilla y forma de envío: en el tercer anuncio de AERYD (antes del 15 de enero de 2027). El borrador 0.2 es más largo que el 0.1 (más métodos, robustez y una tabla suplementaria), con una figura y tres tablas; se recortará cuando se sepa el límite.
+- ~~Revisión simulada en un chat externo~~: hecha el 2026-12-08 ([`REVISION_EXTERNA_1.md`](REVISION_EXTERNA_1.md)). Quedan pendientes los análisis y cambios elevados al chat director (E1–E7).
 - Inscripción de al menos un autor antes del 21 de mayo de 2027.
