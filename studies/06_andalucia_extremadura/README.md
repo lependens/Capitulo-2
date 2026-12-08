@@ -100,6 +100,10 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 
 **Adenda 4 en el código (2026-12-07, antes de calcular la PM):** `catalogo.py` saca del universo toda estación con «bajo plástico» en el nombre (sin mayúsculas ni tildes): H102–H107; `catalogo_descarga.csv` pasa de 130 a 128 (salen H102 y H103) y el manifiesto lista las excluidas. `lista.py` y `run.py` fallan si alguna aparece en la lista. Informativo «sin J01» (métricas, H6.1, terreno y AgERA5) y, en el error semanal, el **MAE de la suma semanal en %** (métrica de referencia del proyecto; Baleares, semana pasada con HGB-S0: 7,9 %). Los SIAR de Capitulo-1 llegan hasta el 2025-12-31: la confirmación 2026 (informativa) queda sin datos y se dice así.
 
+**Post hoc declarado (2026-12-08, petición de Josep, antes de ver ningún resultado del 06; informativo, no decide nada):** el modelo de servicio de Baleares (`prototipo_web/modelo/hgb_s0.joblib`, SHA256 de su ficha) aplicado **sin reentrenar** a la cohorte r = 0 de TEST 2020–2025: error diario, error semanal (MAE de la suma semanal en %) y por clase de altitud (0–200, 200–400, 400–800, > 800 m), junto al HGB-S0 reentrenado en Andalucía y Extremadura sobre las mismas filas. Se omite (y se dice) si el SHA256 o la versión de scikit-learn no coinciden con la ficha. Salida: `results/post_hoc_servicio_baleares.csv`.
+
+**Prueba en seco (`prueba_seco.sh`, Kaggle):** 5 estaciones (las 5 primeras con Open-Meteo de 2019 y 2020), DESARROLLO 2019 y TEST 2020; solo tiempos, sin métricas. Ensayo en este entorno (2 núcleos): 61 celdas en 20 s y un ajuste de tamaño real en 7,7 s → sesión completa estimada en ~2 h con 2 núcleos (~1 h con 4).
+
 **Coste:** unas 1.200 celdas (10 modelos × estaciones incluidas en r = 0 y 160 de radio). El ajuste de HGB con ~650.000 filas tarda unos 7 s; se espera una sesión de Kaggle de 2–4 h (4 procesos de 1 hilo).
 
 **Nota sobre H6.5:** el 03.4 ya ha concluido en Baleares que AgERA5 empeora el modelo (+0,083). H6.5 se calcula igual, porque está en los criterios congelados; si sale lo mismo, Open-Meteo sigue siendo solo de investigación.
