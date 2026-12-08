@@ -215,7 +215,7 @@ Lectura: corregir solo el viento con un cociente mensual quita el 76 % del sesgo
 
 ## Qué cambia en la comunicación
 
-Ver la sección «Aviso al chat del artículo» del PR de cierre y la fila 7 de [`ESTADO.md`](../../ESTADO.md). En resumen: la tabla 2 gana una columna de IC por estación (H1 y H2 no se sostienen con el *jackknife*); se rellenan los «n. d.» de Ridge semanal; la tabla 3 puede llevar IC; abril–septiembre (7,0 %) y el p90 por finca (15–26 %) responden a los puntos 7.1 y 7.3 del revisor; E3 se declara en una frase sin cambiar nada.
+Ver la sección «Aviso al chat del artículo» del PR #147 y la fila 7 de [`ESTADO.md`](../../ESTADO.md). En resumen: la tabla 2 gana una columna de IC por estación (H1 y H2 no se sostienen con el *jackknife*); se rellenan los «n. d.» de Ridge semanal; la tabla 3 puede llevar IC; abril–septiembre (7,0 %) y el p90 por finca (15–26 %) responden a los puntos 7.1 y 7.3 del revisor; E3 se declara en una frase sin cambiar nada.
 
 ## Salvedades
 
