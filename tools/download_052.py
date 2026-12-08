@@ -41,7 +41,7 @@ def get(url, headers=None, attempts=5):
     last = (0, {}, b"")
     for i in range(attempts):
         try:
-            with request.urlopen(request.Request(url, headers={"User-Agent": UA, **(headers or {})}), timeout=180) as r:
+            with request.urlopen(request.Request(url, headers={"User-Agent": UA, **(headers or {})}), timeout=90) as r:
                 return r.status, dict(r.headers), r.read()
         except error.HTTPError as e:
             last = (e.code, dict(e.headers), e.read(2000))
@@ -269,7 +269,10 @@ def imerg_day(day, hdr):
     for ver in ("V07B", "V07C", "V07A"):
         fn = f"3B-DAY-L.MS.MRG.3IMERG.{day:%Y%m%d}-S000000-E235959.{ver}.nc4"
         url = f"{base}{fn}.ascii?precipitation[0:0][{LON0}:{LON1}][{LAT0}:{LAT1}]"
-        s, _h, b = get(url, hdr, attempts=4)
+        t0 = time.time()
+        s, _h, b = get(url, hdr, attempts=3)
+        if day.day == 1:
+            log(f"  IMERG {day} {ver}: HTTP {s} en {time.time() - t0:.0f} s; {b[:120]!r}")
         if s == 200:
             return day, fn, b
         if s != 404:
@@ -277,13 +280,15 @@ def imerg_day(day, hdr):
     return day, None, None
 
 
-def imerg(out):
+def imerg(out, year=None):
     tok = os.environ["EARTHDATA_TOKEN"].strip()
     hdr = {"Authorization": f"Bearer {tok}"}
     pts = points(siar_only=True)
-    days = [dt.date(2020, 1, 1) + dt.timedelta(days=i) for i in range((END - dt.date(2020, 1, 1)).days + 1)]
+    d0 = dt.date(year or 2020, 1, 1)
+    d1 = min(dt.date(year, 12, 31), END) if year else END
+    days = [d0 + dt.timedelta(days=i) for i in range((d1 - d0).days + 1)]
     rows, man = [], []
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(12) as ex:
         for n, (day, fn, b) in enumerate(ex.map(lambda d: imerg_day(d, hdr), days)):
             if b is None:
                 man.append((str(day), fn or "", "", "sin fichero"))
@@ -304,8 +309,9 @@ def imerg(out):
                 rows.append((code, str(day), "" if v is None or v < 0 else f"{v:.2f}"))
             if n % 200 == 0:
                 log(f"  IMERG {day}: {fn}")
-    write_gz_csv(os.path.join(out, "imerg/imerg_daily.csv.gz"), ["point", "date", "precip_mm"], rows)
-    write_gz_csv(os.path.join(out, "imerg/manifest_imerg.csv.gz"), ["date", "file", "sha256_respuesta", "error"], man)
+    sfx = f"_{year}" if year else ""
+    write_gz_csv(os.path.join(out, f"imerg/imerg_daily{sfx}.csv.gz"), ["point", "date", "precip_mm"], rows)
+    write_gz_csv(os.path.join(out, f"imerg/manifest_imerg{sfx}.csv.gz"), ["date", "file", "sha256_respuesta", "error"], man)
     log(f"IMERG: {len(rows)} punto-dias; dias sin fichero {sum(1 for m in man if m[3])}")
 
 
@@ -334,6 +340,8 @@ def main():
     out, what = sys.argv[1], sys.argv[2]
     if what == "opera":
         opera(out, int(sys.argv[3]))
+    elif what == "imerg" and len(sys.argv) > 3:
+        imerg(out, int(sys.argv[3]))
     else:
         {"euradclim": euradclim, "imerg": imerg, "om2026": om2026}[what](out)
 
