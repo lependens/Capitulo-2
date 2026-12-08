@@ -41,7 +41,7 @@ Estado: **C** = corregido en el texto; **P** = corregido en parte, el resto se e
 | 7.4 | Se calla el veredicto de B5.1–B5.3 | C | 3.5 con las tres hipótesis no cumplidas |
 | 7.5 | La necesidad neta sería más estable; solo un suelo | P | 2.4 aclara que R ya es el riego neto corregido por almacenamiento (= ETc − lluvia efectiva; README del 05), y 3.5 da el rango del suelo franco-arcilloso (6–21 %). Tabla 3 con los dos suelos: si cabe en la extensión |
 | 8.1 | Sin corrección por multiplicidad | C | Tablas 2 y 3 descriptivas salvo H1 y H2; se dice en 2.5 |
-| 8.2 | H1 y H2 en el filo del umbral | C | 3.2 y Discusión: por 0,0002 y 0,001 mm/día |
+| 8.2 | H1 y H2 en el filo del umbral | C | 3.2 y Discusión. **Corrección (revisión externa 2):** el 0.2 decía que H1 superaba el umbral por 0,0002; en realidad se queda 0,0002 por debajo (|Δ| = 0,0498) |
 | 8.3 | El argumento de errores independientes ignora la autocorrelación | P | Quitado. Descomponer el error (sesgo por estación, estación × temporada, residuo): **E4** |
 | 8.4 | Los IC no incluyen el ajuste ni la referencia | C | 2.5 |
 | 9.1 | «Abiertos» sin licencia | P | Texto: «repositorio público», licencia pendiente. Poner la licencia: **E5** |

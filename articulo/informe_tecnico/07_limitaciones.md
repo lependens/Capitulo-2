@@ -8,6 +8,8 @@
 
 **Altura del anemómetro.** Se toma 2 m. El manual de la web SiAR lo da para la red, pero las fichas de las estaciones no indican la altura (capítulo 2). El diagnóstico del viento (01) depende de ello; el comparador físico del 08, que no usa el 0,748, lo confirma.
 
+**Calidad del viento SIAR y definición del día.** El control de calidad marca y excluye datos no plausibles, pero no se ha analizado la tendencia del viento de cada estación, la deriva de la HR máxima ni se ha comparado con AEMET (aeropuertos de Palma, Menorca e Ibiza). Un viento medio de 1,25 m/s a 2 m es bajo para estaciones costeras: si SIAR midiera poco viento, parte del sesgo atribuido a Open-Meteo sería de la referencia. Tampoco está documentado cómo define SIAR el día (UTC, hora local u hora solar); Open-Meteo se agrega en UTC+1 fijo. La referencia calculada tiene además un límite conocido: los modelos que van bien frente a la PM pierden precisión frente a lisímetro (Martí et al., 2015).
+
 **Sensores calibrados.** Los escenarios con sensor usan los sensores SIAR. Un sensor de usuario (peor calibrado, mal ventilado, al sol) daría más error: S1, S2 y los modelos de sensor son un límite superior.
 
 **El entorno regado de las estaciones.** Al estar en regadío, la referencia representa una superficie regada. La rejilla meteorológica no simula el riego, así que parte del sesgo de Open-Meteo puede deberse a ese contraste y no solo al modelo. La corrección aprende ese contraste para estaciones en regadío; en una parcela de secano el sesgo podría ser distinto (estudio 06, adenda 3: NDVI del entorno).
