@@ -41,7 +41,7 @@ def get(url, headers=None, attempts=5):
     last = (0, {}, b"")
     for i in range(attempts):
         try:
-            with request.urlopen(request.Request(url, headers={"User-Agent": UA, **(headers or {})}), timeout=180) as r:
+            with request.urlopen(request.Request(url, headers={"User-Agent": UA, **(headers or {})}), timeout=90) as r:
                 return r.status, dict(r.headers), r.read()
         except error.HTTPError as e:
             last = (e.code, dict(e.headers), e.read(2000))
@@ -269,7 +269,10 @@ def imerg_day(day, hdr):
     for ver in ("V07B", "V07C", "V07A"):
         fn = f"3B-DAY-L.MS.MRG.3IMERG.{day:%Y%m%d}-S000000-E235959.{ver}.nc4"
         url = f"{base}{fn}.ascii?precipitation[0:0][{LON0}:{LON1}][{LAT0}:{LAT1}]"
-        s, _h, b = get(url, hdr, attempts=4)
+        t0 = time.time()
+        s, _h, b = get(url, hdr, attempts=3)
+        if day.day == 1:
+            log(f"  IMERG {day} {ver}: HTTP {s} en {time.time() - t0:.0f} s; {b[:120]!r}")
         if s == 200:
             return day, fn, b
         if s != 404:
