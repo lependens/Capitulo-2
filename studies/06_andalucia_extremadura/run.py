@@ -699,7 +699,11 @@ def servicio_baleares(t0):
     import joblib
     model = joblib.load(SERVICIO_MODEL)
     assert ficha["entradas"] == feature_names("HGB_S0"), "entradas del modelo distintas de S0"
-    X = features("HGB_S0", t0)
+    pan = panel()
+    keys = t0[["station_code", "date"]].reset_index()
+    rows_ = keys.merge(pan, on=["station_code", "date"], how="left", validate="one_to_one").set_index("index")
+    X = features("HGB_S0", rows_.loc[t0.index])
+    assert np.isfinite(X).all(), "entradas S0 no finitas en la cohorte"
     d = t0.assign(SERVICIO_BALEARES=np.clip(model.predict(X), 0, None))
     d["alt_clase"] = pd.cut(d.altitude_m, ALT_BINS, labels=ALT_LABELS, right=False).astype(str)
     methods = ["SERVICIO_BALEARES", "HGB_S0"]
