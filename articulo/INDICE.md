@@ -1,6 +1,6 @@
-# Índices del informe técnico y de la comunicación (PROPUESTA, pendiente de aprobar)
+# Índices del informe técnico y de la comunicación
 
-Estado: **PROPUESTA** (2026-12-08, chat del artículo). Cuando Josep los apruebe, se empieza el informe por capítulos (un PR por bloque) y después la comunicación. Comentarios con `>> JOSEP:` en este mismo fichero.
+Estado: **APROBADO** por Josep el 2026-12-08 (PR #129), con las decisiones de la sección C. Se redacta el informe por capítulos (un PR por bloque) y después la comunicación. Comentarios con `>> JOSEP:` en este mismo fichero.
 
 Regla para todo lo que sigue: solo cifras que están en el repo, con su estudio de origen. Si falta una cifra, se dice; no se recalcula.
 
@@ -72,34 +72,40 @@ Objetivo: enseñar al tutor **todo** lo hecho en Baleares, salga bien o mal, con
 
 ---
 
-## B. Comunicación al III Congreso Internacional Tribunal de las Aguas (`articulo/articulo/`)
+## B. Comunicación al 41 Congreso Nacional de Riegos (`articulo/articulo/`)
 
-Condiciones de la web del congreso (consultada el 2026-12-08): artículo completo de **6 páginas como máximo**, incluida la página de título (título, resumen y palabras clave), referencias, figuras y tablas; en español, inglés o francés; trabajo original no enviado a otra revista o congreso; revisión por pares; actas en acceso abierto con DOI e ISBN (Editorial UPV). Plantilla: aún no publicada. Envío: hasta el 15 de enero de 2027 (el cuerpo de la página dice 2026 en un punto: confirmar con irriconf@upv.es).
+Decidido por Josep el 2026-12-08 (sustituye al Tribunal de las Aguas, cuyo tema es el regadío tradicional y el patrimonio).
 
-**Pregunta:** en una finca sin estación, ¿qué fuente de ET0 conviene: la estación SIAR más cercana, interpolar la red o una rejilla meteorológica abierta corregida con aprendizaje automático?
+Condiciones según el anuncio de AERYD y el MAPA (consultado el 2026-12-08): Pamplona, 23–25 de junio de 2027. **Resumen hasta el 12 de marzo de 2027**, aceptación el 2 de abril y **trabajo completo hasta el 21 de mayo**, con justificante de inscripción de al menos un autor. En castellano, con resumen en inglés obligatorio. Publicación en un repositorio digital con identificador permanente (DOI o *handle*). Una comunicación por congresista (dos si es socio de AERYD). Extensión, plantilla, forma de envío y cuotas: en el tercer anuncio, antes del 15 de enero de 2027. Áreas que encajan: **1** (necesidades hídricas y programación del riego) y **3** (IA, análisis de datos, sistemas de apoyo a la decisión).
 
-**Respuesta (a ajustar con las cifras del repo, ver «Decisiones»):** la rejilla corregida (HGB-S0) es la opción con menos error semanal en estación no vista, mejor que la estación más cercana, y sin corregir la rejilla se riega un 10–29 % de más.
+**Pregunta:** en una parcela sin estación, ¿qué fuente de ET0 conviene: la estación SIAR más cercana, interpolar la red o una rejilla meteorológica abierta corregida con aprendizaje automático?
+
+**Respuesta (cifras del 05, 05.1 y del añadido post hoc del 05.1):** en estación no vista, Open-Meteo corregido con HGB (HGB-S0) se equivoca en la ET0 semanal un 7,9 % de MAE (2020–2025; 6,9 % en 2026), frente al 10,4 % (8,6 %) de la estación más cercana y el 20,3 % (12,0 %) de Open-Meteo sin corregir, que en el balance FAO-56 riega un 10–29 % de más.
+
+**Métricas:** principal, MAE de la suma semanal en % (con su IC; post hoc, declarado como tal); al lado, el RMSE relativo de la suma semanal (descriptivo del 05.1 y métrica principal congelada del 07); secundaria, el RMSE diario (con IC, de los estudios 03.2 y 03.5).
 
 **Título provisional:** «¿De dónde sacar la ET0 de una parcela sin estación? Una rejilla meteorológica abierta corregida con aprendizaje automático frente a la red SiAR en Baleares».
 
-| Sección | Contenido | Extensión |
-|---|---|---|
-| Página de título | Título, autores y afiliación, resumen (≤ 250 palabras), 4–5 palabras clave | 1 p |
-| 1. Introducción | ET0 y programación del riego; parcelas y regadíos sin estación; las tres opciones; qué falta en la literatura (validación en estación no vista, prerregistro, traducción a riego); la pregunta | 0,6 p |
-| 2. Material y métodos | 9 estaciones SIAR y PM FAO-56 calculada; Open-Meteo; HGB-S0 y comparadores (Open-Meteo crudo, estación más cercana, IDW, AHC mensual); validación sin la estación evaluada (LOSO, 2020–2025) y confirmación en 2026; métrica principal semanal y RMSE diario secundario; balance FAO-56; criterios congelados antes de ejecutar | 1,2 p |
-| 3. Resultados | Tabla 1: error semanal y RMSE diario por fuente (2020–2025 y 2026). Figura 1: error semanal por fuente. Riego: Open-Meteo crudo riega un 10–29 % de más (05). Lejos de la red, F2 (03.2) | 1,4 p |
-| 4. Discusión | El error es sesgo local persistente; qué significa para regantes y comunidades; vía con licencia abierta (ERA5, 03.4.2); comparación con la literatura | 0,7 p |
-| 5. Limitaciones y conclusiones | Referencia calculada, 9 estaciones en regadío, Open-Meteo no comercial, F1 optimista | 0,4 p |
-| Declaraciones | Uso de IA, datos y código abiertos (repo y DOI del informe), agradecimientos y créditos de datos | 0,2 p |
-| Referencias | 12–15 | 0,5 p |
+| Sección | Contenido |
+|---|---|
+| Título, resumen y *abstract* | Título, autores y afiliación, resumen en castellano y en inglés, palabras clave |
+| 1. Introducción | ET0 y programación del riego; parcelas sin estación; las tres opciones; qué falta en la literatura (validación en estación no vista, prerregistro, traducción a riego); la pregunta |
+| 2. Material y métodos | 9 estaciones SIAR y PM FAO-56 calculada; Open-Meteo; HGB-S0 y comparadores (Open-Meteo crudo, estación más cercana, IDW, AHC mensual); validación sin la estación evaluada (LOSO, 2020–2025) y confirmación en 2026; métricas; balance FAO-56 (6 cultivos, 2 suelos); criterios congelados antes de ejecutar |
+| 3. Resultados | Tabla 1: error semanal (MAE y RMSE) y RMSE diario por fuente, 2020–2025 y 2026. Figura 1: error semanal por fuente. Riego: Open-Meteo crudo riega un 10–29 % de más (05). Lejos de la red, F2 (03.2) |
+| 4. Discusión | El error es sesgo local persistente; qué significa para regantes y comunidades; vía con licencia abierta (ERA5, 03.4.2); comparación con la literatura |
+| 5. Limitaciones y conclusiones | Referencia calculada, 9 estaciones en regadío, Open-Meteo no comercial, F1 optimista |
+| Declaraciones | Uso de IA, datos y código abiertos (repo y DOI del informe), agradecimientos y créditos de datos |
+| Referencias | 12–15 |
 
-Lo descartado (ANN, red como input, AgERA5…) no cabe en 6 páginas: una frase y remisión al informe técnico.
+La extensión por sección se fija cuando salga el tercer anuncio. Lo descartado (ANN, red como input, AgERA5…) va en una frase con remisión al informe técnico.
+
+**Entregas:** borrador completo para el tutor antes del resumen; resumen (castellano e inglés) para el 12 de marzo; texto final para el 21 de mayo.
 
 ---
 
-## C. Decisiones pendientes de Josep (antes de redactar)
+## C. Decisiones de Josep (2026-12-08)
 
-1. **Idioma de la comunicación:** español o inglés.
-2. **Métrica principal y cifra del titular.** El repo no tiene «MAE de la suma semanal en %». Tiene, en `studies/05_1_lluvia_kc_dual/results/error_semanal_mensual.csv`: RMSE relativo de la suma semanal (la métrica del 05.1 y la principal congelada del 07), MAE de la suma semanal en mm y error relativo absoluto medio por semana (%). Con HGB-S0, F1, 2020–2025: RMSE relativo 10,6 %, MAE 1,60 mm, error relativo absoluto medio 9,4 %; en 2026, RMSE relativo 8,7 %. La frase del plan («error semanal de ~8 %») no sale tal cual de ninguna de estas columnas en 2020–2025.
-3. **Encaje temático.** El congreso trata del regadío tradicional; el tema más cercano es «Tradinnovación» (innovaciones técnicas para sistemas tradicionales). Hay que enfocar la comunicación hacia regantes y comunidades sin estación, o valorar el Congreso Nacional de Riegos.
-4. **Originalidad.** Las actas llevan DOI: lo que se publique ahí no podrá enviarse igual a una revista. La propuesta del plan (después, revista con la península: 06 y 07) es compatible si el artículo de revista aporta datos nuevos; lo confirma el tutor.
+1. **Idioma:** español (con el resumen en inglés que exige el congreso).
+2. **Métrica:** calcular el MAE de la suma semanal en % → hecho como añadido *post hoc* del 05.1 (`studies/05_1_lluvia_kc_dual/semanal_mae.py`, con IC por bootstrap). En la comunicación, MAE y RMSE semanales y RMSE diario como secundario.
+3. **Congreso:** el 41 Congreso Nacional de Riegos, que encaja mejor que el Tribunal de las Aguas.
+4. **Originalidad:** la comunicación, solo Baleares; el artículo de revista posterior añadirá Andalucía y Extremadura (06 y 07), por el volumen de regadío y de regantes. Lo confirma el tutor.

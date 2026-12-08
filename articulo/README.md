@@ -1,6 +1,6 @@
 # Artículo sobre Baleares: plan
 
-Estado: **PLAN** (2026-12-08). Objetivo: un texto para que Josep lo enseñe a su tutor y, si él lo ve bien, publicarlo con él como coautor. Prompt de redacción en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN REDACCIÓN** (2026-12-08; índices aprobados en [`INDICE.md`](INDICE.md)). Objetivo: un texto para que Josep lo enseñe a su tutor y, si él lo ve bien, publicarlo con él como coautor. Prompt de redacción en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Dos documentos, no uno
 
@@ -23,11 +23,13 @@ Un artículo no puede contarlo todo: los revisores piden una pregunta y una resp
 | Opción | Coste | Plazo | Encaje |
 |---|---|---|---|
 | **III Congreso Internacional Tribunal de las Aguas** (UPV, Valencia, 15–17 de abril de 2027): actas en acceso abierto con DOI | inscripción 50 € general, 0 € agricultores | envío de comunicaciones **hasta el 15 de enero de 2027** | Lo organiza la UPV, cerca del grupo del tutor. Plazo justo pero posible |
-| **41 Congreso Nacional de Riegos** (AERYD, Pamplona, 23–25 de junio de 2027) | inscripción (por confirmar) | plazo de resúmenes en el tercer anuncio (antes del 15 de enero de 2027) | El público natural: regantes, técnicos y administración |
+| **41 Congreso Nacional de Riegos** (AERYD, Pamplona, 23–25 de junio de 2027) | inscripción (por confirmar en el tercer anuncio) | **resumen hasta el 12 de marzo de 2027**; trabajo completo hasta el 21 de mayo (anuncio de AERYD y MAPA, consultado el 2026-12-08) | El público natural: regantes, técnicos y administración. Castellano con resumen en inglés |
 | **Spanish Journal of Agricultural Research** (CSIC-INIA): acceso abierto diamante, sin cobro por publicar, sección de gestión del agua | 0 € | revisión de varios meses | Exige innovación metodológica o interés fuera de la zona: mejor con Andalucía y Extremadura (06) |
 | Revista internacional (por ejemplo *Agricultural Water Management*) | 0 € sin acceso abierto; miles de euros con él | 6–12 meses | Más prestigio; mejor con el 06 y el 07 |
 
 **Decisión de Josep (2026-12-08):** comentarlo con el tutor; al menos inscribirse y presentar en el **Congreso Tribunal de las Aguas** (50 €, envío hasta el 15 de enero de 2027) para probar.
+
+**Cambio (2026-12-08, chat del artículo):** el Tribunal de las Aguas trata del regadío tradicional y el patrimonio, y la comunicación encaja mal. Josep elige el **41 Congreso Nacional de Riegos** (en español; solo Baleares). El artículo de revista posterior añadirá Andalucía y Extremadura. Índices aprobados en [`INDICE.md`](INDICE.md).
 
 **Propuesta:** comunicación a un congreso de 2027 con Baleares (rápido y barato) y, después, artículo en revista con la península (06 y 07).
 
