@@ -1,0 +1,82 @@
+name: estudio06-kaggle
+
+# Estudio 06: lanza en Kaggle (cuenta de Josep, API con los secretos KAGGLE_USERNAME y KAGGLE_KEY) la prueba en seco
+# o la sesion completa, espera a que termine y sube la salida a la release datos-06:
+#   prueba   -> prueba_seco_06.json (solo tiempos; tambien se commitea en results/)
+#   completa -> celdas_06.zip
+#   descargar-> solo recoge la salida del ultimo kernel (si la espera se corto)
+# Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio06-kaggle -F 'client_payload[modo]=prueba'
+
+on:
+  repository_dispatch:
+    types: [estudio06-kaggle]
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: prueba | completa | descargar
+        default: prueba
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio06-kaggle
+  cancel-in-progress: false
+
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      MODO: ${{ github.event.client_payload.modo || github.event.inputs.modo || 'prueba' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cliente de Kaggle
+        run: |
+          [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ] || { echo "Faltan los secretos KAGGLE_USERNAME y KAGGLE_KEY"; exit 1; }
+          pip install --quiet kaggle
+          echo "SLUG=$KAGGLE_USERNAME/capitulo2-estudio06-$MODO" >> "$GITHUB_ENV"
+      - name: Crear y lanzar el kernel
+        if: env.MODO != 'descargar'
+        run: |
+          mkdir -p _k
+          sed -e "s/__MODE__/$MODO/" -e "s/__SHA__/$GITHUB_SHA/" tools/kaggle/runner_06.py > _k/runner.py
+          cat > _k/kernel-metadata.json <<JSON
+          {"id": "$SLUG", "title": "capitulo2-estudio06-$MODO", "code_file": "runner.py",
+           "language": "python", "kernel_type": "script", "is_private": true,
+           "enable_gpu": false, "enable_tpu": false, "enable_internet": true,
+           "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+          JSON
+          kaggle kernels push -p _k
+      - name: Esperar a que termine
+        if: env.MODO != 'descargar'
+        run: |
+          for i in $(seq 1 320); do
+            S=$(kaggle kernels status "$SLUG" 2>&1 || true); echo "$(date -u +%H:%M) $S"
+            case "$S" in *COMPLETE*|*complete*) exit 0;; *ERROR*|*error*|*CANCEL*) exit 1;; esac
+            sleep 60
+          done
+          echo "sigue corriendo: relanzar con modo=descargar"; exit 1
+      - name: Descargar salida y subirla
+        if: always()
+        run: |
+          mkdir -p _out && kaggle kernels output "$SLUG" -p _out || true
+          ls -la _out
+          [ -f _out/runner.log ] && tail -n 40 _out/runner.log || true
+          for f in _out/prueba_seco_06.json _out/celdas_06.zip; do
+            [ -f "$f" ] && gh release upload datos-06 "$f" --clobber
+          done
+          if [ -f _out/prueba_seco_06.json ]; then
+            cp _out/prueba_seco_06.json studies/06_andalucia_extremadura/results/prueba_seco_06_kaggle.json
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add studies/06_andalucia_extremadura/results/prueba_seco_06_kaggle.json
+            git commit -m "results: estudio 06 prueba en seco en Kaggle (solo tiempos)" || exit 0
+            for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break; sleep 10; done
+          fi
