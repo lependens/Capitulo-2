@@ -1,0 +1,66 @@
+# 5. Síntesis
+
+Este capítulo junta lo que los estudios dicen por separado. No añade cálculos: las cifras de las tablas salen de los ficheros que se indican.
+
+## 5.1 Qué fuente de ET0 usar en una parcela sin estación
+
+Las mismas fuentes, medidas de tres formas, en estación no vista (F1). Diario y semanal: `studies/05_1_lluvia_kc_dual/results/error_semanal_mensual.csv` y `error_semanal_mae.csv`. Riego: error absoluto medio de e en suelo franco-arenoso, rango entre los seis cultivos (estudio 05, lluvia SIAR).
+
+| Fuente | Qué necesita el usuario | RMSE diario 2020–25 / 2026 (mm/día) | MAE semanal 2020–25 / 2026 | Sesgo semanal 2020–25 | Error de riego (05) |
+|---|---|---|---|---|---|
+| Open-Meteo crudo | nada | 0,752 / 0,638 | 20,3 % / 12,0 % | +18,7 % | 12,6–29,9 % |
+| PM de la estación más cercana (app SiAR) | nada | 0,484 / 0,522 | 10,4 % / 8,6 % | +1,3 % | 8,4–14,4 % |
+| Open-Meteo + AHC mensual transferido | nada | 0,483 / 0,503 | 9,0 % / 8,5 % | −0,1 % | 7,5–11,2 % |
+| IDW de la red del día | nada (la red del día) | 0,434 / 0,457 | 9,1 % / 7,5 % | +1,6 % | 6,9–12,3 % |
+| **HGB-S0** | **nada** | **0,433 / 0,439** | **7,9 % / 6,9 %** | +1,4 % | **6,3–9,1 %** |
+| HGB-S2 | termohigrómetro | 0,396 / 0,388 | 7,8 % / 6,1 % | +3,0 % | 6,9–9,9 % |
+| Media HGB-S0 + IDW | nada (la red del día) | 0,377 / 0,388 | 7,4 % / 6,1 % | +1,5 % | 5,7–9,4 % |
+
+Lectura en cuatro puntos:
+
+1. **Corregir Open-Meteo es lo que importa.** Sin corregir, su ET0 sale casi un 19 % alta en la semana y en el riego eso es un 10–29 % de agua de más (05). Cualquier corrección deja el sesgo semanal por debajo del 2 % (salvo HGB-S2, +3 %).
+2. **Entre correcciones, las diferencias son pequeñas pero tienen un orden estable.** En las tres métricas la estación más cercana queda la última de las corregidas y HGB-S0 por delante de la IDW y del AHC. En la semana, HGB-S0 gana a la estación más cercana con IC por debajo de 0 en 2020–2025 y en 2026 (−2,4 y −1,7 puntos de MAE). Frente a la IDW, solo en 2020–2025. En litros, la ventaja de HGB-S0 cabe en la incertidumbre del Kc (B5.2 y B5.3 no se cumplen).
+3. **La media con la red del día es la mejor opción cerca de la red** (confirmada en 2026, 03.5), pero depende de que SIAR haya publicado el día: con la red de ayer, en diario, es peor que HGB-S0 solo (O3).
+4. **Un termohigrómetro aporta poco** sobre HGB-S0 (−0,037 mm/día) y mete un sesgo positivo (+3 % en la semana).
+
+**Para el servicio:** HGB-S0 como base (no depende de SIAR ni de ningún sensor), la media con la red cuando SIAR ha publicado el día (cómo y a qué hora lo decide el 03.6), y el error publicado en la semana: ~8 % de MAE.
+
+## 5.2 La distancia a la red: las islas como experimento natural
+
+En F1 la estación de entrenamiento más cercana está a 10–32 km, salvo IB08 (Menorca), a 93 km. En F2, al dejar fuera una isla entera, a 93–130 km. Lo que se ve, en tres estudios distintos:
+
+| Fuera Ibiza (RMSE diario) | Estación más cercana | IDW | OM + AHC | HGB-S0 | Media HGB-S0 + IDW |
+|---|---|---|---|---|---|
+| 2020–2025 (03.2, 03.3) | 0,745 | 0,612 | 0,587 | **0,509** | Δ −0,004 frente a HGB-S0 |
+
+| Fuera Menorca (RMSE diario) | Estación más cercana | IDW | OM + AHC | HGB-S0 | Media |
+|---|---|---|---|---|---|
+| 2020–2025 (03.2, 03.3) | 0,561 | 0,568 | 0,587 | **0,458** | Δ +0,015 frente a HGB-S0 |
+| 2026 (03.5) | — | — | — | — | Δ +0,054 frente a HGB-S0 |
+
+- **El error del modelo casi no cambia con la distancia; el de la red, sí.** Lejos de la red, HGB-S0 gana a todos los comparadores de vecindad (03.2, IC < 0). Lo mismo se vio con los modelos de sensor del 03.1 (descriptivo).
+- **La red como *input* del modelo se rompe lejos** (+0,12 a +0,17, 03.3; también con sensor, 03.1.2): la distancia a la red, casi constante por estación, parece actuar como identificador.
+- **La media pierde donde la red está lejos** (Menorca en 2020–2025 y en 2026): el peso de la red debería bajar con la distancia. Es la hipótesis H6.3 del estudio 06.
+- Con 3 islas y 1–2 estaciones en las pequeñas, esto es una pista, no una curva. La curva de distancia (25–100 km) es el estudio 06.
+
+## 5.3 El error que queda es sesgo local, no ruido
+
+- Con errores diarios independientes, el RMSE de la suma semanal de HGB-S0 sería de ~1,1 mm; es de 2,2 mm (05.1). Sumar días apenas baja el error relativo (10,6 % semanal, 9,3 % mensual).
+- En el balance, el error por finca es mayor que el medio: en IB08 e IB11 las fuentes corregidas se desvían entre −21 y +27 % en el total de 2020–2025 (05).
+- Cada estación tiene un sesgo propio que ningún modelo entrenado con las demás conoce: es lo que el modelo local de V2 sí tenía (techo de 0,368 con piranómetro) y lo que se pierde fuera de la estación (03.1: +0,05 a +0,10).
+- **Consecuencia:** la siguiente mejora tiene que venir de información sobre el sitio (terreno, entorno regado, red cercana), no de más variables meteorológicas. Con 8 estaciones de entrenamiento eso no se puede separar de la identidad de la estación; por eso va a Andalucía (06, adenda 3: terreno y NDVI del entorno).
+
+## 5.4 Qué se puede afirmar y qué no
+
+| Afirmación | Nivel de evidencia |
+|---|---|
+| Open-Meteo crudo sobreestima la ET0 en Baleares, sobre todo por el viento | Planificado (01), en las 9 estaciones y los 12 meses |
+| HGB-S0 gana a la corrección mensual transferida y a la estación más cercana en estación no vista | Planificado (03.2, H1 y H2), por muy poco sobre el umbral práctico |
+| HGB-S0 gana lejos de la red | Secundario prerregistrado (03.2, F2), 3 estaciones |
+| La media HGB-S0 + IDW mejora a los dos | **Confirmado** en datos nuevos (03.5) tras ser *post hoc* (03.2, 03.3) |
+| Open-Meteo crudo riega un 10–29 % de más | Planificado (05); B5.1 falla en 1 de 12 combinaciones por 0,004 puntos |
+| HGB-S0 tiene un error semanal de ~8 % de MAE | Descriptivo (05.1); el MAE y sus IC, *post hoc* (2026-12-08) |
+| ERA5 del CDS puede sustituir a Open-Meteo con licencia comercial | Planificado (03.4.2), equivalente por 0,004 de margen; pendiente de confirmar en el 06 |
+| Previsión semanal con ~8 % de error | Exploratorio (04, fase A); la fase B decide en noviembre de 2027 |
+| La ventaja de Open-Meteo es su modelo IFS | Diagnóstico (03.4.2, Q4), por debajo del umbral de la regla |
+| La lluvia de Open-Meteo cambió de régimen hacia 2017–2018 | *Post hoc* y descriptivo (05.1) |

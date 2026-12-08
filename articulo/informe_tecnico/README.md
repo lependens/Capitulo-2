@@ -1,6 +1,6 @@
 # Informe técnico completo de Baleares
 
-Todo lo hecho en Baleares en Capitulo-2 (estudios 01 a 05.1), salga bien o mal, con lo descartado y por qué. Índice aprobado en [`../INDICE.md`](../INDICE.md). Se redacta por capítulos, un PR por bloque.
+Todo lo hecho en Baleares en Capitulo-2 (estudios 01 a 05.1), salga bien o mal, con lo descartado y por qué. Índice aprobado en [`../INDICE.md`](../INDICE.md). Borrador completo (PR #133, #137, #138 y el de los capítulos 5–9), pendiente de la revisión del tutor.
 
 | Capítulo | Estado |
 |---|---|
@@ -10,8 +10,13 @@ Todo lo hecho en Baleares en Capitulo-2 (estudios 01 a 05.1), salga bien o mal, 
 | [3. Métodos comunes](03_metodos.md) | borrador (PR 1) |
 | [4. Resultados, estudio a estudio (4.1–4.6): 01, 02, 03.1, 03.2, 03.1.2, 03.3](04a_resultados.md) | borrador (PR 2) |
 | [4. Resultados, estudio a estudio (4.7–4.11): 03.5, 03.4, 03.4.1, 03.4.2, 04 fase A, 05, 05.1](04b_resultados.md) | borrador (PR 3) |
-| 5. Síntesis · 6. Lo descartado · 7. Limitaciones · 8. En curso · 9. Licencias y créditos · Anexos | PR 4 |
-| [Referencias](referencias.md) | se amplía en cada PR |
+| [5. Síntesis](05_sintesis.md) | borrador (PR 4) |
+| [6. Lo descartado y por qué](06_descartado.md) | borrador (PR 4) |
+| [7. Limitaciones](07_limitaciones.md) | borrador (PR 4) |
+| [8. En curso y siguiente](08_en_curso.md) | borrador (PR 4) |
+| [9. Licencias, créditos y agradecimientos](09_licencias.md) | borrador (PR 4) |
+| [Anexos: criterios, hipótesis, glosario y cómo reproducir](anexos.md) | borrador (PR 4) |
+| [Referencias](referencias.md) | borrador; las marcadas con † hay que comprobarlas |
 
 **Reglas:** solo cifras que están en el repositorio, con su estudio de origen; si una cifra no está, se dice. Las marcas `[PENDIENTE JOSEP]` son datos que solo puede dar Josep. Comentarios con `>> JOSEP:`.
 
