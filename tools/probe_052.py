@@ -329,13 +329,23 @@ def euradclim3(out):
         log(f"EURADCLIM intento {i}: HTTP {s}; {h.get('Retry-After')} {b[:200]!r}")
 
 
+def imerg4(out):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import download_052 as D
+    hdr = {"Authorization": f"Bearer {os.environ.get('EARTHDATA_TOKEN', '').strip()}"}
+    for day in (dt.date(2020, 1, 20), dt.date(2023, 6, 1), dt.date(2026, 10, 1)):
+        t0 = time.time()
+        d, fn, b = D.imerg_day(day, hdr)
+        log(f"IMERG {day}: {fn}; {time.time() - t0:.0f} s; {(b or b'')[:400]!r}")
+
+
 def main():
     out = sys.argv[1]
     what = sys.argv[2] if len(sys.argv) > 2 else "todo"
     os.makedirs(out, exist_ok=True)
     for name, fn in (("opera", opera), ("euradclim", euradclim), ("imerg", imerg), ("aemet", aemet),
                      ("opera2", opera2), ("euradclim2", euradclim2), ("imerg2", imerg2),
-                     ("opera3", opera3), ("euradclim3", euradclim3)):
+                     ("opera3", opera3), ("euradclim3", euradclim3), ("imerg4", imerg4)):
         if what == name or (what == "todo" and not name.endswith("2")) or (what == "fase0b" and name.endswith("2")) or (what == "fase0c" and name.endswith("3")):
             log(f"===== {name}")
             try:
