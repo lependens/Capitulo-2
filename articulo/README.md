@@ -27,6 +27,8 @@ Un artículo no puede contarlo todo: los revisores piden una pregunta y una resp
 | **Spanish Journal of Agricultural Research** (CSIC-INIA): acceso abierto diamante, sin cobro por publicar, sección de gestión del agua | 0 € | revisión de varios meses | Exige innovación metodológica o interés fuera de la zona: mejor con Andalucía y Extremadura (06) |
 | Revista internacional (por ejemplo *Agricultural Water Management*) | 0 € sin acceso abierto; miles de euros con él | 6–12 meses | Más prestigio; mejor con el 06 y el 07 |
 
+**Decisión de Josep (2026-12-08):** comentarlo con el tutor; al menos inscribirse y presentar en el **Congreso Tribunal de las Aguas** (50 €, envío hasta el 15 de enero de 2027) para probar.
+
 **Propuesta:** comunicación a un congreso de 2027 con Baleares (rápido y barato) y, después, artículo en revista con la península (06 y 07).
 
 ## Tiempo y dinero (estimación)
@@ -40,3 +42,7 @@ Un artículo no puede contarlo todo: los revisores piden una pregunta y una resp
 - **Autoría y afiliación:** Josep como primer autor; el tutor y quien él diga.
 - **Uso de IA:** las revistas piden declarar el uso de herramientas de IA en la redacción y el análisis. Hay que decirlo con claridad.
 - **Referencia calculada:** la PM es FAO-56 calculada con los datos SIAR, no lisímetro. El grupo del tutor tiene lisímetros: puede ser una colaboración natural.
+
+## Revisión antes de enviar
+
+Cuando el borrador esté hecho, revisión simulada en un chat **externo** al proyecto con [`PROMPT_REVISOR.md`](PROMPT_REVISOR.md): un revisor sin nuestro contexto ve mejor las debilidades. Sus críticas se responden en el texto (o se anotan como limitaciones) antes de enviarlo al tutor.
