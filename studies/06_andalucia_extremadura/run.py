@@ -413,6 +413,8 @@ def fit_cell(fold, model, deadline=None):
     if model == "HGB_S0_E5" and not np.isfinite(panel()["e5_et0_mm"]).any():
         return "OMITIDA (sin tabla de ERA5)", 0.0
     tr, X = train_rows(model, fold["train"])
+    if len(tr) == 0:
+        return "OMITIDA (sin estaciones de entrenamiento fuera del radio)", 0.0
     ev, Xe = eval_rows(model, fold)
     assert fold["test"] not in set(tr.station_code), "estacion evaluada en el entrenamiento"
     if fold["r"] > 0:
@@ -674,13 +676,59 @@ def bias_summary(t0):
     return out
 
 
-def weekly_error(t0):
+SERVICIO_MODEL = ROOT / "prototipo_web/modelo/hgb_s0.joblib"
+SERVICIO_FICHA = ROOT / "prototipo_web/modelo/ficha.json"
+ALT_BINS = [0, 200, 400, 800, float("inf")]
+ALT_LABELS = ["0-200 m", "200-400 m", "400-800 m", "mas de 800 m"]
+
+
+def servicio_baleares(t0):
+    """POST HOC, declarado el 2026-12-08 (peticion de Josep) antes de ver ningun resultado del 06; informativo, no
+    decide nada. Modelo de servicio de Baleares (prototipo_web/modelo/hgb_s0.joblib, entrenado con las 9 estaciones
+    de Baleares) aplicado SIN reentrenar a las filas de TEST 2020-2025 de la cohorte r = 0. Error diario y semanal
+    (incluido el MAE de la suma semanal en %) y por clase de altitud (0-200, 200-400, 400-800, > 800 m), junto al
+    HGB_S0 reentrenado en Andalucia y Extremadura (LOSO) sobre las mismas filas como contexto."""
+    import sklearn
+    ficha = json.loads(SERVICIO_FICHA.read_text(encoding="utf-8"))
+    sha = hashlib_sha256(SERVICIO_MODEL)
+    if sha != ficha["sha256"]:
+        return {"omitido": f"SHA256 del modelo distinto de la ficha ({sha})"}, None
+    if sklearn.__version__ != ficha["entorno"]["scikit-learn"]:
+        return {"omitido": f"scikit-learn {sklearn.__version__} distinto del del modelo "
+                           f"({ficha['entorno']['scikit-learn']})"}, None
+    import joblib
+    model = joblib.load(SERVICIO_MODEL)
+    assert ficha["entradas"] == feature_names("HGB_S0"), "entradas del modelo distintas de S0"
+    X = features("HGB_S0", t0)
+    d = t0.assign(SERVICIO_BALEARES=np.clip(model.predict(X), 0, None))
+    d["alt_clase"] = pd.cut(d.altitude_m, ALT_BINS, labels=ALT_LABELS, right=False).astype(str)
+    methods = ["SERVICIO_BALEARES", "HGB_S0"]
+    rows = []
+    for scope, g in [("todas", d)] + [(f"altitud {k}", g) for k, g in d.groupby("alt_clase")]:
+        for m in methods:
+            w = weekly_error(g, [m])
+            rows.append({"scope": scope, "method": m, "n_estaciones": int(g.station_code.nunique()),
+                         **lc.metrics(g[m].to_numpy(), g.pm.to_numpy()),
+                         **({f"semanal_{k}": v for k, v in w.iloc[0].items() if k != "method"} if len(w) else {})})
+    tab = pd.DataFrame(rows)
+    out = {"declaracion": "post hoc (2026-12-08), informativo, no decide nada; modelo sin reentrenar",
+           "modelo_sha256": sha, "n": int(len(d)),
+           "servicio_menos_HGB_S0": compare(d, "SERVICIO_BALEARES", "HGB_S0", "2020-2025")}
+    return out, tab
+
+
+def hashlib_sha256(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def weekly_error(t0, methods=None):
     """I4, como el 05.1: semanas lunes-domingo completas (7 dias en la cohorte) por estacion; RMSE de la suma de 7
     dias en mm y relativo a la ET0 semanal media de la PM (%). Ademas MAE de la suma semanal en % (MAE / media de la
     suma semanal de PM), la metrica de referencia del proyecto para comunicar errores."""
     rows = []
     d = t0.assign(semana=pd.to_datetime(t0.date).dt.to_period("W-SUN"))
-    for m in R0_METHODS:
+    for m in methods or R0_METHODS:
         if m not in d or not np.isfinite(d[m]).any():
             continue
         x = d[np.isfinite(d[m])]
@@ -746,6 +794,15 @@ def cmd_report():
                        "r0_2026": int((r0.period == "C26").sum()), "radio_TEST_por_r": int(len(trad) // (len(RADII) + 1))
                        if len(trad) else 0, "radio_estaciones": int(trad.station_code.nunique())},
            "seleccion": {"hgb_params": selection()["hgb_params"], "media_wd": selection()["media_wd"]}}
+    (RES / "interpretation.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float) + "\n",
+                                             encoding="utf-8")
+    try:
+        sb, sb_tab = servicio_baleares(t0)
+    except Exception as e:  # noqa: BLE001  informativo: no puede romper el informe
+        sb, sb_tab = {"omitido": f"{type(e).__name__}: {e}"}, None
+    if sb_tab is not None:
+        sb_tab.to_csv(RES / "post_hoc_servicio_baleares.csv", index=False, float_format="%.6f")
+    out["post_hoc_servicio_baleares"] = sb
     (RES / "interpretation.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float) + "\n",
                                              encoding="utf-8")
     preds.to_csv(RES / "predictions.csv.gz", index=False, float_format="%.5f")

@@ -158,6 +158,16 @@ class Run06Test(unittest.TestCase):
         self.assertIn("informativo_sin_J01", js)
         m = pd.read_csv(r.RES / "metrics.csv")
         self.assertIn("r0_TEST_sin_J01", set(m.scope))
+        sb = js["post_hoc_servicio_baleares"]
+        self.assertTrue("omitido" in sb or sb["n"] > 0, sb)
+        import sklearn
+        if sklearn.__version__ == "1.9.1":
+            self.assertNotIn("omitido", sb)
+        if "omitido" not in sb:
+            t = pd.read_csv(r.RES / "post_hoc_servicio_baleares.csv")
+            self.assertIn("SERVICIO_BALEARES", set(t.method))
+            self.assertTrue(any(x.startswith("altitud") for x in t.scope))
+            self.assertIn("semanal_mae_rel_pct", t.columns)
 
 
 if __name__ == "__main__":
