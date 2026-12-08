@@ -1,6 +1,6 @@
 name: estudio06-kaggle
 
-# Estudio 06: lanza en Kaggle (cuenta de Josep, API con los secretos KAGGLE_USERNAME y KAGGLE_KEY) la prueba en seco
+# Estudio 06: lanza en Kaggle (cuenta de Josep; token de la API en el secreto KAGGLE_API_TOKEN) la prueba en seco
 # o la sesion completa, espera a que termine y sube la salida a la release datos-06:
 #   prueba   -> prueba_seco_06.json (solo tiempos; tambien se commitea en results/)
 #   completa -> celdas_06.zip
@@ -29,8 +29,7 @@ jobs:
     timeout-minutes: 345
     env:
       GH_TOKEN: ${{ github.token }}
-      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       MODO: ${{ github.event.client_payload.modo || github.event.inputs.modo || 'prueba' }}
     steps:
       - uses: actions/checkout@v4
@@ -39,9 +38,30 @@ jobs:
           python-version: "3.12"
       - name: Cliente de Kaggle
         run: |
-          [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ] || { echo "Faltan los secretos KAGGLE_USERNAME y KAGGLE_KEY"; exit 1; }
-          pip install --quiet kaggle
-          echo "SLUG=$KAGGLE_USERNAME/capitulo2-estudio06-$MODO" >> "$GITHUB_ENV"
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "Falta el secreto KAGGLE_API_TOKEN"; exit 1; }
+          pip install --quiet --upgrade kaggle
+          kaggle --version
+          U=$(python - <<'PY'
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          api = KaggleApi(); api.authenticate()
+          u = ""
+          for k in ("get_config_value",):
+              try:
+                  u = api.get_config_value("username") or ""
+              except Exception:
+                  pass
+          if not u:
+              try:
+                  ks = api.kernels_list(mine=True, page_size=5)
+                  u = str(getattr(ks[0], "ref", "")).split("/")[0] if ks else ""
+              except Exception as e:
+                  print("kernels_list:", e, file=__import__("sys").stderr)
+          print(u)
+          PY
+          )
+          [ -n "$U" ] || { echo "No se pudo saber el usuario de Kaggle"; exit 1; }
+          echo "usuario de Kaggle: $U"
+          echo "SLUG=$U/capitulo2-estudio06-$MODO" >> "$GITHUB_ENV"
       - name: Crear y lanzar el kernel
         if: env.MODO != 'descargar'
         run: |
