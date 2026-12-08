@@ -158,6 +158,9 @@ class Run06Test(unittest.TestCase):
         self.assertIn("informativo_sin_J01", js)
         m = pd.read_csv(r.RES / "metrics.csv")
         self.assertIn("r0_TEST_sin_J01", set(m.scope))
+        sa = js["post_hoc_HGB_S0_sin_altitud"]
+        self.assertNotIn("omitido", sa)
+        self.assertTrue(sa["por_altitud"])
         sb = js["post_hoc_servicio_baleares"]
         self.assertTrue("omitido" in sb or sb["n"] > 0, sb)
         import sklearn

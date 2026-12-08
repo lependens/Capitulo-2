@@ -115,7 +115,7 @@ def main():
     HistGradientBoostingRegressor(learning_rate=0.1, max_leaf_nodes=31, max_iter=500, early_stopping=False,
                                   random_state=0).fit(X, y)
     t_cell = time.time() - t
-    n_cells = 127 * 10 + 40 * 4  # r = 0 con 10 modelos + radios 25-100 con HGB_S0
+    n_cells = 127 * 11 + 40 * 4  # r = 0 con 11 modelos + radios 25-100 con HGB_S0
     workers = os.cpu_count()
     out.update({"nucleos": workers, "ajuste_real_1hilo_s": round(t_cell, 1), "celdas_sesion_completa": n_cells,
                 "estimacion_sesion_completa_h": round(n_cells * t_cell * 1.3 / workers / 3600, 1),
