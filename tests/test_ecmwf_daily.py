@@ -76,6 +76,7 @@ class Piezas(unittest.TestCase):
         self.assertAlmostEqual(r["rs_mj_m2"], 24.0, places=6)      # 24 h x 1 MJ/h
         self.assertAlmostEqual(r["precip_mm"], 2.4, places=6)      # 24 h x 0,1 mm/h
         self.assertAlmostEqual(r["wind10_mean_ms"], 5.0)
+        self.assertAlmostEqual(r["wind10_max_ms"], 5.0)
         self.assertAlmostEqual(r["rh_mean_pct"], 100 * pm.e0(280 - 273.15) / pm.e0(290 - 273.15), places=3)
 
     def test_cambio_de_hora(self):
