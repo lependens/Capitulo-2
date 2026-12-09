@@ -9,7 +9,7 @@ Criterio, igual que en la ronda 1: se corrige en el texto lo que se puede con ci
 ## 1. Lo principal
 
 - **Error mío, corregido: H1 no supera el umbral de 0,05.** En el repositorio, H1 da Δ = −0,049809, es decir, |Δ| = 0,0498. El README del 03.2 y el apartado 4.4 del informe lo clasifican bien: «significativa pero pequeña». El resumen y el apartado 3.2 de la comunicación 0.2 y 0.3, y el 3.1 del informe, decían que la «superaba por 0,0002». Corregido en todos los sitios: H1 se queda 0,0002 por debajo y H2 lo supera por 0,001. Además, ningún IC queda entero por debajo de −0,05, así que la relevancia práctica no está demostrada en ninguna de las dos.
-- **Cambio de encuadre.** El revisor pide que el titular no sea «el aprendizaje automático corrige Open-Meteo», que es lo que menos aguanta, sino lo sólido: el sesgo de Open-Meteo por el viento, que cualquier corrección lo quita, y que la media con la IDW es lo mejor cerca de la red (confirmado en 2026). HGB pasa a presentarse como una opción equivalente que no depende de la red. Aplicado en el título, el resumen, la discusión y las conclusiones. **Es una decisión de encuadre que Josep puede revertir** (E15).
+- **Cambio de encuadre.** El revisor pide que el titular no sea «el aprendizaje automático corrige Open-Meteo», que es lo que menos aguanta, sino lo sólido: el sesgo de Open-Meteo por el viento, que cualquier corrección lo quita, y que la media con la IDW es lo mejor cerca de la red (confirmado en 2026). HGB pasa a presentarse como una opción equivalente que no depende de la red. Aplicado en el título, el resumen, la discusión y las conclusiones. **Josep lo aceptó el 2026-12-09** (E15).
 - **Título nuevo:** «¿Qué ET0 usar en un punto sin estación? Open-Meteo, la red SiAR y su corrección con aprendizaje automático en Baleares». Toma la forma del revisor 2, pero con «punto» en lugar de «parcela», porque el revisor 1 objetó que «parcela» promete más de lo que el diseño permite.
 
 ## 2. Punto por punto
@@ -95,7 +95,7 @@ Estado: **C** = corregido en el texto; **P** = en parte, el resto se eleva; **E*
 | E12 | Sesgo por año y estación de HGB, del coeficiente mensual y de Open-Meteo crudo en 2020–2026, y si coincide con cambios de ciclo del IFS | Análisis post hoc | No |
 | E13 | Verificar Martí y Gasque (2010), Martí et al. (2010, JIDE) y Shiri et al. (2013), y el DOI de Paredes et al. (2018) | Bibliografía | No |
 | E14 | Definición del día de SiAR (preguntar al MAPA o mirar la API) y distancia de la superficie regada de SIGPAC a la estación SiAR más cercana | Dato nuevo | No |
-| E15 | Josep: ¿acepta el nuevo título y el encuadre? | Decisión | Sí |
+| E15 | Josep: ¿acepta el nuevo título y el encuadre? | Decisión | **Resuelto (2026-12-09): Josep acepta el título y el encuadre nuevos** |
 | E16 | Comparador físico completo: por estación, en 2026, en abril-septiembre, en el riego (tabla 4) y frente a HGB por estación. El revisor 1 propone además darle un brazo propio en el estudio peninsular (06), porque no depende de la altitud | Análisis post hoc; propuesta de diseño | Sí (lo pide el revisor 1 como recomendable para aceptar) |
 | E17 | IC por estación (*bootstrap* y *jackknife*) de Media − HGB, en 2020–2025 y 2026 | Análisis post hoc | Recomendable |
 | E18 | Ridge en 2026 y en abril-septiembre | Análisis post hoc | No |
