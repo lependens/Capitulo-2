@@ -1,0 +1,7 @@
+periodo,metrica,A,B,kind,n,n_bloques,valor,ic_bloques_lo,ic_bloques_hi,ic_estacion_boot_lo,ic_estacion_boot_hi,jackknife_ee,ic_jackknife_lo,ic_jackknife_hi,estaciones_gana_A,estaciones_con_signo,p_signos
+2026,RMSE diario,S0|HGB,OM_AHC_mensual_medio_entrenamiento,rmse,2664,90,-0.064242,-0.088723,-0.039195,-0.092958,-0.029413,0.017363,-0.104282,-0.024203,8,9,0.039062
+2026,RMSE diario,S0|HGB,PM_estacion_mas_cercana_mismo_dia,rmse,2664,90,-0.082798,-0.127479,-0.035782,-0.142580,-0.031375,0.031263,-0.154890,-0.010707,8,9,0.039062
+2026,RMSE diario,S0|HGB,PM_IDW_estaciones_entrenamiento_mismo_dia,rmse,2664,90,-0.017459,-0.057168,0.023646,-0.074345,0.023180,0.028664,-0.083558,0.048641,3,9,0.507812
+2026,MAE semanal %,S0|HGB,OM_AHC_mensual_medio_entrenamiento,mae,353,89,-1.566866,-2.361154,-0.744544,-2.853200,-0.154538,0.738568,-3.270008,0.136275,6,9,0.507812
+2026,MAE semanal %,S0|HGB,PM_estacion_mas_cercana_mismo_dia,mae,353,89,-1.664467,-2.729514,-0.534536,-3.115370,-0.284487,0.777561,-3.457526,0.128592,7,9,0.179688
+2026,MAE semanal %,S0|HGB,PM_IDW_estaciones_entrenamiento_mismo_dia,mae,353,89,-0.538085,-1.466438,0.432513,-2.108141,0.558683,0.741239,-2.247385,1.171215,4,9,1.000000

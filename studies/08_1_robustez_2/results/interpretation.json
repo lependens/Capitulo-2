@@ -1,0 +1,107 @@
+{
+  "post_hoc": true,
+  "criterios": "config/thresholds_v8_1.json",
+  "regla_2_empates_con_HGB": {
+    "IDW_AHC|2020-2025": {
+      "delta_vs_HGB": 0.06375651206992117,
+      "boot_estacion_incluye_0": false,
+      "jackknife_incluye_0": false
+    },
+    "REG_MENSUAL|2020-2025": {
+      "delta_vs_HGB": 0.04823154232567933,
+      "boot_estacion_incluye_0": false,
+      "jackknife_incluye_0": true
+    },
+    "IDW_AHC|2026": {
+      "delta_vs_HGB": 0.054223512155389564,
+      "boot_estacion_incluye_0": false,
+      "jackknife_incluye_0": false
+    },
+    "REG_MENSUAL|2026": {
+      "delta_vs_HGB": 0.06392782366470445,
+      "boot_estacion_incluye_0": false,
+      "jackknife_incluye_0": false
+    },
+    "PM_OM_viento_corregido|2020-2025": {
+      "delta_vs_HGB": 0.0298206373985182,
+      "boot_estacion_incluye_0": true,
+      "jackknife_incluye_0": true
+    },
+    "PM_OM_viento_corregido|2026": {
+      "delta_vs_HGB": 0.01615639626146076,
+      "boot_estacion_incluye_0": true,
+      "jackknife_incluye_0": true
+    }
+  },
+  "regla_3_global": {
+    "OM_AHC_mensual_medio_entrenamiento": {
+      "saltos_mayor_0_1": [
+        2026
+      ],
+      "cambios_signo": [
+        2022,
+        2024,
+        2025
+      ]
+    },
+    "OM_crudo": {
+      "saltos_mayor_0_1": [
+        2025,
+        2026
+      ],
+      "cambios_signo": []
+    },
+    "S0|HGB": {
+      "saltos_mayor_0_1": [
+        2026
+      ],
+      "cambios_signo": [
+        2026
+      ]
+    }
+  },
+  "regla_3_estaciones_con_salto_HGB": [
+    "IB01",
+    "IB02",
+    "IB04",
+    "IB05",
+    "IB06",
+    "IB10",
+    "IB11"
+  ],
+  "ifs": {
+    "ciclos": [
+      [
+        "47r1",
+        "2020-06-30"
+      ],
+      [
+        "47r2",
+        "2021-05-11"
+      ],
+      [
+        "47r3",
+        "2021-10-12"
+      ],
+      [
+        "48r1",
+        "2023-06-27"
+      ],
+      [
+        "49r1",
+        "2024-11-12"
+      ],
+      [
+        "50r1",
+        "2026-05-12"
+      ]
+    ],
+    "fuentes": {
+      "pagina_oficial": "https://www.ecmwf.int/en/forecasts/documentation-and-support/changes-ecmwf-model",
+      "47r1": "https://confluence.ecmwf.int/spaces/FCST/pages/179736603/Implementation+of+IFS+Cycle+47r1",
+      "47r2": "https://www.ecmwf.int/sites/default/files/elibrary/2021/20115-ifs-upgrade-provides-more-skilful-ensemble-forecasts.pdf",
+      "47r3": "https://confluence.ecmwf.int/spaces/FCST/pages/226510127/Implementation+of+IFS+Cycle+47r3"
+    }
+  },
+  "regla": "Nada de esto cambia los veredictos prerregistrados. La comunicacion: (1) da los IC por estacion de H1, H2 y Media - HGB en 2026 junto a los de bloques; (2) si IDW_AHC, REG_MENSUAL o PM_VIENTO empatan con HGB-S0 (IC por estacion que incluye 0), lo dice en el mensaje central: 'una correccion sencilla del sesgo (sobre todo del viento) consigue casi lo mismo que el modelo'; (3) E12 solo describe; si el sesgo cambia de signo o de magnitud en mas de 0,1 mm/dia de un anio a otro, se anade como limitacion para el servicio (recalibrar); (4) el skill frente a la climatologia se informa como lectura practica."
+}

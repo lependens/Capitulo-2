@@ -1,0 +1,5 @@
+periodo,metrica,A,B,kind,n,n_bloques,valor,ic_bloques_lo,ic_bloques_hi,ic_estacion_boot_lo,ic_estacion_boot_hi,jackknife_ee,ic_jackknife_lo,ic_jackknife_hi,estaciones_gana_A,estaciones_con_signo,p_signos
+2020-2025,RMSE diario,media_S0,S0|HGB,rmse,19251,54,-0.055990,-0.070498,-0.041685,-0.080781,-0.028139,0.014574,-0.089598,-0.022382,8,9,0.039062
+2020-2025,MAE semanal %,media_S0,S0|HGB,mae,2719,54,-0.471091,-0.913654,-0.012599,-1.335082,0.387833,0.462615,-1.537882,0.595701,6,9,0.507812
+2026,RMSE diario,media_S0,S0|HGB,rmse,2664,90,-0.051619,-0.072248,-0.031957,-0.078971,-0.018860,0.016416,-0.089476,-0.013763,8,9,0.039062
+2026,MAE semanal %,media_S0,S0|HGB,mae,353,89,-0.800800,-1.378970,-0.253257,-1.731664,0.201602,0.528300,-2.019063,0.417462,8,9,0.039062

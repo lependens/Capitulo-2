@@ -1,0 +1,71 @@
+{
+  "study": "08.1",
+  "post_hoc": true,
+  "controles": {
+    "E18_ridge_reproduce_03_2": true,
+    "E9_H1_2026_bloques_reproduce_03_5": true,
+    "semanal_bloques_reproduce_05_1": true,
+    "estacion_reproduce_E2_08": true,
+    "PMV_reproduce_E4_7_08": true,
+    "AHC_recalculado_igual": true
+  },
+  "codigo_sha256": {
+    "studies/08_1_robustez_2/run.py": "eee319a5717fa3406fb8553ada6bf4e1f484f641ab9da5bf588894e4f28236b6",
+    "studies/08_robustez_comunicacion/run.py": "2074234cd9fd4c2b31cef399fa14ca6d0cfc453760a16bfd610db8c25349a4d2"
+  },
+  "entradas_08_sha256": {
+    "e2_deltas_por_estacion.csv": "e64d9b73ae79eb055240333b59d8c1494f4a3f3f4639f139c3e799323b661e8a",
+    "e2_ic_por_estacion.csv": "da40433f537209fa01e5f7bdad85e706f7c52757c7679d4d32ab0a756056fd9b",
+    "e3_comparaciones.csv": "f203014eb67340551af336db25250d99f415b19df8cf79a28b8cc070cd8ffabf",
+    "e3_metricas.csv": "4a3460ad3282cfc713230a1412ad3608b35a4baf67077078369a5ebb7210976e",
+    "e4_1_ridge_semanal.csv": "2428009e17eef8a0b2c69d3b704659c693384aca2e8d0c1520bc328188927c4d",
+    "e4_1_ridge_semanal_ic.csv": "30daea11733c5f68c3f3bfa249a3c16c0fc54448488f9cef82d291861620f8a0",
+    "e4_2_pesos_meses.csv": "69b04ca70e619c505994f01205677d44899ec2dc2f1e9617cb5b52c59d3335ef",
+    "e4_2_temporada.csv": "c171db5105a553c58362ee69076d4e9205b4c2cf6ccdfd77dc2e14475e675498",
+    "e4_3_signos.csv": "443a902a33a323e2df1dda8f6ee171387285741e62c4f8a38b531de22e172eda",
+    "e4_3_sin_altitud_por_estacion.csv": "4a42eb42828382a7dea4ab9d2623e3b4990b97e164222c9f367a58fadc35a2d0",
+    "e4_4_peor_finca.csv": "9184fb6cf648dbb457af2b2da1ebfa1809206cfe9ec96abbecc7d8625ad0519b",
+    "e4_5_descomposicion.csv": "c9a6a367268ba44df1cfded103edcba8916cce7b248218c1916a0253630c646e",
+    "e4_6_ic_tabla3.csv": "a841a9e14b85eab53a013e86b9031680ae31d72dfde7ea7491dad018e9a02074",
+    "e4_7_coeficientes_viento.csv": "e21109d23f102f610d35b33c65854ea420ff402c94a2d293d996a7fe84981a58",
+    "e4_7_pm_viento.csv": "a2e3aba47d302d5f9d1ca5e62c426502526fc660bca795d96ff09e3f5d9c4f8d",
+    "e4_7_pm_viento_ic.csv": "45a4315c507c4339b20f7d70076d32805fb8ca6ea4605c2a5fb529118bc5db21"
+  },
+  "celdas_ridge_2026": {
+    "F1_IB01__S0__Ridge_2026.json.gz": "6a6530eef29f124007ce28fa109ef601e93404276ea7e5a83781a70695bc70f0",
+    "F1_IB02__S0__Ridge_2026.json.gz": "aa3d3e6c57ebc6645fd3440971076e5fe225b8c9001c1326f834a659d793185e",
+    "F1_IB03__S0__Ridge_2026.json.gz": "2608fbf34a146a0ea61ca3fb6319c214510cd5e4ce3da0298d834739c7849ebb",
+    "F1_IB04__S0__Ridge_2026.json.gz": "ac22b8714bdf508840359d7eefa705045524f65fd2964b703939bce4e97a7837",
+    "F1_IB05__S0__Ridge_2026.json.gz": "856330e0c51ba6f5ae08e1f3ad9479238a5bc98f4395575d91934c75fd824b5b",
+    "F1_IB06__S0__Ridge_2026.json.gz": "d85b08f2c3cb2082d3c17a016078c3fecd0ed0374db847384468e86c5fef949a",
+    "F1_IB08__S0__Ridge_2026.json.gz": "b7c688a98380f2817bf70e9199dff26b9a725db75a8ca57e1a14d0a115a2e9bf",
+    "F1_IB10__S0__Ridge_2026.json.gz": "2e21d6e4743557976f5bdf5018335f176286cf01e7c1a52f7c79a7f43742c654",
+    "F1_IB11__S0__Ridge_2026.json.gz": "a969b2f7b2d7a030bcd942f7c54ef0b584f4f751b9f32cb65013f6e7b97f1e6b"
+  },
+  "salidas_sha256": {
+    "e11_coeficientes.csv": "bf91a9d875bdc181595679e7bf45c01ea9b1476b30957d01a9459fa1dabb968b",
+    "e11_comparaciones.csv": "b2c0435e275113ada7b7b5dd5168051f4a31e018d3458fe1e8305974a4050169",
+    "e11_metricas.csv": "651a84521d85bcc853be13bcaa016007f33453bb220ec17dfe98114ef577183f",
+    "e12_ciclos_ifs.csv": "7a0cbde580c30717cc89a61bc30546fa613f4d7a41f9ca2486993be0f190cbdb",
+    "e12_sesgo_anio_estacion.csv": "ecd2bb0a1f905328cc4aa72752f3c5161596f48d227fd1714e8dca6447b23ed5",
+    "e16_comparaciones.csv": "a0c83e1707639667a5d0cf5fcafc9e2f25004135bf1846a11168c17dbe59396a",
+    "e16_por_estacion.csv": "ef84e7aebb4cdece3c4319c1f3fc7b6128e4db2c1b1e4e383f52c4223b61f3de",
+    "e16_riego_ic_por_estacion.csv": "90b979ddcb795dadca508b6d30846a2773e2ea6e720a916f94a5c2b4153095d5",
+    "e16_riego_pares_bloques.csv": "222147b2c1bae3ef5f7d4beecd160f9c176acf289b1af1f187094ef077b0aa1e",
+    "e16_riego_resumen.csv": "df5dd6d92d08a4cf586f3042162ab03db8724fa51a00b1a1d0cfbf89d03e1ca4",
+    "e16_signos.csv": "921e1a7b33797fb9b95afa6678cf1497178f441c5aa90a92505a5051e93962eb",
+    "e17_media_ic_por_estacion.csv": "13e334aee59a4b57acc193aa8a01f8b66c3faa846beb6498635e4ffe6bb3ce0c",
+    "e18_ridge_comparaciones.csv": "4e14598771ff4ba400e9af3ebde0286a659e217deae789004df659904b60d6d2",
+    "e18_ridge_metricas.csv": "61159040e7cf533dc9cc752484381ca00871fa6a5ad7499055fc025d77a0cf1b",
+    "e19_skill_climatologia.csv": "0163cd85554dc5d7bfec0ee48a656087a0615e13c8f7cea8464a808346228230",
+    "e20_distancias.csv": "075102a0457e49ab51cd5bd6f18fbb737c8f523a022e66c322a10d4b49ff453d",
+    "e9_2026_ic_por_estacion.csv": "827273ef1b7fb18ec389f71f1c8f8904a37ff498e56a1a89b674a43d2ff549a3",
+    "e9_abr_sep_mae_ic.csv": "a7beee29ba3ca9b7905b6ce0f19d0d1536346c4b6d7405652eca2a0f844a0067"
+  },
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1"
+  }
+}

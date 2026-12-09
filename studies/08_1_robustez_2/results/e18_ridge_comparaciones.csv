@@ -1,0 +1,7 @@
+periodo,metrica,subconjunto,A,B,kind,n,n_bloques,valor,ic_bloques_lo,ic_bloques_hi,ic_estacion_boot_lo,ic_estacion_boot_hi,jackknife_ee,ic_jackknife_lo,ic_jackknife_hi,estaciones_gana_A,estaciones_con_signo,p_signos
+2026,RMSE diario,todo,S0|HGB,S0|Ridge,rmse,2664,90,-0.051504,-0.077645,-0.022707,-0.099130,0.002797,0.028047,-0.116182,0.013174,6,9,0.507812
+2026,MAE semanal %,todo,S0|HGB,S0|Ridge,mae,353,89,-1.346672,-2.177023,-0.490638,-3.062931,0.493217,0.973532,-3.591642,0.898297,6,9,0.507812
+2020-2025,RMSE diario,abr-sep,S0|HGB,S0|Ridge,rmse,9492,54,-0.039101,-0.063669,-0.011684,-0.088448,0.017985,0.029016,-0.106013,0.027810,5,9,1.000000
+2020-2025,MAE semanal %,abr-sep,S0|HGB,S0|Ridge,mae,1348,54,-1.099463,-1.817447,-0.400091,-2.660535,0.296887,0.810115,-2.967591,0.768666,5,9,1.000000
+2026,RMSE diario,abr-sep,S0|HGB,S0|Ridge,rmse,1582,54,-0.049565,-0.085693,-0.011533,-0.107217,0.015707,0.033575,-0.126989,0.027859,5,9,1.000000
+2026,MAE semanal %,abr-sep,S0|HGB,S0|Ridge,mae,212,62,-1.060543,-1.917136,-0.141181,-2.650370,0.688854,0.917717,-3.176802,1.055717,5,9,1.000000

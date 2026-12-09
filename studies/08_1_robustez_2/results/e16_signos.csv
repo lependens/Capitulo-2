@@ -1,0 +1,5 @@
+periodo,metrica,estaciones_gana_HGB,estaciones,p_signos
+2020-2025,MAE semanal %,4,9,1.000000
+2020-2025,RMSE diario,4,9,1.000000
+2026,MAE semanal %,5,9,1.000000
+2026,RMSE diario,4,9,1.000000
