@@ -1,0 +1,158 @@
+"""Descargas del estudio 09 (config/thresholds_v9.json): viento AEMET 2004-2019, fichas y SIGPAC de Baleares.
+
+NO compara nada: solo descarga, cuenta disponibilidad y deja manifiesto con SHA256. Se lanza desde Actions
+(.github/workflows/estudio09.yml); la clave de AEMET sale del secreto AEMET_API_KEY.
+
+Reutiliza la peticion en dos pasos de AEMET y el cliente HTTP del 05.2 (tools/probe_052.py).
+
+Uso:
+  python tools/download_09.py OUT probe            # fichas OSCAR/WMO y estructura de los servicios SIGPAC
+  python tools/download_09.py OUT aemet [INI FIN]  # valores climatologicos diarios de las 44 estaciones del 05.2
+  python tools/download_09.py OUT sigpac           # recintos SIGPAC de Baleares (FEGA, ATOM por municipio)
+"""
+
+import datetime as dt
+import gzip
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from urllib import parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from probe_052 import aemet_call, get  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INV = os.path.join(ROOT, "data/raw_052/aemet/inventario_baleares.json")
+CHUNK_DAYS = 180
+OSCAR = "https://oscar.wmo.int/surface/rest/api"
+ATOM = "https://www.fega.gob.es/atom/es.fega.sigpac.xml"
+OGC = "https://sigpac-hubcloud.es/ogcapi"
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def sha256(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds")
+
+
+def save(path, b):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(b)
+
+
+# ------------------------------------------------------------------------------------- AEMET
+def aemet(out, ini="2004-01-01", fin="2019-12-31"):
+    key = os.environ.get("AEMET_API_KEY", "").strip()
+    if not key:
+        sys.exit("AEMET: falta AEMET_API_KEY")
+    start, end = dt.date.fromisoformat(ini), dt.date.fromisoformat(fin)
+    d = os.path.join(out, "aemet")
+    os.makedirs(d, exist_ok=True)
+    inv = json.load(open(INV, encoding="utf-8"))
+    manifest = []
+    for e in inv:
+        idema = e["indicativo"]
+        rows, notes = [], []
+        a = start
+        while a <= end:
+            b = min(a + dt.timedelta(days=CHUNK_DAYS - 1), end)
+            path = (f"/valores/climatologicos/diarios/datos/fechaini/{a}T00:00:00UTC/"
+                    f"fechafin/{b}T23:59:59UTC/estacion/{idema}")
+            st, desc, data = aemet_call(path, key)
+            if data is not None:
+                rows.extend(json.loads(data.decode("latin-1")))
+            else:
+                notes.append(f"{a}..{b}: {st} {desc}")
+            time.sleep(1.5)
+            a = b + dt.timedelta(days=1)
+        raw = json.dumps(rows, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        fn = f"diarios_{idema}_{start.year}_{end.year}.json.gz"
+        save(os.path.join(d, fn), gzip.compress(raw, mtime=0))
+        w = sorted(r["fecha"] for r in rows if r.get("velmedia") not in (None, ""))
+        manifest.append({"file": fn, "indicativo": idema, "nombre": e.get("nombre"), "sha256_json": sha256(raw),
+                         "n_dias": len(rows), "n_velmedia": len(w), "primera_velmedia": w[0] if w else None,
+                         "ultima_velmedia": w[-1] if w else None, "avisos": notes, "descargado_utc": now()})
+        log(f"  {idema} {e.get('nombre')}: {len(rows)} dias, {len(w)} con velmedia"
+            f"{'; avisos: ' + str(len(notes)) if notes else ''}")
+    with open(os.path.join(d, f"manifest_{start.year}_{end.year}.json"), "w", encoding="utf-8") as f:
+        json.dump({"fuente": "AEMET OpenData, valores climatologicos diarios (c) AEMET; reutilizacion citando a AEMET",
+                   "periodo": [str(start), str(end)], "ficheros": manifest}, f, ensure_ascii=False, indent=1)
+
+
+# ------------------------------------------------------------------------------------- fichas
+def fichas(out):
+    """Fichas WMO OSCAR/Surface de las estaciones AEMET con indicativo sinoptico (alturas de los sensores)."""
+    d = os.path.join(out, "fichas")
+    inv = json.load(open(INV, encoding="utf-8"))
+    res = []
+    for e in inv:
+        sinop = (e.get("indsinop") or "").strip()
+        if not sinop:
+            continue
+        wid = f"0-20000-0-{sinop}"
+        s, _h, b = get(f"{OSCAR}/search/station?{parse.urlencode({'wigosId': wid})}", attempts=3)
+        save(os.path.join(d, f"oscar_search_{e['indicativo']}.json"), b or b"")
+        ids = re.findall(rb'"id"\s*:\s*(\d+)', b or b"")
+        rep = None
+        if s == 200 and ids:
+            s2, _h2, rep = get(f"{OSCAR}/wmd/download/{wid}", attempts=3)
+            if s2 != 200:
+                s2, _h2, rep = get(f"{OSCAR}/stations/station/{ids[0].decode()}/stationReport", attempts=3)
+            save(os.path.join(d, f"oscar_wmdr_{e['indicativo']}.xml"), rep or b"")
+            log(f"OSCAR {e['indicativo']} {wid}: busqueda {s}, ficha {s2}, {len(rep or b'')} bytes")
+        else:
+            log(f"OSCAR {e['indicativo']} {wid}: busqueda {s}; {(b or b'')[:200]!r}")
+        res.append({"indicativo": e["indicativo"], "wigos": wid, "http_busqueda": s,
+                    "sha256_ficha": sha256(rep) if rep else None, "descargado_utc": now()})
+    with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump({"fuente": "WMO OSCAR/Surface (fichas WMDR); datos de AEMET", "fichas": res}, f, indent=1)
+
+
+# ------------------------------------------------------------------------------------- SIGPAC (sondeo)
+def sigpac_probe(out):
+    d = os.path.join(out, "sigpac_probe")
+    s, _h, b = get(ATOM, attempts=3)
+    save(os.path.join(d, "atom_raiz.xml"), b or b"")
+    log(f"ATOM raiz: HTTP {s}, {len(b or b'')} bytes")
+    txt = (b or b"").decode("utf-8", "replace")
+    for ent in re.findall(r"<entry>(.*?)</entry>", txt, flags=re.S)[:60]:
+        t = re.search(r"<title[^>]*>(.*?)</title>", ent, flags=re.S)
+        links = re.findall(r'<link[^>]*href="([^"]+)"', ent)
+        log("  entrada:", (t.group(1).strip() if t else "?")[:120], links[:4])
+    subs = [u for u in re.findall(r'href="([^"]+\.xml)"', txt) if u != ATOM]
+    for u in subs[:12]:
+        s2, _h2, b2 = get(u, attempts=2)
+        t2 = (b2 or b"").decode("utf-8", "replace")
+        name = re.sub(r"[^A-Za-z0-9_.-]", "_", u.rsplit("/", 1)[-1])
+        save(os.path.join(d, f"sub_{name}"), b2 or b"")
+        bal = [x for x in re.findall(r'href="([^"]+)"', t2) if re.search(r"(^|[^0-9])07[^0-9]|balear", x, re.I)]
+        log(f"ATOM sub {u}: HTTP {s2}, {len(b2 or b'')} bytes; enlaces Baleares {len(bal)}: {bal[:6]}")
+    for path in ("", "/collections?f=json"):
+        s3, _h3, b3 = get(OGC + path, attempts=2)
+        save(os.path.join(d, f"ogc{path.replace('/', '_').replace('?', '_') or '_raiz'}.json"), b3 or b"")
+        log(f"OGC API {path or '/'}: HTTP {s3}; {(b3 or b'')[:600]!r}")
+
+
+def main():
+    out, what = sys.argv[1], sys.argv[2]
+    if what == "probe":
+        fichas(out)
+        sigpac_probe(out)
+    elif what == "aemet":
+        aemet(out, *sys.argv[3:5])
+    else:
+        sys.exit(f"modo desconocido: {what}")
+
+
+if __name__ == "__main__":
+    main()

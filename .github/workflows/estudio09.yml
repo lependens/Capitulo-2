@@ -1,0 +1,51 @@
+name: estudio09
+
+# Descargas del estudio 09 (viento SiAR frente a AEMET y entorno regado, Baleares). No compara nada.
+# Lanzamiento: gh api repos/lependens/capitulo-2/dispatches -f event_type=estudio09 -F client_payload[what]=probe
+#   what = probe (fichas OSCAR y estructura SIGPAC) | aemet (2004-2019) | sigpac (recintos y agregados)
+on:
+  repository_dispatch:
+    types: [estudio09]
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "probe | aemet | sigpac"
+        default: probe
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio09-${{ github.event.client_payload.what || inputs.what }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      WHAT: ${{ github.event.client_payload.what || inputs.what }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          if [ "$WHAT" = "sigpac" ]; then pip install --quiet numpy pandas geopandas pyogrio shapely pyproj; fi
+      - name: Descargar
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: |
+          set -o pipefail
+          mkdir -p data/raw_09/logs
+          python -u tools/download_09.py data/raw_09 "$WHAT" 2>&1 | tee "data/raw_09/logs/${WHAT}_${GITHUB_RUN_ID}.log"
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw_09 studies/09_viento_entorno_baleares/results 2>/dev/null || true
+          if ! git diff --cached --quiet; then git commit -m "data: estudio 09 ($WHAT; AEMET OpenData (c) AEMET; SIGPAC CC BY 4.0 FEGA)"; fi
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 10)); done
