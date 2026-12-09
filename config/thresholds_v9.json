@@ -1,0 +1,27 @@
+{
+  "_comment": "Criterios del estudio 09 (viento SiAR frente a AEMET y entorno regado, Baleares), pedido por Josep el 2026-12-09 (E10 y E14 de la revision externa 2). Se congelan al fusionar el PR, ANTES de comparar el viento de AEMET con el de SiAR o con Open-Meteo y antes de calcular ninguna fraccion regada de SIGPAC. Ya conocido: el viento de Open-Meteo es ~el doble que el de SiAR (01) y corregirlo casi iguala a HGB (08). Nuevo: el viento de AEMET (descargado por el 05.2 para la lluvia, sin mirar el viento) y SIGPAC.",
+  "version": "9",
+  "status": "CONGELADO",
+  "question": "El viento de Open-Meteo es el doble que el de SiAR: es un error de Open-Meteo, o las estaciones SiAR (en parcelas de regadio, a 2 m) miden menos viento que una estacion meteorologica estandar? Depende del entorno regado? Y que parte de la superficie regada de Baleares queda cerca de una estacion SiAR?",
+  "data": {
+    "siar": "viento medio diario a 2 m de las 9 estaciones (referencia del repo), 2004-2025",
+    "aemet": "velmedia diaria de los valores climatologicos de AEMET OpenData (10 m salvo que la ficha diga otra cosa) de las estaciones automaticas de Baleares ya descargadas por el 05.2; se amplian a 2004 si hace falta. Reutilizacion citando a AEMET",
+    "open_meteo": "wind_speed_10m_max y el viento diario usado en el 01/03.2 (mismas variables)",
+    "sigpac": "recintos SIGPAC de Baleares con coeficiente de regadio > 0 (servicio oficial; el chat documenta fuente, fecha y licencia en la fase 0)"
+  },
+  "pairing": "Cada estacion SiAR con la estacion AEMET automatica mas cercana con viento y >= 5 anios de datos comunes; principal: pares a <= 15 km; informativo: los aeropuertos (Palma, Menorca, Ibiza) aunque esten mas lejos",
+  "conversion": "AEMET a 2 m con el perfil logaritmico de FAO-56 (ec. 47, u2 = uz * 4,87 / ln(67,8 z - 5,42)), z = altura del anemometro AEMET (10 m por defecto; si la ficha da otra, esa)",
+  "analyses": {
+    "A1_cocientes": "Por par: mediana y media del cociente diario u2_SiAR / u2_AEMET y u2_OM / u2_AEMET, con IC95 de bloques par-anio; ademas por estacion del anio",
+    "A2_tendencias": "Tendencia anual del viento (Sen, Mann-Kendall) por estacion SiAR, por estacion AEMET del par y del cociente SiAR/AEMET, 2004-2025; la deriva del cociente indica cambio en la estacion (sensor o entorno), no en el clima",
+    "A3_entorno": "Fraccion regada SIGPAC en circulos de 500 m, 1 km y 5 km alrededor de cada estacion SiAR y de cada AEMET del par; relacion descriptiva (9 puntos) entre fraccion regada y cociente SiAR/AEMET y con el sesgo de HGB-S0 por estacion (03.2)",
+    "A4_cobertura": "Distribucion de la distancia de la superficie regada SIGPAC (ha) a la estacion SiAR mas cercana: porcentaje de hectareas regadas a < 5, 5-10, 10-20, 20-30 y > 30 km; por isla"
+  },
+  "hypotheses": {
+    "H9_1_siar_abrigada": "En los pares a <= 15 km, el cociente u2_SiAR / u2_AEMET (mediana de pares) < 0,85 con IC95 por debajo de 1: las estaciones SiAR miden menos viento que AEMET",
+    "H9_2_om_excesivo": "u2_OM / u2_AEMET > 1,15 con IC95 por encima de 1: Open-Meteo tambien sobreestima frente a AEMET",
+    "informativo": "A2, A3 y A4; los 9 puntos de A3 son solo descriptivos"
+  },
+  "interpretation_rule": "(1) H9_1 si y H9_2 no -> el 'viento doble' de Open-Meteo es sobre todo que las estaciones SiAR estan abrigadas o en entorno regado: la correccion aprende la referencia agraria, que es la que interesa al regante, y la comunicacion lo dice asi. (2) H9_2 si y H9_1 no -> Open-Meteo sobreestima el viento en Baleares. (3) Las dos -> ambas cosas; se cuantifica cada parte. (4) Ninguna -> no se puede separar con estos datos. A2: una deriva del cociente > 2 %/anio en una estacion se anade como limitacion de esa estacion. A4 se publica como cobertura del servicio.",
+  "caveats": ["Pocos pares cercanos en Baleares: resultados indicativos.", "Altura y entorno de los anemometros AEMET de las fichas, no verificados in situ.", "Solapa con la linea de tesis del grupo (calidad y representatividad de redes); Josep lo hace como introduccion a escala de Baleares."]
+}
