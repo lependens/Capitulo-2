@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "Si usa este trabajo, cítelo con el DOI de Zenodo de la versión que use."
 title: "Capitulo-2: ET0 de referencia sin estación a partir de datos meteorológicos de rejilla corregidos con aprendizaje automático (red SiAR)"
 authors:
-  - name: Josep Maria Iglesias Franco https://orcid.org/0009-0001-9265-7629
+  - given-names: "Josep Maria"
+    family-names: "Iglesias Franco"
+    orcid: "https://orcid.org/0009-0001-9265-7629"
 license: Apache-2.0
 repository-code: "https://github.com/lependens/Capitulo-2"
 keywords: [evapotranspiración, FAO-56, SiAR, Open-Meteo, ERA5, riego, aprendizaje automático]
