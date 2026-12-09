@@ -1,0 +1,186 @@
+{
+ "_comment": "Altura del anemometro de las estaciones AEMET de Baleares (fase 0 del estudio 09). AEMET OpenData no da la altura en el inventario; la unica ficha publica con alturas es la de WMO OSCAR/Surface, que solo existe para parte de las estaciones sinopticas. Sin ficha, 10 m por defecto (config/thresholds_v9.json). No verificado in situ.",
+ "por_defecto_m": 10,
+ "estaciones": {
+  "B013X": {
+   "z_m": null,
+   "fuente": "indicativo sinoptico 08304 sin ficha en OSCAR: 10 m por defecto (JSON)"
+  },
+  "B051A": {
+   "z_m": null,
+   "fuente": "indicativo sinoptico 08316 sin ficha en OSCAR: 10 m por defecto (JSON)"
+  },
+  "B087X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B103B": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B158X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B228": {
+   "z_m": 10.0,
+   "fuente": "ficha WMO OSCAR/Surface 0-20000-0-08301 (variable 12006, velocidad del viento): 10 m",
+   "ficha": "data/raw_09/fichas/oscar_wmdr_B228.xml"
+  },
+  "B236C": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B248": {
+   "z_m": null,
+   "fuente": "indicativo sinoptico 08303 sin ficha en OSCAR: 10 m por defecto (JSON)"
+  },
+  "B275E": {
+   "z_m": null,
+   "fuente": "ficha OSCAR 0-20000-0-08302 sin altura del anemometro: 10 m por defecto (JSON)"
+  },
+  "B278": {
+   "z_m": 10.0,
+   "fuente": "ficha WMO OSCAR/Surface 0-20000-0-08306 (variable 12006, velocidad del viento): 10 m",
+   "ficha": "data/raw_09/fichas/oscar_wmdr_B278.xml"
+  },
+  "B301": {
+   "z_m": null,
+   "fuente": "ficha OSCAR 0-20000-0-08308 sin altura del anemometro: 10 m por defecto (JSON)"
+  },
+  "B334X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B341X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B346X": {
+   "z_m": null,
+   "fuente": "indicativo sinoptico 08310 sin ficha en OSCAR: 10 m por defecto (JSON)"
+  },
+  "B362X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B373X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B398A": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B410B": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B434X": {
+   "z_m": null,
+   "fuente": "indicativo sinoptico 08309 sin ficha en OSCAR: 10 m por defecto (JSON)"
+  },
+  "B496X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B526X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B569X": {
+   "z_m": null,
+   "fuente": "indicativo sinoptico 08311 sin ficha en OSCAR: 10 m por defecto (JSON)"
+  },
+  "B603X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B605X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B614E": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B640X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B644B": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B656A": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B662X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B684A": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B691": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B691Y": {
+   "z_m": null,
+   "fuente": "indicativo sinoptico 08312 sin ficha en OSCAR: 10 m por defecto (JSON)"
+  },
+  "B760X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B780X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B800X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B825B": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B860X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B870C": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B893": {
+   "z_m": 10.0,
+   "fuente": "ficha WMO OSCAR/Surface 0-20000-0-08314 (variable 12006, velocidad del viento): 10 m",
+   "ficha": "data/raw_09/fichas/oscar_wmdr_B893.xml"
+  },
+  "B908X": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B925": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B954": {
+   "z_m": 10.0,
+   "fuente": "ficha WMO OSCAR/Surface 0-20000-0-08373 (variable 12006, velocidad del viento): 10 m",
+   "ficha": "data/raw_09/fichas/oscar_wmdr_B954.xml"
+  },
+  "B957": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  },
+  "B986": {
+   "z_m": null,
+   "fuente": "sin ficha publica con la altura: 10 m por defecto (JSON)"
+  }
+ }
+}

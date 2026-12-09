@@ -40,7 +40,19 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p data/raw_09/logs
-          python -u tools/download_09.py data/raw_09 "$WHAT" 2>&1 | tee "data/raw_09/logs/${WHAT}_${GITHUB_RUN_ID}.log"
+          L="data/raw_09/logs/${WHAT}_${GITHUB_RUN_ID}.log"
+          if [ "$WHAT" = "sigpac" ]; then
+            P="$RUNNER_TEMP/sigpac_paginas"
+            python -u tools/download_09.py data/raw_09 sigpac "$P" 2>&1 | tee "$L"
+            python -u studies/09_viento_entorno_baleares/sigpac.py "$P" studies/09_viento_entorno_baleares/results 2>&1 | tee -a "$L"
+            tar czf "$RUNNER_TEMP/sigpac_ib_paginas.tar.gz" -C "$RUNNER_TEMP" sigpac_paginas
+            (cd "$RUNNER_TEMP" && sha256sum sigpac_ib_paginas.tar.gz) > data/raw_09/sigpac/paginas_tar.sha256
+            gh release view datos-09 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create datos-09 -R "$GITHUB_REPOSITORY" \
+              --title "Datos del estudio 09" --notes "Crudos del estudio 09 fuera de git. SIGPAC: FOGAIBA/IDEIB, CC BY-SA."
+            gh release upload datos-09 "$RUNNER_TEMP/sigpac_ib_paginas.tar.gz" --clobber -R "$GITHUB_REPOSITORY"
+          else
+            python -u tools/download_09.py data/raw_09 "$WHAT" 2>&1 | tee "$L"
+          fi
       - name: Guardar
         if: always()
         run: |
@@ -48,5 +60,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/raw_09
           if [ -d studies/09_viento_entorno_baleares/results ]; then git add -A studies/09_viento_entorno_baleares/results; fi
-          if ! git diff --cached --quiet; then git commit -m "data: estudio 09 ($WHAT; AEMET OpenData (c) AEMET; SIGPAC CC BY 4.0 FEGA)"; fi
+          if ! git diff --cached --quiet; then git commit -m "data: estudio 09 ($WHAT; AEMET OpenData (c) AEMET; SIGPAC CC BY-SA FOGAIBA)"; fi
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 10)); done
