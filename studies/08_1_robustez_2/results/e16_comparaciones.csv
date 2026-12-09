@@ -1,0 +1,9 @@
+periodo,metrica,subconjunto,A,B,kind,n,n_bloques,valor,ic_bloques_lo,ic_bloques_hi,ic_estacion_boot_lo,ic_estacion_boot_hi,jackknife_ee,ic_jackknife_lo,ic_jackknife_hi,estaciones_gana_A,estaciones_con_signo,p_signos
+2020-2025,RMSE diario,todo,S0|HGB,PM_OM_viento_corregido,rmse,19251,54,-0.029821,-0.063911,0.003159,-0.104545,0.043204,0.042414,-0.127627,0.067986,4,9,1.000000
+2020-2025,MAE semanal %,todo,S0|HGB,PM_OM_viento_corregido,mae,2719,54,-1.293916,-2.491736,-0.168683,-4.071388,1.181545,1.390310,-4.499977,1.912146,4,9,1.000000
+2020-2025,RMSE diario,abr-sep,S0|HGB,PM_OM_viento_corregido,rmse,9492,54,-0.026556,-0.070770,0.018612,-0.126488,0.070049,0.057183,-0.158419,0.105307,4,9,1.000000
+2020-2025,MAE semanal %,abr-sep,S0|HGB,PM_OM_viento_corregido,mae,1348,54,-0.742895,-1.848650,0.325360,-3.290202,1.592229,1.304821,-3.751818,2.266028,4,9,1.000000
+2026,RMSE diario,todo,S0|HGB,PM_OM_viento_corregido,rmse,2664,90,-0.016156,-0.050439,0.018805,-0.076108,0.044009,0.032832,-0.091866,0.059553,4,9,1.000000
+2026,MAE semanal %,todo,S0|HGB,PM_OM_viento_corregido,mae,353,89,-0.283623,-1.185157,0.644794,-2.218923,1.539942,1.012507,-2.618469,2.051223,5,9,1.000000
+2026,RMSE diario,abr-sep,S0|HGB,PM_OM_viento_corregido,rmse,1582,54,-0.020486,-0.067965,0.027418,-0.099923,0.057993,0.043096,-0.119866,0.078894,5,9,1.000000
+2026,MAE semanal %,abr-sep,S0|HGB,PM_OM_viento_corregido,mae,212,62,-0.191814,-1.179124,0.861392,-2.046008,1.653563,0.998704,-2.494830,2.111203,5,9,1.000000
