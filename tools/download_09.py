@@ -8,7 +8,7 @@ Reutiliza la peticion en dos pasos de AEMET y el cliente HTTP del 05.2 (tools/pr
 Uso:
   python tools/download_09.py OUT probe            # fichas OSCAR/WMO y estructura de los servicios SIGPAC
   python tools/download_09.py OUT aemet [INI FIN]  # valores climatologicos diarios de las 44 estaciones del 05.2
-  python tools/download_09.py OUT sigpac           # recintos SIGPAC de Baleares (FEGA, ATOM por municipio)
+  python tools/download_09.py OUT sigpac [PAGINAS]  # recintos SIGPAC de Baleares (IDEIB/FOGAIBA), paginas GeoJSON
 """
 
 import datetime as dt
@@ -149,11 +149,65 @@ def sigpac_probe(out):
         log(f"{u}: HTTP {s4}; {len(b4 or b'')} bytes; {(b4 or b'')[:800]!r}")
 
 
+# ------------------------------------------------------------------------------------- SIGPAC (IDEIB, FOGAIBA)
+SIGPAC_FIELDS = "OBJECTID,SIGPAC_FOGAIBA.MUNICIPIO,SIGPAC_FOGAIBA.COEF_REGAD,SIGPAC_FOGAIBA.USO_SIGPAC,SIGPAC_FOGAIBA.DN_SURFACE"
+
+
+def sigpac(out, pages_dir):
+    """Todos los recintos de la capa 'Recintes SIGPAC maxima actualitat Illes Balears' (IDEIB, FOGAIBA), en paginas
+    GeoJSON de 2000 recintos por rangos de OBJECTID. Las paginas quedan fuera de git (release datos-09); en git, el
+    manifiesto con el SHA256 de cada pagina."""
+    d = os.path.join(out, "sigpac")
+    os.makedirs(d, exist_ok=True)
+    os.makedirs(pages_dir, exist_ok=True)
+    lay = IDEIB + "/1"
+    for name, url in (("capa.json", lay + "?f=pjson"), ("servicio.json", IDEIB + "?f=pjson"),
+                      ("iteminfo.json", IDEIB + "/info/iteminfo?f=pjson")):
+        s, _h, b = get(url, attempts=3)
+        save(os.path.join(d, name), b or b"")
+        log(f"{name}: HTTP {s}, {len(b or b'')} bytes")
+    s, _h, b = get(lay + "/query?" + parse.urlencode({"where": "1=1", "returnIdsOnly": "true", "f": "json"}), attempts=4)
+    ids = sorted(json.loads(b)["objectIds"])
+    log(f"SIGPAC: {len(ids)} recintos en la capa")
+    pages, n_tot = [], 0
+    for i in range(0, len(ids), 2000):
+        a, z = ids[i], ids[min(i + 1999, len(ids) - 1)]
+        q = {"where": f"OBJECTID>={a} AND OBJECTID<={z}", "outFields": SIGPAC_FIELDS, "returnGeometry": "true",
+             "outSR": "4326", "f": "geojson"}
+        for attempt in range(4):
+            s, _h, b = get(lay + "/query?" + parse.urlencode(q), attempts=4)
+            try:
+                n = len(json.loads(b)["features"])
+                break
+            except Exception:  # noqa: BLE001
+                n = -1
+                time.sleep(20 * (attempt + 1))
+        expected = min(i + 2000, len(ids)) - i
+        fn = f"pagina_{i // 2000:04d}.geojson"
+        save(os.path.join(pages_dir, fn), b or b"")
+        pages.append({"file": fn, "objectid": [a, z], "n": n, "esperados": expected, "sha256": sha256(b or b"")})
+        n_tot += max(n, 0)
+        if n != expected:
+            log(f"  AVISO {fn}: {n} recintos, se esperaban {expected}")
+        if i // 2000 % 25 == 0:
+            log(f"  {fn}: {n_tot} recintos acumulados")
+        time.sleep(0.5)
+    with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump({"fuente": "Recintes SIGPAC maxima actualitat Illes Balears (FOGAIBA, IDEIB, " + lay + ")",
+                   "licencia": "CC BY-SA (Administracio de la Comunitat Autonoma de les Illes Balears; ver iteminfo.json)",
+                   "descargado_utc": now(), "n_recintos_capa": len(ids), "n_recintos_descargados": n_tot,
+                   "paginas_fuera_de_git": "release datos-09, sigpac_ib_paginas.tar.gz", "paginas": pages},
+                  f, ensure_ascii=False, indent=1)
+    log(f"SIGPAC: {n_tot} de {len(ids)} recintos descargados")
+
+
 def main():
     out, what = sys.argv[1], sys.argv[2]
     if what == "probe":
         fichas(out)
         sigpac_probe(out)
+    elif what == "sigpac":
+        sigpac(out, sys.argv[3] if len(sys.argv) > 3 else os.path.join(out, "_sigpac_paginas"))
     elif what == "aemet":
         aemet(out, *sys.argv[3:5])
     else:

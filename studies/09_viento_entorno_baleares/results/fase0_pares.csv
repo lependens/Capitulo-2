@@ -1,0 +1,12 @@
+siar,aemet,nombre,km,dias_comunes,anios_comunes,tipo
+IB01,B957,EIVISSA,9.73,2753,7.54,principal
+IB01,B954,"IBIZA, AEROPUERTO",15.61,7673,21.01,"aeropuerto (Ibiza), informativo"
+IB02,B662X,BINISSALEM,5.55,5953,16.3,principal
+IB03,B614E,MANACOR,4.16,6131,16.79,principal
+IB04,B278,"PALMA DE MALLORCA, AEROPUERTO",0.94,7688,21.05,principal; aeropuerto (Palma)
+IB05,B346X,PORRERES,7.72,5141,14.08,principal
+IB06,B691Y,SA POBLA,6.35,5147,14.09,principal
+IB08,B825B,ES MERCADAL,1.76,5657,15.49,principal
+IB08,B893,"MENORCA, AEROPUERTO",19.35,7078,19.38,"aeropuerto (Menorca), informativo"
+IB10,B158X,"CALVIÀ, ES CAPDELLÀ",0.17,5825,15.95,principal
+IB11,B986,FORMENTERA,6.81,3325,9.1,principal
