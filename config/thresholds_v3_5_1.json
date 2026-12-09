@@ -1,0 +1,25 @@
+{
+  "_comment": "Criterios de la confirmacion ampliada (estudio 03.5.1), aprobada por Josep el 2026-12-09. Se congelan al fusionar el PR, ANTES de que existan en el repo o se hayan visto ninguna PM ni Open-Meteo posteriores al 2026-10-31. No amplia el periodo del 03.5 (que dice expresamente que no se amplia): son ventanas NUEVAS con su propio veredicto. Modelos: los del 03.5 (entrenados con 2004-2019), sin reentrenar ni recalibrar.",
+  "version": "3.5.1",
+  "status": "CONGELADO",
+  "windows": {
+    "V1": ["2026-11-01", "2027-04-30"],
+    "V2": ["2027-05-01", "2027-10-31"],
+    "note": "V1 para la comunicacion (datos SIAR validados hacia principios de mayo de 2027; el texto se entrega el 21 de mayo). V2 para la revista. Cada ventana se evalua una vez, cuando este completa; ninguna se acorta ni se alarga despues de ver datos"
+  },
+  "reference": "PM_FAO56_V1 desde datos_siar_v3 de Capitulo-1 con el mismo export del 03.5; Open-Meteo archive con la misma descarga y normalizacion",
+  "cohort": "La del 03.5 aplicada a cada ventana (PM valida, entradas S0 finitas, todas las predicciones presentes), F1 (LOSO) en las 9 estaciones",
+  "methods": "Los del 03.5 sin cambios (HGB-S0, HGB-S2, PM_IDW_mismo_dia, media_S0, media_S2, estacion mas cercana, AHC, Open-Meteo crudo) mas, como informativos, el comparador fisico PM_VIENTO del 08/08.1 y Ridge-S0",
+  "metrics": "RMSE diario (principal, como el 03.5) y MAE de la suma semanal en % (siempre al lado); sesgo medio y por estacion",
+  "statistics": "Como el 03.5 (bloques estacion-mes dentro de la ventana, porque cada ventana tiene menos de un anio; 2.000 replicas, semilla 20261126) y, ademas, IC por estacion (bootstrap de conglomerados y jackknife) como en el 08",
+  "hypotheses": {
+    "C1": "media_S0 - HGB-S0 < 0 con IC95 < 0 (por ventana)",
+    "C2": "media_S0 - PM_IDW_mismo_dia < 0 con IC95 < 0",
+    "C3": "media_S2 - HGB-S2 < 0 con IC95 < 0",
+    "H1_H2": "HGB-S0 - AHC < 0 y HGB-S0 - PM_estacion_mas_cercana < 0 con IC95 < 0 (las H1 y H2 de la comunicacion)",
+    "S1_sesgo": "Estabilidad del sesgo de HGB-S0: sesgo medio de la ventana y su IC. Se declara deriva si |sesgo| > 0,10 mm/dia con IC que excluye 0, o si su signo es el mismo que en 2026 (-0,07) y |sesgo| > 0,05",
+    "informativo": "por estacion, por mes, F2, PM_VIENTO frente a HGB-S0, Ridge"
+  },
+  "interpretation_rule": "(1) C1-C3 y H1-H2 se informan por ventana con su veredicto; no se combinan con 2026 en una sola prueba. (2) Si una hipotesis que se cumplio en 2026 falla en V1, la comunicacion lo dice y el mensaje se rebaja a 'no confirmado de forma estable'. (3) S1: si hay deriva en V1, el servicio debe recalibrar al menos una vez al anio con los ultimos 12 meses y se anade como resultado; si no la hay, el cambio de 2026 se describe como variacion interanual. (4) V2 repite (1)-(3) para la revista. (5) Ventanas de invierno y primavera (V1) tienen ET0 baja: el MAE semanal en % se lee con esa salvedad.",
+  "caveats": ["V1 es invierno-primavera: menos peso para el riego.", "Cambios de ciclo del IFS durante las ventanas: se anotan (pagina oficial de ECMWF), sin atribuirles causa."]
+}
