@@ -104,6 +104,10 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 
 **Post hoc declarado (2026-12-08, petición de Josep, antes de ver ningún resultado del 06; informativo, no decide nada):** `HGB_S0_SIN_ALT`, el HGB-S0 sin la variable `altitude_m` (mismos hiperparámetros, LOSO r = 0), frente a HGB-S0 en TEST 2020–2025: global y por clase de altitud (0–200, 200–400, 400–800, > 800 m), con el bootstrap pareado y el MAE de la suma semanal en %. Añade 127 celdas (~10 min en Kaggle).
 
+**Post hoc declarado (2026-12-09, petición de Josep, sin ninguna métrica del 06 vista; informativo, no cambia la regla):**
+- **Comparador físico `PM_VIENTO`:** PM FAO-56 con las entradas de Open-Meteo y el viento multiplicado por el cociente medio mensual SIAR/Open-Meteo de las **otras** estaciones incluidas (2004–2019, LOSO), con la implementación del E4.7 del 08 sin cambios (`wind_ratios`, `pm_viento` importadas). Frente a HGB-S0 en TEST 2020–2025: RMSE diario con IC de bloques estación-año y jackknife por estación, y MAE de la suma semanal en % con IC de bloques.
+- **Sensibilidad de H6.1–H6.5:** bootstrap jerárquico (estaciones con reemplazo y, dentro, años; 2.000 réplicas, semilla 20261126) sobre el delta de RMSE diario, y modelo lineal mixto (como el 07: error semanal absoluto por estación-semana, método como efecto fijo, intercepto aleatorio por estación; `statsmodels.MixedLM`, REML). Se dice si el veredicto cambiaría; la regla usa la inferencia principal.
+
 **Prueba en seco (`prueba_seco.sh`, Kaggle):** 5 estaciones (las 5 primeras con Open-Meteo de 2019 y 2020), DESARROLLO 2019 y TEST 2020; solo tiempos, sin métricas. Ensayo en este entorno (2 núcleos): 61 celdas en 20 s y un ajuste de tamaño real en 7,7 s → sesión completa estimada en ~2 h con 2 núcleos (~1 h con 4).
 
 **Coste:** unas 1.200 celdas (10 modelos × estaciones incluidas en r = 0 y 160 de radio). El ajuste de HGB con ~650.000 filas tarda unos 7 s; se espera una sesión de Kaggle de 2–4 h (4 procesos de 1 hilo).
