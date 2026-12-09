@@ -36,7 +36,9 @@ jobs:
           pip install --quiet -r studies/03_2_loso_openmeteo_ml/requirements.txt statsmodels scipy joblib
           python -c "import statsmodels, sklearn; print('statsmodels', statsmodels.__version__, 'sklearn', sklearn.__version__)"
       - name: Tests del 06
-        run: python -m unittest tests.test_estudio_06 tests.test_estudio_06_run -v 2>&1 | tail -25
+        run: |
+          set -o pipefail
+          python -m unittest tests.test_estudio_06 tests.test_estudio_06_run 2>&1 | grep -vE "^R[0-9]+_" 
       - name: Informe
         if: env.MODO == 'informe'
         run: |
