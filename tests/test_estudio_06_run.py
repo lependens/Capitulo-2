@@ -117,6 +117,23 @@ class Run06Test(unittest.TestCase):
             r.excluded_a4 = orig
             r.included.cache_clear()
 
+    def test_2b_hier_boot_and_weekly(self):
+        import numpy as np
+        import pandas as pd
+        r = self.m
+        rng = np.random.default_rng(1)
+        dates = pd.date_range("2020-01-06", "2021-12-26").strftime("%Y-%m-%d")
+        d = pd.concat([pd.DataFrame({"station_code": s, "date": dates, "pm": 3 + rng.normal(size=len(dates))})
+                       for s in ("A", "B", "C", "D")], ignore_index=True)
+        d["x"], d["y"] = d.pm + 0.1, d.pm + rng.normal(0, 0.5, len(d))
+        hb = r.hier_boot(d, "x", "y", n_boot=200)
+        self.assertLess(hb["delta"], 0)
+        self.assertLess(hb["ic95"][1], 0)
+        w = r.weekly_mae_delta_ci(d, "x", "y")
+        wk = d.assign(s=pd.to_datetime(d.date).dt.to_period("W-SUN")).groupby(["station_code", "s"]).pm.sum()
+        self.assertAlmostEqual(w["mae_sem_pct_a"], 100 * 0.7 / wk.mean(), places=6)   # 7 dias x 0,1 mm
+        self.assertEqual(w["semanas"], 4 * 103)
+
     def test_2_wd_weight(self):
         import numpy as np
         w = self.m.wd_weight(np.array([5, 25, 87.5, 150, 300]), 25, 150)
@@ -161,6 +178,17 @@ class Run06Test(unittest.TestCase):
         sa = js["post_hoc_HGB_S0_sin_altitud"]
         self.assertNotIn("omitido", sa)
         self.assertTrue(sa["por_altitud"])
+        pv = js["post_hoc_PM_VIENTO"]
+        self.assertNotIn("omitido", pv, pv)
+        self.assertEqual(pv["n_estaciones"], len(self.codes))
+        self.assertEqual(len(pv["rmse_HGB_S0_menos_PM_VIENTO_jackknife"]["ic95"]), 2)
+        self.assertIn("delta_pts", pv["semanal_HGB_S0_menos_PM_VIENTO"])
+        sens = js["post_hoc_sensibilidad_H6"]
+        h = sens["H6_1_media_vs_HGB_S0"]
+        self.assertAlmostEqual(h["jerarquico"]["delta"], h["principal_bloques"]["delta"], places=6)
+        self.assertIn("cambia_con_jerarquico", h["veredicto"])
+        if importlib.util.find_spec("statsmodels"):
+            self.assertIn("efecto_mm_semana", h["mixto_semanal"])
         sb = js["post_hoc_servicio_baleares"]
         self.assertTrue("omitido" in sb or sb["n"] > 0, sb)
         import sklearn
