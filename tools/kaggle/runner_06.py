@@ -21,6 +21,11 @@ def sh(cmd, **kw):
 os.makedirs("/kaggle/tmp", exist_ok=True)
 sh(f"git clone -q https://github.com/lependens/Capitulo-2 {REPO}")
 sh(f"git -C {REPO} checkout -q {SHA}")
-script = {"prueba": "prueba_seco.sh", "completa": "kaggle_session.sh"}[MODE]
+script = {"prueba": "prueba_seco.sh", "completa": "kaggle_session.sh", "solo2000": "kaggle_session.sh"}[MODE]
+if MODE == "completa":  # todo menos HGB_S0_2000 (va en "solo2000" cuando Open-Meteo 2000-2003 este completo)
+    os.environ["E06_MODELS"] = ",".join(["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "HGB_S0_E5",
+                                         "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO", "HGB_S0_SIN_ALT"])
+elif MODE == "solo2000":
+    os.environ["E06_MODELS"], os.environ["E06_ZIP"] = "HGB_S0_2000", "celdas_06_2000.zip"
 sh(f"bash studies/06_andalucia_extremadura/{script}", cwd=REPO)
 print("fin", MODE, file=sys.stderr)

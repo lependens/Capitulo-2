@@ -51,9 +51,10 @@ PY
 export OMP_NUM_THREADS=1
 [ -f "$D/results/seleccion.json" ] || OMP_NUM_THREADS=$(nproc) python "$D/run.py" select || exit 1
 python "$D/run.py" fit --list
-python "$D/run.py" fit --workers "$(nproc)" --max-hours 10
+# E06_MODELS (opcional): lista de modelos separada por comas; E06_ZIP: nombre del zip de salida
+python "$D/run.py" fit --workers "$(nproc)" --max-hours 10 --models "${E06_MODELS:-}"
 python "$D/run.py" fit --list
-python - "$OUT/celdas_06.zip" "$D/results" <<'PY'
+python - "$OUT/${E06_ZIP:-celdas_06.zip}" "$D/results" <<'PY'
 import glob, os, sys, zipfile
 out, res = sys.argv[1], sys.argv[2]
 files = sorted(glob.glob(os.path.join(res, "cells", "*.json.gz"))) + [os.path.join(res, "seleccion.json")]
