@@ -2,7 +2,7 @@
 
 Estado: **PLAN, criterios congelados** en [`config/thresholds_v7.json`](../../config/thresholds_v7.json) al fusionar el PR que los crea (2026-12-02). Se congeló **antes de calcular ninguna PM de estas tres regiones y antes de conocer ningún resultado del 06**. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
-**Ejecución (2026-12-03): fase 0.** Catálogo en `data/` (`datos.py catalogo`, del Info/ESTACIONES guardado por el 06): 41 CLM, 38 MU y 4 Galicia tras el prefiltro, como en el JSON. ERA5 del CDS con `.github/workflows/estudio07_era5.yml` (crudos en la release `datos-07`). Open-Meteo espera al 06. Ninguna PM calculada.
+**Ejecución (2026-12-03): fase 0.** Catálogo en `data/` (`datos.py catalogo`, del Info/ESTACIONES guardado por el 06): 41 CLM, 38 MU y 4 Galicia tras el prefiltro, como en el JSON. ERA5 del CDS con `.github/workflows/estudio07_era5.yml` (crudos en la release `datos-07`). ERA5 completo (83 estaciones, tabla diaria `data/era5_h_d.csv.gz`). **Fase 0b (2026-12-09):** `.github/workflows/estudio07_openmeteo.yml`, mismo flujo y cota que el 06; no descarga mientras al 06 le quede algún trozo (también 2000–2003) y comparte su grupo de concurrencia. Ninguna PM calculada.
 
 ## Por qué
 

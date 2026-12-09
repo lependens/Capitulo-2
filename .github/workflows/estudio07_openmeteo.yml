@@ -1,0 +1,81 @@
+name: estudio07-openmeteo
+
+# Estudio 07, fase 0b: Open-Meteo archive 2004-01-01..2026-10-31 para las 83 estaciones de
+# studies/07_validacion_externa/data/catalogo_descarga.csv, con el mismo flujo y la misma cota que el 06
+# (8.500 llamadas ponderadas al dia, 4.500 por hora). No descarga nada mientras al 06 le quede algun trozo
+# (incluida su ampliacion 2000-2003) y comparte su grupo de concurrencia: nunca corren a la vez.
+# Crudos como .tar en la release datos-07; en git solo manifiestos y SHA256. Sin PM.
+
+on:
+  schedule:
+    - cron: "53 2 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [estudio07-openmeteo]  # lanzable con gh api repos/.../dispatches (Claude no llega al API de Actions)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio06-descarga
+  cancel-in-progress: false
+
+env:
+  D: studies/07_validacion_externa
+  D6: studies/06_andalucia_extremadura
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
+
+jobs:
+  openmeteo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pendientes (solo cuando el 06 ha terminado toda su descarga, tambien 2000-2003)
+        id: p
+        run: |
+          read S6 E6 N6 <<< "$(python $D6/descarga.py pendientes --tramo siguiente)"
+          if [ "$N6" != "0" ]; then echo "el 06 aun tiene $N6 trozos ($S6..$E6): no se gasta su cuota"; echo "n=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          N=$(python $D/datos.py pendientes --fuente om)
+          echo "n=$N" >> "$GITHUB_OUTPUT"; echo "07: $N pendientes"
+      - name: Recuperar crudos de la release
+        if: steps.p.outputs.n != '0'
+        run: |
+          gh release view datos-07 >/dev/null 2>&1 || gh release create datos-07 --prerelease \
+            --title "Estudio 07: crudos de ERA5, Open-Meteo y SARAH-3" \
+            --notes "Crudos fuera de git. Manifiestos y SHA256 en studies/07_validacion_externa/data/."
+          mkdir -p _tars "$D/data/raw_om"
+          gh release download datos-07 --pattern "openmeteo_*.tar" --dir _tars || true
+          python $D/datos.py comprobar --dir _tars --prefijo openmeteo_
+          for t in _tars/*.tar; do [ -e "$t" ] && tar -xf "$t" -C "$D/data/raw_om"; done
+          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_om"
+          python $D/datos.py lista --fuente om > _antes.txt
+      - name: Descargar (presupuesto diario)
+        if: steps.p.outputs.n != '0'
+        run: |
+          python -m openmeteo_et0 backfill --product archive --start 2004-01-01 --end 2026-10-31 \
+            --stations-csv "$D/data/catalogo_descarga.csv" --raw-dir "$D/data/raw_om" \
+            --max-weight 8500 --hourly-weight 4500 --pause 4 || echo "hubo descargas fallidas: se reintentan manana"
+      - name: Subir crudos nuevos y guardar manifiestos
+        if: always() && steps.p.outputs.n != '0'
+        run: |
+          ASSET="openmeteo_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/datos.py empaquetar --fuente om --antes _antes.txt --tar "_tars/$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" != "0" ]; then gh release upload datos-07 "_tars/$ASSET"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$(python $D/datos.py pendientes --fuente om)" = "0" ] && [ "$N" != "0" ]; then
+            python -m openmeteo_et0 build-processed --product archive --raw-dir "$D/data/raw_om" --out-dir "$D/data"
+            gzip -n -9 -f "$D/data/openmeteo_archive.csv"
+          fi
+          git add "$D/data"
+          git commit -m "data: estudio 07 Open-Meteo ($N crudos nuevos)" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 15
+          done
