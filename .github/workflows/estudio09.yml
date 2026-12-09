@@ -46,6 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw_09 studies/09_viento_entorno_baleares/results 2>/dev/null || true
+          git add -A data/raw_09
+          if [ -d studies/09_viento_entorno_baleares/results ]; then git add -A studies/09_viento_entorno_baleares/results; fi
           if ! git diff --cached --quiet; then git commit -m "data: estudio 09 ($WHAT; AEMET OpenData (c) AEMET; SIGPAC CC BY 4.0 FEGA)"; fi
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 10)); done

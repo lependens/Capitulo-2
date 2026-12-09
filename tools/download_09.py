@@ -30,6 +30,7 @@ CHUNK_DAYS = 180
 OSCAR = "https://oscar.wmo.int/surface/rest/api"
 ATOM = "https://www.fega.gob.es/atom/es.fega.sigpac.xml"
 OGC = "https://sigpac-hubcloud.es/ogcapi"
+IDEIB = "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_SIGPAC_IB/MapServer"
 
 
 def log(*a):
@@ -137,10 +138,15 @@ def sigpac_probe(out):
         save(os.path.join(d, f"sub_{name}"), b2 or b"")
         bal = [x for x in re.findall(r'href="([^"]+)"', t2) if re.search(r"(^|[^0-9])07[^0-9]|balear", x, re.I)]
         log(f"ATOM sub {u}: HTTP {s2}, {len(b2 or b'')} bytes; enlaces Baleares {len(bal)}: {bal[:6]}")
-    for path in ("", "/collections?f=json"):
-        s3, _h3, b3 = get(OGC + path, attempts=2)
-        save(os.path.join(d, f"ogc{path.replace('/', '_').replace('?', '_') or '_raiz'}.json"), b3 or b"")
-        log(f"OGC API {path or '/'}: HTTP {s3}; {(b3 or b'')[:600]!r}")
+    for path in ("/collections/recintos?f=json", "/collections/recintos/queryables?f=json",
+                 "/collections/recintos/items?f=json&limit=3&bbox=2.72,39.55,2.74,39.57"):
+        s3, h3, b3 = get(OGC + path, attempts=2)
+        save(os.path.join(d, "ogc_" + re.sub(r"[^A-Za-z0-9]+", "_", path)[:60] + ".json"), b3 or b"")
+        log(f"OGC API {path}: HTTP {s3}; {(b3 or b'')[:1500]!r}")
+    for u in ("https://www.fega.gob.es/orig/", "https://www.fega.gob.es/atom/es.fega.sigpac.xml",
+              IDEIB + "?f=pjson"):
+        s4, _h4, b4 = get(u, attempts=2)
+        log(f"{u}: HTTP {s4}; {len(b4 or b'')} bytes; {(b4 or b'')[:800]!r}")
 
 
 def main():
