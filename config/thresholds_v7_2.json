@@ -1,0 +1,17 @@
+{
+  "_comment": "Adenda 2 a thresholds_v7.json (estudio 07), del chat director el 2026-12-08, ANTES de que exista o se haya calculado ninguna PM de Castilla-La Mancha, Murcia o Galicia. Motivo: en Baleares (08, E4.7) corregir solo el viento de Open-Meteo deja el RMSE en 0,463 mm/dia y HGB-S0 solo le saca -0,030 [-0,064; +0,003]; la revision externa 2 (E8, E16) pide un brazo fisico propio fuera de Baleares, porque no depende de la altitud, y una inferencia con la estacion como efecto aleatorio. Anade un brazo principal nuevo y una inferencia de sensibilidad; las hipotesis H7.0-H7.3 sobre HGB_S0_T no cambian.",
+  "version": "7.2",
+  "status": "CONGELADO",
+  "amends": "config/thresholds_v7.json",
+  "metodo_nuevo": {
+    "PM_VIENTO_T": "PM FAO-56 con las entradas de Open-Meteo y el viento multiplicado por el cociente medio mensual SIAR/Open-Meteo de las estaciones incluidas del 06 (2004-2019), aplicado sin reentrenar; misma implementacion que el E4.7 del 08",
+    "PM_VIENTO_L": "lo mismo con el cociente de las otras estaciones de la propia region (LOSO dentro de la region)"
+  },
+  "hipotesis_nueva": {
+    "H7_4_fisico": "Por region: HGB_S0_T frente a PM_VIENTO_T en el error semanal. Se cumple (el modelo aporta sobre la correccion fisica) si HGB_S0_T - PM_VIENTO_T <= -margen (5 % de la ET0 semanal media) con IC95 < 0; si el TOST cae dentro de +-margen, son equivalentes y el servicio puede usar la correccion fisica, mas sencilla"
+  },
+  "inferencia_de_sensibilidad": {
+    "jerarquica": "Para H7.1, H7.2, H7.3 y H7.4: ademas del bootstrap de bloques estacion-anio, bootstrap jerarquico (estaciones con reemplazo y, dentro de cada estacion, anios con reemplazo; 2.000 replicas, semilla 20261126) y modelo lineal mixto sobre el error semanal absoluto por estacion-semana con el metodo como efecto fijo y la estacion como efecto aleatorio (statsmodels MixedLM, intercepto aleatorio por estacion). Se informan junto al principal; la regla usa el principal, y si la jerarquica cambia el veredicto se dice"
+  },
+  "regla_anadida": "(7) H7_4 equivalente -> la correccion fisica es una opcion de servicio tan buena como el modelo y mas sencilla; H7_4 se cumple -> el modelo aporta; HGB_S0_T peor que PM_VIENTO_T por encima del margen -> el servicio usa PM_VIENTO_T."
+}
