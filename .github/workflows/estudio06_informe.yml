@@ -1,0 +1,63 @@
+name: estudio06-informe
+
+# Estudio 06: informe (run.py report) con statsmodels para el modelo mixto de la sensibilidad.
+#   tests   -> solo la bateria del 06 con statsmodels instalado (comprueba el modelo mixto en datos sinteticos)
+#   informe -> baja la PM y celdas_06.zip de la release datos-06, ejecuta report y commitea results/ (las
+#              predicciones van a la release)
+# Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio06-informe -F 'client_payload[modo]=tests'
+
+on:
+  repository_dispatch:
+    types: [estudio06-informe]
+  workflow_dispatch:
+    inputs:
+      modo:
+        default: tests
+
+permissions:
+  contents: write
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      D: studies/06_andalucia_extremadura
+      MODO: ${{ github.event.client_payload.modo || github.event.inputs.modo || 'tests' }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Dependencias (versiones fijadas del 03.2 + statsmodels y scipy)
+        run: |
+          pip install --quiet -r studies/03_2_loso_openmeteo_ml/requirements.txt statsmodels scipy joblib
+          python -c "import statsmodels, sklearn; print('statsmodels', statsmodels.__version__, 'sklearn', sklearn.__version__)"
+      - name: Tests del 06
+        run: |
+          set -o pipefail
+          python -m unittest tests.test_estudio_06 tests.test_estudio_06_run 2>&1 | grep -vE "^R[0-9]+_" 
+      - name: Informe
+        if: env.MODO == 'informe'
+        run: |
+          REL=https://github.com/lependens/Capitulo-2/releases/download/datos-06
+          for f in reference_ae.csv siar_inputs_ae.csv reference_ae_2000_2003.csv siar_inputs_ae_2000_2003.csv; do
+            curl -sSfL -o "$D/data/$f.gz" "$REL/$f.gz"
+          done
+          curl -sSfL -o _celdas.zip "$REL/celdas_06.zip"
+          mkdir -p "$D/results/cells" && python - <<'PY'
+          import zipfile, os
+          z = zipfile.ZipFile("_celdas.zip")
+          for n in z.namelist():
+              dst = "studies/06_andalucia_extremadura/results/" + ("seleccion.json" if n == "seleccion.json" else "cells/" + n)
+              open(dst, "wb").write(z.read(n))
+          PY
+          python $D/run.py report
+          gh release upload datos-06 $D/results/predictions.csv.gz $D/results/pm_viento_r0.csv.gz --clobber
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D/results/*.json $D/results/*.csv
+          git commit -m "results: estudio 06 informe (run.py report)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break; sleep 10; done

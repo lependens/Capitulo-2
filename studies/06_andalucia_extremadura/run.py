@@ -71,6 +71,7 @@ r32 = _load("estudio03_2_run", STUDIES / "03_2_loso_openmeteo_ml/run.py")
 r34 = _load("estudio03_4_run", STUDIES / "03_4_agera5/run.py")
 rp34 = _load("estudio03_4_report", STUDIES / "03_4_agera5/report.py")
 r342 = _load("estudio03_4_2_run", STUDIES / "03_4_2_fuentes_abiertas/run.py")
+m08 = _load("estudio08_run", STUDIES / "08_robustez_comunicacion/run.py")  # E4.7 (PM_VIENTO) y jackknife
 
 THR = json.loads((ROOT / "config/thresholds_v6.json").read_text(encoding="utf-8"))
 DATA = Path(os.environ.get("E06_DATA", HERE / "data"))
@@ -743,6 +744,158 @@ def sin_altitud(t0):
     return out
 
 
+# ============================================================ post hoc declarado el 2026-12-09 (sin metricas vistas)
+PM_VIENTO = "PM_VIENTO"
+SEED_SENS = 20261126
+N_BOOT_SENS = 2000
+
+
+def pm_viento_r0(t0):
+    """Comparador fisico del E4.7 del 08 SIN cambios (m08.wind_ratios y m08.pm_viento importados): PM FAO-56 con las
+    entradas de Open-Meteo y el viento multiplicado por el cociente medio mensual SIAR/Open-Meteo de las OTRAS
+    estaciones incluidas (2004-2019, LOSO). Devuelve la serie alineada con t0 y los cocientes por estacion y mes."""
+    import types
+    pan = panel()
+    m08.wind_ratios.cache_clear()
+    with m08.patched(m08, r35=types.SimpleNamespace(panel=lambda: pan)):
+        k = m08.wind_ratios()
+    m08.wind_ratios.cache_clear()
+    keys = t0[["station_code", "date"]].reset_index()
+    rows_ = keys.merge(pan, on=["station_code", "date"], how="left", validate="one_to_one").set_index("index")
+    rows_ = rows_.loc[t0.index]
+    out = pd.Series(np.nan, index=t0.index)
+    for st, g in rows_.groupby("station_code"):
+        kk = k[k.station_code.isin(set(included()) - {st})].groupby("month").k.mean()   # LOSO: las otras
+        pred, _ = m08.pm_viento(g, kk)
+        out.loc[g.index] = np.clip(pred, 0, None)
+    return out, k
+
+
+def weekly_abs(d, methods):
+    """Error absoluto de la suma semanal (lunes-domingo, 7 dias en la cohorte) por estacion-semana y metodo."""
+    d = d.assign(semana=pd.to_datetime(d.date).dt.to_period("W-SUN"))
+    g = d.groupby(["station_code", "semana"])
+    w = g.agg(n=("pm", "size"), pm=("pm", "sum"), **{m: (m, "sum") for m in methods}).reset_index()
+    w = w[w.n == 7]
+    for m in methods:
+        w[f"ae_{m}"] = (w[m] - w.pm).abs()
+    w["year"] = w.semana.dt.start_time.dt.year
+    return w
+
+
+def weekly_mae_delta_ci(d, a, b, seed=SEED_SENS):
+    """MAE de la suma semanal en % (MAE / media de la suma de PM): a, b, delta en puntos y IC95 por bloques
+    estacion-anio de semanas."""
+    w = weekly_abs(d, [a, b])
+    blk = w.station_code + "_" + w.year.astype(str)
+    codes, inv = np.unique(blk, return_inverse=True)
+    ea, eb, pm = (np.bincount(inv, w[c].to_numpy()) for c in (f"ae_{a}", f"ae_{b}", "pm"))
+    n = np.bincount(inv)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(codes), size=(N_BOOT_SENS, len(codes)))
+    mean_pm = pm[idx].sum(1) / n[idx].sum(1)
+    dd = 100 * (ea[idx].sum(1) - eb[idx].sum(1)) / n[idx].sum(1) / mean_pm
+    m_pm = pm.sum() / n.sum()
+    return {"mae_sem_pct_a": 100 * ea.sum() / n.sum() / m_pm, "mae_sem_pct_b": 100 * eb.sum() / n.sum() / m_pm,
+            "delta_pts": 100 * (ea.sum() - eb.sum()) / n.sum() / m_pm,
+            "ic95_pts": [float(np.percentile(dd, 2.5)), float(np.percentile(dd, 97.5))], "semanas": int(len(w))}
+
+
+def pm_viento_report(t0):
+    """POST HOC declarado el 2026-12-09 (peticion de Josep), antes de mirar ninguna metrica del 06; informativo, no
+    cambia la regla. PM_VIENTO frente a HGB_S0 en TEST 2020-2025 (cohorte r = 0): RMSE diario con IC de bloques
+    estacion-anio y jackknife por estacion (m08.jackknife), y MAE de la suma semanal en %."""
+    pred, k = pm_viento_r0(t0)
+    d = t0.assign(**{PM_VIENTO: pred})
+    d = d[np.isfinite(d[PM_VIENTO])]
+    ids = pd.factorize(d.station_code)[0]
+    jd, jse, jlo, jhi, _ = m08.jackknife(d[PM_VIENTO].to_numpy(), d.HGB_S0.to_numpy(), d.pm.to_numpy(), ids)
+    out = {"declaracion": "post hoc (2026-12-09), informativo, sin metricas vistas al declararlo; E4.7 del 08 sin "
+                          "cambios con el cociente de las otras estaciones incluidas (LOSO)",
+           "n": int(len(d)), "n_estaciones": int(d.station_code.nunique()),
+           "metricas": {m: lc.metrics(d[m].to_numpy(), d.pm.to_numpy()) for m in (PM_VIENTO, "HGB_S0", "OM_crudo")},
+           "rmse_HGB_S0_menos_PM_VIENTO_bloques": compare(d, "HGB_S0", PM_VIENTO, "2020-2025"),
+           "rmse_HGB_S0_menos_PM_VIENTO_jackknife": {"delta": -jd, "ee": jse, "ic95": [-jhi, -jlo]},
+           "semanal_HGB_S0_menos_PM_VIENTO": weekly_mae_delta_ci(d, "HGB_S0", PM_VIENTO),
+           "cociente_viento_mensual_media_estaciones": k.groupby("month").k.mean().round(4).to_dict()}
+    return out, d[["station_code", "date", PM_VIENTO]]
+
+
+def hier_boot(d, a, b, seed=SEED_SENS, n_boot=N_BOOT_SENS):
+    """Bootstrap jerarquico: estaciones con reemplazo y, dentro de cada una, anios con reemplazo. Delta de RMSE
+    diario (a - b). Devuelve delta, IC95 e IC90."""
+    se_a, se_b = (d[a] - d.pm) ** 2, (d[b] - d.pm) ** 2
+    g = pd.DataFrame({"s": d.station_code.to_numpy(), "y": pd.to_datetime(d.date).dt.year.to_numpy(),
+                      "a": se_a.to_numpy(), "b": se_b.to_numpy()}).groupby(["s", "y"]).agg(
+        a=("a", "sum"), b=("b", "sum"), n=("a", "size")).reset_index()
+    by_st = [grp[["a", "b", "n"]].to_numpy() for _, grp in g.groupby("s")]
+    rng = np.random.default_rng(seed)
+    deltas = np.empty(n_boot)
+    for i in range(n_boot):
+        tot = np.zeros(3)
+        for j in rng.integers(0, len(by_st), size=len(by_st)):
+            yy = by_st[j]
+            tot += yy[rng.integers(0, len(yy), size=len(yy))].sum(0)
+        deltas[i] = math.sqrt(tot[0] / tot[2]) - math.sqrt(tot[1] / tot[2])
+    d0 = math.sqrt(g.a.sum() / g.n.sum()) - math.sqrt(g.b.sum() / g.n.sum())
+    return {"delta": d0, "ic95": [float(np.percentile(deltas, 2.5)), float(np.percentile(deltas, 97.5))],
+            "ic90": [float(np.percentile(deltas, 5)), float(np.percentile(deltas, 95))]}
+
+
+def mixed_weekly(d, a, b):
+    """Modelo lineal mixto (como la inferencia de sensibilidad del 07, thresholds_v7_2.json): error semanal absoluto
+    por estacion-semana ~ metodo (efecto fijo) + intercepto aleatorio por estacion (statsmodels MixedLM, REML).
+    Devuelve el efecto de a frente a b en mm/semana con IC95 e IC90."""
+    try:
+        import statsmodels.formula.api as smf
+    except ImportError:
+        return {"omitido": "statsmodels no instalado"}
+    w = weekly_abs(d, [a, b])
+    long = pd.concat([pd.DataFrame({"st": w.station_code, "ae": w[f"ae_{a}"], "a": 1.0}),
+                      pd.DataFrame({"st": w.station_code, "ae": w[f"ae_{b}"], "a": 0.0})], ignore_index=True)
+    fit = smf.mixedlm("ae ~ a", long, groups=long["st"]).fit(reml=True)
+    c, se = float(fit.params["a"]), float(fit.bse["a"])
+    return {"efecto_mm_semana": c, "ee": se, "ic95": [c - 1.959964 * se, c + 1.959964 * se],
+            "ic90": [c - 1.644854 * se, c + 1.644854 * se], "p": float(fit.pvalues["a"]),
+            "convergio": bool(fit.converged), "semanas_estacion": int(len(w))}
+
+
+def sensitivity(r0, rad):
+    """POST HOC declarado el 2026-12-09: sensibilidad de la inferencia de H6.1-H6.5 (bootstrap jerarquico y modelo
+    mixto). La regla de interpretacion usa la inferencia principal (bloques estacion-anio); aqui solo se dice si el
+    veredicto cambiaria."""
+    T = "TEST"
+    t0, trad = r0[r0.period == T], rad[rad.period == T]
+    hi = t0[t0.altitude_m > HIGH_ALT]
+    pairs = {"H6_1_media_vs_HGB_S0": (t0, "media", "HGB_S0", "mejor"),
+             "H6_1_media_vs_IDW": (t0, "media", "IDW", "mejor"),
+             **{f"H6_2_HGB_S0_vs_IDW_r{r}": (trad[trad.r == r], "HGB_S0", "IDW", "mejor") for r in (50, 75, 100)},
+             **{f"H6_3_media_wd_vs_media_r{r}": (trad[trad.r == r], "media_wd", "media", "mejor") for r in (50, 75, 100)},
+             "H6_4_TERRENO_vs_S0": (t0, "HGB_TERRENO", "HGB_S0", "mejor"),
+             "H6_4_TERRENO_vs_S0_mas_400m": (hi, "HGB_TERRENO", "HGB_S0", "mejor"),
+             "H6_5_S0_AG_vs_S0": (t0, "HGB_S0_AG", "HGB_S0", "tost")}
+    out = {}
+    for name, (d, a, b, kind) in pairs.items():
+        if len(d) == 0 or a not in d or b not in d:
+            out[name] = None
+            continue
+        main = compare(d, a, b, "2020-2025")
+        hb = hier_boot(d, a, b)
+        mm = mixed_weekly(d, a, b)
+        if kind == "mejor":
+            v_main, v_h = bool(main["mejor"]), hb["ic95"][1] < 0
+            v_m = (mm["ic95"][1] < 0) if "ic95" in mm else None
+        else:
+            v_main = bool(main["tost_equivalente"] or main["mejor"])
+            v_h = (-PRACT < hb["ic90"][0] and hb["ic90"][1] < PRACT) or hb["ic95"][1] < 0
+            v_m = None  # el modelo mixto esta en mm/semana: no aplica el margen diario de +-0,05
+        out[name] = {"principal_bloques": main, "jerarquico": hb, "mixto_semanal": mm,
+                     "veredicto": {"principal": v_main, "jerarquico": v_h, "mixto": v_m,
+                                   "cambia_con_jerarquico": v_h != v_main,
+                                   "cambia_con_mixto": (v_m is not None and v_m != v_main)}}
+    return {"declaracion": "post hoc (2026-12-09), sensibilidad; la regla usa la inferencia principal", **out}
+
+
 def hashlib_sha256(path):
     import hashlib
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -830,6 +983,13 @@ def cmd_report():
         sb_tab.to_csv(RES / "post_hoc_servicio_baleares.csv", index=False, float_format="%.6f")
     out["post_hoc_servicio_baleares"] = sb
     out["post_hoc_HGB_S0_sin_altitud"] = sin_altitud(t0)
+    try:
+        pv, pv_rows = pm_viento_report(t0)
+        pv_rows.to_csv(RES / "pm_viento_r0.csv.gz", index=False, float_format="%.5f")
+    except Exception as e:  # noqa: BLE001
+        pv = {"omitido": f"{type(e).__name__}: {e}"}
+    out["post_hoc_PM_VIENTO"] = pv
+    out["post_hoc_sensibilidad_H6"] = sensitivity(r0, rad)
     (RES / "interpretation.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float) + "\n",
                                              encoding="utf-8")
     preds.to_csv(RES / "predictions.csv.gz", index=False, float_format="%.5f")
