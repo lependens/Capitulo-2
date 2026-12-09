@@ -1,0 +1,96 @@
+{
+ "fuente": "WMO OSCAR/Surface (fichas WMDR); datos de AEMET",
+ "fichas": [
+  {
+   "indicativo": "B013X",
+   "wigos": "0-20000-0-08304",
+   "http_busqueda": 200,
+   "sha256_ficha": null,
+   "descargado_utc": "2026-12-09T19:45:38"
+  },
+  {
+   "indicativo": "B051A",
+   "wigos": "0-20000-0-08316",
+   "http_busqueda": 200,
+   "sha256_ficha": null,
+   "descargado_utc": "2026-12-09T19:45:39"
+  },
+  {
+   "indicativo": "B228",
+   "wigos": "0-20000-0-08301",
+   "http_busqueda": 200,
+   "sha256_ficha": "1fed2b33672bfd27235ab7a4dd36b70f98ce7af0a606022a331a31d190426c25",
+   "descargado_utc": "2026-12-09T19:45:43"
+  },
+  {
+   "indicativo": "B248",
+   "wigos": "0-20000-0-08303",
+   "http_busqueda": 200,
+   "sha256_ficha": null,
+   "descargado_utc": "2026-12-09T19:45:44"
+  },
+  {
+   "indicativo": "B275E",
+   "wigos": "0-20000-0-08302",
+   "http_busqueda": 200,
+   "sha256_ficha": "3c598902c65c7a1f58aa3dc2fecc1c6503e2e162976dcdb33938a27ae4c8a2b9",
+   "descargado_utc": "2026-12-09T19:45:49"
+  },
+  {
+   "indicativo": "B278",
+   "wigos": "0-20000-0-08306",
+   "http_busqueda": 200,
+   "sha256_ficha": "c4566c90fa3bade9dfbcfc03117e3db427e74d9ad790ad601aa92514fc0e6b6a",
+   "descargado_utc": "2026-12-09T19:45:54"
+  },
+  {
+   "indicativo": "B301",
+   "wigos": "0-20000-0-08308",
+   "http_busqueda": 200,
+   "sha256_ficha": "01d1c3af1b421b22e332fe7fe565c753a0116c6b3a55b8042fb25ed5b33b224f",
+   "descargado_utc": "2026-12-09T19:45:59"
+  },
+  {
+   "indicativo": "B346X",
+   "wigos": "0-20000-0-08310",
+   "http_busqueda": 200,
+   "sha256_ficha": null,
+   "descargado_utc": "2026-12-09T19:45:59"
+  },
+  {
+   "indicativo": "B434X",
+   "wigos": "0-20000-0-08309",
+   "http_busqueda": 200,
+   "sha256_ficha": null,
+   "descargado_utc": "2026-12-09T19:45:59"
+  },
+  {
+   "indicativo": "B569X",
+   "wigos": "0-20000-0-08311",
+   "http_busqueda": 200,
+   "sha256_ficha": null,
+   "descargado_utc": "2026-12-09T19:46:00"
+  },
+  {
+   "indicativo": "B691Y",
+   "wigos": "0-20000-0-08312",
+   "http_busqueda": 200,
+   "sha256_ficha": null,
+   "descargado_utc": "2026-12-09T19:46:00"
+  },
+  {
+   "indicativo": "B893",
+   "wigos": "0-20000-0-08314",
+   "http_busqueda": 200,
+   "sha256_ficha": "d6d9f8fbdd643ea06cdb2d767f3f4904559e199bea4eecc01a52530e6fa5bf7f",
+   "descargado_utc": "2026-12-09T19:46:05"
+  },
+  {
+   "indicativo": "B954",
+   "wigos": "0-20000-0-08373",
+   "http_busqueda": 200,
+   "sha256_ficha": "1c80a739d984605550cd9be67864999851510a00288fe677c57ee46b89806b32",
+   "descargado_utc": "2026-12-09T19:46:10"
+  }
+ ]
+}
