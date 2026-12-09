@@ -3,7 +3,8 @@ name: estudio06-kaggle
 # Estudio 06: lanza en Kaggle (cuenta de Josep; token de la API en el secreto KAGGLE_API_TOKEN) la prueba en seco
 # o la sesion completa, espera a que termine y sube la salida a la release datos-06:
 #   prueba   -> prueba_seco_06.json (solo tiempos; tambien se commitea en results/)
-#   completa -> celdas_06.zip
+#   completa -> celdas_06.zip (todo menos HGB_S0_2000)
+#   solo2000 -> celdas_06_2000.zip (HGB_S0_2000, cuando Open-Meteo 2000-2003 este completo)
 #   descargar-> solo recoge la salida del ultimo kernel (si la espera se corto)
 # Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio06-kaggle -F 'client_payload[modo]=prueba'
 
@@ -77,7 +78,7 @@ jobs:
       - name: Esperar a que termine
         if: env.MODO != 'descargar'
         run: |
-          for i in $(seq 1 320); do
+          for i in $(seq 1 320); do  # hasta ~5,3 h
             S=$(kaggle kernels status "$SLUG" 2>&1 || true); echo "$(date -u +%H:%M) $S"
             case "$S" in *COMPLETE*|*complete*) exit 0;; *ERROR*|*error*|*CANCEL*) exit 1;; esac
             sleep 60
@@ -89,7 +90,7 @@ jobs:
           mkdir -p _out && kaggle kernels output "$SLUG" -p _out || true
           ls -la _out
           [ -f _out/runner.log ] && tail -n 40 _out/runner.log || true
-          for f in _out/prueba_seco_06.json _out/celdas_06.zip; do
+          for f in _out/prueba_seco_06.json _out/celdas_06*.zip; do
             [ -f "$f" ] && gh release upload datos-06 "$f" --clobber
           done
           if [ -f _out/prueba_seco_06.json ]; then
