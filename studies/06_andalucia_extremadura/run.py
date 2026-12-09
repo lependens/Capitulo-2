@@ -412,8 +412,13 @@ def fit_cell(fold, model, deadline=None):
     if deadline is not None and time.time() > deadline:
         return "OMITIDA (limite de horas)", 0.0
     t0 = time.time()
-    if model == "HGB_S0_2000" and not (panel().period == "EXT").any():
-        return "OMITIDA (sin datos 2000-2003)", 0.0
+    if model == "HGB_S0_2000":
+        ext = panel()[(panel().period == "EXT") & panel().target_ok]
+        if len(ext) == 0:
+            return "OMITIDA (sin datos 2000-2003)", 0.0
+        cov = float(np.isfinite(ext.et0_om_mm).mean())
+        if cov < 0.9:  # Open-Meteo 2000-2003 aun incompleto: no se ajusta con un tramo a medias
+            return f"OMITIDA (Open-Meteo 2000-2003 al {100 * cov:.0f} %)", 0.0
     if model == "HGB_S0_E5" and not np.isfinite(panel()["e5_et0_mm"]).any():
         return "OMITIDA (sin tabla de ERA5)", 0.0
     tr, X = train_rows(model, fold["train"])

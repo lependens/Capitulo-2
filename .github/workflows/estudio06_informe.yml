@@ -47,12 +47,27 @@ jobs:
             curl -sSfL -o "$D/data/$f.gz" "$REL/$f.gz"
           done
           curl -sSfL -o _celdas.zip "$REL/celdas_06.zip"
+          curl -sSfL -o _celdas_2000.zip "$REL/celdas_06_2000.zip" || echo "sin celdas_06_2000.zip"
           mkdir -p "$D/results/cells" && python - <<'PY'
           import zipfile, os
-          z = zipfile.ZipFile("_celdas.zip")
-          for n in z.namelist():
-              dst = "studies/06_andalucia_extremadura/results/" + ("seleccion.json" if n == "seleccion.json" else "cells/" + n)
-              open(dst, "wb").write(z.read(n))
+          R = "studies/06_andalucia_extremadura/results/"
+          sel = None
+          for zf in ("_celdas.zip", "_celdas_2000.zip"):
+              if not os.path.exists(zf):
+                  continue
+              z = zipfile.ZipFile(zf)
+              for n in z.namelist():
+                  b = z.read(n)
+                  if n == "seleccion.json":
+                      s = __import__("json").loads(b)
+                      if sel is None:
+                          sel = s
+                          open(R + n, "wb").write(b)
+                      else:  # la segunda sesion debe haber elegido lo mismo
+                          assert s["hgb_params"] == sel["hgb_params"] and s["media_wd"]["d0_km"] == sel["media_wd"]["d0_km"] \
+                              and s["media_wd"]["dmax_km"] == sel["media_wd"]["dmax_km"], "seleccion distinta entre sesiones"
+                  else:
+                      open(R + "cells/" + n, "wb").write(b)
           PY
           python $D/run.py report
           gh release upload datos-06 $D/results/predictions.csv.gz $D/results/pm_viento_r0.csv.gz --clobber
