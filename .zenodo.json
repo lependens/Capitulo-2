@@ -2,7 +2,20 @@
   "title": "Capitulo-2: ET0 de referencia sin estación a partir de datos meteorológicos de rejilla corregidos con aprendizaje automático (red SiAR)",
   "upload_type": "software",
   "description": "Código, criterios congelados, resultados e informe técnico del proyecto. Datos de terceros con sus licencias (ver LICENCIAS.md): SiAR (MAPA), Open-Meteo (CC BY 4.0), Copernicus/ECMWF (CC BY 4.0), AEMET.",
-  "creators": [{"name": "Completar: apellidos, nombre", "orcid": ""}],
+  "creators": [
+    {
+      "name": "Iglesias Franco, Josep Maria",
+      "orcid": "0009-0001-9265-7629"
+    }
+  ],
   "license": "Apache-2.0",
-  "keywords": ["evapotranspiration", "FAO-56", "SiAR", "Open-Meteo", "ERA5", "irrigation", "machine learning"]
+  "keywords": [
+    "evapotranspiration",
+    "FAO-56",
+    "SiAR",
+    "Open-Meteo",
+    "ERA5",
+    "irrigation",
+    "machine learning"
+  ]
 }
