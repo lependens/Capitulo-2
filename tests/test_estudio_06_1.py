@@ -1,0 +1,78 @@
+"""Estudio 06.1: detectores de la fase 1 con datos sinteticos."""
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HAVE = all(importlib.util.find_spec(m) for m in ("numpy", "pandas", "sklearn"))
+
+
+def _load(name, rel):
+    sys.modules.pop(name, None)
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def synthetic_dev(n_st=20, seed=1):
+    import numpy as np
+    import pandas as pd
+    rng = np.random.default_rng(seed)
+    dates = pd.date_range("2004-01-01", "2019-12-31")
+    rows = []
+    for i in range(n_st):
+        code = "J01" if i == 0 else ("BAD1" if i == 1 else f"S{i:02d}")
+        base = 3.5 + 2.5 * np.sin(2 * np.pi * (dates.dayofyear.to_numpy() - 100) / 365.25)
+        idw = base + 0.2 * rng.normal(size=len(dates))
+        pm = base + 0.3 * rng.normal(size=len(dates)) + 0.02 * rng.normal()
+        om = pm + 0.4 + 0.05 * rng.normal() + 0.3 * rng.normal(size=len(dates))
+        et = pm + 0.01 * rng.normal(size=len(dates)) * (1 + rng.random())
+        if code == "BAD1":      # sesgo frente a la red y a la rejilla y valores extremos: Q1, Q2 y Q4
+            pm = pm + 1.5
+            pm[:30] = 14.0
+            et = pm
+        if code == "J01":       # solo deriva: la regla no la marca, sale en todo caso
+            pm = pm * (1 + 0.04 * (dates.year.to_numpy() - 2011.5))
+            et = pm
+        rows.append(pd.DataFrame({"station_code": code, "date": dates.strftime("%Y-%m-%d"),
+                                  "year": dates.year, "pm": pm, "idw": idw, "om": om, "etpmon": et}))
+    return pd.concat(rows, ignore_index=True)
+
+
+@unittest.skipUnless(HAVE, "requiere numpy, pandas y scikit-learn")
+class Limpieza061Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.L = _load("estudio06_1_limpieza", "studies/06_1_limpieza_hgb/limpieza.py")
+
+    def test_robust_z(self):
+        import numpy as np
+        z = self.L.robust_z([1, 2, 3, 4, 100])
+        self.assertAlmostEqual(z.iloc[2], 0.0)
+        self.assertGreater(z.iloc[4], 4)
+        self.assertTrue(np.isnan(self.L.robust_z([1, 1, 1]).iloc[0]))
+
+    def test_detectores_y_regla(self):
+        t = self.L.detectors(synthetic_dev()).set_index("station_code")
+        self.assertTrue(t.loc["BAD1", ["Q1", "Q2", "Q4"]].all())
+        self.assertTrue(t.loc["BAD1", "marcada_por_regla"] and t.loc["BAD1", "excluida"])
+        self.assertTrue(t.loc["J01", "Q5"])
+        self.assertFalse(t.loc["J01", "marcada_por_regla"])
+        self.assertTrue(t.loc["J01", "excluida"])
+        self.assertIn("J01 en todo caso", t.loc["J01", "motivo"])
+        self.assertFalse(t.drop(["BAD1", "J01"]).excluida.any())
+
+    def test_q5_pocos_anios(self):
+        import numpy as np
+        d = synthetic_dev(n_st=3)
+        d = d[d.year >= 2012]
+        slope, ny = self.L.q5_slope(d[d.station_code == "S02"])
+        self.assertTrue(np.isnan(slope))
+        self.assertEqual(ny, 8)
+
+
+if __name__ == "__main__":
+    unittest.main()
