@@ -1,0 +1,75 @@
+{
+  "_comment": "Criterios del estudio 06.1 (limpieza de la referencia y HGB renovado en Andalucia y Extremadura). Nombre de fichero distinto de thresholds_v6_1.json, que es la adenda 1 del 06. Se congelan al fusionar el PR que los crea (2026-12-10). El TEST 2020-2025 y 2026 de estas regiones YA SE HAN MIRADO en el 06: aqui todo se elige con DESARROLLO (2004-2019) y validacion agrupada por estacion, y el TEST es una segunda lectura, declarada. La prueba ciega del modelo elegido es el 07 (adenda 7.3), en regiones sin ninguna PM calculada.",
+  "version": "06.1",
+  "status": "CONGELADO",
+  "motivo": "Revision del director del 06 (studies/06_andalucia_extremadura/README.md): HGB-S0 falla en AL12, GR10 y J04 (740-800 m); hipotesis: J01 (Huesa, 779 m) contamina el entrenamiento a traves de la altitud. Sin altitud, HGB-S0 pasa de 0,627 a 0,569 mm/dia; con 2017-2019 su sesgo baja de +0,12 a +0,03; el coeficiente mensual (OM_AHC) gana a HGB-S0 en el conjunto.",
+  "universo": "las 127 estaciones incluidas del 06 (studies/06_andalucia_extremadura/data/estaciones_incluidas.csv), con la misma PM_FAO56_V1, el mismo QA de la adenda 1 y la misma cohorte que el 06",
+  "fase_1_limpieza": {
+    "datos": "solo DESARROLLO 2004-2019 de las 127",
+    "detectores": {
+      "Q1_vecinas": "media por estacion de (PM - IDW_PM del dia, sin la propia estacion); z robusto entre estaciones (mediana y MAD x 1,4826); marca si |z| > 4",
+      "Q2_rejilla": "media por estacion de (PM - ET0 de Open-Meteo); z robusto; marca si |z| > 4",
+      "Q3_siar": "mediana por estacion de |PM - EtPMon| de SIAR; z robusto; marca si z > 4",
+      "Q4_extremos": "fraccion de dias con PM > 12 mm/dia; marca si > 0,2 %",
+      "Q5_deriva": "pendiente de la razon anual media PM / IDW_PM, con al menos 10 anios; marca si |pendiente| > 2 %/anio. Solo informativo: no excluye"
+    },
+    "regla_exclusion": "Se excluye del entrenamiento, del pool de la IDW, de la estacion vecina y del AHC toda estacion marcada por al menos dos de Q1-Q4. J01 se excluye en todo caso (la senalo la revision del 06; se declara) y se informa si la regla la habria marcado. Si salen mas de 15 estaciones excluidas, el chat para y consulta antes de seguir.",
+    "publicacion": "lista de excluidas y tabla de detectores (data/limpieza.csv) con SHA256 en un PR ANTES de ajustar ningun modelo de la fase 2. Esa lista la usa tambien el 06.2"
+  },
+  "fase_2_modelos": {
+    "hiperparametros": "los del 06 (learning_rate 0,03, max_leaf_nodes 15), fijos para todo",
+    "ventana": "para et0_om_mm, tmax_c, tmin_c, shortwave_sum_mj_m2, wind10_mean_ms y rh_mean_pct de Open-Meteo: media de D-2..D y de D-6..D en la serie de la estacion (solo dias pasados y el propio, para que sirva el lunes); huecos como NaN",
+    "terreno_relativo": "alt_rel_m, pendiente_deg, orient_sin, orient_cos, tpi_1km, tpi_5km, tpi_20km, log1p_costa_km de studies/06_andalucia_extremadura/data/terreno.csv; SIN altitude_m",
+    "candidatos": {
+      "B0_S0_LIMPIO": "S0 del 03.2 (con altitude_m), entrenamiento limpio 2004-2019",
+      "B1_SIN_ALT": "S0 sin altitude_m, limpio 2004-2019",
+      "B2_TERRENO_REL": "B1 + terreno relativo, limpio 2004-2019",
+      "B3_VENTANA": "B1 + ventana, limpio 2004-2019",
+      "B4_TERRENO_VENTANA": "B1 + terreno relativo + ventana, limpio 2004-2019",
+      "B5_TV_2017": "B4 entrenado solo con 2017-2019",
+      "B6_SIN_ALT_2017": "B1 entrenado solo con 2017-2019"
+    },
+    "seleccion": "Validacion agrupada por estacion en DESARROLLO: 5 grupos espaciales (KMeans(5, n_init 10, semilla 20261201) sobre las coordenadas de las estaciones no excluidas). Cada candidato se entrena con 4 grupos (en su periodo de entrenamiento) y predice el quinto en 2017-2019, ventana comun a todos. Puntuacion: media por estacion del MAE de la suma semanal en %. Gana la menor; si un candidato con menos columnas queda a menos de 0,2 puntos, gana el de menos columnas. El ganador es M*. No se mira ningun dato de 2020 en adelante para elegir",
+    "loso": "LOSO r = 0 en TEST 2020-2025 (y 2026 informativo) para M*, B0, B1 y B2; los demas candidatos, opcionales si cabe en la sesion. IDW, vecina y AHC con el pool limpio. La estacion evaluada nunca esta en su entrenamiento ni en su red"
+  },
+  "ambitos": {
+    "principal": "estaciones no excluidas por la fase 1",
+    "secundario": "las 127 (se informa siempre)"
+  },
+  "metodos_comparados": {
+    "M_estrella": "el ganador de la seleccion",
+    "media_estrella": "0,5 x M* + 0,5 x IDW",
+    "OM_AHC": "coeficiente mensual medio de las estaciones de entrenamiento (pool limpio)",
+    "IDW": "potencia 2, pool limpio",
+    "media_06": "0,5 x HGB_S0 del 06 + 0,5 x IDW del 06 (predicciones de la release, sin reajustar)",
+    "HGB_S0_06": "predicciones del 06 sin reajustar",
+    "PM_VIENTO": "comparador fisico del 06, pool limpio"
+  },
+  "estadistica": {
+    "metrica_principal": "MAE de la suma semanal (mm/semana, semanas completas lunes-domingo de la cohorte), con su % sobre la ET0 semanal media",
+    "secundarias": "RMSE diario, sesgo, sesgo por estacion, recuento de estaciones con el metodo peor que Open-Meteo crudo",
+    "ic_principal": "bootstrap de bloques estacion-anio, 2000 replicas, semilla 20261126 (weekly_mae_delta_ci del 06)",
+    "solidez": "bootstrap jerarquico de estaciones y anios (hier_boot del 06), 2000 replicas, semilla 20261126. Un resultado es SOLIDO si el IC95 principal y el jerarquico estan del mismo lado de 0. El modelo mixto no se usa",
+    "margen_equivalencia": "5 % de la ET0 semanal media del ambito (como el 07), TOST con IC90"
+  },
+  "hipotesis": {
+    "H61_1_sin_red": "M* - OM_AHC < 0 con IC95 < 0: sin red del dia, el modelo gana al coeficiente mensual",
+    "H61_2_frente_a_red": "M* frente a IDW: equivalente (TOST, margen 5 %) o mejor",
+    "H61_3_media": "media* - media_06 < 0 con IC95 < 0"
+  },
+  "regla_interpretacion": "(1) H61_1 solida: M* es el metodo sin red candidato del servicio peninsular, pendiente del 07; solo con el IC principal: indicio, decide el 07; no: el metodo sin red sigue siendo OM x AHC (o el mapa del 06.2). (2) H61_2 se cumple: M* sirve como alternativa a la red donde no hay estacion; si no, cerca de la red mandan la IDW o la media. (3) H61_3 solida: la media del servicio pasa a usar M*; si no, se mantiene la del 06. (4) En todo caso, M* y media* entran en el 07 como brazos informativos (adenda 7.3) y se aplican sin reentrenar a las 9 de Baleares (informativo, la PM de Baleares es conocida). Recordatorio: el TEST de estas regiones ya se miro; ninguna conclusion del 06.1 es confirmatoria por si sola.",
+  "informativos": [
+    "Todos los candidatos frente a HGB_S0_06 y entre si (B1 frente a B2: terreno sin altitud; B1 frente a B3: ventana; B4 frente a B5: periodo)",
+    "Por banda de altitud (0-200, 200-400, 400-800, > 800 m) y por region",
+    "AL12, GR10, J04 y J01 por separado",
+    "Curva de radio para M*: r = 50 y 100 km en el subconjunto de 40 del 06, frente a IDW y OM_AHC",
+    "B7_MULTIFUENTE: B4 + variables diarias de AgERA5 (L34). No es candidato: AgERA5 llega con ~8 dias de retraso",
+    "Confirmacion 2026 (enero-octubre), ya mirada en el 06"
+  ],
+  "coste": "fase 1 local; seleccion 35 ajustes; LOSO de 4 modelos x 127 + 80 de radio, unos 600 ajustes (Kaggle CPU, 2-4 h); el resto, opcional",
+  "caveats": [
+    "El TEST 2020-2025 y 2026 de Andalucia y Extremadura ya se miro en el 06: segunda lectura.",
+    "La regla de limpieza se fija despues de ver que J01 era rara: por eso J01 sale en todo caso y se declara.",
+    "Referencia calculada y estaciones en parcelas de regadio."
+  ]
+}
