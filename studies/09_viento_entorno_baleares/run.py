@@ -119,7 +119,7 @@ def load_siar():
     parts = [pd.read_csv(ROOT / f"data/reference/siar_inputs_{p}.csv", usecols=["station_code", "date", "VelViento"])
              for p in ("2004_2019", "2020_2025")]
     d = pd.concat(parts, ignore_index=True).rename(columns={"VelViento": "u2_siar"})
-    d = d[d.date.between(*PERIOD) & np.isfinite(d.u2_siar)]
+    d = d[d.date.between(*PERIOD) & np.isfinite(d.u2_siar) & d.station_code.isin(STATIONS)]
     return d.drop_duplicates(["station_code", "date"])
 
 
@@ -379,12 +379,68 @@ def a4():
     return pd.DataFrame(rows)
 
 
+def reparto(t1, h1, h2):
+    """Regla 3: cuanto del cociente Open-Meteo/SiAR se debe a cada parte, en escala logaritmica:
+    ln(OM/SiAR) = ln(OM/AEMET) - ln(SiAR/AEMET). Con las medianas de pares (principal) y por par."""
+    def part(r_om, r_si):
+        tot = math.log(r_om) - math.log(r_si)
+        return {"om_sobre_siar": r_om / r_si, "parte_open_meteo_pct": 100 * math.log(r_om) / tot,
+                "parte_siar_pct": -100 * math.log(r_si) / tot}
+    rows = [{"par": "mediana de pares (principal)", **part(h2["mediana_de_pares"], h1["mediana_de_pares"])}]
+    an = t1[(t1.estacion_anio == "anual") & t1.tipo.str.startswith("principal")]
+    for par, g in an.groupby("par"):
+        m = g.set_index("cociente")["mediana"]
+        rows.append({"par": par, **part(m["r_om"], m["r_siar"])})
+    return pd.DataFrame(rows)
+
+
 # ===================================================================================== regla
 def decide(h1, h2):
     h91 = bool(h1["mediana_de_pares"] < H91_MAX and h1["ic95_hi"] < 1)
     h92 = bool(h2["mediana_de_pares"] > H92_MIN and h2["ic95_lo"] > 1)
     rule = {(True, False): 1, (False, True): 2, (True, True): 3, (False, False): 4}[(h91, h92)]
     return h91, h92, rule
+
+
+def figure(t1, pool):
+    """Cociente por par (mediana diaria e IC95) y mediana de pares, SiAR/AEMET y Open-Meteo/AEMET."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import matplotlib.ticker  # noqa: F401
+    an = t1[(t1.estacion_anio == "anual") & t1.tipo.str.startswith("principal")].copy()
+    pars = sorted(an.par.unique(), key=lambda p: an[(an.par == p) & (an.cociente == "r_siar")].mediana.iloc[0])
+    fig, ax = plt.subplots(figsize=(6.4, 4.4), dpi=150)
+    col = {"r_siar": ("#257de0", "SiAR / AEMET"), "r_om": ("#f47230", "Open-Meteo / AEMET")}
+    for k, (c, lab) in col.items():
+        g = an[an.cociente == k].set_index("par").loc[pars]
+        y = np.arange(len(pars)) + (0.15 if k == "r_siar" else -0.15)
+        ax.hlines(y, g.ic95_lo, g.ic95_hi, color=c, lw=2)
+        ax.plot(g.mediana, y, "o", color=c, ms=6, mec="white", mew=1, label=lab)
+        pv = pool[(pool.cociente == k) & (pool.estacion_anio == "anual")].iloc[0]
+        ax.axvline(pv.mediana_de_pares, color=c, lw=1, ls=":")
+    ax.axvline(1, color="#444", lw=1)
+    for v in (H91_MAX, H92_MIN):
+        ax.axvline(v, color="#999", lw=0.8, ls="--")
+    ax.set_xscale("log")
+    ax.set_xticks([0.25, 0.5, 0.85, 1, 1.15, 2])
+    ax.set_xticklabels(["0,25", "0,5", "0,85", "1", "1,15", "2"])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlim(0.22, 2.3)
+    ax.set_yticks(np.arange(len(pars)))
+    ax.set_yticklabels([f"{p} ({an[an.par == p].km.iloc[0]:.1f} km)".replace(".", ",") for p in pars], fontsize=8)
+    ax.set_xlabel("Cociente de viento a 2 m (mediana diaria, IC 95 %; escala log)")
+    ax.set_title("Viento a 2 m frente a AEMET, 9 pares a ≤ 15 km, 2004–2025", fontsize=10)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.grid(axis="x", color="#e5e5e5", lw=0.6)
+    ax.legend(loc="upper left", fontsize=8, frameon=False)
+    fig.text(0.01, 0.01, "Líneas de puntos: mediana de pares. AEMET a 10 m × 0,748 (FAO-56 ec. 47); altura no verificada.",
+             fontsize=6.5, color="#666")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    (HERE / "figures").mkdir(exist_ok=True)
+    fig.savefig(HERE / "figures/a1_cocientes.png")
+    plt.close(fig)
 
 
 # ===================================================================================== main
@@ -413,6 +469,9 @@ def report():
     h1 = pool[(pool.cociente == "r_siar") & (pool.estacion_anio == "anual")].iloc[0].to_dict()
     h2 = pool[(pool.cociente == "r_om") & (pool.estacion_anio == "anual")].iloc[0].to_dict()
     h91, h92, rule = decide(h1, h2)
+    figure(t1, pool)
+    rep = reparto(t1, h1, h2)
+    rep.to_csv(RES / "reparto_regla3.csv", index=False)
     t2 = a2(siar, a, d, pairs)
     t2.to_csv(RES / "a2_tendencias.csv", index=False)
     t3, c3 = a3(t1)
@@ -424,7 +483,8 @@ def report():
         t4.to_csv(RES / "a4_cobertura.csv", index=False)
     drift = t2[(t2.serie == "cociente SiAR/AEMET") & (t2.deriva_mayor_2pct == True)].id.tolist()  # noqa: E712
     dec = {"thresholds": "config/thresholds_v9.json", "H9_1": h91, "H9_2": h92, "regla": rule,
-           "H9_1_valor": h1, "H9_2_valor": h2, "deriva_mayor_2pct": drift,
+           "H9_1_valor": h1, "H9_2_valor": h2,
+           "reparto_regla3": rep.iloc[0].to_dict() if rule == 3 else None, "deriva_mayor_2pct": drift,
            "n_dias_pares": int(d.r_siar.notna().sum()),
            "entradas_sha256": {str(p.relative_to(ROOT)): sha256(p) for p in sorted(
                [ROOT / "data/processed/openmeteo_archive.csv", ROOT / "data/reference/siar_inputs_2004_2019.csv",

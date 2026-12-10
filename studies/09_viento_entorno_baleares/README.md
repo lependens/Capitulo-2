@@ -1,6 +1,6 @@
 # Estudio 09: viento SiAR frente a AEMET y entorno regado (Baleares)
 
-Estado: **FASE 0 HECHA (2026-12-09)**; descargas de AEMET hechas, SIGPAC en curso; nada comparado. Criterios en [`config/thresholds_v9.json`](../../config/thresholds_v9.json), congelados antes de comparar el viento de AEMET y de calcular el SIGPAC. Responde a E10 y E14 de la revisión externa 2. Prompt en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EJECUTADO (2026-12-10)**. Fase 0 el 2026-12-09 (antes de comparar); informe abajo. **Regla aplicada: 3 (las dos cosas).** Criterios en [`config/thresholds_v9.json`](../../config/thresholds_v9.json), congelados antes de comparar el viento de AEMET y de calcular el SIGPAC. Responde a E10 y E14 de la revisión externa 2. Prompt en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 **Pregunta.** Open-Meteo da el doble de viento que SiAR, y corregir solo el viento casi iguala al modelo (08). ¿Es un error de Open-Meteo o es que las estaciones SiAR, en parcelas de regadío, miden menos viento que una estación estándar? AEMET hace de árbitro independiente.
 
@@ -95,7 +95,7 @@ Regla del JSON: para cada SiAR, la AEMET más cercana con viento y **≥ 5 años
 ### SIGPAC
 
 - **Fuente usada:** capa «Recintes SIGPAC màxima actualitat Illes Balears» del FOGAIBA en la IDE de les Illes Balears (IDEIB), servicio `GOIB_SIGPAC_IB`, capa 1 (`https://ideib.caib.es/geoserveis/rest/services/public/GOIB_SIGPAC_IB/MapServer/1`). Campos: `COEF_REGAD` (coeficiente de regadío, %), `USO_SIGPAC`, municipio, polígono, parcela, recinto; geometría en ETRS89 UTM 31N.
-- **Fecha:** la de la descarga (se anota en `data/raw_09/sigpac/manifest.json`); es la campaña vigente (el servicio histórico del IDEIB tiene las de febrero de 2022 a 2025).
+- **Fecha:** la de la descarga (se anota en `data/raw_09/sigpac/manifest.json`); es la campaña vigente (el servicio histórico del IDEIB tiene las de febrero de 2022 a 2025). *Añadido al descargar (2026-12-10):* el campo `Catxe` de la capa dice «Agost2026», es decir, cartografía de agosto de 2026.
 - **Licencia:** CC BY-SA (Reconeixement-Compartir Igual), propiedad intelectual de la Administració de la Comunitat Autònoma de les Illes Balears, según la ficha del servicio (`iteminfo`). **Compartir igual:** los agregados derivados que se publiquen aquí (`results/sigpac_*`) van con CC BY-SA y atribución al FOGAIBA; se anota en `LICENCIAS.md` al cerrar.
 - **No se usa el SIGPAC nacional del FEGA** (CC BY 4.0): su servicio ATOM no respondió desde Actions (tiempo agotado, 2 intentos) y su OGC API (`sigpac-hubcloud.es/ogcapi`, colección `recintos`) no tiene ni el coeficiente de regadío ni el uso (sondeo en `data/raw_09/sigpac_probe/`).
 - **Volumen:** todos los recintos de Baleares en páginas GeoJSON de 2.000; las páginas van fuera de git (release `datos-09`) y en git queda el manifiesto con el SHA256 de cada página y del paquete.
@@ -116,5 +116,93 @@ El JSON no los concreta; se fijan aquí y no se cambian después.
 - **Altura de los anemómetros:** no hay ficha de AEMET con ese dato; solo OSCAR para 4 estaciones. Queda como salvedad (ya estaba en el JSON).
 - **SIGPAC del FOGAIBA (CC BY-SA) en vez del FEGA (CC BY 4.0)**, por acceso. Mismo contenido (el FOGAIBA mantiene el SIGPAC de Baleares), licencia más restrictiva para los derivados.
 - **B341X y B346X no se unen** (ver pares).
+
+
+## Resultados (2026-12-10)
+
+`python studies/09_viento_entorno_baleares/run.py report` (cifras en `results/`, figura en `figures/a1_cocientes.png`). SIGPAC: `sigpac.py` en el workflow `estudio09` (modo `sigpac`); 737.524 recintos (498.162 ha, toda la superficie de Baleares), 34.107 con coeficiente de regadío > 0 (20.086 ha de recinto; 19.796 ha ponderadas por el coeficiente; el 77 % en tierra arable). Páginas crudas en la release `datos-09` (`sigpac_ib_paginas.tar.gz`, SHA256 en `data/raw_09/sigpac/paginas_tar.sha256`).
+
+### Regla aplicada
+
+| Hipótesis | Criterio (JSON) | Resultado | ¿Se cumple? |
+|---|---|---|---|
+| H9.1 SiAR abrigada | mediana de pares SiAR/AEMET < 0,85 e IC 95 % < 1 | **0,613** [0,567; 0,656]; *jackknife* por par [0,393; 0,833]; 8 de 9 pares < 1 | **Sí** (también con el *jackknife*) |
+| H9.2 Open-Meteo excesivo | mediana de pares Open-Meteo/AEMET > 1,15 e IC 95 % > 1 | **1,310** [1,271; 1,355]; *jackknife* por par [0,867; 1,753]; 7 de 9 pares > 1 | **Sí** con el IC del JSON; **no** con el *jackknife* |
+
+**Regla 3: las dos cosas, y se cuantifica cada parte.** En los días comunes de los 9 pares, el viento medio a 2 m es 1,25 m/s en SiAR, 2,16 en AEMET y 2,72 en Open-Meteo. Open-Meteo da **2,14 veces** el viento de SiAR (mediana de pares), y en escala logarítmica **el 64 % de esa diferencia está en SiAR (mide poco) y el 36 % en Open-Meteo (da de más)** (`reparto_regla3.csv`). El reparto cambia mucho por par: en IB02, IB04, IB06 e IB08 casi todo está en SiAR; en IB11 todo está en Open-Meteo (allí SiAR mide como AEMET).
+
+![Cocientes por par](figures/a1_cocientes.png)
+
+### A1: cocientes
+
+| Par | km | SiAR/AEMET | Open-Meteo/AEMET |
+|---|---:|---:|---:|
+| IB08–B825B Es Mercadal | 1,8 | 0,29 | 1,17 |
+| IB04–B278 Palma aeropuerto | 0,9 | 0,39 | 0,83 |
+| IB06–B691Y Sa Pobla | 6,3 | 0,51 | 0,97 |
+| IB10–B158X Es Capdellà | 0,2 | 0,51 | 1,77 |
+| IB05–B346X Porreres | 7,7 | 0,61 | 1,58 |
+| IB01–B957 Eivissa | 9,7 | 0,65 | 1,46 |
+| IB02–B662X Binissalem | 5,5 | 0,75 | 1,03 |
+| IB03–B614E Manacor | 4,2 | 0,83 | 1,31 |
+| IB11–B986 Formentera | 6,8 | 1,07 | 1,87 |
+| **Mediana de pares** | | **0,61** | **1,31** |
+
+Mediana de los cocientes diarios; IC por par en `a1_cocientes_por_par.csv` (con la media y el cociente de sumas, que no cambian la lectura). 41 de 47.620 días de pares tenían viento AEMET 0 y no entran.
+
+- **El cociente SiAR/AEMET apenas cambia con la estación del año** (0,59–0,62). **El de Open-Meteo sí:** 1,70 en invierno, 1,54 en otoño, 1,27 en primavera y **1,05 en verano** (`a1_mediana_de_pares.csv`). En los meses de riego, el exceso de viento de Open-Meteo es pequeño; lo que queda es que SiAR mide menos.
+- **Aeropuertos (informativo; anemómetro a 10 m según OSCAR, emplazamiento OMM):** Open-Meteo/AEMET 0,99 en Ibiza (frente a IB01, 15,6 km), 1,05 en Menorca (frente a IB08, 19,4 km) y 0,83 en Palma (IB04, 0,9 km); SiAR/AEMET 0,46, 0,26 y 0,39. **Frente a un anemómetro bien expuesto, Open-Meteo acierta y SiAR mide la mitad o menos.**
+- El *jackknife* por par de H9.2 incluye 1: el exceso de Open-Meteo depende de qué pares entren (IB04 e IB06 por debajo de 1; IB10 e IB11 muy por encima). El de H9.1 queda entero por debajo de 0,85.
+
+### A2: tendencias (Sen y Mann-Kendall, años con ≥ 292 días)
+
+- **El viento de SiAR baja en 7 de las 9 estaciones** (p < 0,05): IB10 −4,5 %/año, IB08 −3,6, IB05 −2,0, IB06 −1,8, IB11 −1,2, IB04 −1,2, IB01 −1,1. IB02 e IB03 están planas. En las AEMET del par las tendencias son menores (de −1,3 a +1,1 %/año; B278 sube un 0,8 %/año).
+- **Deriva del cociente SiAR/AEMET > 2 %/año** (criterio del JSON) en **IB10–B158X (−4,9 %/año), IB08–B825B (−2,9) e IB04–B278 (−2,1)**; también en el par informativo IB08–B893 (−4,3). IB05–B346X se queda en −1,97. En los demás pares principales, |deriva| ≤ 1,3 %/año.
+- **Limitación:** en IB04, IB08 e IB10 la referencia SiAR no es homogénea en el tiempo: su viento (y con él la ET0 de PM que usamos como verdad) baja frente a una estación vecina estable, por el sensor o por el entorno (setos, árboles, edificios). No se puede separar sin visitar las estaciones. *Solo descriptivo, post hoc:* IB08 e IB10 son las dos estaciones de las que sale la ventaja de HGB-S0 sobre la PM con viento corregido (08.1).
+
+### A3: entorno regado (descriptivo, 9 puntos)
+
+| SiAR | Fracción regada 500 m | 1 km | 5 km | AEMET del par, 500 m |
+|---|---:|---:|---:|---:|
+| IB06 | 0,68 | 0,47 | 0,26 | 0,68 |
+| IB04 | 0,63 | 0,46 | 0,22 | 0,11 |
+| IB10 | 0,43 | 0,16 | 0,02 | 0,35 |
+| IB05 | 0,34 | 0,38 | 0,11 | 0,09 |
+| IB01 | 0,14 | 0,15 | 0,07 | 0,06 |
+| IB03 | 0,10 | 0,09 | 0,11 | 0,02 |
+| IB02 | 0,05 | 0,07 | 0,06 | 0,12 |
+| IB08 | 0,00 | 0,00 | 0,01 | 0,02 |
+| IB11 | 0,00 | 0,00 | 0,00 | 0,01 |
+
+- **El entorno regado no explica el viento bajo de SiAR.** Spearman entre la fracción regada a 500 m y el cociente SiAR/AEMET: ρ = −0,50 (p orientativo 0,17); a 1 km −0,48; a 5 km −0,30. El signo es el esperado (más regadío, menos viento), pero el par más abrigado, **IB08 (0,29), no tiene regadío alrededor**, e IB06 y su AEMET tienen la misma fracción (0,68) y aun así SiAR mide la mitad. La diferencia de fracción SiAR − AEMET tampoco ordena el cociente (ρ de −0,22 a +0,18).
+- **Ni el sesgo de HGB-S0 por estación** (03.2): ρ de +0,20 a +0,33 con la fracción de la SiAR y de +0,27 a +0,48 con la diferencia; nada con 9 puntos. Ponderar por el coeficiente o dividir por el área del círculo no cambia las fracciones (diferencias ≤ 0,03 en los 18 puntos de los pares; `sigpac_fracciones.csv`).
+- Para L22 (efecto oasis): **en Baleares, la fracción regada SIGPAC no es lo que distingue a las estaciones con más sesgo.** El abrigo parece más local (obstáculos junto al mástil) de lo que mide un círculo de 500 m. Con 9 puntos es una ausencia de señal, no una prueba de que no exista.
+
+### A4: cobertura de la superficie regada
+
+| Isla | < 5 km | 5–10 km | 10–20 km | 20–30 km | > 30 km |
+|---|---:|---:|---:|---:|---:|
+| **Baleares** (19.796 ha) | 32 % | 39 % | 24 % | 5 % | 0 % |
+| Mallorca (16.540 ha) | 35 % | 39 % | 22 % | 4 % | 0 % |
+| Ibiza y Formentera (1.990 ha) | 25 % | 49 % | 25 % | 0 % | 0 % |
+| Menorca (1.266 ha) | 8 % | 19 % | 45 % | 28 % | 0 % |
+
+Porcentaje de las hectáreas regadas (superficie × coeficiente) según la distancia a la SiAR más cercana de las 9. **El 71 % del regadío de Baleares está a menos de 10 km de una SiAR y el 95 % a menos de 20 km. Menorca es la excepción:** solo el 27 % a menos de 10 km (una estación, IB08, en el centro de la isla). Sin ponderar por el coeficiente, igual (diferencias ≤ 1,5 puntos).
+
+### Salvedades
+
+- **Altura del anemómetro de AEMET no verificada** (10 m: OSCAR en 4 estaciones, por defecto en el resto). Si alguna estuviera más baja, su viento a 2 m estaría infravalorado y los cocientes SiAR/AEMET serían aún menores. La altura de SiAR (2 m) es la convención de E1.
+- AEMET no es una verdad absoluta: sus estaciones también tienen emplazamientos y cambios propios (B346X → B341X). Por eso se usan 9 pares y los aeropuertos como contraste; la conclusión se apoya en que 8 de 9 pares van en el mismo sentido.
+- Los pares están a 0,2–9,7 km: parte de la diferencia puede ser clima local (Eivissa y Formentera, costeras). Los dos pares más cercanos (IB10 a 0,2 km, IB04 a 0,9 km) dan 0,51 y 0,39.
+- B957 (Eivissa) y B986 (Formentera) solo tienen 7,5 y 9,1 años comunes.
+- El IC de bloques estratificado por par no recoge la variación entre pares; el *jackknife* sí, y por eso se da al lado.
+
+### Qué cambia
+
+- **El «viento doble» de Open-Meteo es sobre todo un viento bajo de SiAR.** Frente a AEMET, SiAR mide 0,61 y Open-Meteo 1,31; dos tercios de la diferencia están en las estaciones. En verano, Open-Meteo apenas se pasa (1,05).
+- **La corrección del 03.2 y el 08.1 aprende la referencia agraria de SiAR**, con su abrigo incluido: es la que interesa al regante que sigue las recomendaciones de SiAR, pero no es la ET0 de un emplazamiento estándar de la FAO-56. Eso hay que decirlo en el artículo.
+- **IB04, IB08 e IB10 tienen deriva de viento > 2 %/año**: la verdad de referencia cambia con el tiempo en esas tres estaciones.
+- **El entorno regado (SIGPAC) no explica ni el viento bajo ni el sesgo** en estas 9 estaciones (L22 sin apoyo en Baleares).
+- **Cobertura:** el 71 % del regadío está a < 10 km de una SiAR (Menorca, 27 %).
 
 **Nota:** toca la línea de tesis del grupo (representatividad de las redes). Se hace a escala de Baleares como introducción, por decisión de Josep.

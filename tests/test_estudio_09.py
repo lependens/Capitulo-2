@@ -97,6 +97,15 @@ class Study09Test(unittest.TestCase):
         # 0,84 pero IC que toca 1 -> no
         self.assertFalse(self.r.decide({"mediana_de_pares": 0.84, "ic95_lo": 0.6, "ic95_hi": 1.0}, mid)[0])
 
+    def test_reparto(self):
+        pd = self.pd
+        t1 = pd.DataFrame({"cociente": ["r_siar", "r_om"], "par": ["IB01-X"] * 2, "tipo": ["principal"] * 2,
+                           "estacion_anio": ["anual"] * 2, "mediana": [0.5, 2.0]})
+        r = self.r.reparto(t1, {"mediana_de_pares": 0.5}, {"mediana_de_pares": 2.0})
+        self.assertAlmostEqual(r.om_sobre_siar.iloc[0], 4.0)
+        self.assertAlmostEqual(r.parte_open_meteo_pct.iloc[0], 50.0)
+        self.assertAlmostEqual(r.parte_siar_pct.iloc[1], 50.0)
+
     def test_islands(self):
         isl = self.r.island([1.44, 1.40, 4.10, 2.73, 2.95], [39.01, 38.73, 40.00, 39.56, 39.15])
         self.assertEqual(list(isl), ["Ibiza y Formentera", "Ibiza y Formentera", "Menorca", "Mallorca", "Mallorca"])
