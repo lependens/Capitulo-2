@@ -32,6 +32,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       MODO: ${{ github.event.client_payload.modo || github.event.inputs.modo || 'prueba' }}
+      # cuaderno al que se refiere (en modo descargar, el de la sesion a recoger: completa por defecto)
+      KERNEL: ${{ github.event.client_payload.kernel || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,7 +64,9 @@ jobs:
           )
           [ -n "$U" ] || { echo "No se pudo saber el usuario de Kaggle"; exit 1; }
           echo "usuario de Kaggle: $U"
-          echo "SLUG=$U/capitulo2-estudio06-$MODO" >> "$GITHUB_ENV"
+          K="${KERNEL:-$MODO}"; [ "$MODO" = descargar ] && K="${KERNEL:-completa}"
+          echo "SLUG=$U/capitulo2-estudio06-$K" >> "$GITHUB_ENV"
+          kaggle kernels status "$U/capitulo2-estudio06-$K" || true
       - name: Crear y lanzar el kernel
         if: env.MODO != 'descargar'
         run: |
@@ -89,7 +93,7 @@ jobs:
         run: |
           mkdir -p _out && kaggle kernels output "$SLUG" -p _out || true
           ls -la _out
-          [ -f _out/runner.log ] && tail -n 40 _out/runner.log || true
+          for l in _out/*.log; do [ -f "$l" ] && tail -c 3000 "$l"; done || true
           for f in _out/prueba_seco_06.json _out/celdas_06*.zip; do
             [ -f "$f" ] && gh release upload datos-06 "$f" --clobber
           done
