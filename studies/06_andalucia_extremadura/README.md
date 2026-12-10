@@ -98,7 +98,7 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 
 **Adenda 3 en el código (2026-12-02, antes de ver ninguna PM):** brazos `HGB_S0_E5` (S0H de ERA5 del CDS, la versión del 03.4.2), `HGB_S0_2017` (entrenado con 2017–2019), `HGB_S0_RIEGO` y `HGB_TERRENO_RIEGO`; `media_E5`; error semanal (`results/error_semanal.csv`) y sesgo por estación en `interpretation.json`. ERA5: `era5.py` y workflow `estudio06-era5` (herramientas del 03.4.2 sin cambios; cotas de celda del geopotencial invariante en la caja de Andalucía y Extremadura). Entorno regado: `riego.py` y workflow `estudio06-riego` (Sentinel-2 L2A de Planetary Computer; detalles de implementación en el docstring). Con Baleares, el brazo de ERA5 reproduce el 03.4.2: 0,456 (03.4.2: 0,459), Δ frente a HGB-S0 +0,029 (+0,026), ET0 cruda 0,839 (0,839).
 
-**Adenda 4 en el código (2026-12-07, antes de calcular la PM):** `catalogo.py` saca del universo toda estación con «bajo plástico» en el nombre (sin mayúsculas ni tildes): H102–H107; `catalogo_descarga.csv` pasa de 130 a 128 (salen H102 y H103) y el manifiesto lista las excluidas. `lista.py` y `run.py` fallan si alguna aparece en la lista. Informativo «sin J01» (métricas, H6.1, terreno y AgERA5) y, en el error semanal, el **MAE de la suma semanal en %** (métrica de referencia del proyecto; Baleares, semana pasada con HGB-S0: 7,9 %). Los SIAR de Capitulo-1 llegan hasta el 2025-12-31: la confirmación 2026 (informativa) queda sin datos y se dice así.
+**Adenda 4 en el código (2026-12-07, antes de calcular la PM):** `catalogo.py` saca del universo toda estación con «bajo plástico» en el nombre (sin mayúsculas ni tildes): H102–H107; `catalogo_descarga.csv` pasa de 130 a 128 (salen H102 y H103) y el manifiesto lista las excluidas. `lista.py` y `run.py` fallan si alguna aparece en la lista. Informativo «sin J01» (métricas, H6.1, terreno y AgERA5) y, en el error semanal, el **MAE de la suma semanal en %** (métrica de referencia del proyecto; Baleares, semana pasada con HGB-S0: 7,9 %). La confirmación 2026 (informativa) sí tiene datos: la PM llega hasta octubre de 2026.
 
 **Post hoc declarado (2026-12-08, petición de Josep, antes de ver ningún resultado del 06; informativo, no decide nada):** el modelo de servicio de Baleares (`prototipo_web/modelo/hgb_s0.joblib`, SHA256 de su ficha) aplicado **sin reentrenar** a la cohorte r = 0 de TEST 2020–2025: error diario, error semanal (MAE de la suma semanal en %) y por clase de altitud (0–200, 200–400, 400–800, > 800 m), junto al HGB-S0 reentrenado en Andalucía y Extremadura sobre las mismas filas. Se omite (y se dice) si el SHA256 o la versión de scikit-learn no coinciden con la ficha. Salida: `results/post_hoc_servicio_baleares.csv`.
 
@@ -113,6 +113,68 @@ La regla de interpretación convierte cada resultado en una fila de la tabla de 
 **Coste:** unas 1.200 celdas (10 modelos × estaciones incluidas en r = 0 y 160 de radio). El ajuste de HGB con ~650.000 filas tarda unos 7 s; se espera una sesión de Kaggle de 2–4 h (4 procesos de 1 hilo).
 
 **Nota sobre H6.5:** el 03.4 ya ha concluido en Baleares que AgERA5 empeora el modelo (+0,083). H6.5 se calcula igual, porque está en los criterios congelados; si sale lo mismo, Open-Meteo sigue siendo solo de investigación.
+
+## Resultados (2026-12-10; informe de `run.py report`, workflow `estudio06-informe`)
+
+Kaggle: 1.430 celdas (127 estaciones × 10 modelos en r = 0 y 160 de radio), sesión de 431 min (`celdas_06.zip` en la release `datos-06`). Cohorte r = 0 en TEST 2020–2025: **275.529 días en 127 estaciones**; cohorte de radio: 86.817 días en las 40 del subconjunto, iguales en todos los r. Hiperparámetros elegidos una vez: `learning_rate` 0,03 y `max_leaf_nodes` 15; cortes de `media_wd`: d0 = 50 km y dmax = 100 km. Ficheros: `results/interpretation.json`, `metrics.csv`, `metrics_by_station.csv`, `curva_radio.csv`, `error_semanal.csv`, `post_hoc_servicio_baleares.csv`; predicciones en la release.
+
+**Errores (r = 0, TEST 2020–2025).** RMSE diario y MAE de la suma semanal en % (la métrica de referencia; Baleares, HGB-S0: 7,9 %):
+
+| Método | RMSE (mm/día) | Sesgo | MAE semanal |
+|---|---|---|---|
+| media (0,5 HGB-S0 + 0,5 IDW) | 0,544 | +0,06 | 9,2 % |
+| IDW de la red | 0,568 | −0,01 | 9,4 % |
+| HGB-S0 | 0,627 | +0,12 | 10,6 % |
+| Open-Meteo con AHC | 0,609 | +0,10 | 10,1 % |
+| PM de la estación vecina | 0,713 | −0,04 | 12,0 % |
+| Open-Meteo crudo | 0,746 | +0,40 | 14,1 % |
+
+**Hipótesis** (Δ = A − B en RMSE diario, IC95 de bloques estación-año):
+
+| | Resultado | ¿Se cumple? |
+|---|---|---|
+| H6.1 media replica | media − HGB-S0 −0,083 [−0,100; −0,069]; media − IDW −0,024 [−0,034; −0,012] | **Sí** |
+| H6.2 cruce | HGB-S0 − IDW: +0,051 (r 0), +0,032 (25), −0,022 [−0,054; +0,012] (50), −0,049 [−0,083; −0,013] (75), −0,066 [−0,102; −0,027] (100). Distancia de cruce (primer r con IDW − HGB-S0 ≥ +0,05): **100 km** | **No** (falla en 50 km) |
+| H6.3 peso por distancia | media_wd − media: 0,000 (0), −0,000 (25), −0,002 [−0,003; 0,000] (50), +0,006 (75), +0,038 [+0,016; +0,061] (100) | **No** |
+| H6.4 terreno | conjunto −0,035 [−0,056; −0,016]; estaciones de más de 400 m (40) −0,101 [−0,155; −0,051] | **Sí** |
+| H6.5 AgERA5 | HGB-S0_AG − HGB-S0 −0,008 [−0,023; +0,005]; TOST ±0,05 equivalente | **Sí** |
+
+**Regla aplicada (literal, fijada antes):** (1) H6.2 no se cumple → «el modelo no gana a la red ni lejos: el servicio solo aporta donde no hay red». (2) H6.1 → la media se confirma fuera de Baleares. (3) H6.3 no → el servicio mantiene la media fija. (4) H6.4 con Δ = −0,101 en las estaciones altas → el terreno entra en el modelo del servicio. (5) H6.5 → AgERA5 es la fuente del servicio (CC-BY).
+
+**Lectura (no cambia la regla).** La frase de la regla 1 es más dura que los datos: el modelo solo gana a la IDW con IC < 0 a partir de 75 km y la regla exigía también 50 km, donde el IC toca el 0. La media gana a los dos componentes en r = 0 y, a 100 km, la media sigue siendo mejor que el modelo solo (por eso H6.3 falla: `media_wd` pasa a ser el modelo solo lejos de la red). La sensibilidad con la estación como unidad (abajo) hace más frágiles H6.1 (frente a la IDW), el cruce y el terreno: la regla usa la inferencia principal, pero estas tres conclusiones se apoyan en pocas estaciones independientes.
+
+**Sensibilidad post hoc de H6.1–H6.5** (bootstrap jerárquico de estaciones y años; modelo mixto del error semanal absoluto con la estación como efecto aleatorio; declarada el 2026-12-09):
+
+| Comparación | Principal | Jerárquico (IC95) | Mixto (mm/semana) | ¿Cambia el veredicto? |
+|---|---|---|---|---|
+| H6.1 media − HGB-S0 | −0,083 | [−0,125; −0,050] | −0,35 [−0,38; −0,32] | No |
+| H6.1 media − IDW | −0,024 | [−0,047; +0,005] | −0,07 [−0,10; −0,04] | Con el jerárquico, sí |
+| H6.2 HGB-S0 − IDW, 75 km | −0,049 | [−0,126; +0,032] | +0,08 [+0,02; +0,14] | Sí, con los dos |
+| H6.2 HGB-S0 − IDW, 100 km | −0,066 | [−0,144; +0,023] | +0,05 [−0,01; +0,11] | Sí, con los dos |
+| H6.4 terreno, conjunto | −0,035 | [−0,090; +0,010] | −0,06 [−0,09; −0,03] | Con el jerárquico, sí |
+| H6.4 terreno, > 400 m | −0,101 | [−0,233; +0,011] | −0,33 [−0,39; −0,26] | Con el jerárquico, sí |
+| H6.5 AgERA5 | −0,008 | [−0,045; +0,024] | −0,05 [−0,08; −0,01] | No |
+
+En el error semanal, el modelo pierde frente a la IDW incluso a 75 km: su sesgo (+0,12 mm/día) se acumula en la semana.
+
+**Informativos** (Δ RMSE con IC95 de bloques):
+- **S2** (sensor de temperatura, humedad y radiación): HGB-S2 − HGB-S0 −0,074; media_S2 − media −0,041 → media_S2 0,503 mm/día y 8,4 % semanal, el mejor método.
+- **S0 + IDW sin d1:** −0,034 frente a HGB-S0, pero +0,049 frente a la media.
+- **AgERA5 crudo frente a Open-Meteo crudo:** −0,092.
+- **Confirmación 2026** (enero–octubre, 37.805 días): media − HGB-S0 −0,108 [−0,129; −0,088]; media − IDW −0,014 [−0,027; −0,001]; HGB-S0_AG − HGB-S0 −0,011 [−0,029; +0,005].
+- **I1 ERA5 del CDS:** HGB-S0_E5 − HGB-S0 +0,019 [+0,011; +0,026], peor en 87 de 127 estaciones; TOST equivalente (±0,05). media_E5 − media +0,014. Repite lo de Baleares: equivalente por poco y algo peor.
+- **I2 entrenamiento 2017–2019:** −0,024 [−0,033; −0,015] frente a 2004–2019, con 138.009 filas frente a 685.730: los datos homogéneos (régimen IFS) pesan más que la cantidad.
+- **I3 entorno regado:** HGB-S0_RIEGO − HGB-S0 −0,028 [−0,045; −0,012]; sobre el terreno −0,006 [−0,013; +0,003]. Spearman entre sesgo por estación y fracción verde a 1 km: 0,04 (sin relación).
+- **Sin J01:** media − HGB-S0 −0,088; media − IDW −0,023; terreno −0,028; AgERA5 −0,003 (sin cambios de veredicto).
+- **HGB_S0_2000** (adenda 2): pendiente de la sesión corta cuando Open-Meteo 2000–2003 esté completo.
+- **Balance hídrico del 05** sobre estas estaciones: pendiente.
+
+**Post hoc (informativos, no deciden nada):**
+- **HGB-S0 sin altitud** (2026-12-08): −0,058 [−0,081; −0,038] frente a HGB-S0; por altitud: 0–200 m −0,019, 200–400 m −0,005 (IC con 0), **400–800 m −0,152 [−0,217; −0,092]** (MAE semanal 13,4 % → 10,3 %), más de 800 m −0,041 (IC con 0). La altitud como variable empeora el modelo, sobre todo entre 400 y 800 m.
+- **Modelo de servicio de Baleares sin reentrenar** (2026-12-08): RMSE 0,761 (sesgo −0,44) frente a 0,627 del HGB-S0 reentrenado (+0,134 [+0,102; +0,163]); MAE semanal 14,1 %, y 19,0 % por encima de 800 m. El modelo de Baleares no se traslada tal cual.
+- **PM_VIENTO** (comparador físico, E4.7 del 08; 2026-12-09): RMSE 0,616 frente a 0,627 de HGB-S0; HGB-S0 − PM_VIENTO +0,012 [−0,011; +0,036] (jackknife por estación [−0,044; +0,067]); semanal 10,6 % frente a 10,4 %. La corrección física del viento iguala al modelo.
+
+**Salvedades:** QA de estación automático y estructural (no la auditoría forense de Baleares); el subconjunto de radio son 40 estaciones; varias conclusiones dependen de la unidad de inferencia (ver la sensibilidad); la sesión de Kaggle tardó 431 min frente a ~1,5 h estimados en la prueba en seco (la estimación con datos sintéticos no recogía la carga real).
 
 ## Riesgos
 
