@@ -1,6 +1,6 @@
 # Estudio 06.1: limpieza de la referencia y HGB renovado (Andalucía y Extremadura)
 
-Estado: **EN EJECUCIÓN** (fase 1 hecha: sale J01). Criterios en [`config/thresholds_estudio_06_1.json`](../../config/thresholds_estudio_06_1.json), congelados al fusionar el PR que los crea (2026-12-10). El nombre del fichero es distinto de `thresholds_v6_1.json`, que es la adenda 1 del 06. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN EJECUCIÓN** (fase 1: sale J01; fase 2a: M\* = B6, sin altitud y con 2017–2019). Criterios en [`config/thresholds_estudio_06_1.json`](../../config/thresholds_estudio_06_1.json), congelados al fusionar el PR que los crea (2026-12-10). El nombre del fichero es distinto de `thresholds_v6_1.json`, que es la adenda 1 del 06. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -101,6 +101,38 @@ Datos: 685.730 días con PM válida en 127 estaciones (2004–2019; las mismas f
 Lectura: Q3 marca mucho porque casi todas las estaciones reproducen `EtPMon` de SIAR con mucha precisión (la dispersión entre estaciones es muy pequeña y el z robusto se dispara con poco); casi la mitad de las marcas (8 de 18) son de Granada, que puede calcular `EtPMon` de otra forma. Con una sola marca no excluyen. AL12, GR10 y J04, las de los fallos del 06, solo tienen la marca de Q3.
 
 Ficheros: [`data/limpieza.csv`](data/limpieza.csv) (tabla de detectores), [`data/excluidas.csv`](data/excluidas.csv) (la lista, que usa también el 06.2) y [`data/limpieza.manifest.json`](data/limpieza.manifest.json) (SHA256: `limpieza.csv` `0c0831fa…2699`, `excluidas.csv` `8e5dd9d2…af5`).
+
+### Fase 2a: selección de M\* (2026-12-11, solo 2004–2019)
+
+Código: [`run061.py select`](run061.py), con los datos recortados a 2004–2019 (el script se para si ve una fecha posterior). Pool limpio: 126 estaciones (las 127 sin J01); 5 grupos por KMeans del 06 (31, 30, 14, 27 y 24 estaciones). Cada candidato se entrena con 4 grupos y predice el quinto en 2017–2019: 136.933 días en 126 estaciones, los mismos para los 7. Hiperparámetros del 06 (`learning_rate` 0,03, `max_leaf_nodes` 15).
+
+Decisiones de implementación (fijadas antes de ajustar ningún modelo; detalle en el docstring de `run061.py`): **W1** ventana de 3 y 7 días sobre el calendario completo de Open-Meteo (solo días pasados y el propio); si falta un día, NaN, y HGB lo trata de forma nativa; **W2** semanas lunes–domingo con los 7 días en la cohorte; **W3** entre los que quedan a menos de 0,2 puntos del mejor gana el de menos columnas.
+
+| Candidato | Columnas | **MAE semanal (%)**, media por estación | RMSE diario (mm/día) |
+|---|---|---|---|
+| B0 S0 limpio (con altitud) | 13 | 10,72 | 0,600 |
+| B1 sin altitud | 12 | 9,16 | 0,531 |
+| B2 + terreno relativo | 20 | 9,85 | 0,556 |
+| B3 + ventana | 24 | 9,10 | 0,528 |
+| B4 + terreno + ventana | 32 | 9,79 | 0,553 |
+| B5 = B4 con 2017–2019 | 32 | 9,27 | 0,541 |
+| **B6 = B1 con 2017–2019** | **12** | **8,69** | **0,520** |
+
+**M\* = B6_SIN_ALT_2017**: HGB con las 9 variables diarias de Open-Meteo, seno y coseno del día del año y Ra; **sin altitud ni terreno**, entrenado con 2017–2019. Ningún otro queda a menos de 0,2 puntos (el segundo, B3, a 0,41). Columnas: `et0_om_mm, tmax_c, tmin_c, shortwave_sum_mj_m2, wind10_mean_ms, wind10_max_ms, rh_mean_pct, rh_max_pct, rh_min_pct, doy_sin, doy_cos, Ra`.
+
+Lectura (no cambia nada): quitar la altitud es lo que más ayuda (−1,6 puntos); el terreno relativo empeora (+0,7) y la ventana apenas cambia nada (−0,06). Entrenar con 2017–2019 vuelve a ganar, como en el informativo I2 del 06. **Salvedad del diseño:** la ventana de selección (2017–2019) coincide con el periodo de entrenamiento de B5 y B6 (otras estaciones, mismos días), lo que les puede favorecer; la prueba que lo aclara es el TEST 2020–2025 y, sobre todo, el 07.
+
+Ficheros: [`results/seleccion_061.json`](results/seleccion_061.json) (puntuaciones, grupos, ajustes) y [`results/seleccion_061_por_estacion.csv`](results/seleccion_061_por_estacion.csv).
+
+**Decisiones de la evaluación (fijadas aquí, antes de mirar ningún dato de 2020 en adelante):**
+
+| | Decisión |
+|---|---|
+| E1 | Cohorte: la cohorte r = 0 del 06 (TEST y 2026), recompuesta con `cohorts` del 06 sobre `predictions.csv.gz` de la release, en las filas donde todas las predicciones nuevas son finitas y el pool limpio no está vacío. Radio: la cohorte de radio del 06 en 50 y 100 km |
+| E2 | IC principal: bootstrap de bloques estación-año de `weekly_mae_delta_ci` del 06 (mismos remuestreos para el IC95 y el IC90) |
+| E3 | Solidez: el JSON cita `hier_boot` del 06, que está escrito para el RMSE diario. Se aplica el **mismo esquema** (estaciones con reemplazo y, dentro, años; 2.000 réplicas, semilla 20261126) a la **métrica principal** (MAE semanal), y se informa además `hier_boot` tal cual (RMSE diario). Sólido = IC95 principal y jerárquico semanal del mismo lado de 0 |
+| E4 | H61.2: el delta semanal está en puntos de % de la ET0 semanal media del ámbito, así que el margen del 5 % es ±5 puntos; equivalente si el IC90 queda dentro; «mejor» si el IC95 < 0 |
+| E5 | Ámbito principal: las 126 no excluidas; secundario: las 127 (J01 evaluada con el pool limpio) |
 
 ## Riesgos
 
