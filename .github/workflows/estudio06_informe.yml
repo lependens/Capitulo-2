@@ -46,15 +46,14 @@ jobs:
           for f in reference_ae.csv siar_inputs_ae.csv reference_ae_2000_2003.csv siar_inputs_ae_2000_2003.csv; do
             curl -sSfL -o "$D/data/$f.gz" "$REL/$f.gz"
           done
-          curl -sSfL -o _celdas.zip "$REL/celdas_06.zip"
-          curl -sSfL -o _celdas_2000.zip "$REL/celdas_06_2000.zip" || echo "sin celdas_06_2000.zip"
+          mkdir -p _z && gh release download datos-06 --pattern "celdas_06*.zip" --dir _z
+          ls -la _z
           mkdir -p "$D/results/cells" && python - <<'PY'
           import zipfile, os
           R = "studies/06_andalucia_extremadura/results/"
           sel = None
-          for zf in ("_celdas.zip", "_celdas_2000.zip"):
-              if not os.path.exists(zf):
-                  continue
+          import glob
+          for zf in ["_z/celdas_06.zip"] + sorted(set(glob.glob("_z/celdas_06*.zip")) - {"_z/celdas_06.zip"}):
               z = zipfile.ZipFile(zf)
               for n in z.namelist():
                   b = z.read(n)

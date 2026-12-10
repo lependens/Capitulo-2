@@ -189,6 +189,8 @@ class Run06Test(unittest.TestCase):
         self.assertIn("cambia_con_jerarquico", h["veredicto"])
         if importlib.util.find_spec("statsmodels"):
             self.assertIn("efecto_mm_semana", h["mixto_semanal"])
+        dj = js["post_hoc_HGB_S0_sin_J01_entrenamiento"]
+        self.assertAlmostEqual(dj["global"]["delta"], 0.0, places=9)   # sin J01 en los datos: mismo entrenamiento
         sb = js["post_hoc_servicio_baleares"]
         self.assertTrue("omitido" in sb or sb["n"] > 0, sb)
         import sklearn

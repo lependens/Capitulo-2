@@ -4,6 +4,7 @@ name: estudio06-kaggle
 # o la sesion completa, espera a que termine y sube la salida a la release datos-06:
 #   prueba   -> prueba_seco_06.json (solo tiempos; tambien se commitea en results/)
 #   completa -> celdas_06.zip (todo menos HGB_S0_2000)
+#   sinj01   -> celdas_06_sinj01.zip (post hoc: HGB_S0 sin J01 en el entrenamiento)
 #   solo2000 -> celdas_06_2000.zip (HGB_S0_2000, cuando Open-Meteo 2000-2003 este completo)
 #   descargar-> solo recoge la salida del ultimo kernel (si la espera se corto)
 # Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio06-kaggle -F 'client_payload[modo]=prueba'
