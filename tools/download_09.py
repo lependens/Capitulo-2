@@ -8,7 +8,7 @@ Reutiliza la peticion en dos pasos de AEMET y el cliente HTTP del 05.2 (tools/pr
 Uso:
   python tools/download_09.py OUT probe            # fichas OSCAR/WMO y estructura de los servicios SIGPAC
   python tools/download_09.py OUT aemet [INI FIN]  # valores climatologicos diarios de las 44 estaciones del 05.2
-  python tools/download_09.py OUT sigpac [PAGINAS]  # recintos SIGPAC de Baleares (IDEIB/FOGAIBA), paginas GeoJSON
+  python tools/download_09.py OUT sigpac [PAGINAS]  # recintos SIGPAC de Baleares (IDEIB/FOGAIBA), paginas ESRI JSON
 """
 
 import datetime as dt
@@ -150,13 +150,36 @@ def sigpac_probe(out):
 
 
 # ------------------------------------------------------------------------------------- SIGPAC (IDEIB, FOGAIBA)
-SIGPAC_FIELDS = "OBJECTID,SIGPAC_FOGAIBA.MUNICIPIO,SIGPAC_FOGAIBA.COEF_REGAD,SIGPAC_FOGAIBA.USO_SIGPAC,SIGPAC_FOGAIBA.DN_SURFACE"
+F_IDEIB = "SIGPAC_FOGAIBA."
+SIGPAC_FIELDS = ",".join(F_IDEIB + c for c in ("OBJECTID", "MUNICIPIO", "COEF_REGAD", "USO_SIGPAC"))
+PAGE = 1000
+
+
+def _page(lay, a, z):
+    """Una pagina por rango de OBJECTID (campo cualificado: la capa es una union). ESRI JSON en EPSG:25831; la
+    geometria se generaliza a 1 m (maxAllowableOffset), despreciable en circulos de 500 m a 5 km."""
+    q = {"where": f"{F_IDEIB}OBJECTID>={a} AND {F_IDEIB}OBJECTID<={z}", "outFields": SIGPAC_FIELDS,
+         "returnGeometry": "true", "maxAllowableOffset": "1", "geometryPrecision": "1", "f": "json"}
+    b, n = b"", -1
+    for attempt in range(4):
+        s, _h, b = get(lay + "/query?" + parse.urlencode(q), attempts=3)
+        try:
+            j = json.loads(b)
+            if "error" in j:
+                raise ValueError(j["error"])
+            n = len(j["features"])
+            break
+        except Exception:  # noqa: BLE001
+            n = -1
+            time.sleep(15 * (attempt + 1))
+    return b or b"", n
 
 
 def sigpac(out, pages_dir):
     """Todos los recintos de la capa 'Recintes SIGPAC maxima actualitat Illes Balears' (IDEIB, FOGAIBA), en paginas
-    GeoJSON de 2000 recintos por rangos de OBJECTID. Las paginas quedan fuera de git (release datos-09); en git, el
-    manifiesto con el SHA256 de cada pagina."""
+    ESRI JSON (gzip) de 1000 identificadores. Las paginas van fuera de git (release datos-09); en git, el manifiesto
+    con el SHA256 de cada pagina."""
+    from concurrent.futures import ThreadPoolExecutor
     d = os.path.join(out, "sigpac")
     os.makedirs(d, exist_ok=True)
     os.makedirs(pages_dir, exist_ok=True)
@@ -168,38 +191,41 @@ def sigpac(out, pages_dir):
         log(f"{name}: HTTP {s}, {len(b or b'')} bytes")
     s, _h, b = get(lay + "/query?" + parse.urlencode({"where": "1=1", "returnIdsOnly": "true", "f": "json"}), attempts=4)
     ids = sorted(json.loads(b)["objectIds"])
-    log(f"SIGPAC: {len(ids)} recintos en la capa")
-    pages, n_tot = [], 0
-    for i in range(0, len(ids), 2000):
-        a, z = ids[i], ids[min(i + 1999, len(ids) - 1)]
-        q = {"where": f"OBJECTID>={a} AND OBJECTID<={z}", "outFields": SIGPAC_FIELDS, "returnGeometry": "true",
-             "outSR": "4326", "f": "geojson"}
-        for attempt in range(4):
-            s, _h, b = get(lay + "/query?" + parse.urlencode(q), attempts=4)
-            try:
-                n = len(json.loads(b)["features"])
-                break
-            except Exception:  # noqa: BLE001
-                n = -1
-                time.sleep(20 * (attempt + 1))
-        expected = min(i + 2000, len(ids)) - i
-        fn = f"pagina_{i // 2000:04d}.geojson"
-        save(os.path.join(pages_dir, fn), b or b"")
-        pages.append({"file": fn, "objectid": [a, z], "n": n, "esperados": expected, "sha256": sha256(b or b"")})
-        n_tot += max(n, 0)
-        if n != expected:
-            log(f"  AVISO {fn}: {n} recintos, se esperaban {expected}")
-        if i // 2000 % 25 == 0:
-            log(f"  {fn}: {n_tot} recintos acumulados")
-        time.sleep(0.5)
+    s, _h, b = get(lay + "/query?" + parse.urlencode({"where": F_IDEIB + "COEF_REGAD>0", "returnIdsOnly": "true",
+                                                       "f": "json"}), attempts=4)
+    n_reg = len(json.loads(b)["objectIds"])
+    log(f"SIGPAC: {len(ids)} recintos en la capa; {n_reg} con coeficiente de regadio > 0")
+    chunks = [ids[i:i + PAGE] for i in range(0, len(ids), PAGE)]
+    t0 = time.time()
+    pages, n_tot, bad = [], 0, 0
+
+    def work(k):
+        c = chunks[k]
+        raw, n = _page(lay, c[0], c[-1])
+        fn = f"pagina_{k:04d}.json.gz"
+        save(os.path.join(pages_dir, fn), gzip.compress(raw, mtime=0))
+        return {"file": fn, "objectid": [c[0], c[-1]], "n": n, "esperados": len(c), "sha256_json": sha256(raw)}
+
+    with ThreadPoolExecutor(3) as ex:
+        for k, r in enumerate(ex.map(work, range(len(chunks)))):
+            pages.append(r)
+            n_tot += max(r["n"], 0)
+            if r["n"] != r["esperados"]:
+                bad += 1
+                log(f"  AVISO {r['file']}: {r['n']} recintos, se esperaban {r['esperados']}")
+            if k % 50 == 0:
+                log(f"  {r['file']}: {n_tot} recintos acumulados, {time.time() - t0:.0f} s")
     with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump({"fuente": "Recintes SIGPAC maxima actualitat Illes Balears (FOGAIBA, IDEIB, " + lay + ")",
                    "licencia": "CC BY-SA (Administracio de la Comunitat Autonoma de les Illes Balears; ver iteminfo.json)",
-                   "descargado_utc": now(), "n_recintos_capa": len(ids), "n_recintos_descargados": n_tot,
+                   "consulta": "rangos de SIGPAC_FOGAIBA.OBJECTID; ESRI JSON EPSG:25831; maxAllowableOffset 1 m",
+                   "descargado_utc": now(), "n_recintos_capa": len(ids), "n_recintos_regadio_capa": n_reg,
+                   "n_recintos_descargados": n_tot, "paginas_incompletas": bad,
                    "paginas_fuera_de_git": "release datos-09, sigpac_ib_paginas.tar.gz", "paginas": pages},
                   f, ensure_ascii=False, indent=1)
-    log(f"SIGPAC: {n_tot} de {len(ids)} recintos descargados")
-
+    log(f"SIGPAC: {n_tot} de {len(ids)} recintos descargados; {bad} paginas incompletas; {time.time() - t0:.0f} s")
+    if n_tot < 0.99 * len(ids):
+        sys.exit("SIGPAC: descarga incompleta (> 1 % sin bajar)")
 
 def sigpac_queries(out):
     """Sondeo de variantes de consulta a la capa del IDEIB (la consulta con geometria por rangos fallo)."""

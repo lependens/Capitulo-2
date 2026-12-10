@@ -1,7 +1,6 @@
 """Estudio 09, A3 y A4: agregados de los recintos SIGPAC de Baleares (se ejecuta en Actions; necesita geopandas).
 
-Entrada: carpeta con los ficheros de recintos SIGPAC descargados por tools/download_09.py (GeoPackage o Shapefile,
-uno por municipio). Salida (en results/, pequena, en git):
+Entrada: carpeta con las paginas ESRI JSON (gzip) de recintos SIGPAC descargadas por tools/download_09.py. Salida (en results/, pequena, en git):
 - sigpac_fracciones.csv: por punto (9 SiAR y estaciones AEMET de Baleares) y radio (500 m, 1 km, 5 km):
   superficie de recintos dentro del circulo (tierra), superficie de recintos con coeficiente de regadio > 0, la
   misma ponderada por el coeficiente, y las fracciones.
@@ -31,44 +30,49 @@ CRS = 25831
 RADII = (500, 1000, 5000)
 
 
-def _col(cols, *names):
-    low = {c.lower(): c for c in cols}
-    for n in names:
-        if n in low:
-            return low[n]
-    for c in cols:
-        if any(n in c.lower() for n in names):
-            return c
-    return None
+def _signed_area(r):
+    x = np.asarray([p[0] for p in r]); y = np.asarray([p[1] for p in r])
+    return 0.5 * float(np.dot(x[:-1], y[1:]) - np.dot(x[1:], y[:-1]))
 
 
-def read_all(src: Path):
+def esri_polygon(rings):
+    """Anillos ESRI (exteriores en sentido horario, huecos antihorario) -> (Multi)Polygon de shapely."""
+    from shapely.geometry import MultiPolygon, Point, Polygon
+    rings = [[(p[0], p[1]) for p in r] for r in rings if len(r) >= 4]
+    ext = [r for r in rings if _signed_area(r) < 0]
+    holes = [r for r in rings if _signed_area(r) >= 0]
+    if not ext:                      # orientacion invertida: se toman todos como exteriores
+        ext, holes = rings, []
+    polys = [[Polygon(e), []] for e in ext]
+    for h in holes:
+        for pp in polys:
+            if pp[0].contains(Point(h[0])):
+                pp[1].append(h)
+                break
+    out = [Polygon(p.exterior.coords, hs) for p, hs in polys]
+    return out[0] if len(out) == 1 else MultiPolygon(out)
+
+
+def read_pages(src: Path):
+    """Paginas ESRI JSON (gzip) de tools/download_09.py -> GeoDataFrame en EPSG:25831."""
+    import gzip
     import geopandas as gpd
-    files = sorted(list(src.rglob("*.gpkg")) + list(src.rglob("*.shp")) + list(src.rglob("*.geojson")))
-    parts = []
-    for f in files:
-        import pyogrio
-        layers = [l[0] for l in pyogrio.list_layers(f)] if f.suffix == ".gpkg" else [None]
-        for lyr in layers:
-            if lyr is not None and "recinto" not in lyr.lower() and len(layers) > 1:
+    F = "SIGPAC_FOGAIBA."
+    rows, geoms = [], []
+    files = sorted(src.glob("pagina_*.json.gz"))
+    for k, f in enumerate(files):
+        j = json.loads(gzip.decompress(f.read_bytes()))
+        for ft in j.get("features", []):
+            g = ft.get("geometry") or {}
+            if not g.get("rings"):
                 continue
-            g = gpd.read_file(f, layer=lyr) if lyr else gpd.read_file(f)
-            if g.empty or g.geometry is None:
-                continue
-            c = _col(g.columns, "coef_regadio", "coef_regad", "coef_rega", "regadio")
-            if c is None:
-                print(f"  {f.name}:{lyr} sin coeficiente de regadio; columnas {list(g.columns)[:20]}", flush=True)
-                continue
-            u = _col(g.columns, "uso_sigpac", "uso")
-            m = _col(g.columns, "municipio")
-            out = gpd.GeoDataFrame({"coef_regadio": pd.to_numeric(g[c], errors="coerce").fillna(0),
-                                    "uso": g[u].astype(str) if u else "",
-                                    "municipio": g[m].astype(str) if m else f.stem},
-                                   geometry=g.geometry, crs=g.crs).to_crs(CRS)
-            parts.append(out)
-            if len(parts) % 25 == 1:
-                print(f"  {f.name}:{lyr}: {len(out)} recintos, {int((out.coef_regadio > 0).sum())} con regadio", flush=True)
-    return gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), crs=f"EPSG:{CRS}")
+            a = ft["attributes"]
+            geoms.append(esri_polygon(g["rings"]))
+            rows.append({"objectid": a.get(F + "OBJECTID"), "coef_regadio": a.get(F + "COEF_REGAD") or 0,
+                         "uso": a.get(F + "USO_SIGPAC") or "", "municipio": a.get(F + "MUNICIPIO")})
+        if k % 100 == 0:
+            print(f"  {f.name}: {len(rows)} recintos leidos", flush=True)
+    return gpd.GeoDataFrame(pd.DataFrame(rows), geometry=geoms, crs=f"EPSG:{CRS}")
 
 
 def points():
@@ -101,7 +105,7 @@ def fractions(rec, pts):
 def main():
     src, res = Path(sys.argv[1]), Path(sys.argv[2])
     res.mkdir(parents=True, exist_ok=True)
-    rec = read_all(src)
+    rec = read_pages(src)
     rec = rec[rec.geometry.notna() & ~rec.geometry.is_empty]
     rec["geometry"] = rec.geometry.make_valid()
     print(f"Total: {len(rec)} recintos; {int((rec.coef_regadio > 0).sum())} con coef. de regadio > 0", flush=True)
