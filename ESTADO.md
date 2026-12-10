@@ -2,7 +2,7 @@
 
 **Léelo primero si vuelves tras unos días.** Es la única página que dice qué está en marcha, quién lo lleva y a qué espera. Los resultados no están aquí: están en el README de cada estudio y, resumidos, en [`docs/IDEAS_Y_MEJORAS.md`](docs/IDEAS_Y_MEJORAS.md).
 
-Última actualización: 2026-12-09 (chat del 08.1).
+Última actualización: 2026-12-10 (chat director: boletín y traspaso).
 
 ## En marcha y pendiente (por prioridad)
 
@@ -26,7 +26,7 @@
 | 7c | Revisión externa 1: lo que decide Josep | Cerrar la comunicación (resumen hasta el 12 mar 2027; texto hasta el 21 may) | Josep y tutor | **Josep**: **E5** solo falta Zenodo (error de verificación al registrarse). **E7 decidido** (RMSE diario principal + semanal siempre en conclusiones) y **E6 resuelto** por el director: ver `articulo/DECISIONES_E6_E7.md`. **E1 hecho**: 2 m según el manual de la web SiAR; las fichas no dan la altura (`articulo/REVISION_EXTERNA_1.md`, sección 4) | — | 2026-12-08 |
 | 7e | [09 Viento SiAR–AEMET y entorno regado (Baleares)](studies/09_viento_entorno_baleares/README.md) | Saber si el «viento doble» de Open-Meteo es error del producto o estaciones SiAR abrigadas; cobertura de la superficie regada | chat del 09 | **ejecutado** | Regla 3: SiAR/AEMET 0,61 y Open-Meteo/AEMET 1,31 (verano 1,05), dos tercios de la diferencia en SiAR; deriva > 2 %/año en IB04, IB08, IB10; SIGPAC no explica el sesgo; 71 % del regadío a < 10 km. Aviso enviado al chat del artículo | 2026-12-10 |
 | 7f | [03.5.1 Confirmación ampliada](studies/03_5_1_confirmacion_ampliada/README.md) | Segunda confirmación independiente y deriva del sesgo (¿recalibrar?) | chat del 03.5.1 (**abrir a principios de mayo de 2027**) | **tiempo** (V1 hasta el 30 abr 2027; V2 hasta el 31 oct 2027) y **Josep** (SIAR Sync de Baleares hasta el final de cada ventana) | Criterios congelados | 2026-12-09 |
-| 6b | [Boletín de los lunes](prototipo_web/BOLETIN.md) | Mandar cada lunes cuánto regar por parcela | chat del prototipo | **Josep** (cuenta de Brevo, remitente y secreto `BREVO_API_KEY`) | Política de privacidad, formulario y envío | 2026-12-08 |
+| 6b | [Boletín de los lunes](prototipo_web/BOLETIN.md) | Mandar cada lunes cuánto regar por parcela | chat del prototipo | **Josep** (alta de prueba en `?boletin=prueba`, secreto `BOLETIN_CORREO_PRUEBA` y `boletin → prueba`) | Formulario de Brevo creado y conectado en modo prueba (PR #175; doble opt-in, campos EMAIL, PARCELAS, OPT_IN). Si la prueba va bien: `BOLETIN_SOLO_PRUEBA = false` y `BOLETIN_ACTIVO = si` | 2026-12-10 |
 | — | Capturas diarias: `daily_forecast`, `ecmwf_forecast`, `oficial_forecast` | Datos que no se pueden reconstruir (04 fase B, L26) | Actions (automático) | — | Revisar si un workflow falla | 2026-12-02 |
 
 ## Cerrado (detalle en cada estudio)
