@@ -201,11 +201,59 @@ def sigpac(out, pages_dir):
     log(f"SIGPAC: {n_tot} de {len(ids)} recintos descargados")
 
 
+def sigpac_queries(out):
+    """Sondeo de variantes de consulta a la capa del IDEIB (la consulta con geometria por rangos fallo)."""
+    lay = IDEIB + "/1/query?"
+    F = "SIGPAC_FOGAIBA."
+    tests = {
+        "json_coef_geom": {"where": F + "COEF_REGAD>0", "outFields": "*", "returnGeometry": "true",
+                           "resultRecordCount": "2", "f": "json"},
+        "geojson_coef": {"where": F + "COEF_REGAD>0", "outFields": "*", "resultRecordCount": "2", "outSR": "4326",
+                         "f": "geojson"},
+        "objectids": {"objectIds": "8591731,8591732", "outFields": "*", "f": "json"},
+        "rango_oid": {"where": f"{F}OBJECTID>=8591731 AND {F}OBJECTID<=8591735", "outFields": F + "OBJECTID",
+                      "returnGeometry": "false", "f": "json"},
+        "rango_oid_geom": {"where": f"{F}OBJECTID>=8591731 AND {F}OBJECTID<=8591735", "outFields": F + "COEF_REGAD",
+                           "f": "json"},
+        "envelope": {"geometry": "468000,4380000,469000,4381000", "geometryType": "esriGeometryEnvelope",
+                     "inSR": "25831", "spatialRel": "esriSpatialRelIntersects", "outFields": F + "COEF_REGAD",
+                     "f": "json"},
+        "envelope_nofields": {"geometry": "468000,4380000,469000,4381000", "geometryType": "esriGeometryEnvelope",
+                              "inSR": "25831", "f": "json"},
+        "ids_coef": {"where": F + "COEF_REGAD>0", "returnIdsOnly": "true", "f": "json"},
+        "offset_nogeom": {"where": F + "COEF_REGAD>0", "outFields": F + "OBJECTID", "returnGeometry": "false",
+                          "resultOffset": "2000", "resultRecordCount": "3", "f": "json"},
+    }
+    for name, q in tests.items():
+        s, _h, b = get(lay + parse.urlencode(q), attempts=2)
+        b = b or b""
+        try:
+            j = json.loads(b)
+            info = f"features={len(j.get('features', []))} ids={len(j.get('objectIds') or [])} err={j.get('error')}"
+        except Exception:  # noqa: BLE001
+            info = "no JSON"
+        log(f"[{name}] HTTP {s} {len(b)} B {info} :: {b[:400]!r}")
+    for u in ("https://ideib.caib.es/geoserveis/rest/services/public?f=json",
+              "https://ideib.caib.es/geoserveis/services/public/GOIB_SIGPAC_IB/MapServer/WFSServer?service=WFS&request=GetCapabilities",
+              "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_SIGPAC_IB/MapServer/1?f=json"):
+        s, _h, b = get(u, attempts=2)
+        b = b or b""
+        hit = re.findall(rb"[^\"<>]*SIGPAC[^\"<>]*", b)[:20]
+        log(f"[{u}] HTTP {s} {len(b)} B; SIGPAC: {hit}; inicio {b[:300]!r}")
+        if "MapServer/1?f=json" in u:
+            for k in (b"drawingInfo", b"hasZ", b"supportedQueryFormats", b"maxRecordCount", b"geometryField",
+                      b"supportsAdvancedQueries", b"standardizedQueries"):
+                i = b.find(k)
+                log(f"   {k.decode()}: {b[i:i + 200]!r}" if i >= 0 else f"   {k.decode()}: -")
+
+
 def main():
     out, what = sys.argv[1], sys.argv[2]
     if what == "probe":
         fichas(out)
         sigpac_probe(out)
+    elif what == "sigpacq":
+        sigpac_queries(out)
     elif what == "sigpac":
         sigpac(out, sys.argv[3] if len(sys.argv) > 3 else os.path.join(out, "_sigpac_paginas"))
     elif what == "aemet":

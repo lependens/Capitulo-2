@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "probe | aemet | sigpac"
+        description: "probe | aemet | sigpac | sigpacq"
         default: probe
 
 permissions:
