@@ -11,6 +11,7 @@ Propuesta del chat director (2026-12-08, E5 de la revisión externa 1). La decid
 | ERA5, ERA5-Land, AgERA5 (Copernicus) y DEM de Copernicus | Licencia de Copernicus (CC BY 4.0 para ERA5), con su atribución | — |
 | ECMWF datos abiertos | CC BY 4.0, con su atribución | — |
 | AEMET OpenData | Reutilización citando a AEMET como fuente | — |
+| **SIGPAC de Baleares** (FOGAIBA, IDE de les Illes Balears; estudio 09) | **CC BY-SA** de la Administració de la Comunitat Autònoma de les Illes Balears | Los agregados derivados (`studies/09_viento_entorno_baleares/results/sigpac_*`) se publican con **CC BY-SA** (compartir igual), no con la CC BY 4.0 del resto. Cita: «SIGPAC, FOGAIBA, Govern de les Illes Balears (IDEIB)». Las páginas crudas, en la release `datos-09` |
 
 **Sello de tiempo de los criterios:** cada *release* archivada en Zenodo lleva DOI y fecha. Lo que la fecha puede probar:
 - **Criterios todavía sin datos** (07 y adenda 7.1, 03.6, 05.2.1, 04 v4/v4.1): el sello de Zenodo es un prerregistro externo de verdad. Hay que archivar ya.
