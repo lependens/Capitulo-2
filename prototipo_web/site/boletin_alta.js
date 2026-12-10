@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   var ACCION = window.BOLETIN_FORM_ACCION || "";   // URL del formulario de Brevo (boletin_config.js)
+  // Modo prueba: con BOLETIN_SOLO_PRUEBA la seccion solo aparece abriendo la web con ?boletin=prueba
+  if (window.BOLETIN_SOLO_PRUEBA && !/[?&]boletin=prueba(&|$)/.test(location.search)) ACCION = "";
   var MAX = 3, parcelas = [], puntos = null;
   var T = {
     es: { titulo: "Recibe el boletín de los lunes", intro: "Cada lunes, un correo con la ET0, la lluvia y cuánto regar en tus parcelas (hasta 3). Gratis y sin publicidad.",
@@ -60,6 +62,7 @@
            " <a href='privacidad.html' target='_blank' rel='noopener'>" + t("politica") + "</a>.</label>",
            "<input type='text' name='email_address_check' value='' class='oculto' tabindex='-1' autocomplete='off' aria-hidden='true'>",
            "<input type='hidden' name='locale' value='" + (document.documentElement.lang === "ca" ? "ca" : "es") + "'>",
+           "<input type='hidden' name='html_type' value='simple'>",
            "<button type='submit' class='boton'>" + t("enviar") + "</button><p class='nota'>" + t("nota") + "</p></form>");
     el.innerHTML = h.join("");
     $("b_anadir").addEventListener("click", anadir);

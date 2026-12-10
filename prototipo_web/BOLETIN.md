@@ -60,7 +60,8 @@ Cada lunes por la mañana, un correo corto **para cada una de sus parcelas** (ha
    - Bloque **RGPD / casilla de consentimiento** obligatorio, que enlace a `https://lependens.github.io/Capitulo-2/privacidad.html`.
    - **Confirmación: doble opt-in**, con la plantilla de confirmación de Brevo y página de gracias por defecto.
 3. Guardar, ir a **Compartir → Insertar (HTML)** y pegarme la URL del `action="https://…sibforms.com/serve/…"` del formulario. Yo la pongo en `boletin_config.js` y la sección aparece en la web.
-4. Darte de alta tú con el formulario y confirmar. Guardar tu correo como secreto `BOLETIN_CORREO_PRUEBA` y lanzar **boletin → `prueba`**.
+3b. **Hecho (2026-12-10):** formulario «Alta boletin ET0» creado (campos `EMAIL`, `PARCELAS`, `OPT_IN`; lista «Boletin ET0 Baleares»; doble opt-in; tras confirmar redirige a la web con `?suscrito=1`). La URL está en `boletin_config.js` con `BOLETIN_SOLO_PRUEBA = true`: la sección solo aparece abriendo la web con **`?boletin=prueba`**. Para abrirla a todos, poner `false`.
+4. Darte de alta tú con el formulario (https://lependens.github.io/Capitulo-2/?boletin=prueba) y confirmar. Guardar tu correo como secreto `BOLETIN_CORREO_PRUEBA` y lanzar **boletin → `prueba`**.
 5. Cuando el correo de prueba esté bien: variable del repo `BOLETIN_ACTIVO` = `si` (Settings → Secrets and variables → Actions → Variables). Desde el lunes siguiente, envío real.
 
 ---
