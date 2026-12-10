@@ -1,0 +1,53 @@
+capa.json: HTTP 200, 7244 bytes
+servicio.json: HTTP 200, 10662 bytes
+iteminfo.json: HTTP 200, 4339 bytes
+SIGPAC: 737524 recintos en la capa; 34107 con coeficiente de regadio > 0
+  pagina_0000.json.gz: 1000 recintos acumulados, 2 s
+  pagina_0050.json.gz: 51000 recintos acumulados, 26 s
+  pagina_0100.json.gz: 101000 recintos acumulados, 51 s
+  pagina_0150.json.gz: 151000 recintos acumulados, 73 s
+  pagina_0200.json.gz: 201000 recintos acumulados, 97 s
+  pagina_0250.json.gz: 251000 recintos acumulados, 119 s
+  pagina_0300.json.gz: 301000 recintos acumulados, 141 s
+  pagina_0350.json.gz: 351000 recintos acumulados, 166 s
+  pagina_0400.json.gz: 401000 recintos acumulados, 187 s
+  pagina_0450.json.gz: 451000 recintos acumulados, 210 s
+  pagina_0500.json.gz: 501000 recintos acumulados, 233 s
+  pagina_0550.json.gz: 551000 recintos acumulados, 256 s
+  pagina_0600.json.gz: 601000 recintos acumulados, 279 s
+  pagina_0650.json.gz: 651000 recintos acumulados, 302 s
+  pagina_0700.json.gz: 701000 recintos acumulados, 325 s
+SIGPAC: 737524 de 737524 recintos descargados; 0 paginas incompletas; 341 s
+  pagina_0000.json.gz: 1000 recintos leidos
+  pagina_0100.json.gz: 101000 recintos leidos
+  pagina_0200.json.gz: 201000 recintos leidos
+  pagina_0300.json.gz: 301000 recintos leidos
+  pagina_0400.json.gz: 401000 recintos leidos
+  pagina_0500.json.gz: 501000 recintos leidos
+  pagina_0600.json.gz: 601000 recintos leidos
+  pagina_0700.json.gz: 701000 recintos leidos
+Total: 737524 recintos; 34107 con coef. de regadio > 0
+{
+ "recintos": 737524,
+ "recintos_regadio": 34107,
+ "ha_total": 498161.5533216098,
+ "ha_recintos_regadio": 20086.067750000002,
+ "ha_regadas_ponderadas": 19796.3448709,
+ "usos_regadio_ha": {
+  "TA": 15434.2,
+  "FS": 1058.9,
+  "CI": 1015.5,
+  "OV": 858.8,
+  "VI": 831.6,
+  "FY": 444.5,
+  "IV": 174.5,
+  "PS": 136.5,
+  "TH": 62.1,
+  "CF": 23.8,
+  "VO": 12.0,
+  "FL": 11.8,
+  "OP": 7.9,
+  "FF": 4.5,
+  "OF": 3.4
+ }
+}
