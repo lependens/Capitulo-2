@@ -74,5 +74,42 @@ class Limpieza061Test(unittest.TestCase):
         self.assertEqual(ny, 8)
 
 
+@unittest.skipUnless(HAVE, "requiere numpy, pandas y scikit-learn")
+class Run061Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.R = _load("estudio06_1_run", "studies/06_1_limpieza_hgb/run061.py")
+
+    def test_ventana_solo_pasado_y_huecos(self):
+        import numpy as np
+        import pandas as pd
+        dates = pd.date_range("2019-01-01", "2019-01-10").strftime("%Y-%m-%d").tolist()
+        om = pd.DataFrame({"station_code": "A", "date": dates})
+        for v in self.R.WIN_VARS:
+            om[v] = np.arange(10, dtype=float)
+        om = om.drop(index=5)                       # hueco el dia 6
+        w = self.R.windows(om).set_index("date")
+        self.assertEqual(len(w), 10)                # calendario completo
+        self.assertTrue(np.isnan(w.loc[dates[1], "et0_om_mm_m3"]))
+        self.assertAlmostEqual(w.loc[dates[4], "et0_om_mm_m3"], 3.0)      # (2 + 3 + 4) / 3, sin el dia 5
+        self.assertTrue(np.isnan(w.loc[dates[6], "et0_om_mm_m3"]))       # la ventana toca el hueco
+        self.assertAlmostEqual(w.loc[dates[8], "et0_om_mm_m3"], 7.0)
+        self.assertTrue(np.isnan(w.loc[dates[9], "tmax_c_m7"]))
+
+    def test_desempate(self):
+        sc = {"A": 9.0, "B": 9.15, "C": 9.3}
+        nc = {"A": 20, "B": 12, "C": 5}
+        self.assertEqual(self.R.choose(sc, nc), "B")
+        self.assertEqual(self.R.choose({"A": 9.0, "B": 9.0}, {"A": 12, "B": 12}), "A")
+
+    def test_candidatos(self):
+        c = self.R.CANDIDATES
+        self.assertEqual(len(c), 7)
+        self.assertNotIn("altitude_m", c["B1_SIN_ALT"] + c["B2_TERRENO_REL"] + c["B4_TERRENO_VENTANA"])
+        self.assertIn("altitude_m", c["B0_S0_LIMPIO"])
+        self.assertEqual(c["B5_TV_2017"], c["B4_TERRENO_VENTANA"])
+        self.assertEqual(c["B6_SIN_ALT_2017"], c["B1_SIN_ALT"])
+
+
 if __name__ == "__main__":
     unittest.main()
