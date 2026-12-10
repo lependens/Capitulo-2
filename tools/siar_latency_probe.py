@@ -31,6 +31,12 @@ COMPLETE_FIELDS = ["TempMax", "TempMin", "TempMedia", "HumedadMedia", "HumedadMa
                    "VelViento", "Radiacion", "EtPMon"]
 CHECK_HOURS = [6, 8, 10, 12]
 READ_RULE = dict(hora=8, fraccion=0.90, revision_mm=0.05)
+# Anadido el 09-12-2026 para el estudio 03.6 (config/thresholds_v3_6.json), sin mirar ninguna latencia:
+# disponibilidad del dia d a la hora HH de d+k (k = 1..7, retraso hasta el lunes del calculo semanal) y efecto
+# de las revisiones en la suma semanal. No cambia ninguna columna ni lectura anterior.
+LAGS = range(1, 8)
+WEEK_REVISION_PCT = 1.0
+WEEKDAYS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 STATE_COLS = ["run_id", "inicio_utc", "fin_utc", "hora_local", "estado", "barrido", "detalle",
               "peticiones_dia", "max_peticiones_dia", "registros_dia", "max_registros_dia"]
 STATION_COLS = ["run_id", "captura_utc", "estacion", "consulta", "fecha_ini", "fecha_fin",
@@ -331,6 +337,27 @@ def analyze_day(est, d, queries, obs):
         else:
             v = "sin_determinar"
         out[f"disponible_{hh:02d}h"] = v
+    # 03.6: disponible a las HH de d+k. "fuera_de_ventana" si la captura acabo antes de esa hora sin saberse
+    # (dia censurado al final de O1): no cuenta en la proporcion de ese retraso.
+    for k in LAGS:
+        for hh in CHECK_HOURS:
+            cut = datetime.combine(d + timedelta(days=k), time(hh), TZ).astimezone(timezone.utc)
+            if first_c is not None and first_c <= cut:
+                v = "si"
+            elif first_c is None and queries[-1] < cut:
+                v = "fuera_de_ventana"
+            elif first_c is None or any(cut < q < first_c for q in queries):
+                v = "no" if any(q > cut for q in queries) else "fuera_de_ventana"
+            else:
+                v = "sin_determinar"
+            out[f"disp_d{k}_{hh:02d}h"] = v
+    out["dia_semana"] = WEEKDAYS[d.weekday()]
+    if first_c is not None:
+        loc = first_c.astimezone(TZ)
+        out["dias_tras_d_primera_completa"] = (loc.date() - d).days
+        out["hora_local_primera_completa"] = loc.hour
+    else:
+        out["dias_tras_d_primera_completa"] = out["hora_local_primera_completa"] = ""
     # revisiones desde la primera aparicion completa
     seq = [by_ts[t] for t in sorted(by_ts) if first_c is not None and t >= first_c]
     changes, fields, max_det = 0, set(), 0.0
@@ -341,6 +368,13 @@ def analyze_day(est, d, queries, obs):
             ea, eb = fnum(a.get("EtPMon")), fnum(b.get("EtPMon"))
             if ea is not None and eb is not None:
                 max_det = max(max_det, abs(eb - ea))
+    first_v = fnum(seq[0].get("EtPMon")) if seq else None
+    last_v = fnum(seq[-1].get("EtPMon")) if seq else None
+    first_last = sorted(k for k in COMPLETE_FIELDS if seq and seq[0].get(k) != seq[-1].get(k))
+    out.update(EtPMon_primero=first_v if first_v is not None else "",
+               EtPMon_ultimo=last_v if last_v is not None else "",
+               delta_EtPMon_primero_ultimo=round(last_v - first_v, 4) if first_v is not None and last_v is not None
+               else "", variables_cambiadas_primero_ultimo=";".join(first_last))
     out.update(n_revisiones=changes, variables_revisadas=";".join(sorted(fields)),
                max_abs_delta_EtPMon=round(max_det, 4),
                seguimiento_hasta_utc=iso(max(by_ts)) if by_ts else "")
@@ -398,9 +432,10 @@ def summarize(days):
             b[f"frac_{k}"] = (sum(r[k] == "si" for r in rows) / len(rows)) if rows else None
             b[f"sin_determinar_{hh:02d}h"] = sum(r[k] == "sin_determinar" for r in rows)
         return b
-    per = {}
+    per, wd = {}, {}
     for r in days:
         per.setdefault(r["estacion"], []).append(r)
+        wd.setdefault(r.get("dia_semana", ""), []).append(r)
     glob = block(days)
     reading = None
     if days:
@@ -413,8 +448,61 @@ def summarize(days):
             primera_hora_con_90=hour90,
             recalcular_dias_servidos=bool(glob["max_abs_delta_EtPMon"] and
                                           glob["max_abs_delta_EtPMon"] > READ_RULE["revision_mm"]))
+    week = weekly_revisions(days)
+    if reading is not None:
+        reading["recalcular_semana_si_siar_revisa"] = bool(week["max_abs_pct"] is not None and
+                                                          week["max_abs_pct"] > WEEK_REVISION_PCT)
     return dict(diseno="studies/03_5_confirmacion_2026/O1_DISENO.md", global_=glob,
-                por_estacion={k: block(v) for k, v in sorted(per.items())}, lectura=reading)
+                por_estacion={k: block(v) for k, v in sorted(per.items())},
+                por_dia_semana={k: block(wd[k]) for k in WEEKDAYS if k in wd},
+                disponible_por_retraso=lag_table(days), hora_primera_completa=hour_histogram(days),
+                revision_semanal=week, lectura=reading)
+
+
+def lag_table(days):
+    """03.6: fraccion de estacion-dias disponibles a las HH de d+k, sin los dias fuera de ventana."""
+    out = {}
+    for k in LAGS:
+        for hh in CHECK_HOURS:
+            col = f"disp_d{k}_{hh:02d}h"
+            vals = [r[col] for r in days if r.get(col, "fuera_de_ventana") != "fuera_de_ventana"]
+            out[col] = dict(n=len(vals), frac_si=(sum(v == "si" for v in vals) / len(vals)) if vals else None,
+                            sin_determinar=sum(v == "sin_determinar" for v in vals))
+    return out
+
+
+def hour_histogram(days):
+    """Cuantos estacion-dias se completan por primera vez en cada (dias tras d, hora local)."""
+    h = {}
+    for r in days:
+        if r.get("hora_local_primera_completa", "") == "":
+            continue
+        key = f"d+{r['dias_tras_d_primera_completa']} {int(r['hora_local_primera_completa']):02d}h"
+        h[key] = h.get(key, 0) + 1
+    return dict(sorted(h.items()))
+
+
+def weekly_revisions(days):
+    """Efecto de las revisiones en la suma lunes-domingo de EtPMon: 100 * (ultimo - primero) / ultimo, por
+    estacion y semana con los 7 dias completos en O1."""
+    by = {}
+    for r in days:
+        if r.get("EtPMon_primero", "") == "" or r.get("EtPMon_ultimo", "") == "":
+            continue
+        d = date.fromisoformat(r["fecha"])
+        by.setdefault((r["estacion"], d - timedelta(days=d.weekday())), []).append(r)
+    pct = []
+    for (est, mon), rows in sorted(by.items()):
+        if len(rows) == 7:
+            first = sum(float(r["EtPMon_primero"]) for r in rows)
+            last = sum(float(r["EtPMon_ultimo"]) for r in rows)
+            if last > 0:
+                pct.append(dict(estacion=est, lunes=mon.isoformat(), pct=round(100 * (last - first) / last, 4)))
+    a = [abs(p["pct"]) for p in pct]
+    return dict(regla=f"> {WEEK_REVISION_PCT} % -> recalcular la semana pasada cuando SIAR revisa",
+                n_semanas=len(pct), semanas_con_cambio=sum(x > 0 for x in a),
+                semanas_mas_de_1pct=sum(x > WEEK_REVISION_PCT for x in a),
+                max_abs_pct=max(a) if a else None, detalle=[p for p in pct if p["pct"] != 0])
 
 
 def main(argv=None):

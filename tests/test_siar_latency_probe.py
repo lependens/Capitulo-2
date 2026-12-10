@@ -295,6 +295,41 @@ class TestAnalysis(unittest.TestCase):
         self.assertEqual(r["disponible_06h"], "sin_determinar")
         self.assertEqual(r["disponible_12h"], "si")
 
+    def test_lag_availability_weekday_and_censoring(self):
+        # 03.6: publica a las 10:00 de d+2; 4 dias de capturas horarias (hasta el 5-12 a las 01:41 locales)
+        w = fake_worker(pub_after(34))
+        run_hours(w, self.raw, datetime(2026, 12, 1, 0, 41, tzinfo=timezone.utc), 96)
+        s = probe.analyze(raw=self.raw, out=self.out)
+        r = self.days()[("IB01", "2026-12-01")]
+        self.assertEqual(r["dia_semana"], "martes")
+        self.assertEqual((r["disp_d1_12h"], r["disp_d2_08h"], r["disp_d2_10h"], r["disp_d2_12h"], r["disp_d3_06h"]),
+                         ("no", "no", "sin_determinar", "si", "si"))
+        self.assertEqual((r["dias_tras_d_primera_completa"], r["hora_local_primera_completa"]), ("2", "10"))
+        # el 3-12 se publicaria el 5-12 a las 10:00, despues de la ultima captura: censurado desde d+2
+        r3 = self.days()[("IB01", "2026-12-03")]
+        self.assertEqual((r3["disp_d1_08h"], r3["disp_d2_08h"]), ("no", "fuera_de_ventana"))
+        lag = s["disponible_por_retraso"]
+        self.assertEqual(lag["disp_d1_12h"]["frac_si"], 0.0)
+        self.assertEqual(lag["disp_d3_06h"]["frac_si"], 1.0)
+        self.assertLess(lag["disp_d2_08h"]["n"], lag["disp_d1_08h"]["n"])
+        self.assertIn("d+2 10h", s["hora_primera_completa"])
+
+    def test_weekly_revision_effect(self):
+        # semana completa 7-13 dic (lunes-domingo): EtPMon 2,0 al publicarse y 2,1 dos dias despues (+4,8 %)
+        val = lambda now, d: "2.0" if now < probe.local_midnight(d + timedelta(days=3)) else "2.1"
+        w = fake_worker(pub_after(2, val))
+        start = datetime(2026, 12, 6, 0, 41, tzinfo=timezone.utc)
+        run_hours(w, self.raw, start, 24 * 12)
+        s = probe.analyze(raw=self.raw, out=self.out)
+        wk = s["revision_semanal"]
+        lunes = [x for x in wk["detalle"] if x["lunes"] == "2026-12-07"]
+        self.assertEqual(len(lunes), 1)
+        self.assertAlmostEqual(lunes[0]["pct"], 100 * 0.1 / 2.1, places=3)
+        self.assertTrue(s["lectura"]["recalcular_semana_si_siar_revisa"])
+        r = self.days()[("IB01", "2026-12-08")]
+        self.assertAlmostEqual(float(r["delta_EtPMon_primero_ultimo"]), 0.1)
+        self.assertEqual(r["variables_cambiadas_primero_ultimo"], "EtPMon")
+
 
 @unittest.skipUnless((CAP1 / "siar-sync" / "siar_worker.py").exists(), "sin checkout de Capitulo-1")
 class TestRealWorkerInterface(unittest.TestCase):
