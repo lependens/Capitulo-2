@@ -1,0 +1,41 @@
+{
+ "culture": "es-ES",
+ "name": "GOIB_SIGPAC_IB",
+ "guid": "D51C6C54-C4F1-4B68-8EEA-E2A04D61718D",
+ "catalogPath": "",
+ "snippet": "Servei de mapa amb la cau o catxé dels recintes SIGPAC més actual.",
+ "description": "<div style='text-align:Left;font-size:12pt'><div><div><p><span>Sistema d<\/span><span>'<\/span><span>Informació Geogràfica de la Política Agrària Comú dels recintes agrícoles (SIGPAC), permet identificar geogràficament els recintes declarats pels agricultors i ramaders, a qualsevol règim de ajudes relacionat amb la superfície cultivada o aprofitada pel ramat. El servei Inclou les franges de protecció als marges dels cursos d'aigua per aplicació de la BCAM4.<\/span><\/p><p><span>BCAM4: No aplicar fertilitzants ni fitosanitaris (en franges d'amplada mínima a 5 metres d'amplada al llarg dels cursos d'aigua, així com embassaments, llacs i llacunes (capa SIGPAC)). No realitzar producció agrícola (llevat de plantacions ja existents i la sembra de flora silvestre, pasturatge o sega).<\/span><\/p><p><span /><\/p><p><span>METADADA COMPLETA I URL DEL SERVEI WMS<\/span><\/p><p style='margin:0 0 0 0;'><span><span>(ES) Sistema de Información Geográfica de la Política Agraria Común de los recintos agrícolas (SIGPAC), permite identificar geográficamente los recintos declarados por los agricultores y ganaderos, a cualquier régimen de ayudas relacionado con la superficie cultivada o aprovechada por el ganado. El servicio incluye las franjas de protección en los márgenes de los cursos de agua por aplicación de la BCAM 4.<\/span><\/span><\/p><p style='margin:0 0 0 0;'><span><span>BCAM4: No aplicar fertilizantes ni fitosanitarios (en franjas de ancho mínimo a 5 metros de ancho a lo largo de los cursos de agua, así como embalses, lagos y lagunas (capa SIGPAC)). No realizar producción agrícola (salvo plantaciones ya existentes y la siembra de flora silvestre, pastoreo o siega).<\/span><\/span><\/p><p><p style='margin:0 0 0 0;'><span><span>(EN) The Geographic Information System of the Common Agricultural Policy of agricultural sites (SIGPAC), allows to identify geographically the enclosures declared by farmers and farmers, to any aid scheme related to the area cultivated or taken advantage of by the herd. The service includes protection strips on the banks of watercourses by application of BCAM 4.<\/span><\/span><\/p><p style='margin:0 0 0 0;'><span><span>BCAM4: Do not apply fertilizers or plant protection products (in strips with a minimum width of 5 meters along watercourses, as well as reservoirs, lakes and lagoons (SIGPAC layer)). Do not carry out agricultural production (except for existing plantations and the sowing of wild flora, grazing or mowing).<\/span><\/span><\/p><p><span /><\/p><\/div><\/div><\/div><\/p>",
+ "summary": "Servei de mapa amb la cau o catx&eacute; dels recintes SIGPAC m&eacute;s actual.",
+ "title": "Recintes SIGPAC Illes Balears",
+ "tags": [
+  "FOGAIBA",
+  "SIGPAC",
+  "AGRICULTURA",
+  "PARCELAS AGRICOLAS",
+  "PARCEL·LES AGRÍCOLES"
+ ],
+ "type": "Map Service",
+ "typeKeywords": [
+  "Data",
+  "Service",
+  "Map Service",
+  "ArcGIS Server"
+ ],
+ "thumbnail": "thumbnail/thumbnail.png",
+ "url": "",
+ "extent": [
+  [
+   1,
+   38
+  ],
+  [
+   4,
+   40
+  ]
+ ],
+ "minScale": 0,
+ "maxScale": 1,
+ "spatialReference": "ETRS_1989_UTM_Zone_31N",
+ "accessInformation": "FOGAIBA",
+ "licenseInfo": "<div style='text-align:Left;'><div><div><p><span>(CA): Es permet la publicació i descàrrega per Internet. La propietat intel·lectual és de l\u2019Administració de la Comunitat Autònoma de les Illes Balears, tot i que es pot utilitzar amb la llicència anomenada Creative Commons en la modalitat Reconeixement-Compartir Igual (by-sa).<\/span><\/p><p><span>(ES): Se permite la publicación y descarga por Internet. La propiedad intelectual es de la Administración de la Comunidad Autónoma de las Islas Baleares, aunque se puede utilizar con la licencia llamada Creative Commons en la modalidad Reconocimiento-Compartir Igual (by-sa). <\/span><\/p><p><span>(EN): It allows publishing and download. The intellectual property is property of the Government of the Autonomous Community of the Balearic Islands, although they can be used with Creative Commons license in the mode called Attribution-ShareAlike (by-sa).<\/span><\/p><\/div><\/div><\/div>"
+}

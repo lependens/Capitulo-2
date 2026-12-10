@@ -1,0 +1,323 @@
+{
+ "currentVersion": 10.91,
+ "cimVersion": "2.9.0",
+ "id": 1,
+ "name": "Recintes SIGPAC màxima actualitat Illes Balears",
+ "type": "Feature Layer",
+ "description": "SIGPAC_FOGAIBA",
+ "geometryType": "esriGeometryPolygon",
+ "sourceSpatialReference": {
+  "wkid": 25831,
+  "latestWkid": 25831,
+  "xyTolerance": 0.001,
+  "zTolerance": 0.001,
+  "mTolerance": 0.001,
+  "falseX": -5120900,
+  "falseY": -9998100,
+  "xyUnits": 10000,
+  "falseZ": -100000,
+  "zUnits": 10000,
+  "falseM": -100000,
+  "mUnits": 10000
+ },
+ "copyrightText": "",
+ "parentLayer": null,
+ "subLayers": [],
+ "minScale": 0,
+ "maxScale": 0,
+ "referenceScale": 0.0,
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     130,
+     130,
+     130,
+     0
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      230,
+      28,
+      170,
+      255
+     ],
+     "width": 1
+    }
+   }
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "defaultVisibility": true,
+ "extent": {
+  "xmin": 340481.07239999995,
+  "ymin": 4278099.569399999,
+  "xmax": 613569.1162,
+  "ymax": 4438806.5822,
+  "spatialReference": {
+   "wkid": 25831,
+   "latestWkid": 25831,
+   "xyTolerance": 0.001,
+   "zTolerance": 0.001,
+   "mTolerance": 0.001,
+   "falseX": -5120900,
+   "falseY": -9998100,
+   "xyUnits": 10000,
+   "falseZ": -100000,
+   "zUnits": 10000,
+   "falseM": -100000,
+   "mUnits": 10000
+  }
+ },
+ "hasAttachments": false,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "displayField": "SIGPAC_FOGAIBA.Shape_Length",
+ "typeIdField": null,
+ "subtypeFieldName": null,
+ "subtypeField": null,
+ "defaultSubtypeCode": null,
+ "fields": [
+  {
+   "name": "SIGPAC_FOGAIBA.OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.Shape",
+   "type": "esriFieldTypeGeometry",
+   "alias": "Shape",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.DN_OID",
+   "type": "esriFieldTypeDouble",
+   "alias": "DN_OID",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.DN_SURFACE",
+   "type": "esriFieldTypeDouble",
+   "alias": "DN_SURFACE",
+   "domain": null
+  },
+  {
+   "name": "COD_Municipis.NOM",
+   "type": "esriFieldTypeString",
+   "alias": "NOM MUNICIPI",
+   "length": 128,
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.MUNICIPIO",
+   "type": "esriFieldTypeDouble",
+   "alias": "MUNICIPIO",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.POLIGONO",
+   "type": "esriFieldTypeDouble",
+   "alias": "POLIGONO",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.PARCELA",
+   "type": "esriFieldTypeDouble",
+   "alias": "PARCELA",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.RECINTO",
+   "type": "esriFieldTypeDouble",
+   "alias": "RECINTO",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.PENDIENTE_",
+   "type": "esriFieldTypeDouble",
+   "alias": "PENDIENTE_",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.COEF_REGAD",
+   "type": "esriFieldTypeInteger",
+   "alias": "COEF_REGAD",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.COEF_ADMIS",
+   "type": "esriFieldTypeInteger",
+   "alias": "COEF_ADMIS",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.USO_SIGPAC",
+   "type": "esriFieldTypeString",
+   "alias": "USO_SIGPAC",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "COD_USOS_SIGPAC.Descripción",
+   "type": "esriFieldTypeString",
+   "alias": "Descripción",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.INCIDENCIA",
+   "type": "esriFieldTypeString",
+   "alias": "INCIDENCIA",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.MOTIVO_MOD",
+   "type": "esriFieldTypeInteger",
+   "alias": "MOTIVO_MOD",
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.REFERENCIA",
+   "type": "esriFieldTypeString",
+   "alias": "REFERENCIA",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SIGPAC_FOGAIBA.Catxe",
+   "type": "esriFieldTypeString",
+   "alias": "Catxe",
+   "length": 255,
+   "domain": null
+  }
+ ],
+ "geometryField": {
+  "name": "SIGPAC_FOGAIBA.Shape",
+  "type": "esriFieldTypeGeometry",
+  "alias": "Shape"
+ },
+ "indexes": [
+  {
+   "name": "FDO_OBJECTID",
+   "fields": "SIGPAC_FOGAIBA.OBJECTID",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  },
+  {
+   "name": "FDO_Shape",
+   "fields": "SIGPAC_FOGAIBA.Shape",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  },
+  {
+   "name": "IDX_USOS",
+   "fields": "SIGPAC_FOGAIBA.USO_SIGPAC",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  },
+  {
+   "name": "IDX_RECINTO",
+   "fields": "SIGPAC_FOGAIBA.MUNICIPIO,SIGPAC_FOGAIBA.POLIGONO,SIGPAC_FOGAIBA.PARCELA,SIGPAC_FOGAIBA.RECINTO",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  },
+  {
+   "name": "IDX_DN_OID",
+   "fields": "SIGPAC_FOGAIBA.DN_OID",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  },
+  {
+   "name": "IND_OID",
+   "fields": "SIGPAC_FOGAIBA.DN_OID",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  },
+  {
+   "name": "FDO_NOM",
+   "fields": "COD_Municipis.NOM",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  }
+ ],
+ "subtypes": [],
+ "relationships": [],
+ "canModifyLayer": true,
+ "canScaleSymbols": false,
+ "hasLabels": false,
+ "capabilities": "Map,Query,Data",
+ "maxRecordCount": 2000,
+ "supportsStatistics": false,
+ "supportsExceedsLimitStatistics": false,
+ "supportsAdvancedQueries": true,
+ "hasZ": true,
+ "supportedQueryFormats": "JSON, geoJSON, PBF",
+ "isDataVersioned": false,
+ "ownershipBasedAccessControlForFeatures": {"allowOthersToQuery": true},
+ "useStandardizedQueries": true,
+ "supportedSpatialRelationships": [
+  "esriSpatialRelIntersects",
+  "esriSpatialRelContains",
+  "esriSpatialRelCrosses",
+  "esriSpatialRelEnvelopeIntersects",
+  "esriSpatialRelIndexIntersects",
+  "esriSpatialRelOverlaps",
+  "esriSpatialRelTouches",
+  "esriSpatialRelWithin",
+  "esriSpatialRelRelation"
+ ],
+ "advancedQueryCapabilities": {
+  "useStandardizedQueries": true,
+  "supportsStatistics": false,
+  "supportsPercentileStatistics": false,
+  "supportsHavingClause": false,
+  "supportsOrderBy": false,
+  "supportsDistinct": false,
+  "supportsCountDistinct": false,
+  "supportsPagination": true,
+  "supportsLod": false,
+  "supportsQueryWithLodSR": false,
+  "supportsTrueCurve": true,
+  "supportsQueryWithDatumTransformation": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryWithDistance": true,
+  "supportsSqlExpression": true,
+  "supportsTimeRelation": true,
+  "supportsSqlFormat": false,
+  "supportsQueryAnalytic": false
+ },
+ "supportsDatumTransformation": true,
+ "dateFieldsTimeReference": null,
+ "preferredTimeReference": null,
+ "datesInUnknownTimezone": false,
+ "hasGeometryProperties": true,
+ "geometryProperties": {
+  "shapeAreaFieldName": "Shape_Area",
+  "shapeLengthFieldName": "Shape_Length",
+  "units": "esriMeters"
+ },
+ "hasMetadata": true,
+ "isDataArchived": false,
+ "archivingInfo": {
+  "supportsQueryWithHistoricMoment": false,
+  "startArchivingMoment": -1
+ },
+ "supportsCoordinatesQuantization": true,
+ "supportsDynamicLegends": true,
+ "serviceItemId": "ab1eb5c5bb7b4d83900771110a21e410"
+}
