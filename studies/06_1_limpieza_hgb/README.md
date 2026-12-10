@@ -1,6 +1,6 @@
 # Estudio 06.1: limpieza de la referencia y HGB renovado (Andalucía y Extremadura)
 
-Estado: **PLAN**. Criterios en [`config/thresholds_estudio_06_1.json`](../../config/thresholds_estudio_06_1.json), congelados al fusionar el PR que los crea (2026-12-10). El nombre del fichero es distinto de `thresholds_v6_1.json`, que es la adenda 1 del 06. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN EJECUCIÓN** (fase 1 hecha: sale J01). Criterios en [`config/thresholds_estudio_06_1.json`](../../config/thresholds_estudio_06_1.json), congelados al fusionar el PR que los crea (2026-12-10). El nombre del fichero es distinto de `thresholds_v6_1.json`, que es la adenda 1 del 06. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -75,6 +75,32 @@ Siete candidatos, todos HGB con los hiperparámetros del 06:
 | 2 | Selección (35 ajustes) | local o Kaggle |
 | 3 | LOSO de M\*, B0, B1 y B2 + radio (~600 ajustes) | Kaggle CPU, 2–4 h |
 | 4 | Informe, regla y cierre | chat |
+
+## Ejecución
+
+### Paso 0: PM (2026-12-10)
+
+No se recalcula desde los crudos: se usa **la misma PM del 06** (assets `reference_ae.csv.gz` y `siar_inputs_ae.csv.gz` de la release `datos-06`), comprobada contra los SHA256 de [`lista.manifest.json`](../06_andalucia_extremadura/data/lista.manifest.json) (iguales). Es lo que pide el universo de los criterios («la misma PM_FAO56_V1 … y la misma cohorte que el 06»); recalcularla con SIAR Sync de hoy podría cambiarla. Fuera del repo, como en el 06. Para la fase 1 y la selección se trabaja con una copia **recortada a 2004–2019** (referencia, entradas SIAR y Open-Meteo): ningún dato de 2020 en adelante entra en memoria hasta que M\* esté escrito aquí.
+
+### Fase 1: limpieza (2026-12-10, antes de ajustar ningún modelo)
+
+Código: [`limpieza.py`](limpieza.py) (importa `run.py` del 06 y la red del 03.1.2 sin copiarlos). Decisiones de implementación (el JSON no las fija), fijadas antes de mirar ningún detector: L1 pool de la IDW = las 127 sin la propia estación; L2 filas con PM válida y la entrada de cada detector finita; L3 z robusto entre las 127; L4 Q5 = suma anual de PM / suma de IDW en días comunes, años con ≥ 300 días, pendiente en puntos porcentuales por año; L5 Q4 sobre los días con PM válida.
+
+Datos: 685.730 días con PM válida en 127 estaciones (2004–2019; las mismas filas que el entrenamiento del 06).
+
+**Resultado: sale 1 estación, J01** (Huesa). **La regla la habría marcado sola**: la marcan los cuatro detectores (Q1 z = 4,1; Q2 z = 4,7; Q3 z = 4,3; Q4 39 días > 12 mm/día, 0,68 %). Ninguna otra llega a dos marcas.
+
+| Detector | Estaciones marcadas |
+|---|---|
+| Q1 vecinas | J01 |
+| Q2 rejilla | J01 |
+| Q3 `EtPMon` de SIAR | 18: J01 y 17 más (AL05, AL12, CC103, CO101, GR01, GR02, GR05, GR06, GR07, GR08, GR10, GR101, J02, J04, J06, J102, J14) |
+| Q4 extremos | J01, MA06 (12 días, 0,21 %) |
+| Q5 deriva (informativo) | ninguna (máximo 1,2 pp/año, GR101) |
+
+Lectura: Q3 marca mucho porque casi todas las estaciones reproducen `EtPMon` de SIAR con mucha precisión (la dispersión entre estaciones es muy pequeña y el z robusto se dispara con poco); casi la mitad de las marcas (8 de 18) son de Granada, que puede calcular `EtPMon` de otra forma. Con una sola marca no excluyen. AL12, GR10 y J04, las de los fallos del 06, solo tienen la marca de Q3.
+
+Ficheros: [`data/limpieza.csv`](data/limpieza.csv) (tabla de detectores), [`data/excluidas.csv`](data/excluidas.csv) (la lista, que usa también el 06.2) y [`data/limpieza.manifest.json`](data/limpieza.manifest.json) (SHA256: `limpieza.csv` `0c0831fa…2699`, `excluidas.csv` `8e5dd9d2…af5`).
 
 ## Riesgos
 

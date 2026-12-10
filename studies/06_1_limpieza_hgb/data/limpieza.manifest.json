@@ -1,0 +1,19 @@
+{
+  "estudio": "06.1, fase 1",
+  "criterios": "config/thresholds_estudio_06_1.json (fase_1_limpieza)",
+  "datos": "DESARROLLO 2004-01-01..2019-12-31, 685730 filas con PM valida, 127 estaciones",
+  "pm": "la del 06 (release datos-06), SHA256 en studies/06_andalucia_extremadura/data/lista.manifest.json",
+  "n_excluidas": 1,
+  "excluidas": [
+    "J01"
+  ],
+  "marcadas_por_regla": [
+    "J01"
+  ],
+  "J01_marcada_por_regla": true,
+  "marcadas_Q5_informativo": [],
+  "sha256": {
+    "limpieza.csv": "0c0831face535d92157a7a4a378f1ddcf154c6f9151e5ddfe61fe812d5e52699",
+    "excluidas.csv": "8e5dd9d23b172c38a6efbc3ace3f93021cff1cc43caba2db2c37bb444ca92af5"
+  }
+}
