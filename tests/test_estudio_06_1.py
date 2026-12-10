@@ -111,5 +111,45 @@ class Run061Test(unittest.TestCase):
         self.assertEqual(c["B6_SIN_ALT_2017"], c["B1_SIN_ALT"])
 
 
+def weekly_frame(n_st=12, seed=3):
+    import numpy as np
+    import pandas as pd
+    rng = np.random.default_rng(seed)
+    dates = pd.date_range("2020-01-06", "2022-12-25").strftime("%Y-%m-%d")
+    out = []
+    for i in range(n_st):
+        pm = 3 + rng.random(len(dates))
+        out.append(pd.DataFrame({"station_code": f"S{i:02d}", "date": dates, "pm": pm,
+                                 "a": pm + 0.2 * rng.normal(size=len(dates)),
+                                 "b": pm + 0.4 * rng.normal(size=len(dates))}))
+    return pd.concat(out, ignore_index=True)
+
+
+@unittest.skipUnless(HAVE, "requiere numpy, pandas y scikit-learn")
+class Informe061Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.I = _load("estudio06_1_informe", "studies/06_1_limpieza_hgb/informe.py")
+
+    def test_ic_igual_que_el_06(self):
+        d = weekly_frame()
+        mine = self.I.weekly_ci(d, "a", "b")
+        ref = self.I.r06.weekly_mae_delta_ci(d, "a", "b")
+        self.assertAlmostEqual(mine["delta_pts"], ref["delta_pts"])
+        self.assertEqual(mine["ic95_pts"], ref["ic95_pts"])
+        self.assertLess(mine["ic90_pts"][1] - mine["ic90_pts"][0], mine["ic95_pts"][1] - mine["ic95_pts"][0])
+
+    def test_jerarquico_y_veredictos(self):
+        d = weekly_frame()
+        c = self.I.full_compare(d, "a", "b")
+        self.assertAlmostEqual(c["jerarquico_semanal"]["delta_pts"], c["semanal"]["delta_pts"])
+        v = self.I.verdict_better(c)
+        self.assertTrue(v["cumple"] and v["jerarquico"] and v["solido"])
+        e = self.I.verdict_equiv(c)
+        self.assertTrue(e["cumple"] and e["mejor"])
+        c2 = self.I.full_compare(d, "b", "a")
+        self.assertFalse(self.I.verdict_better(c2)["cumple"])
+
+
 if __name__ == "__main__":
     unittest.main()

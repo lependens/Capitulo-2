@@ -276,6 +276,7 @@ def cmd_fit(folds, models, workers, max_hours, list_only):
     if list_only or not todo:
         return
     deadline = time.time() + max_hours * 3600 if max_hours else None
+    panel()                                     # una vez, antes de los procesos (se comparte al bifurcar)
     if workers <= 1:
         for f, m in todo:
             print(f["id"], m, *fit_cell(f, m, deadline), flush=True)
