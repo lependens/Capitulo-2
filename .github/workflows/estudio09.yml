@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
       - name: Instalar
         run: |
-          if [ "$WHAT" = "sigpac" ]; then pip install --quiet numpy pandas geopandas pyogrio shapely pyproj; fi
+          if [ "$WHAT" = "sigpac" ]; then pip install --quiet numpy pandas scipy geopandas pyogrio shapely pyproj; fi
       - name: Descargar
         env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
@@ -43,6 +43,7 @@ jobs:
           L="data/raw_09/logs/${WHAT}_${GITHUB_RUN_ID}.log"
           if [ "$WHAT" = "sigpac" ]; then
             P="$RUNNER_TEMP/sigpac_paginas"
+            python -m unittest tests.test_estudio_09 -v 2>&1 | tail -4
             python -u tools/download_09.py data/raw_09 sigpac "$P" 2>&1 | tee "$L"
             python -u studies/09_viento_entorno_baleares/sigpac.py "$P" studies/09_viento_entorno_baleares/results 2>&1 | tee -a "$L"
             tar czf "$RUNNER_TEMP/sigpac_ib_paginas.tar.gz" -C "$RUNNER_TEMP" sigpac_paginas

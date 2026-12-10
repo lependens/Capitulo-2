@@ -102,5 +102,19 @@ class Study09Test(unittest.TestCase):
         self.assertEqual(list(isl), ["Ibiza y Formentera", "Ibiza y Formentera", "Menorca", "Mallorca", "Mallorca"])
 
 
+@unittest.skipUnless(HAVE and importlib.util.find_spec("shapely"), "requiere shapely (se ejecuta en el workflow estudio09)")
+class SigpacEsriTest(unittest.TestCase):
+    def test_rings(self):
+        sg = _load("estudio09_sigpac", STUDY / "sigpac.py")
+        ext = [[0, 0], [0, 10], [10, 10], [10, 0], [0, 0]]          # horario: exterior en ESRI
+        hole = [[2, 2], [4, 2], [4, 4], [2, 4], [2, 2]]             # antihorario: hueco
+        far = [[20, 0], [20, 5], [25, 5], [25, 0], [20, 0]]
+        self.assertAlmostEqual(sg.esri_polygon([ext, hole]).area, 96.0)
+        m = sg.esri_polygon([ext, hole, far])
+        self.assertEqual(m.geom_type, "MultiPolygon")
+        self.assertAlmostEqual(m.area, 121.0)
+        self.assertAlmostEqual(sg.esri_polygon([[p + [7.5] for p in ext]]).area, 100.0)   # con Z
+
+
 if __name__ == "__main__":
     unittest.main()
