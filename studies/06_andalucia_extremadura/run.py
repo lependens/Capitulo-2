@@ -94,7 +94,8 @@ RIEGO = ["ndvi_verano_1km", "ndvi_verano_5km", "frac_verde_1km", "frac_verde_5km
 # Adenda 3 (thresholds_v6_3.json): I1 HGB_S0_E5, I2 HGB_S0_2017, I3 HGB_S0_RIEGO y HGB_TERRENO_RIEGO
 R0_MODELS = ["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "HGB_S0_2000",
              "HGB_S0_E5", "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO",
-             "HGB_S0_SIN_ALT"]  # post hoc declarado el 2026-12-08: S0 sin altitude_m
+             "HGB_S0_SIN_ALT",  # post hoc declarado el 2026-12-08: S0 sin altitude_m
+             "HGB_S0_SIN_J01"]  # post hoc declarado el 2026-12-10 (revision del director): S0 sin J01 en el entrenamiento
 TRAIN_START = {"HGB_S0_2017": "2017-01-01"}
 RADIUS_MODELS = ["HGB_S0"]
 SIN = "J01"  # adenda 4: informativo sin esta estacion
@@ -102,7 +103,7 @@ SIN = "J01"  # adenda 4: informativo sin esta estacion
 
 # ---------------------------------------------------------------- features
 def feature_names(model):
-    if model in ("HGB_S0", "HGB_S0_2000", "HGB_S0_2017"):
+    if model in ("HGB_S0", "HGB_S0_2000", "HGB_S0_2017", "HGB_S0_SIN_J01"):
         return list(r32.feature_names("S0"))
     if model == "HGB_S0_SIN_ALT":
         return [c for c in r32.feature_names("S0") if c != "altitude_m"]
@@ -323,6 +324,8 @@ def train_rows(model, train):
     tr = df[df.period.isin(periods) & df.target_ok & df.station_code.isin(train)]
     if model in TRAIN_START:
         tr = tr[tr.date >= TRAIN_START[model]]
+    if model == "HGB_S0_SIN_J01":
+        tr = tr[tr.station_code != SIN]
     if model == "S0_IDW_sin_d1":
         tr = tr.assign(IDW_PM=net(tr, train)["IDW_PM"].to_numpy())
     X = features(model, tr)
@@ -519,7 +522,7 @@ def fold_predictions(fold):
 
 R0_METHODS = ["OM_crudo", "AG_crudo", "E5_crudo", "OM_AHC", "PM_vecina", "IDW", "HGB_S0", "HGB_S0_AG", "media",
               "media_wd", "HGB_TERRENO", "HGB_S2", "media_S2", "S0_IDW_sin_d1", "HGB_S0_2000", "HGB_S0_E5", "media_E5",
-              "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO", "HGB_S0_SIN_ALT"]
+              "HGB_S0_2017", "HGB_S0_RIEGO", "HGB_TERRENO_RIEGO", "HGB_S0_SIN_ALT", "HGB_S0_SIN_J01"]
 RADIUS_METHODS = ["OM_crudo", "OM_AHC", "PM_vecina", "IDW", "HGB_S0", "media", "media_wd"]
 REQUIRED_R0 = ["HGB_S0", "HGB_S0_AG", "HGB_TERRENO", "HGB_S2", "S0_IDW_sin_d1", "IDW", "OM_crudo", "AG_crudo"]
 
@@ -901,6 +904,31 @@ def sensitivity(r0, rad):
     return {"declaracion": "post hoc (2026-12-09), sensibilidad; la regla usa la inferencia principal", **out}
 
 
+DIAG_ST = ["AL12", "GR10", "J04", "J01"]
+
+
+def diag_sin_j01(t0):
+    """POST HOC, declarado el 2026-12-10 (revision del director), sin cambiar ninguna regla: HGB-S0 reentrenado en
+    LOSO r = 0 sin J01 en el entrenamiento (mismos hiperparametros) frente a HGB-S0, con el bootstrap pareado de bloques:
+    global, estaciones de mas de 400 m y AL12, GR10 y J04."""
+    if "HGB_S0_SIN_J01" not in t0 or not np.isfinite(t0.HGB_S0_SIN_J01).any():
+        return {"omitido": "sin predicciones de HGB_S0_SIN_J01"}
+    d = t0[np.isfinite(t0.HGB_S0_SIN_J01)]
+    T = "2020-2025"
+    out = {"declaracion": "post hoc (2026-12-10, revision del director); no cambia ninguna regla",
+           "global": compare(d, "HGB_S0_SIN_J01", "HGB_S0", T),
+           "mas_400m": compare(d[d.altitude_m > HIGH_ALT], "HGB_S0_SIN_J01", "HGB_S0", T),
+           "rmse": {}}
+    for scope, g in [("global", d), ("mas_400m", d[d.altitude_m > HIGH_ALT])] + \
+            [(s, d[d.station_code == s]) for s in DIAG_ST]:
+        if len(g):
+            out["rmse"][scope] = {m: lc.metrics(g[m].to_numpy(), g.pm.to_numpy()) for m in ("HGB_S0", "HGB_S0_SIN_J01")}
+    for s in DIAG_ST[:3]:
+        g = d[d.station_code == s]
+        out[s] = compare(g, "HGB_S0_SIN_J01", "HGB_S0", T) if len(g) else None
+    return out
+
+
 def hashlib_sha256(path):
     import hashlib
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -994,6 +1022,7 @@ def cmd_report():
     except Exception as e:  # noqa: BLE001
         pv = {"omitido": f"{type(e).__name__}: {e}"}
     out["post_hoc_PM_VIENTO"] = pv
+    out["post_hoc_HGB_S0_sin_J01_entrenamiento"] = diag_sin_j01(t0)
     out["post_hoc_sensibilidad_H6"] = sensitivity(r0, rad)
     (RES / "interpretation.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float) + "\n",
                                              encoding="utf-8")
