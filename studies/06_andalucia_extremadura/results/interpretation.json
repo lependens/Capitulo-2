@@ -1,0 +1,1733 @@
+{
+  "hipotesis": {
+    "H6_1": {
+      "media_vs_HGB_S0": {
+        "a": "media",
+        "b": "HGB_S0",
+        "n": 275529,
+        "delta": -0.08305701583504288,
+        "ci95": [
+          -0.09956779796592931,
+          -0.0685406089084572
+        ],
+        "ci90": [
+          -0.09653997011195424,
+          -0.07082894376317567
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "media_vs_IDW": {
+        "a": "media",
+        "b": "IDW",
+        "n": 275529,
+        "delta": -0.02362494379544311,
+        "ci95": [
+          -0.0342692048137936,
+          -0.0117984807362314
+        ],
+        "ci90": [
+          -0.03261280848432995,
+          -0.013896038222545178
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "cumple": true
+    },
+    "H6_2": {
+      "HGB_S0_vs_IDW_por_r": {
+        "0": {
+          "a": "HGB_S0",
+          "b": "IDW",
+          "n": 86817,
+          "delta": 0.05113305911361299,
+          "ci95": [
+            0.020644524777328758,
+            0.08228529007001836
+          ],
+          "ci90": [
+            0.02509569076171947,
+            0.07710368478026675
+          ],
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": false
+        },
+        "25": {
+          "a": "HGB_S0",
+          "b": "IDW",
+          "n": 86817,
+          "delta": 0.03163187143321766,
+          "ci95": [
+            0.000275601506315504,
+            0.06393075716915403
+          ],
+          "ci90": [
+            0.004921247374911719,
+            0.059017173256947136
+          ],
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": false
+        },
+        "50": {
+          "a": "HGB_S0",
+          "b": "IDW",
+          "n": 86817,
+          "delta": -0.022049570765608872,
+          "ci95": [
+            -0.0538385698197755,
+            0.011522468296344155
+          ],
+          "ci90": [
+            -0.04983562228983991,
+            0.006090258279907089
+          ],
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "75": {
+          "a": "HGB_S0",
+          "b": "IDW",
+          "n": 86817,
+          "delta": -0.049300661202180907,
+          "ci95": [
+            -0.08338630828895287,
+            -0.012949958068794202
+          ],
+          "ci90": [
+            -0.07949092521047854,
+            -0.019297369490865465
+          ],
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "100": {
+          "a": "HGB_S0",
+          "b": "IDW",
+          "n": 86817,
+          "delta": -0.06552586338913824,
+          "ci95": [
+            -0.10174175883570355,
+            -0.02703961254524734
+          ],
+          "ci90": [
+            -0.0970146086491493,
+            -0.03423598411012497
+          ],
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        }
+      },
+      "cumple": false,
+      "distancia_de_cruce": {
+        "r_km": 100,
+        "IDW_menos_HGB_S0": 0.06552586338913824,
+        "ci95": [
+          0.027039612545247334,
+          0.10174175883570355
+        ]
+      }
+    },
+    "H6_3": {
+      "media_wd_vs_media_por_r": {
+        "0": {
+          "a": "media_wd",
+          "b": "media",
+          "n": 86817,
+          "delta": -5.924958134118086e-07,
+          "ci95": [
+            -1.787706006112222e-06,
+            0.0
+          ],
+          "ci90": [
+            -1.7009909139165113e-06,
+            0.0
+          ],
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "25": {
+          "a": "media_wd",
+          "b": "media",
+          "n": 86817,
+          "delta": -9.644355510984859e-05,
+          "ci95": [
+            -0.00017884488489784965,
+            -2.9830400571515e-05
+          ],
+          "ci90": [
+            -0.0001646656287600745,
+            -3.8302601607809184e-05
+          ],
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "50": {
+          "a": "media_wd",
+          "b": "media",
+          "n": 86817,
+          "delta": -0.0016152931975315088,
+          "ci95": [
+            -0.003297495626692784,
+            9.286786323005839e-06
+          ],
+          "ci90": [
+            -0.003040408736771416,
+            -0.0002096256978241507
+          ],
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "75": {
+          "a": "media_wd",
+          "b": "media",
+          "n": 86817,
+          "delta": 0.0063586528631447425,
+          "ci95": [
+            -0.005126381830321122,
+            0.018256833816007914
+          ],
+          "ci90": [
+            -0.003235952531810493,
+            0.016008614776622365
+          ],
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "100": {
+          "a": "media_wd",
+          "b": "media",
+          "n": 86817,
+          "delta": 0.03831306887593244,
+          "ci95": [
+            0.016298804784108493,
+            0.06139123957306152
+          ],
+          "ci90": [
+            0.01933488741915874,
+            0.0571784901824831
+          ],
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": false
+        }
+      },
+      "cumple": false,
+      "cortes": {
+        "d0_km": 50,
+        "dmax_km": 100,
+        "grid": [
+          {
+            "d0_km": 10,
+            "dmax_km": 50,
+            "mean_rmse": 0.5345183252007615
+          },
+          {
+            "d0_km": 10,
+            "dmax_km": 100,
+            "mean_rmse": 0.5251869318986675
+          },
+          {
+            "d0_km": 10,
+            "dmax_km": 150,
+            "mean_rmse": 0.5229806690289334
+          },
+          {
+            "d0_km": 25,
+            "dmax_km": 50,
+            "mean_rmse": 0.5239227891765352
+          },
+          {
+            "d0_km": 25,
+            "dmax_km": 100,
+            "mean_rmse": 0.5207331115561437
+          },
+          {
+            "d0_km": 25,
+            "dmax_km": 150,
+            "mean_rmse": 0.5202276056015104
+          },
+          {
+            "d0_km": 50,
+            "dmax_km": 50,
+            "mean_rmse": 0.5195609817023251
+          },
+          {
+            "d0_km": 50,
+            "dmax_km": 100,
+            "mean_rmse": 0.519555073609643
+          },
+          {
+            "d0_km": 50,
+            "dmax_km": 150,
+            "mean_rmse": 0.5195560166806201
+          }
+        ],
+        "n_filas_con_red": 685730
+      }
+    },
+    "H6_4": {
+      "conjunto": {
+        "a": "HGB_TERRENO",
+        "b": "HGB_S0",
+        "n": 275529,
+        "delta": -0.03481406698940914,
+        "ci95": [
+          -0.05607558537555601,
+          -0.01558143173721159
+        ],
+        "ci90": [
+          -0.0531630288676875,
+          -0.017830377558170542
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "estaciones_mas_400m": {
+        "a": "HGB_TERRENO",
+        "b": "HGB_S0",
+        "n": 86986,
+        "delta": -0.1014037365745648,
+        "ci95": [
+          -0.1545397422419802,
+          -0.05075325548415753
+        ],
+        "ci90": [
+          -0.1453662169124553,
+          -0.05789092916334485
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "n_estaciones_mas_400m": 40,
+      "cumple": true
+    },
+    "H6_5": {
+      "HGB_S0_AG_vs_HGB_S0": {
+        "a": "HGB_S0_AG",
+        "b": "HGB_S0",
+        "n": 275529,
+        "delta": -0.0083548623287375,
+        "ci95": [
+          -0.022662085649422535,
+          0.005279166342425575
+        ],
+        "ci90": [
+          -0.01998178948769202,
+          0.0028120225029824465
+        ],
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "cumple": true
+    }
+  },
+  "decision_servicio": [
+    {
+      "regla": 1,
+      "resultado": "el modelo no gana a la red ni lejos: el servicio solo aporta donde no hay red"
+    },
+    {
+      "regla": 2,
+      "resultado": "la media se confirma fuera de Baleares"
+    },
+    {
+      "regla": 3,
+      "resultado": "el servicio mantiene la media fija"
+    },
+    {
+      "regla": 4,
+      "resultado": "el terreno entra en el modelo del servicio"
+    },
+    {
+      "regla": 5,
+      "resultado": "AgERA5 es la fuente del servicio (CC-BY)"
+    }
+  ],
+  "informativo": {
+    "S2_vs_S0": {
+      "a": "HGB_S2",
+      "b": "HGB_S0",
+      "n": 275529,
+      "delta": -0.07412726077892073,
+      "ci95": [
+        -0.08461683332584452,
+        -0.06370092759377174
+      ],
+      "ci90": [
+        -0.0830329049259117,
+        -0.06547978225508025
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": false
+    },
+    "media_S2_vs_media": {
+      "a": "media_S2",
+      "b": "media",
+      "n": 275529,
+      "delta": -0.04132528121560486,
+      "ci95": [
+        -0.045828582336932946,
+        -0.036520703652228745
+      ],
+      "ci90": [
+        -0.04529386197013369,
+        -0.037340047747237495
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "S0_IDW_sin_d1_vs_HGB_S0": {
+      "a": "S0_IDW_sin_d1",
+      "b": "HGB_S0",
+      "n": 275529,
+      "delta": -0.034384583928363965,
+      "ci95": [
+        -0.04310958014533173,
+        -0.02559224896678705
+      ],
+      "ci90": [
+        -0.04182733041870987,
+        -0.02708909621096754
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "S0_IDW_sin_d1_vs_media": {
+      "a": "S0_IDW_sin_d1",
+      "b": "media",
+      "n": 275529,
+      "delta": 0.048672431906678915,
+      "ci95": [
+        0.0365398753943485,
+        0.061527095038994666
+      ],
+      "ci90": [
+        0.03888178328217639,
+        0.05931075873612853
+      ],
+      "mejor": false,
+      "peor": true,
+      "tost_equivalente": false
+    },
+    "HGB_S0_2000_vs_HGB_S0": null,
+    "AG_crudo_vs_OM_crudo": {
+      "a": "AG_crudo",
+      "b": "OM_crudo",
+      "n": 275529,
+      "delta": -0.09170153942670767,
+      "ci95": [
+        -0.10446693362579026,
+        -0.07999755279425662
+      ],
+      "ci90": [
+        -0.1023144186662658,
+        -0.0818862926928392
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": false
+    },
+    "I1_HGB_S0_E5_vs_HGB_S0": {
+      "a": "HGB_S0_E5",
+      "b": "HGB_S0",
+      "n": 275529,
+      "delta": 0.01862097766412274,
+      "ci95": [
+        0.01111800081525166,
+        0.02563921713380629
+      ],
+      "ci90": [
+        0.012299014918052542,
+        0.024604035822286152
+      ],
+      "mejor": false,
+      "peor": true,
+      "tost_equivalente": true
+    },
+    "I1_media_E5_vs_media": {
+      "a": "media_E5",
+      "b": "media",
+      "n": 275529,
+      "delta": 0.013580908317081253,
+      "ci95": [
+        0.00991117178225841,
+        0.01693908178395419
+      ],
+      "ci90": [
+        0.010580055023534578,
+        0.016380347147952883
+      ],
+      "mejor": false,
+      "peor": true,
+      "tost_equivalente": true
+    },
+    "I1_E5_crudo_vs_OM_crudo": {
+      "a": "E5_crudo",
+      "b": "OM_crudo",
+      "n": 275529,
+      "delta": -0.00456028769713801,
+      "ci95": [
+        -0.014682863638738029,
+        0.005630179533964641
+      ],
+      "ci90": [
+        -0.013574936840088847,
+        0.004119661956390812
+      ],
+      "mejor": false,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "I2_HGB_S0_2017_vs_HGB_S0": {
+      "a": "HGB_S0_2017",
+      "b": "HGB_S0",
+      "n": 275529,
+      "delta": -0.024339105648800263,
+      "ci95": [
+        -0.033321577052348984,
+        -0.015174964169741288
+      ],
+      "ci90": [
+        -0.032114044874421745,
+        -0.016942187684266388
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "I3_HGB_S0_RIEGO_vs_HGB_S0": {
+      "a": "HGB_S0_RIEGO",
+      "b": "HGB_S0",
+      "n": 275529,
+      "delta": -0.028355024179918087,
+      "ci95": [
+        -0.04469497994983666,
+        -0.011669997904455243
+      ],
+      "ci90": [
+        -0.04205232399707689,
+        -0.01424134209760365
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "I3_HGB_TERRENO_RIEGO_vs_HGB_TERRENO": {
+      "a": "HGB_TERRENO_RIEGO",
+      "b": "HGB_TERRENO",
+      "n": 275529,
+      "delta": -0.005521064437981615,
+      "ci95": [
+        -0.013107915358641942,
+        0.0024842285009459967
+      ],
+      "ci90": [
+        -0.012079879313375553,
+        0.0012334993959573761
+      ],
+      "mejor": false,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "confirmacion_2026": {
+      "media_vs_HGB_S0": {
+        "a": "media",
+        "b": "HGB_S0",
+        "n": 37805,
+        "delta": -0.10788125061053289,
+        "ci95": [
+          -0.1292229690044142,
+          -0.08830250898272876
+        ],
+        "ci90": [
+          -0.12458675377595367,
+          -0.09061438869918816
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "media_vs_IDW": {
+        "a": "media",
+        "b": "IDW",
+        "n": 37805,
+        "delta": -0.013905050846116263,
+        "ci95": [
+          -0.026874512980312924,
+          -0.0010568236136297268
+        ],
+        "ci90": [
+          -0.02517113745502931,
+          -0.0031157611077694443
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "HGB_S0_AG_vs_HGB_S0": {
+        "a": "HGB_S0_AG",
+        "b": "HGB_S0",
+        "n": 37805,
+        "delta": -0.011162746929103018,
+        "ci95": [
+          -0.028491321400398117,
+          0.005360478713543481
+        ],
+        "ci90": [
+          -0.025632728110452686,
+          0.0027268160772094922
+        ],
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true
+      }
+    },
+    "METREF": "no obtenido (comparador informativo opcional)",
+    "I1_por_region": {
+      "Andalucia": {
+        "a": "HGB_S0_E5",
+        "b": "HGB_S0",
+        "n": 197135,
+        "delta": 0.019967241779564215,
+        "ci95": [
+          0.010248837418090675,
+          0.029067649880466027
+        ],
+        "ci90": [
+          0.011737760444454742,
+          0.027776373506868172
+        ],
+        "mejor": false,
+        "peor": true,
+        "tost_equivalente": true
+      },
+      "Extremadura": {
+        "a": "HGB_S0_E5",
+        "b": "HGB_S0",
+        "n": 78394,
+        "delta": 0.014830675854371256,
+        "ci95": [
+          0.004521920538669499,
+          0.02497119623722595
+        ],
+        "ci90": [
+          0.00625550258767611,
+          0.023420759797588793
+        ],
+        "mejor": false,
+        "peor": true,
+        "tost_equivalente": true
+      }
+    },
+    "I1_estaciones_donde_E5_pierde": {
+      "pierde": 87,
+      "de": 127
+    },
+    "I2_tramos_entrenamiento": {
+      "HGB_S0_2017": {
+        "filas": 138009,
+        "desde": "2017-01-01"
+      },
+      "HGB_S0": {
+        "filas": 685730,
+        "desde": "2004-01-01"
+      },
+      "HGB_S0_2000": {
+        "filas": 685730,
+        "desde": "2004-01-01"
+      }
+    },
+    "I3_spearman_sesgo_HGB_S0_frac_verde_1km": {
+      "rho": 0.037512889013873264,
+      "n_estaciones": 127
+    },
+    "I4_sesgo_por_estacion": {
+      "OM_crudo": {
+        "mediana": 0.40235627774999844,
+        "p10": -0.0011808608401204842,
+        "p90": 0.8055675218869877,
+        "n_mas_0_2": 101,
+        "n_estaciones": 127
+      },
+      "AG_crudo": {
+        "mediana": 0.20401936488951058,
+        "p10": -0.18209039216663137,
+        "p90": 0.5865151487782847,
+        "n_mas_0_2": 77,
+        "n_estaciones": 127
+      },
+      "E5_crudo": {
+        "mediana": 0.369549292951984,
+        "p10": -0.09478301609839247,
+        "p90": 0.7415646060825348,
+        "n_mas_0_2": 91,
+        "n_estaciones": 127
+      },
+      "OM_AHC": {
+        "mediana": 0.10203759130298024,
+        "p10": -0.3036750293073188,
+        "p90": 0.5046086991062552,
+        "n_mas_0_2": 73,
+        "n_estaciones": 127
+      },
+      "PM_vecina": {
+        "mediana": -0.04503191594974959,
+        "p10": -0.5194402804232164,
+        "p90": 0.4489795531241441,
+        "n_mas_0_2": 81,
+        "n_estaciones": 127
+      },
+      "IDW": {
+        "mediana": 0.0008200737348847041,
+        "p10": -0.39518503993703086,
+        "p90": 0.41467428591749866,
+        "n_mas_0_2": 66,
+        "n_estaciones": 127
+      },
+      "HGB_S0": {
+        "mediana": 0.12204034929215442,
+        "p10": -0.32595514209374826,
+        "p90": 0.5816002603602056,
+        "n_mas_0_2": 71,
+        "n_estaciones": 127
+      },
+      "HGB_S0_AG": {
+        "mediana": 0.12237248902159611,
+        "p10": -0.34024733395323004,
+        "p90": 0.5119685042702907,
+        "n_mas_0_2": 73,
+        "n_estaciones": 127
+      },
+      "media": {
+        "mediana": 0.058543643502805054,
+        "p10": -0.34601256622161275,
+        "p90": 0.41188967834098444,
+        "n_mas_0_2": 66,
+        "n_estaciones": 127
+      },
+      "media_wd": {
+        "mediana": 0.058543643502805054,
+        "p10": -0.3460102845568328,
+        "p90": 0.41188967834098444,
+        "n_mas_0_2": 66,
+        "n_estaciones": 127
+      },
+      "HGB_TERRENO": {
+        "mediana": 0.13321990500138353,
+        "p10": -0.3177733708994029,
+        "p90": 0.5517596857623367,
+        "n_mas_0_2": 82,
+        "n_estaciones": 127
+      },
+      "HGB_S2": {
+        "mediana": 0.10410992539733016,
+        "p10": -0.30861819047213157,
+        "p90": 0.5061777499125567,
+        "n_mas_0_2": 68,
+        "n_estaciones": 127
+      },
+      "media_S2": {
+        "mediana": 0.05342052186874568,
+        "p10": -0.302379227629853,
+        "p90": 0.41295414678825854,
+        "n_mas_0_2": 70,
+        "n_estaciones": 127
+      },
+      "S0_IDW_sin_d1": {
+        "mediana": 0.05164707859167804,
+        "p10": -0.4093961139431593,
+        "p90": 0.5254557198488393,
+        "n_mas_0_2": 69,
+        "n_estaciones": 127
+      },
+      "HGB_S0_E5": {
+        "mediana": 0.11131550253395568,
+        "p10": -0.3887713633913396,
+        "p90": 0.5792249897090644,
+        "n_mas_0_2": 71,
+        "n_estaciones": 127
+      },
+      "media_E5": {
+        "mediana": 0.05438812552652369,
+        "p10": -0.3421018275872426,
+        "p90": 0.3933418790933501,
+        "n_mas_0_2": 71,
+        "n_estaciones": 127
+      },
+      "HGB_S0_2017": {
+        "mediana": 0.05936177130930947,
+        "p10": -0.4023481543886827,
+        "p90": 0.4282866770001397,
+        "n_mas_0_2": 69,
+        "n_estaciones": 127
+      },
+      "HGB_S0_RIEGO": {
+        "mediana": 0.09772867744743209,
+        "p10": -0.3132000250805506,
+        "p90": 0.570264899885758,
+        "n_mas_0_2": 75,
+        "n_estaciones": 127
+      },
+      "HGB_TERRENO_RIEGO": {
+        "mediana": 0.07463161245695817,
+        "p10": -0.3021791617419449,
+        "p90": 0.5888407366783253,
+        "n_mas_0_2": 74,
+        "n_estaciones": 127
+      },
+      "HGB_S0_SIN_ALT": {
+        "mediana": 0.10664090890622031,
+        "p10": -0.3089853736775507,
+        "p90": 0.4850843708436449,
+        "n_mas_0_2": 72,
+        "n_estaciones": 127
+      }
+    }
+  },
+  "informativo_sin_J01": {
+    "presente_en_cohorte": true,
+    "media_vs_HGB_S0": {
+      "a": "media",
+      "b": "HGB_S0",
+      "n": 273376,
+      "delta": -0.08778324329344134,
+      "ci95": [
+        -0.1034856190031476,
+        -0.07286257631945565
+      ],
+      "ci90": [
+        -0.10109969486195043,
+        -0.07472384686096588
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": false
+    },
+    "media_vs_IDW": {
+      "a": "media",
+      "b": "IDW",
+      "n": 273376,
+      "delta": -0.02332822433184134,
+      "ci95": [
+        -0.03455584554576037,
+        -0.011585606996985074
+      ],
+      "ci90": [
+        -0.032984536096964424,
+        -0.013041242032774831
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "HGB_TERRENO_vs_HGB_S0": {
+      "a": "HGB_TERRENO",
+      "b": "HGB_S0",
+      "n": 273376,
+      "delta": -0.027712310345620383,
+      "ci95": [
+        -0.04962423883131653,
+        -0.007523878606703299
+      ],
+      "ci90": [
+        -0.046174297530529346,
+        -0.010544695253842268
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "HGB_S0_AG_vs_HGB_S0": {
+      "a": "HGB_S0_AG",
+      "b": "HGB_S0",
+      "n": 273376,
+      "delta": -0.002559090761543925,
+      "ci95": [
+        -0.016383489683771926,
+        0.010908527115642056
+      ],
+      "ci90": [
+        -0.014183637268585325,
+        0.008960542907277469
+      ],
+      "mejor": false,
+      "peor": false,
+      "tost_equivalente": true
+    }
+  },
+  "cohorte": {
+    "r0_TEST": 275529,
+    "r0_estaciones": 127,
+    "r0_2026": 37805,
+    "radio_TEST_por_r": 86817,
+    "radio_estaciones": 40
+  },
+  "seleccion": {
+    "hgb_params": {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15
+    },
+    "media_wd": {
+      "d0_km": 50,
+      "dmax_km": 100,
+      "grid": [
+        {
+          "d0_km": 10,
+          "dmax_km": 50,
+          "mean_rmse": 0.5345183252007615
+        },
+        {
+          "d0_km": 10,
+          "dmax_km": 100,
+          "mean_rmse": 0.5251869318986675
+        },
+        {
+          "d0_km": 10,
+          "dmax_km": 150,
+          "mean_rmse": 0.5229806690289334
+        },
+        {
+          "d0_km": 25,
+          "dmax_km": 50,
+          "mean_rmse": 0.5239227891765352
+        },
+        {
+          "d0_km": 25,
+          "dmax_km": 100,
+          "mean_rmse": 0.5207331115561437
+        },
+        {
+          "d0_km": 25,
+          "dmax_km": 150,
+          "mean_rmse": 0.5202276056015104
+        },
+        {
+          "d0_km": 50,
+          "dmax_km": 50,
+          "mean_rmse": 0.5195609817023251
+        },
+        {
+          "d0_km": 50,
+          "dmax_km": 100,
+          "mean_rmse": 0.519555073609643
+        },
+        {
+          "d0_km": 50,
+          "dmax_km": 150,
+          "mean_rmse": 0.5195560166806201
+        }
+      ],
+      "n_filas_con_red": 685730
+    }
+  },
+  "post_hoc_servicio_baleares": {
+    "declaracion": "post hoc (2026-12-08), informativo, no decide nada; modelo sin reentrenar",
+    "modelo_sha256": "ad51b45d1596e8dd78ccbe6ba9ebf887cd0aab9104b1f640da016a01c9568b7d",
+    "n": 275529,
+    "servicio_menos_HGB_S0": {
+      "a": "SERVICIO_BALEARES",
+      "b": "HGB_S0",
+      "n": 275529,
+      "delta": 0.13381558687671358,
+      "ci95": [
+        0.10209363573703384,
+        0.1631516516412707
+      ],
+      "ci90": [
+        0.10930409803218766,
+        0.15838361329760764
+      ],
+      "mejor": false,
+      "peor": true,
+      "tost_equivalente": false
+    }
+  },
+  "post_hoc_HGB_S0_sin_altitud": {
+    "declaracion": "post hoc (2026-12-08), informativo, no decide nada",
+    "global": {
+      "a": "HGB_S0_SIN_ALT",
+      "b": "HGB_S0",
+      "n": 275529,
+      "delta": -0.057845999319907526,
+      "ci95": [
+        -0.08050371139131486,
+        -0.038091640614147174
+      ],
+      "ci90": [
+        -0.07712808558070391,
+        -0.040678275768344055
+      ],
+      "mejor": true,
+      "peor": false,
+      "tost_equivalente": false
+    },
+    "por_altitud": {
+      "0-200 m": {
+        "n_estaciones": 55,
+        "sin_alt_menos_S0": {
+          "a": "HGB_S0_SIN_ALT",
+          "b": "HGB_S0",
+          "n": 118942,
+          "delta": -0.018714357166544016,
+          "ci95": [
+            -0.03165634300763022,
+            -0.0046630293055454335
+          ],
+          "ci90": [
+            -0.029874356973508275,
+            -0.006979622268831998
+          ],
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "mae_semanal_pct": {
+          "HGB_S0_SIN_ALT": 9.072801471276462,
+          "HGB_S0": 9.520550098583998
+        }
+      },
+      "200-400 m": {
+        "n_estaciones": 32,
+        "sin_alt_menos_S0": {
+          "a": "HGB_S0_SIN_ALT",
+          "b": "HGB_S0",
+          "n": 69601,
+          "delta": -0.004862379624577251,
+          "ci95": [
+            -0.021172690530913755,
+            0.012251089377526999
+          ],
+          "ci90": [
+            -0.018583055959212585,
+            0.008603923134901326
+          ],
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "mae_semanal_pct": {
+          "HGB_S0_SIN_ALT": 9.735666575144862,
+          "HGB_S0": 9.581210760013276
+        }
+      },
+      "400-800 m": {
+        "n_estaciones": 33,
+        "sin_alt_menos_S0": {
+          "a": "HGB_S0_SIN_ALT",
+          "b": "HGB_S0",
+          "n": 71791,
+          "delta": -0.15177658361260604,
+          "ci95": [
+            -0.21703775977666973,
+            -0.09218736370893428
+          ],
+          "ci90": [
+            -0.2062846385807494,
+            -0.09924934836713532
+          ],
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "mae_semanal_pct": {
+          "HGB_S0_SIN_ALT": 10.247796207618116,
+          "HGB_S0": 13.387293944621184
+        }
+      },
+      "mas de 800 m": {
+        "n_estaciones": 7,
+        "sin_alt_menos_S0": {
+          "a": "HGB_S0_SIN_ALT",
+          "b": "HGB_S0",
+          "n": 15195,
+          "delta": -0.04058225519868863,
+          "ci95": [
+            -0.104842073577384,
+            0.018729573934324766
+          ],
+          "ci90": [
+            -0.09381358180532244,
+            0.00908401818012805
+          ],
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "mae_semanal_pct": {
+          "HGB_S0_SIN_ALT": 8.456722825336671,
+          "HGB_S0": 9.615268992112686
+        }
+      }
+    }
+  },
+  "post_hoc_PM_VIENTO": {
+    "declaracion": "post hoc (2026-12-09), informativo, sin metricas vistas al declararlo; E4.7 del 08 sin cambios con el cociente de las otras estaciones incluidas (LOSO)",
+    "n": 275529,
+    "n_estaciones": 127,
+    "metricas": {
+      "PM_VIENTO": {
+        "n": 275529,
+        "mae": 0.4326623349280145,
+        "rmse": 0.6156886356725244,
+        "bias": 0.16765287072736787,
+        "r2": 0.9164894927644585
+      },
+      "HGB_S0": {
+        "n": 275529,
+        "mae": 0.4399756125509209,
+        "rmse": 0.6272598407564817,
+        "bias": 0.12424361822936354,
+        "r2": 0.9133210157286036
+      },
+      "OM_crudo": {
+        "n": 275529,
+        "mae": 0.5710939968429479,
+        "rmse": 0.7454860489261148,
+        "bias": 0.39994892055688624,
+        "r2": 0.8775671702067925
+      }
+    },
+    "rmse_HGB_S0_menos_PM_VIENTO_bloques": {
+      "a": "HGB_S0",
+      "b": "PM_VIENTO",
+      "n": 275529,
+      "delta": 0.01157120508395737,
+      "ci95": [
+        -0.010673088827270522,
+        0.03564590184102771
+      ],
+      "ci90": [
+        -0.007271709702384355,
+        0.030724337925262506
+      ],
+      "mejor": false,
+      "peor": false,
+      "tost_equivalente": true
+    },
+    "rmse_HGB_S0_menos_PM_VIENTO_jackknife": {
+      "delta": 0.011571205083957259,
+      "ee": 0.027840075578246314,
+      "ic95": [
+        -0.04352348604258943,
+        0.06666589621050395
+      ]
+    },
+    "semanal_HGB_S0_menos_PM_VIENTO": {
+      "mae_sem_pct_a": 10.553839997805499,
+      "mae_sem_pct_b": 10.352201298244365,
+      "delta_pts": 0.20163869956113015,
+      "ic95_pts": [
+        -0.2053551997184553,
+        0.6086129667796484
+      ],
+      "semanas": 38537
+    },
+    "cociente_viento_mensual_media_estaciones": {
+      "1": 0.6208,
+      "2": 0.6495,
+      "3": 0.66,
+      "4": 0.6575,
+      "5": 0.6556,
+      "6": 0.682,
+      "7": 0.6799,
+      "8": 0.6756,
+      "9": 0.6651,
+      "10": 0.6194,
+      "11": 0.5989,
+      "12": 0.6088
+    }
+  },
+  "post_hoc_sensibilidad_H6": {
+    "declaracion": "post hoc (2026-12-09), sensibilidad; la regla usa la inferencia principal",
+    "H6_1_media_vs_HGB_S0": {
+      "principal_bloques": {
+        "a": "media",
+        "b": "HGB_S0",
+        "n": 275529,
+        "delta": -0.08305701583504288,
+        "ci95": [
+          -0.09956779796592931,
+          -0.0685406089084572
+        ],
+        "ci90": [
+          -0.09653997011195424,
+          -0.07082894376317567
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "jerarquico": {
+        "delta": -0.08305701583504299,
+        "ic95": [
+          -0.12449462526262788,
+          -0.050428298287184606
+        ],
+        "ic90": [
+          -0.11797641337310244,
+          -0.05489163941239852
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": -0.3458517881751544,
+        "ee": 0.015294446602359589,
+        "ic95": [
+          -0.3758283529157015,
+          -0.3158752234346073
+        ],
+        "ic90": [
+          -0.371008919846832,
+          -0.3206946565034768
+        ],
+        "p": 3.2356805710107276e-113,
+        "convergio": true,
+        "semanas_estacion": 38537
+      },
+      "veredicto": {
+        "principal": true,
+        "jerarquico": true,
+        "mixto": true,
+        "cambia_con_jerarquico": false,
+        "cambia_con_mixto": false
+      }
+    },
+    "H6_1_media_vs_IDW": {
+      "principal_bloques": {
+        "a": "media",
+        "b": "IDW",
+        "n": 275529,
+        "delta": -0.02362494379544311,
+        "ci95": [
+          -0.0342692048137936,
+          -0.0117984807362314
+        ],
+        "ci90": [
+          -0.03261280848432995,
+          -0.013896038222545178
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "jerarquico": {
+        "delta": -0.02362494379544311,
+        "ic95": [
+          -0.04730366672533163,
+          0.004597331182432964
+        ],
+        "ic90": [
+          -0.0442270725113852,
+          -0.0006367480540328061
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": -0.06636531566469091,
+        "ee": 0.014784825690434187,
+        "ic95": [
+          -0.09534304176421705,
+          -0.03738758956516476
+        ],
+        "ic90": [
+          -0.09068419534090434,
+          -0.042046435988477474
+        ],
+        "p": 7.164392055397012e-06,
+        "convergio": true,
+        "semanas_estacion": 38537
+      },
+      "veredicto": {
+        "principal": true,
+        "jerarquico": false,
+        "mixto": true,
+        "cambia_con_jerarquico": true,
+        "cambia_con_mixto": false
+      }
+    },
+    "H6_2_HGB_S0_vs_IDW_r50": {
+      "principal_bloques": {
+        "a": "HGB_S0",
+        "b": "IDW",
+        "n": 86817,
+        "delta": -0.022049570765608872,
+        "ci95": [
+          -0.0538385698197755,
+          0.011522468296344155
+        ],
+        "ci90": [
+          -0.04983562228983991,
+          0.006090258279907089
+        ],
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "jerarquico": {
+        "delta": -0.022049570765608872,
+        "ic95": [
+          -0.0936552124695482,
+          0.05845779668588676
+        ],
+        "ic90": [
+          -0.08456144507193736,
+          0.046456150661883494
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": 0.1353462483591303,
+        "ee": 0.028770050380078665,
+        "ic95": [
+          0.0789579853359898,
+          0.19173451138227082
+        ],
+        "ic90": [
+          0.0880237159112564,
+          0.18266878080700422
+        ],
+        "p": 2.5459526338630498e-06,
+        "convergio": true,
+        "semanas_estacion": 12130
+      },
+      "veredicto": {
+        "principal": false,
+        "jerarquico": false,
+        "mixto": false,
+        "cambia_con_jerarquico": false,
+        "cambia_con_mixto": false
+      }
+    },
+    "H6_2_HGB_S0_vs_IDW_r75": {
+      "principal_bloques": {
+        "a": "HGB_S0",
+        "b": "IDW",
+        "n": 86817,
+        "delta": -0.049300661202180907,
+        "ci95": [
+          -0.08338630828895287,
+          -0.012949958068794202
+        ],
+        "ci90": [
+          -0.07949092521047854,
+          -0.019297369490865465
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "jerarquico": {
+        "delta": -0.049300661202180907,
+        "ic95": [
+          -0.1261787413571885,
+          0.03179307445342113
+        ],
+        "ic90": [
+          -0.11606688579780448,
+          0.020639908371038976
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": 0.08229404654833532,
+        "ee": 0.029627636149111913,
+        "ic95": [
+          0.024224946290977337,
+          0.14036314680569328
+        ],
+        "ic90": [
+          0.03356091071792399,
+          0.13102718237874664
+        ],
+        "p": 0.00547601413932773,
+        "convergio": true,
+        "semanas_estacion": 12130
+      },
+      "veredicto": {
+        "principal": true,
+        "jerarquico": false,
+        "mixto": false,
+        "cambia_con_jerarquico": true,
+        "cambia_con_mixto": true
+      }
+    },
+    "H6_2_HGB_S0_vs_IDW_r100": {
+      "principal_bloques": {
+        "a": "HGB_S0",
+        "b": "IDW",
+        "n": 86817,
+        "delta": -0.06552586338913824,
+        "ci95": [
+          -0.10174175883570355,
+          -0.02703961254524734
+        ],
+        "ci90": [
+          -0.0970146086491493,
+          -0.03423598411012497
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "jerarquico": {
+        "delta": -0.06552586338913824,
+        "ic95": [
+          -0.14436155594359415,
+          0.023194771326928574
+        ],
+        "ic90": [
+          -0.13595642275450437,
+          0.009009923519418471
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": 0.04888558082255213,
+        "ee": 0.030641349158977146,
+        "ic95": [
+          -0.011170360440473356,
+          0.10894152208557761
+        ],
+        "ic90": [
+          -0.0015149649069880686,
+          0.09928612655209232
+        ],
+        "p": 0.11062010019532988,
+        "convergio": true,
+        "semanas_estacion": 12130
+      },
+      "veredicto": {
+        "principal": true,
+        "jerarquico": false,
+        "mixto": false,
+        "cambia_con_jerarquico": true,
+        "cambia_con_mixto": true
+      }
+    },
+    "H6_3_media_wd_vs_media_r50": {
+      "principal_bloques": {
+        "a": "media_wd",
+        "b": "media",
+        "n": 86817,
+        "delta": -0.0016152931975315088,
+        "ci95": [
+          -0.003297495626692784,
+          9.286786323005839e-06
+        ],
+        "ci90": [
+          -0.003040408736771416,
+          -0.0002096256978241507
+        ],
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "jerarquico": {
+        "delta": -0.0016152931975315088,
+        "ic95": [
+          -0.0056850622249395,
+          0.002067815146829031
+        ],
+        "ic90": [
+          -0.004925628742640664,
+          0.0014485536880558092
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": 0.006187458660510355,
+        "ee": 0.025687502297914337,
+        "ic95": [
+          -0.04415912109331902,
+          0.05653403841433973
+        ],
+        "ic90": [
+          -0.036064732244223234,
+          0.04843964956524394
+        ],
+        "p": 0.8096525556927161,
+        "convergio": true,
+        "semanas_estacion": 12130
+      },
+      "veredicto": {
+        "principal": false,
+        "jerarquico": false,
+        "mixto": false,
+        "cambia_con_jerarquico": false,
+        "cambia_con_mixto": false
+      }
+    },
+    "H6_3_media_wd_vs_media_r75": {
+      "principal_bloques": {
+        "a": "media_wd",
+        "b": "media",
+        "n": 86817,
+        "delta": 0.0063586528631447425,
+        "ci95": [
+          -0.005126381830321122,
+          0.018256833816007914
+        ],
+        "ci90": [
+          -0.003235952531810493,
+          0.016008614776622365
+        ],
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "jerarquico": {
+        "delta": 0.0063586528631447425,
+        "ic95": [
+          -0.018730558657030064,
+          0.032878359894457476
+        ],
+        "ic90": [
+          -0.015444356027360584,
+          0.028714518716946143
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": 0.12168933158914609,
+        "ee": 0.026078792519226793,
+        "ic95": [
+          0.07057583708799227,
+          0.1728028260902999
+        ],
+        "ic90": [
+          0.07879352539872582,
+          0.16458513777956635
+        ],
+        "p": 3.0679417615326495e-06,
+        "convergio": true,
+        "semanas_estacion": 12130
+      },
+      "veredicto": {
+        "principal": false,
+        "jerarquico": false,
+        "mixto": false,
+        "cambia_con_jerarquico": false,
+        "cambia_con_mixto": false
+      }
+    },
+    "H6_3_media_wd_vs_media_r100": {
+      "principal_bloques": {
+        "a": "media_wd",
+        "b": "media",
+        "n": 86817,
+        "delta": 0.03831306887593244,
+        "ci95": [
+          0.016298804784108493,
+          0.06139123957306152
+        ],
+        "ci90": [
+          0.01933488741915874,
+          0.0571784901824831
+        ],
+        "mejor": false,
+        "peor": true,
+        "tost_equivalente": false
+      },
+      "jerarquico": {
+        "delta": 0.03831306887593244,
+        "ic95": [
+          -0.011288226239426932,
+          0.09120622582424615
+        ],
+        "ic90": [
+          -0.004626042382709572,
+          0.08274295031905832
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": 0.2917276722114919,
+        "ee": 0.027813986835733998,
+        "ic95": [
+          0.2372132593169793,
+          0.3462420851060044
+        ],
+        "ic90": [
+          0.24597772470878745,
+          0.33747761971419626
+        ],
+        "p": 9.754003324784404e-26,
+        "convergio": false,
+        "semanas_estacion": 12130
+      },
+      "veredicto": {
+        "principal": false,
+        "jerarquico": false,
+        "mixto": false,
+        "cambia_con_jerarquico": false,
+        "cambia_con_mixto": false
+      }
+    },
+    "H6_4_TERRENO_vs_S0": {
+      "principal_bloques": {
+        "a": "HGB_TERRENO",
+        "b": "HGB_S0",
+        "n": 275529,
+        "delta": -0.03481406698940914,
+        "ci95": [
+          -0.05607558537555601,
+          -0.01558143173721159
+        ],
+        "ci90": [
+          -0.0531630288676875,
+          -0.017830377558170542
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "jerarquico": {
+        "delta": -0.034814066989409254,
+        "ic95": [
+          -0.09011278616887804,
+          0.010075781119327191
+        ],
+        "ic90": [
+          -0.08076873550519775,
+          0.004092598705556496
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": -0.06276140337088935,
+        "ee": 0.01605014616184492,
+        "ic95": [
+          -0.09421911204284357,
+          -0.03130369469893514
+        ],
+        "ic90": [
+          -0.08916155048578461,
+          -0.03636125625599409
+        ],
+        "p": 9.216927110009394e-05,
+        "convergio": true,
+        "semanas_estacion": 38537
+      },
+      "veredicto": {
+        "principal": true,
+        "jerarquico": false,
+        "mixto": true,
+        "cambia_con_jerarquico": true,
+        "cambia_con_mixto": false
+      }
+    },
+    "H6_4_TERRENO_vs_S0_mas_400m": {
+      "principal_bloques": {
+        "a": "HGB_TERRENO",
+        "b": "HGB_S0",
+        "n": 86986,
+        "delta": -0.1014037365745648,
+        "ci95": [
+          -0.1545397422419802,
+          -0.05075325548415753
+        ],
+        "ci90": [
+          -0.1453662169124553,
+          -0.05789092916334485
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "jerarquico": {
+        "delta": -0.1014037365745648,
+        "ic95": [
+          -0.23319302345845822,
+          0.010967661721151737
+        ],
+        "ic90": [
+          -0.21070684978887522,
+          -0.004903445886422703
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": -0.32658416998442863,
+        "ee": 0.03398844107313393,
+        "ic95": [
+          -0.3932002909038925,
+          -0.25996804906496473
+        ],
+        "ic90": [
+          -0.38249019323733724,
+          -0.27067814673152
+        ],
+        "p": 7.348253288132278e-22,
+        "convergio": true,
+        "semanas_estacion": 12123
+      },
+      "veredicto": {
+        "principal": true,
+        "jerarquico": false,
+        "mixto": true,
+        "cambia_con_jerarquico": true,
+        "cambia_con_mixto": false
+      }
+    },
+    "H6_5_S0_AG_vs_S0": {
+      "principal_bloques": {
+        "a": "HGB_S0_AG",
+        "b": "HGB_S0",
+        "n": 275529,
+        "delta": -0.0083548623287375,
+        "ci95": [
+          -0.022662085649422535,
+          0.005279166342425575
+        ],
+        "ci90": [
+          -0.01998178948769202,
+          0.0028120225029824465
+        ],
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "jerarquico": {
+        "delta": -0.008354862328737611,
+        "ic95": [
+          -0.04468862074315797,
+          0.023459468129490024
+        ],
+        "ic90": [
+          -0.038392544663048145,
+          0.018279848222147278
+        ]
+      },
+      "mixto_semanal": {
+        "efecto_mm_semana": -0.045499395150690104,
+        "ee": 0.015859387892742008,
+        "ic95": [
+          -0.0765832244825003,
+          -0.014415565818879907
+        ],
+        "ic90": [
+          -0.07158577276361837,
+          -0.01941301753776184
+        ],
+        "p": 0.004118693882846703,
+        "convergio": true,
+        "semanas_estacion": 38537
+      },
+      "veredicto": {
+        "principal": true,
+        "jerarquico": true,
+        "mixto": null,
+        "cambia_con_jerarquico": false,
+        "cambia_con_mixto": false
+      }
+    }
+  }
+}
