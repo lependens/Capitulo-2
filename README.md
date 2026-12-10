@@ -1,5 +1,7 @@
 # Capitulo-2
 
+> **Web (prototipo):** https://lependens.github.io/Capitulo-2/ · **Estado del proyecto:** [`ESTADO.md`](ESTADO.md)
+
 Tras conseguir en Capitulo 1 el estado de ET0 v2, se propone revisar si se han obtenido resultados competitivos tomando como referencia OPEN-METEO, para revisar si se podria establecer un modelo o modelos competitivos para uso agronomico mejor a la competencia o a lo que se ofrece actualmente.
 
 Origen de los modelos y la referencia: [Capitulo-1](https://github.com/lependens/Capitulo-1). Este repo solo contiene lo necesario para comparar con Open-Meteo y para los estudios que salgan de ahi; no duplica la documentacion de Capitulo-1.
