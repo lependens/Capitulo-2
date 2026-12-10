@@ -90,6 +90,12 @@ El 06 mide el modelo dentro de Andalucía y Extremadura, dejando fuera una estac
 - **Murcia:** dos redes con mantenimiento distinto; por eso se informa por red.
 - **Solape con una posible comparación en la cuenca del Júcar (L27):** incluye estaciones de Albacete y Cuenca. Para no romper el ciego del 07, esa comparación va **después** del 07.
 
+## Adendas del 07
+
+- **7.1** ([`thresholds_v7_1.json`](../../config/thresholds_v7_1.json), 2026-12-08): brazo informativo HGB-S0 sin altitud.
+- **7.2** ([`thresholds_v7_2.json`](../../config/thresholds_v7_2.json)): brazo PM_VIENTO e H7.4; sensibilidad con bootstrap jerárquico y modelo mixto (la regla usa la inferencia principal).
+- **7.3** ([`thresholds_v7_3.json`](../../config/thresholds_v7_3.json), 2026-12-10, antes de calcular ninguna PM de estas regiones): brazos informativos **sin J01 en el entrenamiento** (HGB-S0, HGB-S0 sin altitud y media). Motivo: la [revisión del director del 06](../06_andalucia_extremadura/README.md#revisión-del-director-2026-12-10) sospecha que J01 (Huesa, 779 m) contamina el modelo a través de la altitud; en el 06, HGB-S0 falla en AL12, GR10 y J04, todas entre 740 y 800 m, justo la altitud de la meseta. Añade también, como informativos, los modelos finales del 06.1 y el 06.3 si existen, elegidos solo con Andalucía y Extremadura: el 07 hace así de prueba ciega de los modelos nuevos. Lectura: el modelo mixto de la 7.2 da IC demasiado estrechos (la sensibilidad fiable es el bootstrap jerárquico), y el terreno entra por la regla literal del 06, que depende sobre todo de AL12.
+
 ## Adenda 4 del 06 (2026-12-07)
 
 La exclusión de estaciones **bajo plástico** ([`config/thresholds_v6_4.json`](../../config/thresholds_v6_4.json)) se aplica también al catálogo de Castilla-La Mancha, Murcia y Galicia antes de publicar la lista.

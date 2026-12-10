@@ -1,0 +1,18 @@
+{
+  "_comment": "Adenda 3 a thresholds_v7.json (estudio 07), del chat director el 2026-12-10, ANTES de que exista o se haya calculado ninguna PM de Castilla-La Mancha, Murcia o Galicia. Motivo: la revision del director del 06 (studies/06_andalucia_extremadura/README.md, 'Revision del director') encontro que HGB-S0 falla en AL12, GR10 y J04 (740-800 m) y propone como hipotesis que J01 (Huesa, 779 m, 70 dias con EtPMon > 12, PM muy por encima de Open-Meteo) contamina el entrenamiento a traves de la altitud. El 07 entrena el mismo HGB-S0 en Andalucia y Extremadura, con J01, y lo aplica a la meseta (600-1.000 m). Esta adenda solo anade brazos INFORMATIVOS; no cambia hipotesis, metodos principales, margen, prediccion registrada ni regla.",
+  "version": "7.3",
+  "status": "CONGELADO",
+  "amends": "config/thresholds_v7.json",
+  "informativo": {
+    "HGB_S0_T_sin_J01": "HGB S0 entrenado con las estaciones incluidas del 06 salvo J01 (2004-2019), mismos hiperparametros, aplicado sin reentrenar",
+    "HGB_S0_T_sin_altitud_sin_J01": "como HGB_S0_T_sin_altitud de la adenda 7.1, sin J01 en el entrenamiento",
+    "media_T_sin_J01": "0,5 x HGB_S0_T_sin_J01 + 0,5 x IDW",
+    "comparaciones": [
+      "cada brazo - HGB_S0_T y - IDW: error semanal (MAE de la suma semanal en %) y RMSE diario, IC95 de bloques estacion-anio, por region",
+      "por banda de altitud (< 400, 400-800, > 800 m)",
+      "estaciones donde HGB_S0_T es peor que OM crudo: recuento con y sin J01 en el entrenamiento"
+    ],
+    "modelos_06x": "Si existen cuando se calcule el 07 (o despues, sin volver a tocar sus regiones), el modelo final del 06.1 y el del 06.3, elegidos cada uno con la regla de su propio JSON usando SOLO datos de Andalucia y Extremadura, se aplican sin reentrenar a las estaciones incluidas del 07 como brazos informativos, con las mismas comparaciones. Su seleccion no puede usar ningun dato de Castilla-La Mancha, Murcia, Galicia ni Baleares; si lo hiciera, se declara post hoc"
+  },
+  "lectura": "El modelo mixto de la adenda 7.2 (intercepto aleatorio por estacion) supone el mismo efecto del metodo en todas las estaciones y da IC demasiado estrechos: se informa, pero la sensibilidad con la estacion como unidad es el bootstrap jerarquico. El brazo condicional de terreno entra porque el 06 lo adopto con su regla literal; segun la revision del director, esa adopcion depende sobre todo de AL12."
+}
