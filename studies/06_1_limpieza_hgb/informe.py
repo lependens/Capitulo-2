@@ -243,7 +243,8 @@ def main():
     r0_06, rad_06 = cohort06(preds06)
     p06 = preds06[preds06.r == 0][["station_code", "date", "HGB_S0", "IDW", "media"]].rename(
         columns={"HGB_S0": "HGB_S0_06", "IDW": "IDW_06", "media": "media_06"})
-    folds = R.build_folds()
+    opt = [m for m in R.OPTIONAL if any(R.CELLS.glob(f"R0_*__{m}.json.gz"))]   # informativo post hoc (2026-12-11)
+    folds = R.build_folds(R.eval_models() + opt)
     preds = pd.concat([fold_predictions(f, star) for f in folds], ignore_index=True)
     # E1: cohorte r = 0 del 06 con las predicciones nuevas finitas y pool limpio no vacio
     p0 = preds[preds.r == 0].merge(r0_06[["station_code", "date"]], on=["station_code", "date"])
@@ -261,14 +262,14 @@ def main():
     h_sec = hypotheses(t_all)
     methods = list(dict.fromkeys(["M_estrella"] + R.eval_models() + ["media_estrella", "OM_AHC", "IDW", "media_06",
                                                                      "HGB_S0_06", "PM_VIENTO", "PM_vecina", "OM_crudo"]))
-    rows = table(t, methods, "principal_TEST") + table(t_all, methods, "127_TEST") + table(c26, methods, "principal_2026")
+    rows = table(t, methods + opt, "principal_TEST") + table(t_all, methods, "127_TEST") + table(c26, methods, "principal_2026")
     tb = t.assign(alt=pd.cut(t.altitude_m, ALT_BINS, labels=ALT_LABELS, right=False).astype(str))
     for k, g in tb.groupby("alt"):
-        rows += table(g, methods, f"altitud {k}")
+        rows += table(g, methods + opt, f"altitud {k}")
     for k, g in t.groupby("region"):
         rows += table(g, methods, f"region {k}")
     for s in DIAG:
-        rows += table(t_all[t_all.station_code == s], methods, f"estacion {s}")
+        rows += table(t_all[t_all.station_code == s], methods + opt, f"estacion {s}")
     # radio (informativo): cohorte de radio del 06, r = 0 (mismas filas de la cohorte r0), 50 y 100 km
     rk = rad_06[rad_06.r == 100][["station_code", "date"]]
     rad_rows = []
@@ -298,7 +299,13 @@ def main():
         "peor_que_OM_crudo": worse_than_raw(t, methods[:-1]),
         "sesgo": bias_by_station(t, methods),
         "radio": radio,
-        "no_hechos": {"B3_B4_B5_LOSO": "opcionales; no ajustados en el LOSO",
+        "opcionales_post_hoc": {m: {"filas": int(np.isfinite(t[m]).sum()),
+                                    "vs_M_estrella": weekly_ci(t[np.isfinite(t[m])], m, "M_estrella"),
+                                    "vs_HGB_S0_06": weekly_ci(t[np.isfinite(t[m])], m, "HGB_S0_06"),
+                                    "rmse_vs_M_estrella": r06.compare(t[np.isfinite(t[m])], m, "M_estrella", "2020-2025"),
+                                    "2026_vs_M_estrella": weekly_ci(c26[np.isfinite(c26[m])], m, "M_estrella")}
+                                for m in opt},
+        "no_hechos": {"B3_B4_B5_LOSO": "hechos en Kaggle (post hoc 2026-12-11)" if opt else "opcionales; no ajustados",
                       "B7_MULTIFUENTE": "opcional; no ajustado (AgERA5 con ~8 dias de retraso, no es candidato)"}}
     out = {"estudio": "06.1", "M_estrella": star, "decisiones": "E1-E5 del README",
            "cohorte": {"principal_TEST": int(len(t)), "principal_estaciones": int(t.station_code.nunique()),
