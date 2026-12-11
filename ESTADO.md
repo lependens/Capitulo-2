@@ -2,7 +2,7 @@
 
 **Léelo primero si vuelves tras unos días.** Es la única página que dice qué está en marcha, quién lo lleva y a qué espera. Los resultados no están aquí: están en el README de cada estudio y, resumidos, en [`docs/IDEAS_Y_MEJORAS.md`](docs/IDEAS_Y_MEJORAS.md).
 
-Última actualización: 2026-12-11 (chat del 06.1: cierre).
+Última actualización: 2026-12-11 (chat del 06.2: parte 1).
 
 ## En marcha y pendiente (por prioridad)
 
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|---|
 | 1 | [06 Andalucía y Extremadura](studies/06_andalucia_extremadura/README.md) | Saber si funciona fuera de Baleares y a qué distancia de una estación compensa el modelo | chat del 06 | — (cerrado) | **EJECUTADO (2026-12-11).** H6.1 sí, H6.2 no (cruce 100 km), H6.3 no, H6.4 sí, H6.5 sí; post hoc de J01, altitud, PM_VIENTO y sensibilidad; balance 05. Sigue en el 06.1 | 2026-12-11 |
 | 1b | Plan 06.x: [06.1 limpieza y HGB renovado](studies/06_1_limpieza_hgb/README.md) (**cerrado**), 06.2 sesgo del sitio, 06.3 ANN con contexto ([ideas](docs/IDEAS_Y_MEJORAS.md)) | Un método sin red mejor que Open-Meteo × AHC, un mapa de corrección y la calibración de finca | director | **Josep** (fusionar y abrir el chat del 06.2) | 06.1 cerrado (2026-12-11): sale solo J01; M\* = HGB-S0 sin altitud con 2017–2019, 8,8 % semanal, gana al AHC con solidez y no empeora lejos de la red; la ventana y el terreno no aportan. **06.2 preparado** ([plan](studies/06_2_sesgo_sitio/README.md): mapa de corrección, sensor T/HR/Rs, calibración con pocas semanas, intervalos): Josep fusiona el PR que lo congela y abre el chat. El 06.3, a replantear: el contexto temporal no ha aportado | 2026-12-11 |
+| 1c | [06.2 Sesgo del sitio](studies/06_2_sesgo_sitio/README.md) | Mapa de corrección, sensor en la finca, calibración con pocas semanas y margen «± X» para la web | chat del 06.2 | **Ejecución** | Parte 1 elegida en 2017–2019: **K\* = K4** (M\* + su sesgo interpolado; 8,70 % frente a 9,3–9,8 % de los mapas del coeficiente). Sigue: TEST de la parte 1, sensor N1–N3 (en local), calibración e intervalos | 2026-12-11 |
 | 2 | [07 Validación externa](studies/07_validacion_externa/README.md) | Saber si sirve en toda España sin reentrenar y si el error anunciado es fiable | chat del 07 | **tiempo** (Open-Meteo: 1.880 trozos, ~1 día después de que el 06 acabe su ampliación 2000–2003) y **Josep** (SARAH-3: cuenta CM SAF o se omite; crudos SIAR de CLM, MU y Galicia) | Fase 0 hecha (catálogo 41/38/4, ERA5 completo). Fase 0b: `estudio07_openmeteo.yml` diario, arranca solo. **No calcular la PM de CLM, Murcia ni Galicia** | 2026-12-09 |
 | 3 | Fuente con licencia: ERA5 (en el 06 y el 07) y archivo ECMWF propio (L26) | Poder poner anuncios o cobrar | director | **director** | Captura ECMWF a 0,1° funcionando. Correo a Open-Meteo **en reserva**: solo si ninguna fuente abierta iguala sus resultados (06, 07, L28) | 2026-12-08 |
 | 4 | O1 latencia de SIAR → L25 error semanal operativo | Decidir qué se ofrece cada lunes (modelo o media) | servidor (automático); después, director | **tiempo** (sonda horaria desde el 1 dic; ~29 dic) | Al acabar, preparar L25 | 2026-12-02 |

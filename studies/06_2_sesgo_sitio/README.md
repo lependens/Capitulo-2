@@ -1,6 +1,6 @@
 # Estudio 06.2: el sesgo del sitio (Andalucía y Extremadura)
 
-Estado: **PLAN**. Criterios en [`config/thresholds_estudio_06_2.json`](../../config/thresholds_estudio_06_2.json), congelados al fusionar el PR que los crea (2026-12-11). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN EJECUCIÓN** (2026-12-11): parte 1 elegida en DESARROLLO (**K\* = K4**, ver [Ejecución](#ejecución)); el TEST aún no se ha mirado. Criterios en [`config/thresholds_estudio_06_2.json`](../../config/thresholds_estudio_06_2.json), congelados al fusionar el PR que los crea (2026-12-11). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -90,6 +90,55 @@ Para cada mes se calcula el error relativo que M\* no supera 9 de cada 10 semana
 | 2 | Parte 2: 3 niveles × 126 ajustes LOSO + PM_N | Kaggle CPU, ~1–2 h |
 | 3 | Partes 3 y 4 | local |
 | 4 | Informe, regla y cierre; figura del mapa por mes | chat |
+
+## Ejecución
+
+Código: [`run062.py`](run062.py) (`oog`, `mapa`, `fit`, `report`) e [`informe062.py`](informe062.py). Importan sin copiar `run061.py` e `informe.py` del 06.1 y, a través de ellos, `run.py` del 06 (grupos, red, `weekly_abs`, `hier_boot`, PM_VIENTO) y el 08 (PM FAO-56 con viento corregido). Tests: `tests/test_estudio_06_2.py`.
+
+### Paso 0: datos (2026-12-11)
+
+- **PM y variables medidas de SIAR**: assets `reference_ae.csv.gz` y `siar_inputs_ae.csv.gz` de la release `datos-06`, con los SHA256 de [`lista.manifest.json`](../06_andalucia_extremadura/data/lista.manifest.json) (**iguales**). Fuera del repo, como en el 06. Para la parte 1 se trabaja con una copia **recortada a 2004–2019** (referencia, entradas SIAR y Open-Meteo): `run062.py oog` y `mapa` se paran si ven una fecha posterior.
+- **M\* sin reentrenar**: `modelo/m_estrella.joblib` del 06.1, SHA256 `16f46422…4568154`, igual al de `ficha.json`; scikit-learn 1.9.1, como la ficha.
+- **M\* fuera de grupo en 2017–2019**: el 06.1 no guardó las predicciones de su selección, así que **se recalculan** con su misma partición (los 5 grupos de `seleccion_061.json`, comprobados), las mismas filas (136.933 días, 126 estaciones) y los mismos hiperparámetros. **Reproducen exactamente** su puntuación: 8,690 % (06.1: 8,690 %). Fichero: [`results/m_estrella_oog_2017_2019.csv.gz`](results/m_estrella_oog_2017_2019.csv.gz) (solo predicciones; la PM sigue fuera del repo).
+
+### Decisiones de implementación (fijadas antes de mirar 2020 en adelante)
+
+El JSON no las fija; detalle en los docstrings de `run062.py` (P1–P8) e `informe062.py` (P9–P15).
+
+| | Decisión |
+|---|---|
+| P1 | Cohorte de DESARROLLO: la de la selección del 06.1 (2017–2019, PM válida, entradas de M\* finitas). c(s,m) y el sesgo de M\* salen de esas filas |
+| P2 | Coordenadas planas en km (equirrectangular con la latitud media) |
+| P3 | K1: IDW potencia 2 con todas las demás estaciones (como la IDW de la red) |
+| P4 | K2: proceso gaussiano por mes, kernel exponencial (Matérn ν = 0,5) + ruido blanco, media y escala de las demás estaciones, hiperparámetros por máxima verosimilitud (3 arranques) |
+| P5 | K3: regresión por mes sobre altitud, log1p(costa) y TPI 5 km (Copernicus DEM, `terreno.csv` del 06) + K2 sobre los residuos |
+| P6 | K4: sesgo b(s,m) = suma PM / suma M\* fuera de grupo − 1; se interpola con K2 y se aplica M\* × (1 + b) |
+| P7 | Selección: media por estación del MAE semanal en %; a menos de 0,2 puntos del mejor, el más sencillo |
+| P8 | HGB_N: columnas de M\* con las de Open-Meteo cambiadas por las medidas (N1 Tmáx y Tmín, y se añade Tmedia; N2 + HR media, máxima y mínima; N3 + radiación); se mantienen la ET0 y el viento de Open-Meteo, el calendario y Ra |
+| P9 | Mes de una semana: el de su jueves |
+| P10 | **M\* en TEST = sus predicciones LOSO del 06.1** (`celdas_061.zip`; mismo modelo entrenado sin la estación evaluada, nada se reentrena). El `m_estrella.joblib` guardado se entrenó **con** las 126 en 2017–2019: en una estación ya vista arrastraría su propio sesgo de sitio, que es lo que mide este estudio. Se informa aparte, como brazo informativo |
+| P11 | Hargreaves-Samani: el de la referencia (temperatura SIAR y Ra) por un coeficiente único de las demás estaciones en 2017–2019 |
+| P12 | PM_N: la PM del 08 (`pm_viento`) con las columnas medidas del nivel y el viento de Open-Meteo por el cociente mensual de PM_VIENTO de las demás estaciones del pool limpio |
+| P13 | Calibración: las k semanas desde el primer lunes de abril deben estar completas (si no, esa estación-año no entra); f se aplica a junio–septiembre; error en las semanas lunes–domingo enteras de junio–septiembre |
+| P14 | Intervalos: q(m) = percentil 90 de \|(M − PM) / M\| semanal con M\* fuera de grupo en 2017–2019. H62.5 sólida si la cobertura y sus dos IC95 (bloques y jerárquico) quedan entre el 85 y el 95 % |
+| P15 | Tabla web: MAE semanal en % y percentil 90 del error relativo semanal en TEST |
+
+### Parte 1: selección del mapa (2026-12-11, solo 2017–2019)
+
+LOSO dentro de 2017–2019 (126 estaciones, 136.933 días; las mismas filas para los cuatro): `run062.py mapa`, ~20 min en local.
+
+| Candidato | **MAE semanal (%)**, media por estación | RMSE diario (mm/día) |
+|---|---|---|
+| K1 IDW de los coeficientes | 9,82 | 0,576 |
+| K2 kriging | 9,47 | 0,559 |
+| K3 regresión + kriging | 9,32 | 0,550 |
+| **K4 M\* + su sesgo interpolado** | **8,70** | **0,520** |
+| *M\* fuera de grupo (referencia, no candidato)* | *8,69* | *0,520* |
+| *Open-Meteo crudo* | *13,89* | *0,709* |
+
+**K\* = K4_MSTAR_RESIDUO.** Ningún candidato más sencillo queda a menos de 0,2 puntos (K3, a 0,62). Ficheros: [`results/seleccion_062.json`](results/seleccion_062.json), [`seleccion_062_por_estacion.csv`](results/seleccion_062_por_estacion.csv), los coeficientes c(s,m) y b(s,m) de 2017–2019 y las superficies LOSO de cada candidato (`results/superficie_loso_*.csv`).
+
+Lectura (no cambia nada): los mapas del coeficiente de Open-Meteo (K1–K3) quedan **lejos de M\*** (9,3–9,8 % frente a 8,7 %), y el relieve ayuda algo (K3 mejor que K2). **Interpolar el sesgo de M\* no lo mejora** en DESARROLLO (8,70 frente a 8,69 %; mejor en 76 de 126 estaciones): el sesgo que le queda a M\* no se parece entre vecinas. Salvedad del diseño: las predicciones fuera de grupo de las estaciones de otros grupos salen de modelos que sí vieron la estación evaluada, una fuga pequeña que favorece a K4.
 
 ## Riesgos
 
