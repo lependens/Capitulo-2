@@ -1,6 +1,6 @@
 # Estudio 06.1: limpieza de la referencia y HGB renovado (Andalucía y Extremadura)
 
-Estado: **EN EJECUCIÓN** (fase 1: sale J01; fase 2a: M\* = B6, sin altitud y con 2017–2019). Criterios en [`config/thresholds_estudio_06_1.json`](../../config/thresholds_estudio_06_1.json), congelados al fusionar el PR que los crea (2026-12-10). El nombre del fichero es distinto de `thresholds_v6_1.json`, que es la adenda 1 del 06. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EJECUTADO** (2026-12-11). Sale J01; M\* = B6 (HGB-S0 sin altitud, entrenado con 2017–2019); H61.1 sí y sólida, H61.2 sí, H61.3 no sólida. Ver [Resultados](#resultados-2026-12-11-run061py-fit-y-report-en-local). Criterios en [`config/thresholds_estudio_06_1.json`](../../config/thresholds_estudio_06_1.json), congelados al fusionar el PR que los crea (2026-12-10). El nombre del fichero es distinto de `thresholds_v6_1.json`, que es la adenda 1 del 06. Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -133,6 +133,58 @@ Ficheros: [`results/seleccion_061.json`](results/seleccion_061.json) (puntuacion
 | E3 | Solidez: el JSON cita `hier_boot` del 06, que está escrito para el RMSE diario. Se aplica el **mismo esquema** (estaciones con reemplazo y, dentro, años; 2.000 réplicas, semilla 20261126) a la **métrica principal** (MAE semanal), y se informa además `hier_boot` tal cual (RMSE diario). Sólido = IC95 principal y jerárquico semanal del mismo lado de 0 |
 | E4 | H61.2: el delta semanal está en puntos de % de la ET0 semanal media del ámbito, así que el margen del 5 % es ±5 puntos; equivalente si el IC90 queda dentro; «mejor» si el IC95 < 0 |
 | E5 | Ámbito principal: las 126 no excluidas; secundario: las 127 (J01 evaluada con el pool limpio) |
+
+## Resultados (2026-12-11; `run061.py fit` y `report`, en local)
+
+LOSO r = 0 de M\*, B0, B1 y B2 en las 127 y radio de M\* (50 y 100 km) en las 40 del 06: 588 ajustes en local (2 núcleos, ~2 h). Cohorte (E1): **la misma del 06, sin perder ninguna fila**: 273.376 días de TEST 2020–2025 en las 126 no excluidas (ámbito principal), 275.529 en las 127, y 37.508 de 2026 (enero–octubre). Ficheros: [`results/interpretation.json`](results/interpretation.json), [`metrics.csv`](results/metrics.csv), [`metrics_by_station.csv`](results/metrics_by_station.csv) y las celdas en [`results/celdas_061.zip`](results/celdas_061.zip) (SHA256 `4e68821f…d0a1`; con los datos del 06, `report` rehace todo).
+
+**Errores (ámbito principal, TEST 2020–2025).** MAE de la suma semanal en % (la métrica principal) y RMSE diario:
+
+| Método | MAE semanal | RMSE (mm/día) | Sesgo |
+|---|---|---|---|
+| media\* (0,5 M\* + 0,5 IDW) | **8,6 %** | 0,510 | +0,01 |
+| **M\*** (B6, sin red del día) | **8,8 %** | 0,538 | +0,02 |
+| media del 06 | 8,9 % | 0,522 | +0,07 |
+| IDW (pool limpio) | 9,1 % | 0,545 | −0,01 |
+| B1 sin altitud (2004–2019) | 9,2 % | 0,545 | +0,10 |
+| Open-Meteo × AHC | 9,8 % | 0,589 | +0,10 |
+| PM_VIENTO | 10,0 % | 0,591 | +0,16 |
+| B0 S0 limpio | 10,0 % | 0,584 | +0,12 |
+| B2 terreno relativo | 10,1 % | 0,578 | +0,10 |
+| HGB-S0 del 06 | 10,4 % | 0,609 | +0,14 |
+| PM de la estación vecina | 11,5 % | 0,679 | −0,04 |
+| Open-Meteo crudo | 14,1 % | 0,737 | +0,41 |
+
+**Hipótesis** (Δ = A − B en puntos de MAE semanal; IC95 de bloques estación-año y, para la solidez, jerárquico de estaciones y años):
+
+| | Δ semanal | IC95 principal | IC95 jerárquico | RMSE diario Δ [IC95] | Veredicto |
+|---|---|---|---|---|---|
+| H61.1 M\* − OM × AHC | −0,96 | [−1,13; −0,80] | [−1,33; −0,59] | −0,050 [−0,059; −0,042] | **Sí, sólida** |
+| H61.2 M\* − IDW | −0,34 | [−0,57; −0,10] (IC90 [−0,53; −0,14], margen ±5) | [−0,88; +0,14] | −0,007 [−0,017; +0,004] | **Sí**: equivalente y mejor; con la estación como unidad, solo equivalente |
+| H61.3 media\* − media del 06 | −0,37 | [−0,59; −0,16] | [−0,88; +0,14] | −0,012 [−0,023; −0,001] | Cumple con el IC principal, **no sólida** |
+
+Con las 127 (J01 incluida) los tres veredictos no cambian (−0,93, −0,34 y −0,36). El `hier_boot` del 06 sobre el RMSE diario da lo mismo: H61.1 [−0,071; −0,029]; H61.2 y H61.3 cruzan el 0.
+
+**Regla aplicada (literal, fijada antes):** (1) H61.1 sólida → **M\* es el método sin red candidato del servicio peninsular, pendiente del 07**. (2) H61.2 se cumple → **M\* sirve como alternativa a la red donde no hay estación**. (3) H61.3 no sólida → **se mantiene la media del 06**. (4) En todo caso, M\* y media\* entran en el 07 como brazos informativos (adenda 7.3) y se aplican sin reentrenar a las 9 de Baleares (informativo).
+
+**Informativos** (Δ semanal con IC95 de bloques; no deciden nada):
+- **Qué aporta cada cambio:** frente al HGB-S0 del 06, limpiar solo (B0) −0,32 [−0,50; −0,15]; quitar la altitud (B1 − B0) −0,84 [−1,12; −0,55]; entrenar con 2017–2019 (M\* − B1) −0,40 [−0,52; −0,27]; todo junto (M\*) −1,55 [−1,94; −1,19] (RMSE −0,071). El **terreno relativo empeora** (B2 − B1 +0,90 [+0,69; +1,12]). El cambio grande es el sesgo: de +0,14 a +0,02 mm/día.
+- **M\* frente a PM_VIENTO:** −1,16 [−1,40; −0,92]. **media\* frente a la IDW:** −0,59 [−0,71; −0,46].
+- **Confirmación 2026** (ya mirada en el 06): H61.1 −1,42 [−1,84; −1,01]; H61.2 −0,22 [−0,80; +0,42]; H61.3 −0,58 [−1,08; −0,12]. MAE semanal de M\* 8,4 % y de media\* 8,0 %.
+- **Por altitud** (MAE semanal de M\* / IDW / OM × AHC / HGB-S0 del 06): 0–200 m (55 estaciones) 8,5 / 8,5 / 9,5 / 9,5 %; 200–400 m (32) 8,8 / 8,8 / 10,4 / 9,6 %; **400–800 m (32) 9,3 / 10,4 / 9,7 / 12,8 %**; > 800 m (7) 9,2 / 10,1 / 9,0 / 9,6 %. M\* ya no falla en altura.
+- **Por región:** Andalucía 9,1 % (IDW 9,6, AHC 10,1); Extremadura 8,1 % (IDW 8,0, AHC 8,9).
+- **Estaciones de la revisión:** AL12 9,5 % (06: 48,8 %), GR10 13,2 % (06: 27,0 %; IDW 7,3 %), J04 16,2 % (06: 22,0 %; aquí el terreno, 8,9 %, y Open-Meteo crudo, 9,4 %, son mejores) y J01 29,5 % (excluida; su referencia es la sospechosa).
+- **Curva de radio** (40 estaciones, 86.817 días por radio): M\* 8,8 % en r = 0, 50 y 100 km; IDW 9,0 → 9,9 → 10,8 %; AHC 9,9 %. M\* − IDW: r 0 −0,16 [−0,52; +0,20]; **50 km −1,13 [−1,51; −0,77]; 100 km −2,02 [−2,45; −1,62]**.
+- **Estaciones donde el método es peor que Open-Meteo crudo** (semanal, de 126): M\* 26, B1 21, AHC 25, IDW 30, HGB-S0 del 06 32, PM_VIENTO 20, vecina 50. **Sesgo por estación:** M\* tiene 66 de 126 estaciones con |sesgo| > 0,2 mm/día (AHC 69, IDW 65): el sesgo del sitio sigue (06.2).
+- **No hechos:** LOSO de B3, B4 y B5 (opcionales) y B7 multifuente (opcional; AgERA5 no es candidata).
+
+**Lectura (no cambia la regla).** Con la referencia limpia, sin la altitud y con el régimen actual de Open-Meteo (2017–2019), el modelo deja de copiar el error de J01 y pierde casi todo su sesgo: **M\* es el mejor método sin red del día** (8,8 % frente a 9,8 % del coeficiente mensual), con la estación como unidad, y ya no se hunde entre 400 y 800 m. **Frente a la red empata en el día y gana algo en la semana** (−0,34 puntos), pero con la estación como unidad no se puede decir que gane; lejos de la red (≥ 50 km) gana con claridad, porque su error no cambia con la distancia. La media\* es el mejor método (8,6 %), pero su ventaja sobre la media del 06 (−0,37) depende de pocas estaciones: la regla la deja como está. Tres cautelas: (a) **segunda lectura**: el TEST ya se miró en el 06, aunque M\* se eligió sin él; (b) entrenar con 2017–2019 ata el modelo al régimen de Open-Meteo de esos años: si cambia (ciclos del IFS, 08.1), hay que vigilar el sesgo y reentrenar; (c) el margen del 5 % de H61.2 es ancho frente a las diferencias (todo el error ronda el 9 %): la equivalencia era fácil, lo informativo es el «mejor». **La prueba de verdad es el 07.**
+
+### M\* guardado para el 07 y Baleares
+
+[`modelo/m_estrella.joblib`](modelo/m_estrella.joblib), con su ficha [`modelo/ficha.json`](modelo/ficha.json): HGB (`max_iter` 500, sin parada temprana, `random_state` 0, `learning_rate` 0,03, `max_leaf_nodes` 15) entrenado con las 126 estaciones del pool limpio en 2017–2019 (136.933 días). Entradas, en este orden: `et0_om_mm, tmax_c, tmin_c, shortwave_sum_mj_m2, wind10_mean_ms, wind10_max_ms, rh_mean_pct, rh_max_pct, rh_min_pct, doy_sin, doy_cos, Ra` (Open-Meteo `archive` diario; día del año con periodo 365,25; Ra FAO-56 con la latitud). Salida recortada a ≥ 0. **SHA256 `16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154`**; scikit-learn 1.9.1. Se aplica sin reentrenar; la media\* usa la IDW de la red de cada región.
+
+**Fuentes:** PM de referencia calculada con datos de **SiAR (Ministerio de Agricultura, Pesca y Alimentación)**; entradas de **Open-Meteo** (Zippenfenig, P., Open-Meteo.com Weather API, doi:10.5281/zenodo.7970649; CC BY 4.0, uso no comercial); terreno relativo de B2 con el **Copernicus DEM GLO-30** («produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved»).
 
 ## Riesgos
 

@@ -2,7 +2,7 @@
 
 **Léelo primero si vuelves tras unos días.** Es la única página que dice qué está en marcha, quién lo lleva y a qué espera. Los resultados no están aquí: están en el README de cada estudio y, resumidos, en [`docs/IDEAS_Y_MEJORAS.md`](docs/IDEAS_Y_MEJORAS.md).
 
-Última actualización: 2026-12-10 (chat director: revisión del 06).
+Última actualización: 2026-12-11 (chat del 06.1: cierre).
 
 ## En marcha y pendiente (por prioridad)
 
@@ -16,7 +16,6 @@
 |---|---|---|---|---|---|---|
 | 1 | [06 Andalucía y Extremadura](studies/06_andalucia_extremadura/README.md) | Saber si funciona fuera de Baleares y a qué distancia de una estación compensa el modelo | chat del 06 | **tiempo**: Open-Meteo 2000–2003 (quedan 35 trozos) para HGB_S0_2000; falta el balance hídrico del 05 | Diagnóstico post hoc completo (1–3): sin J01 en el entrenamiento, AL12 2,04 → 1,00 y J04 cambia de signo; GR10 no cambia. Después: HGB_S0_2000, balance 05 y cierre | 2026-12-11 |
 | 1b | Plan 06.x: [06.1 limpieza y HGB renovado, 06.2 sesgo del sitio, 06.3 ANN con contexto](docs/IDEAS_Y_MEJORAS.md) | Un método sin red mejor que Open-Meteo × AHC, un mapa de corrección y la calibración de finca | director | **director** (preparar plan, criterios y prompts) y **Josep** (fusionar la adenda 7.3 del 07, PR #180, antes de calcular ninguna PM de CLM o Murcia) | **06.1 preparado** ([plan](studies/06_1_limpieza_hgb/README.md), criterios y prompt): Josep fusiona el PR que lo congela y abre el chat. El 06.2 tras su fase 1 (lista limpia); el 06.3 tras el 06.1 | 2026-12-10 |
-| 1c | [06.1 Limpieza y HGB renovado](studies/06_1_limpieza_hgb/README.md) | Un método sin red que gane a Open-Meteo × AHC (y una media mejor) | chat del 06.1 | **ejecución** | Fase 1: sale solo J01 (la regla la marca, 4 de 4). Fase 2a (solo 2004–2019): **M\* = B6, HGB-S0 sin altitud entrenado con 2017–2019** (8,7 % semanal frente a 10,7 % de B0). Siguiente: LOSO 2020–2025 de M\*, B0, B1 y B2 y radio | 2026-12-11 |
 | 2 | [07 Validación externa](studies/07_validacion_externa/README.md) | Saber si sirve en toda España sin reentrenar y si el error anunciado es fiable | chat del 07 | **tiempo** (Open-Meteo: 1.880 trozos, ~1 día después de que el 06 acabe su ampliación 2000–2003) y **Josep** (SARAH-3: cuenta CM SAF o se omite; crudos SIAR de CLM, MU y Galicia) | Fase 0 hecha (catálogo 41/38/4, ERA5 completo). Fase 0b: `estudio07_openmeteo.yml` diario, arranca solo. **No calcular la PM de CLM, Murcia ni Galicia** | 2026-12-09 |
 | 3 | Fuente con licencia: ERA5 (en el 06 y el 07) y archivo ECMWF propio (L26) | Poder poner anuncios o cobrar | director | **director** | Captura ECMWF a 0,1° funcionando. Correo a Open-Meteo **en reserva**: solo si ninguna fuente abierta iguala sus resultados (06, 07, L28) | 2026-12-08 |
 | 4 | O1 latencia de SIAR → L25 error semanal operativo | Decidir qué se ofrece cada lunes (modelo o media) | servidor (automático); después, director | **tiempo** (sonda horaria desde el 1 dic; ~29 dic) | Al acabar, preparar L25 | 2026-12-02 |
@@ -33,7 +32,7 @@
 
 ## Cerrado (detalle en cada estudio)
 
-01, 02, 03.1, 03.1.2, 03.2, 03.3, 03.4, 03.4.1, 03.4.2, 03.5, 05, 05.1 [08](studies/08_robustez_comunicacion/README.md) (post hoc, 2026-12-08) y [08.1](studies/08_1_robustez_2/README.md) (post hoc, 2026-12-09; cifras de los dos avisadas al chat del artículo): ver la hoja de ruta del [README](README.md).
+01, 02, 03.1, 03.1.2, 03.2, 03.3, 03.4, 03.4.1, 03.4.2, 03.5, 05, 05.1, [06.1](studies/06_1_limpieza_hgb/README.md) (2026-12-11; M\* para el 07 y Baleares en `modelo/`), [08](studies/08_robustez_comunicacion/README.md) (post hoc, 2026-12-08) y [08.1](studies/08_1_robustez_2/README.md) (post hoc, 2026-12-09; cifras de los dos avisadas al chat del artículo): ver la hoja de ruta del [README](README.md).
 
 ## Cómo se mantiene esta página
 
