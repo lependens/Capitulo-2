@@ -1,0 +1,84 @@
+{
+  "_comment": "Criterios del estudio 06.2 (el sesgo del sitio: mapa de correccion, sensor en la finca, calibracion con pocas semanas e intervalos), Andalucia y Extremadura. Se congelan al fusionar el PR que los crea (2026-12-11). El TEST 2020-2025 de estas regiones ya se miro en el 06 y el 06.1 para otros metodos: todas las elecciones del 06.2 se fijan aqui o se hacen solo con DESARROLLO; el TEST es una segunda lectura, declarada.",
+  "version": "06.2",
+  "status": "CONGELADO",
+  "motivo": "El error que queda tras corregir es sobre todo un sesgo persistente de cada sitio (05.1, 08). El coeficiente mensual medio (OM x AHC) ya gana a HGB-S0 en el 06; M* del 06.1 da 8,8 % semanal. Preguntas de servicio: se puede mapear el sesgo, cuanto ayuda un sensor sencillo y cuanto unas pocas semanas de datos del sitio; y que margen honesto se puede dar.",
+  "universo": "las 126 estaciones de la lista limpia del 06.1 (las 127 del 06 sin J01; studies/06_1_limpieza_hgb/data/excluidas.csv), misma PM_FAO56_V1, misma cohorte y semanas completas lunes-domingo",
+  "periodos": {
+    "ajuste": "DESARROLLO 2017-2019 (regimen actual de Open-Meteo, como M*); 2004-2019 solo informativo",
+    "seleccion": "LOSO dentro de 2017-2019 (la estacion evaluada nunca se usa para estimar nada)",
+    "test": "2020-2025, LOSO r = 0; 2026 enero-octubre informativo"
+  },
+  "parte_1_mapa": {
+    "coeficiente": "c(s,m) = suma de PM / suma de ET0 de Open-Meteo de la estacion s en el mes m, 2017-2019",
+    "candidatos": {
+      "K1_IDW": "IDW (potencia 2) de los c(s,m) de las demas estaciones",
+      "K2_KRIGING": "proceso gaussiano por mes sobre (x, y) en km (kernel exponencial + ruido blanco, hiperparametros por maxima verosimilitud con las demas estaciones): equivale a kriging ordinario",
+      "K3_REGRESION_KRIGING": "regresion lineal de c(s,m) sobre altitud, distancia a la costa (log1p) y TPI 5 km, mas K2 sobre sus residuos",
+      "K4_MSTAR_RESIDUO": "M* corregido por su propio sesgo relativo mensual interpolado (K2) a partir de las predicciones fuera de grupo de M* en 2017-2019 (seleccion del 06.1)"
+    },
+    "aplicacion": "K1-K3: ET0 = c_interpolado(s,m) x ET0 de Open-Meteo. K4: ET0 = M* x (1 + sesgo relativo interpolado)",
+    "seleccion": "gana el de menor MAE de la suma semanal en % (media por estacion) en LOSO 2017-2019; si uno mas sencillo (orden K1 < K2 < K3 < K4) queda a menos de 0,2 puntos, gana el sencillo. Ganador: K*"
+  },
+  "parte_2_sensor": {
+    "idea": "la estacion SIAR hace de sensor bien instalado (caso mejor posible); las variables no medidas salen de Open-Meteo",
+    "niveles": {
+      "N1_T": "Tmax, Tmin y Tmedia medidas",
+      "N2_T_HR": "N1 + humedad relativa media, maxima y minima medidas",
+      "N3_T_HR_RS": "N2 + radiacion solar medida"
+    },
+    "metodos_por_nivel": {
+      "HGB_N": "como M* (sin altitud, 2017-2019, hiperparametros del 06), sustituyendo las columnas de Open-Meteo por las medidas del nivel",
+      "PM_N": "PM FAO-56 con las variables medidas del nivel, el resto de Open-Meteo y el viento de Open-Meteo por el cociente mensual de viento de PM_VIENTO del 06 (pool limpio). Comparador fisico, sin ajuste"
+    },
+    "nivel_N1_nota": "con solo temperatura tambien se informa Hargreaves-Samani con el coeficiente calibrado en DESARROLLO 2017-2019 (informativo)",
+    "requisitos_instalacion": "Se documentan en el README del estudio: sonda de temperatura y humedad a 1,5-2 m, en garita ventilada, sobre superficie baja y regada, lejos de obstaculos y superficies artificiales; piranometro nivelado y limpio (FAO-56, Allen et al. 1998, cap. 3 y anexo 6; OMM n.o 8; ISO 19289:2014). Las cifras del estudio valen para un sensor instalado asi; un sensor peor dara mas error"
+  },
+  "parte_3_calibracion": {
+    "idea": "una estacion completa prestada k semanas al inicio de la campania; despues se retira",
+    "protocolo": "para cada estacion s y cada anio y de 2020-2025: k semanas completas desde el primer lunes de abril; factor f = suma de PM / suma de M* en esas semanas, recortado a [0,7; 1,3]; se aplica f x M* a las semanas completas de junio a septiembre del mismo anio",
+    "k_semanas": [2, 4, 8],
+    "comparador": "M* sin calibrar en las mismas semanas de junio-septiembre",
+    "informativo": "f calculado con el modelo HGB_N2 como verdad local en lugar de la PM (calibrar con un sensor T + HR en vez de con una estacion completa)"
+  },
+  "parte_4_intervalos": {
+    "metodo": "conformal por mes: q(m) = percentil 90 del error relativo absoluto semanal |(M* - PM) / M*| de las predicciones fuera de grupo de M* en 2017-2019 (seleccion del 06.1); intervalo semanal = M* x (1 +- q(m))",
+    "objetivo": "cobertura nominal del 90 %",
+    "se_informa": "cobertura global en TEST, por mes, por estacion (cuantas por debajo del 80 %) y ancho medio en mm/semana"
+  },
+  "metodos_comparados": {
+    "M_estrella": "modelo del 06.1 (studies/06_1_limpieza_hgb/modelo/), sin reentrenar",
+    "media_06": "0,5 x HGB-S0 del 06 + 0,5 x IDW (la media que mantiene el 06.1)",
+    "OM_AHC": "coeficiente mensual medio del pool limpio",
+    "IDW": "potencia 2, pool limpio"
+  },
+  "estadistica": {
+    "metrica_principal": "MAE de la suma semanal (mm/semana) y su % sobre la ET0 semanal media del ambito",
+    "secundarias": "RMSE diario, sesgo, recuento de estaciones donde el metodo pierde frente al comparador",
+    "ic_principal": "bootstrap de bloques estacion-anio, 2000 replicas, semilla 20261126",
+    "solidez": "bootstrap jerarquico de estaciones y anios (hier_boot del 06), 2000 replicas, semilla 20261126. SOLIDO si los dos IC95 estan del mismo lado de 0",
+    "margen_equivalencia": "5 % de la ET0 semanal media del ambito, TOST con IC90"
+  },
+  "hipotesis": {
+    "H62_1_mapa": "K* - OM_AHC < 0 (IC95 < 0): el mapa local gana al coeficiente medio",
+    "H62_2_mapa_frente_a_modelo": "K* frente a M*: equivalente (TOST, margen 5 %) o mejor",
+    "H62_3_sensor": "HGB_N2 - M* < 0 (IC95 < 0): un sensor de temperatura y humedad bien instalado mejora al modelo sin sensor",
+    "H62_4_calibracion": "con k = 4 semanas, f x M* - M* < 0 (IC95 < 0) en junio-septiembre",
+    "H62_5_intervalos": "cobertura del intervalo del 90 % en TEST entre el 85 % y el 95 %"
+  },
+  "regla_interpretacion": "(1) H62_1 solida: el mapa K* es el metodo sin red para los puntos sin estacion, como alternativa o complemento de M*; no: se queda OM x AHC como comparador simple. (2) H62_2 se cumple: se puede servir el mapa (sencillo y explicable) en lugar de M* o junto a el; se elige el mas sencillo si son equivalentes. (3) H62_3 solida: la web puede ofrecer 'con tu sensor de T y HR, error de X %', con los requisitos de instalacion; se informan tambien N1 y N3 para decir si la radiacion compensa. (4) H62_4 solida: se puede ofrecer 'calibra tu finca con 4 semanas'; se informa k = 2 y 8. (5) H62_5 se cumple: la web puede mostrar 'ET0 +- margen' con el q(m) del estudio; si no, no se muestran intervalos. Ninguna conclusion es confirmatoria por si sola: el TEST ya se miro para otros metodos.",
+  "informativos": [
+    "Mapa con coeficientes de 2004-2019 frente a 2017-2019",
+    "Por banda de altitud y por region; distancia a la estacion mas cercana",
+    "Media 0,5 x K* + 0,5 x M*",
+    "Hargreaves-Samani calibrado con solo temperatura",
+    "Calibracion con HGB_N2 como verdad local",
+    "Figura: mapa del coeficiente por mes (para la web y el articulo)"
+  ],
+  "coste": "partes 1, 3 y 4 locales (segundos o minutos); parte 2: 3 niveles x 126 ajustes LOSO de HGB (Kaggle CPU, ~1-2 h) mas el PM_N, que es directo",
+  "caveats": [
+    "La estacion SIAR hace de sensor perfectamente instalado: un sensor de finca real dara mas error.",
+    "El TEST 2020-2025 ya se miro para otros metodos en el 06 y el 06.1.",
+    "Calibrar en abril y aplicar en verano supone que el sesgo del sitio cambia poco dentro del anio; el estudio lo mide."
+  ]
+}
