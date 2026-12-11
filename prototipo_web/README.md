@@ -115,3 +115,10 @@ Por encargo del chat director, todos los errores que muestra la web (y el bolet�
 | Open-Meteo sin corregir | ~19 % por encima | 01 |
 
 Antes la semana pasada decía «≈ 10 % (05.1)», que era el RMSE semanal de HGB-S0 solo. «Lo que debes saber» explica además que el error es sobre todo un sesgo propio de cada sitio, mayor lejos de las estaciones (Menorca), y que el sesgo cambió de signo en 2026 y se vigila en el marcador.
+
+## Media con la IDW y marcador sin la propia estación (2026-12-11)
+
+- **La web de Baleares sirve ahora la media del 05.1** en los días pasados: 0,5 × HGB-S0 + 0,5 × IDW (potencia 2, todas las estaciones con dato ese día) de la `EtPMon` SIAR de la sonda O1 (`idw.py`, `semanal.anadir_media_idw`). Si un día no hay ningún dato SIAR (p. ej. ayer, por la latencia), ese día queda HGB-S0 solo. Antes la web servía HGB-S0 solo, aunque los textos ya citaban el error de la media (7–8 %).
+- **Registro:** `e` = la estimación servida (la media); nuevos `eH` (HGB-S0), `eI` (IDW) y, en las 9 estaciones, `eL` = 0,5 × HGB-S0 **entrenado sin esa estación** (`modelo/loso/`, 9 modelos con su SHA256 en `modelo/loso/ficha.json`, `modelo/entrenar_loso.py`) + 0,5 × IDW **sin esa estación**.
+- **Marcador:** en las estaciones usa `eL` cuando la emisión lo tiene. La página lo avisa: «marcador sin la propia estación desde AAAA-MM-DD». Antes de esa fecha es optimista. La previsión × AHC usa un AHC con las 9 estaciones (efecto pequeño; no se ha separado).
+- **Puntos amarillos (> 120 m):** «Aquí no tenemos estaciones para comprobarlo. En la península, el modelo sin altitud mantiene un error parecido hasta los ~1.000 m, pero en Baleares no lo hemos verificado», sin cifra de error.

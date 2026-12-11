@@ -300,6 +300,53 @@ def _modelo():
     return joblib.load(path), ficha
 
 
+def _modelos_loso():
+    """{estacion: modelo HGB-S0 entrenado sin ella}, comprobando SHA256 y version (modelo/loso/ficha.json)."""
+    import joblib
+    import sklearn
+    fp = MODEL_DIR / "loso" / "ficha.json"
+    if not fp.exists():
+        return {}
+    ficha = json.loads(fp.read_text(encoding="utf-8"))
+    if sklearn.__version__ != ficha["entorno"]["scikit-learn"]:
+        raise SystemExit("scikit-learn distinto del de los modelos sin estacion")
+    out = {}
+    for est, m in ficha["modelos"].items():
+        path = ROOT / m["fichero"]
+        if hashlib.sha256(path.read_bytes()).hexdigest() != m["sha256"]:
+            raise SystemExit(f"SHA256 distinto en {path.name}")
+        out[est] = joblib.load(path)
+    return out
+
+
+def anadir_media_idw(d, f: date, ver: dict, estaciones: list):
+    """Dias pasados: et0_media = 0,5 x HGB-S0 + 0,5 x IDW de la EtPMon SIAR del dia (05.1); en las estaciones,
+    et0_media_sin = 0,5 x HGB-S0 sin la estacion + 0,5 x IDW sin la estacion (para el marcador)."""
+    I = _load("prototipo_idw", HERE / "idw.py")
+    pos = {s["punto_id"]: (float(s["lat"]), float(s["lon"])) for s in estaciones}
+    por_dia = {}
+    for (est, dia), v in ver.items():
+        if est in pos:
+            por_dia.setdefault(dia, {})[est] = v["et0"]
+    idw_, med, sin_ = [], [], []
+    for r in d.itertuples(index=False):
+        if r.date >= f.isoformat():
+            idw_.append(None); med.append(None); sin_.append(None)
+            continue
+        vals = por_dia.get(r.date, {})
+        h = None if r.et0_corr != r.et0_corr else float(r.et0_corr)
+        v = I.idw(r.lat, r.lon, vals, pos)
+        idw_.append(v)
+        med.append(I.media(h, v))
+        if r.punto_id in pos:
+            hl = None if r.et0_loso != r.et0_loso else float(r.et0_loso)
+            sin_.append(I.media(hl, I.idw(r.lat, r.lon, vals, pos, excluir=r.punto_id)))
+        else:
+            sin_.append(None)
+    d["et0_idw"], d["et0_media"], d["et0_media_sin"] = idw_, med, sin_
+    return d
+
+
 def filas_semana(f: date, raw_dir=RAW_DIR, rejilla=REJILLA):
     """Filas diarias (punto, fecha, entradas de Open-Meteo, lluvia) de la descarga de la fecha f. Devuelve tambien la
     comprobacion de variables con archive."""
@@ -347,12 +394,17 @@ def entrada_registro(f: date, d, ficha, ahc, n_rej):
 
     puntos = {}
     for pid, g in d.groupby("punto_id", sort=True):
-        puntos[pid] = {"e": serie(g, "et0_corr", pasada, 3), "oe": serie(g, "et0_om_mm", pasada, 2),
+        puntos[pid] = {"e": serie(g, "et0_media", pasada, 3), "eH": serie(g, "et0_corr", pasada, 3),
+                       "eI": serie(g, "et0_idw", pasada, 3), "oe": serie(g, "et0_om_mm", pasada, 2),
                        "l": serie(g, "precip_mm", pasada, 1), "p": serie(g, "et0_ahc", proxima, 3),
                        "o": serie(g, "et0_om_mm", proxima, 2), "h": serie(g, "et0_corr", proxima, 3)}
+        if g["et0_media_sin"].notna().any():
+            puntos[pid]["eL"] = serie(g, "et0_media_sin", pasada, 3)
     return {"emision": f.isoformat(), "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "dias_est": [x.isoformat() for x in pasada], "dias_prev": [x.isoformat() for x in proxima],
-            "campos": {"e": "ET0 estimada HGB-S0 (dias pasados)", "oe": "ET0 Open-Meteo cruda (dias pasados)",
+            "campos": {"e": "ET0 estimada: 0,5 x HGB-S0 + 0,5 x IDW de la EtPMon SIAR del dia (05.1); sin IDW, HGB-S0",
+                       "eH": "HGB-S0 (dias pasados)", "eI": "IDW de la EtPMon SIAR (dias pasados)",
+                       "eL": "estaciones: la estimacion sin la propia estacion (modelo y IDW), para el marcador", "oe": "ET0 Open-Meteo cruda (dias pasados)",
                        "l": "lluvia Open-Meteo (dias pasados)", "p": "ET0 prevista x AHC mensual (la prevision)",
                        "o": "ET0 prevista cruda", "h": "HGB-S0 sobre la prevision (no se muestra)"},
             "modelo_sha256": ficha["sha256"], "ahc_mensual": {str(k): round(v, 4) for k, v in ahc.items()},
@@ -381,6 +433,12 @@ def modelo_sobre_descarga(f: date, raw_dir=RAW_DIR, rejilla=REJILLA):
     if ok.any():
         pred[ok], _ = r03.lm.clip_negative(model.predict(X[ok]))
     d["et0_corr"] = pred
+    # estaciones: tambien HGB-S0 sin la propia estacion (modelo/loso), solo para el marcador
+    d["et0_loso"] = np.nan
+    for est, m_ in _modelos_loso().items():
+        sel = ok & (d.punto_id.to_numpy() == est)
+        if sel.any():
+            d.loc[sel, "et0_loso"], _ = r03.lm.clip_negative(m_.predict(X[sel]))
     ahc = ahc_mensual()
     d["et0_ahc"] = d["et0_om_mm"] * dt.dt.month.map(ahc)
     return d, ficha, ahc, check
@@ -415,12 +473,14 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
     reg_dir = reg_dir or R.REG_DIR
     d, ficha, ahc, check = modelo_sobre_descarga(f, raw_dir, rejilla)
     rej = leer_rejilla(rejilla)
+    estaciones = puntos_estaciones()
+    ver_idw = V.cargar([s_["punto_id"] for s_ in estaciones], f - timedelta(days=7), capturas or V.CAPTURAS)
+    d = anadir_media_idw(d, f, ver_idw, estaciones)
     escrita = R.escribir(entrada_registro(f, d, ficha, ahc, len(rej)), reg_dir)
     reg = R.cargar(reg_dir)
     M = R.lunes(f)
     pasada_iso, actual = R.dias(M - timedelta(days=7)), R.dias(M)
     clim = climatologia_iso()
-    estaciones = puntos_estaciones()
     codes = [s["punto_id"] for s in estaciones]
     ver = V.cargar(codes, M - timedelta(days=7), capturas or V.CAPTURAS)
     siar = {}
