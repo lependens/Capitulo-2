@@ -39,7 +39,7 @@ RIEGOS = {"goteo": "goteo", "aspersion": "aspersión", "superficie": "superficie
 FASES = {"calendario", "inicial", "desarrollo", "media", "final", "fuera"}
 ARBOLES = {"almendro", "olivo", "vina", "citricos"}
 # atributos de alta (los rellena el formulario) y de la semana (los escribe este programa)
-ATR_PARCELA = ["PUNTO", "CULTIVO", "FASE", "RIEGO", "AREA"]
+ATR_PARCELA = ["PUNTO", "CULTIVO", "FASE", "RIEGO", "AREA", "TIPO"]
 ATR_SEMANA = ["LUGAR", "CULTIVO_TXT", "ET0P", "LLUVIA", "DEMAS", "ET0S", "RIEGO_TXT", "AVISO"]
 
 
@@ -58,7 +58,7 @@ def _grupos(attrs: dict):
     if txt:
         out = []
         for trozo in str(txt).split(";")[:MAX_PARCELAS]:
-            v = (trozo.split("|") + [""] * 5)[:5]
+            v = (trozo.split("|") + [""] * 6)[:6]
             out.append(dict(zip(ATR_PARCELA, [x.strip() for x in v])))
         return out
     return [{k: attrs.get(f"P{i}_{k}") for k in ATR_PARCELA} for i in range(1, MAX_PARCELAS + 1)]
@@ -75,8 +75,10 @@ def parcelas_de(attrs: dict):
             area = float(g["AREA"]) if g["AREA"] not in (None, "") else 0.0
         except (TypeError, ValueError):
             area = 0.0
+        tipo = g.get("TIPO") if g.get("TIPO") in ("marco", "superficie") else (
+            "marco" if g["CULTIVO"] in ARBOLES else "superficie")    # altas antiguas sin el campo
         out.append({"n": i, "punto": str(g["PUNTO"]), "cultivo": g["CULTIVO"], "fase": fase, "riego": g["RIEGO"],
-                    "area_m2": max(area, 0.0)})
+                    "area_m2": max(area, 0.0), "tipo": tipo})
     return out
 
 
@@ -96,10 +98,12 @@ def textos(pc: dict, c: dict | None) -> dict:
         return {"LUGAR": f"punto {pc['punto']} (sin datos esta semana)", "CULTIVO_TXT": CULTIVOS[pc["cultivo"]],
                 "ET0P": "—", "LLUVIA": "—", "DEMAS": "—", "ET0S": "—", "RIEGO_TXT": "sin datos esta semana", "AVISO": ""}
     dentro = c["dominio"] == "dentro"
-    arbol = pc["cultivo"] in ARBOLES
-    unidad = "por árbol" if arbol else "en la superficie"
+    unidad = "por árbol" if pc.get("tipo") == "marco" else f"en {fmt(pc['area_m2'], 0)} m²"
     def litros(x):
-        return f" ({fmt(x, 0)} L {unidad})" if x is not None and pc["area_m2"] > 0 else ""
+        if x is None or pc["area_m2"] <= 0:
+            return ""
+        m3 = f" = {fmt(x / 1000, 1)} m³" if x >= 1000 else ""
+        return f" ({fmt(x, 0)} litros{m3} {unidad})"
     if not c["en_campo"]:
         riego = "nada: el cultivo no está en campo esta semana"
     else:
