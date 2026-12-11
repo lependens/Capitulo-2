@@ -8,7 +8,7 @@ No es un estudio prerregistrado: es un **producto de prueba** que usa lo que ya 
 
 Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica y sin guardar datos personales**. El usuario pincha en el mapa o escribe sus coordenadas, elige cultivo y sistema de riego, y ve:
 
-1. **ET0 de la semana pasada** en su punto, corregida con HGB-S0, con su error publicado (~10 % semanal, 05.1).
+1. **ET0 de la semana pasada** en su punto, corregida con HGB-S0, con su error publicado (MAE semanal ≈ 7–8 % de media en Baleares, 05.1).
 2. **Lluvia de la semana pasada** (Open-Meteo, con el aviso de que reparte la lluvia en más días, 05.1). Se sustituirá por lo que decida el 05.2.
 3. **ET0 prevista para la semana que viene**, de dos formas:
    - la previsión de Open-Meteo pasada por HGB-S0, marcada como **experimental** hasta que el 04 la valide;
@@ -53,7 +53,7 @@ Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica
 
 ## Lo que la página debe decir con honestidad
 
-- El error es **semanal ~10 %**. Más allá de eso, lo que más se equivoca es la lluvia y el Kc.
+- El error es **semanal ≈ 7–8 % de media en Baleares** (MAE de la suma semanal; sobre todo un sesgo propio de cada sitio, mayor lejos de las estaciones). Más allá de eso, lo que más se equivoca es la lluvia y el Kc.
 - La previsión es experimental.
 - Es una herramienta de apoyo, no sustituye al asesoramiento técnico.
 - Fuera de Baleares no hay error conocido.
@@ -102,3 +102,16 @@ Decisiones de esta fase:
 2. **Climatología (d)** = la misma referencia de la página: media de `PM_FAO56_V1` de la estación, 2004–2019, por semana ISO. La verdad es `EtPMon`; las dos son PM de SIAR con pequeñas diferencias de cálculo.
 3. **Primera semana puntuable con las tres versiones**: del 14 al 20 de diciembre (el lunes 7 aún no había estaciones en la descarga). La del 7 al 13 tendrá miércoles, viernes, climatología y estimación final, pero no la del lunes.
 4. **El cron de GitHub se retrasa** (el lunes 7 la ejecución de las 05:15 salió a las 16:54 UTC). La fecha de emisión es la del día local de la ejecución; si un día no sale, no hay emisión y ese método no se puntúa esa semana.
+
+## Errores en la web: una sola métrica (2026-12-11)
+
+Por encargo del chat director, todos los errores que muestra la web (y el boletín) son el **MAE de la suma semanal en %** (MAE / suma real media), la misma métrica del marcador «¿Cómo acertamos?» (`marcador.py`, `_resumen`).
+
+| Cifra en la web | Valor | Origen |
+|---|---|---|
+| ET0 de la semana pasada (media HGB-S0 + IDW que sirve la web) | ≈ 7–8 % de media en Baleares | 05.1: MAE semanal 7,4 % (2020–2025) y 6,1 % (2026) |
+| Previsión de la semana (× AHC) | ≈ 9 %, experimental | 04, exploratorio |
+| Climatología | ≈ 12 % | prueba del director |
+| Open-Meteo sin corregir | ~19 % por encima | 01 |
+
+Antes la semana pasada decía «≈ 10 % (05.1)», que era el RMSE semanal de HGB-S0 solo. «Lo que debes saber» explica además que el error es sobre todo un sesgo propio de cada sitio, mayor lejos de las estaciones (Menorca), y que el sesgo cambió de signo en 2026 y se vigila en el marcador.
