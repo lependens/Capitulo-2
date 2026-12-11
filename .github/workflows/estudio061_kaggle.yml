@@ -2,7 +2,7 @@ name: estudio061-kaggle
 
 # Estudio 06.1: lanza en Kaggle (cuenta de Josep; token en el secreto KAGGLE_API_TOKEN) el LOSO r = 0 de los candidatos
 # opcionales B3, B4, B5 y del post hoc B8 (studies/06_1_limpieza_hgb/kaggle_session.sh), espera a que termine y deja
-# celdas_061_opc.zip como artefacto del workflow (no toca ninguna release).
+# celdas_061_opc.zip como artefacto y, ademas, en la rama kaggle/estudio061-opc del repo (no toca ninguna release).
 #   completa  -> lanza y espera;  descargar -> solo recoge la salida del ultimo kernel
 # Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio061-kaggle -F 'client_payload[modo]=completa'
 
@@ -16,7 +16,7 @@ on:
         default: completa
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: estudio061-kaggle
@@ -95,3 +95,15 @@ jobs:
           path: _out/celdas_061_opc.zip
           if-no-files-found: warn
           retention-days: 30
+      - name: Subir el zip al repo (rama kaggle/estudio061-opc)
+        if: always()
+        run: |
+          [ -f _out/celdas_061_opc.zip ] || { echo "sin zip"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B kaggle/estudio061-opc
+          mkdir -p studies/06_1_limpieza_hgb/results
+          cp _out/celdas_061_opc.zip studies/06_1_limpieza_hgb/results/
+          git add studies/06_1_limpieza_hgb/results/celdas_061_opc.zip
+          git commit -m "Estudio 06.1: celdas de Kaggle (B3, B4, B5 y B8, informativo)"
+          git push -f origin kaggle/estudio061-opc
