@@ -2,6 +2,17 @@
 
 Para el informe técnico ([`informe_tecnico/`](informe_tecnico/README.md)) y el borrador de la comunicación al 41 Congreso Nacional de Riegos ([`articulo/comunicacion_riegos.md`](articulo/comunicacion_riegos.md)). Preparado el 2026-12-08 y actualizado el mismo día tras la revisión externa 1 ([`REVISION_EXTERNA_1.md`](REVISION_EXTERNA_1.md); la comunicación pasa al borrador 0.2, y al 0.3 con el estudio 08 y las decisiones E6–E7). Ordenado de lo que hay que decidir a lo que hay que comprobar. Las respuestas pueden ir aquí mismo con `>> TUTOR:`.
 
+## 0. Lo que debe ver el tutor del borrador 0.6 (2026-12-11)
+
+Antes de la revisión externa 3 y del envío del resumen (12 de marzo de 2027):
+
+1. **Limitaciones de E10 (viento SiAR, AEMET, deriva de sensores).** El director decidió no analizarlas porque son la línea de tesis del grupo (A1–A3). Después se hizo el estudio 09 (SiAR/AEMET 0,61; Open-Meteo/AEMET 1,31; deriva en IB10, IB08 e IB04; sin relación con el regadío SIGPAC), y el 0.6 lo usa en 2.1, 3.1, 3.6, la discusión y las limitaciones. **¿Puede publicarse en la comunicación sin adelantarse a los trabajos del grupo? ¿Cómo hay que redactar la limitación?** El texto lo marca con [PENDIENTE tutor].
+2. **Umbrales de las hipótesis de riego (B5).** Que Open-Meteo riegue de más en *todas* las combinaciones y que 5 puntos de e sean la menor diferencia relevante se fijaron como criterios prácticos. ¿Le parece defendible la justificación de 2.4?
+3. **Shiri et al.** El revisor 2 citó «Shiri et al. (2013)», que no existe con ese año. El candidato es Shiri et al. (2014), *J. Hydrol.* 508, 1–11. ¿Es ese, o hay otro trabajo que conozca? Está fuera del texto hasta que se confirme.
+4. **Paredes et al. (2018).** El director verificó un Paredes 2018 de las Azores (*Theor. Appl. Climatol.*). Pero la comunicación cita otro: Paredes, Martins, Pereira, Cadima y Pires (2018), *Agric. Water Manag.* 210, 340–353 (corrección del sesgo del ERA-Interim, doi:10.1016/j.agwat.2018.08.003), que es el que sostiene la frase. Confirmar.
+5. **Coautoría y afiliación**, y los trabajos del grupo que haya que citar.
+6. **Encuadre (E15, aceptado por Josep):** el mensaje central es ahora el sesgo de Open-Meteo y que una corrección sencilla, sobre todo del viento, consigue casi lo mismo que HGB.
+
 ## 1. Decisiones
 
 1. **Autoría y afiliación.** Josep como primer autor; quién más firma. Josep no tiene afiliación institucional ahora: ¿cómo se firma (independiente, UIB a través del coautor, o el programa de doctorado si se matricula antes)?
