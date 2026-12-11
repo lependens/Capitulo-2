@@ -131,7 +131,7 @@ def textos(pc: dict, c: dict | None) -> dict:
     return {
         "LUGAR": f"{c['lat']:.2f}, {c['lon']:.2f} ({fmt(c['alt'], 0)} m)",
         "CULTIVO_TXT": f"{CULTIVOS[pc['cultivo']]}, {RIEGOS[pc['riego']]}",
-        "ET0P": f"{fmt(c['et0_pasada'])} mm" + (" (error típico ≈ 10 %)" if dentro else ""),
+        "ET0P": f"{fmt(c['et0_pasada'])} mm" + (" (error medio ≈ 7–8 %)" if dentro else ""),
         "OM": om, "SIAR": siar, "HORAS": horas,
         "LLUVIA": f"{fmt(c['lluvia_pasada'])} mm (Open-Meteo)",
         "DEMAS": ("—" if demas is None else f"{fmt(demas)} mm{litros(c['de_mas_l'])}"),

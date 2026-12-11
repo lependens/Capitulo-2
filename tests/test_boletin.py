@@ -54,7 +54,7 @@ class Montaje(unittest.TestCase):
         self.assertEqual(a["BOL_SEMANA"], "2026-12-14 a 2026-12-20")
         self.assertEqual(a["B1_LUGAR"], "39.55, 2.95 (60 m)")
         self.assertEqual(a["B1_CULTIVO_TXT"], "olivo, goteo")
-        self.assertEqual(a["B1_ET0P"], "14,0 mm (error típico ≈ 10 %)")
+        self.assertEqual(a["B1_ET0P"], "14,0 mm (error medio ≈ 7–8 %)")
         self.assertEqual(a["B1_LLUVIA"], "0,0 mm (Open-Meteo)")
         self.assertEqual(a["B1_DEMAS"], "5,4 mm (196 litros por árbol)")
         self.assertEqual(a["B1_ET0S"], "21,0 mm (previsión experimental; error ≈ 9 %)")
