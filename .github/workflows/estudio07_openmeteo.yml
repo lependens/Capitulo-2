@@ -35,6 +35,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Dependencias (datos.py importa era5.py del 06, que usa numpy y pandas)
+        run: pip install --quiet numpy pandas
       - name: Pendientes (solo cuando el 06 ha terminado toda su descarga, tambien 2000-2003)
         id: p
         run: |
