@@ -55,9 +55,9 @@ class Montaje(unittest.TestCase):
         self.assertEqual(a["B1_CULTIVO_TXT"], "olivo, goteo")
         self.assertEqual(a["B1_ET0P"], "14,0 mm (error típico ≈ 10 %)")
         self.assertEqual(a["B1_LLUVIA"], "0,0 mm (Open-Meteo)")
-        self.assertEqual(a["B1_DEMAS"], "5,4 mm (196 L por árbol)")
+        self.assertEqual(a["B1_DEMAS"], "5,4 mm (196 litros por árbol)")
         self.assertEqual(a["B1_ET0S"], "21,0 mm (previsión experimental; error ≈ 9 %)")
-        self.assertEqual(a["B1_RIEGO_TXT"], "16,3 mm (588 L por árbol)")
+        self.assertEqual(a["B1_RIEGO_TXT"], "16,3 mm (588 litros por árbol)")
         self.assertEqual(a["B1_AVISO"], "")
         self.assertEqual(a["B2_LUGAR"], "")          # parcelas que no existen: vacias
         c = B.calcular(datos_mano(), B.parcelas_de(attrs))[0]
@@ -92,6 +92,12 @@ class Parcelas(unittest.TestCase):
                                         "X|kiwi|media|goteo|1;Y|olivo|media|goteo|1"})
         self.assertEqual([(x["n"], x["punto"], x["cultivo"], x["area_m2"]) for x in p],
                          [(1, "P39.55_2.95", "olivo", 36.0), (2, "P39.60_3.00", "cesped", 100.0)])
+
+    @unittest.skipUnless(NODE, "node no instalado")
+    def test_superficie_en_un_olivar(self):
+        # el caso de Josep: olivo con SUPERFICIE de 2000 m2 -> litros de la parcela, no «por arbol»
+        a = B.atributos_semana({"PARCELAS": "P39.55_2.95|olivo|media|goteo|2000|superficie"}, datos_mano())
+        self.assertEqual(a["B1_RIEGO_TXT"], "16,3 mm (32.667 litros = 32,7 m³ en 2.000 m²)")
 
     def test_plantilla(self):
         h = B.plantilla()

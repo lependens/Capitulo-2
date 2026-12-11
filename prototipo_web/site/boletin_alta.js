@@ -54,7 +54,7 @@
     });
     h.push("</ol><form id='b_form' method='POST' target='_blank' action='" + ACCION.replace(/'/g, "") + "'>");
     var cod = parcelas.map(function (p) {
-      return [p.punto, p.cultivo, p.fase, p.riego, p.area].map(function (x) { return String(x).replace(/[|;'"<>]/g, ""); }).join("|");
+      return [p.punto, p.cultivo, p.fase, p.riego, p.area, p.tipo].map(function (x) { return String(x).replace(/[|;'"<>]/g, ""); }).join("|");
     }).join(";");
     h.push("<input type='hidden' name='PARCELAS' value='" + cod + "'>");
     h.push("<label class='b_correo'>" + t("correo") + " <input type='email' name='EMAIL' required autocomplete='email'></label>",
@@ -85,7 +85,7 @@
     var c = $("cultivo");
     parcelas.push({ punto: p.id, lat: p.lat, lon: p.lon, cultivo: c.value, cultivoTxt: c.options[c.selectedIndex].text,
                     fase: $("fase").value, riego: riego, riegoTxt: $("sistema").options[$("sistema").selectedIndex].text.split(" (")[0],
-                    area: area() });
+                    area: area(), tipo: document.querySelector("input[name=area]:checked").value });
     pintar();
   }
 
