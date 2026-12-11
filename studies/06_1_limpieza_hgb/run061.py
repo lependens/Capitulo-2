@@ -70,7 +70,12 @@ B1 = [c for c in S0 if c != "altitude_m"]
 CANDIDATES = {"B0_S0_LIMPIO": S0, "B1_SIN_ALT": B1, "B2_TERRENO_REL": B1 + TERRAIN, "B3_VENTANA": B1 + WIN,
               "B4_TERRENO_VENTANA": B1 + TERRAIN + WIN, "B5_TV_2017": B1 + TERRAIN + WIN,
               "B6_SIN_ALT_2017": B1}
-TRAIN_START = {"B5_TV_2017": "2017-01-01", "B6_SIN_ALT_2017": "2017-01-01"}
+SELECTION = list(CANDIDATES)                                   # los 7 de la seleccion (fase 2a)
+# Post hoc declarado el 2026-12-11 (peticion de Josep, tras el cierre; informativo, no cambia M* ni la regla):
+# B1 + ventana entrenado con 2017-2019 (la combinacion que faltaba entre B3 y B6)
+CANDIDATES["B8_VENTANA_2017"] = B1 + WIN
+OPTIONAL = ["B3_VENTANA", "B4_TERRENO_VENTANA", "B5_TV_2017", "B8_VENTANA_2017"]
+TRAIN_START = {"B5_TV_2017": "2017-01-01", "B6_SIN_ALT_2017": "2017-01-01", "B8_VENTANA_2017": "2017-01-01"}
 RADII = [50, 100]
 
 
@@ -164,7 +169,7 @@ def cmd_select():
                           "pm": ev_all.ET0_PM_FAO56_V1.to_numpy(float)})
     g_ev = ev_all.station_code.map(groups).to_numpy()
     fits = []
-    for m in CANDIDATES:
+    for m in SELECTION:
         preds[m] = np.nan
         Xe_all = features(m, ev_all)
         for k in range(r06.N_GROUPS):
@@ -177,15 +182,15 @@ def cmd_select():
             fits.append({"candidato": m, "grupo": k, "n_train": int(len(tr)), "estaciones_train": len(set(train)),
                          "n_eval": int(sel.sum()), "negativas": nneg, "segundos": round(time.time() - t0, 1)})
             print(m, k, fits[-1], flush=True)
-    scores = {m: float(weekly_mae_pct_by_station(preds, m).mean()) for m in CANDIDATES}
-    ncols = {m: len(c) for m, c in CANDIDATES.items()}
+    scores = {m: float(weekly_mae_pct_by_station(preds, m).mean()) for m in SELECTION}
+    ncols = {m: len(CANDIDATES[m]) for m in SELECTION}
     star = choose(scores, ncols)
-    by_st = pd.DataFrame({m: weekly_mae_pct_by_station(preds, m) for m in CANDIDATES})
+    by_st = pd.DataFrame({m: weekly_mae_pct_by_station(preds, m) for m in SELECTION})
     out = {"estudio": "06.1, fase 2a (seleccion)", "periodo_datos": [str(df.date.min()), str(df.date.max())],
            "ventana_prediccion": SEL_WINDOW, "pool_limpio": len(pool), "excluidas": lim.excluded(),
            "grupos": groups, "hiperparametros": PARAMS,
            "puntuacion_mae_semanal_pct": scores, "columnas": ncols,
-           "rmse_diario": {m: lc.metrics(preds[m].to_numpy(), preds.pm.to_numpy())["rmse"] for m in CANDIDATES},
+           "rmse_diario": {m: lc.metrics(preds[m].to_numpy(), preds.pm.to_numpy())["rmse"] for m in SELECTION},
            "M_estrella": star, "M_estrella_columnas": CANDIDATES[star],
            "regla": "menor media por estacion del MAE de la suma semanal en %; a menos de 0,2 puntos gana el de menos "
                     "columnas (W3)", "filas_cohorte": int(len(preds)), "estaciones_cohorte": int(preds.station_code.nunique()),

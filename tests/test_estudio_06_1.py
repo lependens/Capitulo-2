@@ -104,7 +104,10 @@ class Run061Test(unittest.TestCase):
 
     def test_candidatos(self):
         c = self.R.CANDIDATES
-        self.assertEqual(len(c), 7)
+        self.assertEqual(len(self.R.SELECTION), 7)
+        self.assertNotIn("B8_VENTANA_2017", self.R.SELECTION)
+        self.assertEqual(c["B8_VENTANA_2017"], c["B3_VENTANA"])
+        self.assertEqual(self.R.TRAIN_START["B8_VENTANA_2017"], "2017-01-01")
         self.assertNotIn("altitude_m", c["B1_SIN_ALT"] + c["B2_TERRENO_REL"] + c["B4_TERRENO_VENTANA"])
         self.assertIn("altitude_m", c["B0_S0_LIMPIO"])
         self.assertEqual(c["B5_TV_2017"], c["B4_TERRENO_VENTANA"])
