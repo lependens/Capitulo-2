@@ -39,8 +39,8 @@ RIEGOS = {"goteo": "goteo", "aspersion": "aspersión", "superficie": "superficie
 FASES = {"calendario", "inicial", "desarrollo", "media", "final", "fuera"}
 ARBOLES = {"almendro", "olivo", "vina", "citricos"}
 # atributos de alta (los rellena el formulario) y de la semana (los escribe este programa)
-ATR_PARCELA = ["PUNTO", "CULTIVO", "FASE", "RIEGO", "AREA", "TIPO"]
-ATR_SEMANA = ["LUGAR", "CULTIVO_TXT", "ET0P", "LLUVIA", "DEMAS", "ET0S", "RIEGO_TXT", "AVISO"]
+ATR_PARCELA = ["PUNTO", "CULTIVO", "FASE", "RIEGO", "AREA", "TIPO", "CAUDAL"]
+ATR_SEMANA = ["LUGAR", "CULTIVO_TXT", "ET0P", "OM", "SIAR", "LLUVIA", "DEMAS", "ET0S", "RIEGO_TXT", "HORAS", "AVISO"]
 
 
 # ---------------------------------------------------------------- montaje (sin red)
@@ -58,7 +58,7 @@ def _grupos(attrs: dict):
     if txt:
         out = []
         for trozo in str(txt).split(";")[:MAX_PARCELAS]:
-            v = (trozo.split("|") + [""] * 6)[:6]
+            v = (trozo.split("|") + [""] * 7)[:7]
             out.append(dict(zip(ATR_PARCELA, [x.strip() for x in v])))
         return out
     return [{k: attrs.get(f"P{i}_{k}") for k in ATR_PARCELA} for i in range(1, MAX_PARCELAS + 1)]
@@ -77,8 +77,12 @@ def parcelas_de(attrs: dict):
             area = 0.0
         tipo = g.get("TIPO") if g.get("TIPO") in ("marco", "superficie") else (
             "marco" if g["CULTIVO"] in ARBOLES else "superficie")    # altas antiguas sin el campo
+        try:
+            caudal = float(g.get("CAUDAL")) if g.get("CAUDAL") not in (None, "") else 0.0
+        except (TypeError, ValueError):
+            caudal = 0.0
         out.append({"n": i, "punto": str(g["PUNTO"]), "cultivo": g["CULTIVO"], "fase": fase, "riego": g["RIEGO"],
-                    "area_m2": max(area, 0.0), "tipo": tipo})
+                    "area_m2": max(area, 0.0), "tipo": tipo, "caudal_lh": max(caudal, 0.0)})
     return out
 
 
@@ -96,7 +100,8 @@ def textos(pc: dict, c: dict | None) -> dict:
     """Atributos B{n}_* (texto ya formateado) de una parcela para la plantilla."""
     if c is None:
         return {"LUGAR": f"punto {pc['punto']} (sin datos esta semana)", "CULTIVO_TXT": CULTIVOS[pc["cultivo"]],
-                "ET0P": "—", "LLUVIA": "—", "DEMAS": "—", "ET0S": "—", "RIEGO_TXT": "sin datos esta semana", "AVISO": ""}
+                "ET0P": "—", "OM": "", "SIAR": "", "LLUVIA": "—", "DEMAS": "—", "ET0S": "—",
+                "RIEGO_TXT": "sin datos esta semana", "HORAS": "", "AVISO": ""}
     dentro = c["dominio"] == "dentro"
     unidad = "por árbol" if pc.get("tipo") == "marco" else f"en {fmt(pc['area_m2'], 0)} m²"
     def litros(x):
@@ -109,12 +114,25 @@ def textos(pc: dict, c: dict | None) -> dict:
     else:
         riego = f"{fmt(c['riego_semana_mm'])} mm{litros(c['riego_semana_l'])}"
     demas = c["de_mas_mm"]
+    om = ""
+    if c["om_pasada"] is not None and c["et0_pasada"]:
+        om = f"{fmt(c['om_pasada'])} mm ({(c['om_pasada'] / c['et0_pasada'] - 1) * 100:+.0f} %)".replace("+", "+").replace(".", ",")
+    siar = ""
+    if c.get("siar"):
+        s_ = c["siar"]
+        siar = f"{fmt(s_['et0'])} mm en {s_['nombre']} ({s_['codigo']}, a {fmt(s_['km'], 0)} km)"
+    horas = ""
+    litros_sem = c["riego_semana_l"]
+    if pc.get("caudal_lh", 0) > 0 and litros_sem is not None and c["en_campo"]:
+        minutos = round(litros_sem / pc["caudal_lh"] * 60)
+        horas = f"{minutos // 60} h {minutos % 60:02d} min a la semana con {fmt(pc['caudal_lh'], 0)} L/h"
     aviso = "" if dentro else ("Sin error conocido: el modelo no se ha probado a esta altitud."
                                if c["dominio"] == "fuera_alto" else "Fuera de dominio (altitud): sin error conocido.")
     return {
         "LUGAR": f"{c['lat']:.2f}, {c['lon']:.2f} ({fmt(c['alt'], 0)} m)",
         "CULTIVO_TXT": f"{CULTIVOS[pc['cultivo']]}, {RIEGOS[pc['riego']]}",
         "ET0P": f"{fmt(c['et0_pasada'])} mm" + (" (error típico ≈ 10 %)" if dentro else ""),
+        "OM": om, "SIAR": siar, "HORAS": horas,
         "LLUVIA": f"{fmt(c['lluvia_pasada'])} mm (Open-Meteo)",
         "DEMAS": ("—" if demas is None else f"{fmt(demas)} mm{litros(c['de_mas_l'])}"),
         "ET0S": f"{fmt(c['et0_semana'])} mm" + (" (previsión experimental; error ≈ 9 %)" if dentro else ""),
@@ -145,10 +163,13 @@ def plantilla() -> str:
 <table role="presentation" style="width:100%;border-collapse:collapse;margin:14px 0;border:1px solid #d9ded6">
 <tr><td colspan="2" style="background:#eef3ea;padding:8px 10px;font-weight:bold">Parcela {i}: {{{{ contact.B{i}_CULTIVO_TXT }}}} · {{{{ contact.B{i}_LUGAR }}}}</td></tr>
 <tr><td style="padding:6px 10px">ET0 de la semana pasada</td><td style="padding:6px 10px;text-align:right">{{{{ contact.B{i}_ET0P }}}}</td></tr>
+{{% if contact.B{i}_OM %}}<tr><td style="padding:6px 10px">Open-Meteo sin corregir daba</td><td style="padding:6px 10px;text-align:right">{{{{ contact.B{i}_OM }}}}</td></tr>{{% endif %}}
+{{% if contact.B{i}_SIAR %}}<tr><td style="padding:6px 10px">Medido por SIAR en la estación más cercana</td><td style="padding:6px 10px;text-align:right">{{{{ contact.B{i}_SIAR }}}}</td></tr>{{% endif %}}
 <tr><td style="padding:6px 10px">Lluvia de la semana pasada</td><td style="padding:6px 10px;text-align:right">{{{{ contact.B{i}_LLUVIA }}}}</td></tr>
 <tr><td style="padding:6px 10px">Regado de más con Open-Meteo sin corregir</td><td style="padding:6px 10px;text-align:right">{{{{ contact.B{i}_DEMAS }}}}</td></tr>
 <tr><td style="padding:6px 10px">ET0 prevista esta semana</td><td style="padding:6px 10px;text-align:right">{{{{ contact.B{i}_ET0S }}}}</td></tr>
 <tr><td style="padding:8px 10px;font-weight:bold">Cuánto regar esta semana</td><td style="padding:8px 10px;text-align:right;font-weight:bold">{{{{ contact.B{i}_RIEGO_TXT }}}}</td></tr>
+{{% if contact.B{i}_HORAS %}}<tr><td style="padding:6px 10px">Tiempo de riego</td><td style="padding:6px 10px;text-align:right">{{{{ contact.B{i}_HORAS }}}}</td></tr>{{% endif %}}
 {{% if contact.B{i}_AVISO %}}<tr><td colspan="2" style="padding:6px 10px;background:#fff9db">{{{{ contact.B{i}_AVISO }}}}</td></tr>{{% endif %}}
 </table>
 {{% endif %}}""")
@@ -157,7 +178,7 @@ def plantilla() -> str:
 <h1 style="font-size:20px;margin:0 0 4px">Cuánto regar esta semana</h1>
 <p style="color:#5b6b63;margin:0 0 10px">Semana del {{{{ contact.BOL_SEMANA }}}} · Baleares</p>
 {''.join(bloques)}
-<p style="font-size:13px;color:#5b6b63">Riego bruto con la eficiencia de tu sistema, Kc de FAO-56 y suelo franco-arenoso. Se descuenta la lluvia de la semana pasada que queda en el suelo; la lluvia prevista no. La previsión es experimental hasta que el estudio 04 la valide. Es una herramienta de apoyo: no sustituye al asesoramiento técnico.</p>
+<p style="font-size:13px;color:#5b6b63">«Cuánto regar» sale de la ET0 prevista de esta semana × el Kc del cultivo ÷ la eficiencia del riego; la semana pasada sirve para comprobar. Riego bruto con la eficiencia de tu sistema, Kc de FAO-56 y suelo franco-arenoso. Se descuenta la lluvia de la semana pasada que queda en el suelo; la lluvia prevista no. La previsión es experimental hasta que el estudio 04 la valide. Es una herramienta de apoyo: no sustituye al asesoramiento técnico.</p>
 <p><a href="{WEB}" style="color:#1f5f8b">Ver tus parcelas en el mapa</a> · <a href="{WEB}#marcador" style="color:#1f5f8b">¿Cómo acertamos?</a> · <a href="{WEB}privacidad.html" style="color:#1f5f8b">Privacidad</a></p>
 <p style="font-size:12px;color:#5b6b63">Datos: SiAR (MAPA), Open-Meteo.com (CC BY 4.0), Copernicus DEM. Proyecto personal sin ánimo de lucro.<br>
 ¿No quieres recibirlo más? <a href="{{{{ unsubscribe }}}}">Darte de baja con un clic</a>.</p>
@@ -218,7 +239,7 @@ def cmd_preparar():
     tipos = {"BOL_SEMANA": "text", "BOL_PARCELAS": "float", "PARCELAS": "text"}
     for i in range(1, MAX_PARCELAS + 1):
         for k in ATR_PARCELA:
-            tipos[f"P{i}_{k}"] = "float" if k == "AREA" else "text"
+            tipos[f"P{i}_{k}"] = "float" if k in ("AREA", "CAUDAL") else "text"
         for k in ATR_SEMANA:
             tipos[f"B{i}_{k}"] = "text"
     existentes = {a["name"] for a in _api("GET", "/contacts/attributes").get("attributes", [])}

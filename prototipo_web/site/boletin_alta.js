@@ -9,13 +9,13 @@
   var MAX = 3, parcelas = [], puntos = null;
   var T = {
     es: { titulo: "Recibe el boletín de los lunes", intro: "Cada lunes, un correo con la ET0, la lluvia y cuánto regar en tus parcelas (hasta 3). Gratis y sin publicidad.",
-          anadir: "Añadir la parcela que tengo seleccionada", sin_punto: "Primero elige un punto de Baleares en el mapa.",
+          anadir: "Añadir la parcela que tengo seleccionada", caudal: "Caudal de tu riego (opcional, para darte horas): litros por hora por árbol (goteros × caudal de cada uno) o de toda la superficie", sin_punto: "Primero elige un punto de Baleares en el mapa.",
           otra: "Para el boletín elige goteo, aspersión o superficie.", max: "Como mucho 3 parcelas.",
           quitar: "Quitar", correo: "Tu correo", consiento: "Acepto recibir el boletín y que mis datos (correo, punto de la rejilla de 5 km, cultivo, fase, riego y superficie) se guarden en Brevo para enviármelo, según la",
           politica: "política de privacidad", enviar: "Darme de alta", nota: "Te llegará un correo de Brevo para confirmar el alta: sin confirmar no se envía nada. Baja con un clic en cada boletín.",
           falta: "Añade al menos una parcela y marca la casilla.", parcela: "Parcela", punto: "punto" },
     ca: { titulo: "Rep el butlletí dels dilluns", intro: "Cada dilluns, un correu amb l'ET0, la pluja i quant regar a les teves parcel·les (fins a 3). Gratuït i sense publicitat.",
-          anadir: "Afegir la parcel·la que tenc seleccionada", sin_punto: "Primer tria un punt de les Balears al mapa.",
+          anadir: "Afegir la parcel·la que tenc seleccionada", caudal: "Cabal del teu reg (opcional, per donar-te hores): litres per hora per arbre (degotadors × cabal de cadascun) o de tota la superfície", sin_punto: "Primer tria un punt de les Balears al mapa.",
           otra: "Per al butlletí tria degoteig, aspersió o superfície.", max: "Com a màxim 3 parcel·les.",
           quitar: "Llevar", correo: "El teu correu", consiento: "Accept rebre el butlletí i que les meves dades (correu, punt de la graella de 5 km, cultiu, fase, reg i superfície) es guardin a Brevo per enviar-me'l, segons la",
           politica: "política de privadesa", enviar: "Donar-me d'alta", nota: "Et vendrà un correu de Brevo per confirmar l'alta: sense confirmar no s'envia res. Baixa amb un clic a cada butlletí.",
@@ -47,14 +47,15 @@
     if (!ACCION) { el.hidden = true; return; }
     el.hidden = false;
     var h = ["<h3>" + t("titulo") + "</h3><p class='nota'>" + t("intro") + "</p>",
+             "<label>" + t("caudal") + " <input id='b_caudal' type='number' min='0' step='0.5' inputmode='decimal' style='width:6rem'> L/h</label>" +
              "<button type='button' id='b_anadir' class='boton'>" + t("anadir") + "</button><p id='b_msg' class='nota'></p><ol class='b_lista'>"];
     parcelas.forEach(function (p, i) {
-      h.push("<li>" + t("parcela") + " " + (i + 1) + ": " + p.cultivoTxt + " · " + p.riegoTxt + " · " + t("punto") + " " +
+      h.push("<li>" + t("parcela") + " " + (i + 1) + ": " + p.cultivoTxt + " · " + p.riegoTxt + (p.caudal ? " · " + p.caudal + " L/h" : "") + " · " + t("punto") + " " +
              p.lat.toFixed(2) + ", " + p.lon.toFixed(2) + " <button type='button' data-quitar='" + i + "'>" + t("quitar") + "</button></li>");
     });
     h.push("</ol><form id='b_form' method='POST' target='_blank' action='" + ACCION.replace(/'/g, "") + "'>");
     var cod = parcelas.map(function (p) {
-      return [p.punto, p.cultivo, p.fase, p.riego, p.area, p.tipo].map(function (x) { return String(x).replace(/[|;'"<>]/g, ""); }).join("|");
+      return [p.punto, p.cultivo, p.fase, p.riego, p.area, p.tipo, p.caudal].map(function (x) { return String(x).replace(/[|;'"<>]/g, ""); }).join("|");
     }).join(";");
     h.push("<input type='hidden' name='PARCELAS' value='" + cod + "'>");
     h.push("<label class='b_correo'>" + t("correo") + " <input type='email' name='EMAIL' required autocomplete='email'></label>",
@@ -85,7 +86,8 @@
     var c = $("cultivo");
     parcelas.push({ punto: p.id, lat: p.lat, lon: p.lon, cultivo: c.value, cultivoTxt: c.options[c.selectedIndex].text,
                     fase: $("fase").value, riego: riego, riegoTxt: $("sistema").options[$("sistema").selectedIndex].text.split(" (")[0],
-                    area: area(), tipo: document.querySelector("input[name=area]:checked").value });
+                    area: area(), tipo: document.querySelector("input[name=area]:checked").value,
+                    caudal: Math.max(0, parseFloat(String(($("b_caudal") || {}).value || "").replace(",", ".")) || 0) });
     pintar();
   }
 

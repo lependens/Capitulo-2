@@ -36,7 +36,8 @@ def datos_mano(dominio="dentro"):
             "suelos": {"franco_arenoso": {"agua_disponible_mm_por_m": 130}},
             "kc": {"olivo": {"pasada": [0.5] * 7, "proxima": [0.5] * 7},
                    "tomate_verano": {"pasada": [None] * 7, "proxima": [None] * 7}},
-            "puntos": [pt]}
+            "estaciones": {"IB05": {"nombre": "Felanitx"}},
+            "puntos": [pt, {"id": "IB05", "siar_pasada": {"et0": [0.7] * 7, "lluvia": [0.0] * 7, "completa": True}}]}
 
 
 @unittest.skipUnless(NODE, "node no instalado")
@@ -92,6 +93,17 @@ class Parcelas(unittest.TestCase):
                                         "X|kiwi|media|goteo|1;Y|olivo|media|goteo|1"})
         self.assertEqual([(x["n"], x["punto"], x["cultivo"], x["area_m2"]) for x in p],
                          [(1, "P39.55_2.95", "olivo", 36.0), (2, "P39.60_3.00", "cesped", 100.0)])
+
+    @unittest.skipUnless(NODE, "node no instalado")
+    def test_open_meteo_siar_y_horas(self):
+        # Open-Meteo cruda 21 mm frente a 14 estimados: +50 %. SIAR en IB05: 7 x 0,7 = 4,9 mm.
+        # Riego 588 L por arbol con 16 L/h por arbol (4 goteros de 4 L/h): 36,75 h = 36 h 45 min.
+        a = B.atributos_semana({"PARCELAS": "P39.55_2.95|olivo|media|goteo|36|marco|16"}, datos_mano())
+        self.assertEqual(a["B1_OM"], "21,0 mm (+50 %)")
+        self.assertEqual(a["B1_SIAR"], "4,9 mm en Felanitx (IB05, a 9 km)")
+        self.assertEqual(a["B1_HORAS"], "36 h 45 min a la semana con 16 L/h")
+        b = B.atributos_semana({"PARCELAS": "P39.55_2.95|olivo|media|goteo|36|marco"}, datos_mano())
+        self.assertEqual(b["B1_HORAS"], "")                     # sin caudal, sin horas
 
     @unittest.skipUnless(NODE, "node no instalado")
     def test_superficie_en_un_olivar(self):
