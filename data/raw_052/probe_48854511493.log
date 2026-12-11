@@ -1,0 +1,132 @@
+===== opera
+OPERA S3 openradar-archive prefix='': HTTP 200; ['', '2012/', '2013/', '2014/', '2015/', '2016/', '2017/', '2018/', '2019/']
+OPERA S3 openradar-archive prefix='2020/01/01/OPERA/COMP/': HTTP 200; ['2020/01/01/OPERA/COMP/', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@ACRR_QIND.h5', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@ACRR_QIND.tiff', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@DBZH_QIND.h5', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@DBZH_QIND.tiff', '2020/01/01/OPERA/COMP/OPERA@20200101T0000@0@QIND_RATE.h5']
+OPERA S3 openradar-archive prefix='2020/': HTTP 200; ['2020/', '2020/01/', '2020/02/', '2020/03/', '2020/04/', '2020/05/', '2020/06/', '2020/07/', '2020/08/']
+OPERA S3 openradar-24h prefix='': HTTP 200; ['', '2026/']
+OPERA S3 openradar-24h prefix='2020/01/01/OPERA/COMP/': HTTP 200; ['2020/01/01/OPERA/COMP/']
+OPERA S3 openradar-24h prefix='2020/': HTTP 200; ['2020/']
+OPERA S3 openradar prefix='': HTTP 404; []
+OPERA S3 openradar prefix='2020/01/01/OPERA/COMP/': HTTP 404; []
+OPERA S3 openradar prefix='2020/': HTTP 404; []
+OPERA S3 opera-archive prefix='': HTTP 404; []
+OPERA S3 opera-archive prefix='2020/01/01/OPERA/COMP/': HTTP 404; []
+OPERA S3 opera-archive prefix='2020/': HTTP 404; []
+OPERA S3 openradar-composites prefix='': HTTP 404; []
+OPERA S3 openradar-composites prefix='2020/01/01/OPERA/COMP/': HTTP 404; []
+OPERA S3 openradar-composites prefix='2020/': HTTP 404; []
+OPERA API 2020-01-01T00:00:00Z/2020-01-01T02:00:00Z: HTTP 204; ratelimit-remaining=None; 0 enlaces; []; inicio=''
+OPERA API 2023-06-01T00:00:00Z/2023-06-01T02:00:00Z: HTTP 204; ratelimit-remaining=None; 0 enlaces; []; inicio=''
+OPERA API 2025-06-01T00:00:00Z/2025-06-01T02:00:00Z: HTTP 204; ratelimit-remaining=None; 0 enlaces; []; inicio=''
+OPERA fichero https://s3.waw3-1.cloudferro.com/openradar-24h/2026/12/11/OPERA/COMP/OPERA@20261211T1300@0@ACRR.h5: HTTP 404, 252 bytes
+===== euradclim
+KNMI portal: HTTP 200; 0 claves anonimas encontradas
+===== imerg
+IMERG sin credenciales: HTTP 200; b'Dataset {\n    Grid {\n      Array:\n        Float32 precipitation[time = 1][lon = 3600][lat = 1800];\n      Maps:\n        Float64 time[time = 1];\n        Float32 lon[lon = 3600];\n        Float64 lat[lat '
+IMERG con EARTHDATA_TOKEN: HTTP 200; b'Dataset {\n    Grid {\n      Array:\n        Float32 precipitation[time = 1][lon = 3600][lat = 1800];\n      Maps:\n        Float64 time[time = 1];\n        Float32 lon[lon = 3600];\n        Float64 lat[lat '
+===== aemet
+AEMET inventario: 200 exito
+AEMET: 926 estaciones en el inventario; 44 en Baleares
+  B013X ESCORCA, LLUC: 2491 dias, 2419 con prec, ['2020-01-01']..['2026-10-31']
+  B051A SÓLLER, PUERTO: 2287 dias, 2280 con prec, ['2020-07-28']..['2026-10-31']; avisos: 1
+  B087X BANYALBUFAR: 2491 dias, 2490 con prec, ['2020-01-01']..['2026-10-31']
+  B103B ANDRATX - SANT ELM: 2469 dias, 2453 con prec, ['2020-01-01']..['2026-10-31']
+  B158X CALVIÀ, ES CAPDELLÀ: 2485 dias, 2478 con prec, ['2020-01-01']..['2026-10-31']
+  B228 PALMA, PUERTO: 2496 dias, 2492 con prec, ['2020-01-01']..['2026-10-31']
+  B236C PALMA, UNIVERSITAT: 2496 dias, 2493 con prec, ['2020-01-01']..['2026-10-31']
+  B248 SIERRA DE ALFABIA, BUNYOLA: 2408 dias, 2406 con prec, ['2020-01-01']..['2026-10-31']
+  B275E SON BONET, AEROPUERTO: 1938 dias, 1929 con prec, ['2021-07-10']..['2026-10-31']; avisos: 3
+  B278 PALMA DE MALLORCA, AEROPUERTO: 2496 dias, 2496 con prec, ['2020-01-01']..['2026-10-31']
+  B301 LLUCMAJOR, RADAR: 2496 dias, 2496 con prec, ['2020-01-01']..['2026-10-31']
+  B334X LLUCMAJOR: 2495 dias, 2483 con prec, ['2020-01-01']..['2026-10-31']
+  B341X PORRERES: 1559 dias, 1555 con prec, ['2022-07-26']..['2026-10-31']; avisos: 5
+  B346X PORRERES: 931 dias, 929 con prec, ['2020-01-01']..['2022-07-25']; avisos: 8
+  B362X CAMPOS, CAN SION: 2491 dias, 2488 con prec, ['2020-01-01']..['2026-10-31']
+  B373X CAMPOS, SALINES LLEVANT: 2495 dias, 2491 con prec, ['2020-01-01']..['2026-10-31']
+  B398A CABRERA, PARQUE NACIONAL DE CABRERA: 1713 dias, 1699 con prec, ['2020-05-01']..['2026-10-31']; avisos: 2
+  B410B SANTANYÍ: 2489 dias, 2478 con prec, ['2020-01-01']..['2026-10-31']
+  B434X PORTOCOLOM  : 2413 dias, 2408 con prec, ['2020-01-01']..['2026-10-31']
+  B496X SON SERVERA: 2496 dias, 2492 con prec, ['2020-01-01']..['2026-10-31']
+  B526X ARTÀ: 2496 dias, 2478 con prec, ['2020-01-01']..['2026-10-31']
+  B569X CAPDEPERA: 2450 dias, 2441 con prec, ['2020-01-01']..['2026-10-31']
+  B603X ARTÀ-COLÒNIA DE SANT PERE: 2486 dias, 2452 con prec, ['2020-01-01']..['2026-10-31']
+  B605X MURO, S'ALBUFERA: 2496 dias, 2484 con prec, ['2020-01-01']..['2026-10-31']
+  B614E MANACOR: 2495 dias, 2492 con prec, ['2020-01-01']..['2026-10-31']
+  B640X PETRA: 2054 dias, 2050 con prec, ['2021-02-13']..['2026-10-31']; avisos: 2
+  B644B SINEU: 2468 dias, 2454 con prec, ['2020-01-01']..['2026-10-31']
+  B656A SANTA MARÍA DEL CAMÍ: 2492 dias, 2485 con prec, ['2020-01-01']..['2026-10-31']
+  B662X BINISSALEM: 2482 dias, 2437 con prec, ['2020-01-01']..['2026-10-31']
+  B684A ESCORCA, SON TORRELLA: 2483 dias, 2467 con prec, ['2020-01-01']..['2026-10-31']
+  B691 LA PUEBLA (SA CANOVA): 2391 dias, 2353 con prec, ['2020-01-01']..['2026-07-31']
+  B691Y SA POBLA: 2473 dias, 2456 con prec, ['2020-01-01']..['2026-10-30']
+  B760X POLLENÇA: 2485 dias, 2483 con prec, ['2020-01-01']..['2026-10-31']
+  B780X PORT DE POLLENÇA: 2482 dias, 2476 con prec, ['2020-01-01']..['2026-10-31']
+  B800X LA MOLA, MAÓ: 2372 dias, 2242 con prec, ['2020-01-01']..['2026-10-31']
+  B825B ES MERCADAL: 2490 dias, 2488 con prec, ['2020-01-01']..['2026-10-31']
+  B860X CIUTADELLA: 2485 dias, 2482 con prec, ['2020-01-01']..['2026-10-31']
+  B870C CIUTADELLA, CALA GALDANA: 2467 dias, 2460 con prec, ['2020-01-01']..['2026-10-31']
+  B893 MENORCA, AEROPUERTO: 2496 dias, 2496 con prec, ['2020-01-01']..['2026-10-31']
+  B908X SANT JOAN DE LABRITJA: 2496 dias, 2489 con prec, ['2020-01-01']..['2026-10-31']
+  B925 SANT ANTONI DE PORTMANY: 2487 dias, 2461 con prec, ['2020-01-01']..['2026-10-31']
+  B954 IBIZA, AEROPUERTO: 2496 dias, 2496 con prec, ['2020-01-01']..['2026-10-31']
+  B957 EIVISSA: 2487 dias, 2454 con prec, ['2020-01-01']..['2026-10-31']
+  B986 FORMENTERA: 2491 dias, 2481 con prec, ['2020-01-01']..['2026-10-31']
+===== opera3
+OPERA 2020/01/20 ACRR_QIND: 96 ficheros; ['2020/01/20/OPERA/COMP/OPERA@20200120T0000@0@ACRR_QIND.h5', '2020/01/20/OPERA/COMP/OPERA@20200120T0015@0@ACRR_QIND.h5', '2020/01/20/OPERA/COMP/OPERA@20200120T0030@0@ACRR_QIND.h5']
+    dataset1  
+    dataset1/data1  
+    dataset1/data1/data {'CLASS': 'IMAGE', 'IMAGE_VERSION': '1.2'} (2200, 1900)
+    dataset1/what {'enddate': '20200120', 'endtime': '000500', 'gain': np.float64(1.0), 'nodata': np.float64(-9999000.0), 'offset': np.float64(0.0), 'product': 'COMP', 'quantity': 'ACRR', 'startdate': '20200119', 'starttime': '230500', 'undetect': np.float64(-8888000.0)} 
+    dataset2  
+    dataset2/data1  
+    dataset2/data1/data {'CLASS': 'IMAGE', 'IMAGE_VERSION': '1.2'} (2200, 1900)
+    dataset2/what {'enddate': '20200120', 'endtime': '000500', 'gain': np.float64(1.0), 'nodata': np.float64(-9999000.0), 'offset': np.float64(0.0), 'product': 'COMP', 'quantity': 'QIND', 'startdate': '20200119', 'starttime': '230500', 'undetect': np.float64(-8888000.0)} 
+    how {'nodes': 'NOD:essev,NOD:chalb,NOD:deess,NOD:frabb,NOD:fraja,NOD:ukham,NOD:dehnr,NOD:ptlis,NOD:chppm,NOD:dkbor,NOD:selek,NOD:deros,NOD:frbou,NOD:esmur,NOD:sehuv,NOD:sebaa,NOD:ukpre,NOD:rsjas,NOD:frave,NOD:dksin,NOD:chlem,NOD:frgre,NOD:frmom,NOD:deisn,NOD:uking,NOD:ukcyg,NOD:frmcl,NOD:ptprt,NOD:frnan,NOD:nohfj,NOD:frbla,NOD:ukthu,NOD:denhb,NOD:ukhmy,NOD:nohas,NOD:sekir,NOD:deneu,NOD:defbg,NOD:deeis,NOD:frtou,NOD:dkste,NOD:depro,NOD:sehem,NOD:frbor,NOD:ukcas,NOD:deoft,NOD:ukche,NOD:chdol,NOD:frnim,NOD:frlep,NOD:chwei,NOD:frtre,NOD:detur,NOD:deumd,NOD:dkvir,NOD:frniz,NOD:skjav,NOD:eehar,NOD:frtro,NOD:iskef,NOD:demem,NOD:fropo,NOD:ukcle,NOD:ukdud,NOD:nosmn,NOD:norsa,NOD:frcae,NOD:ukcob,NOD:deasb,NOD:frtra,NOD:frmtc,NOD:plleg,NOD:essse,NOD:plpas,NOD:defld,NOD:ptfar,NOD:ukhhd,NOD:bewid,NOD:uklew,NOD:dkrom,NOD:dedrs,NOD:hunap,NOD:sella,NOD:nohur,NOD:robuc,NOD:rocra,NOD:esbar,NOD:frpla,NOD:ukdea,NOD:seatv,NOD:noand,NOD:nober,NOD:frcol,NOD:sekaa,NOD:esmad,NOD:fiuta,NOD:sklaz,NOD:czbrd,NOD:hrzag,NOD:filuo,NOD:sevax,NOD:ukjer,NOD:silis,NOD:plswi,NOD:esbad,NOD:seang,NOD:frale,NOD:eslid,NOD:nldhl,NOD:fipet,NOD:plbrz,NOD:bejab,NOD:ukmun,NOD:romed,NOD:fivim,NOD:isegs,NOD:skkoj,NOD:norst,NOD:nlhrw,NOD:plrze,NOD:nohgb,NOD:skkub,NOD:mtgud,NOD:eesur,NOD:roora,NOD:nobml,NOD:essan,NOD:robar,NOD:czska,NOD:escor,NOD:esmal,NOD:nosta,NOD:plgda,NOD:seosd,NOD:fikes,NOD:eszar,NOD:fikuo,NOD:esalm,NOD:hubud,NOD:fianj,NOD:fiika,NOD:hrbil,NOD:hupog,NOD:husze,NOD:fikor,NOD:plpoz,NOD:esval,NOD:plram,NOD:iesha,NOD:fivan,NOD:eslpa'} 
+    what {'date': '20200120', 'object': 'COMP', 'source': 'ORG:247', 'time': '000000', 'version': 'H5rad 2.0'} 
+    where {'LL_lat': np.float64(31.746215319325056), 'LL_lon': np.float64(-10.434576838640398), 'LR_lat': np.float64(31.98765027794496), 'LR_lon': np.float64(29.421038635578032), 'UL_lat': np.float64(67.02283275830867), 'UL_lon': np.float64(-39.5357864125034), 'UR_lat': np.float64(67.62103710275053), 'UR_lon': np.float64(57.81196475014995), 'projdef': '+proj=laea +lat_0=55.0 +lon_0=10.0 +x_0=1950000.0 +y_0=-2100000.0 +units=m +ellps=WGS84', 'xscale': np.float64(2000.0), 'xsize': np.uint64(1900), 'yscale': np.float64(2000.0), 'ysize': np.uint64(2200)} 
+  where: {'projdef': '+proj=laea +lat_0=55.0 +lon_0=10.0 +x_0=1950000.0 +y_0=-2100000.0 +units=m +ellps=WGS84', 'xsize': np.uint64(1900), 'ysize': np.uint64(2200), 'xscale': np.float64(2000.0), 'UL_lon': np.float64(-39.5357864125034), 'UL_lat': np.float64(67.02283275830867)}
+  what: {'enddate': '20200120', 'endtime': '000500', 'gain': np.float64(1.0), 'nodata': np.float64(-9999000.0), 'offset': np.float64(0.0), 'product': 'COMP', 'quantity': 'ACRR', 'startdate': '20200119', 'starttime': '230500', 'undetect': np.float64(-8888000.0)}
+  24 horas; horas sin dato por estacion {'IB08': 7}; suma cruda {'IB01': 3.21, 'IB02': 49.0, 'IB03': 27.26, 'IB04': 15.55, 'IB05': 10.45, 'IB06': 18.54, 'IB10': 12.62, 'IB11': 3.45, 'IB08': 3.96}
+OPERA 2022/10/15 ACRR_QIND: 96 ficheros; ['2022/10/15/OPERA/COMP/OPERA@20221015T0000@0@ACRR_QIND.h5', '2022/10/15/OPERA/COMP/OPERA@20221015T0015@0@ACRR_QIND.h5', '2022/10/15/OPERA/COMP/OPERA@20221015T0030@0@ACRR_QIND.h5']
+    dataset1  
+    dataset1/data1  
+    dataset1/data1/data {'CLASS': 'IMAGE', 'IMAGE_VERSION': '1.2'} (2200, 1900)
+    dataset1/what {'enddate': '20221015', 'endtime': '000500', 'gain': np.float64(1.0), 'nodata': np.float64(-9999000.0), 'offset': np.float64(0.0), 'product': 'COMP', 'quantity': 'ACRR', 'startdate': '20221014', 'starttime': '230500', 'undetect': np.float64(-8888000.0)} 
+    dataset2  
+    dataset2/data1  
+    dataset2/data1/data {'CLASS': 'IMAGE', 'IMAGE_VERSION': '1.2'} (2200, 1900)
+    dataset2/what {'enddate': '20221015', 'endtime': '000500', 'gain': np.float64(1.0), 'nodata': np.float64(-9999000.0), 'offset': np.float64(0.0), 'product': 'COMP', 'quantity': 'QIND', 'startdate': '20221014', 'starttime': '230500', 'undetect': np.float64(-8888000.0)} 
+    how {'nodes': 'NOD:frbou,NOD:frlep,NOD:iesha,NOD:nober,NOD:deasb,NOD:frtro,NOD:deboo,NOD:sella,NOD:ukdud,NOD:ukjer,NOD:frniz,NOD:hrdeb,NOD:ukpre,NOD:seatv,NOD:ukcyg,NOD:sevax,NOD:deeis,NOD:frnan,NOD:deneu,NOD:deess,NOD:uking,NOD:deisn,NOD:seoer,NOD:huhar,NOD:uklew,NOD:fropo,NOD:deumd,NOD:hrgra,NOD:sekaa,NOD:rotim,NOD:plgda,NOD:fivih,NOD:frave,NOD:demem,NOD:frbol,NOD:ukthu,NOD:frmom,NOD:frpla,NOD:bewid,NOD:frtra,NOD:fraja,NOD:fikes,NOD:dehnr,NOD:frche,NOD:frabb,NOD:frmtc,NOD:frbor,NOD:denhb,NOD:deoft,NOD:eesur,NOD:czska,NOD:plpas,NOD:dkvir,NOD:chlem,NOD:robuc,NOD:fipet,NOD:frnim,NOD:ukdea,NOD:chwei,NOD:sehuv,NOD:iedub,NOD:finur,NOD:dkste,NOD:eehar,NOD:sebaa,NOD:norsa,NOD:frbla,NOD:rsjas,NOD:defbg,NOD:defld,NOD:ukmun,NOD:sehem,NOD:detur,NOD:frgre,NOD:bejab,NOD:robar,NOD:isegs,NOD:fiuta,NOD:frcol,NOD:nohur,NOD:ukcle,NOD:seosd,NOD:frcae,NOD:fianj,NOD:frmcl,NOD:nlhrw,NOD:ukham,NOD:sekrn,NOD:frtou,NOD:fikor,NOD:nldhl,NOD:behel,NOD:husze,NOD:ukcas,NOD:filuo,NOD:fivim,NOD:eszar,NOD:nobml,NOD:fikuo,NOD:grlar,NOD:grand,NOD:dedrs,NOD:norst,NOD:ptfar,NOD:nohas,NOD:deros,NOD:rsfrg,NOD:robob,NOD:selek,NOD:depro,NOD:chppm,NOD:essse,NOD:ptlis,NOD:chalb,NOD:frtre,NOD:hrgol,NOD:esalm,NOD:seang,NOD:eslpa,NOD:hrbil,NOD:dkrom,NOD:czbrd,NOD:rocra,NOD:hubud,NOD:nohfj,NOD:esmal,NOD:ukhhd,NOD:romed,NOD:ptprt,NOD:nosmn,NOD:nosta,NOD:iltlv,NOD:hupog,NOD:plpoz,NOD:skkub,NOD:silis,NOD:roora,NOD:hunap,NOD:chdol,NOD:essan,NOD:dksin,NOD:grakt,NOD:plbrz,NOD:fikan,NOD:esbad,NOD:nohgb,NOD:sipas,NOD:eslid,NOD:plram,NOD:esbar,NOD:essev,NOD:esval,NOD:mtgud,NOD:skkoj,NOD:noand,NOD:espma,NOD:iskef,NOD:escor,NOD:esmad'} 
+    what {'date': '20221015', 'object': 'COMP', 'source': 'ORG:247', 'time': '000000', 'version': 'H5rad 2.0'} 
+    where {'LL_lat': np.float64(31.746215319325056), 'LL_lon': np.float64(-10.434576838640398), 'LR_lat': np.float64(31.98765027794496), 'LR_lon': np.float64(29.421038635578032), 'UL_lat': np.float64(67.02283275830867), 'UL_lon': np.float64(-39.5357864125034), 'UR_lat': np.float64(67.62103710275053), 'UR_lon': np.float64(57.81196475014995), 'projdef': '+proj=laea +lat_0=55.0 +lon_0=10.0 +x_0=1950000.0 +y_0=-2100000.0 +units=m +ellps=WGS84', 'xscale': np.float64(2000.0), 'xsize': np.uint64(1900), 'yscale': np.float64(2000.0), 'ysize': np.uint64(2200)} 
+  where: {'projdef': '+proj=laea +lat_0=55.0 +lon_0=10.0 +x_0=1950000.0 +y_0=-2100000.0 +units=m +ellps=WGS84', 'xsize': np.uint64(1900), 'ysize': np.uint64(2200), 'xscale': np.float64(2000.0), 'UL_lon': np.float64(-39.5357864125034), 'UL_lat': np.float64(67.02283275830867)}
+  what: {'enddate': '20221015', 'endtime': '000500', 'gain': np.float64(1.0), 'nodata': np.float64(-9999000.0), 'offset': np.float64(0.0), 'product': 'COMP', 'quantity': 'ACRR', 'startdate': '20221014', 'starttime': '230500', 'undetect': np.float64(-8888000.0)}
+  24 horas; horas sin dato por estacion {'IB08': 12}; suma cruda {'IB01': 0.02, 'IB02': 0.0, 'IB03': 0.0, 'IB04': 0.0, 'IB05': 0.0, 'IB06': 0.0, 'IB08': 0.0, 'IB10': 0.0, 'IB11': 0.12}
+OPERA 2026/10/20 ACRR: 96 ficheros; ['2026/10/20/OPERA/COMP/OPERA@20261020T0000@0@ACRR.h5', '2026/10/20/OPERA/COMP/OPERA@20261020T0015@0@ACRR.h5', '2026/10/20/OPERA/COMP/OPERA@20261020T0030@0@ACRR.h5']
+    dataset1  
+    dataset1/data1  
+    dataset1/data1/data {'CLASS': 'IMAGE', 'IMAGE_VERSION': '1.2'} (2200, 1900)
+    dataset1/data1/how {'zr_a': np.float64(200.0), 'zr_b': np.float64(1.6)} 
+    dataset1/data1/quality1  
+    dataset1/data1/quality1/data {'CLASS': 'IMAGE', 'IMAGE_VERSION': '1.2'} (2200, 1900)
+    dataset1/data1/quality1/how {'task': 'pl.imgw.quality.qi_total'} 
+    dataset1/data1/quality1/what {'gain': np.float64(1.0), 'offset': np.float64(0.0)} 
+    dataset1/data1/what {'gain': np.float64(1.0), 'nodata': np.float64(-9999000.0), 'offset': np.float64(0.0), 'quantity': 'ACRR', 'undetect': np.float64(-8888000.0)} 
+    dataset1/how {'camethod': 'MDE'} 
+    dataset1/what {'enddate': '20261020', 'endtime': '000000', 'prodname': 'OPERA NIMBUS 1-hour accumulation composite', 'product': 'PPI', 'startdate': '20261019', 'starttime': '230000'} 
+    how {'creator_email': 'support.opera@eumetnet.eu', 'creator_name': 'GeoSphere Austria', 'creator_type': 'institution', 'creator_url': 'https://www.geosphere.at/en', 'institution': 'EUMETNET', 'license': 'https://creativecommons.org/licenses/by/4.0/ (CC BY 4.0)', 'naming_authority': 'eu.eumetnet', 'nodes': "'behel','bejab','bewid','chalb','chdol','chppm','chwei','czbrd','czska','deasb','deboo','dedrs','deeis','deess','defbg','defld','dehnr','deisn','demem','deneu','denhb','deoft','depro','deros','detur','deumd','dkbor','dkrom','dksam','dksin','dkste','eehar','eesur','esahr','esatn','esclg','esgld','eslid','esnjr','espdg','essft','essse','estjv','fianj','fikan','fikau','fikes','fikor','fikuo','filuo','finur','fipet','fiuta','fivih','fivim','frabb','fraja','frale','frave','frbla','frbol','frbor','frbou','frcae','frcol','frgre','frlep','frmcl','frmom','frmtc','frnan','frnim','frniz','fropo','frpla','frtou','frtra','frtre','frtro','hrbil','hrdeb','hrgol','hrgra','hrulj','huhar','hupog','husze','iedub','iesha','iskef','isska','ltlau','ltvil','mtgud','nldhl','nlhrw','noand','nober','nobml','nohas','nohfj','nohgb','nohur','norsa','norsg','norst','nosmn','plbrz','plgdy','plgsa','plleg','plpas','plpoz','plram','plrze','plswi','pluzr','ptfar','ptflr','ptlis','ptprt','ptsmg','pttrc','robar','robob','robuc','rocra','romed','roora','rotim','seang','seatv','sebaa','sehuv','sekaa','sekrn','selek','sella','seoer','seosd','silis','skjav','skkoj','skkub','sklaz','ukcas','ukche','ukcle','ukcob','ukcyg','ukdea','ukdud','ukham','ukhhd','uking','ukjer','uklew','ukmun','ukpre','ukthu'", 'publisher_email': 'support.opera@eumetnet.eu', 'publisher_name': 'EUMETNET', 'publisher_type': 'institution', 'publisher_url': 'https://eumetnet.eu'} 
+    what {'date': '20261020', 'object': 'COMP', 'source': 'ORG:247', 'time': '000000', 'version': 'H5rad 2.4'} 
+    where {'LL_lat': np.float64(31.7462153182675), 'LL_lon': np.float64(-10.4345768386404), 'LR_lat': np.float64(31.987650276733), 'LR_lon': np.float64(29.421038635578), 'UL_lat': np.float64(67.0228327624372), 'UL_lon': np.float64(-39.5357864125034), 'UR_lat': np.float64(67.6210371071631), 'UR_lon': np.float64(57.8119647501499), 'projdef': '+proj=laea +lat_0=55.0 +lon_0=10.0 +x_0=1950000.0 +y_0=-2100000.0 +units=m +ellps=WGS84', 'xscale': np.float64(2000.0), 'xsize': np.int64(1900), 'yscale': np.float64(2000.0), 'ysize': np.int64(2200)} 
+  where: {'projdef': '+proj=laea +lat_0=55.0 +lon_0=10.0 +x_0=1950000.0 +y_0=-2100000.0 +units=m +ellps=WGS84', 'xsize': np.int64(1900), 'ysize': np.int64(2200), 'xscale': np.float64(2000.0), 'UL_lon': np.float64(-39.5357864125034), 'UL_lat': np.float64(67.0228327624372)}
+  what: {'gain': np.float64(1.0), 'nodata': np.float64(-9999000.0), 'offset': np.float64(0.0), 'quantity': 'ACRR', 'undetect': np.float64(-8888000.0)}
+  24 horas; horas sin dato por estacion {'IB01': 24, 'IB11': 24}; suma cruda {'IB02': 4.96, 'IB03': 2.72, 'IB04': 4.47, 'IB05': 3.19, 'IB06': 6.24, 'IB08': 3.2, 'IB10': 7.19}
+===== euradclim3
+EURADCLIM intento 0: HTTP 429; None b'{\n    "error": "Rate Limit Exceeded"\n}'
+EURADCLIM: 132 ficheros; [{'filename': 'RAD_OPERA_24H_RAINFALL_ACCUMULATION_EURADCLIM_201301_0002.zip', 'size': 813012661, 'created': '2025-10-14T08:50:45+00:00', 'lastModified': '2025-10-14T08:50:45+00:00'}, {'filename': 'RAD_OPERA_24H_RAINFALL_ACCUMULATION_EURADCLIM_201302_0002.zip', 'size': 2135069451, 'created': '2025-10-14T08:51:51+00:00', 'lastModified': '2025-10-14T08:51:51+00:00'}]; [{'filename': 'RAD_OPERA_24H_RAINFALL_ACCUMULATION_EURADCLIM_202312_0002.zip', 'size': 3326651454, 'created': '2025-10-14T10:12:12+00:00', 'lastModified': '2025-10-14T10:12:12+00:00'}]
+  url de RAD_OPERA_24H_RAINFALL_ACCUMULATION_EURADCLIM_201807_0002.zip: HTTP 200; b'{"contentType": "application/text", "lastModified": "2025-10-14T09:32:57+00:00", "size": "3031729147", "temporaryDownloadUrl": "https://knmi-kdp-datasets-eu-west-1.s3.eu-west-1.amazonaws.com/RAD_OPERA'
+===== imerg4
+IMERG 2020-01-20: 3B-DAY-L.MS.MRG.3IMERG.20200120-S000000-E235959.V07B.nc4; 178 s; b''
+  IMERG 2023-06-01 V07B: HTTP 200 en 19 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20230601-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+IMERG 2023-06-01: 3B-DAY-L.MS.MRG.3IMERG.20230601-S000000-E235959.V07B.nc4; 19 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20230601-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, 38.95, 39.05, 39.15, 39.25, 39.35, 39.45, 39.55, 39.65, 39.75, 39.85, 39.95, 40.05, 40.15, 40.25, 40.35\nprecipitation.precipitation[precipitation.time=15852][precipitation.lon=1.05], 0, 0, 0, 0, 0.05, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0\nprecipitation.precipitation[prec'
+  IMERG 2026-10-01 V07B: HTTP 404 en 19 s; b'\n\n\n\n\n\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transition'
+  IMERG 2026-10-01 V07C: HTTP 200 en 60 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20261001-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+IMERG 2026-10-01: 3B-DAY-L.MS.MRG.3IMERG.20261001-S000000-E235959.V07C.nc4; 79 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20261001-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, 38.95, 39.05, 39.15, 39.25, 39.35, 39.45, 39.55, 39.65, 39.75, 39.85, 39.95, 40.05, 40.15, 40.25, 40.35\nprecipitation.precipitation[precipitation.time=17070][precipitation.lon=1.05], 0, 0, 0.025, 0.065, 0.005, 0, 0.06, 0, 0, 0, 0.33, 0.445, 1.9, 3.105, 6.3, 12.63, 16.12, 5.555, 1'

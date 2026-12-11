@@ -15,7 +15,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:51:07"
+   "descargado_utc": "2026-12-11T19:07:55"
   },
   {
    "file": "diarios_B051A.json.gz",
@@ -29,7 +29,7 @@
    "avisos": [
     "2020-01-01..2020-06-28: 404 No hay datos que satisfagan esos criterios"
    ],
-   "descargado_utc": "2026-12-03T18:51:54"
+   "descargado_utc": "2026-12-11T19:08:49"
   },
   {
    "file": "diarios_B087X.json.gz",
@@ -41,7 +41,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:52:44"
+   "descargado_utc": "2026-12-11T19:09:45"
   },
   {
    "file": "diarios_B103B.json.gz",
@@ -53,7 +53,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:53:35"
+   "descargado_utc": "2026-12-11T19:10:43"
   },
   {
    "file": "diarios_B158X.json.gz",
@@ -65,7 +65,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:54:24"
+   "descargado_utc": "2026-12-11T19:11:41"
   },
   {
    "file": "diarios_B228.json.gz",
@@ -77,7 +77,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:55:14"
+   "descargado_utc": "2026-12-11T19:12:41"
   },
   {
    "file": "diarios_B236C.json.gz",
@@ -89,7 +89,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:56:04"
+   "descargado_utc": "2026-12-11T19:13:36"
   },
   {
    "file": "diarios_B248.json.gz",
@@ -101,7 +101,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:56:53"
+   "descargado_utc": "2026-12-11T19:14:32"
   },
   {
    "file": "diarios_B275E.json.gz",
@@ -117,7 +117,7 @@
     "2020-06-29..2020-12-25: 404 No hay datos que satisfagan esos criterios",
     "2020-12-26..2021-06-23: 404 No hay datos que satisfagan esos criterios"
    ],
-   "descargado_utc": "2026-12-03T18:57:38"
+   "descargado_utc": "2026-12-11T19:15:23"
   },
   {
    "file": "diarios_B278.json.gz",
@@ -129,7 +129,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:58:29"
+   "descargado_utc": "2026-12-11T19:16:22"
   },
   {
    "file": "diarios_B301.json.gz",
@@ -141,7 +141,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T18:59:18"
+   "descargado_utc": "2026-12-11T19:17:18"
   },
   {
    "file": "diarios_B334X.json.gz",
@@ -153,7 +153,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:01:08"
+   "descargado_utc": "2026-12-11T19:18:16"
   },
   {
    "file": "diarios_B341X.json.gz",
@@ -171,7 +171,7 @@
     "2021-06-24..2021-12-20: 404 No hay datos que satisfagan esos criterios",
     "2021-12-21..2022-06-18: 404 No hay datos que satisfagan esos criterios"
    ],
-   "descargado_utc": "2026-12-03T19:01:49"
+   "descargado_utc": "2026-12-11T19:19:04"
   },
   {
    "file": "diarios_B346X.json.gz",
@@ -192,7 +192,7 @@
     "2025-11-30..2026-05-28: 404 No hay datos que satisfagan esos criterios",
     "2026-05-29..2026-10-31: 404 No hay datos que satisfagan esos criterios"
    ],
-   "descargado_utc": "2026-12-03T19:02:24"
+   "descargado_utc": "2026-12-11T19:19:44"
   },
   {
    "file": "diarios_B362X.json.gz",
@@ -204,7 +204,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:03:14"
+   "descargado_utc": "2026-12-11T19:20:40"
   },
   {
    "file": "diarios_B373X.json.gz",
@@ -216,7 +216,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:04:03"
+   "descargado_utc": "2026-12-11T19:21:37"
   },
   {
    "file": "diarios_B398A.json.gz",
@@ -231,7 +231,7 @@
     "2022-06-19..2022-12-15: 404 No hay datos que satisfagan esos criterios",
     "2022-12-16..2023-06-13: 404 No hay datos que satisfagan esos criterios"
    ],
-   "descargado_utc": "2026-12-03T19:04:49"
+   "descargado_utc": "2026-12-11T19:22:28"
   },
   {
    "file": "diarios_B410B.json.gz",
@@ -243,7 +243,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:06:39"
+   "descargado_utc": "2026-12-11T19:23:28"
   },
   {
    "file": "diarios_B434X.json.gz",
@@ -255,7 +255,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:07:29"
+   "descargado_utc": "2026-12-11T19:24:25"
   },
   {
    "file": "diarios_B496X.json.gz",
@@ -267,7 +267,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:08:19"
+   "descargado_utc": "2026-12-11T19:25:21"
   },
   {
    "file": "diarios_B526X.json.gz",
@@ -279,7 +279,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:09:08"
+   "descargado_utc": "2026-12-11T19:26:21"
   },
   {
    "file": "diarios_B569X.json.gz",
@@ -291,7 +291,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:09:57"
+   "descargado_utc": "2026-12-11T19:27:16"
   },
   {
    "file": "diarios_B603X.json.gz",
@@ -303,7 +303,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:10:47"
+   "descargado_utc": "2026-12-11T19:28:11"
   },
   {
    "file": "diarios_B605X.json.gz",
@@ -315,7 +315,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:12:37"
+   "descargado_utc": "2026-12-11T19:29:07"
   },
   {
    "file": "diarios_B614E.json.gz",
@@ -327,7 +327,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:13:26"
+   "descargado_utc": "2026-12-11T19:30:03"
   },
   {
    "file": "diarios_B640X.json.gz",
@@ -342,7 +342,7 @@
     "2020-01-01..2020-06-28: 404 No hay datos que satisfagan esos criterios",
     "2020-06-29..2020-12-25: 404 No hay datos que satisfagan esos criterios"
    ],
-   "descargado_utc": "2026-12-03T19:14:12"
+   "descargado_utc": "2026-12-11T19:30:53"
   },
   {
    "file": "diarios_B644B.json.gz",
@@ -354,7 +354,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:15:01"
+   "descargado_utc": "2026-12-11T19:31:54"
   },
   {
    "file": "diarios_B656A.json.gz",
@@ -366,7 +366,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:16:52"
+   "descargado_utc": "2026-12-11T19:32:52"
   },
   {
    "file": "diarios_B662X.json.gz",
@@ -378,7 +378,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:17:42"
+   "descargado_utc": "2026-12-11T19:33:48"
   },
   {
    "file": "diarios_B684A.json.gz",
@@ -390,7 +390,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:18:31"
+   "descargado_utc": "2026-12-11T19:34:45"
   },
   {
    "file": "diarios_B691.json.gz",
@@ -402,7 +402,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-07-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:19:18"
+   "descargado_utc": "2026-12-11T19:35:41"
   },
   {
    "file": "diarios_B691Y.json.gz",
@@ -414,7 +414,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-30",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:21:09"
+   "descargado_utc": "2026-12-11T19:36:54"
   },
   {
    "file": "diarios_B760X.json.gz",
@@ -426,7 +426,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:21:58"
+   "descargado_utc": "2026-12-11T19:37:50"
   },
   {
    "file": "diarios_B780X.json.gz",
@@ -438,7 +438,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:22:48"
+   "descargado_utc": "2026-12-11T19:38:45"
   },
   {
    "file": "diarios_B800X.json.gz",
@@ -450,7 +450,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:23:37"
+   "descargado_utc": "2026-12-11T19:39:41"
   },
   {
    "file": "diarios_B825B.json.gz",
@@ -462,7 +462,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:24:27"
+   "descargado_utc": "2026-12-11T19:40:36"
   },
   {
    "file": "diarios_B860X.json.gz",
@@ -474,21 +474,19 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:25:16"
+   "descargado_utc": "2026-12-11T19:41:32"
   },
   {
    "file": "diarios_B870C.json.gz",
    "indicativo": "B870C",
    "nombre": "CIUTADELLA, CALA GALDANA",
-   "sha256_json": "5b4c33ae70174ac176bdf55e9569f10a89cdfcb9fe718664e5e9976f43c698e8",
-   "n_dias": 2287,
-   "n_prec": 2280,
-   "primera": "2020-06-29",
+   "sha256_json": "7bf6eda4709ba4d025652bb3acdd0c5c6a694d16c74c0b151da5f7e8c37f0265",
+   "n_dias": 2467,
+   "n_prec": 2460,
+   "primera": "2020-01-01",
    "ultima": "2026-10-31",
-   "avisos": [
-    "2020-01-01..2020-06-28: 500 exito"
-   ],
-   "descargado_utc": "2026-12-03T19:26:57"
+   "avisos": [],
+   "descargado_utc": "2026-12-11T19:42:30"
   },
   {
    "file": "diarios_B893.json.gz",
@@ -500,7 +498,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:27:48"
+   "descargado_utc": "2026-12-11T19:43:28"
   },
   {
    "file": "diarios_B908X.json.gz",
@@ -512,7 +510,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:28:37"
+   "descargado_utc": "2026-12-11T19:44:23"
   },
   {
    "file": "diarios_B925.json.gz",
@@ -524,7 +522,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:29:27"
+   "descargado_utc": "2026-12-11T19:45:22"
   },
   {
    "file": "diarios_B954.json.gz",
@@ -536,7 +534,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:30:18"
+   "descargado_utc": "2026-12-11T19:46:21"
   },
   {
    "file": "diarios_B957.json.gz",
@@ -548,7 +546,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:31:07"
+   "descargado_utc": "2026-12-11T19:47:18"
   },
   {
    "file": "diarios_B986.json.gz",
@@ -560,7 +558,7 @@
    "primera": "2020-01-01",
    "ultima": "2026-10-31",
    "avisos": [],
-   "descargado_utc": "2026-12-03T19:31:57"
+   "descargado_utc": "2026-12-11T19:48:16"
   }
  ]
 }
