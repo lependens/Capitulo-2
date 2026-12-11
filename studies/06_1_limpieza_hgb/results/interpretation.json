@@ -1,0 +1,1195 @@
+{
+  "estudio": "06.1",
+  "M_estrella": "B6_SIN_ALT_2017",
+  "decisiones": "E1-E5 del README",
+  "cohorte": {
+    "principal_TEST": 273376,
+    "principal_estaciones": 126,
+    "127_TEST": 275529,
+    "principal_2026": 37508,
+    "filas_cohorte_06_perdidas": 0,
+    "radio_TEST_por_r": 86817,
+    "radio_estaciones": 40
+  },
+  "hipotesis_principal": {
+    "H61_1": {
+      "semanal": {
+        "a": "M_estrella",
+        "b": "OM_AHC",
+        "mae_sem_pct_a": 8.81211326559148,
+        "mae_sem_pct_b": 9.774957976283309,
+        "mae_sem_mm_a": 2.165003187305368,
+        "mae_sem_mm_b": 2.4015595960464453,
+        "et0_semanal_media_mm": 24.56849023671793,
+        "delta_pts": -0.9628447106918285,
+        "ic95_pts": [
+          -1.1258568155166022,
+          -0.7962460655780309
+        ],
+        "ic90_pts": [
+          -1.1035850231924347,
+          -0.8287324844143326
+        ],
+        "semanas": 38242,
+        "estaciones": 126
+      },
+      "jerarquico_semanal": {
+        "delta_pts": -0.9628447106918285,
+        "ic95_pts": [
+          -1.333256344030257,
+          -0.5893159261469685
+        ],
+        "ic90_pts": [
+          -1.2749332583352373,
+          -0.6426616487808045
+        ]
+      },
+      "rmse_diario": {
+        "a": "M_estrella",
+        "b": "OM_AHC",
+        "n": 273376,
+        "delta": -0.05039387650891436,
+        "ci95": [
+          -0.05907357175892552,
+          -0.0415320006336171
+        ],
+        "ci90": [
+          -0.05783095588693386,
+          -0.04304190344984106
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "hier_boot_rmse_06": {
+        "delta": -0.05039387650891436,
+        "ic95": [
+          -0.07078713155575535,
+          -0.02938190465192534
+        ],
+        "ic90": [
+          -0.06690096192292143,
+          -0.03330064236340812
+        ]
+      },
+      "veredicto": {
+        "cumple": true,
+        "jerarquico": true,
+        "solido": true
+      }
+    },
+    "H61_2": {
+      "semanal": {
+        "a": "M_estrella",
+        "b": "IDW",
+        "mae_sem_pct_a": 8.81211326559148,
+        "mae_sem_pct_b": 9.149812631379174,
+        "mae_sem_mm_a": 2.165003187305368,
+        "mae_sem_mm_b": 2.2479708230183766,
+        "et0_semanal_media_mm": 24.56849023671793,
+        "delta_pts": -0.33769936578769477,
+        "ic95_pts": [
+          -0.5675973097377275,
+          -0.0958837859257723
+        ],
+        "ic90_pts": [
+          -0.5296748259615521,
+          -0.14486877716804694
+        ],
+        "semanas": 38242,
+        "estaciones": 126
+      },
+      "jerarquico_semanal": {
+        "delta_pts": -0.3376993657876963,
+        "ic95_pts": [
+          -0.8765720690865719,
+          0.13730031832296272
+        ],
+        "ic90_pts": [
+          -0.782505408693224,
+          0.07446878314475067
+        ]
+      },
+      "rmse_diario": {
+        "a": "M_estrella",
+        "b": "IDW",
+        "n": 273376,
+        "delta": -0.007052767405258731,
+        "ci95": [
+          -0.01709256677597691,
+          0.0039979590853101805
+        ],
+        "ci90": [
+          -0.015345539074856186,
+          0.0020419071753371982
+        ],
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "hier_boot_rmse_06": {
+        "delta": -0.007052767405258731,
+        "ic95": [
+          -0.029877881366239832,
+          0.0147156215154297
+        ],
+        "ic90": [
+          -0.02703554542545989,
+          0.011653771622246747
+        ]
+      },
+      "veredicto": {
+        "cumple": true,
+        "jerarquico": true,
+        "solido": true,
+        "equivalente_tost": true,
+        "mejor": true
+      }
+    },
+    "H61_3": {
+      "semanal": {
+        "a": "media_estrella",
+        "b": "media_06",
+        "mae_sem_pct_a": 8.563433832202238,
+        "mae_sem_pct_b": 8.934208801863662,
+        "mae_sem_mm_a": 2.103906404992407,
+        "mae_sem_mm_b": 2.1950002172138676,
+        "et0_semanal_media_mm": 24.56849023671793,
+        "delta_pts": -0.37077496966142354,
+        "ic95_pts": [
+          -0.5947810720470282,
+          -0.158774167476142
+        ],
+        "ic90_pts": [
+          -0.5531442317112949,
+          -0.1889188959759898
+        ],
+        "semanas": 38242,
+        "estaciones": 126
+      },
+      "jerarquico_semanal": {
+        "delta_pts": -0.370774969661422,
+        "ic95_pts": [
+          -0.880941101356278,
+          0.14402390879175433
+        ],
+        "ic90_pts": [
+          -0.8049513482982893,
+          0.0682072331703506
+        ]
+      },
+      "rmse_diario": {
+        "a": "media_estrella",
+        "b": "media_06",
+        "n": 273376,
+        "delta": -0.011807372730389898,
+        "ci95": [
+          -0.02295277453369021,
+          -0.0012484674480133142
+        ],
+        "ci90": [
+          -0.021242559301517527,
+          -0.0025448740914549577
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "hier_boot_rmse_06": {
+        "delta": -0.011807372730389898,
+        "ic95": [
+          -0.03761804592471297,
+          0.013311522098578148
+        ],
+        "ic90": [
+          -0.03390120258659973,
+          0.00938538169900051
+        ]
+      },
+      "veredicto": {
+        "cumple": true,
+        "jerarquico": false,
+        "solido": false
+      }
+    }
+  },
+  "hipotesis_127": {
+    "H61_1": {
+      "semanal": {
+        "a": "M_estrella",
+        "b": "OM_AHC",
+        "mae_sem_pct_a": 9.038875541587341,
+        "mae_sem_pct_b": 9.96997419436481,
+        "mae_sem_mm_a": 2.2281963409976537,
+        "mae_sem_mm_b": 2.4577238526534075,
+        "et0_semanal_media_mm": 24.651255908390944,
+        "delta_pts": -0.9310986527774672,
+        "ic95_pts": [
+          -1.0875053614624417,
+          -0.7781181599887568
+        ],
+        "ic90_pts": [
+          -1.0654982758563192,
+          -0.8014275386854847
+        ],
+        "semanas": 38537,
+        "estaciones": 127
+      },
+      "jerarquico_semanal": {
+        "delta_pts": -0.9310986527774673,
+        "ic95_pts": [
+          -1.2977314037990582,
+          -0.582821722568706
+        ],
+        "ic90_pts": [
+          -1.2446817272655626,
+          -0.6465354899407341
+        ]
+      },
+      "rmse_diario": {
+        "a": "M_estrella",
+        "b": "OM_AHC",
+        "n": 275529,
+        "delta": -0.044391517843031414,
+        "ci95": [
+          -0.05423460502798766,
+          -0.035074169215642305
+        ],
+        "ci90": [
+          -0.05249531757717076,
+          -0.03689821264209578
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "hier_boot_rmse_06": {
+        "delta": -0.044391517843031414,
+        "ic95": [
+          -0.06653244152354486,
+          -0.02429348693917245
+        ],
+        "ic90": [
+          -0.06344458388011597,
+          -0.026848051484753672
+        ]
+      },
+      "veredicto": {
+        "cumple": true,
+        "jerarquico": true,
+        "solido": true
+      }
+    },
+    "H61_2": {
+      "semanal": {
+        "a": "M_estrella",
+        "b": "IDW",
+        "mae_sem_pct_a": 9.038875541587341,
+        "mae_sem_pct_b": 9.378222970267252,
+        "mae_sem_mm_a": 2.2281963409976537,
+        "mae_sem_mm_b": 2.3118497440600825,
+        "et0_semanal_media_mm": 24.651255908390944,
+        "delta_pts": -0.3393474286799103,
+        "ic95_pts": [
+          -0.5718038659297785,
+          -0.10928061488793887
+        ],
+        "ic90_pts": [
+          -0.5345728875968029,
+          -0.14341168892283201
+        ],
+        "semanas": 38537,
+        "estaciones": 127
+      },
+      "jerarquico_semanal": {
+        "delta_pts": -0.3393474286799119,
+        "ic95_pts": [
+          -0.8275263937857624,
+          0.152803323651168
+        ],
+        "ic90_pts": [
+          -0.7459281701858467,
+          0.08110923327068806
+        ]
+      },
+      "rmse_diario": {
+        "a": "M_estrella",
+        "b": "IDW",
+        "n": 275529,
+        "delta": -0.006874112836744328,
+        "ci95": [
+          -0.017080751064881782,
+          0.0028923089323366308
+        ],
+        "ci90": [
+          -0.015344492791721598,
+          0.0016359736750276787
+        ],
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "hier_boot_rmse_06": {
+        "delta": -0.006874112836744328,
+        "ic95": [
+          -0.028144759132520958,
+          0.014862557395455242
+        ],
+        "ic90": [
+          -0.024999110026722827,
+          0.011431189300951659
+        ]
+      },
+      "veredicto": {
+        "cumple": true,
+        "jerarquico": true,
+        "solido": true,
+        "equivalente_tost": true,
+        "mejor": true
+      }
+    },
+    "H61_3": {
+      "semanal": {
+        "a": "media_estrella",
+        "b": "media_06",
+        "mae_sem_pct_a": 8.795607424444404,
+        "mae_sem_pct_b": 9.150861843477125,
+        "mae_sem_mm_a": 2.1682276948972237,
+        "mae_sem_mm_b": 2.2558023708588473,
+        "et0_semanal_media_mm": 24.651255908390944,
+        "delta_pts": -0.35525441903272115,
+        "ic95_pts": [
+          -0.5698996400058318,
+          -0.15019333862220052
+        ],
+        "ic90_pts": [
+          -0.5346045843757645,
+          -0.17922528556662018
+        ],
+        "semanas": 38537,
+        "estaciones": 127
+      },
+      "jerarquico_semanal": {
+        "delta_pts": -0.35525441903272115,
+        "ic95_pts": [
+          -0.8690366158193308,
+          0.13525460131756334
+        ],
+        "ic90_pts": [
+          -0.7713106791853898,
+          0.06192576008888284
+        ]
+      },
+      "rmse_diario": {
+        "a": "media_estrella",
+        "b": "media_06",
+        "n": 275529,
+        "delta": -0.00995909703012332,
+        "ci95": [
+          -0.02076874921468794,
+          -0.00021389099887383228
+        ],
+        "ci90": [
+          -0.01906289497757647,
+          -0.0017769281375840508
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "hier_boot_rmse_06": {
+        "delta": -0.00995909703012332,
+        "ic95": [
+          -0.03650191889400439,
+          0.013484502539269382
+        ],
+        "ic90": [
+          -0.03190730780247363,
+          0.009196814581461436
+        ]
+      },
+      "veredicto": {
+        "cumple": true,
+        "jerarquico": false,
+        "solido": false
+      }
+    }
+  },
+  "regla_aplicada": [
+    "(1) H61_1 solida: M* es el metodo sin red candidato del servicio peninsular, pendiente del 07",
+    "(2) H61_2 se cumple: M* sirve como alternativa a la red donde no hay estacion",
+    "(3) H61_3 no solida: se mantiene la media del 06",
+    "(4) En todo caso, M* y media* entran en el 07 como brazos informativos (adenda 7.3) y se aplican sin reentrenar a las 9 de Baleares (informativo)"
+  ],
+  "regla_con_127": [
+    "(1) H61_1 solida: M* es el metodo sin red candidato del servicio peninsular, pendiente del 07",
+    "(2) H61_2 se cumple: M* sirve como alternativa a la red donde no hay estacion",
+    "(3) H61_3 no solida: se mantiene la media del 06",
+    "(4) En todo caso, M* y media* entran en el 07 como brazos informativos (adenda 7.3) y se aplican sin reentrenar a las 9 de Baleares (informativo)"
+  ],
+  "informativo": {
+    "candidatos_vs_HGB_S0_06": {
+      "B6_SIN_ALT_2017": {
+        "a": "B6_SIN_ALT_2017",
+        "b": "HGB_S0_06",
+        "mae_sem_pct_a": 8.81211326559148,
+        "mae_sem_pct_b": 10.367055030497882,
+        "mae_sem_mm_a": 2.165003187305368,
+        "mae_sem_mm_b": 2.547028903003047,
+        "et0_semanal_media_mm": 24.56849023671793,
+        "delta_pts": -1.554941764906403,
+        "ic95_pts": [
+          -1.9435841401575282,
+          -1.185280239670427
+        ],
+        "ic90_pts": [
+          -1.88168433698949,
+          -1.2361304933042554
+        ],
+        "semanas": 38242,
+        "estaciones": 126
+      },
+      "B0_S0_LIMPIO": {
+        "a": "B0_S0_LIMPIO",
+        "b": "HGB_S0_06",
+        "mae_sem_pct_a": 10.047831026222086,
+        "mae_sem_pct_b": 10.367055030497882,
+        "mae_sem_mm_a": 2.468600384679288,
+        "mae_sem_mm_b": 2.547028903003047,
+        "et0_semanal_media_mm": 24.56849023671793,
+        "delta_pts": -0.3192240042757973,
+        "ic95_pts": [
+          -0.5047407644397768,
+          -0.14695749717266363
+        ],
+        "ic90_pts": [
+          -0.47824227026713906,
+          -0.17287121239403774
+        ],
+        "semanas": 38242,
+        "estaciones": 126
+      },
+      "B1_SIN_ALT": {
+        "a": "B1_SIN_ALT",
+        "b": "HGB_S0_06",
+        "mae_sem_pct_a": 9.20972409715179,
+        "mae_sem_pct_b": 10.367055030497882,
+        "mae_sem_mm_a": 2.2626901656373963,
+        "mae_sem_mm_b": 2.547028903003047,
+        "et0_semanal_media_mm": 24.56849023671793,
+        "delta_pts": -1.1573309333460915,
+        "ic95_pts": [
+          -1.5260987913263562,
+          -0.7962105963111286
+        ],
+        "ic90_pts": [
+          -1.4631987300767344,
+          -0.8515469467521236
+        ],
+        "semanas": 38242,
+        "estaciones": 126
+      },
+      "B2_TERRENO_REL": {
+        "a": "B2_TERRENO_REL",
+        "b": "HGB_S0_06",
+        "mae_sem_pct_a": 10.113866991503988,
+        "mae_sem_pct_b": 10.367055030497882,
+        "mae_sem_mm_a": 2.484824424362295,
+        "mae_sem_mm_b": 2.547028903003047,
+        "et0_semanal_media_mm": 24.56849023671793,
+        "delta_pts": -0.2531880389938942,
+        "ic95_pts": [
+          -0.6783171816579675,
+          0.14486116756817122
+        ],
+        "ic90_pts": [
+          -0.6120539050542754,
+          0.0788995765989322
+        ],
+        "semanas": 38242,
+        "estaciones": 126
+      }
+    },
+    "candidatos_vs_HGB_S0_06_rmse": {
+      "B6_SIN_ALT_2017": {
+        "a": "B6_SIN_ALT_2017",
+        "b": "HGB_S0_06",
+        "n": 273376,
+        "delta": -0.07125416621285607,
+        "ci95": [
+          -0.09480821581932142,
+          -0.04953388993020419
+        ],
+        "ci90": [
+          -0.09100731952483211,
+          -0.05223908585150208
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "B0_S0_LIMPIO": {
+        "a": "B0_S0_LIMPIO",
+        "b": "HGB_S0_06",
+        "n": 273376,
+        "delta": -0.025835775164474994,
+        "ci95": [
+          -0.04316656395080362,
+          -0.00953192948293373
+        ],
+        "ci90": [
+          -0.03995056295371137,
+          -0.011639649332554071
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": true
+      },
+      "B1_SIN_ALT": {
+        "a": "B1_SIN_ALT",
+        "b": "HGB_S0_06",
+        "n": 273376,
+        "delta": -0.06475551620880138,
+        "ci95": [
+          -0.08781924713763478,
+          -0.043385845861129625
+        ],
+        "ci90": [
+          -0.08383741701795161,
+          -0.04611922298621329
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      },
+      "B2_TERRENO_REL": {
+        "a": "B2_TERRENO_REL",
+        "b": "HGB_S0_06",
+        "n": 273376,
+        "delta": -0.03125671398291041,
+        "ci95": [
+          -0.05598303111933313,
+          -0.009382765775853093
+        ],
+        "ci90": [
+          -0.05180212738007099,
+          -0.011628626062388077
+        ],
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false
+      }
+    },
+    "B1_vs_B2_terreno": {
+      "a": "B2_TERRENO_REL",
+      "b": "B1_SIN_ALT",
+      "mae_sem_pct_a": 10.113866991503988,
+      "mae_sem_pct_b": 9.20972409715179,
+      "mae_sem_mm_a": 2.484824424362295,
+      "mae_sem_mm_b": 2.2626901656373963,
+      "et0_semanal_media_mm": 24.56849023671793,
+      "delta_pts": 0.9041428943521973,
+      "ic95_pts": [
+        0.6893731869842821,
+        1.1232008540561391
+      ],
+      "ic90_pts": [
+        0.7148925735920365,
+        1.088600624356447
+      ],
+      "semanas": 38242,
+      "estaciones": 126
+    },
+    "B1_vs_B0_altitud": {
+      "a": "B1_SIN_ALT",
+      "b": "B0_S0_LIMPIO",
+      "mae_sem_pct_a": 9.20972409715179,
+      "mae_sem_pct_b": 10.047831026222086,
+      "mae_sem_mm_a": 2.2626901656373963,
+      "mae_sem_mm_b": 2.468600384679288,
+      "et0_semanal_media_mm": 24.56849023671793,
+      "delta_pts": -0.8381069290702942,
+      "ic95_pts": [
+        -1.121505598072272,
+        -0.5471240418842159
+      ],
+      "ic90_pts": [
+        -1.083057975732341,
+        -0.6009459023980672
+      ],
+      "semanas": 38242,
+      "estaciones": 126
+    },
+    "M_estrella_vs_B1_periodo": {
+      "a": "M_estrella",
+      "b": "B1_SIN_ALT",
+      "mae_sem_pct_a": 8.81211326559148,
+      "mae_sem_pct_b": 9.20972409715179,
+      "mae_sem_mm_a": 2.165003187305368,
+      "mae_sem_mm_b": 2.2626901656373963,
+      "et0_semanal_media_mm": 24.56849023671793,
+      "delta_pts": -0.39761083156031135,
+      "ic95_pts": [
+        -0.519700060599089,
+        -0.2727622321410632
+      ],
+      "ic90_pts": [
+        -0.5002542730670241,
+        -0.29534637952242043
+      ],
+      "semanas": 38242,
+      "estaciones": 126
+    },
+    "M_estrella_vs_PM_VIENTO": {
+      "a": "M_estrella",
+      "b": "PM_VIENTO",
+      "mae_sem_pct_a": 8.81211326559148,
+      "mae_sem_pct_b": 9.970536727346877,
+      "mae_sem_mm_a": 2.165003187305368,
+      "mae_sem_mm_b": 2.4496103424065927,
+      "et0_semanal_media_mm": 24.56849023671793,
+      "delta_pts": -1.1584234617553972,
+      "ic95_pts": [
+        -1.39929673328334,
+        -0.9220295010337516
+      ],
+      "ic90_pts": [
+        -1.357269130687002,
+        -0.9662559360880135
+      ],
+      "semanas": 38242,
+      "estaciones": 126
+    },
+    "media_estrella_vs_IDW": {
+      "a": "media_estrella",
+      "b": "IDW",
+      "mae_sem_pct_a": 8.563433832202238,
+      "mae_sem_pct_b": 9.149812631379174,
+      "mae_sem_mm_a": 2.103906404992407,
+      "mae_sem_mm_b": 2.2479708230183766,
+      "et0_semanal_media_mm": 24.56849023671793,
+      "delta_pts": -0.586378799176937,
+      "ic95_pts": [
+        -0.7108312535440491,
+        -0.46469777113977734
+      ],
+      "ic90_pts": [
+        -0.6896052991606173,
+        -0.4810786747681407
+      ],
+      "semanas": 38242,
+      "estaciones": 126
+    },
+    "confirmacion_2026": {
+      "H61_1": {
+        "a": "M_estrella",
+        "b": "OM_AHC",
+        "mae_sem_pct_a": 8.355276844176888,
+        "mae_sem_pct_b": 9.7796105847158,
+        "mae_sem_mm_a": 2.405797111046789,
+        "mae_sem_mm_b": 2.8159161366710737,
+        "et0_semanal_media_mm": 28.79374502980689,
+        "delta_pts": -1.4243337405389103,
+        "ic95_pts": [
+          -1.841658881925837,
+          -1.0141010648287867
+        ],
+        "ic90_pts": [
+          -1.7782173425416203,
+          -1.0713602890797091
+        ],
+        "semanas": 5100,
+        "estaciones": 125
+      },
+      "H61_2": {
+        "a": "M_estrella",
+        "b": "IDW",
+        "mae_sem_pct_a": 8.355276844176888,
+        "mae_sem_pct_b": 8.570956770284756,
+        "mae_sem_mm_a": 2.405797111046789,
+        "mae_sem_mm_b": 2.467899439050764,
+        "et0_semanal_media_mm": 28.79374502980689,
+        "delta_pts": -0.21567992610786715,
+        "ic95_pts": [
+          -0.8028325782364545,
+          0.4185156483788728
+        ],
+        "ic90_pts": [
+          -0.7133025519423455,
+          0.2972683448399617
+        ],
+        "semanas": 5100,
+        "estaciones": 125
+      },
+      "H61_3": {
+        "a": "media_estrella",
+        "b": "media_06",
+        "mae_sem_pct_a": 8.0162739586556,
+        "mae_sem_pct_b": 8.600796823285899,
+        "mae_sem_mm_a": 2.3081854845461005,
+        "mae_sem_mm_b": 2.4764915078286727,
+        "et0_semanal_media_mm": 28.79374502980689,
+        "delta_pts": -0.5845228646302999,
+        "ic95_pts": [
+          -1.0785693443089173,
+          -0.12055311414253411
+        ],
+        "ic90_pts": [
+          -1.0051458230159072,
+          -0.19132854622739
+        ],
+        "semanas": 5100,
+        "estaciones": 125
+      }
+    },
+    "peor_que_OM_crudo": {
+      "M_estrella": {
+        "peor_que_OM_crudo_semanal": 26,
+        "de": 126
+      },
+      "B6_SIN_ALT_2017": {
+        "peor_que_OM_crudo_semanal": 26,
+        "de": 126
+      },
+      "B0_S0_LIMPIO": {
+        "peor_que_OM_crudo_semanal": 33,
+        "de": 126
+      },
+      "B1_SIN_ALT": {
+        "peor_que_OM_crudo_semanal": 21,
+        "de": 126
+      },
+      "B2_TERRENO_REL": {
+        "peor_que_OM_crudo_semanal": 32,
+        "de": 126
+      },
+      "media_estrella": {
+        "peor_que_OM_crudo_semanal": 26,
+        "de": 126
+      },
+      "OM_AHC": {
+        "peor_que_OM_crudo_semanal": 25,
+        "de": 126
+      },
+      "IDW": {
+        "peor_que_OM_crudo_semanal": 30,
+        "de": 126
+      },
+      "media_06": {
+        "peor_que_OM_crudo_semanal": 29,
+        "de": 126
+      },
+      "HGB_S0_06": {
+        "peor_que_OM_crudo_semanal": 32,
+        "de": 126
+      },
+      "PM_VIENTO": {
+        "peor_que_OM_crudo_semanal": 20,
+        "de": 126
+      },
+      "PM_vecina": {
+        "peor_que_OM_crudo_semanal": 50,
+        "de": 126
+      }
+    },
+    "sesgo": {
+      "M_estrella": {
+        "sesgo_global": 0.023009362636213226,
+        "mediana_estaciones": 0.024259380594468354,
+        "p10": -0.37776814474641685,
+        "p90": 0.38807057035614134,
+        "n_mas_0_2": 66
+      },
+      "B6_SIN_ALT_2017": {
+        "sesgo_global": 0.023009362636213226,
+        "mediana_estaciones": 0.024259380594468354,
+        "p10": -0.37776814474641685,
+        "p90": 0.38807057035614134,
+        "n_mas_0_2": 66
+      },
+      "B0_S0_LIMPIO": {
+        "sesgo_global": 0.11672550581996016,
+        "mediana_estaciones": 0.11596334915693049,
+        "p10": -0.32840544042727005,
+        "p90": 0.5637477222551173,
+        "n_mas_0_2": 70
+      },
+      "B1_SIN_ALT": {
+        "sesgo_global": 0.10432344703279522,
+        "mediana_estaciones": 0.09890207832747669,
+        "p10": -0.30041907612894597,
+        "p90": 0.47111167072092663,
+        "n_mas_0_2": 70
+      },
+      "B2_TERRENO_REL": {
+        "sesgo_global": 0.10475205907262317,
+        "mediana_estaciones": 0.13195041224888338,
+        "p10": -0.3284940674578073,
+        "p90": 0.5448427189989893,
+        "n_mas_0_2": 79
+      },
+      "media_estrella": {
+        "sesgo_global": 0.006743866044709895,
+        "mediana_estaciones": 0.011689793172304426,
+        "p10": -0.3747852412200363,
+        "p90": 0.3893827793634055,
+        "n_mas_0_2": 62
+      },
+      "OM_AHC": {
+        "sesgo_global": 0.10218718923691436,
+        "mediana_estaciones": 0.09122635404243018,
+        "p10": -0.3038163576955299,
+        "p90": 0.4931788246611639,
+        "n_mas_0_2": 69
+      },
+      "IDW": {
+        "sesgo_global": -0.009521630546793424,
+        "mediana_estaciones": -0.007095779316447702,
+        "p10": -0.4152492499162697,
+        "p90": 0.38641809532064053,
+        "n_mas_0_2": 65
+      },
+      "media_06": {
+        "sesgo_global": 0.06936979000364854,
+        "mediana_estaciones": 0.05948948780360587,
+        "p10": -0.33421900347132594,
+        "p90": 0.41453047363664997,
+        "n_mas_0_2": 65
+      },
+      "HGB_S0_06": {
+        "sesgo_global": 0.13616648942130044,
+        "mediana_estaciones": 0.12222479433926393,
+        "p10": -0.31461983243762925,
+        "p90": 0.5818200158408018,
+        "n_mas_0_2": 70
+      },
+      "PM_VIENTO": {
+        "sesgo_global": 0.16325996777062074,
+        "mediana_estaciones": 0.18193684322957884,
+        "p10": -0.20571116703079512,
+        "p90": 0.5435463141915413,
+        "n_mas_0_2": 75
+      },
+      "PM_vecina": {
+        "sesgo_global": -0.038735963292071844,
+        "mediana_estaciones": -0.043729113971315514,
+        "p10": -0.4971957938417235,
+        "p90": 0.4384808063827411,
+        "n_mas_0_2": 79
+      },
+      "OM_crudo": {
+        "sesgo_global": 0.4116350606199426,
+        "mediana_estaciones": 0.40665992382500105,
+        "p10": 0.013978863818127844,
+        "p90": 0.8061782724648616,
+        "n_mas_0_2": 100
+      }
+    },
+    "radio": {
+      "r0": {
+        "M_estrella_vs_IDW": {
+          "a": "M_estrella",
+          "b": "IDW",
+          "mae_sem_pct_a": 8.816572374985066,
+          "mae_sem_pct_b": 8.976123024940291,
+          "mae_sem_mm_a": 2.156350293697689,
+          "mae_sem_mm_b": 2.195373065389187,
+          "et0_semanal_media_mm": 24.45792085613477,
+          "delta_pts": -0.1595506499552266,
+          "ic95_pts": [
+            -0.5190136503240467,
+            0.1984988205265683
+          ],
+          "ic90_pts": [
+            -0.45850044940421114,
+            0.13466721376760823
+          ],
+          "semanas": 12130,
+          "estaciones": 40
+        },
+        "M_estrella_vs_OM_AHC": {
+          "a": "M_estrella",
+          "b": "OM_AHC",
+          "mae_sem_pct_a": 8.816572374985066,
+          "mae_sem_pct_b": 9.901658834493764,
+          "mae_sem_mm_a": 2.156350293697689,
+          "mae_sem_mm_b": 2.4217398811849615,
+          "et0_semanal_media_mm": 24.45792085613477,
+          "delta_pts": -1.0850864595086995,
+          "ic95_pts": [
+            -1.3582238863867055,
+            -0.7947086043928597
+          ],
+          "ic90_pts": [
+            -1.3199586360432394,
+            -0.8376439403890347
+          ],
+          "semanas": 12130,
+          "estaciones": 40
+        }
+      },
+      "r50": {
+        "M_estrella_vs_IDW": {
+          "a": "M_estrella",
+          "b": "IDW",
+          "mae_sem_pct_a": 8.799555006322949,
+          "mae_sem_pct_b": 9.933314842799112,
+          "mae_sem_mm_a": 2.152188199138512,
+          "mae_sem_mm_b": 2.429482282642495,
+          "et0_semanal_media_mm": 24.45792085613477,
+          "delta_pts": -1.133759836476163,
+          "ic95_pts": [
+            -1.5093927160743081,
+            -0.7730878500771394
+          ],
+          "ic90_pts": [
+            -1.4443518149607226,
+            -0.8347760032193453
+          ],
+          "semanas": 12130,
+          "estaciones": 40
+        },
+        "M_estrella_vs_OM_AHC": {
+          "a": "M_estrella",
+          "b": "OM_AHC",
+          "mae_sem_pct_a": 8.799555006322949,
+          "mae_sem_pct_b": 9.904611919670677,
+          "mae_sem_mm_a": 2.152188199138512,
+          "mae_sem_mm_b": 2.4224621444203445,
+          "et0_semanal_media_mm": 24.45792085613477,
+          "delta_pts": -1.1050569133477262,
+          "ic95_pts": [
+            -1.3785587981512504,
+            -0.8119084779190652
+          ],
+          "ic90_pts": [
+            -1.335741417216854,
+            -0.8524616482139826
+          ],
+          "semanas": 12130,
+          "estaciones": 40
+        }
+      },
+      "r100": {
+        "M_estrella_vs_IDW": {
+          "a": "M_estrella",
+          "b": "IDW",
+          "mae_sem_pct_a": 8.7968910345601,
+          "mae_sem_pct_b": 10.821393016904993,
+          "mae_sem_mm_a": 2.1515366470331245,
+          "mae_sem_mm_b": 2.6466877396059183,
+          "et0_semanal_media_mm": 24.45792085613477,
+          "delta_pts": -2.024501982344894,
+          "ic95_pts": [
+            -2.4497854920204682,
+            -1.621861000488887
+          ],
+          "ic90_pts": [
+            -2.3775538372599065,
+            -1.6724067701944378
+          ],
+          "semanas": 12130,
+          "estaciones": 40
+        },
+        "M_estrella_vs_OM_AHC": {
+          "a": "M_estrella",
+          "b": "OM_AHC",
+          "mae_sem_pct_a": 8.7968910345601,
+          "mae_sem_pct_b": 9.874221472491044,
+          "mae_sem_mm_a": 2.1515366470331245,
+          "mae_sem_mm_b": 2.4150292729013247,
+          "et0_semanal_media_mm": 24.45792085613477,
+          "delta_pts": -1.0773304379309434,
+          "ic95_pts": [
+            -1.358282415747959,
+            -0.7790304376960023
+          ],
+          "ic90_pts": [
+            -1.3128862124014193,
+            -0.8223582790422274
+          ],
+          "semanas": 12130,
+          "estaciones": 40
+        }
+      }
+    },
+    "no_hechos": {
+      "B3_B4_B5_LOSO": "opcionales; no ajustados en el LOSO",
+      "B7_MULTIFUENTE": "opcional; no ajustado (AgERA5 con ~8 dias de retraso, no es candidato)"
+    }
+  },
+  "modelo": {
+    "modelo": "B6_SIN_ALT_2017",
+    "estudio": "06.1",
+    "entradas": [
+      "et0_om_mm",
+      "tmax_c",
+      "tmin_c",
+      "shortwave_sum_mj_m2",
+      "wind10_mean_ms",
+      "wind10_max_ms",
+      "rh_mean_pct",
+      "rh_max_pct",
+      "rh_min_pct",
+      "doy_sin",
+      "doy_cos",
+      "Ra"
+    ],
+    "entradas_calculo": "doy_sin, doy_cos = sin/cos(2 pi doy / 365,25); Ra FAO-56 (loso_common.ra_fao56) con la latitud de la estacion; el resto, columnas diarias de Open-Meteo (archive) como en el 03.2",
+    "hiperparametros": {
+      "max_iter": 500,
+      "early_stopping": false,
+      "random_state": 0,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15
+    },
+    "entrenamiento": {
+      "periodo": [
+        "2017-01-01",
+        "2019-12-31"
+      ],
+      "filas": 136933,
+      "estaciones": [
+        "AL01",
+        "AL02",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL10",
+        "AL11",
+        "AL12",
+        "BA01",
+        "BA02",
+        "BA04",
+        "BA05",
+        "BA06",
+        "BA08",
+        "BA09",
+        "BA101",
+        "BA102",
+        "BA103",
+        "BA104",
+        "BA105",
+        "BA106",
+        "BA203",
+        "BA204",
+        "BA205",
+        "BA206",
+        "BA210",
+        "CA01",
+        "CA02",
+        "CA04",
+        "CA05",
+        "CA06",
+        "CA07",
+        "CA101",
+        "CC01",
+        "CC04",
+        "CC07",
+        "CC09",
+        "CC10",
+        "CC101",
+        "CC103",
+        "CC104",
+        "CC105",
+        "CC106",
+        "CC11",
+        "CC12",
+        "CC13",
+        "CC14",
+        "CC16",
+        "CC17",
+        "CC18",
+        "CC19",
+        "CO01",
+        "CO02",
+        "CO04",
+        "CO05",
+        "CO06",
+        "CO07",
+        "CO08",
+        "CO09",
+        "CO101",
+        "CO102",
+        "GR01",
+        "GR02",
+        "GR03",
+        "GR05",
+        "GR06",
+        "GR07",
+        "GR08",
+        "GR10",
+        "GR101",
+        "GR11",
+        "H02",
+        "H03",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H101",
+        "J02",
+        "J03",
+        "J04",
+        "J05",
+        "J06",
+        "J07",
+        "J08",
+        "J101",
+        "J102",
+        "J103",
+        "J104",
+        "J11",
+        "J12",
+        "J14",
+        "J15",
+        "J16",
+        "MA01",
+        "MA02",
+        "MA04",
+        "MA06",
+        "MA07",
+        "MA08",
+        "MA09",
+        "MA10",
+        "MA101",
+        "SE02",
+        "SE03",
+        "SE05",
+        "SE07",
+        "SE08",
+        "SE09",
+        "SE10",
+        "SE101",
+        "SE11",
+        "SE12",
+        "SE13",
+        "SE15",
+        "SE16",
+        "SE17",
+        "SE18",
+        "SE19",
+        "SE20",
+        "SE21",
+        "SE22"
+      ],
+      "excluidas": [
+        "J01"
+      ],
+      "pm": "PM_FAO56_V1 del 06 (release datos-06; SHA256 en lista.manifest.json)"
+    },
+    "salida": "ET0 mm/dia; recortar a >= 0",
+    "sha256": "16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154",
+    "entorno": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5"
+    },
+    "uso": "07 (adenda 7.3, brazo informativo) y Baleares (sin reentrenar, informativo)",
+    "fuentes": "SiAR (MAPA) para la PM de referencia; Open-Meteo para las entradas"
+  }
+}
