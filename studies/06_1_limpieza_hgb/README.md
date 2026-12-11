@@ -184,6 +184,18 @@ Con las 127 (J01 incluida) los tres veredictos no cambian (−0,93, −0,34 y �
 
 Petición de Josep tras el cierre, **antes de ver ningún resultado de estos brazos en 2020–2025**; informativo, **no cambia M\* ni la regla**. LOSO r = 0 (127 estaciones, pool limpio) de los opcionales del plan **B3** (B1 + ventana), **B4** (B1 + terreno + ventana) y **B5** (B4 con 2017–2019), y de un brazo nuevo, **B8_VENTANA_2017** (B1 + ventana con 2017–2019: la combinación que faltaba entre B3 y M\*; en la selección no participa). Se comparan con M\* y con el HGB-S0 del 06 con el mismo IC semanal. Sesión de Kaggle desde Actions (`estudio061-kaggle`, `kaggle_session.sh`); celdas en `results/celdas_061_opc.zip`.
 
+Resultado (Kaggle, 4 h; 508 ajustes; misma cohorte de 273.376 días; MAE semanal y Δ frente a M\* con IC95 de bloques):
+
+| Brazo | MAE semanal | Δ frente a M\* | Δ en 2026 | RMSE | Sesgo |
+|---|---|---|---|---|---|
+| M\* (B1 con 2017–2019) | 8,8 % | — | — | 0,538 | +0,02 |
+| **B8** = M\* + ventana | 8,8 % | +0,03 [+0,01; +0,06] | +0,02 [−0,04; +0,08] | 0,540 | +0,02 |
+| B3 = B1 + ventana (2004–2019) | 9,2 % | +0,35 [+0,23; +0,46] | +0,50 | 0,543 | +0,10 |
+| B5 = B4 con 2017–2019 | 9,6 % | +0,74 [+0,53; +0,96] | +0,77 | 0,564 | +0,02 |
+| B4 = B1 + terreno + ventana | 10,2 % | +1,37 [+1,13; +1,62] | +1,55 | 0,581 | +0,11 |
+
+Lectura: **la ventana de 3 y 7 días no aporta nada** (B8 empata con M\* con 12 columnas más, y B3 queda igual que B1); **el terreno empeora también con ventana**. Solo en J04 ayudan el terreno o la ventana (B4 9,1 %, B5 10,2 %, B3 13,9 % frente a 16,2 % de M\*), y en GR10 B5 (11,1 % frente a 13,2 %). M\* se queda como está. Celdas: `results/celdas_061_opc.zip` (SHA256 `0aa8cd3a…8cd86`).
+
 ### M\* guardado para el 07 y Baleares
 
 [`modelo/m_estrella.joblib`](modelo/m_estrella.joblib), con su ficha [`modelo/ficha.json`](modelo/ficha.json): HGB (`max_iter` 500, sin parada temprana, `random_state` 0, `learning_rate` 0,03, `max_leaf_nodes` 15) entrenado con las 126 estaciones del pool limpio en 2017–2019 (136.933 días). Entradas, en este orden: `et0_om_mm, tmax_c, tmin_c, shortwave_sum_mj_m2, wind10_mean_ms, wind10_max_ms, rh_mean_pct, rh_max_pct, rh_min_pct, doy_sin, doy_cos, Ra` (Open-Meteo `archive` diario; día del año con periodo 365,25; Ra FAO-56 con la latitud). Salida recortada a ≥ 0. **SHA256 `16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154`**; scikit-learn 1.9.1. Se aplica sin reentrenar; la media\* usa la IDW de la red de cada región.
