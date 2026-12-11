@@ -1,0 +1,47 @@
+{
+  "estudio": "06.2, parte 1 (seleccion del mapa, solo DESARROLLO)",
+  "periodo": [
+    "2017-01-01",
+    "2019-12-31"
+  ],
+  "periodo_datos": [
+    "2004-01-01",
+    "2019-12-31"
+  ],
+  "filas": 136933,
+  "estaciones": 126,
+  "puntuacion_mae_semanal_pct": {
+    "K1_IDW": 9.824585236157745,
+    "K2_KRIGING": 9.471664144289326,
+    "K3_REGRESION_KRIGING": 9.317379534659079,
+    "K4_MSTAR_RESIDUO": 8.695814609450055,
+    "M_estrella_oog": 8.690182867800205,
+    "OM_crudo": 13.88534340338749
+  },
+  "rmse_diario": {
+    "K1_IDW": 0.5755860133359036,
+    "K2_KRIGING": 0.5590654383760176,
+    "K3_REGRESION_KRIGING": 0.5500600719034674,
+    "K4_MSTAR_RESIDUO": 0.5202612997967055,
+    "M": 0.519901862861492,
+    "OM_crudo": 0.7091265601706155
+  },
+  "K_estrella": "K4_MSTAR_RESIDUO",
+  "regla": "menor media por estacion del MAE semanal en %; a menos de 0,2 puntos gana el mas sencillo (K1 < K2 < K3 < K4)",
+  "modelo_M": {
+    "sha256": "16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154",
+    "ficha": "16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154",
+    "sklearn": "1.9.1",
+    "coincide": true,
+    "columnas_iguales": true
+  },
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "cpus": 2
+  }
+}

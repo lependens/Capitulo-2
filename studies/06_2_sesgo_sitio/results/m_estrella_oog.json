@@ -1,0 +1,44 @@
+{
+  "filas": 136933,
+  "estaciones": 126,
+  "ajustes": [
+    {
+      "grupo": 0,
+      "n_train": 103271,
+      "n_eval": 33662,
+      "negativas": 0,
+      "segundos": 2.5
+    },
+    {
+      "grupo": 1,
+      "n_train": 104515,
+      "n_eval": 32418,
+      "negativas": 0,
+      "segundos": 2.5
+    },
+    {
+      "grupo": 2,
+      "n_train": 121624,
+      "n_eval": 15309,
+      "negativas": 0,
+      "segundos": 2.7
+    },
+    {
+      "grupo": 3,
+      "n_train": 107640,
+      "n_eval": 29293,
+      "negativas": 0,
+      "segundos": 3.0
+    },
+    {
+      "grupo": 4,
+      "n_train": 110682,
+      "n_eval": 26251,
+      "negativas": 0,
+      "segundos": 3.0
+    }
+  ],
+  "mae_semanal_pct_media_estaciones": 8.69018289723206,
+  "seleccion_061": 8.69018289723206,
+  "reproduce": true
+}
