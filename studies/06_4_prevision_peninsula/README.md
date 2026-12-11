@@ -1,0 +1,55 @@
+# Estudio 06.4: previsión de la ET0 de la semana que viene (Andalucía y Extremadura)
+
+Estado: **PLAN**. Criterios en [`config/thresholds_estudio_06_4.json`](../../config/thresholds_estudio_06_4.json), congelados al fusionar el PR que los crea (2026-12-11). Prompt en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+
+## Por qué
+
+Para decidir el riego hay que saber la ET0 de **la semana que viene**. En Baleares, el 04 (fase A, exploratoria) dio un error semanal del 8,1 % con un HGB por horizonte y del 8,6 % con Open-Meteo × AHC, frente al 12,5 % de la climatología y el 17,7 % de la persistencia. En la península no hay nada validado: la web la mostrará como «experimental, sin error conocido» hasta que este estudio lo mida.
+
+## Diseño en pocas palabras
+
+- **126 estaciones** de la lista limpia del 06.1.
+- **Previsiones tal como se emitieron:** *previous runs* de Open-Meteo, disponibles desde 2024, la misma fuente que el 04.
+- **Entrenamiento** con fechas hasta 2024; **test** de enero de 2025 a octubre de 2026.
+- **Estaciones no vistas:** 10 grupos de estaciones; cada una se evalúa con modelos entrenados sin su grupo. Es la misma partición que el marcador de la web.
+- Aquí no hay fase exploratoria: los métodos ya se conocen por Baleares y se fijan antes.
+
+## Métodos
+
+| | Método | En sencillo |
+|---|---|---|
+| CLIMA | climatología de la estación | «lo normal para estas fechas» |
+| PERS | persistencia | «como la semana pasada» |
+| RAW | Open-Meteo tal cual | la previsión cruda |
+| **RAW_AHC** | Open-Meteo × coeficiente mensual | la corrección sencilla |
+| **HGB_PL** | un HGB por horizonte, sin altitud | el modelo |
+| M\*_PREV | M\* del 06.1 sobre la previsión | comparador |
+
+**Métrica:** error de la suma de la semana D+1..D+7, en %, como el 04.
+
+## Hipótesis y regla
+
+| | Pregunta | Se cumple si |
+|---|---|---|
+| H64.1 | ¿El modelo gana a la climatología? | HGB_PL mejor que CLIMA |
+| H64.2 | ¿La corrección sencilla gana a la climatología? | RAW_AHC mejor que CLIMA |
+| H64.3 | ¿Valen lo mismo? | equivalentes (margen del 5 %) |
+
+1. Si alguno gana a la climatología **con solidez**, la web quita el «sin error conocido» y da su error medido.
+2. Si son equivalentes, se sirve el más sencillo (RAW_AHC).
+3. Si ninguno gana con solidez, la previsión sigue «experimental» y la web enseña la climatología como referencia.
+4. El veredicto operativo lo da la **fase B**: captura propia desde ya y veredicto el 2027-11-30, como en Baleares.
+
+## Fase B: empezar a capturar ya
+
+Las previsiones que no se guardan el día que salen ya no se pueden recuperar. Por eso, desde ya:
+- Captura de **ECMWF** abierto en las 126 estaciones: no gasta cupo de Open-Meteo.
+- Captura de **Open-Meteo** cuando acabe la descarga del 07, o desde el registro de la web si ya cubre esos puntos.
+
+## Cupo de Open-Meteo (orden)
+
+1. Descarga del 07 (en marcha, ~1 día).
+2. *Previous runs* de este estudio: unas 60.000 llamadas ponderadas (~14 veces lo del 04), repartidas en varios días para dejar sitio a la web.
+3. Web de la península, al día.
+
+El chat propone el reparto antes de lanzar.
