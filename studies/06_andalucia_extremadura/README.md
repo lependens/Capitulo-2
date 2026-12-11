@@ -209,7 +209,17 @@ En AL12, GR10 y J04 el error es una sobreestimación estable, todos los años y 
 - PM de la referencia frente a `EtPMon` de SIAR: 8.214 días, sesgo +0,025, RMSE 0,08, correlación 0,9997. Días con ET0 > 12: 63 en la PM y 64 en `EtPMon`, todos de mayo a agosto, repartidos en 19 años (2004–2026, sin un tramo concentrado).
 - **Viento:** J01 mide 3,9 m/s de media frente a 1,45 m/s de J02 (Pozo Alcón, 881 m), la vecina más cercana (14 km), **todos los años de 2004 a 2026** (3,6–4,3 frente a 1,3–1,6). Su PM media es 4,89 mm/día frente a 3,45 de J02.
 - Días con ET0 > 12 frente a la climatología del mismo mes en J01: viento +2,6 m/s (6,3 frente a 3,8), humedad media −11 puntos, humedad máxima −19, temperatura máxima +3,1 °C; radiación igual. Frente a J02 el mismo día: viento +3,9 m/s, humedad media −5, temperaturas +1,4 a +2,4 °C. La PM de J01 esos días es 12,5 de mediana frente a 8,1 de J02.
-**2. HGB-S0 sin J01 en el entrenamiento:** sesión de Kaggle `sinj01` en marcha; se añade aquí al terminar.
+**2. HGB-S0 sin J01 en el entrenamiento** (LOSO r = 0, mismos hiperparámetros; Kaggle `sinj01`, 127 celdas, `celdas_06_sinj01.zip`; Δ = sin J01 − HGB-S0 con IC95 de bloques):
+
+| Ámbito | RMSE HGB-S0 (sesgo) | RMSE sin J01 (sesgo) | Δ [IC95] |
+|---|---|---|---|
+| Conjunto (127) | 0,627 (+0,12) | 0,602 (+0,11) | −0,025 [−0,042; −0,010] |
+| Más de 400 m (40) | 0,758 (+0,18) | 0,689 (+0,12) | −0,069 [−0,114; −0,029] |
+| AL12 | 2,043 (+1,67) | 0,998 (+0,72) | −1,044 [−1,072; −1,012] |
+| GR10 | 1,143 (+0,86) | 1,140 (+0,84) | −0,003 [−0,007; +0,003] |
+| J04 | 1,224 (+0,81) | 0,940 (−0,50) | −0,284 [−0,556; −0,037] |
+
+**Lectura:** la hipótesis del director se cumple **en parte**. Quitar J01 del entrenamiento reduce a la mitad el error de AL12 y da la vuelta al sesgo de J04: en las dos, buena parte del fallo era J01. Pero AL12 sigue en 1,0 (sin la variable altitud queda en 0,59), y **GR10 no cambia**: su fallo no viene de J01. Quitar la altitud (−0,058 en el conjunto) ayuda más que quitar J01 (−0,025). En J01 las predicciones son idénticas, como debe ser: su propio pliegue ya la dejaba fuera del entrenamiento.
 
 - **Lectura:** J01 es un emplazamiento con mucho más viento que su entorno, de forma constante en 23 años, no un sensor que falla en un tramo. La PM sigue a sus entradas. Si ese viento es representativo del sitio o un efecto de la exposición del sensor no se puede saber con estos datos; para el entrenamiento, J01 enseña a HGB-S0 una ET0 muy alta a ~780 m.
 
