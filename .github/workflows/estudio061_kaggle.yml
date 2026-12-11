@@ -1,0 +1,97 @@
+name: estudio061-kaggle
+
+# Estudio 06.1: lanza en Kaggle (cuenta de Josep; token en el secreto KAGGLE_API_TOKEN) el LOSO r = 0 de los candidatos
+# opcionales B3, B4, B5 y del post hoc B8 (studies/06_1_limpieza_hgb/kaggle_session.sh), espera a que termine y deja
+# celdas_061_opc.zip como artefacto del workflow (no toca ninguna release).
+#   completa  -> lanza y espera;  descargar -> solo recoge la salida del ultimo kernel
+# Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio061-kaggle -F 'client_payload[modo]=completa'
+
+on:
+  repository_dispatch:
+    types: [estudio061-kaggle]
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: completa | descargar
+        default: completa
+
+permissions:
+  contents: read
+
+concurrency:
+  group: estudio061-kaggle
+  cancel-in-progress: false
+
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      MODO: ${{ github.event.client_payload.modo || github.event.inputs.modo || 'completa' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cliente de Kaggle
+        run: |
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "Falta el secreto KAGGLE_API_TOKEN"; exit 1; }
+          pip install --quiet --upgrade kaggle six
+          kaggle --version
+          U=$(python - <<'PY'
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          api = KaggleApi(); api.authenticate()
+          u = ""
+          for k in ("get_config_value",):
+              try:
+                  u = api.get_config_value("username") or ""
+              except Exception:
+                  pass
+          if not u:
+              try:
+                  ks = api.kernels_list(mine=True, page_size=5)
+                  u = str(getattr(ks[0], "ref", "")).split("/")[0] if ks else ""
+              except Exception as e:
+                  print("kernels_list:", e, file=__import__("sys").stderr)
+          print(u)
+          PY
+          )
+          [ -n "$U" ] || { echo "No se pudo saber el usuario de Kaggle"; exit 1; }
+          echo "usuario de Kaggle: $U"
+          echo "SLUG=$U/capitulo2-estudio061-opcionales" >> "$GITHUB_ENV"
+          kaggle kernels status "$U/capitulo2-estudio061-opcionales" || true
+      - name: Crear y lanzar el kernel
+        if: env.MODO != 'descargar'
+        run: |
+          mkdir -p _k
+          sed -e "s/__SHA__/$GITHUB_SHA/" tools/kaggle/runner_061.py > _k/runner.py
+          cat > _k/kernel-metadata.json <<JSON
+          {"id": "$SLUG", "title": "capitulo2-estudio061-opcionales", "code_file": "runner.py",
+           "language": "python", "kernel_type": "script", "is_private": true,
+           "enable_gpu": false, "enable_tpu": false, "enable_internet": true,
+           "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+          JSON
+          kaggle kernels push -p _k
+      - name: Esperar a que termine
+        if: env.MODO != 'descargar'
+        run: |
+          for i in $(seq 1 320); do  # hasta ~5,3 h
+            S=$(kaggle kernels status "$SLUG" 2>&1 || true); echo "$(date -u +%H:%M) $S"
+            case "$S" in *COMPLETE*|*complete*) exit 0;; *ERROR*|*error*|*CANCEL*) exit 1;; esac
+            sleep 60
+          done
+          echo "sigue corriendo: relanzar con modo=descargar"; exit 1
+      - name: Descargar salida
+        if: always()
+        run: |
+          mkdir -p _out && kaggle kernels output "$SLUG" -p _out || true
+          ls -la _out
+          for l in _out/*.log; do [ -f "$l" ] && tail -c 3000 "$l"; done || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: celdas_061_opc
+          path: _out/celdas_061_opc.zip
+          if-no-files-found: warn
+          retention-days: 30
