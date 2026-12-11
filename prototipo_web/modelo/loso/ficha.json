@@ -1,0 +1,63 @@
+{
+ "que": "HGB-S0 de servicio sin la propia estacion (uno por estacion), solo para el marcador",
+ "creado_utc": "2026-12-11T20:48:32Z",
+ "como": "igual que prototipo_web/modelo/entrenar.py, quitando las filas de la estacion",
+ "hiperparametros": {
+  "learning_rate": 0.1,
+  "max_leaf_nodes": 31,
+  "max_iter": 500,
+  "early_stopping": false,
+  "random_state": 0
+ },
+ "entorno": {
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3"
+ },
+ "modelos": {
+  "IB01": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB01.joblib",
+   "sha256": "95172555dffcb577a9cae5d9902a1a30355b77ab4cd310340da0b34c614b8cc3",
+   "filas": 60017
+  },
+  "IB02": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB02.joblib",
+   "sha256": "e3db6f59e78e253e750604a1c03b1965d4b40e252a0e5f03443fb33e80f18356",
+   "filas": 60025
+  },
+  "IB03": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB03.joblib",
+   "sha256": "43414eca41ee0ba90d04787628d0c87326b5bb5208e7cb5a5b8162aee8d42e97",
+   "filas": 59851
+  },
+  "IB04": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB04.joblib",
+   "sha256": "f9e77a0dadf197dea79a575054010e268c8952250af15841a947875fecc4b945",
+   "filas": 60010
+  },
+  "IB05": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB05.joblib",
+   "sha256": "e949eae069e2c6b64bf83aa7c7f39110e6be20f8200f697a4c2f8e98339b727e",
+   "filas": 59891
+  },
+  "IB06": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB06.joblib",
+   "sha256": "e2468e8a0a9b45ba8401163ea520877b7f7c18f363f38e7377b2018b4eb073bc",
+   "filas": 59861
+  },
+  "IB08": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB08.joblib",
+   "sha256": "a019bc6cafbc5ce1b74019a559561274ab3b931973e43ddd7c6315db15ec4114",
+   "filas": 60666
+  },
+  "IB10": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB10.joblib",
+   "sha256": "4222bda107ebe33442a8b2a30b35c25f1542dc3f860a1d5f0c828d6c66339338",
+   "filas": 60743
+  },
+  "IB11": {
+   "fichero": "prototipo_web/modelo/loso/sin_IB11.joblib",
+   "sha256": "9dc830185eb08d8f4301afd179fe25a8ca7975bb6912c418ba43dc3b7984ef1a",
+   "filas": 60704
+  }
+ }
+}

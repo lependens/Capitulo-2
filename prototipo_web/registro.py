@@ -77,12 +77,12 @@ def valor(entrada: dict, punto: str, dia: date, campo_est="e", campo_prev="p"):
     return v, (tipo if v is not None else None)
 
 
-def ensamblar(entrada: dict, punto: str, semana: date):
+def ensamblar(entrada: dict, punto: str, semana: date, campo_est: str = "e"):
     """Semana lunes-domingo vista desde una emision: los dias ya pasados con la ET0 estimada y los que faltan con la
     prevista x AHC. Devuelve (valores[7], tipos[7])."""
     vals, tipos = [], []
     for d in dias(semana):
-        v, t = valor(entrada, punto, d)
+        v, t = valor(entrada, punto, d, campo_est)
         vals.append(v)
         tipos.append(t)
     return vals, tipos

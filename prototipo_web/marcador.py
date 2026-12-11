@@ -32,17 +32,27 @@ METODOS = ["a_lunes", "b_miercoles", "c_viernes", "d_clima", "e_pasada", "f_esti
 OUT = HERE / "site" / "data" / "marcador.json"
 
 
+def campo_est(entrada, est):
+    """La estimacion sin la propia estacion (eL) si la emision la tiene; si no (antes del 2026-12-12), la servida."""
+    return "eL" if entrada and est in entrada["puntos"] and "eL" in entrada["puntos"][est] else "e"
+
+
+def sin_propia_desde(reg: dict):
+    fechas = [k for k, v in reg.items() if any("eL" in p for p in v["puntos"].values())]
+    return min(fechas).isoformat() if fechas else None
+
+
 def predicciones(reg: dict, clim: dict, est: str, M: date):
     """{metodo: valores[7] o None} para la semana que empieza en M."""
     out = {}
     for m, off in (("a_lunes", 0), ("b_miercoles", 2), ("c_viernes", 4)):
         e = reg.get(M + timedelta(days=off))
-        out[m] = R.ensamblar(e, est, M)[0] if e else None
+        out[m] = R.ensamblar(e, est, M, campo_est(e, est))[0] if e else None
     out["d_clima"] = [clim[est][d.isocalendar()[1]] for d in R.dias(M)] if est in clim else None
     e = reg.get(M)
-    out["e_pasada"] = list(e["puntos"][est]["e"]) if e and est in e["puntos"] else None
+    out["e_pasada"] = list(e["puntos"][est][campo_est(e, est)]) if e and est in e["puntos"] else None
     e = reg.get(M + timedelta(days=7))
-    out["f_estimada"] = list(e["puntos"][est]["e"]) if e and est in e["puntos"] else None
+    out["f_estimada"] = list(e["puntos"][est][campo_est(e, est)]) if e and est in e["puntos"] else None
     return out
 
 
@@ -108,7 +118,9 @@ def main(hoy: date, reg_dir=R.REG_DIR, out=OUT, clim=None, capturas=V.CAPTURAS):
            "aviso": "Descriptivo, pocas semanas; la evaluacion formal es el estudio 04 (fase B, config/thresholds_v4.json).",
            "verdad": {"que": "ET0 que publica SIAR (EtPMon) en las 9 estaciones", "fuentes_usadas": fuentes,
                       "regla": "ultima captura de cada estacion y fecha civil", "ultimo_dia": max((k[1] for k in ver), default=None)},
-           "metodos": METODOS, "registro_desde": min(reg).isoformat() if reg else None, **res}
+           "metodos": METODOS, "registro_desde": min(reg).isoformat() if reg else None,
+           "sin_propia_estacion_desde": sin_propia_desde(reg),
+           **res}
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps({"semanas": len(res["semanas"]), "acumulado": res["acumulado"],

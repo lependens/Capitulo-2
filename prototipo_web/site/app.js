@@ -44,7 +44,7 @@
       no_disponible: "Todavía no disponible fuera de Baleares.",
       sin_dato: "No hay punto de la rejilla cerca (¿mar?). Pincha sobre tierra.",
       punto: "Punto de la rejilla", altitud: "altitud", est_cercana: "estación SIAR más cercana",
-      fuera_alto: "Sin error conocido: el modelo no se ha probado a esta altitud ({a} m). Ninguna de las estaciones con las que se entrenó está por encima de {max} m.",
+      fuera_alto: "Aquí no tenemos estaciones para comprobarlo. En la península, el modelo sin altitud mantiene un error parecido hasta los ~1.000 m, pero en Baleares no lo hemos verificado ({a} m).",
       fuera_bajo: "Fuera de dominio: la altitud de este punto ({a} m) queda por debajo de la de las estaciones de entrenamiento ({min} m). El resultado es orientativo y su error no se conoce.",
       estacion_aqui: "Estación SIAR {c} ({n}). La semana pasada muestra los datos de la propia estación, no el modelo.",
       atrib_siar: "Datos: SiAR, Ministerio de Agricultura, Pesca y Alimentación (ET0 que publica SIAR, EtPMon), leídos de su API por la sonda del proyecto.",
@@ -76,12 +76,12 @@
                    d_clima: "Climatología", e_pasada: "Como la semana pasada", f_estimada: "Estimación al acabar la semana" },
       m_desc: { a_lunes: "7 días previstos (ET0 prevista × AHC)", b_miercoles: "2 estimados + 5 previstos",
                 c_viernes: "4 estimados + 3 previstos", d_clima: "media 2004–2019 de esa semana",
-                e_pasada: "la estimación de la semana anterior", f_estimada: "HGB-S0 con los 7 días ya pasados" },
+                e_pasada: "la estimación de la semana anterior", f_estimada: "la estimación con los 7 días ya pasados" },
       m_acum: "Acumulado desde el inicio", m_semanas: "Por semanas", m_ajuste: "Cuánto baja el error al ajustar a mitad de semana",
       m_ajuste_det: "Solo las semanas y estaciones con las tres versiones ({n}).", m_metodo: "Método", m_n: "n",
       m_semana: "Semana", m_real: "Real (media)", m_nada: "Todavía no hay ninguna semana cerrada con las tres versiones en las estaciones. El registro diario empezó el {d}; la primera semana completa se puntuará en cuanto SIAR publique su domingo.",
       m_sin: "sin verdad completa: {e}", m_grafico: "Error de la semana (%) por método",
-      m_actualizado: "Calculado el {f}; último día de SIAR leído: {u}."
+      m_actualizado: "Calculado el {f}; último día de SIAR leído: {u}.", m_loso: "Marcador sin la propia estación desde el {d}: en cada estación, la estimación se hace con un modelo entrenado sin ella y con la IDW de las demás (antes de esa fecha, con ella; es optimista).", m_loso_no: "Hasta ahora la estimación de las estaciones incluye la propia estación: el marcador es optimista."
     },
     ca: {
       titulo: "Quant regar aquesta setmana", subtitulo: "Balears · prototip gratuït, sense anuncis, sense galetes i sense dades personals",
@@ -115,7 +115,7 @@
       no_disponible: "Encara no disponible fora de les Balears.",
       sin_dato: "No hi ha cap punt de la graella a prop (mar?). Clica sobre terra.",
       punto: "Punt de la graella", altitud: "altitud", est_cercana: "estació SIAR més propera",
-      fuera_alto: "Sense error conegut: el model no s'ha provat a aquesta altitud ({a} m). Cap de les estacions amb què es va entrenar no és per damunt de {max} m.",
+      fuera_alto: "Aquí no tenim estacions per comprovar-ho. A la península, el model sense altitud manté un error semblant fins als ~1.000 m, però a les Balears no ho hem verificat ({a} m).",
       fuera_bajo: "Fora de domini: l'altitud d'aquest punt ({a} m) queda per davall de la de les estacions d'entrenament ({min} m). El resultat és orientatiu i no se'n coneix l'error.",
       estacion_aqui: "Estació SIAR {c} ({n}). La setmana passada mostra les dades de la mateixa estació, no el model.",
       atrib_siar: "Dades: SiAR, Ministeri d'Agricultura, Pesca i Alimentació (ET0 que publica SIAR, EtPMon), llegides de la seva API per la sonda del projecte.",
@@ -147,12 +147,12 @@
                    d_clima: "Climatologia", e_pasada: "Com la setmana passada", f_estimada: "Estimació en acabar la setmana" },
       m_desc: { a_lunes: "7 dies previstos (ET0 prevista × AHC)", b_miercoles: "2 estimats + 5 previstos",
                 c_viernes: "4 estimats + 3 previstos", d_clima: "mitjana 2004–2019 d'aquesta setmana",
-                e_pasada: "l'estimació de la setmana anterior", f_estimada: "HGB-S0 amb els 7 dies ja passats" },
+                e_pasada: "l'estimació de la setmana anterior", f_estimada: "l'estimació amb els 7 dies ja passats" },
       m_acum: "Acumulat des de l'inici", m_semanas: "Per setmanes", m_ajuste: "Quant baixa l'error en ajustar a mitja setmana",
       m_ajuste_det: "Només les setmanes i estacions amb les tres versions ({n}).", m_metodo: "Mètode", m_n: "n",
       m_semana: "Setmana", m_real: "Real (mitjana)", m_nada: "Encara no hi ha cap setmana tancada amb les tres versions a les estacions. El registre diari va començar el {d}; la primera setmana completa es puntuarà quan SIAR publiqui el seu diumenge.",
       m_sin: "sense veritat completa: {e}", m_grafico: "Error de la setmana (%) per mètode",
-      m_actualizado: "Calculat el {f}; darrer dia de SIAR llegit: {u}."
+      m_actualizado: "Calculat el {f}; darrer dia de SIAR llegit: {u}.", m_loso: "Marcador sense la mateixa estació des del {d}: a cada estació, l'estimació es fa amb un model entrenat sense ella i amb la IDW de les altres (abans d'aquesta data, amb ella; és optimista).", m_loso_no: "Fins ara l'estimació de les estacions inclou la mateixa estació: el marcador és optimista."
     }
   };
 
@@ -372,6 +372,7 @@
     var h = ["<h2>" + t("m_titulo") + "</h2>", "<p class='aviso'>" + t("m_aviso") + "</p>",
              "<p>" + t("m_verdad") + "</p>", "<p class='nota'>" + t("m_error") + "</p>"];
     if (!marc) { el.innerHTML = h.join(""); return; }
+    h.push("<p class='info'>" + (marc.sin_propia_estacion_desde ? t("m_loso", { d: marc.sin_propia_estacion_desde }) : t("m_loso_no")) + "</p>");
     function celda(r) { return r && r.n ? fmt(r.mae_mm, 2) + " mm · " + fmt(r.pct, 1) + " %" : "—"; }
     var hayAlgo = METODOS.some(function (m) { return marc.acumulado[m] && marc.acumulado[m].n; });
     h.push("<h3>" + t("m_acum") + "</h3><table class='res'><thead><tr><th>" + t("m_metodo") + "</th><th></th><th class='num'>" +

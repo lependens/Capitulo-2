@@ -194,3 +194,28 @@ class SemanaEnCursoPagina(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MediaIdwSinPropiaEstacion(unittest.TestCase):
+    def test_idw_a_mano(self):
+        I = _load("prototipo_idw", PW / "idw.py")
+        pos = {"A": (39.0, 2.0), "B": (39.0, 2.2)}
+        # punto equidistante: media simple; en la posicion de A: el valor de A; excluyendo A: el de B
+        lat, lon = 39.0, 2.1
+        self.assertAlmostEqual(I.idw(lat, lon, {"A": 2.0, "B": 4.0}, pos), 3.0, places=6)
+        self.assertEqual(I.idw(39.0, 2.0, {"A": 2.0, "B": 4.0}, pos), 2.0)
+        self.assertEqual(I.idw(39.0, 2.0, {"A": 2.0, "B": 4.0}, pos, excluir="A"), 4.0)
+        self.assertIsNone(I.idw(lat, lon, {"A": None}, pos))
+        self.assertEqual(I.media(2.0, 4.0), 3.0)
+        self.assertEqual(I.media(2.0, None), 2.0)              # sin IDW ese dia, HGB-S0 solo
+        self.assertIsNone(I.media(None, 4.0))
+
+    def test_marcador_usa_la_estimacion_sin_la_estacion(self):
+        reg = {M + timedelta(days=7): entrada(M + timedelta(days=7),
+                                              {"IB04": {"e": [1.0] * 7, "eL": [2.0] * 7, "p": [0] * 7}})}
+        pred = MK.predicciones(reg, {}, "IB04", M)
+        self.assertEqual(pred["f_estimada"], [2.0] * 7)
+        self.assertEqual(MK.sin_propia_desde(reg), (M + timedelta(days=7)).isoformat())
+        reg2 = {M + timedelta(days=7): entrada(M + timedelta(days=7), {"IB04": {"e": [1.0] * 7, "p": [0] * 7}})}
+        self.assertEqual(MK.predicciones(reg2, {}, "IB04", M)["f_estimada"], [1.0] * 7)   # antes: la servida
+        self.assertIsNone(MK.sin_propia_desde(reg2))
