@@ -1,6 +1,8 @@
 # Capitulo-2
 
-> **Web (prototipo):** https://lependens.github.io/Capitulo-2/ · **Estado del proyecto:** [`ESTADO.md`](ESTADO.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024994.svg)](https://doi.org/10.5281/zenodo.25024994)
+
+> **Web (prototipo):** https://lependens.github.io/Capitulo-2/ · **Estado del proyecto:** [`ESTADO.md`](ESTADO.md) · **Cítalo:** Iglesias Franco, J. M. (2026). *Capitulo-2* [software]. Zenodo. https://doi.org/10.5281/zenodo.25024994 (DOI de todas las versiones; ver [`CITATION.cff`](CITATION.cff))
 
 Tras conseguir en Capitulo 1 el estado de ET0 v2, se propone revisar si se han obtenido resultados competitivos tomando como referencia OPEN-METEO, para revisar si se podria establecer un modelo o modelos competitivos para uso agronomico mejor a la competencia o a lo que se ofrece actualmente.
 
