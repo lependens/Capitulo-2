@@ -1,6 +1,6 @@
 # ¿Qué ET0 usar en un punto sin estación? Open-Meteo, la red SiAR y su corrección con aprendizaje automático en Baleares
 
-*Borrador 0.5 (2026-12-08), tras la revisión externa 2: revisor nuevo sobre el 0.3 y segunda ronda del revisor 1 ([`../REVISION_EXTERNA_2.md`](../REVISION_EXTERNA_2.md)). El 0.3 incorporó el estudio 08 (robustez, post hoc) y las decisiones E6 y E7 ([`../DECISIONES_E6_E7.md`](../DECISIONES_E6_E7.md)); el 0.2 respondió a la revisión externa 1 ([`../REVISION_EXTERNA_1.md`](../REVISION_EXTERNA_1.md)). Comunicación al 41 Congreso Nacional de Riegos (AERYD, Pamplona, 23–25 de junio de 2027): resumen hasta el 12 de marzo de 2027, texto completo hasta el 21 de mayo. Extensión y plantilla: pendientes del tercer anuncio. En la versión que se envíe hay que quitar esta nota, los pendientes de autoría, los comentarios `>>` y la tabla final «Origen de cada cifra».*
+*Borrador 0.6 (2026-12-11). Incorpora el estudio 08.1 (robustez 2, post hoc), el 09 (viento SiAR frente a AEMET y entorno regado), las decisiones E8–E20 ([`../DECISIONES_E8_E20.md`](../DECISIONES_E8_E20.md)) y E15 (título y encuadre, aceptado), y la extensión en curso del 06 y el 06.1. Revisiones anteriores: [`../REVISION_EXTERNA_1.md`](../REVISION_EXTERNA_1.md) y [`../REVISION_EXTERNA_2.md`](../REVISION_EXTERNA_2.md). Comunicación al 41 Congreso Nacional de Riegos (AERYD, Pamplona, 23–25 de junio de 2027): resumen hasta el 12 de marzo de 2027, texto completo hasta el 21 de mayo. Extensión y plantilla: pendientes del tercer anuncio. En la versión que se envíe hay que quitar esta nota, los pendientes de autoría, los comentarios `>>` y la tabla final «Origen de cada cifra».*
 
 **Josep Maria Iglesias Franco**¹ (ORCID 0009-0001-9265-7629), **[PENDIENTE: tutor y otros coautores]**²
 
@@ -10,15 +10,15 @@
 
 ## Resumen
 
-La programación del riego necesita la evapotranspiración de referencia (ET0), pero la mayoría de parcelas no tienen una estación agroclimática cerca. En las 9 estaciones SiAR de Baleares comparamos las fuentes de ET0 que tiene un regante sin estación: Open-Meteo sin corregir, la estación SiAR más cercana, la interpolación de la red del mismo día (IDW), Open-Meteo corregido con un coeficiente mensual, con una corrección física del viento o con aprendizaje automático (*HistGradientBoosting*, HGB), y la media de HGB e IDW. La referencia es la ET0 Penman-Monteith FAO-56 calculada con los datos de cada estación. Cada estación se evaluó con modelos entrenados con las otras ocho (2004–2019 para entrenar, 2020–2025 para evaluar), y en enero-octubre de 2026, el único periodo no usado antes. Open-Meteo sin corregir sobreestima la ET0 (RMSE diario 0,752 mm/día; sesgo +0,542), sobre todo por el viento, y en un balance FAO-56 lleva a regar un 10–29 % de más. Cualquier corrección elimina casi todo ese sesgo: solo corregir el viento, sin aprendizaje automático, deja el RMSE en 0,463 mm/día. La estación más cercana es la peor de las fuentes corregidas (0,484 mm/día; 8,3 % de error medio absoluto en la ET0 semanal de abril a septiembre). Cerca de la red, la media de HGB e IDW da el menor error (0,377 mm/día; 6,2 %), y su ventaja sobre HGB, fijada como hipótesis, se confirmó en 2026. HGB (0,433 mm/día; 7,0 %) gana por poco al coeficiente mensual (0,483; 7,8 %) y a la estación más cercana, también en 2026 (0,439 frente a 0,503 y 0,522), y empata con la IDW (0,434; 7,2 %). Esa ventaja es real en estas 9 estaciones, pero pequeña y frágil: no demuestra relevancia práctica, depende en parte de la altitud como entrada, no se sostiene cuando la estación es la unidad de análisis, apenas mejora la corrección física del viento y en el riego no se distingue del coeficiente mensual. Los resultados valen para emplazamientos como los de SiAR: bajos, costeros y en regadío.
+La programación del riego necesita la evapotranspiración de referencia (ET0), pero la mayoría de parcelas no tienen una estación agroclimática cerca. En las 9 estaciones SiAR de Baleares comparamos las fuentes de ET0 que tiene un regante sin estación. Unas son directas: Open-Meteo sin corregir, la estación SiAR más cercana y la interpolación de la red del mismo día (IDW). Otras corrigen Open-Meteo: con un coeficiente mensual, con una corrección física del viento o con aprendizaje automático (*HistGradientBoosting*, HGB). La última es la media de HGB e IDW. La referencia es la ET0 Penman-Monteith FAO-56 calculada con los datos de cada estación. Cada estación se evaluó con modelos entrenados con las otras ocho (2004–2019 para entrenar, 2020–2025 para evaluar), y en enero-octubre de 2026, el único periodo no usado antes. Open-Meteo sin corregir sobreestima la ET0 (sesgo +0,542 mm/día) y, en un balance FAO-56, lleva a regar un 10–29 % de más. Se debe sobre todo al viento. Open-Meteo da el doble de viento que SiAR, pero frente a estaciones de AEMET cercanas solo un 30 % más: la mayor parte de la diferencia es que las estaciones SiAR, más abrigadas, registran un 40 % menos de viento. Una corrección sencilla del sesgo, sobre todo del viento, consigue casi lo mismo que el modelo. La corrección física da un RMSE diario de 0,463 mm/día y HGB 0,433, un empate cuando la estación es la unidad de análisis. La estación más cercana es la peor de las fuentes corregidas (8,3 % de error medio absoluto en la ET0 semanal de abril a septiembre). Cerca de la red, la media de HGB e IDW da el menor error (0,377 mm/día; 6,2 %), y su ventaja sobre HGB se confirmó en 2026. Lo que aprenden las correcciones es la ET0 de SiAR, con su abrigo, y el sesgo cambió de signo en 2026, así que un servicio tendría que recalibrar. Los resultados valen para emplazamientos como los de SiAR: bajos, costeros y en regadío.
 
-**Palabras clave:** evapotranspiración de referencia; programación del riego; reanálisis; aprendizaje automático; SiAR.
+**Palabras clave:** evapotranspiración de referencia; programación del riego; reanálisis; viento; SiAR.
 
 ## Abstract
 
-Irrigation scheduling relies on reference evapotranspiration (ET0), yet most farms have no agricultural weather station nearby. At the 9 SiAR stations of the Balearic Islands (Spain) we compared the ET0 sources available to a farmer without a station: uncorrected Open-Meteo, the nearest SiAR station, same-day inverse-distance interpolation of the network (IDW), Open-Meteo corrected with a monthly coefficient, with a physical wind correction or with machine learning (HistGradientBoosting, HGB), and the average of HGB and IDW. The reference was FAO-56 Penman-Monteith ET0 computed from each station's data. Each station was evaluated with models trained on the other eight (training 2004–2019, testing 2020–2025), and on January–October 2026, the only period not used before. Uncorrected Open-Meteo overestimated ET0 (daily RMSE 0.752 mm/day; bias +0.542), mainly because of wind, which in an FAO-56 water balance led to 10–29 % over-irrigation. Any correction removed almost all of that bias: correcting the wind alone, without machine learning, brought RMSE down to 0.463 mm/day. The nearest station was the worst of the corrected sources (0.484 mm/day; 8.3 % mean absolute error in April–September weekly ET0). Near the network, the average of HGB and IDW gave the lowest error (0.377 mm/day; 6.2 %), and its advantage over HGB, set as a hypothesis, was confirmed in 2026. HGB (0.433 mm/day; 7.0 %) narrowly beat the monthly coefficient (0.483; 7.8 %) and the nearest station, also in 2026 (0.439 vs 0.503 and 0.522), and tied with IDW (0.434; 7.2 %). That advantage is real at these 9 stations, but small and fragile: its practical relevance was not demonstrated, it depended partly on elevation as an input, it did not hold when the station was the unit of analysis, it barely improved on the physical wind correction, and for irrigation HGB was indistinguishable from the monthly coefficient. Results apply to sites like those of SiAR: low-lying, coastal and irrigated.
+Irrigation scheduling relies on reference evapotranspiration (ET0), yet most farms have no agricultural weather station nearby. At the 9 SiAR stations of the Balearic Islands (Spain) we compared the ET0 sources available to a farmer without a station. Some are direct: uncorrected Open-Meteo, the nearest SiAR station and same-day inverse-distance interpolation of the network (IDW). Others correct Open-Meteo: with a monthly coefficient, with a physical wind correction or with machine learning (HistGradientBoosting, HGB). The last is the average of HGB and IDW. The reference was FAO-56 Penman-Monteith ET0 computed from each station's data. Each station was evaluated with models trained on the other eight (training 2004–2019, testing 2020–2025), and on January–October 2026, the only period not used before. Uncorrected Open-Meteo overestimated ET0 (bias +0.542 mm/day) and, in an FAO-56 water balance, led to 10–29 % over-irrigation. Wind was the main cause. Open-Meteo gave twice the wind of SiAR, but only 30 % more than nearby AEMET stations: most of the difference is that SiAR stations, more sheltered, record 40 % less wind. A simple bias correction, mainly of wind, achieved almost the same as the model. The physical correction gave a daily RMSE of 0.463 mm/day and HGB 0.433, a tie when the station was the unit of analysis. The nearest station was the worst of the corrected sources (8.3 % mean absolute error in April–September weekly ET0). Near the network, the average of HGB and IDW gave the lowest error (0.377 mm/day; 6.2 %), and its advantage over HGB was confirmed in 2026. What the corrections learn is SiAR's ET0, sheltering included, and the bias changed sign in 2026, so a service would need recalibration. Results apply to sites like those of SiAR: low-lying, coastal and irrigated.
 
-**Keywords:** reference evapotranspiration; irrigation scheduling; reanalysis; machine learning; SiAR.
+**Keywords:** reference evapotranspiration; irrigation scheduling; reanalysis; wind; SiAR.
 
 ---
 
@@ -26,23 +26,43 @@ Irrigation scheduling relies on reference evapotranspiration (ET0), yet most far
 
 La ET0 es la base del cálculo de las necesidades de riego con el método FAO-56: multiplicada por un coeficiente de cultivo y descontada la lluvia, da el agua que hay que aplicar (Allen et al., 1998). Se calcula con la ecuación de Penman-Monteith a partir de la temperatura, la humedad, el viento y la radiación de una estación agroclimática. En España, la red SiAR del Ministerio de Agricultura publica cada día la ET0 de sus estaciones, situadas en zonas de regadío.
 
-Pero la parcela de un regante rara vez tiene una estación al lado. Sin instalar sensores, sus opciones son tres: copiar la ET0 de la estación más cercana, interpolar la red, o usar la ET0 de un servicio meteorológico en rejilla, gratuito y con previsión, como Open-Meteo (Zippenfenig, 2023). Una cuarta es **corregir la rejilla con la red SiAR**, con un coeficiente o con un modelo.
+Pero la parcela de un regante rara vez tiene una estación al lado. Sin instalar sensores, sus opciones son tres: copiar la ET0 de la estación más cercana, interpolar la red, o usar la ET0 de un servicio meteorológico en rejilla, gratuito y con previsión, como Open-Meteo (Zippenfenig, 2023). Una cuarta es **corregir la rejilla con la red SiAR**, con un coeficiente, con una corrección física o con un modelo.
 
-Ninguna de estas piezas es nueva. En la península ibérica, la ET0 calculada con reanálisis sobreestima la de las estaciones, y una corrección aditiva del sesgo por trimestres basta para usarla en la programación del riego (Martins et al., 2017; Paredes et al., 2018). Es, en esencia, el comparador del coeficiente mensual de este trabajo. En Italia, los reanálisis se han evaluado como sustitutos de las estaciones agrometeorológicas para calcular la ET0 (Pelosi y Chirico, 2021; Vanella et al., 2022; Pelosi, 2023; Ippolito et al., 2024), y el viento es la variable que peor reproducen (Vanella et al., 2022). En la cuenca del Júcar, usar la ET0 de la estación más cercana en lugar de un valor interpolado de la red da en torno a un 10 % de error en las necesidades diarias de agua (Carricondo-Antón et al., 2023; Garcia-Prats et al., 2023). Al interpolar reanálisis, los mapas conservan el sesgo del producto de partida (Garcia-Prats et al., 2025). Corregir reanálisis con aprendizaje automático y evaluar los modelos fuera de las estaciones de entrenamiento también está publicado (Fan et al., 2019; Wang et al., 2019; Tunca et al., 2026). Para España existen además rejillas históricas de ET0 interpoladas de estaciones, con su incertidumbre (Tomas-Burguera et al., 2018, 2019), aunque no son operativas.
+Ninguna de estas piezas es nueva. Estimar la ET0 de un punto solo con estaciones vecinas ya se ha estudiado (Martí et al., 2011). En la península ibérica, la ET0 calculada con reanálisis sobreestima la de las estaciones, y una corrección aditiva del sesgo por trimestres basta para usarla en la programación del riego (Martins et al., 2017; Paredes et al., 2018). Es, en esencia, el comparador del coeficiente mensual de este trabajo. En Italia, los reanálisis se han evaluado como sustitutos de las estaciones agrometeorológicas para calcular la ET0 (Pelosi y Chirico, 2021; Vanella et al., 2022; Pelosi, 2023; Ippolito et al., 2024), y el viento es la variable que peor reproducen (Vanella et al., 2022). En la cuenca del Júcar, usar la ET0 de la estación más cercana en lugar de un valor interpolado de la red da en torno a un 10 % de error en las necesidades diarias de agua (Carricondo-Antón et al., 2023; Garcia-Prats et al., 2023). Al interpolar reanálisis, los mapas conservan el sesgo del producto de partida (Garcia-Prats et al., 2025). Corregir reanálisis con aprendizaje automático y evaluar los modelos fuera de las estaciones de entrenamiento también está publicado (Fan et al., 2019; Wang et al., 2019; Tunca et al., 2026). Para España existen además rejillas históricas de ET0 interpoladas de estaciones, con su incertidumbre (Tomas-Burguera et al., 2018, 2019), aunque no son operativas.
 
-Lo que aporta este trabajo es: una evaluación específica de Open-Meteo, muy usado en aplicaciones de riego, con el diagnóstico de su sesgo; la comparación pareada de las opciones reales del regante en la red SiAR, en una estación que el modelo no ha visto y en un año nuevo, con los criterios fijados antes de cada análisis; y la traducción a agua de riego, incluida la finca peor servida. [PENDIENTE tutor: situar frente a los trabajos del grupo.]
+Este trabajo aporta cuatro cosas:
 
-La pregunta es: **en un punto sin estación, ¿qué fuente de ET0 tiene menos error frente a la PM FAO-56?**
+- una evaluación específica de Open-Meteo, muy usado en aplicaciones de riego, con el diagnóstico de su sesgo de viento frente a SiAR y frente a AEMET;
+- la comparación pareada de las opciones reales del regante en la red SiAR, en una estación que el modelo no ha visto y en un año nuevo, con los criterios fijados antes de cada análisis;
+- la comparación entre una corrección física sencilla y un modelo de aprendizaje automático;
+- la traducción a agua de riego, incluida la finca peor servida.
+
+[PENDIENTE tutor: situar frente a los trabajos del grupo.]
+
+La pregunta es: **en un punto sin estación, ¿qué fuente de ET0 tiene menos error frente a la PM FAO-56 de SiAR?**
 
 ## 2. Material y métodos
 
 ### 2.1 Estaciones, referencia y Open-Meteo
 
-Se usan las 9 estaciones SiAR activas de Baleares: seis en Mallorca, una en Menorca, una en Ibiza y una en Formentera, todas en regadío, entre 4 y 120 m de altitud y a menos de 21 km de la costa. Periodos: entrenamiento 2004–2019; evaluación 2020–2025 (19.251 estación-días comunes a todos los métodos); y comprobación en enero-octubre de 2026 (2.664 estación-días).
+Se usan las 9 estaciones SiAR activas de Baleares: seis en Mallorca, una en Menorca, una en Ibiza y una en Formentera, todas en regadío, entre 4 y 120 m de altitud y a menos de 21 km de la costa. La estación de entrenamiento más cercana está a entre 11 y 32 km, salvo para IB08 (Menorca, 93 km). Periodos: entrenamiento 2004–2019; evaluación 2020–2025 (19.251 estación-días comunes a todos los métodos); y comprobación en enero-octubre de 2026 (2.664 estación-días).
 
-La referencia (PM_FAO56) es la ET0 Penman-Monteith FAO-56 diaria calculada con los datos de cada estación: temperatura media como media de máxima y mínima, presión real de vapor a partir de los pares Tmin–HRmax y Tmax–HRmin, radiación solar medida, Rso = (0,75 + 2·10⁻⁵ z)·Ra con Rs/Rso limitado a 1, albedo 0,23 y G = 0. El control de calidad conserva todas las observaciones y les asigna marcas de integridad y de plausibilidad física. Un día solo se usa si tiene todas las entradas de la PM válidas, sin interpolar ni imputar datos. No se analizó la deriva de los sensores (tendencia del viento, deriva de la HR máxima) ni se compararon con estaciones de AEMET (Allen, 1996; véase Limitaciones). El viento se usa como medido a 2 m. Las fichas de las estaciones (IB01, IB05, IB08 e IB11 consultadas) indican la anemoveleta (R. M. Young 05103), pero no su altura. La altura de 2 m la da el manual de la web SiAR para la medida de la red (MAPA, 2025); no está verificada estación por estación. Se usa una PM recalculada, en lugar de la EtPMon que publica SiAR, para tener una fórmula documentada y reproducible. Las dos difieren muy poco: RMSE 0,028 mm/día y sesgo −0,002 mm/día en 70.861 estación-días de 2004–2025. Es una ET0 calculada, no medida con lisímetro, y representa una superficie regada, como el entorno de las estaciones (Allen, 1996).
+La referencia (PM_FAO56) es la ET0 Penman-Monteith FAO-56 diaria calculada con los datos de cada estación:
 
-Open-Meteo se pide en las coordenadas de cada estación, con su altitud como parámetro `elevation` (con el que Open-Meteo ajusta la temperatura a esa cota) y la selección de celda por defecto. El día se agrega en UTC+1 fijo, que es lo que devuelve el archivo con `timezone=Europe/Madrid`. Cómo define SiAR el día (UTC, hora local u hora solar) no está documentado en el proyecto (véase Limitaciones).
+- temperatura media como media de máxima y mínima;
+- presión real de vapor a partir de los pares Tmin–HRmax y Tmax–HRmin;
+- radiación solar medida, con Rso = (0,75 + 2·10⁻⁵ z)·Ra y Rs/Rso limitado a 1;
+- albedo 0,23 y G = 0.
+
+El control de calidad conserva todas las observaciones y les asigna marcas de integridad y de plausibilidad física. Un día solo se usa si tiene todas las entradas de la PM válidas, sin interpolar ni imputar datos. Se usa una PM recalculada, en lugar de la EtPMon que publica SiAR, para tener una fórmula documentada y reproducible. Las dos difieren muy poco: RMSE 0,028 mm/día y sesgo −0,002 mm/día en 70.861 estación-días de 2004–2025.
+
+El viento se usa como medido a 2 m. Es la altura que da el manual de la web SiAR para la medida de la red (MAPA, 2025). Las fichas de las estaciones (IB01, IB05, IB08 e IB11 consultadas) indican la anemoveleta (R. M. Young 05103), pero no su altura. El manual de la API de SiAR no dice qué intervalo horario cubre el registro diario ni en qué huso (MAPA, s. f.), así que se toma el día tal como lo publica SiAR (consulta enviada al SiAR).
+
+**Qué representa la referencia.** Es una ET0 calculada, no medida con lisímetro, en estaciones situadas en regadío (Allen, 1996). Además, las estaciones SiAR de Baleares registran menos viento que las de AEMET cercanas (3.1). La referencia es, por tanto, la **ET0 agraria de SiAR, con el abrigo de sus emplazamientos**: la que usa el regante que sigue a SiAR. No es la de un emplazamiento estándar FAO-56, con hierba bien expuesta. Todas las correcciones de este trabajo aprenden esa referencia.
+
+Open-Meteo se pide en las coordenadas de cada estación, con su altitud como parámetro `elevation` (con el que Open-Meteo ajusta la temperatura a esa cota) y la selección de celda por defecto. El día se agrega en UTC+1 fijo, que es lo que devuelve el archivo con `timezone=Europe/Madrid`.
+
+**Viento de AEMET y entorno regado** (estudio 09). Para separar el error de Open-Meteo del de SiAR se usan 9 pares SiAR–AEMET, a entre 0,2 y 9,7 km, con la velocidad media diaria de AEMET OpenData de 2004 a 2025 (unos 47.600 días). AEMET mide a 10 m según la ficha de la OMM (4 estaciones) o por defecto, y se pasa a 2 m con el factor 0,748 de FAO-56. El entorno regado de cada estación es la fracción regada del SIGPAC de Baleares (FOGAIBA) a 500 m, 1 km y 5 km.
 
 ### 2.2 Fuentes de ET0 comparadas
 
@@ -50,14 +70,16 @@ Open-Meteo se pide en las coordenadas de cada estación, con su altitud como par
 |---|---|---|
 | Open-Meteo sin corregir | nada | ET0 FAO de Open-Meteo (producto `archive`) en el punto |
 | Estación más cercana | nada | PM del mismo día de la estación de entrenamiento más próxima; si no tiene el dato, la siguiente (384 sustituciones) |
-| Open-Meteo × coeficiente mensual | nada | ET0 de Open-Meteo × 12 coeficientes (mínimos cuadrados por el origen), media de los de las estaciones de entrenamiento |
 | IDW de la red | la red del día | PM del mismo día de las estaciones de entrenamiento con dato, ponderada por el inverso del cuadrado de la distancia |
+| Open-Meteo × coeficiente mensual | nada | ET0 de Open-Meteo × 12 coeficientes (mínimos cuadrados por el origen), media de los de las estaciones de entrenamiento |
+| PM con viento corregido | nada | PM con las variables de Open-Meteo y su viento a 10 m × un cociente mensual SiAR/Open-Meteo, media de los de las estaciones de entrenamiento |
 | Open-Meteo + Ridge | nada | Regresión lineal con las mismas 13 entradas que HGB |
 | **Open-Meteo + HGB** | nada | *HistGradientBoosting* con 13 entradas: 9 variables diarias de Open-Meteo (ET0, temperaturas máxima y mínima, radiación, viento medio y máximo, humedad media, máxima y mínima), seno y coseno del día del año, radiación extraterrestre y altitud |
 | Media HGB + IDW | la red del día | 0,5 × HGB + 0,5 × IDW |
-| PM con viento corregido (post hoc) | nada | PM con las variables de Open-Meteo y su viento a 10 m × un cociente mensual SiAR/Open-Meteo, media de los de las estaciones de entrenamiento |
 
-Los modelos se ajustaron con scikit-learn (Pedregosa et al., 2011), con unas 42.800–43.600 filas de entrenamiento por partición, 500 iteraciones y sin parada temprana. Los hiperparámetros de HGB (tasa de aprendizaje 0,03 o 0,1; 15 o 31 hojas) se eligieron por validación cruzada dejando fuera cada estación de entrenamiento, sin mirar el periodo de evaluación. Las coordenadas se excluyeron porque, con 8 estaciones de entrenamiento, actúan como identificador de la estación. La altitud tiene el mismo riesgo, y se muestra el resultado sin ella (3.2). Como análisis de sensibilidad se incluyen HGB con un termohigrómetro en la parcela y el coeficiente mensual de la estación más cercana en lugar de la media de la red.
+Los modelos se ajustaron con scikit-learn (Pedregosa et al., 2011), con unas 42.800–43.600 filas de entrenamiento por partición, 500 iteraciones y sin parada temprana. Los hiperparámetros de HGB (tasa de aprendizaje 0,03 o 0,1; 15 o 31 hojas) se eligieron por validación cruzada dejando fuera cada estación de entrenamiento, sin mirar el periodo de evaluación. Las coordenadas se excluyeron porque, con 8 estaciones de entrenamiento, actúan como identificador de la estación. La altitud tiene el mismo riesgo, y se muestra el resultado sin ella (3.2). La PM con viento corregido no tiene parámetros que ajustar más allá de los 12 cocientes. Se añadió después de ver los resultados, a petición de la revisión externa (post hoc).
+
+Como análisis de sensibilidad se incluyen tres variantes. HGB con un termohigrómetro en la parcela. Tres versiones del coeficiente mensual: el de la estación más cercana, la interpolación de los coeficientes de las vecinas y una regresión mensual con término independiente. Y HGB sin la altitud como entrada.
 
 ### 2.3 Validación
 
@@ -65,84 +87,134 @@ Los modelos se ajustaron con scikit-learn (Pedregosa et al., 2011), con unas 42.
 
 ### 2.4 Métricas
 
-La métrica prerregistrada es el **RMSE diario** (mm/día). Como umbral de relevancia se fijó en los criterios, antes de los estudios con aprendizaje automático, una diferencia de **0,05 mm/día**, cerca del 1,7 % de la ET0 diaria media (~2,9 mm/día). Una diferencia significativa por debajo del umbral se informa como «significativa pero pequeña». La relevancia solo queda demostrada si todo el IC queda por debajo de −0,05. Es un umbral de exactitud de la ET0 diaria, no del agua de riego: el balance (3.5) muestra que diferencias de ese tamaño no se distinguen en el riego anual.
+En todo el texto, el error se mide de dos maneras.
 
-Como el riego se programa por semanas, se informa además el **error de la suma semanal** de lunes a domingo: MAE, RMSE y sesgo relativos a la ET0 semanal media de la referencia. Es descriptivo y no estaba prerregistrado en Baleares. La escala acumulada o de varias semanas también se usa al evaluar previsiones de ET0 para el riego (Peddinti, 2026; Gao et al., 2026). Hay 2.719 semanas-estación en 2020–2025, con 20,2 mm/semana de media, y 353 en 2026, con 24,9 mm/semana porque pesa más el verano. Las semanas de invierno, con poca ET0, inflan el MAE relativo anual, así que se da también el de **abril a septiembre**, cuando se riega.
+- **RMSE diario** (mm/día). Es la métrica prerregistrada. Como umbral de relevancia se fijó en los criterios, antes de los estudios con aprendizaje automático, una diferencia de **0,05 mm/día**, cerca del 1,7 % de la ET0 diaria media (~2,9 mm/día). Una diferencia significativa por debajo del umbral se informa como «significativa pero pequeña». La relevancia solo queda demostrada si todo el IC queda por debajo de −0,05. Es un umbral de exactitud de la ET0 diaria, no del agua de riego: el balance (3.5) muestra que diferencias de ese tamaño no se distinguen en el riego anual.
+- **MAE de la suma semanal** (%). Es la escala a la que se programa el riego. Se calcula sobre semanas completas de lunes a domingo, como error medio absoluto relativo a la ET0 semanal media de la referencia. Es descriptivo y no estaba prerregistrado en Baleares. La escala acumulada o de varias semanas también se usa al evaluar previsiones de ET0 para el riego (Peddinti, 2026; Gao et al., 2026). Hay 2.719 semanas-estación en 2020–2025 y 353 en 2026. Las semanas de invierno, con poca ET0, inflan el error relativo anual, así que la cifra principal es la de **abril a septiembre**, cuando se riega (1.348 semanas en 2020–2025 y 212 en 2026).
 
-**Riego:** balance diario de la zona radicular FAO-56 (cap. 8) desde el 1 de enero de 2020 con el suelo a capacidad de campo, sin estrés, riego neto al alcanzar el agotamiento permisible, sin escorrentía (la lluvia que excede la capacidad percola) y la misma lluvia de la estación para todas las fuentes. Seis cultivos (césped, almendro, olivo, viña, cítricos y tomate) con Kc, fases, profundidad radicular y p de las tablas 11, 12 y 22 de FAO-56 (tabla S1), y dos suelos (agua disponible de 130 y 155 mm/m; tabla 19). Error: e = R_fuente / R_referencia − 1, donde R es el riego neto anual corregido por el cambio de almacenamiento del suelo en el año (equivale a ETc menos lluvia efectiva), en 48 estación-años válidos de 54. Así, el error no depende de que un riego caiga a un lado u otro del 31 de diciembre. Las hipótesis de riego se fijaron antes del análisis con criterios de práctica, no estadísticos. Que Open-Meteo sin corregir riegue de más se exigía en **todas** las combinaciones de cultivo y suelo, porque el mensaje que se quería sostener es general. Y 5 puntos de e se eligieron como la menor diferencia de riego con relevancia práctica.
+Para leer los porcentajes semanales se da el ***skill*** frente a la climatología. Es 1 − MAE de la fuente / MAE de la climatología semanal. La climatología de una semana es 7 × la PM diaria media de esa semana ISO en 2004–2019. Se da con la climatología de la estación de entrenamiento más cercana, la única que tendría una finca sin estación, y con la de la propia estación.
+
+**Riego:** balance diario de la zona radicular FAO-56 (cap. 8) desde el 1 de enero de 2020, con estos supuestos:
+
+- el suelo empieza a capacidad de campo y no hay estrés;
+- se aplica el riego neto al alcanzar el agotamiento permisible;
+- no hay escorrentía (la lluvia que excede la capacidad percola);
+- todas las fuentes usan la misma lluvia, la de la estación.
+
+Se simulan seis cultivos (césped, almendro, olivo, viña, cítricos y tomate) con Kc, fases, profundidad radicular y p de las tablas 11, 12 y 22 de FAO-56 (tabla S1), y dos suelos (agua disponible de 130 y 155 mm/m; tabla 19). El error es e = R_fuente / R_referencia − 1, donde R es el riego neto anual corregido por el cambio de almacenamiento del suelo en el año (equivale a ETc menos lluvia efectiva). Se calcula en 48 estación-años válidos de 54. Así, el error no depende de que un riego caiga a un lado u otro del 31 de diciembre.
+
+Las hipótesis de riego se fijaron antes del análisis como criterios prácticos; su justificación se explica aquí. Que Open-Meteo sin corregir riegue de más se exigía en **todas** las combinaciones de cultivo y suelo, porque el mensaje que se quería sostener es general. Y 5 puntos de e son la menor diferencia de riego con relevancia práctica.
 
 ### 2.5 Estadística y criterios previos
 
-Las diferencias entre fuentes se calculan sobre los mismos días o semanas, con IC del 95 % por *bootstrap* de bloques (estación-año en 2020–2025, estación-mes en 2026; 2.000 réplicas). Estos IC recogen la variabilidad entre años en estas 9 estaciones, no la variabilidad entre emplazamientos, y tampoco la del ajuste del modelo ni la de la referencia. Además, como cada estación tiene un sesgo propio (3.3), los bloques de una misma estación no son independientes, y estos IC salen algo estrechos. Para la variabilidad entre emplazamientos se añade, como sensibilidad post hoc, un IC que trata la estación como unidad: *bootstrap* de las 9 estaciones (IC por percentiles), *jackknife* dejando fuera una estación (Δ ± t₀,₉₇₅;₈ × EE) y prueba de signos. Con 9 estaciones, estas pruebas tienen poca potencia, y el *bootstrap* de tan pocos conglomerados es optimista, así que la referencia es el *jackknife*.
+Las diferencias entre fuentes se calculan sobre los mismos días o semanas, con IC del 95 % por *bootstrap* de bloques (estación-año en 2020–2025, estación-mes en 2026; 2.000 réplicas). Estos IC recogen la variabilidad entre años en estas 9 estaciones. No recogen la variabilidad entre emplazamientos, ni la del ajuste del modelo, ni la de la referencia. Además, como cada estación tiene un sesgo propio (3.3), los bloques de una misma estación no son independientes, y estos IC salen algo estrechos.
 
-Las hipótesis, las métricas y la regla de decisión de cada estudio se fijaron por escrito, y se versionaron en el repositorio, antes de cada análisis. Hay que tener en cuenta dos cosas. Una prueba exploratoria anterior al diseño (entrenamiento hasta 2022, prueba en 2023–2025) ya había usado datos del periodo de evaluación. Y el periodo 2020–2025 se había usado antes en el proyecto, así que **solo 2026 es un periodo realmente nuevo, y solo son confirmatorias las hipótesis fijadas para 2026**: la ventaja de la media sobre HGB y la estabilidad de los modelos. La métrica semanal, los IC por estación, los IC de 2026 de las demás diferencias y las comprobaciones de robustez se calcularon después de ver los resultados. Se presentan como descriptivos, sin corrección por multiplicidad. Todos los resultados, también los negativos, y el código están en el informe técnico (Iglesias Franco, 2026).
+Para la variabilidad entre emplazamientos se añade, como sensibilidad post hoc, un IC que trata la estación como unidad. Tiene tres versiones: *bootstrap* de las 9 estaciones (IC por percentiles), *jackknife* dejando fuera una estación (Δ ± t₀,₉₇₅;₈ × EE) y prueba de signos. Con 9 estaciones, la inferencia por estación es limitada, y el *bootstrap* de tan pocos conglomerados sale estrecho, así que la referencia es el *jackknife*. Un análisis jerárquico (estaciones y, dentro, años) se hará con más estaciones.
+
+Las hipótesis, las métricas y la regla de decisión de cada estudio se fijaron por escrito, y se versionaron en el repositorio, antes de cada análisis. Hay que tener en cuenta dos cosas. Una prueba exploratoria anterior al diseño (entrenamiento hasta 2022, prueba en 2023–2025) ya había usado datos del periodo de evaluación. Y el periodo 2020–2025 se había usado antes en el proyecto, así que **solo 2026 es un periodo realmente nuevo, y solo son confirmatorias las hipótesis fijadas para 2026**: la ventaja de la media sobre HGB y la estabilidad de los modelos.
+
+**La confirmación en ventanas nuevas (noviembre de 2026 a abril de 2027, estudio 03.5.1) está prerregistrada y se incorporará antes del texto final.**
+
+La métrica semanal, los IC por estación, las comparaciones con la corrección física, el *skill*, el viento de AEMET y las demás comprobaciones de robustez se calcularon después de ver los resultados. Se presentan como descriptivos, sin corrección por multiplicidad. Todos los resultados, también los negativos, y el código están en el informe técnico (Iglesias Franco, 2026).
 
 ## 3. Resultados
 
-### 3.1 Open-Meteo sin corregir
+### 3.1 El sesgo de Open-Meteo y el viento
 
-La ET0 de Open-Meteo sobreestima en las 9 estaciones y en los 12 meses: RMSE diario 0,752 mm/día y sesgo +0,542 mm/día. Si en la ecuación de Penman-Monteith se sustituyen de uno en uno los datos de la estación por los de la rejilla, el viento explica casi todo el sesgo: a 2 m, 2,60 m/s en la rejilla frente a 1,25 medidos. La temperatura de la rejilla tiene además un rango diurno 5 °C más estrecho. Este diagnóstico supone que el viento medido por SiAR es correcto y está a 2 m. Un valor medio de 1,25 m/s es bajo para estaciones costeras. Puede deberse al abrigo del entorno o a obstáculos y sensores envejecidos, y no se ha comprobado (véase Limitaciones). El comparador físico confirma el diagnóstico sin usar el factor 0,748 de FAO-56 para pasar el viento de 10 a 2 m, aunque sigue suponiendo que el anemómetro de SiAR está a 2 m, porque el viento corregido entra en la PM como viento a 2 m. Si solo se corrige el viento con un cociente mensual, el sesgo baja a +0,128 mm/día (el 76 % menos) y el RMSE a 0,463 mm/día. El sesgo que queda encaja con el rango diurno estrecho, que no se corrige.
+La ET0 de Open-Meteo sobreestima la de SiAR en las 9 estaciones y en los 12 meses: RMSE diario 0,752 mm/día y sesgo +0,542 mm/día. Si en la ecuación de Penman-Monteith se sustituyen de uno en uno los datos de la estación por los de la rejilla, el viento explica casi todo el sesgo. Además, la temperatura de la rejilla tiene un rango diurno 5 °C más estrecho.
+
+**Viento.** Frente a AEMET, el problema se reparte. En los días comunes de los 9 pares, el viento medio a 2 m es de 1,25 m/s en SiAR, 2,16 en AEMET y 2,72 en Open-Meteo.
+
+- Open-Meteo da 2,14 veces el viento de SiAR, pero frente a la AEMET vecina el cociente es 1,31 [1,27; 1,35] (mediana de pares). Con el *jackknife* por par, el IC es [0,87; 1,75] e incluye 1; 7 de 9 pares están por encima de 1.
+- SiAR registra 0,61 veces el viento de AEMET [0,57; 0,66]. Con el *jackknife* por par, [0,39; 0,83]; 8 de 9 pares están por debajo de 1, y solo IB11 (Formentera) mide como AEMET (1,07).
+- En escala logarítmica, **el 64 % de la diferencia entre Open-Meteo y SiAR está en que SiAR mide poco viento y el 36 % en que Open-Meteo da de más**. El reparto varía mucho de un par a otro.
+- El exceso de Open-Meteo frente a AEMET es de invierno (1,70) y otoño (1,54); en primavera es de 1,27 y **en verano, de 1,05**. SiAR/AEMET apenas cambia con la estación del año (0,59–0,62).
+- En los tres aeropuertos, con anemómetros bien expuestos a 10 m, Open-Meteo/AEMET es 0,99 (Ibiza), 1,05 (Menorca) y 0,83 (Palma).
+
+En la temporada de riego, por tanto, la sobreestimación de Open-Meteo frente a SiAR viene sobre todo del viento bajo de las estaciones SiAR y del rango diurno estrecho de la rejilla.
+
+**Corrección física.** Si solo se corrige el viento con un cociente mensual SiAR/Open-Meteo, el sesgo baja a +0,128 mm/día (el 76 % menos) y el RMSE a 0,463 mm/día. No usa el factor 0,748, pero sigue suponiendo que el anemómetro de SiAR está a 2 m, porque el viento corregido entra en la PM como viento a 2 m. El sesgo que queda encaja con el rango diurno estrecho, que no se corrige.
 
 ### 3.2 Error diario
 
-**Tabla 1.** Error por fuente en la estación no usada para entrenar. La tabla S2 da el MAE y el sesgo semanales de todo el año y el resto de fuentes.
+**Tabla 1.** Error por fuente en la estación no usada para entrenar. La tabla S2 da el MAE y el sesgo semanales de todo el año y el resto de variantes.
 
-| Fuente | RMSE diario 2020–2025 (mm/día) | RMSE diario 2026 (mm/día) | MAE semanal, abril–septiembre 2020–2025 |
-|---|---|---|---|
-| Open-Meteo sin corregir | 0,752 | 0,638 | 12,4 % |
-| Estación más cercana | 0,484 | 0,522 | 8,3 % |
-| Open-Meteo × coeficiente mensual | 0,483 | 0,503 | 7,8 % |
-| IDW de la red | 0,434 | 0,457 | 7,2 % |
-| Open-Meteo + HGB | 0,433 | 0,439 | 7,0 % |
-| Media HGB + IDW | 0,377 | 0,388 | 6,2 % |
+| Fuente | RMSE diario 2020–2025 (mm/día) | RMSE diario 2026 (mm/día) | MAE semanal abr–sep 2020–2025 | MAE semanal abr–sep 2026 |
+|---|---|---|---|---|
+| Open-Meteo sin corregir | 0,752 | 0,638 | 12,4 % | 7,7 % |
+| Estación más cercana | 0,484 | 0,522 | 8,3 % | 7,4 % |
+| IDW de la red | 0,434 | 0,457 | 7,2 % | 6,3 % |
+| Open-Meteo × coeficiente mensual | 0,483 | 0,503 | 7,8 % | 7,8 % |
+| PM con viento corregido | 0,463 | 0,455 | 7,7 % | 6,3 % |
+| Open-Meteo + Ridge | 0,484 | 0,491 | 8,1 % | 7,2 % |
+| Open-Meteo + HGB | 0,433 | 0,439 | 7,0 % [6,1; 8,0] | 6,1 % [5,4; 6,9] |
+| Media HGB + IDW | 0,377 | 0,388 | 6,2 % | 5,3 % |
 
-*n: 19.251 días y 1.348 semanas de abril a septiembre (2020–2025); 2.664 días (2026). El MAE semanal de abril a septiembre no tiene IC. Ridge (0,484 mm/día) y el comparador físico (0,463), en el texto y en la tabla S2.*
+*n: 19.251 días y 1.348 semanas de abril a septiembre (2020–2025); 2.664 días y 212 semanas de abril a septiembre (2026). Entre corchetes, IC del 95 % por bloques; los demás, en el material del estudio 08.1. Con la estación como unidad, el MAE de abril a septiembre de HGB en 2020–2025 es de 7,0 % [4,7; 9,3] (jackknife).*
 
-**Tabla 2.** Diferencias de RMSE diario A − B (mm/día; negativo: A tiene menos error), con IC del 95 %. 2020–2025: por bloques estación-año (principal), por *bootstrap* de las 9 estaciones y por *jackknife* de estación. 2026: por bloques estación-mes.
+**Tabla 2.** Diferencias de RMSE diario A − B (mm/día; negativo: A tiene menos error), con tres IC del 95 %: por bloques (estación-año en 2020–2025, estación-mes en 2026), por *bootstrap* de las 9 estaciones (percentiles) y por *jackknife* de estación (t con 8 grados de libertad).
 
-| A − B | Δ 2020–25 | IC bloques | IC *bootstrap* por estación | IC *jackknife* | Gana A | Δ 2026 [IC bloques] |
+| A − B | Periodo | Δ | IC bloques | IC *bootstrap* por estación | IC *jackknife* | Gana A |
 |---|---|---|---|---|---|---|
-| **H1:** HGB − coeficiente mensual | **−0,0498** | **[−0,069; −0,029]** | [−0,088; −0,005] | [−0,101; +0,002] | 7 de 9 | −0,064 [−0,089; −0,039] |
-| **H2:** HGB − estación más cercana | **−0,051** | **[−0,084; −0,018]** | [−0,100; −0,002] | [−0,115; +0,013] | 7 de 9 | −0,083 [−0,127; −0,036] |
-| HGB − IDW | −0,002 | [−0,030; +0,026] | [−0,050; +0,047] | [−0,062; +0,059] | 4 de 9 | −0,017 [−0,057; +0,024] |
-| HGB − Ridge | −0,051 | [−0,070; −0,032] | [−0,091; −0,012] | [−0,101; −0,002] | 6 de 9 | n. d. |
-| HGB − PM con viento corregido | −0,030 | [−0,064; +0,003] | n. d. | n. d. | n. d. | n. d. |
-| **Media − HGB** | −0,056 | [−0,070; −0,042] | n. d. | n. d. | n. d. | **−0,052 [−0,072; −0,032]** (C1) |
+| **H1:** HGB − coeficiente mensual | 2020–25 | **−0,0498** | **[−0,069; −0,029]** | [−0,088; −0,005] | [−0,101; +0,002] | 7 de 9 |
+| | 2026 | −0,064 | [−0,089; −0,039] | [−0,093; −0,029] | [−0,104; −0,024] | 8 de 9 |
+| **H2:** HGB − estación más cercana | 2020–25 | **−0,051** | **[−0,084; −0,018]** | [−0,100; −0,002] | [−0,115; +0,013] | 7 de 9 |
+| | 2026 | −0,083 | [−0,127; −0,036] | [−0,143; −0,031] | [−0,155; −0,011] | 8 de 9 |
+| HGB − PM con viento corregido | 2020–25 | −0,030 | [−0,064; +0,003] | [−0,105; +0,043] | [−0,128; +0,068] | 4 de 9 |
+| | 2026 | −0,016 | [−0,050; +0,019] | [−0,076; +0,044] | [−0,092; +0,060] | 4 de 9 |
+| HGB − IDW | 2020–25 | −0,002 | [−0,030; +0,026] | [−0,050; +0,047] | [−0,062; +0,059] | 4 de 9 |
+| | 2026 | −0,017 | [−0,057; +0,024] | [−0,074; +0,023] | [−0,084; +0,049] | 3 de 9 |
+| HGB − Ridge | 2020–25 | −0,051 | [−0,070; −0,032] | [−0,091; −0,012] | [−0,101; −0,002] | 6 de 9 |
+| | 2026 | −0,052 | [−0,078; −0,023] | [−0,099; +0,003] | [−0,116; +0,013] | 6 de 9 |
+| **Media − HGB** | 2020–25 | −0,056 | [−0,070; −0,042] | [−0,081; −0,028] | [−0,090; −0,022] | 8 de 9 |
+| | 2026 | **−0,052** | **[−0,072; −0,032]** | [−0,079; −0,019] | [−0,089; −0,014] | 8 de 9 |
 
-*En negrita, las hipótesis prerregistradas: H1 y H2 en 2020–2025, y la media frente a HGB en 2026 (C1). Todo lo demás es descriptivo. IC por estación: *bootstrap* por percentiles de las 9 estaciones (con tan pocos conglomerados suele salir estrecho, por eso el *jackknife*, con t de 8 grados de libertad, es más ancho). Prueba de signos con 7 de 9: p = 0,18. n. d.: no calculado.*
+*En negrita, las hipótesis prerregistradas con su IC prerregistrado: H1 y H2 en 2020–2025, y la media frente a HGB en 2026 (C1). Todo lo demás es descriptivo. Prueba de signos: 7 de 9, p = 0,18; 8 de 9, p = 0,04.*
 
-Corregido con HGB, Open-Meteo tiene menos error que el coeficiente mensual y que la estación más cercana, con su IC prerregistrado. Pero ninguna de las dos diferencias demuestra relevancia práctica. **H1 (−0,0498) se queda 0,0002 mm/día por debajo del umbral de 0,05, y se informa como significativa pero pequeña.** H2 (−0,051) lo supera por 0,001. En ninguna queda el IC entero por debajo de −0,05. Con la estación como unidad, el *jackknife* incluye el 0 en las dos (hasta +0,002 y +0,013). Las ventajas valen para estos 9 sitios, pero **no se puede afirmar que se extiendan a otros emplazamientos de la red**. En 2026, las dos diferencias son mayores (−0,064 y −0,083), aunque eran descriptivas y no tienen IC por estación. HGB empata con la IDW del mismo día en los dos periodos. Ridge, con las mismas entradas, queda igual que el coeficiente mensual (0,484), y HGB − Ridge es la única diferencia que se sostiene con los tres IC. Pero **la mayor parte de la mejora sobre Open-Meteo sin corregir no necesita aprendizaje automático**: la PM con el viento corregido baja de 0,752 a 0,463 mm/día, y HGB solo le saca −0,030 [−0,064; +0,003], por debajo del umbral y con el IC cruzando el 0. Frente al coeficiente mensual, el comparador físico empata (−0,020 [−0,051; +0,007]).
+**HGB frente al coeficiente mensual y la estación más cercana (H1, H2).** HGB tiene menos error que los dos, con su IC prerregistrado, pero ninguna de las dos diferencias demuestra relevancia práctica. **H1 (−0,0498) se queda 0,0002 mm/día por debajo del umbral de 0,05, y se informa como significativa pero pequeña.** H2 (−0,051) lo supera por 0,001. En ninguna queda el IC entero por debajo de −0,05. En 2020–2025, con la estación como unidad, el *jackknife* incluye el 0 (hasta +0,002 y +0,013). **En 2026, el periodo nuevo, las dos diferencias son mayores (−0,064 y −0,083) y se sostienen con los tres IC**, con HGB mejor en 8 de 9 estaciones. En el MAE semanal de 2026, en cambio, el *jackknife* llega a +0,1 puntos.
+
+**La corrección sencilla consigue casi lo mismo que el modelo.** La PM con el viento corregido baja de 0,752 a 0,463 mm/día. HGB solo le saca −0,030 mm/día en 2020–2025 y −0,016 en 2026, por debajo del umbral y con el IC cruzando el 0 en todas las versiones. HGB es mejor en solo 4 de 9 estaciones. Su ventaja sale de dos, IB08 (+0,21 mm/día) e IB10 (+0,20). La corrección física, a su vez, empata con el coeficiente mensual (−0,020 [−0,051; +0,007]). Ridge, con las mismas entradas que HGB, queda igual que el coeficiente mensual (0,484). HGB − Ridge se sostiene con los tres IC en 2020–2025, pero no en 2026 (*bootstrap* por estación hasta +0,003).
+
+**La media de HGB e IDW**, fijada como hipótesis para 2026, se confirma y se sostiene con la estación como unidad en los dos periodos (8 de 9 estaciones). HGB empata con la IDW del mismo día en los dos periodos.
 
 **Robustez** (análisis hechos después de ver los resultados):
 
 - **Sin IB01**, la estación más alta (120 m) y cuya vecina está en otra isla, la ventaja sobre la estación más cercana baja a −0,032 [−0,063; −0,001] mm/día. La ventaja sobre el coeficiente mensual se mantiene (−0,053 [−0,073; −0,032]).
-- **Sin la altitud como entrada**, HGB empeora +0,026 [+0,008; +0,044] mm/día. Sigue ganando al coeficiente mensual (−0,024 [−0,039; −0,010]), pero ya no a la estación más cercana (−0,025 [−0,057; +0,003]) y pierde frente a la IDW (+0,024 [+0,006; +0,042]). Quitar la altitud mejora 6 de las 9 estaciones, pero empeora mucho IB08 (+0,136) e IB10 (+0,101), y eso decide el global. Sin altitud, HGB gana a la IDW en una sola estación. Con 8 estaciones de entrenamiento, el árbol puede usar la altitud para reconocer el sitio. Parte de la ventaja de HGB es, por tanto, un efecto de vecindad, no una corrección física, y no tiene por qué repetirse en otra región.
-- **Coeficiente de la estación más cercana** en lugar de la media de la red: 0,507 mm/día, peor que el coeficiente medio (0,483). HGB − este coeficiente: −0,074 [−0,092; −0,055]. No se ha probado una interpolación de los coeficientes de las estaciones vecinas.
-- **Por estación** (figura 1), HGB tiene menos error que el coeficiente mensual y que la estación más cercana en 7 de las 9 estaciones, y que la IDW en 4. En el centro de Mallorca (IB03 a IB06), la IDW es mejor que HGB; la ventaja global de HGB viene de las estaciones periféricas (IB01, IB08 e IB10). La peor servida es IB11, en Formentera (0,630 mm/día).
+- **Sin la altitud como entrada**, HGB empeora +0,026 [+0,008; +0,044] mm/día. Sigue ganando al coeficiente mensual (−0,024 [−0,039; −0,010]), pero ya no a la estación más cercana (−0,025 [−0,057; +0,003]) y pierde frente a la IDW (+0,024 [+0,006; +0,042]). Quitar la altitud mejora 6 de las 9 estaciones, pero empeora mucho IB08 (+0,136) e IB10 (+0,101), y eso decide el global. Con 8 estaciones de entrenamiento, el árbol puede usar la altitud para reconocer el sitio. Parte de la ventaja de HGB es, por tanto, un efecto de vecindad, no una corrección física, y no tiene por qué repetirse en otra región.
+- **Otras correcciones mensuales sin la red del día:**
+  - El coeficiente de la estación más cercana da 0,507 mm/día.
+  - La interpolación de los coeficientes de las vecinas da 0,497, peor que el coeficiente medio (+0,014 [+0,008; +0,020]).
+  - Una regresión mensual con término independiente da 0,481, igual que el coeficiente.
+  - HGB gana a la interpolación y a la regresión por 0,064 y 0,048 mm/día, con IC por estación por encima de 0. La excepción es la regresión en 2020–2025 con el *jackknife*, que llega a −0,003.
+  - En 2026, la interpolación y la regresión dan 0,493 y 0,503 mm/día.
+- **Por estación** (figura 1), la IDW es la mejor fuente en las estaciones del centro de Mallorca, a 11–22 km de la red (IB03 a IB06). La ventaja de HGB viene de las periféricas (IB01, IB08 e IB10). La peor servida es IB11, en Formentera (0,630 mm/día con HGB).
 - **Con los datos operativos del mismo día**, en lugar del reanálisis, HGB empeora +0,023 [+0,002; +0,042] mm/día en 2026. Es la diferencia entre el reanálisis y la previsión a muy corto plazo, con la que se entrenó el modelo.
-- **Cambio de modelo en Open-Meteo:** según su documentación, el producto `best_match` pasa de ERA5 al IFS de 9 km hacia 2017. Entrenado solo con 2017–2019, HGB da 0,450 mm/día frente a 0,433 (+0,017 [+0,007; +0,027], equivalente por TOST ±0,05; en 2026, +0,032 [+0,014; +0,052], también equivalente). Si el cambio de modelo perjudicara, entrenar con el periodo homogéneo debería mejorar, y no lo hace. La prueba mezcla la homogeneidad del periodo con tener 5 veces menos datos.
-- **Estabilidad del sesgo:** el sesgo diario de HGB pasa de +0,042 mm/día en 2020–2025 a −0,071 en 2026 (semanal: de +1,4 % a −2,1 %). Puede deberse a cambios del modelo de Open-Meteo dentro del periodo de evaluación. El sesgo por año y estación no se ha analizado.
+- **Cambio de modelo en Open-Meteo:** según su documentación, el producto `best_match` pasa de ERA5 al IFS de 9 km hacia 2017. Entrenado solo con 2017–2019, HGB da 0,450 mm/día frente a 0,433 (+0,017 [+0,007; +0,027]), equivalente por TOST ±0,05. En 2026 da +0,032 [+0,014; +0,052], también equivalente. La prueba mezcla la homogeneidad del periodo con tener 5 veces menos datos.
+- **Estabilidad del sesgo.** El sesgo diario de HGB por año fue de +0,01, +0,05, +0,02, +0,01, +0,10 y +0,05 mm/día en 2020–2025, y **de −0,07 en 2026**: cambia de signo. En 7 de las 9 estaciones salta más de 0,1 mm/día entre años consecutivos en algún momento. Coincide con varios cambios de ciclo del IFS de ECMWF (47r1, 2020; 47r2 y 47r3, 2021; 48r1, 2023; 49r1, 2024; 50r1, mayo de 2026; ECMWF, 2026), pero el análisis es solo descriptivo y no permite atribuirles nada. 2026 es además solo enero-octubre.
 
 ![Figura 1](figuras/figura_1_rmse_por_estacion.png)
 
-*Figura 1. RMSE diario por estación (2020–2025) de las cinco fuentes principales, en la estación no usada para entrenar (2.017–2.192 días por estación). Cada marcador es una fuente, con un desplazamiento vertical fijo para que no se tapen los valores iguales. La línea gris va de la fuente con menos error a la que tiene más.*
+*Figura 1. RMSE diario por estación (2020–2025) de las seis fuentes principales, en la estación no usada para entrenar (2.017–2.192 días por estación). Las estaciones están ordenadas por su distancia a la estación de entrenamiento más cercana, indicada en la etiqueta. Cada marcador es una fuente, con un desplazamiento vertical fijo para que no se tapen los valores iguales. La línea gris va de la fuente con menos error a la que tiene más.*
 
 ### 3.3 Error semanal (descriptivo)
 
-**Tabla 3.** Diferencias de MAE semanal A − B (puntos de %), con IC del 95 % por bloques.
+**Tabla 3.** Diferencias de MAE semanal A − B, todo el año (puntos de %), con IC del 95 % por bloques.
 
 | A − B | 2020–2025 | 2026 |
 |---|---|---|
 | HGB − Open-Meteo sin corregir | −12,4 [−14,1; −10,8] | −5,1 [−6,9; −3,3] |
 | HGB − estación más cercana | −2,4 [−3,4; −1,5] | −1,7 [−2,7; −0,5] |
 | HGB − coeficiente mensual | −1,1 [−1,9; −0,4] | −1,6 [−2,4; −0,7] |
+| HGB − PM con viento corregido | −1,3 [−2,5; −0,2] | −0,3 [−1,2; +0,6] |
 | HGB − IDW | −1,2 [−2,1; −0,4] | −0,5 [−1,5; +0,4] |
-| HGB − Ridge | −2,1 [−3,0; −1,3] | n. d. |
+| HGB − Ridge | −2,1 [−3,0; −1,3] | −1,3 [−2,2; −0,5] |
 | Media − HGB | −0,5 [−0,9; −0,01] | −0,8 [−1,4; −0,3] |
 
-En todo el año, el MAE semanal es del 7,9 % con HGB, el 9,0 % con el coeficiente mensual, el 9,1 % con la IDW y el 10,4 % con la estación más cercana (tabla S2). De abril a septiembre baja y las diferencias se estrechan: 7,0, 7,8, 7,2 y 8,3 % (tabla 1). En verano, la IDW iguala o mejora a HGB (6,6 frente a 6,8 %). Que 2026 salga mejor (6,9 %) no se debe a su calendario. Con la mezcla de meses de 2020–2025 da lo mismo, y 2020–2025 con los mismos meses de enero a octubre da 7,5 %. 2026 es un año algo más fácil.
+En todo el año, el MAE semanal es del 7,9 % con HGB, el 9,0 % con el coeficiente mensual, el 9,1 % con la IDW, el 9,2 % con la corrección física y el 10,4 % con la estación más cercana (tabla S2). De abril a septiembre baja y las diferencias se estrechan (tabla 1). En verano, la IDW iguala o mejora a HGB (6,6 frente a 6,8 %). Con la estación como unidad, HGB − corrección física empata también en la semana (−1,3; *jackknife* [−4,5; +1,9]), y Media − HGB incluye el 0. Que 2026 salga mejor no se debe a su calendario: con la mezcla de meses de 2020–2025 da lo mismo. 2026 es un año algo más fácil.
 
-El error relativo apenas baja al acumular días (RMSE semanal del 10,6 %, mensual del 9,3 %), porque cada sitio tiene un error propio que persiste. En HGB, el 37 % de la suma de cuadrados del error semanal es el sesgo medio de cada estación, el 12 % su variación por temporada y el 51 % un residuo semana a semana. En la IDW, el sesgo por estación pesa más (52 %, 8 % y 40 %). Lo que HGB gana a la IDW en la semana viene de ese sesgo por estación; en el residuo, la IDW es algo mejor.
+***Skill* frente a la climatología.** Repetir para cada semana la ET0 media de esa semana en 2004–2019 ya da un error del 11,6 % con la climatología de la propia estación, y del 14,0 % con la de la estación más cercana, que es la que tendría una finca sin estación. Frente a esta última, el *skill* es de 0,44 para HGB, 0,47 para la media, 0,36 para el coeficiente mensual, 0,35 para la IDW, 0,34 para la corrección física y 0,26 para la estación más cercana. Open-Meteo sin corregir es peor que la climatología (−0,44). De abril a septiembre, el *skill* de HGB frente a la climatología de la estación más cercana es de 0,39.
+
+En HGB, el 37 % de la suma de cuadrados del error semanal es el sesgo medio de cada estación, el 12 % su variación por temporada y el 51 % un residuo semana a semana. En la IDW, el sesgo por estación pesa más (52 %, 8 % y 40 %). Lo que HGB gana a la IDW en la semana viene de ese sesgo por estación; en el residuo, la IDW es algo mejor.
 
 ### 3.4 Lejos de la red (indicio)
 
@@ -150,7 +222,7 @@ Dejando fuera una isla entera (3 estaciones), HGB tiene un RMSE diario de 0,509 
 
 ### 3.5 Agua de riego
 
-Con la ET0 de Open-Meteo sin corregir, el balance hídrico riega de más en todos los cultivos: de +10,2 % en el tomate a +29,2 % en los cítricos (suelo franco-arenoso; riego neto de referencia de 315 a 641 mm/año según el cultivo). Con cualquier otra fuente, el sesgo del riego anual queda entre −0,3 y +4,1 % (con HGB, entre +1,2 y +2,5 %).
+Con la ET0 de Open-Meteo sin corregir, el balance hídrico riega de más en todos los cultivos. Va de +10,2 % en el tomate a +29,2 % en los cítricos (suelo franco-arenoso; riego neto de referencia de 315 a 641 mm/año según el cultivo). Con las demás fuentes, el sesgo del riego anual queda entre −0,3 y +4,1 % (con HGB, entre +1,2 y +2,5 %). La excepción es la corrección física, que riega algo de más (+4,0 a +6,7 %), en línea con su sesgo diario de +0,128 mm/día.
 
 **Tabla 4.** Error del riego anual por estación-año (|e|, %), suelo franco-arenoso, 48 estación-años (descriptivo): media y, para HGB, percentil 90.
 
@@ -158,13 +230,14 @@ Con la ET0 de Open-Meteo sin corregir, el balance hídrico riega de más en todo
 |---|---|---|---|---|---|---|
 | Open-Meteo sin corregir | 23,4 | 16,7 | 23,4 | 20,6 | 29,9 | 12,6 |
 | Estación más cercana | 12,4 | 10,8 | 13,3 | 11,5 | 14,4 | 8,4 |
-| Open-Meteo × coeficiente mensual | 9,5 | 7,9 | 11,2 | 8,9 | 10,9 | 7,5 |
 | IDW de la red | 10,9 | 9,9 | 11,9 | 9,8 | 12,3 | 6,9 |
+| Open-Meteo × coeficiente mensual | 9,5 | 7,9 | 11,2 | 8,9 | 10,9 | 7,5 |
+| PM con viento corregido | 10,3 | 9,3 | 11,3 | 8,5 | 11,8 | 7,9 |
 | Open-Meteo + HGB | 7,8 | 6,9 | 9,1 | 8,4 | 9,1 | 6,3 |
 | Media HGB + IDW | 8,2 | 7,6 | 9,4 | 7,8 | 8,9 | 5,7 |
 | *HGB, percentil 90* | *16,5* | *14,9* | *26,3* | *24,1* | *24,6* | *15,4* |
 
-HGB tiene la media más baja en los seis cultivos entre las fuentes que no usan la red del día. Pero con IC solo gana con claridad a Open-Meteo sin corregir (los 6 cultivos) y a la estación más cercana (4 de 6; no en viña ni tomate). **Frente al coeficiente mensual no hay diferencia significativa en ningún cultivo**, frente a la IDW la hay en 3 (césped, almendro y cítricos), y la media empata con HGB en todos. En el suelo franco-arcilloso, el error medio de las fuentes distintas de Open-Meteo sin corregir va del 6 % (media, tomate) al 21 % (estación más cercana, olivo); con HGB, del 6 al 10 %.
+HGB tiene la media más baja en los seis cultivos entre las fuentes que no usan la red del día. Pero con IC solo gana con claridad a Open-Meteo sin corregir (los 6 cultivos) y a la estación más cercana (4 de 6; no en viña ni tomate). **Frente al coeficiente mensual no hay diferencia significativa en ningún cultivo.** Frente a la IDW la hay en 3 (césped, almendro y cítricos). La media empata con HGB en todos. Frente a la corrección física, HGB tiene entre 0,2 y 2,8 puntos menos de error. Solo es significativo por bloques en el césped (−2,5 [−4,9; −0,0]), y con el IC por estación incluye el 0 en los 6 cultivos. En el suelo franco-arcilloso, el error medio de las fuentes distintas de Open-Meteo sin corregir va del 6 % (media, tomate) al 21 % (estación más cercana, olivo); con HGB, del 6 al 10 %.
 
 **La finca peor servida importa más que la media.** En 1 de cada 10 estación-años, HGB se desvía del riego de referencia más de un 15–26 % según el cultivo, frente al 24–52 % de Open-Meteo sin corregir. El peor caso es la viña en IB05 en 2024 (39,2 %). La mediana es pequeña (2–8 %): el error típico es bajo, pero la cola es ancha y se concentra en pocas estación-años.
 
@@ -174,67 +247,87 @@ HGB tiene la media más baja en los seis cultivos entre las fuentes que no usan 
 - Que HGB fuera la fuente más fiel en al menos 4 de 6 cultivos con IC solo se cumplió en 3.
 - Que todas las fuentes corregidas quedaran a menos de 5 puntos falló por la estación más cercana (hasta 10,4 puntos en el olivo arcilloso).
 
+### 3.6 Viento de SiAR y entorno regado
+
+**Deriva.** El viento de SiAR baja con los años en 7 de las 9 estaciones (pendiente de Sen, p < 0,05). Las mayores bajadas son las de IB10 (−4,5 %/año), IB08 (−3,6) e IB05 (−2,0). Frente a su AEMET vecina, el cociente deriva más de un 2 %/año en IB10 (−4,9), IB08 (−2,9) e IB04 (−2,1). En esas tres, la referencia no es homogénea en el tiempo, por el sensor o por el entorno; no se puede separar sin visitarlas. IB08 e IB10 son también las estaciones de las que sale la ventaja de HGB sobre la corrección física (lectura post hoc).
+
+**Entorno regado.** La fracción regada del SIGPAC a 500 m, 1 km y 5 km de cada estación no ordena ni el cociente de viento SiAR/AEMET (ρ de Spearman −0,50, −0,48 y −0,30; p orientativos ≥ 0,17) ni el sesgo de HGB por estación (ρ de +0,20 a +0,33). IB08, la estación más abrigada (0,29 veces el viento de su AEMET), no tiene regadío alrededor. El abrigo parece local, por obstáculos junto al mástil, más que un efecto del regadío del entorno. Con 9 puntos es ausencia de señal, no prueba de ausencia.
+
+**Cobertura.** De las 19.796 ha regadas de Baleares (SIGPAC, superficie por coeficiente de regadío), el 32 % está a menos de 5 km de una estación SiAR, el 71 % a menos de 10 km y el 95 % a menos de 20 km. Menorca es la excepción: el 27 % está a menos de 10 km y el 28 % a 20–30 km, todo de una sola estación, IB08.
+
 ## 4. Discusión
 
-**Corregir la rejilla es lo que más importa.** El sesgo de Open-Meteo (+18,7 % en la ET0 semanal) cuesta entre un 10 % y un 29 % de agua, y se debe sobre todo al viento. Cualquier corrección lo elimina casi entero. Corregir solo el viento, sin aprendizaje automático, consigue la mayor parte de la mejora, y el coeficiente mensual, como ya proponían Paredes et al. (2018) para el ERA-Interim, queda igual. Como no depende de la altitud, la corrección física podría transferirse mejor a otras regiones. Entre las demás fuentes, la estación más cercana es la que más se desvía en el riego. También en el Júcar se aleja de la ET0 interpolada (Garcia-Prats et al., 2023).
+**El resultado sólido es el sesgo de Open-Meteo, y una corrección sencilla basta.** El sesgo de Open-Meteo frente a SiAR (+18,7 % en la ET0 semanal) cuesta entre un 10 % y un 29 % de agua, y se debe sobre todo al viento. Pero solo en parte es un error de Open-Meteo. Frente a AEMET, Open-Meteo da un 30 % más de viento, y casi nada en verano. La mayor parte de la diferencia está en que las estaciones SiAR, abrigadas, registran un 40 % menos de viento que AEMET. Corregir solo el viento con un cociente mensual consigue casi lo mismo que HGB, sin aprendizaje automático y sin la altitud. El coeficiente mensual, como ya proponían Paredes et al. (2018) para el ERA-Interim, queda igual. Encaja con lo anterior: lo que más aprende el modelo es a bajar el viento de Open-Meteo hasta el de SiAR.
 
-**Cerca de la red, lo mejor es combinar.** La media de HGB y la IDW del día es la única ventaja fijada como hipótesis que se confirmó en un año nuevo. Necesita que SiAR haya publicado el día; lejos de la red, sumar la IDW empeora.
+**Qué ET0 se está aprendiendo.** Todas las correcciones aprenden la ET0 agraria de SiAR, con el abrigo de sus emplazamientos. Es la que usa el regante que sigue a SiAR, y por eso es la referencia adecuada para este servicio. Pero no es la ET0 de un emplazamiento estándar FAO-56, y no conviene presentarla como «la ET0 verdadera». En tres estaciones, además, esa referencia deriva con los años (3.6).
 
-**HGB es una opción equivalente que no depende de la red, no una mejora demostrada.** Su ventaja sobre el coeficiente mensual y la estación más cercana es significativa en estos 9 sitios, pero no demuestra relevancia, no se sostiene con la estación como unidad y depende en parte de la altitud como identificador del sitio. Empata con la IDW, y en el riego no se distingue del coeficiente mensual. Corregir reanálisis con aprendizaje automático, por tanto, no supera aquí de forma generalizable a una corrección mensual. Su valor práctico es que no necesita la red del día ni una estación cerca, y que una corrección análoga, entrenada con previsiones, sirve para prever la ET0: el modelo entrenado con reanálisis solo vale hasta 3–4 días de plazo. El posprocesado de previsiones de ET0 está bien documentado (Medina y Tian, 2020; Yang et al., 2021); su evaluación con capturas reales está en curso.
+**Entre las fuentes corregidas, la estación más cercana es la peor.** Como en el Júcar (Garcia-Prats et al., 2023), copiar la estación más cercana es lo que más se desvía de la ET0 del punto, y en el riego es la única fuente corregida que se aleja más de 5 puntos.
 
-**El error que queda es sobre todo de cada sitio.** Cerca de la mitad del error semanal es sistemático (el sesgo de la estación y su variación por temporada), y la finca peor servida se desvía bastante más que la media. Mejorarlo requiere información sobre el emplazamiento (terreno, entorno regado), no más variables meteorológicas. Para una parcela de secano, cuyo entorno no se parece al de ninguna estación de entrenamiento, el sesgo podría ser distinto.
+**Cerca de la red, lo mejor es combinar.** La media de HGB y la IDW del día es la única ventaja fijada como hipótesis que se confirmó en un año nuevo, y se sostiene con la estación como unidad. Necesita que SiAR haya publicado el día; lejos de la red, sumar la IDW empeora. En Baleares, el 71 % de la superficie regada está a menos de 10 km de una estación SiAR, pero en Menorca solo el 27 %.
+
+**HGB es una opción equivalente que no depende de la red, no una mejora demostrada.** Su ventaja sobre el coeficiente mensual y la estación más cercana es significativa en estos 9 sitios. En 2020–2025 no demuestra relevancia ni se sostiene con la estación como unidad, aunque en 2026 sí lo hace. Depende en parte de la altitud como identificador del sitio, no se distingue de la corrección física y, en el riego, tampoco del coeficiente mensual. Su valor práctico es que no necesita la red del día ni una estación cerca, y que una corrección análoga, entrenada con previsiones, sirve para prever la ET0; el modelo entrenado con reanálisis solo vale hasta 3–4 días de plazo. El posprocesado de previsiones de ET0 está bien documentado (Medina y Tian, 2020; Yang et al., 2021); su evaluación con capturas reales está en curso.
+
+**Un servicio tendría que recalibrar.** El sesgo de HGB cambió de signo en 2026 y salta más de 0,1 mm/día de un año a otro en 7 de las 9 estaciones. Open-Meteo cambia de modelo sin avisar, y la referencia SiAR deriva en algunas estaciones. Cualquier corrección, física o con aprendizaje automático, tendría que recalcularse periódicamente con los datos recientes de la red.
+
+**El error que queda es sobre todo de cada sitio.** Cerca de la mitad del error semanal es sistemático (el sesgo de la estación y su variación por temporada), y la finca peor servida se desvía bastante más que la media. No parece venir del regadío del entorno (3.6), sino del abrigo local de cada estación. Para una parcela de secano o bien expuesta, el sesgo frente a su ET0 real podría ser distinto.
+
+**Extensión en curso.** El mismo diseño se está aplicando a 127 estaciones SiAR de Andalucía y Extremadura (2020–2025, estación no vista). Allí, la media de HGB e IDW también da el menor error (9,2 % de MAE semanal; RMSE diario 0,544 mm/día), frente al 9,4 % de la IDW. HGB con la altitud como entrada (10,6 %) no mejora al coeficiente mensual (10,1 %). La altitud vuelve a actuar como identificador del sitio y produce fallos sistemáticos en estaciones de altitud parecida. El modelo de Baleares, aplicado sin reentrenar, da un 14,1 %: hay que entrenar con estaciones de la zona. En una segunda lectura del mismo test (06.1), un HGB sin la altitud y entrenado con 2017–2019, elegido solo con 2004–2019, da un 8,8 % y gana al coeficiente mensual (9,8 %), también con la estación como unidad. Mantiene el 8,8 % aunque se escondan las estaciones a menos de 50 o 100 km, mientras la IDW sube al 9,9 y al 10,8 %. Al ser una segunda lectura de datos ya vistos, no es confirmatoria; la confirmación ciega en Castilla-La Mancha y Murcia (estudio 07) está prerregistrada, e incluye la corrección física como brazo propio.
 
 **Fuente con licencia comercial.** La API gratuita de Open-Meteo solo permite uso no comercial; con la misma metodología, ERA5 de Copernicus (Hersbach et al., 2020) quedó a +0,026 mm/día de Open-Meteo, equivalente con un margen estrecho.
 
 **Limitaciones.**
 
-- **Referencia.** La referencia es una ET0 calculada, no medida, y representa un entorno regado. Los modelos que van bien frente a una ET0 calculada pierden precisión cuando se evalúan con lisímetro (Martí et al., 2015).
-- **Viento de SiAR.** El diagnóstico depende de que el viento de SiAR sea correcto y esté a 2 m. Esa altura está documentada para la red, no verificada en cada estación. No se ha analizado la tendencia del viento ni se ha comparado con AEMET.
-- **Definición del día.** No se sabe cómo define SiAR el día, y un desfase en el límite del día afectaría a las temperaturas extremas.
+- **Referencia.** Es una ET0 calculada, no medida, con el abrigo de las estaciones SiAR. Los modelos que van bien frente a una ET0 calculada pierden precisión cuando se evalúan con lisímetro (Martí et al., 2015).
+- **Árbitro del viento.** AEMET no es una verdad absoluta. La altura de su anemómetro (10 m) solo está documentada en 4 estaciones, y algunas han cambiado de emplazamiento. La conclusión se apoya en que 8 de 9 pares coinciden y en los aeropuertos. La deriva del viento de SiAR no se puede atribuir al sensor o al entorno sin visitar las estaciones. La altura de 2 m del anemómetro de SiAR está documentada para la red, no verificada en cada estación. [PENDIENTE tutor: redacción, por solaparse con trabajos en curso del grupo.]
+- **Definición del día.** No se sabe qué intervalo horario cubre el registro diario de SiAR, y un desfase en el límite del día afectaría a las temperaturas extremas.
 - **Reanálisis.** Asimila observaciones de superficie, así que «sin estación» no equivale a «sin observaciones cercanas».
-- **Emplazamientos.** Son 9 estaciones bajas, costeras y en regadío, y no se sabe a qué distancia de ellas está la superficie regada típica de Baleares. Los resultados valen para emplazamientos de ese tipo, no para cualquier parcela.
-- **Estadística.** Con 9 estaciones, los IC que tratan el sitio como unidad son poco potentes, y los de bloques salen algo estrechos. La métrica semanal y las comprobaciones de robustez se añadieron después.
-- **Más allá de Baleares.** El proyecto se está repitiendo en Andalucía y Extremadura, con más estaciones, relieve y distancias intermedias.
+- **Emplazamientos.** Son 9 estaciones bajas, costeras y en regadío; los resultados valen para emplazamientos de ese tipo.
+- **Estadística.** Con 9 estaciones, la inferencia por estación es limitada, y los IC de bloques salen algo estrechos. La métrica semanal, la corrección física y las comprobaciones de robustez se añadieron después.
 
 ## 5. Conclusiones
 
-1. En Baleares, la ET0 de Open-Meteo sin corregir sobreestima (sesgo +0,542 mm/día; +18,7 % en la semana), sobre todo por el viento, y en un balance FAO-56 lleva a regar entre un 10 % y un 29 % de más.
-2. Cualquier corrección elimina casi todo ese sesgo, también una corrección física del viento sin aprendizaje automático (0,463 mm/día). La estación más cercana es la peor de las fuentes corregidas. En emplazamientos de tipo SiAR no usados para entrenar, las fuentes corregidas quedan cerca: RMSE diario de 0,433 mm/día con HGB, 0,434 con la IDW, 0,483 con el coeficiente mensual y 0,484 con la estación más cercana. De abril a septiembre, el error de la ET0 semanal es del 7,0, 7,2, 7,8 y 8,3 %.
-3. Cerca de la red, la media de HGB y la IDW del día da el menor error (0,377 mm/día; 6,2 % semanal de abril a septiembre), y su ventaja sobre HGB se confirmó en 2026 (−0,052 [−0,072; −0,032]).
-4. Open-Meteo corregido con HGB es una opción equivalente que no necesita la red del día. Su ventaja sobre el coeficiente mensual y la estación más cercana se repite en 2026 (−0,064 y −0,083 mm/día), pero es pequeña, de relevancia no demostrada y no generalizable con 9 estaciones. Depende en parte de la altitud (sin ella, deja de ganar a la estación más cercana y pierde frente a la IDW), apenas mejora la corrección física del viento y en el riego no se distingue del coeficiente mensual.
-5. La siguiente mejora está en el sesgo propio de cada sitio, que es cerca de la mitad del error semanal, y en la lluvia.
+1. En Baleares, la ET0 de Open-Meteo sin corregir sobreestima la de SiAR (sesgo +0,542 mm/día; +18,7 % en la semana) y lleva a regar entre un 10 % y un 29 % de más. La causa principal es el viento. Open-Meteo da el doble que SiAR, pero solo un 30 % más que AEMET; la mayor parte de la diferencia es que las estaciones SiAR, abrigadas, miden poco viento.
+2. Una corrección sencilla del sesgo, sobre todo del viento, consigue casi lo mismo que el modelo. La PM con el viento corregido da 0,463 mm/día y HGB 0,433, un empate cuando la estación es la unidad; en el riego tampoco se distinguen. La estación más cercana es la peor de las fuentes corregidas. De abril a septiembre, el error de la ET0 semanal es del 7,0 % con HGB, el 7,2 % con la IDW, el 7,7 % con la corrección física, el 7,8 % con el coeficiente mensual y el 8,3 % con la estación más cercana.
+3. Cerca de la red, la media de HGB y la IDW del día da el menor error (0,377 mm/día; 6,2 % semanal de abril a septiembre). Su ventaja sobre HGB se confirmó en 2026 (−0,052 [−0,072; −0,032]) y se sostiene con la estación como unidad.
+4. HGB es una opción equivalente que no necesita la red del día. Su ventaja sobre el coeficiente mensual y la estación más cercana es pequeña en 2020–2025 y mayor en 2026 (−0,064 y −0,083 mm/día, que se sostienen por estación). Depende en parte de la altitud: sin ella, deja de ganar a la estación más cercana y pierde frente a la IDW.
+5. Las correcciones aprenden la ET0 agraria de SiAR, con su abrigo, no la de un emplazamiento estándar. Como su sesgo cambió de signo en 2026, un servicio tendría que recalibrarlas con datos recientes.
 
 ## Declaraciones
 
 **Uso de inteligencia artificial.** El código, el análisis y la redacción se hicieron con ayuda de modelos de lenguaje (ChatGPT en la fase previa del proyecto; Claude, de Anthropic, en los análisis de esta comunicación y en revisiones simuladas del texto). Los autores decidieron las preguntas, aprobaron cada protocolo antes de ejecutarlo, revisaron los resultados y son responsables del contenido.
 
-**Datos y código.** Código, criterios, datos derivados y resultados en un repositorio público: https://github.com/lependens/Capitulo-2. El código está bajo licencia Apache-2.0, y los documentos, criterios y datos derivados propios bajo CC BY 4.0. Cada estudio guarda el SHA256 de sus entradas, y las predicciones se reproducen exactamente al volver a ejecutar. La fecha de cada criterio está en el historial del repositorio, que controlan los autores: no es un prerregistro externo. [PENDIENTE: versión archivada con DOI en Zenodo, con las respuestas originales de la API.]
+**Datos y código.** Código, criterios, datos derivados y resultados en un repositorio público: https://github.com/lependens/Capitulo-2, archivado en Zenodo (doi:10.5281/zenodo.25065552, versión citada) [PENDIENTE: DOI general, «Cite all versions»]. El código está bajo licencia Apache-2.0. Los documentos, criterios y datos derivados propios están bajo CC BY 4.0, salvo los agregados del SIGPAC, que van bajo CC BY-SA. Cada estudio guarda el SHA256 de sus entradas, y las predicciones se reproducen exactamente al volver a ejecutar. La fecha de cada criterio está en el historial del repositorio, que controlan los autores: no es un prerregistro externo.
 
-**Agradecimientos.** Al SiAR (Ministerio de Agricultura, Pesca y Alimentación) por los datos de sus estaciones (fuente: SiAR, Ministerio de Agricultura, Pesca y Alimentación), y a Open-Meteo y al Copernicus Climate Change Service por sus datos abiertos (CC BY 4.0). Los datos derivados incluyen modificaciones de los originales.
+**Agradecimientos.** Al SiAR (Ministerio de Agricultura, Pesca y Alimentación) por los datos de sus estaciones (fuente: SiAR, Ministerio de Agricultura, Pesca y Alimentación); a AEMET por sus datos de viento (fuente: AEMET); al FOGAIBA por el SIGPAC (SIGPAC, FOGAIBA, Govern de les Illes Balears, IDEIB); y a Open-Meteo y al Copernicus Climate Change Service por sus datos abiertos (CC BY 4.0). Los datos derivados incluyen modificaciones de los originales.
 
 ## Referencias
 
+- AEMET. *AEMET OpenData*: valores climatológicos diarios. Agencia Estatal de Meteorología. https://opendata.aemet.es (datos de 2004 a 2025).
 - Allen, R. G. (1996). Assessing integrity of weather data for reference evapotranspiration estimation. *Journal of Irrigation and Drainage Engineering*, 122(2), 97–106. doi:10.1061/(ASCE)0733-9437(1996)122:2(97)
 - Allen, R. G., Pereira, L. S., Raes, D., y Smith, M. (1998). *Crop evapotranspiration: guidelines for computing crop water requirements.* FAO Irrigation and Drainage Paper 56. FAO, Roma.
 - Carricondo-Antón, J. M., Garcia-Prats, A., Jiménez-Bello, M. A., Manzano-Juárez, J., López-Pérez, E., y Pulido-Velazquez, M. (2023). Determinación espacial de ETo mediante procedimientos dinámicos apoyado en estaciones agroclimáticas. *XXXIX Congreso Nacional de Riegos*, Úbeda, B-05. doi:10.17561/XXXIX_CNR.B-05-2023
+- ECMWF (2026). *Changes to the forecasting system* (ciclos del IFS 47r1 a 50r1). European Centre for Medium-Range Weather Forecasts. https://www.ecmwf.int/en/forecasts/documentation-and-support/changes-ecmwf-model
 - Fan, J., Ma, X., Wu, L., Zhang, F., Yu, X., y Zeng, W. (2019). Light Gradient Boosting Machine: an efficient soft computing model for estimating daily reference evapotranspiration with local and external meteorological data. *Agricultural Water Management*, 225, 105758. doi:10.1016/j.agwat.2019.105758
 - Gao, R., Safeeq, M., Abatzoglou, J. T., y Viers, J. H. (2026). Multi-scale assessment of wavelet-guided deep learning for reference evapotranspiration forecasting to support vineyard water management. *Agricultural Water Management*, 338. doi:10.1016/j.agwat.2026.110892
 - Garcia-Prats, A., Carricondo-Antón, J. M., Jiménez-Bello, M. A., Manzano Juárez, J., López-Pérez, E., y Pulido-Velazquez, M. (2023). Dynamic procedure for daily PM56 ETo mapping conducive to site-specific irrigation recommendations in areas covered by agricultural weather networks. *Agricultural Water Management*, 287, 108415. doi:10.1016/j.agwat.2023.108415
 - Garcia-Prats, A., Carricondo-Antón, J. M., Ippolito, M., De Caro, D., Jiménez-Bello, M. A., Manzano-Juárez, J., y Pulido-Velazquez, M. (2025). High-resolution spatially interpolated FAO Penman-Monteith crop reference evapotranspiration maps of Sicily Island (Italy) and Jucar River system (Spain) using AgERA5 and ERA5-Land reanalysis datasets. *Journal of Hydrology: Regional Studies*, 60, 102531. doi:10.1016/j.ejrh.2025.102531
 - Hersbach, H., et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146, 1999–2049. doi:10.1002/qj.3803
-- Iglesias Franco, J. M. (2026). *La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico.* [PENDIENTE: DOI]
+- Iglesias Franco, J. M. (2026). *La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico* (en el repositorio Capitulo-2). Zenodo. doi:10.5281/zenodo.25065552 [PENDIENTE: DOI general]
 - Ippolito, M., De Caro, D., Cannarozzo, M., Provenzano, G., y Ciraolo, G. (2024). Evaluation of daily crop reference evapotranspiration and sensitivity analysis of FAO Penman-Monteith equation using ERA5-Land reanalysis database in Sicily, Italy. *Agricultural Water Management*, 295, 108732. doi:10.1016/j.agwat.2024.108732
+- MAPA (s. f.). *Manual técnico de la Web API del SiAR*. Ministerio de Agricultura, Pesca y Alimentación. https://servicio.mapa.gob.es/siarweb/documentos/manuales/ManualTecnico_WEB_API_SIAR.pdf
 - MAPA (2025). *Manual de uso de la web SiAR* (septiembre de 2025), apartado 4.2.2.1. Ministerio de Agricultura, Pesca y Alimentación. https://servicio.mapa.gob.es/siarweb/documentos/manuales/ManualUsoWebSiAR.pdf
 - Martí, P., González-Altozano, P., López-Urrea, R., Mancha, L. A., y Shiri, J. (2015). Modeling reference evapotranspiration with calculated targets. Assessment and implications. *Agricultural Water Management*, 149, 81–90. doi:10.1016/j.agwat.2014.10.028
+- Martí, P., González-Altozano, P., y Gasque, M. (2011). Reference evapotranspiration estimation without local climatic data. *Irrigation Science*, 29(6), 479–495. doi:10.1007/s00271-010-0243-3
 - Martins, D. S., Paredes, P., Raziei, T., Pires, C., Cadima, J., y Pereira, L. S. (2017). Assessing reference evapotranspiration estimation from reanalysis weather products. An application to the Iberian Peninsula. *International Journal of Climatology*, 37, 2378–2397. doi:10.1002/joc.4852
 - Medina, H., y Tian, D. (2020). Comparison of probabilistic post-processing approaches for improving numerical weather prediction-based daily and weekly reference evapotranspiration forecasts. *Hydrology and Earth System Sciences*, 24, 1011–1030. doi:10.5194/hess-24-1011-2020
-- Paredes, P., Martins, D. S., Pereira, L. S., Cadima, J., y Pires, C. (2018). Accuracy of daily estimation of grass reference evapotranspiration using ERA-Interim reanalysis products with assessment of alternative bias correction schemes. *Agricultural Water Management*, 210, 340–353. [PENDIENTE: DOI]
+- Paredes, P., Martins, D. S., Pereira, L. S., Cadima, J., y Pires, C. (2018). Accuracy of daily estimation of grass reference evapotranspiration using ERA-Interim reanalysis products with assessment of alternative bias correction schemes. *Agricultural Water Management*, 210, 340–353. doi:10.1016/j.agwat.2018.08.003
 - Peddinti, S. R. (2026). Lead-time and cumulative-error evaluation of NBM-derived reference evapotranspiration forecasts using CIMIS records in California. *Agricultural Water Management*, 337, 110857. doi:10.1016/j.agwat.2026.110857
 - Pedregosa, F., et al. (2011). Scikit-learn: machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
 - Pelosi, A. (2023). Performance of the Copernicus European Regional Reanalysis (CERRA) dataset as proxy of ground-based agrometeorological data. *Agricultural Water Management*, 289, 108556. doi:10.1016/j.agwat.2023.108556
 - Pelosi, A., y Chirico, G. B. (2021). Regional assessment of daily reference evapotranspiration: can ground observations be replaced by blending ERA5-Land meteorological reanalysis and CM-SAF satellite-based radiation data? *Agricultural Water Management*, 258, 107169. doi:10.1016/j.agwat.2021.107169
 - Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40, 913–929. doi:10.1111/ecog.02881
 - SiAR (2026). Sistema de Información Agroclimática para el Regadío. Ministerio de Agricultura, Pesca y Alimentación. https://servicio.mapa.gob.es/siarweb/ (datos descargados hasta octubre de 2026).
+- SIGPAC de les Illes Balears (2026). FOGAIBA, Govern de les Illes Balears (IDEIB). Cartografía de agosto de 2026, CC BY-SA.
 - Tomas-Burguera, M., et al. (2018). Optimal interpolation scheme to generate reference crop evapotranspiration. *Journal of Hydrology*, 560, 202–219. doi:10.1016/j.jhydrol.2018.03.025
 - Tomas-Burguera, M., Vicente-Serrano, S. M., Beguería, S., Reig, F., y Latorre, B. (2019). Reference crop evapotranspiration database in Spain (1961–2014). *Earth System Science Data*, 11, 1917–1930. doi:10.5194/essd-11-1917-2019
 - Tunca, E., Novák, V., Šařec, P., y Köksal, E. S. (2026). Optimizing reference evapotranspiration estimation in data-scarce regions using ERA5 reanalysis and machine learning. *Agronomy*, 16(2), 253. doi:10.3390/agronomy16020253
@@ -243,7 +336,7 @@ HGB tiene la media más baja en los seis cultivos entre las fuentes que no usan 
 - Yang, Q., Wang, Q. J., Hakala, K., y Tang, Y. (2021). Bias-correcting input variables enhances forecasting of reference crop evapotranspiration. *Hydrology and Earth System Sciences*, 25, 4773–4788. doi:10.5194/hess-25-4773-2021
 - Zippenfenig, P. (2023). *Open-Meteo.com Weather API.* Zenodo. doi:10.5281/zenodo.7970649
 - [PENDIENTE: documento concreto de IFAPA o IVIA sobre recomendaciones semanales de riego, si se cita la práctica de asesoramiento.]
-- [PENDIENTE tutor: trabajos del grupo relacionados; Martí y Gasque (2010) y Shiri et al. (2013), propuestos por el revisor 2, sin verificar.]
+- [PENDIENTE tutor: trabajos del grupo relacionados; Shiri et al. (2014), propuesto por el revisor 2 como «2013», por confirmar.]
 
 ## Material suplementario
 
@@ -258,7 +351,7 @@ HGB tiene la media más baja en los seis cultivos entre las fuentes que no usan 
 | Cítricos (70 % de copa) | 0,70 / 0,65 / 0,70 | 60–90–120–95 | 1 ene | — | 1,2 | 0,50 |
 | Tomate de verano | 0,60 / 1,15 / 0,80 | 30–40–45–30 | 15 abr | — | 0,7 | 0,40 |
 
-**Tabla S2.** Error por fuente en la estación no usada para entrenar, todas las métricas. Semanal: % de la ET0 semanal media.
+**Tabla S2.** Error por fuente en la estación no usada para entrenar, todas las métricas (n. d.: no calculado; son variantes de sensibilidad). Semanal: % de la ET0 semanal media.
 
 | Fuente | RMSE diario 2020–25 (mm/día) | RMSE diario 2026 (mm/día) | MAE semanal 2020–25 | MAE semanal abr–sep 2020–25 | MAE semanal 2026 | Sesgo semanal 2020–25 | Sesgo semanal 2026 |
 |---|---|---|---|---|---|---|---|
@@ -266,13 +359,15 @@ HGB tiene la media más baja en los seis cultivos entre las fuentes que no usan 
 | Estación más cercana | 0,484 | 0,522 | 10,4 % | 8,3 % | 8,6 % | +1,3 % | +1,4 % |
 | Open-Meteo × coeficiente mensual | 0,483 | 0,503 | 9,0 % | 7,8 % | 8,5 % | −0,1 % | −4,4 % |
 | Open-Meteo × coeficiente de la estación más cercana | 0,507 | n. d. | n. d. | n. d. | n. d. | n. d. | n. d. |
+| Open-Meteo × IDW de los coeficientes mensuales | 0,497 | 0,493 | 9,7 % | n. d. | 8,1 % | n. d. | n. d. |
+| Open-Meteo, regresión mensual con término independiente | 0,481 | 0,503 | 9,1 % | n. d. | 8,5 % | n. d. | n. d. |
 | IDW de la red | 0,434 | 0,457 | 9,1 % | 7,2 % | 7,5 % | +1,6 % | +1,4 % |
-| Open-Meteo + Ridge | 0,484 | n. d. | 10,1 % | n. d. | n. d. | n. d. | n. d. |
+| Open-Meteo + Ridge | 0,484 | 0,491 | 10,1 % | 8,1 % | 8,3 % | n. d. | n. d. |
 | Open-Meteo + HGB | 0,433 | 0,439 | 7,9 % | 7,0 % | 6,9 % | +1,4 % | −2,1 % |
 | Open-Meteo + HGB, datos del mismo día | — | 0,462 | — | — | 7,3 % | — | −4,4 % |
 | Media HGB + IDW | 0,377 | 0,388 | 7,4 % | 6,2 % | 6,1 % | +1,5 % | −0,3 % |
 | HGB con termohigrómetro | 0,396 | 0,388 | 7,8 % | n. d. | 6,1 % | +3,0 % | +0,5 % |
-| PM con viento corregido (post hoc) | 0,463 | n. d. | 9,2 % | n. d. | n. d. | n. d. | n. d. |
+| PM con viento corregido (post hoc) | 0,463 | 0,455 | 9,2 % | 7,7 % | 7,2 % | n. d. | n. d. |
 
 *n: 19.251 días y 2.719 semanas (2020–2025; 1.348 de abril a septiembre); 2.664 días y 353 semanas (2026). n. d.: no calculado. «Datos del mismo día»: HGB aplicado a la salida operativa de Open-Meteo (`historical_forecast`) en lugar del reanálisis, que llega con unos 5 días de retraso.*
 
@@ -283,8 +378,20 @@ HGB tiene la media más baja en los seis cultivos entre las fuentes que no usan 
 | Cifra | Fichero |
 |---|---|
 | RMSE diario 2020–2025, Ridge, H1 (Δ = −0,049809) y H2 con IC de bloques, HGB − Ridge, HGB − IDW, coeficiente de la estación más cercana, sesgo diario 2020–2025 | `studies/03_2_loso_openmeteo_ml/results/metrics_global.csv`, `paired_ci.csv` |
-| Por estación (figura 1) | `studies/03_3_om_red_residual/results/metrics_by_station.csv` |
-| IC por estación (*bootstrap*, *jackknife*, signos) | `studies/08_robustez_comunicacion/results/e2_ic_por_estacion.csv` |
+| Por estación (figura 1) | `studies/03_3_om_red_residual/results/metrics_by_station.csv`; físico y distancias del 08.1 |
+| IC por estación (*bootstrap*, *jackknife*, signos), 2020–2025 | `studies/08_robustez_comunicacion/results/e2_ic_por_estacion.csv` |
+| IC por estación en 2026 (H1, H2, HGB − IDW) | `studies/08_1_robustez_2/results/e9_2026_ic_por_estacion.csv` |
+| MAE de abril a septiembre con IC, todas las fuentes, 2020–2025 y 2026 | `studies/08_1_robustez_2/results/e9_abr_sep_mae_ic.csv` |
+| IDW de coeficientes y regresión con término independiente | `studies/08_1_robustez_2/results/e11_metricas.csv`, `e11_comparaciones.csv`; README del 08.1 |
+| Sesgo por año y estación; ciclos del IFS | `studies/08_1_robustez_2/results/e12_sesgo_anio_estacion.csv`, `e12_ciclos_ifs.csv`; aviso del 08.1 |
+| Corrección física: contrastes con HGB (diario, semanal, abr–sep, 2026, por estación), riego | `studies/08_1_robustez_2/results/e16_comparaciones.csv`, `e16_por_estacion.csv`, `e16_riego_resumen.csv`, `e16_riego_ic_por_estacion.csv` |
+| Media − HGB por estación | `studies/08_1_robustez_2/results/e17_media_ic_por_estacion.csv` |
+| Ridge en 2026 y abr–sep | `studies/08_1_robustez_2/results/e18_ridge_metricas.csv`, `e18_ridge_comparaciones.csv` |
+| *Skill* frente a la climatología | `studies/08_1_robustez_2/results/e19_skill_climatologia.csv` |
+| Distancias (figura 1) | `studies/08_1_robustez_2/results/e20_distancias.csv` |
+| Viento SiAR/AEMET/Open-Meteo, reparto, estaciones del año, aeropuertos, deriva, SIGPAC, cobertura | README del 09 y `studies/09_viento_entorno_baleares/results/`; aviso del 09 |
+| Andalucía y Extremadura (06, 06.1) | README del 06 y del 06.1; aviso del 06 |
+| Día de SiAR no definido en el manual de la API | Manual técnico de la Web API del SiAR, pp. 13–17 (consultado el 2026-12-11) |
 | Sin IB01 | `studies/03_2_loso_openmeteo_ml/results/diagnostico_sin_IB01.csv` |
 | Sin altitud (global; por estación) | `studies/03_3_om_red_residual/results/paired_ci.csv` (`S0_sin_alt|HGB`); `studies/08_robustez_comunicacion/results/e4_3_sin_altitud_por_estacion.csv` |
 | Media − HGB en 2020–2025 | README del 03.3 |

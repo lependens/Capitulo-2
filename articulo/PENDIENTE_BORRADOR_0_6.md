@@ -1,5 +1,7 @@
 # Qué pedir al chat del artículo para el borrador 0.6 (anotado el 2026-12-09)
 
+**Hecho el 2026-12-11:** borrador 0.6 en `articulo/articulo/comunicacion_riegos.md`.
+
 **Cuándo:** cuando estén el informe del **09** (viento y SIGPAC) y, si llega a tiempo, el del **06**. La V1 de la confirmación ampliada (03.5.1) llega en mayo y entra en el texto final, no en el 0.6.
 
 **Mensaje para copiar y pegar** (añade al final lo que haya salido del 09 y del 06):
