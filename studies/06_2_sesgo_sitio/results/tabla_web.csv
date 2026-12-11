@@ -1,0 +1,8 @@
+caso,metodo,semanas,estaciones,mae_semanal_pct,p90_error_relativo_pct,mae_semanal_mm
+sin sensor (M*),M_estrella,38242,126,8.812,21.992,2.165
+"sin sensor, mapa (K*)",K_estrella,38242,126,8.922,22.522,2.192
+sensor N1 (temperatura),HGB_N1,38242,126,8.601,21.792,2.113
+sensor N2 (T + HR),HGB_N2,38242,126,8.220,19.902,2.020
+sensor N3 (T + HR + radiacion),HGB_N3,38242,126,7.541,18.619,1.853
+"sin sensor, junio-septiembre (comparador de la calibracion)",M_estrella,11545,126,8.239,17.735,3.279
+calibrado 4 semanas (junio-septiembre),M_cal_4,11545,126,6.480,13.799,2.579

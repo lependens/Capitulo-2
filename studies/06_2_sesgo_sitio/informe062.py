@@ -284,8 +284,9 @@ def figure(path, kstar):
     inside = MPath(np.column_stack([lon, lat])[hull.vertices]).contains_points(np.column_stack([LON.ravel(), LAT.ravel()]),
                                                                              radius=0.15)
     meth = kstar if kstar in ("K1_IDW", "K2_KRIGING") else "K2_KRIGING"
-    vmin, vmax = 0.70, 1.10
-    fig, axes = plt.subplots(3, 4, figsize=(15, 10), sharex=True, sharey=True, constrained_layout=True)
+    from matplotlib.colors import TwoSlopeNorm
+    norm = TwoSlopeNorm(vmin=0.70, vcenter=1.0, vmax=1.10)          # 1 = Open-Meteo acierta
+    fig, axes = plt.subplots(3, 4, figsize=(15, 10.5), sharex=True, sharey=True, constrained_layout=True)
     names = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
     for m, ax in zip(range(1, 13), axes.ravel()):
         v = c[m].to_numpy(float)
@@ -293,15 +294,20 @@ def figure(path, kstar):
         gz = G.idw(xy[ok], v[ok], np.column_stack([gx, gy])) if meth == "K1_IDW" else \
             G.kriging(xy[ok], v[ok], np.column_stack([gx, gy]))[0]
         gz = np.where(inside, gz, np.nan).reshape(LON.shape)
-        im = ax.pcolormesh(LON, LAT, gz, cmap="RdBu", vmin=vmin, vmax=vmax, shading="auto")
-        ax.scatter(lon[ok], lat[ok], c=v[ok], cmap="RdBu", vmin=vmin, vmax=vmax, s=14, edgecolors="k", linewidths=.4)
+        im = ax.pcolormesh(LON, LAT, gz, cmap="RdBu", norm=norm, shading="auto")
+        ax.scatter(lon[ok], lat[ok], c=v[ok], cmap="RdBu", norm=norm, s=14, edgecolors="k", linewidths=.4)
         ax.set_title(f"{names[m - 1]}  (mediana {np.nanmedian(v):.2f})", fontsize=10)
         ax.set_aspect(1 / np.cos(np.radians(lat.mean())))
+    for ax in axes[-1]:
+        ax.set_xlabel("longitud")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("latitud")
     cb = fig.colorbar(im, ax=axes, shrink=0.8)
-    cb.set_label("c = PM / ET0 de Open-Meteo (2017-2019)")
+    cb.set_label("c = PM / ET0 de Open-Meteo (2017-2019); < 1: Open-Meteo se pasa")
     fig.suptitle(f"Estudio 06.2: coeficiente mensual PM / Open-Meteo en Andalucia y Extremadura "
                  f"(superficie: {meth.split('_')[0]}; puntos: estaciones SIAR)", fontsize=12)
-    fig.text(0.01, 0.002, "Datos: SiAR (MAPA), Open-Meteo (CC BY 4.0). Elaboracion propia.", fontsize=8)
+    fig.get_layout_engine().set(h_pad=0.1)
+    fig.supxlabel("Datos: SiAR (MAPA), Open-Meteo (CC BY 4.0). Elaboracion propia.", fontsize=8, x=0.02, ha="left")
     fig.savefig(path, dpi=130)
     plt.close(fig)
     return meth
