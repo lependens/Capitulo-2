@@ -359,3 +359,21 @@ captured_at_utc,run_tag,source,station_code,status,detail
 2026-12-10T06:58:07Z,2026-12-10_0758,aemet,IB10,ok,"07011 elaborado 2026-12-09T20:47:08, 7 dias"
 2026-12-10T06:58:07Z,2026-12-10_0758,siar,IB11,sin_prevision,CSV solo con cabecera (30 bytes)
 2026-12-10T06:58:07Z,2026-12-10_0758,aemet,IB11,ok,"07024 elaborado 2026-12-09T20:47:08, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB01,sin_prevision,CSV solo con cabecera (30 bytes)
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB01,ok,"07054 elaborado 2026-12-11T14:35:09, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB02,sin_prevision,CSV solo con cabecera (30 bytes)
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB02,ok,"07017 elaborado 2026-12-11T14:35:09, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB03,sin_prevision,CSV solo con cabecera (30 bytes)
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB03,ok,"07033 elaborado 2026-12-11T14:35:09, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB04,sin_prevision,CSV solo con cabecera (30 bytes)
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB04,ok,"07040 elaborado 2026-12-11T14:35:09, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB05,sin_prevision,CSV solo con cabecera (30 bytes)
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB05,ok,"07022 elaborado 2026-12-11T14:35:09, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB06,sin_prevision,CSV solo con cabecera (30 bytes)
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB06,ok,"07044 elaborado 2026-12-11T14:35:09, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB08,no_disponible,SIAR no tiene cultivos (ni Kc) para esta comarca: no calcula prevision
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB08,ok,"07037 elaborado 2026-12-11T14:35:09, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB10,sin_prevision,CSV solo con cabecera (30 bytes)
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB10,ok,"07011 elaborado 2026-12-11T14:35:09, 7 dias"
+2026-12-11T15:27:11Z,2026-12-11_1627,siar,IB11,sin_prevision,CSV solo con cabecera (30 bytes)
+2026-12-11T15:27:11Z,2026-12-11_1627,aemet,IB11,ok,"07024 elaborado 2026-12-11T14:35:09, 7 dias"
