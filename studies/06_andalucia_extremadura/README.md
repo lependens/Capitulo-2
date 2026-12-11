@@ -167,7 +167,21 @@ En el error semanal, el modelo pierde frente a la IDW incluso a 75 km: su sesgo 
 - **I3 entorno regado:** HGB-S0_RIEGO − HGB-S0 −0,028 [−0,045; −0,012]; sobre el terreno −0,006 [−0,013; +0,003]. Spearman entre sesgo por estación y fracción verde a 1 km: 0,04 (sin relación).
 - **Sin J01:** media − HGB-S0 −0,088; media − IDW −0,023; terreno −0,028; AgERA5 −0,003 (sin cambios de veredicto).
 - **HGB_S0_2000** (adenda 2): pendiente de la sesión corta cuando Open-Meteo 2000–2003 esté completo.
-- **Balance hídrico del 05** sobre estas estaciones: pendiente.
+- **Balance hídrico del 05** (`balance_06.py`, modelo y métrica del 05 sin cambios; suelo franco-arenoso, lluvia SIAR de la propia estación, riego corregido por almacenamiento; 756 unidades estación-año válidas de 127 estaciones). Error absoluto medio del riego anual frente a usar la PM de la estación (sesgo entre paréntesis):
+
+  | Fuente | Césped | Almendro | Olivo | Viña | Cítricos | Tomate |
+  |---|---|---|---|---|---|---|
+  | Open-Meteo crudo | 16,0 (+14,4) | 13,6 (+11,8) | 16,5 (+14,7) | 14,8 (+12,8) | 17,3 (+15,6) | 11,8 (+9,9) |
+  | PM estación vecina | 12,3 (−0,3) | 11,8 (+0,1) | 13,7 (+0,2) | 12,6 (+0,2) | 13,4 (+0,2) | 11,0 (−0,1) |
+  | OM + AHC | 10,3 (+5,2) | 9,5 (+4,5) | 10,9 (+5,5) | 10,2 (+5,0) | 11,7 (+6,4) | 8,7 (+4,1) |
+  | IDW | 9,4 (+0,4) | 9,0 (+0,7) | 10,1 (+1,5) | 9,8 (+0,6) | 10,3 (+0,9) | 8,4 (+0,7) |
+  | HGB-S0 | 11,1 (+4,8) | 10,6 (+4,4) | 11,3 (+5,5) | 11,1 (+4,6) | 12,5 (+5,8) | 9,4 (+3,8) |
+  | HGB-S0 sin altitud (post hoc) | 9,8 (+4,3) | 9,0 (+3,9) | 10,3 (+4,8) | 9,5 (+4,0) | 11,2 (+5,1) | 8,1 (+3,3) |
+  | HGB-S2 | 10,0 (+4,7) | 9,4 (+4,3) | 10,7 (+5,2) | 9,8 (+4,6) | 11,1 (+5,2) | 8,4 (+3,6) |
+  | media | 9,4 (+2,6) | 9,1 (+2,7) | 9,8 (+3,5) | 9,3 (+2,6) | 10,7 (+3,2) | 8,1 (+2,2) |
+  | media S2 | 8,9 (+2,5) | 8,7 (+2,5) | 9,3 (+3,3) | 9,0 (+2,6) | 10,0 (+3,1) | 7,7 (+2,1) |
+
+  Lectura: como en Baleares, Open-Meteo crudo riega de más (+10 a +16 %) y cualquier corrección deja el error en el 8–13 %, dentro de la incertidumbre del Kc (±10–20 %). A diferencia de Baleares, HGB-S0 no es la mejor fuente para el riego: sobreriega un 4–6 % y la IDW y la media le ganan. La peor estación es AL12 en todos los cultivos (+55 a +68 % con HGB-S0).
 
 **Post hoc (informativos, no deciden nada):**
 - **HGB-S0 sin altitud** (2026-12-08): −0,058 [−0,081; −0,038] frente a HGB-S0; por altitud: 0–200 m −0,019, 200–400 m −0,005 (IC con 0), **400–800 m −0,152 [−0,217; −0,092]** (MAE semanal 13,4 % → 10,3 %), más de 800 m −0,041 (IC con 0). La altitud como variable empeora el modelo, sobre todo entre 400 y 800 m.
