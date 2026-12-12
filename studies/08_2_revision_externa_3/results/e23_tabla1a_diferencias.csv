@@ -1,0 +1,6 @@
+periodo,metrica,A,B,kind,n,n_bloques,valor,ic_bloques_lo,ic_bloques_hi,ic_estacion_boot_lo,ic_estacion_boot_hi,jackknife_ee,ic_jackknife_lo,ic_jackknife_hi,estaciones_gana_A,estaciones_con_signo,p_signos
+2020-2025,RMSE diario,PM_todas_entradas_OM,OM_crudo,rmse,19251,54,-0.015078,-0.026112,-0.003883,-0.034395,0.002211,0.009975,-0.038080,0.007923,6,9,0.507812
+2020-2025,RMSE diario,PM_SIAR_solo_viento_OM,OM_crudo,rmse,19251,54,-0.093311,-0.122436,-0.065719,-0.143097,-0.039083,0.028583,-0.159223,-0.027398,8,9,0.039062
+2020-2025,RMSE diario,PM_OM_viento_corregido,OM_crudo,rmse,19251,54,-0.288843,-0.313151,-0.263755,-0.331701,-0.232457,0.027157,-0.351467,-0.226220,9,9,0.003906
+2020-2025,RMSE diario,PM_OM_viento_corregido,PM_todas_entradas_OM,rmse,19251,54,-0.273765,-0.298537,-0.248519,-0.321845,-0.218280,0.028510,-0.339509,-0.208021,9,9,0.003906
+2020-2025,RMSE diario,PM_SIAR_solo_viento_OM,PM_todas_entradas_OM,rmse,19251,54,-0.078233,-0.105765,-0.050525,-0.131065,-0.026843,0.027597,-0.141871,-0.014595,8,9,0.039062

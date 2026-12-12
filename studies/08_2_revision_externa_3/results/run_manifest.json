@@ -1,0 +1,23 @@
+{
+  "study": "08.2",
+  "controles": {
+    "E23_reproduce_01": true,
+    "E23_sha_01_publicado": true,
+    "E22_C2_reproduce_03_5": true,
+    "E23_PMV_reproduce_08_1": true,
+    "E24_reproduce_E9_08_1": true
+  },
+  "seed": 20261126,
+  "reps": 2000,
+  "inputs_sha256": {
+    "data/reference/reference_2020_2025.csv": "ce90829304ca2b69b89ceee4c459cb204cdc83b76180d6e9a229308ddb779060",
+    "data/reference/siar_inputs_2020_2025.csv": "1d99523c0413eb59b432da5fe7a765d46660fcdd3cd267700e574b15373651e6",
+    "data/processed/openmeteo_archive.csv": "6a2739f093b285ff2477e050bbe1cb5d13192c8c87f4a74959b7420b45bc2c2c",
+    "config/thresholds_v8_2.json": "fbfe8289c16abaff3ced1e0c5ba846a70261e1b9014d3ca473ff83319ebb75d6"
+  },
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  }
+}
