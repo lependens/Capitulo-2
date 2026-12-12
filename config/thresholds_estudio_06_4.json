@@ -1,0 +1,53 @@
+{
+  "_comment": "Criterios del estudio 06.4 (prevision de la ET0 de la semana que viene en Andalucia y Extremadura). Se congelan al fusionar el PR que los crea (2026-12-11). Replica en la peninsula la fase A del 04 (Baleares, exploratoria), pero aqui prerregistrada: los metodos ya se conocen por el 04 y no se elige nada con el periodo de test. Fase B: captura propia desde ahora, como el 04.",
+  "version": "06.4",
+  "status": "CONGELADO",
+  "universo": "las 126 estaciones de la lista limpia del 06.1 (sin J01), PM_FAO56_V1 de SIAR",
+  "datos": {
+    "prevision": "Open-Meteo previous runs, productos best_match (desde 2024-01-20) e ecmwf_ifs025 (desde 2024-03-07), horizontes L = 0..7, variables de S0, agregadas a diario con normalize.py del 04",
+    "descarga": "workflow backfill del 04, SOLO cuando haya acabado la descarga del 07 (estudio07_openmeteo); presupuesto diario que deje sitio a la web (el chat lo propone antes de lanzar). Crudos en release, manifiesto y SHA256 en el repo",
+    "referencia": "PM de las 126 hasta 2026-10-31 (release datos-06 o Capitulo-1)"
+  },
+  "particion": {
+    "entrenamiento": "fechas objetivo hasta 2024-12-31",
+    "test": "fechas objetivo 2025-01-01 a 2026-10-31",
+    "espacial": "10 grupos de estaciones (KMeans sobre coordenadas, semilla 20261201): cada estacion se evalua con modelos entrenados sin su grupo. Es la misma particion que el marcador de la web"
+  },
+  "metodos": {
+    "CLIMA": "climatologia diaria de la PM de la propia estacion 2004-2019 (dia del anio, media movil de 15 dias)",
+    "PERS_Dm1": "persistencia: la PM de la red interpolada (IDW, sin la estacion) del dia anterior a la emision, repetida",
+    "RAW": "ET0 prevista de Open-Meteo",
+    "RAW_AHC": "RAW x AHC mensual peninsular (pool limpio, 2017-2019, sin el grupo de la estacion)",
+    "HGB_PL": "un HGB por horizonte, entradas S0 de la prevision sin altitud, hiperparametros del 06; producto best_match",
+    "HGB_PL_IFS": "igual con ecmwf_ifs025 (informativo)",
+    "MSTAR_PREV": "M* del 06.1 aplicado sin reentrenar a la prevision (comparador)"
+  },
+  "metrica": {
+    "principal": "MAE de la suma semanal D+1..D+7 (emisiones con los 7 dias), en mm y en % de la suma real media",
+    "secundarias": "MAE diario por horizonte, sesgo, por estacion del anio, por banda de altitud",
+    "ic_principal": "bootstrap de bloques estacion-mes (como el 04), 2000 replicas, semilla 20261126",
+    "solidez": "sensibilidad con bloques de semana de red (obligatoria frente a la persistencia, como en el 04) y bootstrap jerarquico de estaciones; SOLIDO si los IC95 estan del mismo lado de 0",
+    "margen_equivalencia": "5 % de la suma semanal media, TOST con IC90"
+  },
+  "hipotesis": {
+    "H64_1": "HGB_PL - CLIMA < 0 en la suma semanal (IC95 < 0)",
+    "H64_2": "RAW_AHC - CLIMA < 0 en la suma semanal (IC95 < 0)",
+    "H64_3": "HGB_PL frente a RAW_AHC: equivalentes (TOST, margen 5 %)"
+  },
+  "regla_interpretacion": "(1) H64_1 o H64_2 solida: la web puede ofrecer la prevision de la semana en la peninsula con su error medido (quitando 'sin error conocido'), con el mejor de los dos. (2) H64_3 se cumple: se sirve RAW_AHC, mas sencillo; si no, el que gane. (3) Si ninguno gana a la climatologia con solidez, la web muestra la climatologia como referencia y la prevision sigue 'experimental'. (4) El veredicto operativo lo da la fase B (captura propia, test desde la primera semana completa tras empezar a capturar hasta 2027-11-30, mismos metodos y metricas, modelos congelados al acabar la fase A).",
+  "fase_B": {
+    "captura": "ampliar desde ya la captura ECMWF abierta (ecmwf_forecast) a los puntos de las 126 estaciones (no gasta cupo de Open-Meteo); la captura diaria de Open-Meteo de esos puntos, cuando acabe la descarga del 07, o la toma del registro de la web si ya la cubre",
+    "veredicto": "2027-11-30, como el 04"
+  },
+  "informativos": [
+    "Por estacion del anio y por banda de altitud",
+    "HGB_PL_IFS frente a HGB_PL",
+    "MSTAR_PREV frente a HGB_PL",
+    "Comparacion con las cifras de Baleares del 04 (fase A)"
+  ],
+  "caveats": [
+    "La PM de 2024-2025 de estas regiones ya se miro en el 06 y el 06.1, pero nunca frente a previsiones.",
+    "Solo hay previous runs desde 2024: un anio de entrenamiento.",
+    "La fase A del 04 en Baleares fue exploratoria; aqui los metodos se fijan antes."
+  ]
+}
