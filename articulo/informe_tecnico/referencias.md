@@ -5,7 +5,11 @@ Referencias citadas en el informe y en los README de los estudios. **†** = cit
 ## Datos y software
 
 - Copernicus Climate Change Service (2020, versión 2.0). *Agrometeorological indicators from 1979 to present derived from reanalysis (AgERA5).* Copernicus Climate Data Store. doi:10.24381/f9c1f09d.
+- AEMET. *AEMET OpenData*: valores climatológicos diarios. https://opendata.aemet.es (estudio 09). Fuente: AEMET.
 - ECMWF. *Open data: real-time forecasts from IFS and AIFS.* Licencia CC BY 4.0. Fuente: ECMWF.
+- ECMWF (2026). *Changes to the forecasting system* (ciclos del IFS). https://www.ecmwf.int/en/forecasts/documentation-and-support/changes-ecmwf-model (estudio 08.1).
+- MAPA (s. f.). *Manual técnico de la Web API del SiAR.* https://servicio.mapa.gob.es/siarweb/documentos/manuales/ManualTecnico_WEB_API_SIAR.pdf
+- SIGPAC de les Illes Balears (2026). FOGAIBA, Govern de les Illes Balears (IDEIB). CC BY-SA (estudio 09).
 - Hersbach, H., et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146, 1999–2049. doi:10.1002/qj.3803. † (ERA5: «ECMWF Reanalysis data (ERA5), © ECMWF, retrieved via the Copernicus Climate Data Store. Licensed under CC-BY-4.0».)
 - Muñoz-Sabater, J., et al. (2021). ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. *Earth System Science Data*, 13, 4349–4383. doi:10.5194/essd-13-4349-2021. †
 - Ministerio de Agricultura, Pesca y Alimentación. *SiAR: Sistema de Información Agroclimática para el Regadío.* https://servicio.mapa.gob.es/websiar/
@@ -26,13 +30,14 @@ Referencias citadas en el informe y en los README de los estudios. **†** = cit
 - Hargreaves, G. H., y Samani, Z. A. (1985). Reference crop evapotranspiration from temperature. *Applied Engineering in Agriculture*, 1(2), 96–99. †
 - Ippolito, M., De Caro, D., Cannarozzo, M., Provenzano, G., y Ciraolo, G. (2024). Evaluation of daily crop reference evapotranspiration and sensitivity analysis of FAO Penman-Monteith equation using ERA5-Land reanalysis database in Sicily, Italy. *Agricultural Water Management*, 295, 108732. doi:10.1016/j.agwat.2024.108732
 - MAPA (2025). *Manual de uso de la web SiAR* (septiembre de 2025). Ministerio de Agricultura, Pesca y Alimentación. https://servicio.mapa.gob.es/siarweb/documentos/manuales/ManualUsoWebSiAR.pdf
+- Martí, P., González-Altozano, P., y Gasque, M. (2011). Reference evapotranspiration estimation without local climatic data. *Irrigation Science*, 29(6), 479–495. doi:10.1007/s00271-010-0243-3
 - Martins, D. S., Paredes, P., Raziei, T., Pires, C., Cadima, J., y Pereira, L. S. (2017). Assessing reference evapotranspiration estimation from reanalysis weather products. An application to the Iberian Peninsula. *International Journal of Climatology*, 37, 2378–2397. doi:10.1002/joc.4852
 - Martí, P., González-Altozano, P., López-Urrea, R., Mancha, L. A., y Shiri, J. (2015). Modeling reference evapotranspiration with calculated targets. Assessment and implications. *Agricultural Water Management*, 149, 81–90. doi:10.1016/j.agwat.2014.10.028
 - Matsui (2005). Ajuste regional del parámetro de Hargreaves con la proximidad a la costa, Japón (estudio 03.1.2). †
 - Medina, H., y Tian, D. (2020). Comparison of probabilistic post-processing approaches for improving numerical weather prediction-based daily and weekly reference evapotranspiration forecasts. *Hydrology and Earth System Sciences*, 24, 1011–1030. doi:10.5194/hess-24-1011-2020
 - Moratiel, R., Martínez-Cob, A., y Latorre, B. (2013). [Título por comprobar: efecto del error de los sensores de una estación agroclimática en la ET0]. *Natural Hazards and Earth System Sciences*, 13, 1401. †
 - Muhammad, H., Finkele, K., Flattery, P., Jarmain, C., Lanigan, G., y Sweeney, C. (2025). An adaptive method to estimate evapotranspiration using satellite and reanalysis products. *EGUsphere* (preprint). doi:10.5194/egusphere-2025-4221
-- Paredes, P., Martins, D. S., Pereira, L. S., Cadima, J., y Pires, C. (2018). Accuracy of daily estimation of grass reference evapotranspiration using ERA-Interim reanalysis products with assessment of alternative bias correction schemes. *Agricultural Water Management*, 210, 340–353.
+- Paredes, P., Martins, D. S., Pereira, L. S., Cadima, J., y Pires, C. (2018). Accuracy of daily estimation of grass reference evapotranspiration using ERA-Interim reanalysis products with assessment of alternative bias correction schemes. *Agricultural Water Management*, 210, 340–353. doi:10.1016/j.agwat.2018.08.003
 - Peddinti, S. R. (2026). Lead-time and cumulative-error evaluation of NBM-derived reference evapotranspiration forecasts using CIMIS records in California. *Agricultural Water Management*, 337, 110857. doi:10.1016/j.agwat.2026.110857
 - Pelosi, A. (2023). Performance of the Copernicus European Regional Reanalysis (CERRA) dataset as proxy of ground-based agrometeorological data. *Agricultural Water Management*, 289, 108556. doi:10.1016/j.agwat.2023.108556
 - Pelosi, A., y Chirico, G. B. (2021). Regional assessment of daily reference evapotranspiration: can ground observations be replaced by blending ERA5-Land meteorological reanalysis and CM-SAF satellite-based radiation data? *Agricultural Water Management*, 258, 107169. doi:10.1016/j.agwat.2021.107169

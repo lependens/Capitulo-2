@@ -1,4 +1,4 @@
-# 4. Resultados, estudio a estudio (4.7–4.12)
+# 4. Resultados, estudio a estudio (4.7–4.14)
 
 Mismo formato y convenciones que [4.1–4.6](04a_resultados.md). En 2026 el IC 95 % usa bloques estación-mes (90 bloques) y la cohorte F1 tiene 2.664 filas (enero-octubre).
 
@@ -286,7 +286,83 @@ H1 y H2 se sostienen con el *bootstrap* por estación, por muy poco, pero **no c
 
 ---
 
-## Resumen de 4.7–4.12
+## 4.13 Estudio 08.1: robustez 2 para la comunicación (post hoc)
+
+**Pregunta.** Responde a la revisión externa 2 (E9, E11, E12, E16–E20): ¿se sostienen H1 y H2 en 2026 con la estación como unidad? ¿Hay correcciones sin la red del día mejores que el coeficiente mensual? ¿Es estable el sesgo? ¿Cuánto gana HGB-S0 a una corrección física del viento?
+
+**Criterio** (`config/thresholds_v8_1.json`, 2026-12-09). **Post hoc:** la lista de análisis y sus reglas de lectura se cerraron antes de ejecutar, pero sobre periodos ya vistos. Ningún veredicto prerregistrado cambia. Dos reglas del JSON cambian el texto: la 2 (mensaje central) y la 3 (limitación por el sesgo inestable). Cifras: `studies/08_1_robustez_2/results/`.
+
+**E9. 2026 con IC por estación** (RMSE diario; `e9_2026_ic_por_estacion.csv`):
+
+| A − B (2026) | Δ | IC bloques | IC *bootstrap* por estación | IC *jackknife* | Gana HGB | p signos |
+|---|---|---|---|---|---|---|
+| H1: HGB-S0 − OM + AHC | −0,064 | [−0,089; −0,039] | [−0,093; −0,029] | [−0,104; −0,024] | 8 de 9 | 0,04 |
+| H2: HGB-S0 − estación más cercana | −0,083 | [−0,127; −0,036] | [−0,143; −0,031] | [−0,155; −0,011] | 8 de 9 | 0,04 |
+| HGB-S0 − IDW | −0,017 | [−0,057; +0,024] | [−0,074; +0,023] | [−0,084; +0,049] | 3 de 9 | 0,51 |
+
+En 2026, **H1 y H2 sí se sostienen con los tres IC por estación**. En 2020–2025 no lo hacían con el *jackknife* (4.12). En el MAE semanal de 2026, el *jackknife* llega a +0,1 puntos. MAE semanal de abril a septiembre (`e9_abr_sep_mae_ic.csv`): HGB-S0 7,0 % en 2020–2025, con IC de bloques [6,1; 8,0], por estación [5,5; 9,0] y *jackknife* [4,7; 9,3]; en 2026, 6,1 % [5,4; 6,9]. Resto de fuentes en 2026: IDW 6,3; media 5,3; OM + AHC 7,8; estación más cercana 7,4; Open-Meteo crudo 7,7 %.
+
+**E11. Comparadores sin la red del día:**
+- La IDW de los coeficientes mensuales de las vecinas da 0,497 mm/día, peor que el coeficiente medio (+0,014 [+0,008; +0,020]).
+- La regresión mensual con término independiente da 0,481, igual que el coeficiente (−0,002).
+- HGB-S0 les gana por 0,064 y 0,048, con IC por estación > 0, salvo la regresión de 2020–2025 con el *jackknife* (−0,003).
+- En 2026: 0,493 y 0,503.
+
+**E12. Estabilidad del sesgo (solo descriptivo).** El sesgo diario de HGB-S0 por año es +0,01, +0,05, +0,02, +0,01, +0,10 y +0,05 mm/día de 2020 a 2025, y **−0,07 en 2026** (cambio de signo; −0,12). En 7 de 9 estaciones hay algún salto de más de 0,1 mm/día entre años consecutivos. Ciclos del IFS (página oficial de cambios de ECMWF): 47r1 30-06-2020, 47r2 11-05-2021, 47r3 12-10-2021, 48r1 27-06-2023, 49r1 12-11-2024 y 50r1 12-05-2026. No se puede atribuir nada a los ciclos, y 2026 es solo enero–octubre. **Regla 3: limitación para el servicio, que tendría que recalibrar.**
+
+**E16. Corrección física completa (PM con Open-Meteo y viento corregido):** RMSE 0,463 mm/día en 2020–2025 y 0,455 en 2026.
+
+| HGB-S0 − físico | Δ | IC bloques | IC *bootstrap* por estación | IC *jackknife* | Gana HGB |
+|---|---|---|---|---|---|
+| RMSE diario 2020–2025 | −0,030 | [−0,064; +0,003] | [−0,105; +0,043] | [−0,128; +0,068] | 4 de 9 |
+| RMSE diario 2026 | −0,016 | [−0,050; +0,019] | [−0,076; +0,044] | [−0,092; +0,060] | 4 de 9 |
+| MAE semanal 2020–2025 (puntos) | −1,3 | [−2,5; −0,2] | [−4,1; +1,2] | [−4,5; +1,9] | 4 de 9 |
+
+**Empatan con la estación como unidad.** La ventaja de HGB-S0 sale de IB08 (+0,21) e IB10 (+0,20). Frente al coeficiente mensual, el físico empata (−0,020 [−0,051; +0,007]). En el riego (franco-arenoso), el |e| medio del físico es: césped 10,3; almendro 9,3; olivo 11,3; viña 8,5; cítricos 11,8; tomate 7,9 %. Riega algo de más (sesgo +4,0 a +6,7 %), en línea con su sesgo diario de +0,128. HGB-S0 − físico va de −0,2 a −2,8 puntos. Solo es significativo por bloques en el césped (−2,5 [−4,9; −0,0]), y con el IC por estación incluye el 0 en los 6 cultivos. **Regla 2: «una corrección sencilla del sesgo, sobre todo del viento, consigue casi lo mismo que el modelo».**
+
+**E17. Media − HGB-S0 por estación.** Se sostiene con todo. En 2020–2025, −0,056 (por estación [−0,081; −0,028]; *jackknife* [−0,090; −0,022]). En 2026, −0,052 ([−0,079; −0,019]; [−0,089; −0,014]). Gana en 8 de 9 estaciones en los dos periodos. En la semana, el IC por estación incluye el 0.
+
+**E18. Ridge-S0.** En 2026, RMSE 0,491 y MAE semanal 8,3 %. HGB-S0 − Ridge −0,052 [−0,078; −0,023], pero con el IC por estación incluye el 0 ([−0,099; +0,003]). De abril a septiembre, Ridge da 8,1 % (2020–2025) y 7,2 % (2026).
+
+**E19. *Skill* frente a la climatología semanal.** La climatología de una semana es 7 × la PM diaria media de esa semana ISO en 2004–2019. Con la de la propia estación, el error es del 11,6 %; con la de la estación más cercana, del 14,0 %. Frente a esta última, el *skill* es: HGB-S0 0,44, media 0,47, OM + AHC 0,36, IDW 0,35, físico 0,34 y estación más cercana 0,26. Open-Meteo crudo es peor que la climatología (−0,44; −0,75 frente a la de la propia estación).
+
+**E20. Distancia a la estación de entrenamiento más cercana** (km): IB03 10,7; IB05 10,7; IB06 16,0; IB02 16,0; IB10 22,4; IB04 22,4; IB01 31,7; IB11 31,7; IB08 92,8. La figura 1 de la comunicación ordena las estaciones así.
+
+**Lectura para el informe.** Cambian dos cosas del mensaje. Primero, una corrección física sencilla consigue casi lo mismo que HGB-S0, de modo que lo que más aprende el modelo es a bajar el viento. Segundo, el sesgo no es estable, y un servicio tendría que recalibrar. En 2026, H1 y H2 salen más sólidas que en 2020–2025.
+
+---
+
+## 4.14 Estudio 09: viento SiAR frente a AEMET y entorno regado
+
+**Pregunta.** ¿El «viento doble» de Open-Meteo frente a SiAR es un error de Open-Meteo o de SiAR? ¿Explica el regadío del entorno el sesgo local? Responde a E10 y E14 de la revisión externa 2.
+
+**Criterio** (`config/thresholds_v9.json`, congelado el 2026-12-09, antes de comparar el viento de AEMET y de calcular el SIGPAC).
+
+**Datos:**
+- **AEMET OpenData**, velocidad media diaria de 2004 a 2025, 9 pares SiAR–AEMET a 0,2–9,7 km (unos 47.600 días). La altura del anemómetro de AEMET es de 10 m según la ficha OMM/OSCAR en 4 estaciones, y por defecto en el resto; se pasa a 2 m con el factor 0,748.
+- **SIGPAC de Baleares** (FOGAIBA, cartografía de agosto de 2026, CC BY-SA): fracción regada a 500 m, 1 km y 5 km.
+
+**Resultados** (`studies/09_viento_entorno_baleares/results/`):
+
+| Hipótesis | Resultado | Veredicto |
+|---|---|---|
+| H9.1 SiAR abrigada (mediana SiAR/AEMET < 0,85 e IC < 1) | **0,613** [0,567; 0,656]; *jackknife* por par [0,393; 0,833]; 8 de 9 pares < 1 (IB11, 1,07) | **Sí**, también con el *jackknife* |
+| H9.2 Open-Meteo excesivo (mediana Open-Meteo/AEMET > 1,15 e IC > 1) | **1,310** [1,271; 1,355]; *jackknife* por par [0,867; 1,753]; 7 de 9 > 1 | **Sí** con el IC del JSON; **no** con el *jackknife* |
+
+- **Regla 3: las dos cosas.** El viento medio a 2 m es de 1,25 m/s en SiAR, 2,16 en AEMET y 2,72 en Open-Meteo. Open-Meteo da 2,14 veces el viento de SiAR. En escala logarítmica, **el 64 % de la diferencia está en SiAR (mide poco) y el 36 % en Open-Meteo (da de más)**, con mucha variación entre pares.
+- **Estaciones del año.** Open-Meteo/AEMET es de 1,70 en invierno, 1,54 en otoño, 1,27 en primavera y **1,05 en verano**. SiAR/AEMET va de 0,59 a 0,62.
+- **Aeropuertos** (informativo). Open-Meteo/AEMET: 0,99 (Ibiza), 1,05 (Menorca) y 0,83 (Palma). SiAR/AEMET: 0,46, 0,26 y 0,39.
+- **Deriva.** El viento de SiAR baja en 7 de 9 estaciones (Sen, p < 0,05; IB10 −4,5 %/año, IB08 −3,6, IB05 −2,0). Frente a su AEMET vecina, deriva más de un 2 %/año en IB10 (−4,9), IB08 (−2,9) e IB04 (−2,1): en esas tres, la referencia no es homogénea. Post hoc: IB08 e IB10 son las estaciones de las que sale la ventaja de HGB-S0 sobre el físico (4.13).
+- **Entorno regado («efecto oasis»): sin apoyo.** La fracción regada no ordena ni el cociente de viento (ρ de Spearman −0,50, −0,48 y −0,30; p ≥ 0,17) ni el sesgo de HGB-S0 por estación (ρ de +0,20 a +0,33). IB08, la estación más abrigada (0,29), no tiene regadío alrededor. Con 9 puntos es ausencia de señal, no prueba de ausencia.
+- **Cobertura.** De las 19.796 ha regadas, el 32 % está a menos de 5 km de una SiAR, el 71 % a menos de 10 km y el 95 % a menos de 20 km. En Menorca, el 27 % está a menos de 10 km.
+
+**Salvedades.** La altura del anemómetro de AEMET no está verificada in situ. AEMET no es una verdad absoluta: hay cambios de emplazamiento, como B346X → B341X. El IC de bloques está estratificado por par y no recoge la variación entre pares; por eso se da el *jackknife* al lado.
+
+**Lectura para el informe.** La referencia de todo el trabajo es la **ET0 agraria de SiAR, con el abrigo de sus emplazamientos**. Es la que usa el regante que sigue a SiAR, pero no la de un emplazamiento estándar FAO-56, y en tres estaciones deriva con el tiempo. Lo que aprende la corrección es, sobre todo, a bajar el viento hasta el de SiAR. **Pendiente del tutor:** el viento de SiAR toca una línea de trabajo del grupo. En la comunicación, el 09 va como apoyo de la interpretación, marcado para poder quitarlo.
+
+---
+
+## Resumen de 4.7–4.14
 
 | Estudio | Veredicto | Consecuencia |
 |---|---|---|
@@ -297,3 +373,5 @@ H1 y H2 se sostienen con el *bootstrap* por estación, por muy poco, pero **no c
 | 05 | B5.1 falla por 0,004 puntos (11 de 12); B5.2 y B5.3 fallan; la estación más cercana es la peor corrección | Corregir importa; elegir entre correcciones, poco; la lluvia pasa a mandar |
 | 05.1 | La lluvia de Open-Meteo no se corrige con su histórico (cambio de régimen hacia 2017–2018); Kc dual no cambia la conclusión; ET0 semanal con HGB-S0: MAE 7,9 % | El servicio usa la lluvia de Open-Meteo con aviso y publica el error semanal |
 | 08 (post hoc) | H1 y H2 no se sostienen con el *jackknife* por estación; `best_match` no perjudica (+0,017, equivalente); abril–septiembre 7,0 %; p90 de riego por finca 15–26 %; en el riego HGB-S0 no se distingue del coeficiente mensual; la PM con viento corregido quita el 76 % del sesgo | Las ventajas valen para estos 9 sitios, sin generalizar; se cuentan así en la comunicación 0.3 |
+| 08.1 (post hoc) | En 2026, H1 y H2 se sostienen con los tres IC por estación; HGB-S0 empata con la PM con viento corregido por estación; media − HGB-S0 sólida por estación; el sesgo cambia de signo en 2026 | Mensaje central: una corrección sencilla del sesgo, sobre todo del viento, consigue casi lo mismo que el modelo; recalibrar el servicio |
+| 09 | SiAR registra 0,61 veces el viento de AEMET y Open-Meteo 1,31: el 64 % de la diferencia está en SiAR; deriva en IB10, IB08 e IB04; el regadío del entorno no explica nada | La referencia es la ET0 agraria de SiAR, con su abrigo (pendiente del tutor) |
