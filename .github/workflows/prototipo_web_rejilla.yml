@@ -5,7 +5,7 @@ name: prototipo-web-rejilla
 
 on:
   push:
-    branches: [peninsula-rejilla-ajustes]
+    branches: [prototipo-web-rejilla]
     paths: [.github/workflows/prototipo_web_rejilla.yml, prototipo_web/rejilla.py]
   workflow_dispatch:
 
