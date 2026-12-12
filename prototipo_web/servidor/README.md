@@ -94,6 +94,32 @@ crontab -e                                   # cámbiala por la diaria de abajo
 
 Ajusta la ruta del repo a la que use hoy el cron horario. Pega aquí la salida de `crontab -l` cuando esté.
 
+## SIAR diario de Andalucía y Extremadura (península, 2026-12-12)
+
+Para la IDW y el marcador de la península hace falta la ET0 de SIAR de las 126 estaciones (las de M\*, sin J01) cada día. Lo hace `tools/siar_peninsula.py`, con el mismo cliente, las mismas credenciales y el mismo formato que la sonda O1. **SIAR Sync no se toca.**
+
+- **Cuándo:** cada día a las 02:30, antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h).
+- **Qué pide:** los días `hoy−3..hoy−1` de las 126 estaciones (~380 registros, 128 peticiones). Los domingos, además, un barrido `hoy−35..hoy−4` (~4.000 registros) para las revisiones. Si no cabe, se aplaza.
+- **Margen:** nunca pide si después quedarían menos de 1.000 registros (o 100 peticiones).
+- **Salida:** `data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv` y `estado.csv`, con commit y push como la sonda.
+
+Josep, en el servidor (pega la salida):
+
+```bash
+cd ~/Capitulo-2 && git pull -q            # la ruta de tu copia del repo, la misma del cron de la sonda O1
+python3 tools/siar_peninsula.py --no-push # prueba: no sube nada
+tail -3 data/raw/siar_peninsula/estado.csv
+wc -l data/raw/siar_peninsula/capturas/*.csv
+git checkout -- data/raw/siar_peninsula 2>/dev/null; git clean -fdq data/raw/siar_peninsula   # deshace la prueba
+```
+
+Si sale `ok`, el cron:
+
+```bash
+( crontab -l; echo '30 2 * * * TZ=Europe/Madrid cd $HOME/Capitulo-2 && /usr/bin/python3 tools/siar_peninsula.py >> $HOME/siar_peninsula.log 2>&1' ) | crontab -
+crontab -l
+```
+
 ## Fase 1b (todavía no)
 
 El servidor aportará los datos SIAR de la semana para mostrarlos en las estaciones y, cuando lo decidan O1 y L25, la
