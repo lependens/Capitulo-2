@@ -1,0 +1,2 @@
+periodo,hipotesis,metrica,A,B,kind,n,n_bloques,valor,ic_bloques_lo,ic_bloques_hi,ic_estacion_boot_lo,ic_estacion_boot_hi,jackknife_ee,ic_jackknife_lo,ic_jackknife_hi,estaciones_gana_A,estaciones_con_signo,p_signos
+2026,C2,RMSE diario,media_S0,PM_IDW_estaciones_entrenamiento_mismo_dia,rmse,2664,90,-0.069078,-0.093328,-0.046061,-0.103503,-0.034722,0.019356,-0.113712,-0.024444,8,9,0.039062

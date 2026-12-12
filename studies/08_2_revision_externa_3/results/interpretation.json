@@ -1,0 +1,40 @@
+{
+  "estudio": "08.2",
+  "tipo": "post hoc, declarado (2026-12-12)",
+  "motivo": "revision externa 3, seccion 2 (articulo/REVISION_EXTERNA_3.md)",
+  "criterios": "config/thresholds_v8_2.json",
+  "no_cambia": "ninguna hipotesis ni ningun veredicto prerregistrado",
+  "E23": {
+    "n_01": 19251,
+    "n_08_1": 19251,
+    "n_interseccion": 19251,
+    "mismas_claves": true,
+    "sha_01": "7f24e7d90d83a619aa78fc4d094013f6e38d0953748223fb701d7b606f49eb26",
+    "sha_01_publicado": "7f24e7d90d83a619aa78fc4d094013f6e38d0953748223fb701d7b606f49eb26",
+    "sha_08_1": "7f24e7d90d83a619aa78fc4d094013f6e38d0953748223fb701d7b606f49eb26",
+    "dif_max_referencia_pm": 4.999710822239933e-06,
+    "dif_max_et0_nativa": 0.0,
+    "reproduce_01_OM_nativa": true,
+    "rmse_OM_nativa": 0.7516115048939712,
+    "sesgo_OM_nativa": 0.5415454005860506,
+    "reproduce_01_PM_todo_OM": true,
+    "rmse_PM_todo_OM": 0.7365333260264392,
+    "sesgo_PM_todo_OM": 0.5207890787137105,
+    "reproduce_01_PM_solo_viento_OM": true,
+    "rmse_PM_solo_viento_OM": 0.6583007361425537,
+    "sesgo_PM_solo_viento_OM": 0.5093748942529561,
+    "pareada": true,
+    "lectura": "coinciden -> tabla 1a pareada con IC de bloques estacion-anio"
+  },
+  "E22": {
+    "boot_estacion_bajo_0": true,
+    "jackknife_bajo_0": true,
+    "lectura": "C2 sigue como confirmacion en el articulo"
+  },
+  "E21": {
+    "producto_del_estudio": "archive",
+    "variables_horarias_archive": "relative_humidity_2m,wind_speed_10m",
+    "datos_suficientes": false,
+    "lectura": "no se ejecuta: el archive guardado solo tiene horarias la humedad y el viento; la temperatura, la radiacion y la ET0 nativa son diarias. Haria falta descargar (prohibido por la regla) -> limitacion declarada"
+  }
+}
