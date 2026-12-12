@@ -5,6 +5,8 @@ fase A) dentro del runner y se suben como un .tar por ejecucion a la release; en
 (URL, fecha de consulta y SHA256 de cada respuesta) y data/assets.csv (SHA256 de cada .tar). Reutiliza el
 empaquetado del 06 (studies/06_andalucia_extremadura/descarga.py) importandolo.
 
+    pendientes --producto P        trozos estacion-anio que faltan de previous runs (0 = completo)
+    peso --producto P              llamadas ponderadas de Open-Meteo que faltan (formula de client.call_weight)
     estaciones                     regenera data/estaciones_064.csv (126 de la lista limpia del 06.1)
     lista --fuente ecmwf|om        ficheros crudos presentes (para --antes)
     empaquetar --fuente ecmwf|om --antes LISTA --tar SALIDA --asset NOMBRE
@@ -27,6 +29,8 @@ RAWS = {"ecmwf": DATA / "raw_ecmwf", "om": DATA / "raw_om"}
 CAT06 = ROOT / "studies/06_andalucia_extremadura/data/catalogo_descarga.csv"
 LIMPIEZA = ROOT / "studies/06_1_limpieza_hgb/data/limpieza.csv"
 REGIONES = {"Andalucia", "Extremadura"}  # nunca CLM, Murcia, Galicia ni Baleares
+# Previous runs (thresholds_estudio_06_4.json, datos.prevision): desde que hay datos hasta el fin de la referencia.
+PERIODOS = {"previous_runs": ("2024-01-20", "2026-10-31"), "previous_runs_ifs025": ("2024-03-07", "2026-10-31")}
 
 
 def _descarga06():
@@ -42,6 +46,32 @@ def _descarga06():
 def lista_limpia(limpieza=LIMPIEZA):
     with open(limpieza, newline="", encoding="utf-8") as f:
         return sorted(r["station_code"] for r in csv.DictReader(f) if r["excluida"].strip().lower() != "true")
+
+
+def trozos(producto, estaciones=ESTACIONES):
+    """[(estacion, inicio, fin)] esperados, con la misma regla de altas y bajas que cli.run_backfill."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from openmeteo_et0 import cli
+    from openmeteo_et0.stations import load_stations
+    start, end = PERIODOS[producto]
+    out = []
+    for st in load_stations(estaciones):
+        for a, b in cli.year_chunks(start, end):
+            if (st.active_from and b < st.active_from) or (st.active_to and a > st.active_to):
+                continue
+            out.append((st, a, b))
+    return out
+
+
+def pendientes(producto, raw_dir=RAWS["om"], estaciones=ESTACIONES):
+    from openmeteo_et0 import store
+    done = {(r["station_code"], r["tag"]) for r in store.read_manifest(raw_dir) if r["product"] == producto}
+    return [(st, a, b) for st, a, b in trozos(producto, estaciones) if (st.code, f"{a}_{b}") not in done]
+
+
+def peso(chunks, producto):
+    from openmeteo_et0 import client
+    return sum(client.call_weight(client.build_params(producto, st, start=a, end=b)) for st, a, b in chunks)
 
 
 def build_estaciones(cat=CAT06, limpieza=LIMPIEZA, out=ESTACIONES):
@@ -63,6 +93,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("estaciones")
+    for name in ("pendientes", "peso"):
+        q = sub.add_parser(name)
+        q.add_argument("--producto", choices=sorted(PERIODOS), required=True)
     li = sub.add_parser("lista")
     li.add_argument("--fuente", choices=sorted(RAWS), required=True)
     e = sub.add_parser("empaquetar")
@@ -77,6 +110,10 @@ def main(argv=None):
     d6 = _descarga06()
     if a.cmd == "estaciones":
         print(build_estaciones())
+    elif a.cmd == "pendientes":
+        print(len(pendientes(a.producto)))
+    elif a.cmd == "peso":
+        print(round(peso(pendientes(a.producto), a.producto)))
     elif a.cmd == "lista":
         raw = RAWS[a.fuente]
         print("\n".join(d6.present_files(raw)) if raw.exists() else "")

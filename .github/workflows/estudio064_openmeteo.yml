@@ -1,0 +1,86 @@
+name: estudio064-openmeteo
+
+# Estudio 06.4, fase A: previous runs de Open-Meteo (best_match desde 2024-01-20 e ecmwf_ifs025 desde 2024-03-07,
+# hasta 2026-10-31) de las 126 estaciones de studies/06_4_prevision_peninsula/data/estaciones_064.csv, con el mismo
+# comando backfill que el workflow backfill y el 04 (mismas variables y misma agregacion), pero:
+#   - NO descarga nada mientras al 07 (estudio07_openmeteo) le quede algun trozo: el cupo es suyo hasta que acabe;
+#   - presupuesto diario de 6.000 llamadas ponderadas (3.000 por hora) para dejar ~4.000 al dia a la web;
+#   - primero best_match y, completo, ecmwf_ifs025 (un producto por ejecucion);
+#   - crudos como .tar en la release datos-06-4; en git solo el manifiesto y data/assets.csv (SHA256).
+# Total previsto: ~85.500 llamadas ponderadas (754 trozos estacion-anio), ~15 dias.
+
+on:
+  schedule:
+    - cron: "23 13 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [estudio064-openmeteo]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio06-descarga  # nunca a la vez que las descargas del 06 y el 07
+  cancel-in-progress: false
+
+env:
+  D: studies/06_4_prevision_peninsula
+  D7: studies/07_validacion_externa
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
+  PRESUPUESTO: "6000"
+  POR_HORA: "3000"
+
+jobs:
+  openmeteo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias (el 07 importa era5.py del 06, que usa numpy y pandas)
+        run: pip install --quiet numpy pandas
+      - name: Pendientes (solo cuando el 07 ha terminado su descarga de Open-Meteo)
+        id: p
+        run: |
+          N7=$(python $D7/datos.py pendientes --fuente om)
+          if [ "$N7" != "0" ]; then echo "el 07 aun tiene $N7 trozos: no se gasta su cuota"; echo "producto=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          for P in previous_runs previous_runs_ifs025; do
+            N=$(python $D/datos064.py pendientes --producto $P)
+            echo "$P: $N trozos pendientes ($(python $D/datos064.py peso --producto $P) llamadas ponderadas)"
+            if [ "$N" != "0" ]; then echo "producto=$P" >> "$GITHUB_OUTPUT"; exit 0; fi
+          done
+          echo "producto=" >> "$GITHUB_OUTPUT"
+      - name: Descargar (presupuesto diario)
+        if: steps.p.outputs.producto != ''
+        env:
+          P: ${{ steps.p.outputs.producto }}
+        run: |
+          mkdir -p "$D/data/raw_om"
+          python $D/datos064.py lista --fuente om > _antes.txt
+          if [ "$P" = "previous_runs" ]; then S=2024-01-20; else S=2024-03-07; fi
+          python -m openmeteo_et0 backfill --product "$P" --start "$S" --end 2026-10-31 \
+            --stations-csv "$D/data/estaciones_064.csv" --raw-dir "$D/data/raw_om" \
+            --max-weight "$PRESUPUESTO" --hourly-weight "$POR_HORA" --pause 4 || echo "hubo descargas fallidas: se reintentan manana"
+          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_om"
+      - name: Subir crudos nuevos y guardar el manifiesto
+        if: always() && steps.p.outputs.producto != ''
+        run: |
+          gh release view datos-06-4 >/dev/null 2>&1 || gh release create datos-06-4 --prerelease \
+            --title "Estudio 06.4: crudos de ECMWF y Open-Meteo" \
+            --notes "Crudos fuera de git. Manifiestos y SHA256 en studies/06_4_prevision_peninsula/data/. ECMWF datos abiertos (CC BY 4.0); Open-Meteo (CC BY 4.0)."
+          ASSET="openmeteo_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/datos064.py empaquetar --fuente om --antes _antes.txt --tar "$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" = "0" ]; then exit 0; fi
+          gh release upload datos-06-4 "$ASSET"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/data"
+          git commit -m "data: estudio 06.4 previous runs ($N crudos nuevos)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 15
+          done
