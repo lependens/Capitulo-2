@@ -3,7 +3,7 @@ name: prototipo-web-rejilla-peninsula
 # Rejilla de 0,1 grados de Andalucia y Extremadura (experimental) con el Copernicus DEM GLO-30. Una vez.
 on:
   push:
-    branches: [peninsula-modelos]
+    branches: [peninsula-rejilla-ajustes]
     paths: [.github/workflows/prototipo_web_rejilla_peninsula.yml, prototipo_web/rejilla_peninsula.py]
   workflow_dispatch:
 
