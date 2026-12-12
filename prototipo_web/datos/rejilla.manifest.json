@@ -8,16 +8,16 @@
       40.15
     ],
     "nodos": 2144,
-    "puntos_tierra": 186,
+    "puntos_tierra": 200,
     "descartados": {
       "mar_poligono": 1927,
       "sin_tile": 0,
-      "dem_no_positivo": 31
+      "dem_no_positivo": 17
     },
     "dominio": {
-      "dentro": 104,
+      "dentro": 114,
       "fuera_bajo": 6,
-      "fuera_alto": 76
+      "fuera_alto": 80
     },
     "rango_altitud_m": [
       4.0,
@@ -99,5 +99,5 @@
   "estaciones": "config/stations.csv (9 de Baleares), distancia haversine",
   "ficha_sha256": "431271d444a682ef3e36c28192726a60a2dde3b1d7f81226726ee6180e68b6f1",
   "csv": "prototipo_web/datos/rejilla.csv",
-  "sha256_csv": "ed37248c8269573f71d88025e0e160465d501f74e830d98e1c6ec60a28fa7903"
+  "sha256_csv": "2233ddd8b543d17e8cb56c9f7a91505dfa88780cd0c85cc41d0deb34b6084655"
 }

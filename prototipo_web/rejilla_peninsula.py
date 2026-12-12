@@ -7,7 +7,9 @@ cercana de las 126 de M* y su distancia, y la marca de dominio (modelo_peninsula
   sobre_800   dentro del rango pero por encima de 800 m: se muestra el error con la nota «comprobado con solo 7 estaciones»
   alto_cerca  por encima de la estacion mas alta, pero a menos de 100 km de alguna: como sobre_800
   fuera_alto  por encima de la estacion mas alta y a mas de 100 km de cualquiera: sin error conocido (amarillo)
-  fuera_bajo  menos de 4 m (naranja), como en Baleares
+  fuera_bajo  por debajo de la estacion de entrenamiento mas baja (1 m): naranja (director, 2026-12-12). Los nodos con
+              DEM <= 0 que caen en tierra (Natural Earth 1:10m land: costa, marismas) se quedan con altitud 0 y en
+              naranja; los que caen en agua, fuera.
 Region: provincias de Andalucia y Extremadura de Natural Earth 1:10m admin-1 (v5.1.2, dominio publico).
 
     python prototipo_web/rejilla_peninsula.py calcular   (en Actions: red, numpy y rasterio)
@@ -51,13 +53,13 @@ def provincias(geojson_bytes):
 
 def dominio(alt, dist_km, ficha_dom):
     amin, amax = ficha_dom["altitud_min_m"], ficha_dom["altitud_max_m"]
-    if alt < 4:
+    if alt < amin:
         return "fuera_bajo"
     if alt > amax:
         return "alto_cerca" if dist_km <= ficha_dom["radio_comprobado_km"] else "fuera_alto"
     if alt > 800:
         return "sobre_800"
-    return "dentro" if alt >= amin else "fuera_bajo"
+    return "dentro"
 
 
 def estaciones(ficha=FICHA):
@@ -79,15 +81,21 @@ def cmd_calcular():
     w, s, e, n = BBOX
     b = t.download(ADMIN1)
     provs = provincias(b)
+    tierra = []
+    for url in RB.LAND_URLS:
+        tierra += RB.land_polygons(t.download(url), BBOX)
     assert set(provs) == PROVINCIAS, f"faltan provincias: {PROVINCIAS - set(provs)}"
     srcs, tile_sha = {}, {}
-    rows, descartados = [], {"fuera_region": 0, "sin_tile": 0, "dem_no_positivo": 0}
+    rows, descartados = [], {"fuera_region": 0, "sin_tile": 0, "dem_no_positivo_agua": 0}
+    dem_cero_tierra = 0
     for lat, lon in RB.grid_points(BBOX, STEP):
         prov = next((k for k, ps in provs.items() if any(RB.point_in_polygon(lon, lat, p) for p in ps)), None)
         if prov is None:
             descartados["fuera_region"] += 1
             continue
-        key = (math.floor(lat), math.floor(lon))
+        # un nodo en latitud entera (37,0) cae en el borde inferior del tile N37, fuera de sus pixeles: se lee en el
+        # tile de abajo (N36), cuyo borde superior si lo contiene
+        key = (math.floor(lat - 1e-9), math.floor(lon))
         if key not in srcs:
             name = t.tile_name(*key)
             url = f"{t.DEM_BASE}/{name}/{name}.tif"
@@ -105,8 +113,11 @@ def cmd_calcular():
             continue
         z = float(next(src.sample([(lon, lat)]))[0])
         if not z > 0:
-            descartados["dem_no_positivo"] += 1
-            continue
+            if not RB.on_land(lat, lon, tierra):
+                descartados["dem_no_positivo_agua"] += 1
+                continue
+            z = 0.0
+            dem_cero_tierra += 1
         d, code = mas_cercana(lat, lon, est)
         rows.append({"punto_id": f"P{lat:.1f}_{lon:.1f}", "lat": f"{lat:.1f}", "lon": f"{lon:.1f}",
                      "altitud_m": round(z, 1), "estacion_cercana": code, "dist_estacion_km": round(d, 2),
@@ -120,7 +131,7 @@ def cmd_calcular():
     wr.writerows(rows)
     OUT.write_text(buf.getvalue(), encoding="utf-8")
     cuenta = {k: sum(r["dominio"] == k for r in rows) for k in ("dentro", "sobre_800", "alto_cerca", "fuera_alto", "fuera_bajo")}
-    man = {"rejilla": {"paso_grados": STEP, "caja": BBOX, "puntos": len(rows), "descartados": descartados,
+    man = {"rejilla": {"paso_grados": STEP, "caja": BBOX, "puntos": len(rows), "descartados": descartados, "dem_no_positivo_en_tierra_altitud_0": dem_cero_tierra,
                        "dominio": cuenta, "por_provincia": {p: sum(r["provincia"] == p for r in rows) for p in sorted(PROVINCIAS)}},
            "dem": "Copernicus DEM GLO-30 (pixel en el nodo), como rejilla.py", "tiles": tile_sha,
            "region": {"fuente": ADMIN1, "sha256": t.sha256(b), "licencia": "Natural Earth, dominio publico"},

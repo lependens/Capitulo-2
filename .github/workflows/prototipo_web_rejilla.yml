@@ -5,7 +5,7 @@ name: prototipo-web-rejilla
 
 on:
   push:
-    branches: [prototipo-web-fase1]
+    branches: [prototipo-web-rejilla]
     paths: [.github/workflows/prototipo_web_rejilla.yml, prototipo_web/rejilla.py]
   workflow_dispatch:
 
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: data-commits
+  group: rejilla-baleares
   cancel-in-progress: false
 
 jobs:

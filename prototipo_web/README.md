@@ -122,3 +122,11 @@ Antes la semana pasada decía «≈ 10 % (05.1)», que era el RMSE semanal de HG
 - **Registro:** `e` = la estimación servida (la media); nuevos `eH` (HGB-S0), `eI` (IDW) y, en las 9 estaciones, `eL` = 0,5 × HGB-S0 **entrenado sin esa estación** (`modelo/loso/`, 9 modelos con su SHA256 en `modelo/loso/ficha.json`, `modelo/entrenar_loso.py`) + 0,5 × IDW **sin esa estación**.
 - **Marcador:** en las estaciones usa `eL` cuando la emisión lo tiene. La página lo avisa: «marcador sin la propia estación desde AAAA-MM-DD». Antes de esa fecha es optimista. La previsión × AHC usa un AHC con las 9 estaciones (efecto pequeño; no se ha separado).
 - **Puntos amarillos (> 120 m):** «Aquí no tenemos estaciones para comprobarlo. En la península, el modelo sin altitud mantiene un error parecido hasta los ~1.000 m, pero en Baleares no lo hemos verificado», sin cifra de error.
+
+## Península (experimental): decisiones del director (2026-12-12)
+
+- **Media servida: 0,5 × M\* + 0,5 × IDW de la red SIAR** (sin J01). Es una **decisión de servicio del director**. La regla del 06.1 mantenía la media del 06 (HGB-S0 del 06 + IDW), pero esta vale lo mismo (8,6 % frente a 8,9 % de MAE semanal) y evita los fallos del HGB-S0 del 06 en altura. No contradice el 06.2: su regla 2 elige entre el mapa del sesgo y M\* como método **sin red**, y gana M\*; lo que se sirve aquí es otra cosa (M\* con la red).
+- **Dominio:** verde dentro del rango de altitud de las 126 estaciones de entrenamiento (1–1.201 m); por encima de 800 m, con el error y la nota «comprobado con solo 7 estaciones»; amarillo, por encima de 1.201 m **y** a más de 100 km de cualquier estación (sin error conocido); naranja, por debajo de 1 m. Los nodos con DEM ≤ 0 que caen en tierra (costa, marismas) se quedan con altitud 0 y en naranja; los de agua, fuera.
+- **Marcador:** en cada estación, el modelo entrenado **sin su grupo** (10 grupos, `modelo_peninsula/`) y la IDW sin la estación. El 06.2 comprobó que el modelo completo da 0,15 puntos de ventaja en las estaciones que ya vio.
+- **Previsión:** Open-Meteo × AHC de la península (pool limpio, 2017–2019), «experimental, sin error conocido».
+- **Descarga diaria:** no se activa hasta que el chat del 07 confirme que ha acabado su descarga de Open-Meteo.

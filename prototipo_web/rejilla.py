@@ -157,7 +157,8 @@ def cmd_calcular():
         if not on_land(lat, lon, polys):
             dropped["mar_poligono"] += 1
             continue
-        src = srcs.get((math.floor(lat), math.floor(lon)))
+        # latitud entera (39,00; 40,00): el nodo cae en el borde inferior del tile N39/N40; se lee en el de abajo
+        src = srcs.get((math.floor(lat - 1e-9), math.floor(lon)))
         if src is None:
             dropped["sin_tile"] += 1
             continue
