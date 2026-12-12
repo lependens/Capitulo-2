@@ -7,30 +7,31 @@
       -1.5,
       40.5
     ],
-    "puntos": 1197,
+    "puntos": 1328,
     "descartados": {
       "fuera_region": 1586,
       "sin_tile": 0,
-      "dem_no_positivo": 131
+      "dem_no_positivo_agua": 0
     },
+    "dem_no_positivo_en_tierra_altitud_0": 131,
     "dominio": {
-      "dentro": 988,
+      "dentro": 1000,
       "sobre_800": 134,
       "alto_cerca": 57,
       "fuera_alto": 0,
-      "fuera_bajo": 18
+      "fuera_bajo": 137
     },
     "por_provincia": {
-      "Almería": 77,
-      "Badajoz": 202,
-      "Cáceres": 199,
-      "Cádiz": 74,
-      "Córdoba": 129,
-      "Granada": 111,
-      "Huelva": 94,
-      "Jaén": 123,
-      "Málaga": 64,
-      "Sevilla": 124
+      "Almería": 88,
+      "Badajoz": 226,
+      "Cáceres": 214,
+      "Cádiz": 75,
+      "Córdoba": 141,
+      "Granada": 128,
+      "Huelva": 104,
+      "Jaén": 139,
+      "Málaga": 73,
+      "Sevilla": 140
     }
   },
   "dem": "Copernicus DEM GLO-30 (pixel en el nodo), como rejilla.py",
@@ -167,5 +168,5 @@
     "licencia": "Natural Earth, dominio publico"
   },
   "ficha_sha256": "dc55331336843d583c5bd45d4c150ab5aeed924abf14d53f6f94f8520716bd88",
-  "sha256_csv": "0654aa898ba92a47e34dfd8311ae5efcdc01bc4fbde292699df0a90b72491470"
+  "sha256_csv": "9b66ccab2174a772a880cc310245c536eeb367710340033c8b1a0fa2f0366db3"
 }
