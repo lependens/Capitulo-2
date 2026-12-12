@@ -1,0 +1,22 @@
+{
+  "_comment": "Estudio 08.2, post hoc (2026-12-12): analisis pedidos por la revision externa 3 (articulo/REVISION_EXTERNA_3.md, seccion 2). No cambia ninguna hipotesis prerregistrada ni ningun veredicto; solo fija antes de calcular como se leera cada resultado en el articulo.",
+  "version": "8.2",
+  "status": "CONGELADO",
+  "tipo": "post hoc, declarado",
+  "E22": {
+    "que": "C2 (media - IDW, 2026, config/thresholds_v3_5.json) con la estacion como unidad: bootstrap de conglomerados (estaciones, 2000 replicas, semilla 20261126) y jackknife de estaciones, como el 08 para H1 y H2",
+    "regla": "si los dos IC95 quedan por debajo de 0, C2 sigue como confirmacion en el articulo; si alguno incluye 0, C2 se mantiene como confirmacion prerregistrada (su regla es la del 03.5) pero el texto dice 'sin confirmar con la estacion como unidad', igual que se hizo con H1 y H2"
+  },
+  "E23": {
+    "que": "comprobar si la tabla 1a usa los mismos dias en el estudio 01 y en el 08.1 (cohorte comun de 19.251)",
+    "regla": "si coinciden, la tabla 1a se da pareada con IC (bootstrap de bloques estacion-anio, 2000 replicas, semilla 20261126); si no, se dice que no son pareadas y se informa la diferencia de cohortes"
+  },
+  "E24": {
+    "que": "MAE de la suma semanal en mm/semana, de abril a septiembre (2020-2025) y en 2026, por fuente y metodo de las tablas del articulo",
+    "regla": "descriptivo, con IC de bloques estacion-anio; no decide nada"
+  },
+  "E21": {
+    "que": "desplazar +-1 h el corte del dia de Open-Meteo y ver el efecto en el RMSE diario y en H1, H2, C1 y C2",
+    "regla": "solo si los datos horarios de Open-Meteo de Baleares ya estan en el repo o en una release, sin ninguna descarga nueva; si hace falta descargar, no se hace y queda como limitacion declarada"
+  }
+}
