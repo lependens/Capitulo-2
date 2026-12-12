@@ -29,7 +29,7 @@ env:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60  # la primera captura tardo 27 min (14 de descarga, 13 de vecinos de rejilla)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
