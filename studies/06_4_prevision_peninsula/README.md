@@ -1,6 +1,6 @@
 # Estudio 06.4: previsión de la ET0 de la semana que viene (Andalucía y Extremadura)
 
-Estado: **PLAN**. Criterios en [`config/thresholds_estudio_06_4.json`](../../config/thresholds_estudio_06_4.json), congelados al fusionar el PR que los crea (2026-12-11). Prompt en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN EJECUCIÓN** (fase B: captura ECMWF de las 126 desde el 2026-12-12; fase A: espera a que acabe la descarga del 07). Criterios en [`config/thresholds_estudio_06_4.json`](../../config/thresholds_estudio_06_4.json), congelados al fusionar el PR que los crea (2026-12-11). Prompt en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -45,6 +45,13 @@ Para decidir el riego hay que saber la ET0 de **la semana que viene**. En Balear
 Las previsiones que no se guardan el día que salen ya no se pueden recuperar. Por eso, desde ya:
 - Captura de **ECMWF** abierto en las 126 estaciones: no gasta cupo de Open-Meteo.
 - Captura de **Open-Meteo** cuando acabe la descarga del 07, o desde el registro de la web si ya cubre esos puntos.
+
+### Captura ECMWF de las 126 (2026-12-12)
+
+- Workflow [`estudio064_ecmwf.yml`](../../.github/workflows/estudio064_ecmwf.yml), 10:10 y 22:10 UTC (00z y 12z), con el mismo `tools/capture_ecmwf.py` que Baleares (opciones nuevas `--stations-csv` y `--raw-dir`): 4 vecinos de rejilla IFS 0,25° de 2t, 2d, 10u, 10v, ssrd y tp, pasos 0–240 h.
+- Estaciones: [`data/estaciones_064.csv`](data/estaciones_064.csv), las 126 de la lista limpia del 06.1 (90 de Andalucía, 36 de Extremadura), regenerable con `datos064.py estaciones`. CC106 (baja 2025-01-23) y CC13 (baja 2026-10-22) se capturan igual: son puntos, no cuestan nada.
+- Crudos fuera de git (~1,2 MB por emisión): un `.tar` por ejecución en la release `datos-06-4`; en git, `data/raw_ecmwf/manifest.csv` (SHA256 de cada respuesta) y `data/assets.csv` (SHA256 de cada `.tar`).
+- Fuente: ECMWF, datos abiertos en tiempo real, CC BY 4.0.
 
 ## Cupo de Open-Meteo (orden)
 

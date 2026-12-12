@@ -13,6 +13,9 @@ Requisitos (solo en el workflow, no en el nucleo del paquete): ecmwf-opendata y 
 Uso:
     PYTHONPATH=src python tools/capture_ecmwf.py            # ultima emision disponible (00z o 12z)
     PYTHONPATH=src python tools/capture_ecmwf.py --time 0   # ultima emision de las 00z
+    # estudio 06.4: 126 estaciones de Andalucia y Extremadura, crudos fuera de git (release datos-06-4)
+    PYTHONPATH=src python tools/capture_ecmwf.py --stations-csv studies/06_4_prevision_peninsula/data/estaciones_064.csv \
+        --raw-dir studies/06_4_prevision_peninsula/data/raw_ecmwf
 """
 
 import argparse
@@ -61,6 +64,8 @@ def main(argv=None):
     ap.add_argument("--stations", nargs="*", default=None)
     ap.add_argument("--resol", choices=["0p25", "0p1"], default="0p25",
                     help="rejilla: 0p25 (serie historica) o 0p1 (desde el 20-10-2026, misma prevision de ~9 km, L26)")
+    ap.add_argument("--stations-csv", type=Path, default=None, help="catalogo de estaciones (por defecto config/stations.csv)")
+    ap.add_argument("--raw-dir", type=Path, default=store.RAW_DIR, help="directorio de crudos y manifiesto")
     a = ap.parse_args(argv)
 
     from ecmwf.opendata import Client
@@ -73,9 +78,9 @@ def main(argv=None):
         req["time"] = a.time
     latest = client.latest(**{k: v for k, v in req.items() if k in ("type", "stream", "time", "param", "step")})
     tag = f"{latest:%Y-%m-%d}_{latest:%H}z"
-    stations = load_stations(codes=a.stations)
-
-    if all(store.already_fetched(product, s.code, tag) for s in stations):
+    stations = load_stations(a.stations_csv, codes=a.stations) if a.stations_csv else load_stations(codes=a.stations)
+    done = {(r["station_code"], r["tag"]) for r in store.read_manifest(a.raw_dir) if r["product"] == product}
+    if all((s.code, tag) in done for s in stations):
         print(f"= {tag}: ya capturada")
         return 0
 
@@ -87,13 +92,15 @@ def main(argv=None):
     url = f"ecmwf-opendata source={SOURCE} resol={a.resol} stream=oper type=fc run={tag} params={','.join(PARAMS)}"
     fails = 0
     for code, payload in fields.items():
+        if (code, tag) in done:  # ya guardada en una ejecucion anterior que se corto
+            continue
         payload.update({"run": tag, "license": LICENSE_NOTE, "grid": grid, "params": PARAMS})
         if not payload["fields"]:
             print(f"! {code} {tag}: sin campos", file=sys.stderr)
             fails += 1
             continue
         body = json.dumps(payload, sort_keys=True).encode("utf-8")
-        store.save_raw(product, code, tag, url, body)
+        store.save_raw(product, code, tag, url, body, raw_dir=a.raw_dir)
         print(f"+ {product} {code} {tag}: {len(body)} bytes")
     return 1 if fails else 0
 
