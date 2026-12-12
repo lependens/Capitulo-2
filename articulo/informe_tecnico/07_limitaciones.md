@@ -28,6 +28,6 @@
 
 **Open-Meteo, de uso no comercial.** La API gratuita solo permite uso no comercial; sus datos son CC BY 4.0. El modelo del proyecto está entrenado con ella. Un servicio con anuncios o de pago necesitaría su suscripción, un servidor propio o una fuente con licencia: la candidata es ERA5 del CDS (03.4.2), equivalente por poco. Además, `best_match` cambia de modelo con el tiempo sin avisar: la lluvia ya muestra un cambio hacia 2017–2018 (05.1). En la ET0 no hay indicio de que perjudique (08: entrenar solo con 2017–2019 da +0,017, equivalente), aunque esa prueba mezcla la homogeneidad con tener menos datos.
 
-**SiAR.** El uso de los datos se permite citando la fuente; el uso comercial no se menciona de forma explícita y hay que confirmarlo con el MAPA antes de cobrar.
+**SiAR.** El aviso legal de la web SiAR permite la reutilización comercial y no comercial, citando la fuente («Fuente: Sistema de Información Agroclimático para el Regadío. Ministerio de Agricultura, Pesca y Alimentación»), sin desnaturalizar la información ni sugerir aval del MAPA. La limitación comercial del servicio viene de la API gratuita de Open-Meteo, no de SiAR.
 
 **Uso de IA.** El código, el análisis y la redacción se hicieron con ayuda de modelos de lenguaje (capítulo 0). Los criterios congelados, el código versionado y los *tests* reducen el riesgo de error, pero la revisión independiente de un experto (el tutor) es parte necesaria del proceso.
