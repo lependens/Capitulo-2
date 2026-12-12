@@ -93,7 +93,9 @@ def cmd_calcular():
         if prov is None:
             descartados["fuera_region"] += 1
             continue
-        key = (math.floor(lat), math.floor(lon))
+        # un nodo en latitud entera (37,0) cae en el borde inferior del tile N37, fuera de sus pixeles: se lee en el
+        # tile de abajo (N36), cuyo borde superior si lo contiene
+        key = (math.floor(lat - 1e-9), math.floor(lon))
         if key not in srcs:
             name = t.tile_name(*key)
             url = f"{t.DEM_BASE}/{name}/{name}.tif"
