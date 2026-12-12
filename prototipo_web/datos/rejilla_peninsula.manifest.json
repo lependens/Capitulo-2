@@ -13,13 +13,13 @@
       "sin_tile": 0,
       "dem_no_positivo_agua": 0
     },
-    "dem_no_positivo_en_tierra_altitud_0": 131,
+    "dem_no_positivo_en_tierra_altitud_0": 0,
     "dominio": {
-      "dentro": 1000,
-      "sobre_800": 134,
-      "alto_cerca": 57,
+      "dentro": 1107,
+      "sobre_800": 143,
+      "alto_cerca": 70,
       "fuera_alto": 0,
-      "fuera_bajo": 137
+      "fuera_bajo": 8
     },
     "por_provincia": {
       "Almería": 88,
@@ -101,11 +101,6 @@
       "sha256": "2d9b199976c8c899a2264aa360dfe2451e54ddec10c814f6029b7ef0549966f3",
       "bytes": 41485504
     },
-    "Copernicus_DSM_COG_10_N38_00_W008_00_DEM": {
-      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W008_00_DEM/Copernicus_DSM_COG_10_N38_00_W008_00_DEM.tif",
-      "sha256": "f3cb8c992c4975863cd2204bd15b88ed16a5c383b10a602fe927b53bf327a917",
-      "bytes": 43641546
-    },
     "Copernicus_DSM_COG_10_N38_00_W007_00_DEM": {
       "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W007_00_DEM/Copernicus_DSM_COG_10_N38_00_W007_00_DEM.tif",
       "sha256": "aadee74aad31b67bc4987c3bacfdaf812f855ae45f813cb03f8633fc44239e09",
@@ -130,6 +125,11 @@
       "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W003_00_DEM/Copernicus_DSM_COG_10_N38_00_W003_00_DEM.tif",
       "sha256": "c38e6e3987121f3694b657a778422a00511e45be1e535f9c8ed04e2e9a302ef4",
       "bytes": 41056155
+    },
+    "Copernicus_DSM_COG_10_N38_00_W008_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W008_00_DEM/Copernicus_DSM_COG_10_N38_00_W008_00_DEM.tif",
+      "sha256": "f3cb8c992c4975863cd2204bd15b88ed16a5c383b10a602fe927b53bf327a917",
+      "bytes": 43641546
     },
     "Copernicus_DSM_COG_10_N39_00_W007_00_DEM": {
       "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W007_00_DEM/Copernicus_DSM_COG_10_N39_00_W007_00_DEM.tif",
@@ -168,5 +168,5 @@
     "licencia": "Natural Earth, dominio publico"
   },
   "ficha_sha256": "dc55331336843d583c5bd45d4c150ab5aeed924abf14d53f6f94f8520716bd88",
-  "sha256_csv": "9b66ccab2174a772a880cc310245c536eeb367710340033c8b1a0fa2f0366db3"
+  "sha256_csv": "5bca50925a4d633e88e8f615c247c74439aff977fab93180854471e926ad4f94"
 }
