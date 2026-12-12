@@ -48,6 +48,17 @@ class Estaciones064Tests(unittest.TestCase):
             self.assertEqual(out.read_bytes(), dat.ESTACIONES.read_bytes())
 
 
+class PresupuestoOpenMeteoTests(unittest.TestCase):
+    def test_trozos_y_peso(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for prod, peso_min, peso_max in (("previous_runs", 43000, 44500), ("previous_runs_ifs025", 41000, 42500)):
+                pend = dat.pendientes(prod, raw_dir=Path(tmp))
+                self.assertEqual(len(pend), 126 * 3 - 1)  # CC106 de baja desde 2025-01-23: sin 2026
+                self.assertTrue(all(b <= "2026-10-31" for _, _, b in pend))
+                self.assertEqual(min(a for _, a, _ in pend), dat.PERIODOS[prod][0])
+                self.assertTrue(peso_min < dat.peso(pend, prod) < peso_max)
+
+
 class CapturaPeninsulaTests(unittest.TestCase):
     def _run(self, raw, csv_path):
         fake_client = mock.MagicMock()
