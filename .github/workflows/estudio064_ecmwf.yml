@@ -1,0 +1,63 @@
+name: estudio064-ecmwf
+
+# Estudio 06.4, fase B: captura de la prevision de ECMWF (datos abiertos, IFS 0,25 grados, CC-BY-4.0) en los
+# puntos de las 126 estaciones de Andalucia y Extremadura (lista limpia del 06.1). No gasta cupo de Open-Meteo.
+# Mismo codigo que ecmwf_forecast (tools/capture_ecmwf.py), otra lista de estaciones y otro directorio.
+# Crudos como .tar en la release datos-06-4 (~1,2 MB por emision); en git solo el manifiesto y data/assets.csv.
+# Dos emisiones al dia (00z y 12z), 30 min despues de la captura de Baleares.
+
+on:
+  schedule:
+    - cron: "10 10 * * *"  # emision 00z
+    - cron: "10 22 * * *"  # emision 12z
+  workflow_dispatch:
+  repository_dispatch:
+    types: [estudio064-ecmwf]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+env:
+  D: studies/06_4_prevision_peninsula
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar cliente y lector GRIB
+        run: pip install ecmwf-opendata eccodes
+      - name: Capturar ultima emision (126 estaciones)
+        run: |
+          mkdir -p "$D/data/raw_ecmwf"
+          python $D/datos064.py lista --fuente ecmwf > _antes.txt
+          python tools/capture_ecmwf.py --stations-csv "$D/data/estaciones_064.csv" --raw-dir "$D/data/raw_ecmwf"
+      - name: Subir crudos a la release y guardar el manifiesto
+        if: always()
+        run: |
+          gh release view datos-06-4 >/dev/null 2>&1 || gh release create datos-06-4 --prerelease \
+            --title "Estudio 06.4: crudos de ECMWF y Open-Meteo" \
+            --notes "Crudos fuera de git. Manifiestos y SHA256 en studies/06_4_prevision_peninsula/data/. ECMWF datos abiertos (CC BY 4.0); Open-Meteo (CC BY 4.0)."
+          ASSET="ecmwf_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/datos064.py empaquetar --fuente ecmwf --antes _antes.txt --tar "$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" = "0" ]; then exit 0; fi
+          gh release upload datos-06-4 "$ASSET"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/data"
+          git commit -m "data: estudio 06.4 captura ECMWF ($N estaciones)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 15
+          done

@@ -1,0 +1,95 @@
+"""Estudio 06.4: estaciones y crudos fuera de git (assets de la release `datos-06-4`).
+
+Los crudos viven en data/raw_ecmwf/ (captura ECMWF abierta, fase B) y data/raw_om/ (previous runs de Open-Meteo,
+fase A) dentro del runner y se suben como un .tar por ejecucion a la release; en git solo quedan los manifiestos
+(URL, fecha de consulta y SHA256 de cada respuesta) y data/assets.csv (SHA256 de cada .tar). Reutiliza el
+empaquetado del 06 (studies/06_andalucia_extremadura/descarga.py) importandolo.
+
+    estaciones                     regenera data/estaciones_064.csv (126 de la lista limpia del 06.1)
+    lista --fuente ecmwf|om        ficheros crudos presentes (para --antes)
+    empaquetar --fuente ecmwf|om --antes LISTA --tar SALIDA --asset NOMBRE
+    comprobar --dir DIR [--prefijo P]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import importlib.util
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+DATA = HERE / "data"
+ESTACIONES = DATA / "estaciones_064.csv"
+ASSETS = DATA / "assets.csv"
+RAWS = {"ecmwf": DATA / "raw_ecmwf", "om": DATA / "raw_om"}
+CAT06 = ROOT / "studies/06_andalucia_extremadura/data/catalogo_descarga.csv"
+LIMPIEZA = ROOT / "studies/06_1_limpieza_hgb/data/limpieza.csv"
+REGIONES = {"Andalucia", "Extremadura"}  # nunca CLM, Murcia, Galicia ni Baleares
+
+
+def _descarga06():
+    key = "estudio06_descarga"
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, ROOT / "studies/06_andalucia_extremadura/descarga.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[key] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[key]
+
+
+def lista_limpia(limpieza=LIMPIEZA):
+    with open(limpieza, newline="", encoding="utf-8") as f:
+        return sorted(r["station_code"] for r in csv.DictReader(f) if r["excluida"].strip().lower() != "true")
+
+
+def build_estaciones(cat=CAT06, limpieza=LIMPIEZA, out=ESTACIONES):
+    keep = set(lista_limpia(limpieza))
+    with open(cat, newline="", encoding="utf-8") as f:
+        rd = csv.DictReader(f)
+        fields = rd.fieldnames
+        rows = [r for r in rd if r["station_code"] in keep]
+    assert {r["region"] for r in rows} <= REGIONES
+    assert len(rows) == len(keep), "faltan estaciones de la lista limpia en el catalogo del 06"
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        w.writeheader()
+        w.writerows(sorted(rows, key=lambda r: r["station_code"]))
+    return len(rows)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("estaciones")
+    li = sub.add_parser("lista")
+    li.add_argument("--fuente", choices=sorted(RAWS), required=True)
+    e = sub.add_parser("empaquetar")
+    e.add_argument("--fuente", choices=sorted(RAWS), required=True)
+    e.add_argument("--antes", required=True)
+    e.add_argument("--tar", required=True)
+    e.add_argument("--asset", required=True)
+    c = sub.add_parser("comprobar")
+    c.add_argument("--dir", required=True)
+    c.add_argument("--prefijo", default="")
+    a = p.parse_args(argv)
+    d6 = _descarga06()
+    if a.cmd == "estaciones":
+        print(build_estaciones())
+    elif a.cmd == "lista":
+        raw = RAWS[a.fuente]
+        print("\n".join(d6.present_files(raw)) if raw.exists() else "")
+    elif a.cmd == "empaquetar":
+        before = Path(a.antes).read_text(encoding="utf-8").split() if Path(a.antes).exists() else []
+        print(d6.package(before, Path(a.tar), a.asset, raw_dir=RAWS[a.fuente], assets_csv=ASSETS))
+    else:
+        errs = d6.check_assets(a.dir, assets_csv=ASSETS, prefix=a.prefijo)
+        for x in errs:
+            print(x, file=sys.stderr)
+        return 1 if errs else 0
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
