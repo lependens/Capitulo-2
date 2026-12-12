@@ -1,0 +1,1285 @@
+{
+ "que": "Peninsula (experimental): M* del 06.1 para la rejilla; 10 modelos sin su grupo para el marcador; AHC",
+ "creado_utc": "2026-12-12T08:59:00Z",
+ "m_estrella": {
+  "fichero": "studies/06_1_limpieza_hgb/modelo/m_estrella.joblib",
+  "sha256": "16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154",
+  "modelo": "B6_SIN_ALT_2017",
+  "entradas": [
+   "et0_om_mm",
+   "tmax_c",
+   "tmin_c",
+   "shortwave_sum_mj_m2",
+   "wind10_mean_ms",
+   "wind10_max_ms",
+   "rh_mean_pct",
+   "rh_max_pct",
+   "rh_min_pct",
+   "doy_sin",
+   "doy_cos",
+   "Ra"
+  ],
+  "reproducido": "predicciones identicas (dif 0,0)"
+ },
+ "hiperparametros": {
+  "max_iter": 500,
+  "early_stopping": false,
+  "random_state": 0,
+  "learning_rate": 0.03,
+  "max_leaf_nodes": 15
+ },
+ "entrenamiento": [
+  "2017-01-01",
+  "2019-12-31"
+ ],
+ "grupos": {
+  "metodo": "KMeans(n_clusters=10, random_state=20261201, n_init=10) sobre (latitud, longitud)",
+  "por_estacion": {
+   "AL01": 7,
+   "AL02": 7,
+   "AL04": 7,
+   "AL05": 4,
+   "AL06": 7,
+   "AL07": 7,
+   "AL08": 7,
+   "AL10": 4,
+   "AL11": 7,
+   "AL12": 7,
+   "BA01": 1,
+   "BA02": 1,
+   "BA04": 8,
+   "BA05": 8,
+   "BA06": 8,
+   "BA08": 1,
+   "BA09": 8,
+   "BA101": 8,
+   "BA102": 1,
+   "BA103": 1,
+   "BA104": 8,
+   "BA105": 1,
+   "BA106": 1,
+   "BA203": 8,
+   "BA204": 8,
+   "BA205": 8,
+   "BA206": 8,
+   "BA210": 1,
+   "CA01": 2,
+   "CA02": 2,
+   "CA04": 2,
+   "CA05": 2,
+   "CA06": 2,
+   "CA07": 2,
+   "CA101": 2,
+   "CC01": 5,
+   "CC04": 5,
+   "CC07": 1,
+   "CC09": 5,
+   "CC10": 5,
+   "CC101": 5,
+   "CC103": 1,
+   "CC104": 5,
+   "CC105": 5,
+   "CC106": 8,
+   "CC11": 5,
+   "CC12": 5,
+   "CC13": 5,
+   "CC14": 5,
+   "CC16": 5,
+   "CC17": 5,
+   "CC18": 8,
+   "CC19": 5,
+   "CO01": 3,
+   "CO02": 3,
+   "CO04": 3,
+   "CO05": 3,
+   "CO06": 3,
+   "CO07": 3,
+   "CO08": 3,
+   "CO09": 3,
+   "CO101": 6,
+   "CO102": 1,
+   "GR01": 7,
+   "GR02": 7,
+   "GR03": 6,
+   "GR05": 4,
+   "GR06": 4,
+   "GR07": 4,
+   "GR08": 6,
+   "GR10": 4,
+   "GR101": 4,
+   "GR11": 4,
+   "H02": 9,
+   "H03": 9,
+   "H05": 9,
+   "H06": 9,
+   "H07": 9,
+   "H08": 9,
+   "H09": 9,
+   "H10": 2,
+   "H101": 9,
+   "J02": 0,
+   "J03": 0,
+   "J04": 0,
+   "J05": 0,
+   "J06": 0,
+   "J07": 0,
+   "J08": 0,
+   "J101": 0,
+   "J102": 0,
+   "J103": 0,
+   "J104": 0,
+   "J11": 0,
+   "J12": 0,
+   "J14": 0,
+   "J15": 0,
+   "J16": 0,
+   "MA01": 6,
+   "MA02": 6,
+   "MA04": 6,
+   "MA06": 6,
+   "MA07": 6,
+   "MA08": 6,
+   "MA09": 6,
+   "MA10": 6,
+   "MA101": 6,
+   "SE02": 2,
+   "SE03": 2,
+   "SE05": 2,
+   "SE07": 2,
+   "SE08": 2,
+   "SE09": 3,
+   "SE10": 3,
+   "SE101": 3,
+   "SE11": 3,
+   "SE12": 2,
+   "SE13": 2,
+   "SE15": 3,
+   "SE16": 2,
+   "SE17": 2,
+   "SE18": 3,
+   "SE19": 2,
+   "SE20": 2,
+   "SE21": 2,
+   "SE22": 3
+  }
+ },
+ "modelos_sin_grupo": {
+  "0": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_0.joblib",
+   "sha256": "f6e7260c318f9601935e182e64970a613ec3bd5fb3ba8465defa08b56f501c36",
+   "filas": 119628,
+   "estaciones_fuera": [
+    "J02",
+    "J03",
+    "J04",
+    "J05",
+    "J06",
+    "J07",
+    "J08",
+    "J101",
+    "J102",
+    "J103",
+    "J104",
+    "J11",
+    "J12",
+    "J14",
+    "J15",
+    "J16"
+   ]
+  },
+  "1": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_1.joblib",
+   "sha256": "8bbbf2bd6bcde97701b1c182dfeef01cd89cd9821817134bce5ce2fe6739ed9a",
+   "filas": 124900,
+   "estaciones_fuera": [
+    "BA01",
+    "BA02",
+    "BA08",
+    "BA102",
+    "BA103",
+    "BA105",
+    "BA106",
+    "BA210",
+    "CC07",
+    "CC103",
+    "CO102"
+   ]
+  },
+  "2": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_2.joblib",
+   "sha256": "cabdd81a850c0d88cbc755b1fb2a9f73c2dca72b442e868d3eb24a75f4a9982f",
+   "filas": 115222,
+   "estaciones_fuera": [
+    "CA01",
+    "CA02",
+    "CA04",
+    "CA05",
+    "CA06",
+    "CA07",
+    "CA101",
+    "H10",
+    "SE02",
+    "SE03",
+    "SE05",
+    "SE07",
+    "SE08",
+    "SE12",
+    "SE13",
+    "SE16",
+    "SE17",
+    "SE19",
+    "SE20",
+    "SE21"
+   ]
+  },
+  "3": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_3.joblib",
+   "sha256": "fcbff676629f367b848972149a282da02bd4f9c0ad0e2f4cd49daf82aa271707",
+   "filas": 120735,
+   "estaciones_fuera": [
+    "CO01",
+    "CO02",
+    "CO04",
+    "CO05",
+    "CO06",
+    "CO07",
+    "CO08",
+    "CO09",
+    "SE09",
+    "SE10",
+    "SE101",
+    "SE11",
+    "SE15",
+    "SE18",
+    "SE22"
+   ]
+  },
+  "4": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_4.joblib",
+   "sha256": "d93ecaeedd5ba1db145c22191c2026fc6ed1d5e8c435f55a4f9a66ac0a19a8bf",
+   "filas": 128321,
+   "estaciones_fuera": [
+    "AL05",
+    "AL10",
+    "GR05",
+    "GR06",
+    "GR07",
+    "GR10",
+    "GR101",
+    "GR11"
+   ]
+  },
+  "5": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_5.joblib",
+   "sha256": "c960cdd76a61d1f546f81fbe07f4e298677517276532dbb067fc7897543cde82",
+   "filas": 121624,
+   "estaciones_fuera": [
+    "CC01",
+    "CC04",
+    "CC09",
+    "CC10",
+    "CC101",
+    "CC104",
+    "CC105",
+    "CC11",
+    "CC12",
+    "CC13",
+    "CC14",
+    "CC16",
+    "CC17",
+    "CC19"
+   ]
+  },
+  "6": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_6.joblib",
+   "sha256": "41d499051e55e139e0bd0063621a44ffa4970dd00d85d9978db5bbad15f8b3e9",
+   "filas": 123867,
+   "estaciones_fuera": [
+    "CO101",
+    "GR03",
+    "GR08",
+    "MA01",
+    "MA02",
+    "MA04",
+    "MA06",
+    "MA07",
+    "MA08",
+    "MA09",
+    "MA10",
+    "MA101"
+   ]
+  },
+  "7": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_7.joblib",
+   "sha256": "31b3d0a6097566a3bc19a6cfdef66125ff2c6ff51cd0dd4dba4652201505dd03",
+   "filas": 126080,
+   "estaciones_fuera": [
+    "AL01",
+    "AL02",
+    "AL04",
+    "AL06",
+    "AL07",
+    "AL08",
+    "AL11",
+    "AL12",
+    "GR01",
+    "GR02"
+   ]
+  },
+  "8": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_8.joblib",
+   "sha256": "e521c19aea54e1fb09258ccfebc8a64fa0d3fd4dd11b9bbc131eb47f54bd0d71",
+   "filas": 123807,
+   "estaciones_fuera": [
+    "BA04",
+    "BA05",
+    "BA06",
+    "BA09",
+    "BA101",
+    "BA104",
+    "BA203",
+    "BA204",
+    "BA205",
+    "BA206",
+    "CC106",
+    "CC18"
+   ]
+  },
+  "9": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_9.joblib",
+   "sha256": "96a3122a5663db6c843a94dfd05898bcf182bf895106922e5feaf24f5bad164c",
+   "filas": 128213,
+   "estaciones_fuera": [
+    "H02",
+    "H03",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H101"
+   ]
+  }
+ },
+ "ahc_mensual": {
+  "valores": {
+   "1": 0.7655,
+   "2": 0.8249,
+   "3": 0.90927,
+   "4": 0.92484,
+   "5": 0.93908,
+   "6": 0.9368,
+   "7": 0.9209,
+   "8": 0.91259,
+   "9": 0.8962,
+   "10": 0.83471,
+   "11": 0.78809,
+   "12": 0.73542
+  },
+  "como": "media entre estaciones del coeficiente mensual sum(x*y)/sum(x^2) (lc.ahc_by_station + mean_coefs) con el pool limpio, 2017-2019"
+ },
+ "dominio": {
+  "altitud_min_m": 1.0,
+  "altitud_max_m": 1201.0,
+  "estaciones_sobre_800_m": [
+   "AL05",
+   "GR02",
+   "GR05",
+   "GR06",
+   "GR07",
+   "GR08",
+   "J02"
+  ],
+  "radio_comprobado_km": 100,
+  "regla": "verde dentro del rango; >800 m con nota de pocas estaciones; amarillo por encima del maximo y a mas de 100 km de cualquier estacion; naranja < 4 m"
+ },
+ "estaciones": {
+  "AL01": {
+   "lat": 36.7872,
+   "lon": -2.7042,
+   "alt": 137.0,
+   "nombre": "La Mojonera",
+   "grupo": 7
+  },
+  "AL02": {
+   "lat": 36.8353,
+   "lon": -2.4022,
+   "alt": 5.0,
+   "nombre": "Almería",
+   "grupo": 7
+  },
+  "AL04": {
+   "lat": 37.0911,
+   "lon": -2.3022,
+   "alt": 502.0,
+   "nombre": "Tabernas",
+   "grupo": 7
+  },
+  "AL05": {
+   "lat": 37.1567,
+   "lon": -2.8386,
+   "alt": 958.0,
+   "nombre": "Fiñana",
+   "grupo": 4
+  },
+  "AL06": {
+   "lat": 37.3889,
+   "lon": -1.7703,
+   "alt": 173.0,
+   "nombre": "Virgen de Fátima-Cuevas de Almanzora",
+   "grupo": 7
+  },
+  "AL07": {
+   "lat": 37.4122,
+   "lon": -1.8842,
+   "alt": 303.0,
+   "nombre": "Huércal-Overa",
+   "grupo": 7
+  },
+  "AL08": {
+   "lat": 37.2567,
+   "lon": -1.8003,
+   "alt": 28.0,
+   "nombre": "Cuevas de Almanzora",
+   "grupo": 7
+  },
+  "AL10": {
+   "lat": 36.7467,
+   "lon": -2.9922,
+   "alt": 2.0,
+   "nombre": "Adra",
+   "grupo": 4
+  },
+  "AL11": {
+   "lat": 36.9506,
+   "lon": -2.1581,
+   "alt": 169.0,
+   "nombre": "Níjar",
+   "grupo": 7
+  },
+  "AL12": {
+   "lat": 37.3783,
+   "lon": -2.4594,
+   "alt": 776.0,
+   "nombre": "Tíjola",
+   "grupo": 7
+  },
+  "BA01": {
+   "lat": 38.6786,
+   "lon": -5.6908,
+   "alt": 455.0,
+   "nombre": "Zalamea de la Serena",
+   "grupo": 1
+  },
+  "BA02": {
+   "lat": 38.5914,
+   "lon": -5.3833,
+   "alt": 496.0,
+   "nombre": "Monterrubio de la Serena",
+   "grupo": 1
+  },
+  "BA04": {
+   "lat": 38.8369,
+   "lon": -6.1858,
+   "alt": 259.0,
+   "nombre": "Villagonzalo",
+   "grupo": 8
+  },
+  "BA05": {
+   "lat": 38.2811,
+   "lon": -6.7367,
+   "alt": 264.0,
+   "nombre": "Jerez de los Caballeros",
+   "grupo": 8
+  },
+  "BA06": {
+   "lat": 38.7208,
+   "lon": -7.0578,
+   "alt": 202.0,
+   "nombre": "Olivenza",
+   "grupo": 8
+  },
+  "BA08": {
+   "lat": 38.9275,
+   "lon": -5.8958,
+   "alt": 269.0,
+   "nombre": "Don Benito",
+   "grupo": 1
+  },
+  "BA09": {
+   "lat": 38.5753,
+   "lon": -6.3483,
+   "alt": 403.0,
+   "nombre": "Villafranca de los Barros",
+   "grupo": 8
+  },
+  "BA101": {
+   "lat": 38.845,
+   "lon": -6.3192,
+   "alt": 265.0,
+   "nombre": "Mérida",
+   "grupo": 8
+  },
+  "BA102": {
+   "lat": 38.3914,
+   "lon": -5.7078,
+   "alt": 546.0,
+   "nombre": "Azuaga",
+   "grupo": 1
+  },
+  "BA103": {
+   "lat": 39.0744,
+   "lon": -5.0956,
+   "alt": 506.0,
+   "nombre": "Puebla de Alcocer",
+   "grupo": 1
+  },
+  "BA104": {
+   "lat": 38.2083,
+   "lon": -6.3075,
+   "alt": 607.0,
+   "nombre": "Fuente de Cantos",
+   "grupo": 8
+  },
+  "BA105": {
+   "lat": 38.9844,
+   "lon": -5.8589,
+   "alt": 255.0,
+   "nombre": "Don Benito-EFA",
+   "grupo": 1
+  },
+  "BA106": {
+   "lat": 39.0131,
+   "lon": -5.9853,
+   "alt": 252.0,
+   "nombre": "Santa Amalia",
+   "grupo": 1
+  },
+  "BA203": {
+   "lat": 38.8769,
+   "lon": -6.8278,
+   "alt": 188.0,
+   "nombre": "Bercial",
+   "grupo": 8
+  },
+  "BA204": {
+   "lat": 38.9128,
+   "lon": -6.7328,
+   "alt": 185.0,
+   "nombre": "Rueda Chica",
+   "grupo": 8
+  },
+  "BA205": {
+   "lat": 38.86,
+   "lon": -6.6653,
+   "alt": 185.0,
+   "nombre": "La Orden",
+   "grupo": 8
+  },
+  "BA206": {
+   "lat": 38.8581,
+   "lon": -6.4728,
+   "alt": 219.0,
+   "nombre": "Arroyo",
+   "grupo": 8
+  },
+  "BA210": {
+   "lat": 39.1022,
+   "lon": -5.7425,
+   "alt": 270.0,
+   "nombre": "Palazuelo",
+   "grupo": 1
+  },
+  "CA01": {
+   "lat": 36.7569,
+   "lon": -6.0172,
+   "alt": 39.0,
+   "nombre": "Basurta-Jerez de la Frontera",
+   "grupo": 2
+  },
+  "CA02": {
+   "lat": 36.6425,
+   "lon": -6.0133,
+   "alt": 17.0,
+   "nombre": "Jerez de la Frontera",
+   "grupo": 2
+  },
+  "CA04": {
+   "lat": 36.8431,
+   "lon": -5.6236,
+   "alt": 146.0,
+   "nombre": "Villamartín",
+   "grupo": 2
+  },
+  "CA05": {
+   "lat": 36.3328,
+   "lon": -6.1325,
+   "alt": 22.0,
+   "nombre": "Conil de la Frontera",
+   "grupo": 2
+  },
+  "CA06": {
+   "lat": 36.285,
+   "lon": -5.84,
+   "alt": 13.0,
+   "nombre": "Vejer de la Frontera",
+   "grupo": 2
+  },
+  "CA07": {
+   "lat": 36.4136,
+   "lon": -5.3836,
+   "alt": 50.0,
+   "nombre": "Jimena de la Frontera",
+   "grupo": 2
+  },
+  "CA101": {
+   "lat": 36.7508,
+   "lon": -6.3997,
+   "alt": 7.0,
+   "nombre": "IFAPA Centro de Chipiona",
+   "grupo": 2
+  },
+  "CC01": {
+   "lat": 39.8678,
+   "lon": -5.6781,
+   "alt": 267.0,
+   "nombre": "Casatejada",
+   "grupo": 5
+  },
+  "CC04": {
+   "lat": 40.0081,
+   "lon": -6.23,
+   "alt": 269.0,
+   "nombre": "Aldehuela del Jerte",
+   "grupo": 5
+  },
+  "CC07": {
+   "lat": 39.1356,
+   "lon": -5.5953,
+   "alt": 293.0,
+   "nombre": "Madrigalejo",
+   "grupo": 1
+  },
+  "CC09": {
+   "lat": 39.8608,
+   "lon": -5.4639,
+   "alt": 322.0,
+   "nombre": "Peraleda de la Mata",
+   "grupo": 5
+  },
+  "CC10": {
+   "lat": 39.96,
+   "lon": -5.86,
+   "alt": 236.0,
+   "nombre": "Valdeiñigos-Tejeda de Tíetar",
+   "grupo": 5
+  },
+  "CC101": {
+   "lat": 40.2983,
+   "lon": -6.3056,
+   "alt": 482.0,
+   "nombre": "Hurdes-Azabal",
+   "grupo": 5
+  },
+  "CC103": {
+   "lat": 39.3869,
+   "lon": -5.3481,
+   "alt": 740.0,
+   "nombre": "Guadalupe",
+   "grupo": 1
+  },
+  "CC104": {
+   "lat": 39.7464,
+   "lon": -6.8981,
+   "alt": 333.0,
+   "nombre": "Alcantara",
+   "grupo": 5
+  },
+  "CC105": {
+   "lat": 39.8533,
+   "lon": -6.2103,
+   "alt": 538.0,
+   "nombre": "Mirabel",
+   "grupo": 5
+  },
+  "CC106": {
+   "lat": 39.2747,
+   "lon": -6.6336,
+   "alt": 325.0,
+   "nombre": "Aliseda",
+   "grupo": 8
+  },
+  "CC11": {
+   "lat": 40.1014,
+   "lon": -5.6461,
+   "alt": 493.0,
+   "nombre": "Jarandilla de la Vera",
+   "grupo": 5
+  },
+  "CC12": {
+   "lat": 40.2389,
+   "lon": -5.9414,
+   "alt": 591.0,
+   "nombre": "Gargantilla",
+   "grupo": 5
+  },
+  "CC13": {
+   "lat": 40.0111,
+   "lon": -5.5642,
+   "alt": 273.0,
+   "nombre": "Talayuela",
+   "grupo": 5
+  },
+  "CC14": {
+   "lat": 39.9643,
+   "lon": -6.4555,
+   "alt": 238.0,
+   "nombre": "Coria-Puebla de Argeme",
+   "grupo": 5
+  },
+  "CC16": {
+   "lat": 40.0664,
+   "lon": -6.6878,
+   "alt": 270.0,
+   "nombre": "Moraleja",
+   "grupo": 5
+  },
+  "CC17": {
+   "lat": 40.141,
+   "lon": -5.8758,
+   "alt": 586.0,
+   "nombre": "Valdastillas",
+   "grupo": 5
+  },
+  "CC18": {
+   "lat": 39.3678,
+   "lon": -6.3289,
+   "alt": 375.0,
+   "nombre": "Valdesalor",
+   "grupo": 8
+  },
+  "CC19": {
+   "lat": 40.2081,
+   "lon": -6.0331,
+   "alt": 376.0,
+   "nombre": "Zarza de Granadilla",
+   "grupo": 5
+  },
+  "CO01": {
+   "lat": 38.2542,
+   "lon": -5.2094,
+   "alt": 503.0,
+   "nombre": "Belmez",
+   "grupo": 3
+  },
+  "CO02": {
+   "lat": 37.9975,
+   "lon": -4.4453,
+   "alt": 145.0,
+   "nombre": "Adamuz",
+   "grupo": 3
+  },
+  "CO04": {
+   "lat": 37.7197,
+   "lon": -5.16,
+   "alt": 130.0,
+   "nombre": "Hornachuelos",
+   "grupo": 3
+  },
+  "CO05": {
+   "lat": 37.9139,
+   "lon": -4.5039,
+   "alt": 171.0,
+   "nombre": "El Carpio",
+   "grupo": 3
+  },
+  "CO06": {
+   "lat": 37.8569,
+   "lon": -4.8028,
+   "alt": 94.0,
+   "nombre": "Córdoba",
+   "grupo": 3
+  },
+  "CO07": {
+   "lat": 37.5222,
+   "lon": -4.8853,
+   "alt": 196.0,
+   "nombre": "Santaella",
+   "grupo": 3
+  },
+  "CO08": {
+   "lat": 37.6914,
+   "lon": -4.3058,
+   "alt": 310.0,
+   "nombre": "Baena",
+   "grupo": 3
+  },
+  "CO09": {
+   "lat": 37.7256,
+   "lon": -5.2269,
+   "alt": 58.0,
+   "nombre": "Palma del Rio",
+   "grupo": 3
+  },
+  "CO101": {
+   "lat": 37.4981,
+   "lon": -4.4308,
+   "alt": 543.0,
+   "nombre": "IFAPA Centro de Cabra",
+   "grupo": 6
+  },
+  "CO102": {
+   "lat": 38.4961,
+   "lon": -5.1153,
+   "alt": 543.0,
+   "nombre": "IFAPA Centro de Hinojosa del Duque",
+   "grupo": 1
+  },
+  "GR01": {
+   "lat": 37.5644,
+   "lon": -2.7675,
+   "alt": 718.0,
+   "nombre": "Baza",
+   "grupo": 7
+  },
+  "GR02": {
+   "lat": 37.8758,
+   "lon": -2.3817,
+   "alt": 1017.0,
+   "nombre": "Puebla de Don Fadrique",
+   "grupo": 7
+  },
+  "GR03": {
+   "lat": 37.1692,
+   "lon": -4.1381,
+   "alt": 463.0,
+   "nombre": "Loja",
+   "grupo": 6
+  },
+  "GR05": {
+   "lat": 37.4164,
+   "lon": -3.5514,
+   "alt": 921.0,
+   "nombre": "Iznalloz",
+   "grupo": 4
+  },
+  "GR06": {
+   "lat": 37.1903,
+   "lon": -3.1497,
+   "alt": 1201.0,
+   "nombre": "Jerez del Marquesado",
+   "grupo": 4
+  },
+  "GR07": {
+   "lat": 36.9231,
+   "lon": -3.1839,
+   "alt": 928.0,
+   "nombre": "Cádiar",
+   "grupo": 4
+  },
+  "GR08": {
+   "lat": 36.9903,
+   "lon": -4.1536,
+   "alt": 892.0,
+   "nombre": "Zafarraya",
+   "grupo": 6
+  },
+  "GR10": {
+   "lat": 37.0186,
+   "lon": -3.6003,
+   "alt": 747.0,
+   "nombre": "Padul",
+   "grupo": 4
+  },
+  "GR101": {
+   "lat": 37.1719,
+   "lon": -3.6383,
+   "alt": 630.0,
+   "nombre": "IFAPA Centro Camino del Purchil",
+   "grupo": 4
+  },
+  "GR11": {
+   "lat": 36.7517,
+   "lon": -3.6789,
+   "alt": 29.0,
+   "nombre": "Almuñecar",
+   "grupo": 4
+  },
+  "H02": {
+   "lat": 37.2361,
+   "lon": -7.2425,
+   "alt": 47.0,
+   "nombre": "Lepe",
+   "grupo": 9
+  },
+  "H03": {
+   "lat": 37.4122,
+   "lon": -7.0597,
+   "alt": 147.0,
+   "nombre": "Gibraleón",
+   "grupo": 9
+  },
+  "H05": {
+   "lat": 37.3469,
+   "lon": -6.7353,
+   "alt": 28.0,
+   "nombre": "Niebla",
+   "grupo": 9
+  },
+  "H06": {
+   "lat": 37.9581,
+   "lon": -6.945,
+   "alt": 293.0,
+   "nombre": "Aroche",
+   "grupo": 9
+  },
+  "H07": {
+   "lat": 37.5519,
+   "lon": -7.2483,
+   "alt": 248.0,
+   "nombre": "La Puebla de Guzmán",
+   "grupo": 9
+  },
+  "H08": {
+   "lat": 37.6608,
+   "lon": -6.5992,
+   "alt": 383.0,
+   "nombre": "El Campillo",
+   "grupo": 9
+  },
+  "H09": {
+   "lat": 37.3669,
+   "lon": -6.5414,
+   "alt": 171.0,
+   "nombre": "La Palma del Condado",
+   "grupo": 9
+  },
+  "H10": {
+   "lat": 37.1481,
+   "lon": -6.4764,
+   "alt": 13.0,
+   "nombre": "Almonte",
+   "grupo": 2
+  },
+  "H101": {
+   "lat": 37.2403,
+   "lon": -6.8022,
+   "alt": 63.0,
+   "nombre": "IFAPA Centro Huelva. Finca El Cebollar",
+   "grupo": 9
+  },
+  "J02": {
+   "lat": 37.6717,
+   "lon": -2.93,
+   "alt": 881.0,
+   "nombre": "Pozo Alcón",
+   "grupo": 0
+  },
+  "J03": {
+   "lat": 37.8578,
+   "lon": -3.2303,
+   "alt": 494.0,
+   "nombre": "San José de los Propios",
+   "grupo": 0
+  },
+  "J04": {
+   "lat": 38.0794,
+   "lon": -3.2353,
+   "alt": 791.0,
+   "nombre": "Sabiote",
+   "grupo": 0
+  },
+  "J05": {
+   "lat": 37.9886,
+   "lon": -3.6892,
+   "alt": 275.0,
+   "nombre": "Torreblascopedro",
+   "grupo": 0
+  },
+  "J06": {
+   "lat": 37.5772,
+   "lon": -4.0783,
+   "alt": 640.0,
+   "nombre": "Alcaudete",
+   "grupo": 0
+  },
+  "J07": {
+   "lat": 37.9164,
+   "lon": -3.5964,
+   "alt": 407.0,
+   "nombre": "Mancha Real",
+   "grupo": 0
+  },
+  "J08": {
+   "lat": 37.9428,
+   "lon": -3.3003,
+   "alt": 343.0,
+   "nombre": "Ubeda",
+   "grupo": 0
+  },
+  "J101": {
+   "lat": 37.9742,
+   "lon": -3.2439,
+   "alt": 535.0,
+   "nombre": "Torreperogil",
+   "grupo": 0
+  },
+  "J102": {
+   "lat": 38.0633,
+   "lon": -3.2003,
+   "alt": 649.0,
+   "nombre": "Villacarrillo",
+   "grupo": 0
+  },
+  "J103": {
+   "lat": 37.8783,
+   "lon": -3.3342,
+   "alt": 486.0,
+   "nombre": "Jódar",
+   "grupo": 0
+  },
+  "J104": {
+   "lat": 37.9408,
+   "lon": -3.7875,
+   "alt": 293.0,
+   "nombre": "IFAPA Centro Mengibar",
+   "grupo": 0
+  },
+  "J11": {
+   "lat": 38.3028,
+   "lon": -2.9964,
+   "alt": 571.0,
+   "nombre": "Chiclana de Segura",
+   "grupo": 0
+  },
+  "J12": {
+   "lat": 37.9486,
+   "lon": -4.0075,
+   "alt": 257.0,
+   "nombre": "La Higuera de Arjona",
+   "grupo": 0
+  },
+  "J14": {
+   "lat": 38.0292,
+   "lon": -3.0828,
+   "alt": 537.0,
+   "nombre": "Santo Tomé",
+   "grupo": 0
+  },
+  "J15": {
+   "lat": 37.8906,
+   "lon": -3.7711,
+   "alt": 299.0,
+   "nombre": "Jaén",
+   "grupo": 0
+  },
+  "J16": {
+   "lat": 38.0489,
+   "lon": -4.1825,
+   "alt": 240.0,
+   "nombre": "Marmolejo",
+   "grupo": 0
+  },
+  "MA01": {
+   "lat": 36.7564,
+   "lon": -4.5375,
+   "alt": 55.0,
+   "nombre": "Málaga",
+   "grupo": 6
+  },
+  "MA02": {
+   "lat": 36.7958,
+   "lon": -4.1314,
+   "alt": 33.0,
+   "nombre": "Vélez-Málaga",
+   "grupo": 6
+  },
+  "MA04": {
+   "lat": 36.4444,
+   "lon": -5.2097,
+   "alt": 185.0,
+   "nombre": "Estepona",
+   "grupo": 6
+  },
+  "MA06": {
+   "lat": 37.1383,
+   "lon": -4.8358,
+   "alt": 467.0,
+   "nombre": "Sierra Yeguas",
+   "grupo": 6
+  },
+  "MA07": {
+   "lat": 36.6736,
+   "lon": -4.5031,
+   "alt": 17.0,
+   "nombre": "IFAPA Churriana",
+   "grupo": 6
+  },
+  "MA08": {
+   "lat": 36.7667,
+   "lon": -4.715,
+   "alt": 71.0,
+   "nombre": "Pizarra",
+   "grupo": 6
+  },
+  "MA09": {
+   "lat": 36.7167,
+   "lon": -4.6781,
+   "alt": 78.0,
+   "nombre": "Cártama",
+   "grupo": 6
+  },
+  "MA10": {
+   "lat": 37.0342,
+   "lon": -4.5625,
+   "alt": 440.0,
+   "nombre": "Antequera",
+   "grupo": 6
+  },
+  "MA101": {
+   "lat": 36.7289,
+   "lon": -4.5606,
+   "alt": 63.0,
+   "nombre": "IFAPA Centro de Campanillas",
+   "grupo": 6
+  },
+  "SE02": {
+   "lat": 37.0156,
+   "lon": -5.8844,
+   "alt": 13.0,
+   "nombre": "Las Cabezas de San Juan",
+   "grupo": 2
+  },
+  "SE03": {
+   "lat": 36.9764,
+   "lon": -6.1261,
+   "alt": 1.0,
+   "nombre": "Lebrija I",
+   "grupo": 2
+  },
+  "SE05": {
+   "lat": 37.1517,
+   "lon": -6.2733,
+   "alt": 2.0,
+   "nombre": "Aznalcázar",
+   "grupo": 2
+  },
+  "SE07": {
+   "lat": 37.2258,
+   "lon": -6.1336,
+   "alt": 3.0,
+   "nombre": "La Puebla del Río",
+   "grupo": 2
+  },
+  "SE08": {
+   "lat": 37.08,
+   "lon": -6.0464,
+   "alt": 2.0,
+   "nombre": "La Puebla del Río II",
+   "grupo": 2
+  },
+  "SE09": {
+   "lat": 37.5928,
+   "lon": -5.0769,
+   "alt": 109.0,
+   "nombre": "Ecija",
+   "grupo": 3
+  },
+  "SE10": {
+   "lat": 37.525,
+   "lon": -5.2281,
+   "alt": 173.0,
+   "nombre": "La Luisiana",
+   "grupo": 3
+  },
+  "SE101": {
+   "lat": 37.4008,
+   "lon": -5.5875,
+   "alt": 75.0,
+   "nombre": "IFAPA Centro Las Torres-Tomejil. Finca Tomejil",
+   "grupo": 3
+  },
+  "SE11": {
+   "lat": 37.255,
+   "lon": -5.1347,
+   "alt": 198.0,
+   "nombre": "Osuna",
+   "grupo": 3
+  },
+  "SE12": {
+   "lat": 37.4567,
+   "lon": -5.9247,
+   "alt": 25.0,
+   "nombre": "La Rinconada",
+   "grupo": 2
+  },
+  "SE13": {
+   "lat": 37.4217,
+   "lon": -6.255,
+   "alt": 63.0,
+   "nombre": "Sanlúcar La Mayor",
+   "grupo": 2
+  },
+  "SE15": {
+   "lat": 37.6608,
+   "lon": -5.5406,
+   "alt": 44.0,
+   "nombre": "Lora del Río",
+   "grupo": 3
+  },
+  "SE16": {
+   "lat": 37.1761,
+   "lon": -5.6728,
+   "alt": 77.0,
+   "nombre": "Los Molares",
+   "grupo": 2
+  },
+  "SE17": {
+   "lat": 37.5144,
+   "lon": -6.0642,
+   "alt": 48.0,
+   "nombre": "Guillena",
+   "grupo": 2
+  },
+  "SE18": {
+   "lat": 37.2181,
+   "lon": -5.3508,
+   "alt": 193.0,
+   "nombre": "Puebla Cazalla",
+   "grupo": 3
+  },
+  "SE19": {
+   "lat": 37.5125,
+   "lon": -5.9639,
+   "alt": 12.0,
+   "nombre": "IFAPA  Centro Las Torres-Tomejil",
+   "grupo": 2
+  },
+  "SE20": {
+   "lat": 37.1136,
+   "lon": -6.1211,
+   "alt": 2.0,
+   "nombre": "Isla Mayor",
+   "grupo": 2
+  },
+  "SE21": {
+   "lat": 37.1861,
+   "lon": -5.9458,
+   "alt": 10.0,
+   "nombre": "IFAPA Centro de Los Palacios",
+   "grupo": 2
+  },
+  "SE22": {
+   "lat": 37.5925,
+   "lon": -5.6886,
+   "alt": 31.0,
+   "nombre": "Villanueva del Río y Minas",
+   "grupo": 3
+  }
+ },
+ "entorno": {
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3"
+ },
+ "fuentes": "SiAR (MAPA) para la PM de referencia; Open-Meteo para las entradas"
+}

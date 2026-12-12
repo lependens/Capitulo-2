@@ -1,0 +1,39 @@
+name: prototipo-web-rejilla-peninsula
+
+# Rejilla de 0,1 grados de Andalucia y Extremadura (experimental) con el Copernicus DEM GLO-30. Una vez.
+on:
+  push:
+    branches: [peninsula-modelos]
+    paths: [.github/workflows/prototipo_web_rejilla_peninsula.yml, prototipo_web/rejilla_peninsula.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rejilla-peninsula
+  cancel-in-progress: false
+
+jobs:
+  rejilla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calcular
+        run: |
+          pip install --quiet numpy rasterio
+          python prototipo_web/rejilla_peninsula.py calcular
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototipo_web/datos/rejilla_peninsula.csv prototipo_web/datos/rejilla_peninsula.manifest.json
+          git commit -m "data: rejilla de la peninsula (0,1 grados, Copernicus DEM GLO-30)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done
