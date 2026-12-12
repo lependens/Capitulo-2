@@ -99,7 +99,7 @@ Ajusta la ruta del repo a la que use hoy el cron horario. Pega aquí la salida d
 Para la IDW y el marcador de la península hace falta la ET0 de SIAR de las 126 estaciones (las de M\*, sin J01) cada día. Lo hace `tools/siar_peninsula.py`, con el mismo cliente, las mismas credenciales y el mismo formato que la sonda O1. **SIAR Sync no se toca.**
 
 - **Cuándo:** cada día a las 02:30, antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h).
-- **Qué pide:** los días `hoy−3..hoy−1` de las 126 estaciones (~380 registros, 128 peticiones). Los domingos, además, un barrido `hoy−35..hoy−4` (~4.000 registros) para las revisiones. Si no cabe, se aplaza.
+- **Qué pide:** por **provincia** (10 peticiones; la cuenta admite 5 peticiones y 100 registros por minuto, compartidos con SIAR Sync), los días `hoy−3..hoy−1` de las 126 estaciones (~380 registros, unos 3 minutos). Los domingos, además, un barrido `hoy−35..hoy−4` (~4.000 registros) para las revisiones. Si no cabe, se aplaza.
 - **Margen:** nunca pide si después quedarían menos de 1.000 registros (o 100 peticiones).
 - **Salida:** `data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv` y `estado.csv`, con commit y push como la sonda.
 
