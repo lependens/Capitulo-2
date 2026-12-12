@@ -9,7 +9,8 @@
 | **ECMWF**, datos abiertos en tiempo real | Previsión IFS (captura propia, estudio 04) | CC BY 4.0 desde octubre de 2025; permite uso comercial con atribución | «Fuente: ECMWF» |
 | **Copernicus Climate Change Service**: ERA5 y ERA5-Land | Fuentes con licencia candidatas (estudio 03.4.2) | CC BY 4.0, uso comercial con atribución | «ECMWF Reanalysis data (ERA5), © ECMWF, retrieved via the Copernicus Climate Data Store. Licensed under CC-BY-4.0» |
 | **Copernicus Climate Change Service**: AgERA5 v2.0 | Fuente con licencia (03.4, 03.4.1, 03.4.2) y lluvia (05.1) | CC BY 4.0 | C3S, AgERA5 v2.0, doi:10.24381/f9c1f09d |
-| **AEMET OpenData** | Previsión municipal (captura, comparador del 04 fase B) y pluviómetros (05.2) | Reutilización, incluida la comercial, citando la fuente y sin sugerir aval | «Fuente: AEMET» |
+| **AEMET OpenData** | Previsión municipal (captura, comparador del 04 fase B), pluviómetros (05.2) y viento diario (09) | Reutilización, incluida la comercial, citando la fuente y sin sugerir aval | «Fuente: AEMET» |
+| **SIGPAC de Baleares** (FOGAIBA, IDEIB) | Fracción regada y cobertura (09) | **CC BY-SA**: los agregados derivados se publican con CC BY-SA | «SIGPAC, FOGAIBA, Govern de les Illes Balears (IDEIB)» |
 | Natural Earth | Línea de costa (03.1.2, variante A) | Dominio público | — |
 
 Los resultados derivados (tablas, figuras, modelos) **modifican los datos originales**: agregación diaria, cálculo de la ET0, corrección con modelos y sumas semanales, como exige CC BY 4.0.
@@ -24,4 +25,4 @@ Al SiAR del Ministerio de Agricultura, Pesca y Alimentación por mantener y publ
 
 ## Código y datos
 
-Código, criterios, datos procesados y resultados: repositorio público [`lependens/Capitulo-2`](https://github.com/lependens/Capitulo-2). Referencia PM y modelos V2: [`lependens/Capitulo-1`](https://github.com/lependens/Capitulo-1). [PENDIENTE: licencia del repositorio y DOI de Zenodo del informe.]
+Código, criterios, datos procesados y resultados: repositorio público [`lependens/Capitulo-2`](https://github.com/lependens/Capitulo-2). Referencia PM y modelos V2: [`lependens/Capitulo-1`](https://github.com/lependens/Capitulo-1). Licencias: código Apache-2.0; documentos, criterios y datos derivados propios CC BY 4.0, salvo los agregados del SIGPAC (CC BY-SA) (`LICENSE`, `LICENCIAS.md`). Archivo en Zenodo: doi:10.5281/zenodo.25024994 (todas las versiones).

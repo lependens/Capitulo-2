@@ -15,10 +15,13 @@ Las mismas fuentes, medidas de tres formas, en estación no vista (F1). Diario y
 | **HGB-S0** | **nada** | **0,433 / 0,439** | **7,9 % / 6,9 %** | **7,0 %** | +1,4 % | **6,3–9,1 %** |
 | HGB-S2 | termohigrómetro | 0,396 / 0,388 | 7,8 % / 6,1 % | n. d. | +3,0 % | 6,9–9,9 % |
 | Media HGB-S0 + IDW | nada (la red del día) | 0,377 / 0,388 | 7,4 % / 6,1 % | 6,2 % | +1,5 % | 5,7–9,4 % |
+| PM con viento corregido (08, 08.1) | nada | 0,463 / 0,455 | 9,2 % / 7,2 % | 7,7 % | n. d. | 7,9–11,8 % |
 
-Ridge-S0, con las mismas entradas que HGB-S0: 0,484 mm/día y 10,1 % semanal (03.2 y 08). La PM con Open-Meteo y el viento corregido: 0,463 mm/día y 9,2 % semanal (08).
+Ridge-S0, con las mismas entradas que HGB-S0: 0,484 / 0,491 mm/día y 10,1 % semanal (03.2, 08 y 08.1).
 
-Lectura en cuatro puntos:
+Lectura en cinco puntos:
+
+0. **Una corrección sencilla del sesgo, sobre todo del viento, consigue casi lo mismo que el modelo** (08.1). HGB-S0 − físico da −0,030 en 2020–2025 y −0,016 en 2026; con la estación como unidad es un empate, y en el riego también. Lo que el modelo aprende es sobre todo a bajar el viento hasta el de SiAR, que mide poco (09).
 
 1. **Corregir Open-Meteo es lo que importa.** Sin corregir, su ET0 sale casi un 19 % alta en la semana y en el riego eso es un 10–29 % de agua de más (05). Cualquier corrección deja el sesgo semanal por debajo del 2 % (salvo HGB-S2, +3 %).
 2. **Entre correcciones, las diferencias son pequeñas pero tienen un orden estable.** En las tres métricas la estación más cercana queda la última de las corregidas y HGB-S0 por delante de la IDW y del AHC. En la semana, HGB-S0 gana a la estación más cercana con IC por debajo de 0 en 2020–2025 y en 2026 (−2,4 y −1,7 puntos de MAE). Frente a la IDW, solo en 2020–2025. Pero las ventajas son pequeñas y no se generalizan: con la estación como unidad, H1 y H2 quedan en el límite (*jackknife* hasta +0,002 y +0,013; 08). En abril-septiembre las diferencias se estrechan (HGB-S0 7,0 %, IDW 7,2 %). En el riego, HGB-S0 no se distingue del coeficiente mensual en ningún cultivo, y de la IDW solo en 3 de 6 (B5.2 y B5.3 no se cumplen; IC del 08).
@@ -66,6 +69,10 @@ En F1 la estación de entrenamiento más cercana está a 10–32 km, salvo IB08 
 | HGB-S0 tiene un error semanal de ~8 % de MAE (7 % de abril a septiembre) | Descriptivo (05.1); el MAE, sus IC y la temporada, *post hoc* (05.1 y 08) |
 | El cambio de modelo de `best_match` hacia 2017 no perjudica | *Post hoc* (08): entrenar con 2017–2019 empeora +0,017, equivalente; mezcla homogeneidad y tamaño |
 | El sesgo de Open-Meteo es sobre todo el viento | Diagnóstico (01) y comparador físico *post hoc* (08): corregir solo el viento quita el 76 % del sesgo |
+| Una corrección física del viento consigue casi lo mismo que HGB-S0 | *Post hoc* (08.1): empate con la estación como unidad, en diario, en la semana y en el riego |
+| Parte del «viento doble» es de SiAR, no de Open-Meteo | Criterio previo (09, H9.1 y H9.2): SiAR/AEMET 0,61; Open-Meteo/AEMET 1,31 (el *jackknife* incluye 1); pendiente del tutor |
+| El sesgo de HGB-S0 es estable | **No** (08.1): cambia de signo en 2026; hay que recalibrar |
+| El regadío del entorno explica el sesgo local | **Sin apoyo** (09), con 9 puntos |
 | ERA5 del CDS puede sustituir a Open-Meteo con licencia comercial | Planificado (03.4.2), equivalente por 0,004 de margen; pendiente de confirmar en el 06 |
 | Previsión semanal con ~8 % de error | Exploratorio (04, fase A); la fase B decide en noviembre de 2027 |
 | La ventaja de Open-Meteo es su modelo IFS | Diagnóstico (03.4.2, Q4), por debajo del umbral de la regla |

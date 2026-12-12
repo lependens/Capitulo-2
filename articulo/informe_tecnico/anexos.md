@@ -21,6 +21,8 @@ De `tablas/criterios.csv` (generada por `scripts/inventario.py`). «Primera vers
 | `thresholds_v5_1.json` | 05.1 | 2026-12-01 | 2 | ejecutado |
 | `thresholds_v5_2.json` | 05.2 | 2026-12-03 | 3 | plan |
 | `thresholds_v8.json` | 08 (post hoc) | 2026-12-08 | reglas de lectura, sin hipótesis | ejecutado |
+| `thresholds_v8_1.json` | 08.1 (post hoc) | 2026-12-09 | reglas de lectura (3), sin hipótesis | ejecutado |
+| `thresholds_v9.json` | 09 | 2026-12-09 | 2 (H9.1, H9.2) y reglas | ejecutado |
 | `thresholds_v5_2_1.json` | 05.2, adenda | 2026-12-07 | — | plan |
 | `thresholds_v3_6.json` | 03.6 | 2026-12-08 | 2 | plan (espera a O1) |
 | `thresholds_v4_1.json` | 04 fase B, adenda | 2026-12-08 | — | en curso |

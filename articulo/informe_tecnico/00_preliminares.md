@@ -1,12 +1,12 @@
 # 0. Preliminares
 
-**Título:** La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico completo de los estudios 01 a 05.1 y del 08 (Capitulo-2).
+**Título:** La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico completo de los estudios 01 a 05.1, 08, 08.1 y 09 (Capitulo-2).
 
 **Autor:** Josep Maria Iglesias Franco, graduado en Ingeniería Agroalimentaria y del Medio Rural (UIB, 2018) y máster en Ingeniería Agronómica (UIB, 2021). Sin afiliación institucional por ahora [PENDIENTE: decidir con el tutor la afiliación que se pone en los envíos]. **Revisión y posible coautoría:** el tutor [PENDIENTE: nombre y conformidad del tutor antes de publicarlo].
 
-**Versión:** borrador 0.1, 2026-12-08. Repositorio: [`lependens/Capitulo-2`](https://github.com/lependens/Capitulo-2). Cifras tomadas del repositorio a fecha de 2026-12-08.
+**Versión:** borrador 0.2, 2026-12-12 (añade el 08.1 y el 09; la 0.1 es del 2026-12-08). Repositorio: [`lependens/Capitulo-2`](https://github.com/lependens/Capitulo-2). Cifras tomadas del repositorio a fecha de 2026-12-12.
 
-**Cómo citarlo (provisional, hasta tener DOI de Zenodo):** Iglesias Franco, J. M. (2026). *La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico.* Repositorio Capitulo-2, GitHub.
+**Cómo citarlo:** Iglesias Franco, J. M. (2026). *La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico.* Repositorio Capitulo-2. Zenodo. doi:10.5281/zenodo.25024994 (todas las versiones; versión 10.5281/zenodo.25065552).
 
 ---
 
@@ -14,11 +14,11 @@
 
 **Pregunta.** En una parcela de Baleares sin estación meteorológica, ¿de dónde conviene sacar la evapotranspiración de referencia (ET0) para programar el riego: de la estación SIAR más cercana, interpolando la red SIAR, de una rejilla meteorológica abierta (Open-Meteo) o de esa rejilla corregida con aprendizaje automático (ML) entrenado con la red SIAR?
 
-**Cómo se ha respondido.** Con 13 estudios encadenados (01 a 05.1) y uno de robustez (08). Doce tienen sus criterios de éxito fijados por escrito antes de ver los resultados; la fase A del 04 es exploratoria, y el 08 es *post hoc*: responde a una revisión externa y no cambia ningún veredicto. Referencia: la ET0 Penman-Monteith FAO-56 calculada con los datos de las 9 estaciones SIAR activas de Baleares (PM_FAO56_V1). Validación en la estación que el modelo no ha visto: se entrena con 2004–2019 en las otras 8 estaciones y se evalúa en 2020–2025 en la dejada fuera; después, confirmación en 2026 (enero-octubre), que ningún estudio anterior había mirado.
+**Cómo se ha respondido.** Con 13 estudios encadenados (01 a 05.1) dos de robustez (08 y 08.1) y uno sobre el viento de SiAR frente a AEMET (09). Doce tienen sus criterios de éxito fijados por escrito antes de ver los resultados; la fase A del 04 es exploratoria, y el 08 es *post hoc*: responde a una revisión externa y no cambia ningún veredicto. Referencia: la ET0 Penman-Monteith FAO-56 calculada con los datos de las 9 estaciones SIAR activas de Baleares (PM_FAO56_V1). Validación en la estación que el modelo no ha visto: se entrena con 2004–2019 en las otras 8 estaciones y se evalúa en 2020–2025 en la dejada fuera; después, confirmación en 2026 (enero-octubre), que ningún estudio anterior había mirado.
 
 **Lo que sale (cada cifra, con su estudio):**
 
-1. **Open-Meteo sin corregir sobreestima la ET0 en las 9 estaciones:** RMSE 0,752 mm/día y sesgo +0,542 mm/día. Casi todo el sesgo viene del viento de la rejilla (2,60 m/s a 2 m frente a 1,25 medidos) y de un rango diurno de temperatura 5 °C más estrecho (estudio 01). Corregir solo el viento con un cociente mensual quita el 76 % del sesgo (estudio 08).
+1. **Open-Meteo sin corregir sobreestima la ET0 en las 9 estaciones:** RMSE 0,752 mm/día y sesgo +0,542 mm/día. Casi todo el sesgo viene del viento de la rejilla (2,60 m/s a 2 m frente a 1,25 medidos) y de un rango diurno de temperatura 5 °C más estrecho (estudio 01). Corregir solo el viento con un cociente mensual quita el 76 % del sesgo (estudio 08) y **consigue casi lo mismo que HGB-S0** (0,463 frente a 0,433 mm/día; empate con la estación como unidad; estudio 08.1). Frente a AEMET, la mayor parte de la diferencia de viento está en que SiAR mide poco (SiAR/AEMET 0,61; Open-Meteo/AEMET 1,31; estudio 09): la referencia es la ET0 agraria de SiAR, con su abrigo.
 2. **En el riego eso es mucho:** con el balance hídrico FAO-56, Open-Meteo crudo riega entre un 10 % y un 29 % de más según el cultivo (sesgo de +10,2 % en el tomate a +29,2 % en los cítricos, suelo franco-arenoso; estudio 05).
 3. **Corregirlo con un coeficiente mensual por estación (AHC) quita casi todo el error** en la propia estación (RMSE 0,427), pero ese coeficiente no existe donde no hay estación (estudio 02).
 4. **Los modelos de pocos inputs de la versión anterior del proyecto (ET0 V2) empeoran al salir de su estación** (+0,10 mm/día frente al mejor local en las familias de temperatura y de temperatura y humedad; estudio 03.1). Por eso el proyecto cambió de rumbo hacia la rejilla corregida.
@@ -34,6 +34,8 @@
 **Limitaciones principales.** La referencia es PM FAO-56 calculada, no ET0 medida con lisímetro; son 9 estaciones, bajas, costeras y en zonas de regadío; Open-Meteo solo puede usarse gratis con fines no comerciales; la validación en estación no vista dentro de la misma isla es optimista frente a una parcela cualquiera; con 9 estaciones, las ventajas pequeñas no se pueden generalizar a otros sitios (estudio 08).
 
 ---
+
+**Añadido en el 08.1:** en 2026, H1 y H2 se sostienen con la estación como unidad (−0,064 y −0,083; 8 de 9 estaciones). El sesgo de HGB-S0 cambia de signo en 2026 (−0,07 mm/día), así que un servicio tendría que recalibrar.
 
 ## Declaración de uso de inteligencia artificial
 
