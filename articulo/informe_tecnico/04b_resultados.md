@@ -282,7 +282,7 @@ H1 y H2 se sostienen con el *bootstrap* por estación, por muy poco, pero **no c
 
 **Salvedades.** Todo post hoc; 9 estaciones (el *bootstrap* de conglomerados es poco fiable con tan pocos grupos, por eso se dan los tres métodos); E3 mezcla homogeneidad y tamaño del entrenamiento; E4.7 usa la PM de `src/openmeteo_et0/pm.py` y el viento SIAR a 2 m (capítulo 2).
 
-**Lectura para el informe.** Lo que cambia es el alcance, no los veredictos. Las ventajas de HGB-S0 sobre la corrección mensual y la estación más cercana son reales en estas 9 estaciones, pero no se pueden generalizar a otros sitios, y en el riego no se distinguen del coeficiente mensual. El diagnóstico del viento se confirma con un método que no usa el 0,748. El error útil para el regante es del 7 % semanal en la temporada de riego, con una cola del 15–26 % en la finca peor servida.
+**Lectura para el informe.** Lo que cambia es el alcance, no los veredictos. Las ventajas de HGB-S0 sobre la corrección mensual y la estación más cercana son reales en estas 9 estaciones, pero no se pueden generalizar a otros sitios, y en el riego no se distinguen del coeficiente mensual. El diagnóstico del viento se confirma con un método que no usa el 0,748. El error útil para el regante es del 7 % semanal en la temporada de riego, y en el balance simulado el percentil 90 del error anual por estación-año es del 15–26 % según el cultivo (no es el peor caso ni el error semanal).
 
 ---
 

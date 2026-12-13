@@ -24,7 +24,7 @@ Excepciones: el estudio 04, fase A, es exploratorio por diseño (sin veredicto).
 
 La separación es **espacial y temporal a la vez**: la estación evaluada no entra en ningún año del entrenamiento y no se usa ningún dato de 2020 en adelante para entrenar. Los *tests* del repositorio comprueban en cada partición que la estación de prueba no está en el entrenamiento y que las 9 particiones F1 cubren exactamente la cohorte de 19.251 filas.
 
-Los hiperparámetros se eligen con **validación cruzada interna agrupada por estación dentro del entrenamiento** (dejar una estación de entrenamiento fuera cada vez); nunca se mira el TEST para elegir nada.
+Los hiperparámetros se eligen con **validación cruzada interna agrupada por estación dentro del entrenamiento** (dejar una estación de entrenamiento fuera cada vez); los hiperparámetros nunca se eligen mirando el TEST. La elección de candidatos posteriores (por ejemplo, la media de HGB e IDW) sí se hizo a la vista de los resultados de 2020–2025, y por eso se confirmó en 2026 con criterios prerregistrados (estudio 03.5).
 
 ## 3.3 Métodos comparados
 
