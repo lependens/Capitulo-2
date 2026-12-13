@@ -45,3 +45,7 @@ Criterio, el de siempre: se corrige en el texto lo que se puede con cifras del r
 > Soy Josep. La revisión externa 3 (otro modelo, segunda lectura) da **revisión menor** para el congreso. El chat del artículo ha dejado el borrador 0.7 con todo lo que se podía corregir con cifras del repo. Lo más importante: C2 (media − IDW en 2026, −0,069) entra como confirmación junto a C1; se añaden la tabla del viento (PM con entradas de rejilla 0,737, solo viento 0,658) y la sensibilidad a la lluvia (con la lluvia de Open-Meteo, las fuentes corregidas riegan un 2–12 % de menos); «empate» pasa a «sin diferencia concluyente»; y se corrige la licencia de SiAR (su aviso legal permite el uso comercial) en el informe. Detalle en `articulo/REVISION_EXTERNA_3.md`.
 >
 > Quedan E21–E24 (sección 2), ninguno bloqueante. ¿Los hacemos en un 08.2 *post hoc* antes del envío del resumen (12 de marzo), o se quedan como limitaciones?
+
+## 3. Seguimiento (2026-12-13)
+
+E21–E24 resueltos por el chat director en el estudio 08.2 (post hoc). Borrador 0.7.1: tabla 1a pareada con IC (mismos 19.251 días); C2 se sostiene con la estación como unidad (*jackknife* [−0,114; −0,024]); MAE semanal en mm/semana de abril a septiembre; E21 no se pudo hacer (el archivo de Open-Meteo no tiene horarias todas las variables) y queda como limitación.
