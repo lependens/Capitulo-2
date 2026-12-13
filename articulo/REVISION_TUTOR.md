@@ -12,6 +12,7 @@ Antes de la revisión externa 3 y del envío del resumen (12 de marzo de 2027):
 4. **Paredes et al. (2018).** El director verificó un Paredes 2018 de las Azores (*Theor. Appl. Climatol.*). Pero la comunicación cita otro: Paredes, Martins, Pereira, Cadima y Pires (2018), *Agric. Water Manag.* 210, 340–353 (corrección del sesgo del ERA-Interim, doi:10.1016/j.agwat.2018.08.003), que es el que sostiene la frase. Confirmar.
 5. **Coautoría y afiliación**, y los trabajos del grupo que haya que citar.
 6. **Encuadre (E15, aceptado por Josep):** el mensaje central es ahora el sesgo de Open-Meteo y que una corrección sencilla, sobre todo del viento, consigue casi lo mismo que HGB.
+7. **Conclusión principal tras la revisión externa 4 (borrador 0.8).** La conclusión 1 sigue la redacción del revisor: la confirmación en 2026 de la media HGB + IDW frente a sus dos componentes, con el MAE semanal en mm y la condición de tener el dato SiAR del día. El sesgo de Open-Meteo y la calibración del viento pasan a la conclusión 2, y los resultados negativos de riego, al resumen. Ya no hay regla de distancia. ¿Le parece bien este orden?
 
 ## 1. Decisiones
 

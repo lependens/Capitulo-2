@@ -34,7 +34,7 @@ SERIES = [  # (método en el CSV, etiqueta, color, marcador)
 ]
 NOMBRES = {"IB01": "IB01 Santa Eulalia (Ibiza)", "IB02": "IB02 Inca", "IB03": "IB03 Manacor",
            "IB04": "IB04 Son Ferriol", "IB05": "IB05 Felanitx", "IB06": "IB06 Sa Pobla",
-           "IB08": "IB08 Es Mercadal (Menorca)", "IB10": "IB10 Calviá", "IB11": "IB11 S'Estany (Formentera)"}
+           "IB08": "IB08 Es Mercadal (Menorca)", "IB10": "IB10 Calvià", "IB11": "IB11 S'Estany (Formentera)"}
 
 
 def main():
