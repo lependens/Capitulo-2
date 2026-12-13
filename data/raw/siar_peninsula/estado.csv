@@ -1,0 +1,2 @@
+run_id,inicio_utc,fin_utc,hora_local,estado,barrido,detalle,peticiones_dia,max_peticiones_dia,registros_dia,max_registros_dia,consultas_ok,filas
+20261213T020504Z,2026-12-13T02:05:04Z,2026-12-13T02:55:08Z,2026-12-13 03:05,parcial,si,tope de duracion: faltan peticiones; 2 consultas con error,93,7200,395,10000,56,3926
