@@ -29,6 +29,7 @@ SWEEP_FROM, SWEEP_TO = 35, 3   # barrido diario: hoy-35 .. hoy-3
 SWEEP_LOCAL_HOUR = 1    # 01-12-2026: de madrugada, antes de que SIAR Sync arranque a las 02:00
 COMPLETE_FIELDS = ["TempMax", "TempMin", "TempMedia", "HumedadMedia", "HumedadMax", "HumedadMin",
                    "VelViento", "Radiacion", "EtPMon"]
+MAX_ESPERAS_CUOTA = 5   # minutos como mucho esperando la cuota por minuto de SIAR (ver espera_acotada)
 CHECK_HOURS = [6, 8, 10, 12]
 READ_RULE = dict(hora=8, fraccion=0.90, revision_mm=0.05)
 # Anadido el 09-12-2026 para el estudio 03.6 (config/thresholds_v3_6.json), sin mirar ninguna latencia:
@@ -137,7 +138,49 @@ def capture_cols(worker):
 def load_worker(capitulo1):
     sys.path.insert(0, str(Path(capitulo1) / "siar-sync"))
     import siar_worker  # noqa: E402
+    siar_worker.esperar_cuota = espera_acotada(siar_worker)
     return siar_worker
+
+
+def espera_acotada(worker, max_esperas=MAX_ESPERAS_CUOTA):
+    """Sustituye a `esperar_cuota` del cliente SIAR solo dentro de la sonda (SIAR Sync no se toca).
+
+    Desde el 14-12-2026 SIAR deja congelado el contador por minuto de ACCESOS: devuelve el de la ultima consulta
+    de datos hasta que llega otra. El cliente esperaba a que bajara, sin limite, y la sonda quedaba colgada con el
+    cerrojo cogido. Aqui, si tras cambiar de minuto los contadores son identicos, el minuto ya esta libre y se sigue.
+    Si cambian (otro cliente consulta) se espera hasta max_esperas minutos; despues se devuelve un error, y las demas
+    consultas de la ejecucion tambien, para que termine y quede anotada en estado.csv.
+    """
+    campos = ("NumAccesosMinutoActual", "RegistrosAcumuladosMinuto", "NumAccesosDiaActual", "RegistrosAcumuladosDia")
+    agotada = {"error": f"cuota por minuto sin liberar tras {max_esperas} esperas"}
+    estado = {"rendida": False}
+
+    def esperar(token, expected_records=1):
+        if estado["rendida"]:
+            return dict(agotada)
+        previo = None
+        for n in range(max_esperas + 1):
+            info = worker.obtener_accesos(token)
+            if "error_token" in info or "error" in info or "error_rate_limit" in info:
+                return info
+            v = {k: int(info.get(k) or 0) for k in campos}
+            m = {k: int(info.get(k) or 0) for k in
+                 ("MaxAccesosMinuto", "MaxRegistrosMinuto", "MaxAccesosDia", "MaxRegistrosDia")}
+            if m["MaxAccesosDia"] and v["NumAccesosDiaActual"] >= m["MaxAccesosDia"]:
+                raise worker.SiarDailyLimitError("Cuota diaria de peticiones agotada.")
+            if m["MaxRegistrosDia"] and v["RegistrosAcumuladosDia"] + expected_records > m["MaxRegistrosDia"]:
+                raise worker.SiarDailyLimitError("Cuota diaria de registros insuficiente.")
+            llena = (m["MaxAccesosMinuto"] and v["NumAccesosMinutoActual"] >= m["MaxAccesosMinuto"] - 1) or (
+                m["MaxRegistrosMinuto"] and v["RegistrosAcumuladosMinuto"] + expected_records >= m["MaxRegistrosMinuto"])
+            if not llena or v == previo:
+                return info
+            previo = v
+            if n < max_esperas:
+                worker._sleep_until_next_minute()
+        estado["rendida"] = True
+        return dict(agotada)
+
+    return esperar
 
 
 class QuotaMessage(Exception):

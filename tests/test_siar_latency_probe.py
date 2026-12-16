@@ -332,6 +332,48 @@ class TestAnalysis(unittest.TestCase):
 
 
 @unittest.skipUnless((CAP1 / "siar-sync" / "siar_worker.py").exists(), "sin checkout de Capitulo-1")
+class TestQuotaWait(unittest.TestCase):
+    """14-12-2026: SIAR congela el contador por minuto y el cliente esperaba para siempre."""
+
+    def worker(self, readings):
+        w = types.SimpleNamespace(SiarDailyLimitError=DailyLimit, sleeps=0, reads=0)
+
+        def accesos(_token):
+            num, rec = readings[min(w.reads, len(readings) - 1)]
+            w.reads += 1
+            return dict(NumAccesosMinutoActual=num, MaxAccesosMinuto=5, NumAccesosDiaActual=num, MaxAccesosDia=7200,
+                        RegistrosAcumuladosMinuto=rec, MaxRegistrosMinuto=100, RegistrosAcumuladosDia=rec,
+                        MaxRegistrosDia=10000)
+
+        def sleep():
+            w.sleeps += 1
+        w.obtener_accesos, w._sleep_until_next_minute = accesos, sleep
+        return w
+
+    def test_free_minute_does_not_wait(self):
+        w = self.worker([(1, 9)])
+        self.assertNotIn("error", probe.espera_acotada(w)("t", 3))
+        self.assertEqual(w.sleeps, 0)
+
+    def test_frozen_counter_waits_one_minute_and_goes_on(self):
+        w = self.worker([(4, 36)])   # lectura real del 16-12-2026, repetida sin cambios
+        self.assertNotIn("error", probe.espera_acotada(w)("t", 3))
+        self.assertEqual(w.sleeps, 1)
+
+    def test_busy_counter_gives_up_and_stays_given_up(self):
+        w = self.worker([(4 + i, 36 + i) for i in range(50)])
+        wait = probe.espera_acotada(w, max_esperas=3)
+        self.assertIn("error", wait("t", 3))
+        self.assertEqual(w.sleeps, 3)
+        self.assertIn("error", wait("t", 3))
+        self.assertEqual(w.sleeps, 3)
+
+    def test_daily_limit_still_raises(self):
+        w = self.worker([(1, 9999)])
+        with self.assertRaises(DailyLimit):
+            probe.espera_acotada(w)("t", 3)
+
+
 class TestRealWorkerInterface(unittest.TestCase):
     def test_worker_has_what_the_probe_uses(self):
         try:
