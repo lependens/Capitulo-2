@@ -1,0 +1,23 @@
+{
+  "_comment": "Adenda 4.2 a config/thresholds_v4.json y v4_1 (estudio 04, fase B): capturas repetidas y emisiones ECMWF recuperadas. Decidida el 2026-12-16 ANTES de mirar ningun resultado del test (el chat de capturas propone mas intentos diarios y recuperar las 00z perdidas, p. ej. las del 9 y el 15-12-2026). Solo anade lo que dice; lo demas de la v4 y la v4.1 sigue igual.",
+  "version": "4.2",
+  "amends": ["config/thresholds_v4.json", "config/thresholds_v4_1.json"],
+  "status": "CONGELADO al fusionar (aprobacion de Josep en el chat del 04, 2026-12-16)",
+  "changes": {
+    "1_capturas_repetidas": {
+      "open_meteo": "sin cambios: la emision es la primera captura `forecast` del dia local (v4.1); con mas intentos simplemente llega antes. Las capturas posteriores del mismo dia se ignoran",
+      "ecmwf": "si una pasada 00z de una estacion se captura varias veces, vale la PRIMERA captura valida (por fetched_at_utc; una captura que no se puede procesar no cuenta). Implementado en ecmwf_daily.build_ecmwf_daily"
+    },
+    "2_emisiones_ecmwf_recuperadas": {
+      "regla": "una pasada 00z perdida por un fallo de nuestra captura y descargada despues (del servidor de ECMWF o de una replica de sus datos abiertos) CUENTA en el test como emision de su dia, marcada como recuperada. No es una sustitucion: es la misma pasada, cuyos valores fijo ECMWF al emitirla. Sigue prohibido sustituir una 00z por otra pasada (v4.1)",
+      "recuperada_si": "la fuente de la captura (source= en el manifiesto) no es el servidor de ECMWF, o la captura es >= 24 h posterior a la hora de la pasada; columnas `fuente` y `recuperada` de data/processed/ecmwf_ifs_daily.csv",
+      "condiciones": [
+        "la replica sirve los mismos datos: antes de usarla se descarga de ella al menos una pasada ya capturada del servidor de ECMWF y debe coincidir valor a valor (mismos parametros, pasos y valores); si no coincide, sus capturas no cuentan",
+        "el manifiesto guarda la fuente y la hora real de cada captura, y lo crudo no se sobrescribe"
+      ],
+      "informe": "numero de emisiones recuperadas por estacion; P4_5 y las metricas ECMWF se repiten sin las recuperadas como analisis de sensibilidad, que no cambia la regla de interpretacion"
+    },
+    "3_otros_flujos": "ecmwf_forecast_0p1 y estudio064_ecmwf no entran en el estudio 04"
+  },
+  "unchanged": "todo lo demas de config/thresholds_v4.json y config/thresholds_v4_1.json"
+}

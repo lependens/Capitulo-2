@@ -29,8 +29,9 @@ ACC = ("ssrd", "tp")
 DAILY_FIELDS = [
     "station_code", "run", "issue_date", "run_hour", "date", "lead_days", "n_steps",
     "tmax_c", "tmin_c", "rh_max_pct", "rh_min_pct", "rh_mean_pct", "wind10_mean_ms", "wind10_max_ms", "u2_ms",
-    "rs_mj_m2", "precip_mm", "et0_pm_mm", "fetched_at_utc",
+    "rs_mj_m2", "precip_mm", "et0_pm_mm", "fetched_at_utc", "fuente", "recuperada",
 ]
+RECUPERADA_H = 24  # adenda 4.2: una captura hecha >= 24 h despues de la hora de la pasada cuenta como recuperada
 
 
 def idw(points, power=2.0):
@@ -115,21 +116,45 @@ def daily_from_payload(payload, lat, alt_m):
     return out
 
 
+def fuente_captura(query):
+    """Origen declarado en la consulta del manifiesto ('source=ecmwf', 'source=aws', ...)."""
+    for tok in (query or "").split():
+        if tok.startswith("source="):
+            return tok.split("=", 1)[1]
+    return ""
+
+
 def build_ecmwf_daily(raw_dir, stations):
-    """Tabla diaria de todas las capturas ecmwf_ifs del manifiesto. stations: {codigo: Station}."""
+    """Tabla diaria de las capturas ecmwf_ifs del manifiesto. stations: {codigo: Station}.
+
+    Adenda 4.2: si una pasada de una estacion se capturo varias veces, vale la PRIMERA captura valida (por
+    fetched_at_utc); las demas se ignoran. Cada fila lleva la fuente (servidor de ECMWF o replica) y si es una
+    emision recuperada (fuente distinta de ECMWF o captura >= 24 h despues de la hora de la pasada).
+    """
     import json
     from . import store
 
-    rows = []
-    for r in store.read_manifest(raw_dir):
-        if r["product"] != "ecmwf_ifs":
-            continue
+    rows, seen = [], set()
+    man = sorted((r for r in store.read_manifest(raw_dir) if r["product"] == "ecmwf_ifs"),
+                 key=lambda r: r["fetched_at_utc"])
+    for r in man:
         st = stations[r["station_code"]]
         payload = json.loads(store.load_raw(r["file"], raw_dir))
+        key = (st.code, payload["run"])
+        if key in seen:
+            continue
+        try:
+            recs = daily_from_payload(payload, st.latitude, st.altitude_m)
+        except ValueError:
+            continue  # captura incompleta: no cuenta como la primera valida
+        seen.add(key)
         run = run_time(payload["run"])
-        for rec in daily_from_payload(payload, st.latitude, st.altitude_m):
+        fuente = fuente_captura(r.get("url", ""))
+        fetched = datetime.fromisoformat(r["fetched_at_utc"].replace("Z", "+00:00"))
+        recuperada = fuente not in ("", "ecmwf") or (fetched - run).total_seconds() >= RECUPERADA_H * 3600
+        for rec in recs:
             rows.append({"station_code": st.code, "run": payload["run"], "issue_date": run.date().isoformat(),
-                         "run_hour": run.hour, "fetched_at_utc": r["fetched_at_utc"], **rec})
+                         "run_hour": run.hour, "fetched_at_utc": r["fetched_at_utc"], "fuente": fuente or "ecmwf",
+                         "recuperada": int(recuperada), **rec})
     rows.sort(key=lambda x: (x["station_code"], x["run"], x["date"]))
     return rows
-
