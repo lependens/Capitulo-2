@@ -92,5 +92,53 @@ class Piezas(unittest.TestCase):
         self.assertTrue(math.isfinite(ed.daily_from_payload(p, 39.5, 50)[0]["et0_pm_mm"]))
 
 
+class Duplicados(unittest.TestCase):
+    """Adenda 4.2: primera captura valida por (estacion, pasada); recuperadas marcadas."""
+
+    def _raw(self, tmp, caps):
+        import gzip
+        import hashlib
+        from pathlib import Path
+        tmp = Path(tmp)
+        rows = []
+        for i, (fetched, source, ok) in enumerate(caps):
+            p = _payload("2026-01-10_00z", range(0, 145, 3), t=290.0 + i)
+            if not ok:
+                del p["fields"]["ssrd"]
+            body = json.dumps(p).encode()
+            rel = f"ecmwf_ifs/IB01/2026-01-10_00z__{i}.json.gz"
+            (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / rel).write_bytes(gzip.compress(body))
+            rows.append({"file": rel, "product": "ecmwf_ifs", "station_code": "IB01", "tag": "2026-01-10_00z",
+                         "url": f"ecmwf-opendata source={source} run=2026-01-10_00z", "fetched_at_utc": fetched,
+                         "sha256_response": hashlib.sha256(body).hexdigest(), "bytes": len(body)})
+        import csv
+        with open(tmp / "manifest.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, store.MANIFEST_FIELDS)
+            w.writeheader()
+            w.writerows(rows)
+        return tmp
+
+    def _build(self, caps):
+        import tempfile
+        from openmeteo_et0.stations import Station
+        with tempfile.TemporaryDirectory() as t:
+            raw = self._raw(t, caps)
+            return ed.build_ecmwf_daily(raw, {"IB01": Station("IB01", "x", 39.01, 1.4397, 120)})
+
+    def test_primera_valida(self):
+        rows = self._build([("2026-01-10T12:00:00Z", "ecmwf", True), ("2026-01-10T09:00:00Z", "ecmwf", False),
+                            ("2026-01-10T20:00:00Z", "ecmwf", True)])
+        self.assertEqual(len({r["date"] for r in rows}), len(rows))          # sin repetidos
+        self.assertTrue(all(r["fetched_at_utc"] == "2026-01-10T12:00:00Z" for r in rows))
+        self.assertTrue(all(r["recuperada"] == 0 and r["fuente"] == "ecmwf" for r in rows))
+
+    def test_recuperada(self):
+        rows = self._build([("2026-01-11T03:00:00Z", "ecmwf", True)])        # 27 h despues de la pasada
+        self.assertTrue(all(r["recuperada"] == 1 for r in rows))
+        rows = self._build([("2026-01-10T10:00:00Z", "aws", True)])           # replica
+        self.assertTrue(all(r["recuperada"] == 1 and r["fuente"] == "aws" for r in rows))
+
+
 if __name__ == "__main__":
     unittest.main()
