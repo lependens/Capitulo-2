@@ -48,10 +48,11 @@ Las previsiones que no se guardan el día que salen ya no se pueden recuperar. P
 
 ### Captura ECMWF de las 126 (2026-12-12)
 
-- Workflow [`estudio064_ecmwf.yml`](../../.github/workflows/estudio064_ecmwf.yml), 10:10 y 22:10 UTC (00z y 12z), con el mismo `tools/capture_ecmwf.py` que Baleares (opciones nuevas `--stations-csv` y `--raw-dir`): 4 vecinos de rejilla IFS 0,25° de 2t, 2d, 10u, 10v, ssrd y tp, pasos 0–240 h.
+- Workflow [`estudio064_ecmwf.yml`](../../.github/workflows/estudio064_ecmwf.yml), un intento cada 4 h (minuto 50; antes, 10:10 y 22:10 UTC) para las emisiones 00z y 12z, con el mismo `tools/capture_ecmwf.py` que Baleares (opciones nuevas `--stations-csv` y `--raw-dir`): 4 vecinos de rejilla IFS 0,25° de 2t, 2d, 10u, 10v, ssrd y tp, pasos 0–240 h.
 - Estaciones: [`data/estaciones_064.csv`](data/estaciones_064.csv), las 126 de la lista limpia del 06.1 (90 de Andalucía, 36 de Extremadura), regenerable con `datos064.py estaciones`. CC106 (baja 2025-01-23) y CC13 (baja 2026-10-22) se capturan igual: son puntos, no cuestan nada.
 - Crudos fuera de git (~1,2 MB por emisión): un `.tar` por ejecución en la release `datos-06-4`; en git, `data/raw_ecmwf/manifest.csv` (SHA256 de cada respuesta) y `data/assets.csv` (SHA256 de cada `.tar`).
 - **Primera captura comprobada:** emisión 2026-12-12 00z, 126 estaciones, asset `ecmwf_20261212T092600Z.tar` (1,3 MB, SHA256 coincide), hashes de las 126 respuestas correctos y tabla diaria con `ecmwf_daily.py` (D+1..D+9, 8 pasos al día hasta D+5 y 4 desde D+6). Tarda ~27 min por emisión.
+- **Intentos (2026-12-16, acordado con el chat de capturas):** cada intento pide solo lo que falta en el manifiesto y salió hace 24 h o menos (`--max-edad-h 24`), y repite la descarga si se corta (`--reintentos 3`). No duplica emisiones. `fetched_at_utc` guarda la hora real de cada captura. Las de más de 24 h no se piden: serían recuperadas y siguen el criterio de abajo.
 - Fuente: ECMWF, datos abiertos en tiempo real, CC BY 4.0.
 
 ### Estado de la captura (2026-12-16)
