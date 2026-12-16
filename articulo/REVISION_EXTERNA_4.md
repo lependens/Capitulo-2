@@ -1,6 +1,6 @@
 # Revisión externa 4 de la comunicación (borrador 0.7.1)
 
-Revisión anónima hecha el 2026-12-13 sobre el borrador 0.7.1, el informe técnico 0.2 y la figura 1. El informe de revisión no está en el repositorio.
+Revisión anónima hecha el 2026-12-13 sobre el borrador 0.7.1, el informe técnico 0.2 y la figura 1. El informe de revisión está en Capitulo-1, `cierre_chatgpt/resultados/01_revision_articulo.md`.
 
 **Dictamen:** **revisión mayor**. El revisor no pone en duda la validación espacial ni las cifras. Pide que el texto no diga más de lo que demuestran: nada de regla por distancia, nada de «equivalente», nada de atribución causal al viento y nada de «agua aplicada». Pide también que los tres resultados negativos de riego se vean.
 
@@ -19,7 +19,7 @@ Criterio, el de siempre: se corrige en el texto lo que se puede con cifras del r
 | 3.5 Superioridad, equivalencia y relevancia | **corregido** | «Equivalente» desaparece para HGB (discusión y conclusión 4); solo queda en la etiqueta TOST de `best_match` del suplemento. La tabla 2 se reordena con C1 y C2 primero. La nota dice que C1 y C2 se ganan a la vez en 7 de 9 estaciones: la media pierde frente a HGB en IB08 (+0,054) y frente a la IDW en IB02 (+0,005); fuentes: README del 03.5, línea 138, y e22_c2_por_estacion.csv. También dice que la conclusión es una prueba de intersección-unión y que la prueba de signos supone una independencia discutible. C3 se menciona fuera de la pregunta sin sensor (−0,026). |
 | 3.6 Métrica útil para el regante | **parcial; contrastes pareados en mm elevados (E27)** | El resumen y la conclusión 1 dan el MAE semanal de abril a septiembre de 2026 en mm (1,7 / 2,0 / 2,1, de la nota de la tabla 1). Los IC pareados de las diferencias en mm no están en el repositorio. |
 | 3.6 Riego | **corregido** | «Agua» o «riega de más» pasa a «necesidad neta simulada». La tabla 4 se identifica como error absoluto, y el +10–29 % como sesgo con signo (media de e por estación-año). Los tres resultados negativos de riego (B5) y la ausencia de diferencia entre la media y HGB pasan al resumen, la discusión y la conclusión 4. «La lluvia pesa tanto como la ET0» pasa a «Sensibilidad a la lluvia», con el cambio de signo observado y sin reparto del error. |
-| 3.7 Reproducibilidad | **corregido** | La reproducción exacta se limita a las 794.286 predicciones de la comprobación del 03.5. Zenodo lleva un [PENDIENTE] de versión nueva (E32). |
+| 3.7 Reproducibilidad | **corregido** (2026-12-16, a petición del director) | La reproducción exacta se limita a las 794.286 predicciones de la comprobación del 03.5. El informe técnico tiene ahora la sección 3.7 con la ruta mínima de reproducción: de la instantánea a las tablas 1a, 1, 2 y 4 y la figura 1, incluidos el 03.5 y el 08.2. El nivel 1, desde las celdas guardadas, se comprobó el 2026-12-16: los resultados no cambian salvo las marcas de tiempo. La sección incluye también la definición completa del cociente de viento y la configuración de Ridge. Zenodo lleva un [PENDIENTE] de versión nueva (E32). |
 | 3.7 Licencias | **corregido** | Datos de Open-Meteo CC BY 4.0, frente a la API gratuita de uso no comercial. |
 | 3.7 `best_match` | **corregido** | Según su documentación, combina IFS, ERA5 y ERA5-Land. Se quita «pasa de ERA5 al IFS hacia 2017». |
 
@@ -47,7 +47,7 @@ Criterio, el de siempre: se corrige en el texto lo que se puede con cifras del r
 | Paredes et al. (2018) | **corregido**: «misma familia de correcciones sencillas, no el mismo estimador». |
 | Tunca et al. (2026) | **corregido**: partición temporal en las mismas estaciones; ya no se cita como transferencia espacial. |
 | Raimondi, Bonato y Maucieri (2026), *Eur. J. Agron.* | **añadida**. El título y la revista están verificados en el repositorio de la Universidad de Padua. Falta comprobar el volumen y el DOI (el revisor da 10.1016/j.eja.2026.128132). |
-| Veysi et al. (2025), *J. Irrig. Drain. Eng.* 151(4) | **no se añade aún**: no he podido verificarla (solo aparecen otros trabajos de los mismos autores con ERA5 en el Caspio). Queda en [PENDIENTE]. |
+| Veysi et al. (2025), *J. Irrig. Drain. Eng.* 151(4) | **verificada y añadida** (2026-12-16): Veysi, Zarei, Galehban y Tahooni, corrección del sesgo de la ET0 diaria de ERA5 con IA y aprendizaje automático en zonas costeras (página del editor, ASCE). Se cita junto a Tunca. La alternativa Veysi, Nouri y Jabbari (PMC10901012) no hace falta. |
 | IFAPA, recomendaciones semanales | **pendiente de verificar**; se deja en [PENDIENTE]. |
 | Moratiel et al. (2013), NHESS 13, 1401–1410 | **verificada** (doi:10.5194/nhess-13-1401-2013): efecto del ruido de los sensores en la ET0 y en las necesidades netas de riego en el Ebro. Encaja en el informe técnico, en la incertidumbre de la referencia. No se añade a la comunicación para no alargarla. |
 
@@ -88,3 +88,5 @@ Criterio, el de siempre: se corrige en el texto lo que se puede con cifras del r
 > 7. **E32** Zenodo nuevo, licencia SIGPAC y la línea 101 del README del 08.2.
 >
 > ¿Se abre un estudio 08.3 con E25–E29, o se reparten?
+
+**Respuesta del director (2026-12-16):** E25–E31 llegarán con el estudio 08.3. Se cierra 3.7 en el informe técnico (sección 3.7). Veysi (2025): verificarla o quitarla; quedó verificada.

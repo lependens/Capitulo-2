@@ -77,3 +77,54 @@ Latitud y longitud no entran: con 9 estaciones actúan como identificador de est
 - Descargas y algunos ajustes en GitHub Actions (por ejemplo, `estudio_0342_fit`); RF y redes neuronales en Kaggle (CPU, 4 núcleos, hasta 4 sesiones en paralelo, `kaggle_session.sh` de cada estudio).
 - Cada celda guarda sus predicciones, la rejilla de validación interna y el entorno; cada estudio guarda `run_manifest.json` con el SHA256 de sus entradas y criterios. El 03.5 reajusta 126 celdas y reproduce sus predicciones de 2020–2025 con diferencia máxima 0,0 en 794.286 predicciones.
 - Cada estudio se vuelve a ejecutar con los comandos de su README; los *tests* (`python -m unittest discover -s tests`) comprueban particiones, cohortes y separación de datos.
+
+## 3.7 Ruta mínima de reproducción de la comunicación
+
+Responde a la revisión externa 4 (punto 3.7). Recoge tres cosas: los pasos de la instantánea de Zenodo a las tablas 1a, 1, 2 y 4 y la figura 1 de la comunicación, la definición completa del cociente de viento y la configuración de Ridge.
+
+### 3.7.1 De la instantánea a las tablas y la figura
+
+La instantánea (doi:10.5281/zenodo.25024994; la versión que incluya el 08.2 está pendiente) lleva los datos de entrada en `data/reference/` (PM, entradas y lluvia SiAR de 2004–2019, 2020–2025 y 2026, con su manifiesto SHA256) y `data/processed/` (Open-Meteo). También lleva las celdas ajustadas de cada estudio en `results/cells/`. Así, hay dos niveles de reproducción.
+
+**Nivel 1, desde las celdas guardadas (sin reentrenar; unos minutos en 2 núcleos).** Todo desde la raíz del repositorio y en este orden, porque cada estudio importa el código y los resultados de los anteriores:
+
+```
+python studies/03_2_loso_openmeteo_ml/run.py report      # H1, H2, Ridge, IDW, estación más cercana, coeficiente (2020–2025)
+python studies/03_3_om_red_residual/run.py report         # media HGB + IDW (2020–2025), F2, métricas por estación
+python studies/03_5_confirmacion_2026/run.py report      # 2026: C1, C2, C3, O1–O3
+python studies/05_balance_hidrico/report.py              # riego: tabla 4, B5.1–B5.3
+python studies/05_1_lluvia_kc_dual/semanal.py            # error semanal
+python studies/05_1_lluvia_kc_dual/semanal_mae.py
+python studies/08_robustez_comunicacion/run.py report    # IC por estación, corrección física (E4.7), tabla 4 con IC
+python studies/08_1_robustez_2/run.py report             # 2026 por estación, abril–septiembre, distancias
+python studies/08_2_revision_externa_3/run.py            # tabla 1a pareada, C2 por estación, mm/semana
+python articulo/articulo/figuras/figura_1.py             # figura 1
+```
+
+| Elemento de la comunicación | Ficheros de los que sale |
+|---|---|
+| Tabla 1a | README del 01 (`studies/01_et0_vs_pm/compare.py`) y `studies/08_2_revision_externa_3/results/` |
+| Tabla 1 | 03.2 y 03.3 (`metrics_global.csv`), 03.5 (2026), 05.1 (`error_semanal_mae.csv`), 08 (`e4_7_pm_viento.csv`) y 08.1 (`e9_abr_sep_mae_ic.csv`) |
+| Tabla 2 | `paired_ci.csv` del 03.2, 03.3 y 03.5; 08 (`e2_ic_por_estacion.csv`); 08.1 (`e9_2026_ic_por_estacion.csv`, `e16_comparaciones.csv`, `e17_media_ic_por_estacion.csv`); 08.2 (`e22_c2_por_estacion.csv`) |
+| Tabla 4 | 05 (`metrics_summary.csv`) y 08 (`e4_6_ic_tabla3.csv`, `e4_4_peor_finca.csv`) |
+| Figura 1 | 03.3 (`metrics_by_station.csv`), 08.1 (`e16_por_estacion.csv`, `e20_distancias.csv`) |
+
+Comprobado el 2026-12-16 sobre `main`: los informes del 03.2, 03.3, 03.5, 05, 05.1 (semanal), 08, 08.1 y 08.2 y la figura 1 se ejecutaron y dejaron los resultados guardados sin cambios. Solo difieren las marcas de tiempo (`generado_utc`, cabeceras gzip y los SHA256 de los manifiestos que las contienen) y el inventario `e21_inventario_horario.csv` del 08.2, que cuenta las descargas diarias del pronóstico y crece cada día. El contenido de los `.csv.gz` es idéntico byte a byte. La tabla completa de cifras y ficheros está en la sección «Origen de cada cifra» de la comunicación.
+
+**Nivel 2, reentrenando.** Antes de cada `report` se ejecuta el `fit` del estudio con los comandos de su README: `03_2 ... fit --models Ridge,HGB`, `03_3 ... fit`, `03_5 ... fit`, `05_balance_hidrico/balance.py run`, `05_1 .../run.py` y `08 ... fit`; el 08.1 reajusta Ridge para 2026 con su `fit`. RF y redes neuronales (fuera de la comunicación) se ajustaron en Kaggle. La comprobación documentada de este nivel es la del 03.5: 126 celdas reajustadas reproducen las 794.286 predicciones de 2020–2025 con diferencia máxima 0,0 (3.6). No se ha repetido el nivel 2 completo de punta a punta sobre una instantánea limpia.
+
+### 3.7.2 Cociente de viento (corrección física, estudio 08, E4.7)
+
+- **Datos:** periodo de desarrollo (2004–2019), por estación y mes del año, días en que el viento medio SiAR (`VelViento`) y el viento medio diario de Open-Meteo a 10 m son finitos, con el de Open-Meteo **mayor que 0** y el de SiAR **mayor o igual que 0**. Las calmas registradas en SiAR (0 m/s) entran; los días con viento de Open-Meteo nulo se excluyen.
+- **Cociente:** k(estación, mes) = Σ viento SiAR / Σ viento de Open-Meteo a 10 m, sumados sobre esos días. Es un cociente de sumas, no una media de cocientes diarios; en la práctica pondera cada día por su viento de Open-Meteo.
+- **Transferencia (LOSO):** a la estación evaluada se le aplica, para cada mes, la **media simple** de los k de las otras 8 estaciones (cada estación pesa igual, tenga los días que tenga). El código comprueba que la estación evaluada no entra en esa media.
+- **Uso:** u2 = viento de Open-Meteo a 10 m × k del mes, y la PM FAO-56 se calcula con Tmax, Tmin, HR máxima y mínima y radiación de Open-Meteo, y la latitud y altitud de la estación (`src/openmeteo_et0/pm.py`). No se usa el factor 0,748: el cociente ya lleva de 10 m al viento medido por SiAR, que se toma como viento a 2 m.
+- **Código:** `wind_ratios()`, `pm_viento()` y `e4_7_predictions()` en `studies/08_robustez_comunicacion/run.py`; el 08.1 lo reutiliza para 2026.
+
+### 3.7.3 Ridge
+
+- **Modelo:** `make_pipeline(StandardScaler(), Ridge(alpha))` de scikit-learn, con término independiente. La estandarización (media 0, desviación 1) se ajusta solo con las filas de entrenamiento de cada ajuste: en la validación interna, con las estaciones de entrenamiento menos la que se deja fuera; en el ajuste final, con las 8 estaciones de entrenamiento. Nunca ve la estación evaluada.
+- **Hiperparámetro:** α en {0,1; 1; 10; 100}, elegido por validación cruzada interna dejando fuera una estación de entrenamiento cada vez. Criterio: la media de los RMSE de esos pliegues; en caso de empate (diferencia ≤ 10⁻¹²), el primero de la rejilla (`select_and_fit` en `studies/03_2_loso_openmeteo_ml/loso_models.py`).
+- **Entradas:** las 13 de S0, las mismas que HGB. Las predicciones negativas se recortan a 0: Ridge tuvo 489 en total en el 03.2 (F1 + F2).
+- **Elegido en S0, F1** (`results/model_selection.csv` del 03.2): α = 100 en 7 de las 9 particiones, 10 al dejar fuera IB08 y 0,1 al dejar fuera IB11.
+- **2026:** el 08.1 (E18) reajusta Ridge con el α guardado de cada partición, sin volver a elegirlo, y reproduce las predicciones de 2020–2025 del 03.2 con diferencia máxima 3·10⁻¹³.
