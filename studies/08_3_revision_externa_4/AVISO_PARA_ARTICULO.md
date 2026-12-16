@@ -1,6 +1,6 @@
 # Aviso del estudio 08.3 al chat del artículo (2026-12-16)
 
-El estudio 08.3 (E25–E29 y E31 de la revisión externa 4, **post hoc**, criterios `config/thresholds_v8_3.json`) está en `main`. Informe: `studies/08_3_revision_externa_4/README.md`; cifras: `studies/08_3_revision_externa_4/results/`. **No cambia ninguna hipótesis, ningún veredicto ni ninguna cifra del borrador 0.8.** Cambia una lectura (E25) y añade datos. Las frases entre comillas son propuestas.
+El estudio 08.3 (E25–E29 y E31 de la revisión externa 4, **post hoc**, criterios `config/thresholds_v8_3.json`) está en `main`. Informe: `studies/08_3_revision_externa_4/README.md`; cifras: `studies/08_3_revision_externa_4/results/`. **No cambia ninguna hipótesis ni ningún veredicto.** Del borrador 0.8 solo cambia una lectura (E25) y un recuento (70.861 pares PM–EtPMon, punto 4); lo demás se añade. Las frases entre comillas son propuestas.
 
 ## 1. Mezclas sencillas (E25): cambia el mensaje de la media
 
