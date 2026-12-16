@@ -129,10 +129,19 @@ def cmd_era5_build():
     print(f"{path}: {n} filas")
 
 
+def cmd_terreno():
+    """terreno.py del 06 sin cambios (Copernicus DEM GLO-30 + costa de Natural Earth), con las rutas del 07. Sin PM."""
+    t = _load("terreno", S06 / "terreno.py")
+    t.HERE, t.CATALOGO = HERE, CATALOGO
+    t.OUT, t.OUT_MANIFEST = DATA / "terreno.csv", DATA / "terreno.manifest.json"
+    t.cmd_calcular()
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("catalogo")
+    sub.add_parser("terreno")
     e = sub.add_parser("era5")
     e.add_argument("accion", choices=["fetch", "pendientes", "cotas", "build"])
     e.add_argument("--workers", type=int, default=4)
@@ -152,6 +161,8 @@ def main(argv=None):
 
     if a.cmd == "catalogo":
         cmd_catalogo()
+    elif a.cmd == "terreno":
+        cmd_terreno()
     elif a.cmd == "era5":
         _era5()
         if a.accion == "fetch":
