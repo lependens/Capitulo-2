@@ -1,0 +1,20 @@
+{
+  "regla": "thresholds_v7.json stations.inclusion (CLM y MU: la del 06; GAL: solo 2020-2025) y stations.minimum; universo sin estaciones bajo plastico (thresholds_v6_4.json)",
+  "excluidas_bajo_plastico": [],
+  "n_incluidas": {
+    "CLM": 40,
+    "MU": 29,
+    "GAL": 4
+  },
+  "papel": {
+    "CLM": "confirmatoria",
+    "MU": "confirmatoria",
+    "GAL": "descriptiva"
+  },
+  "sha256": {
+    "estaciones_incluidas.csv": "96233d91971fb3b313b5ad32efcedc1a952bba98df50ca06d70a1aaded657775",
+    "conteos_pm_validos.csv": "6c62229ff503d637deef629aa4c9a0dd8ca93e9e391a28d7314e8a0f8b3e41d2",
+    "qa_automatico.csv": "d7668a64fe4586aec6e08110aaf6b8fca781b6a5250aca041e3a28429848cdbb",
+    "catalogo_descarga.csv": "2a139cafcb8ff53c957b21444e7ed0bf71f9b40a8ef7ab517e9e7321c5d96b38"
+  }
+}

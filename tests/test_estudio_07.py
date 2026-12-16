@@ -38,5 +38,42 @@ class Estudio07Catalogo(unittest.TestCase):
         self.assertEqual(man["sha256_csv_descarga"], d.des06.sha256_file(d.CATALOGO))
 
 
+_spec_l = importlib.util.spec_from_file_location("lista07", ROOT / "studies" / "07_validacion_externa" / "lista.py")
+l7 = importlib.util.module_from_spec(_spec_l)
+_spec_l.loader.exec_module(l7)
+
+
+def _counts(code, dev, test):
+    rows = [{"station_code": code, "year": str(y), "dias_pm_validos": "365"} for y in range(2004, 2004 + dev)]
+    return rows + [{"station_code": code, "year": str(y), "dias_pm_validos": "365"} for y in range(2020, 2020 + test)]
+
+
+class Estudio07Lista(unittest.TestCase):
+    def test_regla_por_region(self):
+        cat = [{"station_code": c, "region": r, "name": n} for c, r, n in
+               [("AB01", "CLM", "x"), ("AB02", "CLM", "x"), ("MU01", "MU", "Finca bajo Plástico"),
+                ("C01", "GAL", "x"), ("C02", "GAL", "x"), ("TO01", "CLM", "x")]]
+        counts = _counts("AB01", 8, 3) + _counts("AB02", 7, 6) + _counts("MU01", 16, 6) + _counts("C01", 0, 3) \
+            + _counts("C02", 16, 2) + _counts("TO01", 16, 6)
+        qa = [{"station_code": c, "qa_status": "PASS"} for c in ("AB01", "AB02", "MU01", "C01", "C02")] \
+            + [{"station_code": "TO01", "qa_status": "FAIL"}]
+        self.assertEqual([r["station_code"] for r in l7.include(cat, counts, qa)], ["AB01", "C01"])
+
+    def test_minimo_de_10(self):
+        inc = [{"region": "CLM"}] * 10 + [{"region": "MU"}] * 9 + [{"region": "GAL"}] * 4
+        n, rol = l7.papel(inc)
+        self.assertEqual(rol, {"CLM": "confirmatoria", "MU": "descriptiva", "GAL": "descriptiva"})
+
+
+class Estudio07Referencia(unittest.TestCase):
+    def test_salida_fuera_del_repo(self):
+        spec = importlib.util.spec_from_file_location("ref07", ROOT / "studies" / "07_validacion_externa" / "referencia.py")
+        r7 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(r7)
+        with self.assertRaises(SystemExit):
+            r7.out_dir_fuera_del_repo(ROOT / "studies" / "tmp")
+        self.assertEqual(len(r7.codes()), 83)
+
+
 if __name__ == "__main__":
     unittest.main()
