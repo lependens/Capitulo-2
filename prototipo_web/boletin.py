@@ -126,16 +126,16 @@ def textos(pc: dict, c: dict | None) -> dict:
     if pc.get("caudal_lh", 0) > 0 and litros_sem is not None and c["en_campo"]:
         minutos = round(litros_sem / pc["caudal_lh"] * 60)
         horas = f"{minutos // 60} h {minutos % 60:02d} min a la semana con {fmt(pc['caudal_lh'], 0)} L/h"
-    aviso = "" if dentro else ("Sin error conocido: el modelo no se ha probado a esta altitud."
-                               if c["dominio"] == "fuera_alto" else "Fuera de dominio (altitud): sin error conocido.")
+    aviso = "" if dentro else ("Error no verificado en este punto: está por encima del límite de altitud comprobado en Baleares."
+                               if c["dominio"] == "fuera_alto" else "Error no verificado en este punto: está por debajo del límite de altitud comprobado en Baleares.")
     return {
         "LUGAR": f"{c['lat']:.2f}, {c['lon']:.2f} ({fmt(c['alt'], 0)} m)",
         "CULTIVO_TXT": f"{CULTIVOS[pc['cultivo']]}, {RIEGOS[pc['riego']]}",
-        "ET0P": f"{fmt(c['et0_pasada'])} mm" + (" (error medio ≈ 7–8 %)" if dentro else ""),
+        "ET0P": f"{fmt(c['et0_pasada'])} mm" + (" (error absoluto medio semanal: 7,4\u00a0% en 2020–2025 y 6,1\u00a0% en 2026, estudio 05.1)" if dentro else ""),
         "OM": om, "SIAR": siar, "HORAS": horas,
         "LLUVIA": f"{fmt(c['lluvia_pasada'])} mm (Open-Meteo)",
         "DEMAS": ("—" if demas is None else f"{fmt(demas)} mm{litros(c['de_mas_l'])}"),
-        "ET0S": f"{fmt(c['et0_semana'])} mm" + (" (previsión experimental; error ≈ 9 %)" if dentro else ""),
+        "ET0S": f"{fmt(c['et0_semana'])} mm" + (" (previsión experimental; error absoluto medio semanal: 8,6\u00a0% en la prueba exploratoria del estudio 04, fase A)" if dentro else ""),
         "RIEGO_TXT": riego,
         "AVISO": aviso,
     }
@@ -178,7 +178,7 @@ def plantilla() -> str:
 <h1 style="font-size:20px;margin:0 0 4px">Cuánto regar esta semana</h1>
 <p style="color:#5b6b63;margin:0 0 10px">Semana del {{{{ contact.BOL_SEMANA }}}} · Baleares</p>
 {''.join(bloques)}
-<p style="font-size:13px;color:#5b6b63">«Cuánto regar» sale de la ET0 prevista de esta semana × el Kc del cultivo ÷ la eficiencia del riego; la semana pasada sirve para comprobar. Riego bruto con la eficiencia de tu sistema, Kc de FAO-56 y suelo franco-arenoso. Se descuenta la lluvia de la semana pasada que queda en el suelo; la lluvia prevista no. La previsión es experimental hasta que el estudio 04 la valide. Es una herramienta de apoyo: no sustituye al asesoramiento técnico.</p>
+<p style="font-size:13px;color:#5b6b63">«Cuánto regar» parte del agua que necesita el cultivo esta semana (ET0 prevista × coeficiente de cultivo Kc de la FAO-56): es la necesidad neta. La cifra que te damos es el agua que debes aplicar, que tiene en cuenta la eficiencia de tu sistema de riego (suelo franco arenoso). Se descuenta la lluvia de la semana pasada que queda en el suelo; la lluvia prevista no. La previsión es experimental: la fase B del estudio 04 todavía está en curso. Es una orientación: sigue el asesoramiento técnico de la finca.</p>
 <p><a href="{WEB}" style="color:#1f5f8b">Ver tus parcelas en el mapa</a> · <a href="{WEB}#marcador" style="color:#1f5f8b">¿Cómo acertamos?</a> · <a href="{WEB}privacidad.html" style="color:#1f5f8b">Privacidad</a></p>
 <p style="font-size:12px;color:#5b6b63">Datos: SiAR (MAPA), Open-Meteo.com (CC BY 4.0), Copernicus DEM. Proyecto personal sin ánimo de lucro.<br>
 ¿No quieres recibirlo más? <a href="{{{{ unsubscribe }}}}">Darte de baja con un clic</a>.</p>

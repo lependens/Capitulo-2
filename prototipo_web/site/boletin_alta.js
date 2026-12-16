@@ -9,16 +9,16 @@
   var MAX = 3, parcelas = [], puntos = null;
   var T = {
     es: { titulo: "Recibe el boletín de los lunes", intro: "Cada lunes, un correo con la ET0, la lluvia y cuánto regar en tus parcelas (hasta 3). Gratis y sin publicidad.",
-          anadir: "Añadir la parcela que tengo seleccionada", caudal: "Caudal de tu riego (opcional, para darte horas): litros por hora por árbol (goteros × caudal de cada uno) o de toda la superficie", sin_punto: "Primero elige un punto de Baleares en el mapa.",
+          anadir: "Añade la parcela seleccionada", caudal: "Caudal del riego (opcional)", caudal_ayuda: "Indica los litros por hora por árbol o planta, o el caudal total si has elegido la superficie. Con este dato calculamos las horas de riego. Con goteros, multiplica el número de goteros por el caudal de cada uno.", sin_punto: "Primero elige un punto de Baleares en el mapa.",
           otra: "Para el boletín elige goteo, aspersión o superficie.", max: "Como mucho 3 parcelas.",
-          quitar: "Quitar", correo: "Tu correo", consiento: "Acepto recibir el boletín y que mis datos (correo, punto de la rejilla de 5 km, cultivo, fase, riego y superficie) se guarden en Brevo para enviármelo, según la",
-          politica: "política de privacidad", enviar: "Darme de alta", nota: "Te llegará un correo de Brevo para confirmar el alta: sin confirmar no se envía nada. Baja con un clic en cada boletín.",
+          quitar: "Quitar", correo: "Tu correo", consiento: "Acepto recibir el boletín y que mis datos (correo, punto más cercano de una cuadrícula de unos 5 km, cultivo, fase, sistema de riego, marco o superficie y, si lo indico, el caudal del riego) se guarden en Brevo para enviármelo, según la",
+          politica: "política de privacidad", enviar: "Darme de alta", nota: "Recibirás un correo de Brevo para confirmar el alta. Solo recibirás el boletín si la confirmas. Puedes darte de baja con el enlace que encontrarás en cada boletín. La ubicación exacta de la finca queda fuera de los datos del alta.",
           falta: "Añade al menos una parcela y marca la casilla.", parcela: "Parcela", punto: "punto" },
     ca: { titulo: "Rep el butlletí dels dilluns", intro: "Cada dilluns, un correu amb l'ET0, la pluja i quant regar a les teves parcel·les (fins a 3). Gratuït i sense publicitat.",
-          anadir: "Afegir la parcel·la que tenc seleccionada", caudal: "Cabal del teu reg (opcional, per donar-te hores): litres per hora per arbre (degotadors × cabal de cadascun) o de tota la superfície", sin_punto: "Primer tria un punt de les Balears al mapa.",
+          anadir: "Afegeix la parcel·la seleccionada", caudal: "Cabal del reg (opcional)", caudal_ayuda: "Indica els litres per hora per arbre o planta, o el cabal total si has triat la superfície. Amb aquesta dada calculam les hores de reg. Amb degotadors, multiplica el nombre de degotadors pel cabal de cadascun.", sin_punto: "Primer tria un punt de les Balears al mapa.",
           otra: "Per al butlletí tria degoteig, aspersió o superfície.", max: "Com a màxim 3 parcel·les.",
-          quitar: "Llevar", correo: "El teu correu", consiento: "Accept rebre el butlletí i que les meves dades (correu, punt de la graella de 5 km, cultiu, fase, reg i superfície) es guardin a Brevo per enviar-me'l, segons la",
-          politica: "política de privadesa", enviar: "Donar-me d'alta", nota: "Et vendrà un correu de Brevo per confirmar l'alta: sense confirmar no s'envia res. Baixa amb un clic a cada butlletí.",
+          quitar: "Llevar", correo: "El teu correu", consiento: "Accept rebre el butlletí i que les meves dades (correu, punt més proper d'una quadrícula d'uns 5 km, cultiu, fase, sistema de reg, marc o superfície i, si l'indic, el cabal del reg) es guardin a Brevo per enviar-me'l, segons la",
+          politica: "política de privadesa", enviar: "Donar-me d'alta", nota: "Rebràs un correu de Brevo per confirmar l'alta. Només rebràs el butlletí si la confirmes. Et pots donar de baixa amb l'enllaç que trobaràs a cada butlletí. La ubicació exacta de la finca queda fora de les dades de l'alta.",
           falta: "Afegeix almenys una parcel·la i marca la casella.", parcela: "Parcel·la", punto: "punt" }
   };
   function t(k) { var l = document.documentElement.lang === "ca" ? "ca" : "es"; return T[l][k]; }
@@ -48,6 +48,7 @@
     el.hidden = false;
     var h = ["<h3>" + t("titulo") + "</h3><p class='nota'>" + t("intro") + "</p>",
              "<label>" + t("caudal") + " <input id='b_caudal' type='number' min='0' step='0.5' inputmode='decimal' style='width:6rem'> L/h</label>" +
+             "<p class='nota'>" + t("caudal_ayuda") + "</p>" +
              "<button type='button' id='b_anadir' class='boton'>" + t("anadir") + "</button><p id='b_msg' class='nota'></p><ol class='b_lista'>"];
     parcelas.forEach(function (p, i) {
       h.push("<li>" + t("parcela") + " " + (i + 1) + ": " + p.cultivoTxt + " · " + p.riegoTxt + (p.caudal ? " · " + p.caudal + " L/h" : "") + " · " + t("punto") + " " +
@@ -60,7 +61,7 @@
     h.push("<input type='hidden' name='PARCELAS' value='" + cod + "'>");
     h.push("<label class='b_correo'>" + t("correo") + " <input type='email' name='EMAIL' required autocomplete='email'></label>",
            "<label class='b_ok'><input type='checkbox' name='OPT_IN' value='1' required> " + t("consiento") +
-           " <a href='privacidad.html' target='_blank' rel='noopener'>" + t("politica") + "</a>.</label>",
+           " <a href='privacidad.html?lang=" + (document.documentElement.lang === "ca" ? "ca" : "es") + "' target='_blank' rel='noopener'>" + t("politica") + "</a>.</label>",
            "<input type='text' name='email_address_check' value='' class='oculto' tabindex='-1' autocomplete='off' aria-hidden='true'>",
            "<input type='hidden' name='locale' value='" + (document.documentElement.lang === "ca" ? "ca" : "es") + "'>",
            "<input type='hidden' name='html_type' value='simple'>",

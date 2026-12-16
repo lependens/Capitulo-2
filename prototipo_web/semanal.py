@@ -215,6 +215,34 @@ def ahc_mensual():
     return {int(k): v for k, v in lc.mean_coefs(lc.ahc_by_station(dev, "et0_om_mm", "monthly"), est).items()}
 
 
+AHC_SIN = HERE / "datos" / "ahc_sin_estacion.json"
+# Topónimos oficiales para mostrar (Nomenclàtor de les Illes Balears); los códigos SIAR no cambian.
+TOPONIMOS = {"Santa Eulalia": "Santa Eulària des Riu", "Calviá": "Calvià", "S' Estany des Peix": "s'Estany des Peix"}
+
+
+def ahc_mensual_sin():
+    """{estacion: {mes: coef}}: el AHC mensual medio de las otras 8 estaciones (lc.mean_coefs sin la evaluada).
+    Solo para el marcador: la prevision de cada estacion se puntua con un AHC que no la ha visto."""
+    import numpy as np
+    r03 = _load("estudio03_2_run", ROOT / "studies/03_2_loso_openmeteo_ml/run.py")
+    lc = r03.lc
+    arch = lc.load_panel()
+    dev = arch[(arch.period == "DEV") & arch.target_ok]
+    dev = dev[np.isfinite(r03.features("S0", dev)).all(1)]
+    est = sorted(dev.station_code.unique())
+    por = lc.ahc_by_station(dev, "et0_om_mm", "monthly")
+    return {s: {int(k): round(float(v), 6) for k, v in lc.mean_coefs(por, [x for x in est if x != s]).items()}
+            for s in est}
+
+
+def cmd_ahc_sin(out=AHC_SIN):
+    tabla = ahc_mensual_sin()
+    Path(out).write_text(json.dumps({"descripcion": "AHC mensual (Open-Meteo -> PM, DESARROLLO 2004-2019) medio de las "
+                                     "estaciones de Baleares sin la evaluada; marcador de la prevision",
+                                     "ahc": tabla}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"AHC sin estacion: {len(tabla)} estaciones -> {out}")
+
+
 def suma(vals):
     return None if any(v is None for v in vals) else round(sum(vals), 2)
 
@@ -500,7 +528,7 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
         "errores_publicados": ficha["errores_publicados"],
         "comprobacion_variables": check,
         "cultivos": crops, "suelos": soils, "kc": kc_semanas(pasada_iso, actual),
-        "estaciones": {s["code"]: {"nombre": s["name"], "lat": s["lat"], "lon": s["lon"], "alt": s["alt"]}
+        "estaciones": {s["code"]: {"nombre": TOPONIMOS.get(s["name"], s["name"]), "lat": s["lat"], "lon": s["lon"], "alt": s["alt"]}
                        for s in _load("prototipo_rejilla", HERE / "rejilla.py").load_stations()},
         "fuente_siar": V.FUENTE_CAP,
         "puntos": puntos,
@@ -520,11 +548,13 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("etapa", choices=["descargar", "calcular", "marcador"])
+    ap.add_argument("etapa", choices=["descargar", "calcular", "marcador", "ahc-sin"])
     ap.add_argument("--fecha", default="", help="fecha de ejecucion (por defecto hoy en Europe/Madrid)")
     a = ap.parse_args()
     fecha = date.fromisoformat(a.fecha) if a.fecha else hoy_local()
-    if a.etapa == "marcador":
+    if a.etapa == "ahc-sin":
+        cmd_ahc_sin()
+    elif a.etapa == "marcador":
         _load("prototipo_marcador", HERE / "marcador.py").main(fecha)
     else:
         (cmd_descargar if a.etapa == "descargar" else cmd_calcular)(fecha)
