@@ -58,6 +58,13 @@ Las previsiones que no se guardan el día que salen ya no se pueden recuperar. P
 
 8 de las 10 emisiones del 12 al 16 de diciembre capturadas en las 126 estaciones. Faltan las dos del 14: la de 00z falló en el servidor (`StopIteration` al leer el GRIB) y la de 12z se canceló. Ya no se pueden recuperar (los datos abiertos solo se publican unos días).
 
+### Criterio para emisiones recuperadas (fijado el 2026-12-16, antes de ver resultados de la fase B)
+
+- **Análisis principal:** solo emisiones capturadas en su ventana normal (lo que la web habría podido mostrar ese día). Las recuperadas después de una réplica de ECMWF no cuentan; las dos del 14-12 quedan como huecos.
+- **Archivo:** las recuperadas se guardan marcadas como tales (URL de la réplica, fecha de descarga, SHA256), en un fichero aparte del manifiesto; no se cambia su formato. Solo valen si son IFS 0,25° con los mismos campos.
+- **Sensibilidad:** se repite el análisis incluyéndolas y se informa de la diferencia (debería ser nula: la emisión es la misma).
+- Vale igual para el seguimiento semanal del 04.
+
 ### Idea (no congelada): previsión oficial de AEMET y SiAR
 
 Capturar también la previsión de AEMET (OpenData, predicción por municipio) y la que publique SiAR (MAPA), si la hay, en los puntos de las 126 estaciones, para comparar la ET0 del método congelado con la previsión oficial. Antes hay que ver: qué variables dan (AEMET por municipio no da radiación ni ET0), horizonte, licencia y clave de API, y cómo pasar de municipio a estación. Si sale adelante será un estudio o anexo aparte, con sus propios criterios fijados antes de mirar resultados; no cambia nada de lo congelado del 06.4.
