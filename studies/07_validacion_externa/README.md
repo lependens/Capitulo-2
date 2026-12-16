@@ -131,7 +131,7 @@ ET0 semanal media: CLM 23,4 mm, Murcia 25,0, Galicia 15,4; margen del 5 %: 1,17,
 - CLM H7.4: IC 95 % [−0,13; +2,08], de modo que PM_VIENTO ya no es significativamente mejor.
 - Murcia H7.1 −1,11 [−1,74; −0,46] y H7.2 (−0,26 [−0,47; −0,07] y −0,16 [−0,32; −0,02]) se mantienen. H7.4: IC 90 % [−0,62; −0,01], dentro del margen: siguen equivalentes.
 
-El modelo mixto se ajusta en Actions (`mixto.py`, aquí no hay statsmodels): `results/sensibilidad_mixto.json`. Se informa, pero sus IC son demasiado estrechos.
+Modelo mixto (`mixto.py` en Actions, [`results/sensibilidad_mixto.json`](results/sensibilidad_mixto.json); error semanal **absoluto**, en mm/semana): todos los signos coinciden con los del principal. CLM H7.1 +0,40 [+0,33; +0,47], H7.2 frente a la IDW +0,36, H7.4 +0,61; Murcia H7.1 −0,78, H7.2 −0,21 y −0,14, H7.4 −0,19. En Murcia H7.2 frente a HGB-S0-T y en Galicia no convergió del todo. Como dice la adenda 7.3, sus IC son demasiado estrechos: no cambian ningún veredicto.
 
 ### Regla aplicada (tabla de decisión del servicio)
 
