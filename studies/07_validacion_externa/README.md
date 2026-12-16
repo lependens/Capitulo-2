@@ -56,6 +56,16 @@ El 06 mide el modelo dentro de Andalucía y Extremadura, dejando fuera una estac
 
 **Predicción registrada:** antes de calcular, el chat de ejecución escribe aquí la predicción numérica del error semanal de HGB-S0-T en cada región: el del 06, sin ajustar. Después se compara con lo observado.
 
+**Predicción registrada (2026-12-16, commit propio, antes de calcular ninguna métrica de CLM, Murcia o Galicia).** Es el error del 06 en r = 0 (TEST 2020–2025), sin ajustar (`studies/06_andalucia_extremadura/results/error_semanal.csv` y `metrics_by_station.csv`, método `HGB_S0`):
+
+| Región | RMSE semanal relativo de HGB-S0-T (predicción) | Umbral H7.3a (1,25 ×) | Estaciones con \|sesgo\| > 0,2 mm/día (predicción) | Umbral H7.3b (+15 puntos) |
+|---|---|---|---|---|
+| Castilla-La Mancha | 15,2 % (3,75 mm/semana) | ≤ 19,0 % | 55,9 % | ≤ 70,9 % |
+| Murcia | 15,2 % (3,75 mm/semana) | ≤ 19,0 % | 55,9 % | ≤ 70,9 % |
+| Galicia (descriptiva) | 15,2 % | — (regla 5: el doble, 30,4 %) | 55,9 % | — |
+
+Informativo, misma fuente: MAE semanal 10,6 %. Los mm/semana son los del 06; en cada región el porcentaje se calcula sobre la media de la suma semanal de PM de su cohorte, como manda el JSON.
+
 ### Informativos
 
 - Galicia completa, por estación y sin IC.
