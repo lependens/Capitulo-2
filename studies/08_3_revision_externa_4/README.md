@@ -16,3 +16,15 @@ Estado: **PLAN**. Reglas de lectura en [`config/thresholds_v8_3.json`](../../con
 E30 (cronología de 2026) y E32 (Zenodo, licencia SIGPAC, línea 101 del README del 08.2) no son cálculos: los resuelven el chat director y el del artículo.
 
 Prioridad: **E25 → E26 → E27 → E31 → E28 → E29**. Plazo: antes de Navidad si se puede; en todo caso, antes del resumen del 12 de marzo.
+
+---
+
+## Decisiones de implementación (no fijadas en el JSON; escritas el 2026-12-16, antes de calcular)
+
+1. **E25, TOST.** IC 90 % del *bootstrap* de bloques (el principal de «comun», como el TOST del 03.5), sobre el RMSE diario (el margen está en mm/día). Como solidez, el mismo IC 90 % con la estación como unidad (*bootstrap* y *jackknife*). Diferencia = mezcla − media HGB + IDW: negativa si gana la mezcla.
+2. **E25, regla.** Se aplica en cada periodo y en el orden en que está escrita. Si una mezcla es equivalente (primera rama) y a la vez la media gana con IC 95 %, manda la primera rama, pero se dicen las dos cosas. Si los dos periodos no dan la misma rama, se informa cada uno y no se elige.
+3. **E26.** C1 y C2 son hipótesis de 2026; en 2020–2025 se calculan las mismas diferencias como descriptivas. «Peso igual» = media de los 9 RMSE por estación. El IC 95 % que cuenta es el de bloques (el prerregistrado); los de estación van al lado. Con k estaciones, *jackknife* con t de k − 1 g. l.
+4. **E27.** Diferencia de MAE de la suma semanal sobre las mismas semanas; abril–septiembre = semanas con el jueves en esos meses (como el 08).
+5. **E28.** 1 de enero a 31 de octubre de cada año, días de la cohorte. La regla se aplica al conjunto de las 9 estaciones; por estación, descriptivo.
+6. **E29, cultivo.** «El de más estación-años» no decide: los seis cultivos tienen los mismos 48 válidos. Se usa el **césped** (único activo los 365 días con Kc constante y el de más riegos al año, así que el que menos depende de un riego suelto), suelo franco-arenoso; los otros cinco y el otro suelo van al CSV.
+7. **E29, «ET0 corregida».** HGB-S0, la corrección que tendría la misma finca sin red del día; la media HGB + IDW, al lado. Referencia: ET0 y lluvia de SiAR. El reparto se da como los dos efectos por separado y su interacción.
