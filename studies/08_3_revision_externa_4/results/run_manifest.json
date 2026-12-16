@@ -1,0 +1,56 @@
+{
+  "study": "08.3",
+  "post_hoc": true,
+  "controles": {
+    "motor_igual_que_08_1": true,
+    "C1_reproduce_03_5": true,
+    "C2_reproduce_03_5": true,
+    "E27_niveles_reproduce_08_2": true,
+    "E28_2026_reproduce_08_1": true,
+    "E29_solo_ET0_reproduce_05": true,
+    "E31_recuentos": true
+  },
+  "seed": 20261126,
+  "reps": 2000,
+  "inputs_sha256": {
+    "config/thresholds_v8_3.json": "a0751026890d6c49e40507fbc8bceb2a2646e9b367afdb51e73b543ba6d73a9c",
+    "config/thresholds_v5.json": "059883f7728970f6b20d95b0ab27ecfd26f72d44b2ba808b38ac1a6c587add92",
+    "data/processed/openmeteo_archive.csv": "6a2739f093b285ff2477e050bbe1cb5d13192c8c87f4a74959b7420b45bc2c2c",
+    "studies/03_2_loso_openmeteo_ml/results/predictions_test.csv.gz": "a44f49bc611b85a98ef5ef446d141faacb4c60b0c9e577516cce5fde3a502be0",
+    "studies/03_3_om_red_residual/results/predictions_test.csv.gz": "3d7c81b6c861176e8077f71709ad8a3799eaee4e222d28e65c11569020300bba",
+    "studies/03_5_confirmacion_2026/results/predictions_2026.csv.gz": "98ce118f2448fecfb3e8101674e72aba717e4f8fd8721205599190a5d70e77bb",
+    "studies/05_balance_hidrico/results/units.csv.gz": "3bd2a782d11a585ea40b565aa1dc5e01bf91a80d94f31d28129da616da9e8ff4",
+    "data/reference/siar_lluvia_2020_2025.csv": "72014c718b4c45900c9e2a4157e767273a542e8b52cf749eeba34a5fa691d039",
+    "data/reference/reference_2004_2019.csv": "b41eb1ca58465ad3bb25694a2d05b117bbcdd5ce0047728f0565c527d3b3fa4e",
+    "data/reference/reference_2020_2025.csv": "ce90829304ca2b69b89ceee4c459cb204cdc83b76180d6e9a229308ddb779060",
+    "data/reference/reference_2026.csv": "f1c1d0404c75b86d212e93f49a0e0074df8d81411aa57b9c90a168d789aabd62",
+    "data/reference/siar_inputs_2004_2019.csv": "0e9412abb8a9ab1ad549c99cbd865b3376d182369d1c01e23320a9ab2878e23c",
+    "data/reference/siar_inputs_2020_2025.csv": "1d99523c0413eb59b432da5fe7a765d46660fcdd3cd267700e574b15373651e6",
+    "data/reference/siar_inputs_2026.csv": "eb2da49ca17e1b38fb474ee3f6306a37031efb45e72c251a2d258e6fed5e02af"
+  },
+  "outputs_sha256": {
+    "e25_comprobacion_cohortes.csv": "61d18518368cae1842e5909ae2be68fe7865511e39bb662e4114a1f6c58b6f52",
+    "e25_mezclas_ic.csv": "e49954c52823d39e5065b63e42b0e847e9ed04a5ba7d08b58c47d722f8dd38cc",
+    "e25_mezclas_metricas.csv": "869ad544eb7824add0acb661b744b6b5a7a913e29b865acf8c059e33cc6e6c2b",
+    "e25_mezclas_por_estacion.csv": "bf64b204e55f90226f744337bd98b3723c94207e75543e89ffdfdb4c23c6afca",
+    "e25_mezclas_sin_ib08_ib10.csv": "7e5091ceb46e6f9e60f2962020d9db86f140b695d967c23b8ef6d55a42c3497d",
+    "e26_sensibilidad_c1_c2.csv": "12c7a600b245550df0c3be4eb79ebc561dce534b7ae5846f81a063c8f61c3e73",
+    "e27_mm_pareados.csv": "b713ec42df9fbed2c61e4bc5f8e5fccd93e823121c306b1b6d23927a2bcb97c2",
+    "e28_rango.csv": "935dac44a17b36f65fcb9e96398ec537b60537be2e910db2e1c800e362e9c373",
+    "e28_sesgo_ene_oct.csv": "cee3f6611d113d57381eb473441a1ca2f04c754ea7913cbe2e06989abdf36913",
+    "e29_lluvia_frente_a_et0.csv": "fe10560ce70a5a416725b165cfcaeb16e77aff371cfe90c441ccebce3aa62492",
+    "e29_matriz_et0_lluvia.csv": "38cc9b41483fa9b864635b201d6abe42ed260ff43beecf95993b0125fe72d42e",
+    "e31_exclusiones.csv": "60ee1010f91a33e24fe6972a2b5e2ced475300fc6c29589ff623ff885faa1f9c",
+    "e31_filas_2026.csv": "252843cee704ad79befec1ac3572b1c2d43a8c159408bcf19360d714ae157638",
+    "e31_imputacion.csv": "a8e095fb23da7769277dcecec17a524963c2f395be274c3a9a18933398006efd",
+    "e31_recuento_filas.csv": "d5cd47d35aed13e94947efffd4646d5ad902aea3289be4212fff080c39caa172",
+    "e31_semanas.csv": "d63100f581395a43265a8b43c03626ed30d1f5d2c20d9f0a221d7c973956b562",
+    "e31_vina_IB05.csv": "bfdef8347e64d5b6f7382e3a2634e3ea3d1b9d00b247648133a7821e9ccec350"
+  },
+  "fuentes": "SiAR (MAPA) y Open-Meteo",
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  }
+}

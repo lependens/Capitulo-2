@@ -1,0 +1,385 @@
+crop,soil,et0_corregida,caso,unidad,medida,n,R_ref_mm,media,ic95_bloques_lo,ic95_bloques_hi,ic95_estacion_boot_lo,ic95_estacion_boot_hi,ic95_jackknife_lo,ic95_jackknife_hi
+almendro,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,543.783712,2.703379,-13.795914,17.736998,-31.967181,27.903986,-37.008157,42.414916
+almendro,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,543.783712,37.847008,26.232352,50.484423,20.185082,60.088566,11.544601,64.149415
+almendro,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,543.783712,1.311425,-1.659647,4.016557,-4.489189,5.800829,-5.395211,8.018061
+almendro,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,543.783712,6.881835,4.846450,9.032587,3.926664,10.269511,2.786378,10.977292
+almendro,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,543.783712,-50.589848,-66.024042,-34.688680,-69.989058,-31.729451,-74.896071,-26.283625
+almendro,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,543.783712,57.963260,44.317494,71.612259,41.878224,74.632582,37.111545,78.814975
+almendro,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,543.783712,-9.110592,-11.911645,-6.263268,-12.871490,-5.544879,-13.771118,-4.450066
+almendro,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,543.783712,10.521603,8.017848,13.005456,7.315679,13.977444,6.335954,14.707252
+almendro,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,543.783712,-42.395008,-60.492849,-24.133416,-64.513402,-17.821795,-72.064433,-12.725583
+almendro,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,543.783712,55.934375,41.366602,71.312266,43.675181,69.381630,39.882225,71.986525
+almendro,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,543.783712,-6.742226,-9.832571,-3.353090,-10.648298,-1.982306,-12.174268,-1.310185
+almendro,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,543.783712,9.808502,7.374644,12.363482,7.915659,11.733409,7.446552,12.170451
+almendro,franco_arcilloso,S0|HGB,interaccion,mm/anio,sesgo,48,543.783712,5.491460,-5.358338,16.788908,-5.468761,16.550897,-8.053967,19.036887
+almendro,franco_arcilloso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,543.783712,26.863810,18.817199,34.771144,20.544453,33.968796,18.348893,35.378728
+almendro,franco_arcilloso,S0|HGB,interaccion,%,sesgo,48,543.783712,1.056941,-1.081251,3.282731,-1.159178,3.243844,-1.592913,3.706794
+almendro,franco_arcilloso,S0|HGB,interaccion,%,error absoluto medio,48,543.783712,5.260113,3.643633,6.849023,3.923219,6.781661,3.446064,7.074162
+almendro,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,543.783712,1.638554,-12.420025,16.179456,-25.912533,25.871489,-31.451441,34.728550
+almendro,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,543.783712,35.876146,25.666945,46.798058,22.205425,51.219971,16.796611,54.955681
+almendro,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,543.783712,1.258314,-1.389504,4.070849,-3.555235,5.869508,-4.708840,7.225469
+almendro,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,543.783712,6.633582,4.700369,8.694920,4.202399,9.582166,3.215084,10.052080
+almendro,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,543.783712,-50.589848,-66.024042,-34.688680,-69.989058,-31.729451,-74.896071,-26.283625
+almendro,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,543.783712,57.963260,44.317494,71.612259,41.878224,74.632582,37.111545,78.814975
+almendro,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,543.783712,-9.110592,-11.911645,-6.263268,-12.871490,-5.544879,-13.771118,-4.450066
+almendro,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,543.783712,10.521603,8.017848,13.005456,7.315679,13.977444,6.335954,14.707252
+almendro,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,543.783712,-49.519231,-67.974219,-31.416791,-70.558931,-21.244286,-80.735365,-18.303098
+almendro,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,543.783712,64.666173,51.487430,78.470692,54.704470,75.262981,51.396915,77.935430
+almendro,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,543.783712,-8.144348,-11.501832,-4.720507,-11.934289,-2.641636,-14.083227,-2.205470
+almendro,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,543.783712,11.597490,9.331068,13.991217,9.963299,13.043062,9.639624,13.555357
+almendro,franco_arcilloso,media_S0,interaccion,mm/anio,sesgo,48,543.783712,-0.567938,-10.611398,10.044248,-10.707647,10.892767,-13.930067,12.794192
+almendro,franco_arcilloso,media_S0,interaccion,mm/anio,error absoluto medio,48,543.783712,26.122038,18.855325,34.310625,19.638524,34.276756,16.998017,35.246058
+almendro,franco_arcilloso,media_S0,interaccion,%,sesgo,48,543.783712,-0.292071,-2.245930,1.794674,-2.333313,1.942420,-2.908229,2.324087
+almendro,franco_arcilloso,media_S0,interaccion,%,error absoluto medio,48,543.783712,4.996958,3.567073,6.633278,3.737920,6.667992,3.166686,6.827230
+almendro,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,552.218829,7.575525,-7.242633,22.011826,-23.375370,32.622176,-29.174230,44.325280
+almendro,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,552.218829,37.736250,27.768594,48.579723,21.676590,54.240287,17.174780,58.297720
+almendro,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,552.218829,2.234582,-0.437668,4.848907,-3.058024,6.841566,-4.223206,8.692370
+almendro,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,552.218829,6.948616,5.075789,8.907037,4.113580,9.821606,3.404775,10.492456
+almendro,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,552.218829,-48.807748,-61.596033,-35.281992,-64.455899,-32.182451,-68.712236,-28.903260
+almendro,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,552.218829,56.248540,46.054735,67.137444,46.128050,67.619511,42.919926,69.577153
+almendro,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,552.218829,-8.587489,-10.802001,-6.302960,-11.244207,-5.627039,-12.148706,-5.026272
+almendro,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,552.218829,9.870220,8.117073,11.665445,8.092614,11.734743,7.601592,12.138848
+almendro,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,552.218829,-47.690513,-66.114018,-31.509250,-73.209318,-22.144956,-80.743602,-14.637423
+almendro,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,552.218829,62.965571,50.652821,75.825934,47.456913,80.813722,42.337802,83.593340
+almendro,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,552.218829,-7.471817,-10.397468,-4.706678,-11.741782,-2.943564,-13.073543,-1.870090
+almendro,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,552.218829,10.797471,8.838201,12.641499,8.634052,13.216268,7.969570,13.625373
+almendro,franco_arenoso,S0|HGB,interaccion,mm/anio,sesgo,48,552.218829,-6.458290,-14.715937,1.486401,-15.510092,5.078535,-19.426785,6.510206
+almendro,franco_arenoso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,552.218829,22.884973,17.443970,28.785712,18.129684,28.040471,16.787555,28.982391
+almendro,franco_arenoso,S0|HGB,interaccion,%,sesgo,48,552.218829,-1.118910,-2.767501,0.433916,-2.879009,1.191845,-3.671235,1.433415
+almendro,franco_arenoso,S0|HGB,interaccion,%,error absoluto medio,48,552.218829,4.279190,3.192169,5.480903,3.294910,5.397699,2.950906,5.607474
+almendro,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,552.218829,10.565544,-4.396368,25.423786,-19.327750,39.369512,-27.213399,48.344486
+almendro,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,552.218829,39.983123,29.099661,51.236875,22.746874,56.017864,18.658615,61.307631
+almendro,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,552.218829,2.962187,0.156133,5.789073,-2.429534,8.474628,-4.000744,9.925119
+almendro,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,552.218829,7.573017,5.372146,9.747196,4.204592,10.719741,3.462554,11.683480
+almendro,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,552.218829,-48.807748,-61.596033,-35.281992,-64.455899,-32.182451,-68.712236,-28.903260
+almendro,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,552.218829,56.248540,46.054735,67.137444,46.128050,67.619511,42.919926,69.577153
+almendro,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,552.218829,-8.587489,-10.802001,-6.302960,-11.244207,-5.627039,-12.148706,-5.026272
+almendro,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,552.218829,9.870220,8.117073,11.665445,8.092614,11.734743,7.601592,12.138848
+almendro,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,552.218829,-41.209454,-58.522309,-24.148274,-66.139270,-16.936526,-72.341929,-10.076980
+almendro,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,552.218829,62.529058,51.376086,74.149925,48.804070,77.907272,44.578943,80.479173
+almendro,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,552.218829,-6.361142,-9.255788,-3.366571,-10.532902,-1.993478,-11.711989,-1.010295
+almendro,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,552.218829,10.922321,9.157132,12.625903,8.882416,13.187474,8.272650,13.571992
+almendro,franco_arenoso,media_S0,interaccion,mm/anio,sesgo,48,552.218829,-2.967250,-13.802782,7.766152,-15.589941,8.731150,-18.245971,12.311471
+almendro,franco_arenoso,media_S0,interaccion,mm/anio,error absoluto medio,48,552.218829,28.005037,20.874582,35.285596,20.938219,35.615123,19.210265,36.799810
+almendro,franco_arenoso,media_S0,interaccion,%,sesgo,48,552.218829,-0.735840,-2.736247,1.266789,-3.215276,1.557686,-3.742655,2.270974
+almendro,franco_arenoso,media_S0,interaccion,%,error absoluto medio,48,552.218829,5.213185,3.906979,6.534667,3.772476,6.810497,3.367198,7.059173
+cesped,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,631.927794,5.215256,-12.107086,20.991375,-30.563889,35.720600,-38.340017,48.770529
+cesped,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,631.927794,46.866281,36.701982,57.467798,32.272785,62.995518,26.839647,66.892915
+cesped,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,631.927794,1.873521,-0.797633,4.338802,-3.479473,6.725616,-4.697144,8.444186
+cesped,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,631.927794,7.452251,5.838837,9.106284,5.256155,9.692368,4.655993,10.248510
+cesped,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,631.927794,-53.067819,-67.155036,-37.980997,-70.317610,-35.032964,-75.800677,-30.334960
+cesped,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,631.927794,63.292085,52.247647,74.590300,51.435069,74.770552,48.732587,77.851584
+cesped,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,631.927794,-8.422945,-10.783373,-6.002301,-11.351825,-5.387755,-12.339736,-4.506155
+cesped,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,631.927794,10.138003,8.363278,11.910844,7.953183,12.259920,7.361134,12.914871
+cesped,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,631.927794,-42.087775,-61.473395,-22.005491,-73.266142,-9.297768,-82.253629,-1.921921
+cesped,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,631.927794,68.882575,57.629277,80.273822,56.470376,84.032179,51.477817,86.287333
+cesped,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,631.927794,-5.742656,-8.816647,-2.557346,-10.464626,-0.236385,-12.151055,0.665742
+cesped,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,631.927794,10.776894,9.097916,12.511589,9.191202,12.384219,8.804002,12.749786
+cesped,franco_arcilloso,S0|HGB,interaccion,mm/anio,sesgo,48,631.927794,5.764787,-4.388148,16.455570,-3.968898,15.564446,-6.500648,18.030223
+cesped,franco_arcilloso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,631.927794,27.404737,20.688372,34.903565,21.616586,33.910479,19.648754,35.160721
+cesped,franco_arcilloso,S0|HGB,interaccion,%,sesgo,48,631.927794,0.806768,-0.847825,2.487849,-0.768692,2.458118,-1.216119,2.829655
+cesped,franco_arcilloso,S0|HGB,interaccion,%,error absoluto medio,48,631.927794,4.485114,3.394765,5.682779,3.422789,5.861472,2.955336,6.014893
+cesped,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,631.927794,5.961142,-12.434065,22.943602,-27.683002,37.559802,-36.855604,48.777887
+cesped,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,631.927794,46.580817,34.685330,58.849814,28.291749,65.911389,22.179725,70.981908
+cesped,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,631.927794,2.032647,-0.829387,4.886754,-3.205317,7.279105,-4.724414,8.789708
+cesped,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,631.927794,7.436869,5.537134,9.505419,4.481390,10.770397,3.439679,11.434059
+cesped,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,631.927794,-53.067819,-67.155036,-37.980997,-70.317610,-35.032964,-75.800677,-30.334960
+cesped,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,631.927794,63.292085,52.247647,74.590300,51.435069,74.770552,48.732587,77.851584
+cesped,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,631.927794,-8.422945,-10.783373,-6.002301,-11.351825,-5.387755,-12.339736,-4.506155
+cesped,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,631.927794,10.138003,8.363278,11.910844,7.953183,12.259920,7.361134,12.914871
+cesped,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,631.927794,-38.868594,-61.845695,-17.042402,-74.585927,1.385866,-87.396179,9.658992
+cesped,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,631.927794,69.166456,54.870767,84.545490,47.307161,91.121928,42.375933,95.956979
+cesped,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,631.927794,-5.069863,-8.659048,-1.492212,-10.685927,1.767777,-12.942751,2.803024
+cesped,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,631.927794,10.783609,8.560249,13.212689,7.558156,14.091955,6.731967,14.835252
+cesped,franco_arcilloso,media_S0,interaccion,mm/anio,sesgo,48,631.927794,8.238083,-1.399839,17.604407,0.315518,16.934664,-2.284960,18.761127
+cesped,franco_arcilloso,media_S0,interaccion,mm/anio,error absoluto medio,48,631.927794,26.395188,20.108316,32.916646,19.586546,34.481203,16.954456,35.835919
+cesped,franco_arcilloso,media_S0,interaccion,%,sesgo,48,631.927794,1.320435,-0.337655,2.907607,0.030884,2.792530,-0.430293,3.071163
+cesped,franco_arcilloso,media_S0,interaccion,%,error absoluto medio,48,631.927794,4.334169,3.271852,5.470208,3.091449,5.997666,2.477840,6.190498
+cesped,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,641.299717,7.628167,-10.454926,25.243639,-30.509884,39.634999,-38.024637,53.280970
+cesped,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,641.299717,49.765150,38.762229,61.481589,33.792709,68.039109,27.667538,71.862762
+cesped,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,641.299717,2.204192,-0.590534,4.986030,-3.489352,7.456688,-4.722290,9.130674
+cesped,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,641.299717,7.846961,6.163663,9.676991,5.351128,10.640345,4.526009,11.167912
+cesped,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,641.299717,-50.240235,-64.457295,-35.393943,-73.910902,-26.452047,-81.104329,-19.376142
+cesped,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,641.299717,59.673606,47.910897,70.594232,43.423124,76.252397,37.739122,81.608090
+cesped,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,641.299717,-7.832666,-10.069713,-5.418632,-11.661960,-4.018615,-12.876872,-2.788460
+cesped,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,641.299717,9.430306,7.615059,11.262778,6.832433,12.299506,5.843139,13.017472
+cesped,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,641.299717,-45.701417,-63.537592,-27.174761,-75.808491,-13.636057,-85.004360,-6.398474
+cesped,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,641.299717,63.120346,50.238342,75.809670,44.816835,82.643664,38.724942,87.515750
+cesped,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,641.299717,-6.146833,-8.780470,-3.226368,-10.467725,-1.081303,-12.076742,-0.216924
+cesped,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,641.299717,9.456170,7.645550,11.323823,7.033015,11.773235,6.426879,12.485460
+cesped,franco_arenoso,S0|HGB,interaccion,mm/anio,sesgo,48,641.299717,-3.089348,-12.505583,6.261669,-7.790460,2.301338,-9.673345,3.494649
+cesped,franco_arenoso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,641.299717,26.292181,20.221258,32.675374,18.825749,33.818973,17.248878,35.335484
+cesped,franco_arenoso,S0|HGB,interaccion,%,sesgo,48,641.299717,-0.518359,-1.995196,0.956194,-1.379318,0.402991,-1.677975,0.641257
+cesped,franco_arenoso,S0|HGB,interaccion,%,error absoluto medio,48,641.299717,4.113349,3.138979,5.119120,2.979395,5.271641,2.727952,5.498745
+cesped,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,641.299717,14.704650,-2.586644,31.127119,-20.283723,46.883804,-29.321728,58.731028
+cesped,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,641.299717,50.802050,40.088526,62.210541,33.944820,69.512402,27.807832,73.796268
+cesped,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,641.299717,3.372641,0.671397,6.007440,-1.986430,8.794946,-3.591074,10.336357
+cesped,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,641.299717,8.163442,6.444646,9.995626,5.259702,11.633868,4.195989,12.130895
+cesped,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,641.299717,-50.240235,-64.457295,-35.393943,-73.910902,-26.452047,-81.104329,-19.376142
+cesped,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,641.299717,59.673606,47.910897,70.594232,43.423124,76.252397,37.739122,81.608090
+cesped,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,641.299717,-7.832666,-10.069713,-5.418632,-11.661960,-4.018615,-12.876872,-2.788460
+cesped,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,641.299717,9.430306,7.615059,11.262778,6.832433,12.299506,5.843139,13.017472
+cesped,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,641.299717,-45.489071,-64.681092,-25.915973,-79.986631,-8.381460,-91.107953,0.129811
+cesped,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,641.299717,66.862950,53.942276,80.682817,43.927463,89.393411,39.569219,94.156681
+cesped,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,641.299717,-6.043982,-8.946661,-2.854980,-11.110305,0.027551,-13.094257,1.006293
+cesped,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,641.299717,10.122437,8.249485,12.207286,7.056290,12.931384,6.514639,13.730235
+cesped,franco_arenoso,media_S0,interaccion,mm/anio,sesgo,48,641.299717,-9.953485,-20.296756,-0.145540,-17.278625,-2.406448,-19.413052,-0.493919
+cesped,franco_arenoso,media_S0,interaccion,mm/anio,error absoluto medio,48,641.299717,32.918348,27.556136,38.573176,28.382719,38.317145,26.814747,39.021949
+cesped,franco_arenoso,media_S0,interaccion,%,sesgo,48,641.299717,-1.583957,-3.234853,-0.035661,-2.727542,-0.393027,-3.079742,-0.088172
+cesped,franco_arenoso,media_S0,interaccion,%,error absoluto medio,48,641.299717,5.183307,4.314917,6.096349,4.440103,6.004028,4.192166,6.174449
+citricos,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,385.062563,0.611967,-13.429649,13.989543,-19.442103,20.944507,-25.284338,26.508271
+citricos,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,385.062563,33.060604,23.562873,42.801644,22.579769,44.926169,18.527371,47.593837
+citricos,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,385.062563,1.862027,-1.861678,5.473582,-3.222457,7.296397,-4.804292,8.528345
+citricos,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,385.062563,8.692329,6.109126,11.461706,6.004956,11.845506,4.943938,12.440720
+citricos,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,385.062563,-44.621483,-61.882689,-27.255504,-70.955407,-19.634426,-77.476034,-11.766932
+citricos,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,385.062563,56.845908,42.198487,70.859250,40.549589,75.234738,34.713472,78.978344
+citricos,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,385.062563,-11.160897,-15.561620,-6.453419,-18.434434,-4.044949,-20.323745,-1.998050
+citricos,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,385.062563,14.688305,11.094870,18.448402,10.281981,19.610547,8.680819,20.695790
+citricos,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,385.062563,-44.215623,-62.045271,-25.658440,-65.957597,-21.319414,-72.541165,-15.890081
+citricos,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,385.062563,59.737394,46.468159,74.087704,43.086895,77.051348,38.177507,81.297281
+citricos,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,385.062563,-9.748288,-14.351457,-4.914035,-15.770732,-3.912405,-17.364468,-2.132108
+citricos,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,385.062563,14.912044,11.675073,18.173194,11.147795,18.663199,10.028224,19.795864
+citricos,franco_arcilloso,S0|HGB,interaccion,mm/anio,sesgo,48,385.062563,-0.206106,-13.831617,14.041005,-13.738729,13.490171,-17.248556,16.836343
+citricos,franco_arcilloso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,385.062563,33.828340,24.356908,43.409176,28.187063,40.391299,26.011478,41.645201
+citricos,franco_arcilloso,S0|HGB,interaccion,%,sesgo,48,385.062563,-0.449418,-4.316241,3.557518,-3.912906,3.142431,-4.817488,3.918652
+citricos,franco_arcilloso,S0|HGB,interaccion,%,error absoluto medio,48,385.062563,9.254202,6.562936,12.003335,7.315358,11.472469,6.666179,11.842225
+citricos,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,385.062563,3.151223,-10.573781,16.429247,-15.056872,21.753506,-20.283468,26.585914
+citricos,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,385.062563,33.085631,23.575606,43.529108,23.732948,44.156582,19.884073,46.287190
+citricos,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,385.062563,2.220821,-1.451505,5.961745,-2.218092,7.404621,-3.900193,8.341835
+citricos,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,385.062563,8.949192,6.136192,11.821644,6.496477,11.974133,5.453823,12.444561
+citricos,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,385.062563,-44.621483,-61.882689,-27.255504,-70.955407,-19.634426,-77.476034,-11.766932
+citricos,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,385.062563,56.845908,42.198487,70.859250,40.549589,75.234738,34.713472,78.978344
+citricos,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,385.062563,-11.160897,-15.561620,-6.453419,-18.434434,-4.044949,-20.323745,-1.998050
+citricos,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,385.062563,14.688305,11.094870,18.448402,10.281981,19.610547,8.680819,20.695790
+citricos,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,385.062563,-42.745875,-63.859407,-20.022046,-70.525797,-12.868316,-79.809943,-5.681807
+citricos,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,385.062563,68.181237,52.936209,83.375617,49.848474,85.246611,45.595657,90.766818
+citricos,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,385.062563,-9.090080,-14.734598,-2.905489,-16.776947,-0.979241,-19.326718,1.146558
+citricos,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,385.062563,17.473726,13.569878,21.295373,12.850932,21.840269,11.778108,23.169343
+citricos,franco_arcilloso,media_S0,interaccion,mm/anio,sesgo,48,385.062563,-1.275615,-15.235478,12.878042,-14.563946,13.541856,-18.649666,16.098437
+citricos,franco_arcilloso,media_S0,interaccion,mm/anio,error absoluto medio,48,385.062563,33.395448,23.618066,43.636528,22.278652,45.544783,19.195565,47.595330
+citricos,franco_arcilloso,media_S0,interaccion,%,sesgo,48,385.062563,-0.150004,-4.053634,3.836234,-3.757395,4.131751,-5.072728,4.772720
+citricos,franco_arcilloso,media_S0,interaccion,%,error absoluto medio,48,385.062563,9.280874,6.414527,12.308911,6.287090,12.634389,5.350456,13.211292
+citricos,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,398.233338,2.071181,-12.853555,16.119946,-29.661209,26.055636,-34.348302,38.490664
+citricos,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,398.233338,35.300773,24.937702,46.547829,20.441149,54.247396,12.841010,57.760536
+citricos,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,398.233338,2.462589,-1.281943,6.115274,-4.537543,8.629713,-6.074376,10.999553
+citricos,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,398.233338,9.089211,6.398585,11.960406,5.588561,13.070400,4.231354,13.947068
+citricos,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,398.233338,-46.239873,-62.664027,-29.121510,-67.815059,-25.084057,-74.374130,-18.105615
+citricos,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,398.233338,61.857485,50.250014,74.455818,48.067340,76.294706,43.508495,80.206475
+citricos,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,398.233338,-10.939620,-15.410821,-6.100690,-17.079555,-4.910551,-18.939036,-2.940205
+citricos,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,398.233338,16.006326,13.045405,19.277852,12.260045,19.949161,11.035399,20.977252
+citricos,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,398.233338,-40.306265,-58.992603,-20.181851,-64.646696,-12.579957,-74.020512,-6.592017
+citricos,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,398.233338,61.558519,47.939633,76.619094,44.395684,77.083167,39.969541,83.147497
+citricos,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,398.233338,-7.714244,-12.469530,-2.525855,-14.275252,-0.156727,-16.812252,1.383764
+citricos,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,398.233338,15.067401,11.718499,18.540438,10.650908,19.086123,9.771643,20.363159
+citricos,franco_arenoso,S0|HGB,interaccion,mm/anio,sesgo,48,398.233338,3.862427,-8.219144,16.209384,-6.459101,15.241556,-9.363368,17.088222
+citricos,franco_arenoso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,398.233338,28.235523,19.097010,38.121504,19.602375,37.004743,17.136575,39.334471
+citricos,franco_arenoso,S0|HGB,interaccion,%,sesgo,48,398.233338,0.762788,-2.527750,4.117429,-2.197538,3.974175,-2.967144,4.492720
+citricos,franco_arenoso,S0|HGB,interaccion,%,error absoluto medio,48,398.233338,7.502093,4.945092,10.219966,4.875845,10.269746,4.072761,10.931424
+citricos,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,398.233338,-2.732167,-17.722351,10.980095,-28.846836,20.728195,-34.797095,29.332761
+citricos,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,398.233338,34.289992,23.882638,46.089396,22.310976,49.161310,16.144729,52.435255
+citricos,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,398.233338,1.163336,-2.667362,4.978794,-4.962708,7.457831,-6.829506,9.156178
+citricos,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,398.233338,8.850618,5.963314,11.926252,5.848453,12.408546,4.635775,13.065462
+citricos,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,398.233338,-46.239873,-62.664027,-29.121510,-67.815059,-25.084057,-74.374130,-18.105615
+citricos,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,398.233338,61.857485,50.250014,74.455818,48.067340,76.294706,43.508495,80.206475
+citricos,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,398.233338,-10.939620,-15.410821,-6.100690,-17.079555,-4.910551,-18.939036,-2.940205
+citricos,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,398.233338,16.006326,13.045405,19.277852,12.260045,19.949161,11.035399,20.977252
+citricos,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,398.233338,-49.904290,-70.309298,-29.444742,-77.971270,-16.385836,-88.501367,-11.307212
+citricos,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,398.233338,72.361681,58.276222,86.621653,56.643426,85.283223,54.063686,90.659677
+citricos,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,398.233338,-10.083915,-15.282428,-4.664708,-17.335555,-0.528909,-20.732089,0.564258
+citricos,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,398.233338,17.872971,14.488796,21.299045,14.186121,20.938004,13.597795,22.148147
+citricos,franco_arenoso,media_S0,interaccion,mm/anio,sesgo,48,398.233338,-0.932250,-13.758883,12.680073,-10.935735,8.447125,-12.464640,10.600140
+citricos,franco_arenoso,media_S0,interaccion,mm/anio,error absoluto medio,48,398.233338,34.274525,24.871692,44.129127,25.881836,45.038665,22.371625,46.177425
+citricos,franco_arenoso,media_S0,interaccion,%,sesgo,48,398.233338,-0.307631,-3.936893,3.589738,-3.386980,2.537135,-3.791615,3.176353
+citricos,franco_arenoso,media_S0,interaccion,%,error absoluto medio,48,398.233338,9.405513,6.558307,12.389090,6.747092,12.692104,5.675413,13.135612
+olivo,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,396.926813,1.143148,-16.904003,17.682134,-26.916501,27.126775,-34.491026,36.777321
+olivo,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,396.926813,37.244794,24.264551,52.145336,19.745586,57.961681,12.812456,61.677131
+olivo,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,396.926813,2.780369,-2.233332,7.971636,-4.391232,10.585363,-7.069263,12.630002
+olivo,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,396.926813,10.234679,6.195434,14.877290,5.533870,16.045006,3.516296,16.953062
+olivo,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,396.926813,-56.877252,-75.723439,-37.453971,-77.425040,-36.151571,-83.594538,-30.159966
+olivo,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,396.926813,68.549110,52.836528,84.577971,52.151215,83.917863,48.282602,88.815619
+olivo,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,396.926813,-14.013366,-19.000356,-9.010473,-20.070381,-8.412911,-21.503357,-6.523375
+olivo,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,396.926813,17.355194,13.440372,21.446841,12.721553,21.966571,11.479172,23.231215
+olivo,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,396.926813,-53.869208,-73.566866,-33.484252,-74.818315,-28.638533,-82.675084,-25.063333
+olivo,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,396.926813,71.923479,56.623828,87.625649,61.854530,83.143417,58.775152,85.071806
+olivo,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,396.926813,-11.716968,-16.906009,-6.323577,-16.571690,-5.249749,-18.878201,-4.555736
+olivo,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,396.926813,17.812146,14.216018,21.852743,16.095057,19.565900,15.749308,19.874984
+olivo,franco_arcilloso,S0|HGB,interaccion,mm/anio,sesgo,48,396.926813,1.864896,-13.660135,16.645892,-7.776909,11.184891,-9.913431,13.643223
+olivo,franco_arcilloso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,396.926813,37.340575,26.597807,49.133472,25.838021,50.401395,21.906755,52.774395
+olivo,franco_arcilloso,S0|HGB,interaccion,%,sesgo,48,396.926813,-0.483972,-5.217549,3.823815,-3.378288,2.358849,-4.104289,3.136346
+olivo,franco_arcilloso,S0|HGB,interaccion,%,error absoluto medio,48,396.926813,10.425092,7.147297,14.028237,6.457406,15.388977,4.881654,15.968531
+olivo,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,396.926813,7.977785,-11.259174,26.451491,-22.969101,37.188406,-31.039704,46.995275
+olivo,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,396.926813,42.662552,29.412003,57.350335,25.085700,60.143239,20.473991,64.851113
+olivo,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,396.926813,5.299401,-0.228429,11.024744,-3.126016,13.980863,-5.622683,16.221485
+olivo,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,396.926813,12.356044,7.728156,17.371146,6.951603,17.902175,5.662442,19.049647
+olivo,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,396.926813,-56.877252,-75.723439,-37.453971,-77.425040,-36.151571,-83.594538,-30.159966
+olivo,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,396.926813,68.549110,52.836528,84.577971,52.151215,83.917863,48.282602,88.815619
+olivo,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,396.926813,-14.013366,-19.000356,-9.010473,-20.070381,-8.412911,-21.503357,-6.523375
+olivo,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,396.926813,17.355194,13.440372,21.446841,12.721553,21.966571,11.479172,23.231215
+olivo,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,396.926813,-42.837379,-65.755811,-19.793954,-71.475451,-12.416172,-80.082348,-5.592410
+olivo,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,396.926813,77.739067,62.890194,92.892942,68.517202,87.799053,65.655224,89.822909
+olivo,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,396.926813,-7.711815,-14.061261,-1.067521,-14.983356,0.780168,-17.513319,2.089690
+olivo,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,396.926813,19.964840,15.914484,24.138531,17.534211,22.458375,16.811342,23.118339
+olivo,franco_arcilloso,media_S0,interaccion,mm/anio,sesgo,48,396.926813,6.062088,-10.427021,23.211732,-7.551093,19.394428,-11.419259,23.543434
+olivo,franco_arcilloso,media_S0,interaccion,mm/anio,error absoluto medio,48,396.926813,42.362467,31.133278,54.971026,27.553983,60.293922,21.737993,62.986940
+olivo,franco_arcilloso,media_S0,interaccion,%,sesgo,48,396.926813,1.002151,-3.930466,5.955236,-2.711730,4.645349,-3.675547,5.679849
+olivo,franco_arcilloso,media_S0,interaccion,%,error absoluto medio,48,396.926813,11.982940,8.524748,15.771518,7.239019,17.863961,5.363124,18.602755
+olivo,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,403.808352,0.069221,-15.176321,14.355458,-28.869959,23.933324,-34.263471,34.401912
+olivo,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,403.808352,35.149908,24.667538,46.977417,18.879387,54.055159,12.926027,57.373790
+olivo,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,403.808352,1.201036,-2.824594,5.092982,-5.747230,7.618494,-7.304699,9.706771
+olivo,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,403.808352,9.101382,6.194242,12.321223,4.978099,13.537772,3.687814,14.514951
+olivo,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,403.808352,-50.216827,-67.613715,-31.997373,-75.300761,-26.706054,-81.764591,-18.669063
+olivo,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,403.808352,62.924935,49.302229,77.402699,46.477624,80.544481,41.001422,84.848449
+olivo,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,403.808352,-12.037729,-16.504300,-7.591819,-18.742808,-5.668530,-20.493073,-3.582385
+olivo,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,403.808352,15.606655,12.265030,19.330625,11.447312,20.077017,10.043313,21.169997
+olivo,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,403.808352,-44.868992,-63.150525,-26.065361,-67.210796,-22.543695,-73.630833,-16.107150
+olivo,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,403.808352,63.698763,51.251017,77.551274,49.298055,77.745257,45.303163,82.094362
+olivo,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,403.808352,-9.486546,-14.044647,-4.698721,-15.007114,-4.238701,-16.483832,-2.489259
+olivo,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,403.808352,15.381135,12.521899,18.630093,12.396712,18.267683,11.519452,19.242819
+olivo,franco_arenoso,S0|HGB,interaccion,mm/anio,sesgo,48,403.808352,5.278615,-9.132308,20.224572,-10.401450,19.377327,-12.707982,23.265211
+olivo,franco_arenoso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,403.808352,36.977910,26.476514,47.764614,24.590873,47.838813,22.368411,51.587410
+olivo,franco_arenoso,S0|HGB,interaccion,%,sesgo,48,403.808352,1.350147,-2.730945,5.592918,-3.140582,5.345548,-3.810268,6.510563
+olivo,franco_arenoso,S0|HGB,interaccion,%,error absoluto medio,48,403.808352,10.004866,6.890412,13.032714,6.501958,13.182259,5.866106,14.143625
+olivo,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,403.808352,1.958719,-13.073410,17.464746,-20.812347,24.620966,-27.208419,31.125856
+olivo,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,403.808352,36.142848,25.298814,48.084546,21.471432,52.269165,16.292519,55.993177
+olivo,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,403.808352,2.272243,-1.739519,6.569245,-3.281069,8.132037,-4.816399,9.360886
+olivo,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,403.808352,9.416540,6.266048,12.732870,5.688525,13.430904,4.432403,14.400678
+olivo,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,403.808352,-50.216827,-67.613715,-31.997373,-75.300761,-26.706054,-81.764591,-18.669063
+olivo,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,403.808352,62.924935,49.302229,77.402699,46.477624,80.544481,41.001422,84.848449
+olivo,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,403.808352,-12.037729,-16.504300,-7.591819,-18.742808,-5.668530,-20.493073,-3.582385
+olivo,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,403.808352,15.606655,12.265030,19.330625,11.447312,20.077017,10.043313,21.169997
+olivo,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,403.808352,-53.080629,-74.802546,-32.325941,-79.863157,-23.340691,-89.708085,-16.453173
+olivo,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,403.808352,71.063596,55.543452,88.474176,54.219789,89.111809,48.608165,93.519027
+olivo,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,403.808352,-11.573895,-17.010519,-6.276408,-18.379872,-4.053090,-20.952203,-2.195586
+olivo,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,403.808352,17.304091,13.709363,21.300942,13.645446,21.216619,12.377591,22.230590
+olivo,franco_arenoso,media_S0,interaccion,mm/anio,sesgo,48,403.808352,-4.822521,-18.616535,9.647735,-17.450422,7.040098,-20.608436,10.963395
+olivo,franco_arenoso,media_S0,interaccion,mm/anio,error absoluto medio,48,403.808352,33.195100,23.028041,43.804640,22.324593,44.151974,19.554226,46.835974
+olivo,franco_arenoso,media_S0,interaccion,%,sesgo,48,403.808352,-1.808409,-5.695803,2.147445,-5.498661,1.579195,-6.318281,2.701464
+olivo,franco_arenoso,media_S0,interaccion,%,error absoluto medio,48,403.808352,8.917814,6.012325,11.918847,5.892785,12.009716,5.056874,12.778753
+tomate_verano,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,559.337969,4.851456,-7.519354,16.266013,-22.254052,26.680063,-26.946045,36.648958
+tomate_verano,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,559.337969,31.932069,24.363149,40.230142,19.796535,46.262449,14.668016,49.196121
+tomate_verano,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,559.337969,1.340840,-0.839243,3.326344,-3.245770,5.220410,-4.160618,6.842298
+tomate_verano,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,559.337969,5.758957,4.457727,7.143605,3.693990,8.047680,2.942398,8.575517
+tomate_verano,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,559.337969,-27.787090,-37.261042,-18.504837,-40.359810,-14.678633,-44.599630,-10.974549
+tomate_verano,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,559.337969,33.443623,25.969271,41.423585,24.901038,42.462373,21.571696,45.315550
+tomate_verano,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,559.337969,-4.914722,-6.583919,-3.253192,-7.167112,-2.549761,-7.941281,-1.888163
+tomate_verano,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,559.337969,5.937954,4.631664,7.335998,4.415352,7.650765,3.770843,8.105064
+tomate_verano,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,559.337969,-22.191115,-36.160768,-9.174813,-43.481502,-2.032200,-48.995345,4.613116
+tomate_verano,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,559.337969,40.857235,31.849567,50.036299,30.111772,54.063049,25.593277,56.121194
+tomate_verano,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,559.337969,-3.349181,-5.637965,-1.132307,-6.880502,0.179996,-7.881099,1.182737
+tomate_verano,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,559.337969,7.033469,5.562795,8.463563,5.449556,8.937879,4.817955,9.248983
+tomate_verano,franco_arcilloso,S0|HGB,interaccion,mm/anio,sesgo,48,559.337969,0.744519,-3.651199,5.521662,-4.557328,6.856566,-6.464254,7.953292
+tomate_verano,franco_arcilloso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,559.337969,10.542540,7.165852,14.222346,8.482705,12.979324,7.860426,13.224653
+tomate_verano,franco_arcilloso,S0|HGB,interaccion,%,sesgo,48,559.337969,0.224701,-0.602728,1.134692,-0.788694,1.409108,-1.168175,1.617578
+tomate_verano,franco_arcilloso,S0|HGB,interaccion,%,error absoluto medio,48,559.337969,1.958855,1.304365,2.670809,1.531036,2.494141,1.372398,2.545313
+tomate_verano,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,559.337969,8.625254,-2.267042,18.537332,-12.378739,28.135660,-17.880704,35.131212
+tomate_verano,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,559.337969,30.698354,23.945205,37.410704,20.215504,41.044990,17.673251,43.723457
+tomate_verano,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,559.337969,2.081988,0.157991,3.904127,-1.611687,5.677844,-2.636253,6.800230
+tomate_verano,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,559.337969,5.571992,4.336111,6.803075,3.639579,7.608165,3.161296,7.982688
+tomate_verano,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,559.337969,-27.787090,-37.261042,-18.504837,-40.359810,-14.678633,-44.599630,-10.974549
+tomate_verano,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,559.337969,33.443623,25.969271,41.423585,24.901038,42.462373,21.571696,45.315550
+tomate_verano,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,559.337969,-4.914722,-6.583919,-3.253192,-7.167112,-2.549761,-7.941281,-1.888163
+tomate_verano,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,559.337969,5.937954,4.631664,7.335998,4.415352,7.650765,3.770843,8.105064
+tomate_verano,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,559.337969,-20.165556,-33.721373,-7.132135,-40.263635,0.091678,-45.715431,5.384319
+tomate_verano,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,559.337969,41.054556,32.281581,49.830193,32.217685,52.139307,28.870648,53.238464
+tomate_verano,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,559.337969,-3.010354,-5.350328,-0.770110,-6.394971,0.539944,-7.441850,1.421142
+tomate_verano,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,559.337969,7.137858,5.713382,8.563715,5.712356,8.805610,5.276856,8.998859
+tomate_verano,franco_arcilloso,media_S0,interaccion,mm/anio,sesgo,48,559.337969,-1.003721,-4.968181,3.062952,-4.454573,2.769022,-5.649239,3.641797
+tomate_verano,franco_arcilloso,media_S0,interaccion,mm/anio,error absoluto medio,48,559.337969,10.071342,7.255615,13.197444,7.723084,13.112956,6.701854,13.440829
+tomate_verano,franco_arcilloso,media_S0,interaccion,%,sesgo,48,559.337969,-0.177620,-0.902527,0.574913,-0.854381,0.567465,-1.091294,0.736055
+tomate_verano,franco_arcilloso,media_S0,interaccion,%,error absoluto medio,48,559.337969,1.816161,1.301973,2.395382,1.394783,2.325931,1.221665,2.410657
+tomate_verano,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,563.226783,5.088337,-8.631576,17.646047,-26.113427,28.809068,-30.711982,40.888657
+tomate_verano,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,563.226783,35.465967,26.190456,45.405702,21.777567,52.524329,15.206783,55.725151
+tomate_verano,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,563.226783,1.515334,-0.826311,3.716857,-3.663024,5.641941,-4.547209,7.577878
+tomate_verano,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,563.226783,6.326846,4.751615,7.973775,4.052327,8.972263,3.130055,9.523636
+tomate_verano,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,563.226783,-28.226310,-36.110870,-20.246280,-35.849492,-20.115397,-38.393084,-18.059537
+tomate_verano,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,563.226783,30.660006,23.637394,37.866018,22.240709,38.895001,19.711319,41.608693
+tomate_verano,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,563.226783,-4.962911,-6.377474,-3.555095,-6.319820,-3.525941,-6.751506,-3.174316
+tomate_verano,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,563.226783,5.430492,4.212245,6.698205,3.918086,6.854060,3.482883,7.378102
+tomate_verano,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,563.226783,-23.032060,-36.741636,-10.437803,-45.217342,-1.015338,-51.550717,5.486596
+tomate_verano,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,563.226783,40.411648,31.584295,49.799682,28.963960,56.103398,22.552403,58.270893
+tomate_verano,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,563.226783,-3.535124,-5.894621,-1.325920,-7.193938,0.324900,-8.366444,1.296196
+tomate_verano,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,563.226783,7.010697,5.552991,8.524751,5.181491,9.287685,4.344223,9.677171
+tomate_verano,franco_arenoso,S0|HGB,interaccion,mm/anio,sesgo,48,563.226783,0.105913,-5.649410,5.675086,-6.351047,5.781602,-7.946039,8.157864
+tomate_verano,franco_arenoso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,563.226783,13.942442,9.859586,18.289718,8.950530,19.541218,7.339890,20.544993
+tomate_verano,franco_arenoso,S0|HGB,interaccion,%,sesgo,48,563.226783,-0.087548,-1.092721,0.909911,-1.247462,0.933678,-1.544928,1.369833
+tomate_verano,franco_arenoso,S0|HGB,interaccion,%,error absoluto medio,48,563.226783,2.491000,1.738671,3.268277,1.598803,3.451934,1.345462,3.636538
+tomate_verano,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,563.226783,5.514262,-6.612089,16.644906,-19.238457,27.188935,-24.558419,35.586944
+tomate_verano,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,563.226783,31.524158,23.578804,39.540187,18.796527,45.308216,14.193557,48.854760
+tomate_verano,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,563.226783,1.521615,-0.605522,3.468557,-2.716506,5.396979,-3.733731,6.776960
+tomate_verano,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,563.226783,5.662849,4.261407,7.058218,3.405863,8.111909,2.647070,8.678629
+tomate_verano,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,563.226783,-28.226310,-36.110870,-20.246280,-35.849492,-20.115397,-38.393084,-18.059537
+tomate_verano,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,563.226783,30.660006,23.637394,37.866018,22.240709,38.895001,19.711319,41.608693
+tomate_verano,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,563.226783,-4.962911,-6.377474,-3.555095,-6.319820,-3.525941,-6.751506,-3.174316
+tomate_verano,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,563.226783,5.430492,4.212245,6.698205,3.918086,6.854060,3.482883,7.378102
+tomate_verano,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,563.226783,-21.294458,-34.584720,-8.462690,-41.929363,0.213765,-48.312496,5.723579
+tomate_verano,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,563.226783,41.917150,34.292942,49.822203,31.575820,53.414548,28.302414,55.531886
+tomate_verano,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,563.226783,-3.204335,-5.505894,-0.878461,-6.730990,0.641069,-7.908003,1.499333
+tomate_verano,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,563.226783,7.317744,6.011308,8.623697,5.692196,9.023626,5.218932,9.416555
+tomate_verano,franco_arenoso,media_S0,interaccion,mm/anio,sesgo,48,563.226783,1.417590,-3.143268,6.042591,-2.441479,5.324417,-3.542660,6.377839
+tomate_verano,franco_arenoso,media_S0,interaccion,mm/anio,error absoluto medio,48,563.226783,11.783835,8.856517,14.923459,8.629642,14.714597,7.837355,15.730315
+tomate_verano,franco_arenoso,media_S0,interaccion,%,sesgo,48,563.226783,0.236961,-0.580974,1.063473,-0.420802,0.891656,-0.606832,1.080755
+tomate_verano,franco_arenoso,media_S0,interaccion,%,error absoluto medio,48,563.226783,2.092833,1.569786,2.641658,1.533915,2.634517,1.372962,2.812704
+vina,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,300.924413,3.100283,-7.431082,13.211208,-14.408053,18.012342,-17.623686,23.824253
+vina,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,300.924413,21.593050,13.580165,29.887177,12.333947,32.297575,8.828336,34.357764
+vina,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,300.924413,3.027499,-0.994774,7.296261,-2.817475,8.827690,-4.311822,10.366820
+vina,franco_arcilloso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,300.924413,8.108804,4.766079,11.702764,4.630088,11.944042,3.470299,12.747310
+vina,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,300.924413,-25.713758,-37.750515,-13.319911,-36.016064,-15.618483,-38.926037,-12.501480
+vina,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,300.924413,38.803338,29.614948,47.402441,31.068725,47.228564,28.974193,48.632482
+vina,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,300.924413,-7.601720,-11.611536,-3.530551,-11.535477,-3.806589,-12.512770,-2.690670
+vina,franco_arcilloso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,300.924413,12.566255,9.653942,15.446021,9.590620,16.096511,8.541506,16.591003
+vina,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,300.924413,-22.975042,-38.517412,-7.142557,-38.555274,-3.543681,-45.030298,-0.919786
+vina,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,300.924413,46.995842,36.149198,57.754195,40.542669,53.798788,38.317396,55.674288
+vina,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,300.924413,-4.674005,-10.114254,0.992241,-9.637714,2.338265,-12.351959,3.003948
+vina,franco_arcilloso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,300.924413,15.733390,12.134675,19.381950,13.153300,18.275751,12.513684,18.953097
+vina,franco_arcilloso,S0|HGB,interaccion,mm/anio,sesgo,48,300.924413,-0.361567,-10.594700,10.403656,-12.655025,11.439383,-15.123954,14.400821
+vina,franco_arcilloso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,300.924413,24.153946,16.233584,31.870344,15.266945,32.874735,12.683887,35.624005
+vina,franco_arcilloso,S0|HGB,interaccion,%,sesgo,48,300.924413,-0.099785,-3.647244,3.537576,-3.985081,3.818286,-4.889120,4.689551
+vina,franco_arcilloso,S0|HGB,interaccion,%,error absoluto medio,48,300.924413,8.150416,5.549510,10.781619,5.300627,11.266231,4.243131,12.057702
+vina,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,300.924413,5.732915,-6.046991,16.468592,-14.959403,21.611671,-17.990835,29.456664
+vina,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,300.924413,24.150927,15.457720,33.311273,13.684716,37.066834,9.148183,39.153672
+vina,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,300.924413,3.795366,-0.437689,7.976385,-2.951314,9.749593,-4.252923,11.843655
+vina,franco_arcilloso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,300.924413,8.955260,5.601037,12.494572,5.195505,13.200677,3.908868,14.001652
+vina,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,300.924413,-25.713758,-37.750515,-13.319911,-36.016064,-15.618483,-38.926037,-12.501480
+vina,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,300.924413,38.803338,29.614948,47.402441,31.068725,47.228564,28.974193,48.632482
+vina,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,300.924413,-7.601720,-11.611536,-3.530551,-11.535477,-3.806589,-12.512770,-2.690670
+vina,franco_arcilloso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,300.924413,12.566255,9.653942,15.446021,9.590620,16.096511,8.541506,16.591003
+vina,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,300.924413,-17.338525,-33.100977,-2.241262,-33.788833,2.785991,-40.312549,5.635499
+vina,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,300.924413,44.786846,34.839291,54.591559,38.883165,50.857134,36.900794,52.672898
+vina,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,300.924413,-3.279695,-8.755534,1.974997,-9.092870,4.119579,-11.664054,5.104664
+vina,franco_arcilloso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,300.924413,15.255068,11.735374,18.571311,12.356256,18.395757,11.444030,19.066107
+vina,franco_arcilloso,media_S0,interaccion,mm/anio,sesgo,48,300.924413,2.642319,-10.533650,14.795006,-9.401093,15.263322,-12.264575,17.549212
+vina,franco_arcilloso,media_S0,interaccion,mm/anio,error absoluto medio,48,300.924413,30.543990,21.182988,40.053903,19.024206,42.906522,15.421981,45.665998
+vina,franco_arcilloso,media_S0,interaccion,%,sesgo,48,300.924413,0.526659,-4.110547,4.882784,-3.483514,4.759526,-4.461560,5.514877
+vina,franco_arcilloso,media_S0,interaccion,%,error absoluto medio,48,300.924413,10.646075,7.278440,14.213412,6.621759,15.302060,5.231278,16.060873
+vina,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,315.128129,-0.302994,-12.377075,11.076270,-26.718325,22.344662,-31.687969,31.081981
+vina,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,315.128129,25.803794,16.741948,35.849720,9.848592,45.766006,2.414048,49.193540
+vina,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,315.128129,1.594597,-2.061706,5.383914,-5.830108,9.042005,-7.922686,11.111880
+vina,franco_arenoso,S0|HGB,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,315.128129,8.359798,5.442175,11.618583,3.454119,14.101777,1.425760,15.293837
+vina,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,315.128129,-34.934454,-46.897021,-21.870622,-51.350008,-20.337274,-55.448485,-14.420423
+vina,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,315.128129,40.852475,29.862274,51.297190,27.392039,55.371786,22.519987,59.184963
+vina,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,315.128129,-10.242369,-13.988031,-6.188406,-15.660358,-5.632809,-16.910030,-3.574708
+vina,franco_arenoso,S0|HGB,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,315.128129,12.372240,9.073114,15.597973,8.121266,17.089458,6.461888,18.282592
+vina,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,315.128129,-26.697062,-40.555893,-12.904293,-49.286453,-1.070123,-56.796816,3.402691
+vina,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,315.128129,43.805379,34.008079,53.569972,32.594467,55.933216,28.830840,58.779918
+vina,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,315.128129,-6.558474,-10.671550,-2.322477,-13.117101,1.677009,-15.973572,2.856624
+vina,franco_arenoso,S0|HGB,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,315.128129,13.256409,10.421020,15.956708,10.167468,16.342013,9.476456,17.036363
+vina,franco_arenoso,S0|HGB,interaccion,mm/anio,sesgo,48,315.128129,8.540385,-1.934144,18.320511,-2.185393,19.138657,-4.627030,21.707801
+vina,franco_arenoso,S0|HGB,interaccion,mm/anio,error absoluto medio,48,315.128129,25.783206,18.513798,34.085379,16.495755,36.330025,13.902985,37.663428
+vina,franco_arenoso,S0|HGB,interaccion,%,sesgo,48,315.128129,2.089298,-1.722254,5.471678,-1.316839,5.408643,-2.082089,6.260685
+vina,franco_arenoso,S0|HGB,interaccion,%,error absoluto medio,48,315.128129,8.537828,5.866255,11.585897,5.235349,12.886995,3.890443,13.185213
+vina,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,sesgo,48,315.128129,0.022835,-10.183152,9.353709,-22.065325,20.079850,-25.794452,25.840123
+vina,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",mm/anio,error absoluto medio,48,315.128129,24.233956,16.872093,31.928615,11.176850,39.473495,6.043563,42.424350
+vina,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,sesgo,48,315.128129,1.455824,-1.723156,4.564475,-4.856254,8.384976,-6.685830,9.597478
+vina,franco_arenoso,media_S0,"solo ET0 (ET0 corregida, lluvia SiAR)",%,error absoluto medio,48,315.128129,7.828291,5.408600,10.400576,3.777354,12.842664,2.038802,13.617780
+vina,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,sesgo,48,315.128129,-34.934454,-46.897021,-21.870622,-51.350008,-20.337274,-55.448485,-14.420423
+vina,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,315.128129,40.852475,29.862274,51.297190,27.392039,55.371786,22.519987,59.184963
+vina,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,sesgo,48,315.128129,-10.242369,-13.988031,-6.188406,-15.660358,-5.632809,-16.910030,-3.574708
+vina,franco_arenoso,media_S0,"solo lluvia (ET0 SiAR, lluvia Open-Meteo)",%,error absoluto medio,48,315.128129,12.372240,9.073114,15.597973,8.121266,17.089458,6.461888,18.282592
+vina,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,sesgo,48,315.128129,-28.917508,-44.210698,-13.392764,-52.837908,-4.823450,-59.228873,1.393857
+vina,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",mm/anio,error absoluto medio,48,315.128129,50.590612,39.736807,60.900604,38.544323,63.396256,35.159132,66.022093
+vina,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,sesgo,48,315.128129,-7.105156,-11.745177,-2.264979,-14.105107,0.489962,-16.383963,2.173652
+vina,franco_arenoso,media_S0,"las dos (ET0 corregida, lluvia Open-Meteo)",%,error absoluto medio,48,315.128129,15.509578,12.350600,18.563662,12.459448,18.328416,11.899624,19.119532
+vina,franco_arenoso,media_S0,interaccion,mm/anio,sesgo,48,315.128129,5.994110,-2.477994,14.820772,-3.962657,16.195035,-6.367299,18.355520
+vina,franco_arenoso,media_S0,interaccion,mm/anio,error absoluto medio,48,315.128129,20.641860,14.366692,27.775918,13.344474,29.261652,10.319566,30.964155
+vina,franco_arenoso,media_S0,interaccion,%,sesgo,48,315.128129,1.681390,-1.353413,4.708877,-1.853064,5.166725,-2.605334,5.968114
+vina,franco_arenoso,media_S0,interaccion,%,error absoluto medio,48,315.128129,7.068828,4.882909,9.594184,4.292626,10.419118,3.102425,11.035231
