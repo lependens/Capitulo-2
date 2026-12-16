@@ -1,0 +1,10 @@
+conjunto,subconjunto,dias,dias_et0_rellenos,pct_et0,dias_lluvia_rellenos,pct_lluvia
+54 estacion-anios,todo el anio,19728,477,2.417883,461,2.336780
+54 estacion-anios,abr-sep,9882,390,3.946570,388,3.926331
+54 estacion-anios,ciclo del tomate,7830,305,3.895275,305,3.895275
+48 validos,todo el anio,17536,17,0.096943,2,0.011405
+48 validos,abr-sep,8784,4,0.045537,2,0.022769
+48 validos,ciclo del tomate,6960,2,0.028736,2,0.028736
+6 excluidos,todo el anio,2192,460,20.985401,459,20.939781
+6 excluidos,abr-sep,1098,386,35.154827,386,35.154827
+6 excluidos,ciclo del tomate,870,303,34.827586,303,34.827586

@@ -1,8 +1,7 @@
 """Estudio 08.3: analisis pedidos por la revision externa 4 (POST HOC declarado, 2026-12-16).
 
 Uso (desde la raiz del repo):
-    python studies/08_3_revision_externa_4/run.py            # todo -> results/
-    python studies/08_3_revision_externa_4/run.py E25        # solo un analisis (imprime, no escribe el manifiesto)
+    python studies/08_3_revision_externa_4/run.py            # comprobacion, E25-E29 y E31 -> results/ (~15 s)
 
 Criterios: config/thresholds_v8_3.json (congelado antes de calcular) y decisiones de implementacion del README.
 Nada de aqui cambia una hipotesis ni un veredicto prerregistrado. Solo Baleares (SiAR, MAPA; Open-Meteo), con datos y
@@ -186,6 +185,17 @@ def e25():
     return t, pd.DataFrame(lev), pd.DataFrame(per), e25_rule(t)
 
 
+def e25_without():
+    """Anadido (no lo pide el JSON, no entra en la regla): mezcla - media sin las filas de IB08 ni IB10."""
+    rows = []
+    for lab in LABELS:
+        d = daily(lab)
+        d = d[~d.station_code.isin(["IB08", "IB10"])].reset_index(drop=True)
+        rows += [{"periodo": lab, "subconjunto": "sin IB08 ni IB10", **ci_k(d, m, MEDIA, "rmse", blocks_of(d, lab))}
+                 for m in (MIX_FIS, MIX_AHC)]
+    return pd.DataFrame(rows)
+
+
 def e25_rule(t):
     out = {}
     x = t[(t.B == MEDIA) & t.metrica.str.startswith("RMSE")].set_index(["periodo", "A"])
@@ -213,7 +223,7 @@ HYP = {"C1": (MEDIA, HGB), "C2": (MEDIA, IDW)}
 
 
 def e26_variants(d, lab):
-    """(tipo, nombre, filas, peso igual). Las dos primeras de 'base' no cuentan como variante."""
+    """(tipo, nombre, filas, peso igual). La de tipo 'base' no cuenta como variante."""
     out = [("base", "todas las filas", d, False), ("a", "peso igual por estacion", d, True),
            ("b", "sin IB08", d[d.station_code != "IB08"], False), ("b", "sin IB10", d[d.station_code != "IB10"], False),
            ("b", "sin IB08 ni IB10", d[~d.station_code.isin(["IB08", "IB10"])], False)]
@@ -260,18 +270,300 @@ def e27():
     return pd.DataFrame(rows)
 
 
-def show(df, cols=None):
-    with pd.option_context("display.width", 250, "display.max_columns", 50, "display.max_rows", 200,
-                           "display.float_format", lambda v: f"{v:.4f}"):
-        print((df[cols] if cols else df).to_string(index=False))
+# ===================================================================================== E31
+def ci_mean(v, station, unit_blocks=None):
+    """Media con IC 95 %: bootstrap de unidades (o de bloques), bootstrap de estaciones y jackknife (t, k-1 g.l.)."""
+    from scipy.stats import t as tdist
+    v = np.asarray(v, float)
+    _, st = np.unique(np.asarray(station), return_inverse=True)
+    bl = np.arange(len(v)) if unit_blocks is None else np.unique(unit_blocks, return_inverse=True)[1]
+    out = {"media": float(v.mean())}
+    for name, g in (("bloques", bl), ("estacion_boot", st)):
+        k = g.max() + 1
+        n, t = np.bincount(g, minlength=k).astype(float), np.bincount(g, v, k)
+        dr = lc.boot_draws(k)
+        m = t[dr].sum(1) / n[dr].sum(1)
+        out[f"ic95_{name}_lo"], out[f"ic95_{name}_hi"] = (float(x) for x in np.percentile(m, [2.5, 97.5]))
+    k = st.max() + 1
+    th = np.array([v[st != i].mean() for i in range(k)])
+    se = math.sqrt((k - 1) / k * float(np.sum((th - th.mean()) ** 2)))
+    q = float(tdist.ppf(0.975, k - 1))
+    out["ic95_jackknife_lo"], out["ic95_jackknife_hi"] = out["media"] - q * se, out["media"] + q * se
+    return out
+
+
+def _filled_days():
+    x = B.build_inputs()
+    x = x[x.scheme == "F1_loso"][["station_code", "date", "et_rellena", "lluvia_siar_rellena"]].copy()
+    x["year"], x["month"] = x.date.str[:4].astype(int), x.date.str[5:7].astype(int)
+    crops = B.load_config()[1]
+    days = B.dates_between()
+    act = dict(zip((d.isoformat() for d in days), B.kc_series(crops["tomate_verano"], days)[1]))
+    x["ciclo_tomate"] = x.date.map(act)
+    return x
+
+
+def e31_exclusions(x):
+    rows = []
+    for (st, y), g in x.groupby(["station_code", "year"]):
+        f = g[g.et_rellena]
+        rows.append({"station_code": st, "year": y, "dias_anio": len(g), "dias_et0_rellenos": len(f),
+                     "abr_sep": int(f.month.between(4, 9).sum()), "jun_ago": int(f.month.between(6, 8).sum()),
+                     "ciclo_tomate": int(f.ciclo_tomate.sum()), "dias_lluvia_rellenos": int(g.lluvia_siar_rellena.sum()),
+                     "primer_dia": f.date.min() if len(f) else "", "ultimo_dia": f.date.max() if len(f) else "",
+                     "meses": " ".join(f"{m}:{n}" for m, n in f.groupby("month").size().items()),
+                     "valida": len(f) <= rep05.MAX_MISSING})
+    return pd.DataFrame(rows)
+
+
+def e31_imputed(x, ex):
+    x = x.merge(ex[["station_code", "year", "valida"]], on=["station_code", "year"])
+    rows = []
+    for name, g in (("54 estacion-anios", x), ("48 validos", x[x.valida]), ("6 excluidos", x[~x.valida])):
+        for sub, q in (("todo el anio", g), ("abr-sep", g[g.month.between(4, 9)]), ("ciclo del tomate", g[g.ciclo_tomate])):
+            rows.append({"conjunto": name, "subconjunto": sub, "dias": len(q), "dias_et0_rellenos": int(q.et_rellena.sum()),
+                         "pct_et0": 100 * q.et_rellena.mean(), "dias_lluvia_rellenos": int(q.lluvia_siar_rellena.sum()),
+                         "pct_lluvia": 100 * q.lluvia_siar_rellena.mean()})
+    return pd.DataFrame(rows)
+
+
+def e31_weeks():
+    """Semanas lunes-domingo enteras dentro del periodo frente a las completas en la cohorte, por estacion."""
+    rows = []
+    for lab, (a, b) in {"2020-2025": ("2020-01-01", "2025-12-31"), "2026": r35.PERIOD}.items():
+        mon = pd.Series([d.strftime("%Y-%m-%d") for d in pd.date_range(a, b, freq="W-MON")
+                         if d + pd.Timedelta(days=6) <= pd.Timestamp(b)])
+        s = weekly(lab)
+        assert set(s.periodo) <= set(mon)
+        for sub, m, q in (("todo", mon, s), ("abr-sep", mon[r08.week_month(mon).between(4, 9).to_numpy()],
+                                             r81.abr_sep_weekly(s))):
+            n = q.groupby("station_code").size().reindex(STATIONS, fill_value=0)
+            for st, v in list(n.items()) + [("todas", n.sum())]:
+                pos = len(m) * (9 if st == "todas" else 1)
+                rows.append({"periodo": lab, "subconjunto": sub, "station_code": st, "semanas_posibles": pos,
+                             "semanas_usadas": int(v), "semanas_perdidas": pos - int(v), "pct_perdidas": 100 * (pos - v) / pos})
+    return pd.DataFrame(rows)
+
+
+def units05():
+    u = pd.read_csv(r08.UNITS_05)
+    return u[u.scheme == "F1_loso"]
+
+
+def e31_tomato(u):
+    """El tomate entre campanias: inicio, fin, dias activos, deficit final y lluvia fuera del ciclo (no entra)."""
+    crop = B.load_config()[1]["tomate_verano"]
+    days = B.dates_between()
+    _, act, ini = B.kc_series(crop, days)
+    a = [d for d, k in zip(days, act) if k and d.year == 2021]
+    rain = pd.read_csv(B.RAIN_SIAR)
+    t = u[(u.crop == "tomate_verano") & (u.rain == "siar") & (u.source == "PM") & (u.dias_fuera_cohorte <= 36)]
+    on = {d.isoformat() for d, k in zip(days, act) if k}
+    rain = rain[rain.station_code.isin(STATIONS)]
+    py = rain.assign(y=rain.date.str[:4], dentro=rain.date.isin(on)).groupby(["station_code", "y", "dentro"]).precip_mm.sum()
+    m = py.groupby("dentro").mean()
+    out = {"inicio": a[0].isoformat()[5:], "fin": a[-1].isoformat()[5:], "dias_ciclo": len(a),
+           "trasplantes_2020_2025": int(sum(ini)), "deficit_al_empezar_mm": 0.0,
+           "lluvia_media_en_ciclo_mm": float(m[True]), "lluvia_media_fuera_de_ciclo_mm": float(m[False])}
+    for soil, g in t.groupby("soil"):
+        out[soil] = {"R_PM_mm": float(g.R.mean()), "Dr_final_medio_mm": float(g.Dr_end.mean()),
+                     "Dr_final_max_mm": float(g.Dr_end.max()), "R_menos_I_menos_Dr_final_max": float((g.R - g.I - g.Dr_end).abs().max())}
+    return out
+
+
+def e31_vine(u):
+    g = u[(u.crop == "vina") & (u.station_code == "IB05") & (u.rain == "siar") & u.source.isin(["PM", HGB, MEDIA, IDW, AHC])]
+    ref = g[g.source == "PM"].set_index(["soil", "year"])
+    rows = []
+    for x in g.itertuples():
+        p = ref.loc[(x.soil, x.year)]
+        rows.append({"soil": x.soil, "year": x.year, "source": x.source, "R_mm": x.R, "R_PM_mm": p.R, "dif_mm": x.R - p.R,
+                     "e_pct": 100 * (x.R / p.R - 1), "I_mm": x.I, "n_riegos": x.n_riegos, "n_riegos_PM": p.n_riegos,
+                     "ETc_mm": x.ETc, "ETc_PM_mm": p.ETc, "percolacion_mm": x.DP, "percolacion_PM_mm": p.DP,
+                     "RAW_mm": x.RAW, "dias_fuera_cohorte": x.dias_fuera_cohorte})
+    return pd.DataFrame(rows)
+
+
+def e31_rows_2026():
+    p = r35.panel26("archive")
+    bad = p[~p.core]
+    cols = ["TempMax", "TempMin", "HumedadMax", "HumedadMin", "HumedadMedia", "VelViento", "Radiacion"]
+    t = bad[["station_code", "date"]].copy()
+    t["entradas_que_faltan"] = [" ".join(c for c in cols if not np.isfinite(r[c])) for _, r in bad[cols].iterrows()]
+    t["pm_valida"], t["core"] = bad.target_ok, False
+    return t.sort_values(KEY).reset_index(drop=True), len(p)
+
+
+def e31_counts():
+    """70.861 (PM frente a EtPMon, Capitulo-1) y 67.721 (PM valida de las 9 activas, 2004-2025)."""
+    x = pd.concat([pd.read_csv(ROOT / f"data/reference/reference_{p}.csv") for p in ("2004_2019", "2020_2025")])
+    x["pm"] = x.ET0_PM_FAO56_V1.notna()
+    x["par"] = x.pm & x.EtPMon.notna() & x.evaluated_PM.astype(str).str.lower().eq("true")
+    x["activa"] = x.station_code.isin(STATIONS)
+    per = x.groupby(["station_code", "activa"]).agg(filas=("date", "size"), pm_valida=("pm", "sum"),
+                                                   pares_pm_EtPMon=("par", "sum")).reset_index()
+    e = (x.ET0_PM_FAO56_V1 - x.EtPMon)
+    out = {"pares_todas": int(x.par.sum()), "pm_valida_9_activas": int((x.pm & x.activa).sum()),
+           "pares_9_activas": int((x.par & x.activa).sum()),
+           "pm_valida_sin_par_9_activas": int((x.pm & ~x.par & x.activa).sum()),
+           "pares_estaciones_no_activas": {k: int(v) for k, v in x[x.par & ~x.activa].groupby("station_code").size().items()}}
+    for n, m in (("todas", x.par), ("9_activas", x.par & x.activa)):
+        out[f"rmse_{n}"], out[f"sesgo_{n}"] = float(np.sqrt((e[m] ** 2).mean())), float(e[m].mean())
+    return per, out
+
+
+def e31():
+    x = _filled_days()
+    ex = e31_exclusions(x)
+    u = units05()
+    rows26, n26 = e31_rows_2026()
+    per, cnt = e31_counts()
+    miss = rows26.entradas_que_faltan.value_counts().to_dict()
+    out = {"excluidos": ex[~ex.valida][["station_code", "year", "dias_et0_rellenos", "abr_sep", "jun_ago", "primer_dia",
+                                        "ultimo_dia"]].to_dict("records"),
+           "tomate": e31_tomato(u), "filas_2026": {"total": n26, "descartadas": len(rows26), "por_entrada_que_falta": miss,
+                                                  "por_estacion": rows26.station_code.value_counts().sort_index().to_dict()},
+           "recuentos": cnt}
+    return {"exclusiones": ex, "imputacion": e31_imputed(x, ex), "semanas": e31_weeks(), "vina_IB05": e31_vine(u),
+            "filas_2026": rows26, "recuento_filas": per}, out
+
+
+# ===================================================================================== E28
+def e28():
+    d = pd.concat([daily(lab)[["station_code", "date", "pm", HGB]] for lab in LABELS], ignore_index=True)
+    d = d[d.date.str[5:7].astype(int) <= 10]
+    d["year"], d["e"] = d.date.str[:4].astype(int), d[HGB] - d.pm
+    rows = []
+    for st in ["todas"] + STATIONS:
+        g = d if st == "todas" else d[d.station_code == st]
+        for y, q in g.groupby("year"):
+            rows.append({"station_code": st, "year": y, "n": len(q), "sesgo": float(q.e.mean()),
+                         "sesgo_peso_igual": float(q.groupby("station_code").e.mean().mean())})
+    t = pd.DataFrame(rows)
+    res = []
+    for st, g in t.groupby("station_code", sort=False):
+        for c in (["sesgo", "sesgo_peso_igual"] if st == "todas" else ["sesgo"]):
+            v = g.set_index("year")[c]
+            old = v.loc[2020:2025]
+            res.append({"station_code": st, "medida": c, "min_2020_2025": old.min(), "anio_min": int(old.idxmin()),
+                        "max_2020_2025": old.max(), "anio_max": int(old.idxmax()), "media_2020_2025": old.mean(),
+                        "sesgo_2026": v[2026], "fuera_del_rango": bool(v[2026] < old.min() or v[2026] > old.max())})
+    res = pd.DataFrame(res)
+    out_ = bool(res[(res.station_code == "todas") & (res.medida == "sesgo")].fuera_del_rango.iloc[0])
+    k = res[res.station_code != "todas"]
+    return t, res, {"fuera_del_rango_conjunto": out_, "estaciones_fuera_del_rango": int(k.fuera_del_rango.sum()),
+                    "cuales": k[k.fuera_del_rango].station_code.tolist(),
+                    "lectura": ("se mantiene 'el sesgo cambio en 2026'" if out_ else
+                                "el cambio no se distingue de la variacion entre anios")}
+
+
+# ===================================================================================== E29
+def e29():
+    u = units05()
+    u = u[(u.dias_fuera_cohorte <= rep05.MAX_MISSING) & u.source.isin(["PM", HGB, MEDIA])]
+    rows, comp = [], []
+    for (crop, soil), g in u.groupby(["crop", "soil"]):
+        w = g.pivot_table(index=["station_code", "year"], columns=["rain", "source"], values="R").sort_index()
+        st = w.index.get_level_values(0).to_numpy()
+        ref = w[("siar", "PM")]
+        for et0 in (HGB, MEDIA):
+            E = {"solo ET0 (ET0 corregida, lluvia SiAR)": w[("siar", et0)] - ref,
+                 "solo lluvia (ET0 SiAR, lluvia Open-Meteo)": w[("om", "PM")] - ref,
+                 "las dos (ET0 corregida, lluvia Open-Meteo)": w[("om", et0)] - ref}
+            a, b, c = E.values()
+            E["interaccion"] = c - a - b
+            for name, v in E.items():
+                for unit, x in (("mm/anio", v), ("%", 100 * v / ref)):
+                    for m, y in (("sesgo", x), ("error absoluto medio", x.abs())):
+                        rows.append({"crop": crop, "soil": soil, "et0_corregida": et0, "caso": name, "unidad": unit,
+                                     "medida": m, "n": len(y), "R_ref_mm": float(ref.mean()), **ci_mean(y, st)})
+            for unit, k in (("mm/anio", 1.0), ("%", 100 / ref)):
+                comp.append({"crop": crop, "soil": soil, "et0_corregida": et0, "unidad": unit,
+                             "comparacion": "|solo lluvia| - |solo ET0|", "n": len(a), **ci_mean((b.abs() - a.abs()) * k, st),
+                             "unidades_con_mas_error_de_lluvia": int((b.abs() > a.abs()).sum()),
+                             "unidades_signos_opuestos": int((np.sign(a) * np.sign(b) < 0).sum())})
+    return pd.DataFrame(rows), pd.DataFrame(comp)
+
+
+# ===================================================================================== controles y salida
+def controls(t25, t26, t27, t28, t29, o31):
+    out = {}
+    d = daily("2026")
+    bl, nb = r81._blocks_daily(d, "2026")
+    x, y = r81.ci_all(d, MEDIA, IDW, "rmse", bl, nb), ci_k(d, MEDIA, IDW, "rmse", bl)
+    pairs = (("valor", "valor"), ("ic_bloques_lo", "ic95_bloques_lo"), ("ic_estacion_boot_hi", "ic95_estacion_boot_hi"),
+             ("ic_jackknife_hi", "ic95_jackknife_hi"))
+    out["motor_igual_que_08_1"] = all(abs(x[a] - y[b]) < 1e-12 for a, b in pairs)
+    pc = pd.read_csv(STUDIES / "03_5_confirmacion_2026/results/paired_ci.csv")
+    base = t26[(t26.tipo == "base") & (t26.periodo == "2026")].set_index("hipotesis")
+    for h in HYP:
+        a, b = pc[(pc.scope == "F1") & (pc.hypothesis == h)].iloc[0], base.loc[h]
+        out[f"{h}_reproduce_03_5"] = bool(abs(a.delta_rmse - b.valor) < 1e-5 and abs(a.ci95_lo - b.ic95_bloques_lo) < 1e-5
+                                          and abs(a.ci95_hi - b.ic95_bloques_hi) < 1e-5)
+    e24 = pd.read_csv(STUDIES / "08_2_revision_externa_3/results/e24_mae_semanal_mm.csv")
+    e24 = e24[e24.subconjunto == "abr-sep"].set_index(["periodo", "fuente"]).mae_mm_semana
+    out["E27_niveles_reproduce_08_2"] = all(abs(r.mae_A_mm - e24[(r.periodo, r.A)]) < 1e-5 and
+                                            abs(r.mae_B_mm - e24[(r.periodo, r.B)]) < 1e-5 for r in t27.itertuples())
+    e12 = pd.read_csv(STUDIES / "08_1_robustez_2/results/e12_sesgo_anio_estacion.csv")
+    e12 = e12[(e12.fuente == HGB) & (e12.anio == 2026)].set_index("station_code").sesgo_mm_dia
+    v = t28[t28.year == 2026].set_index("station_code").sesgo
+    out["E28_2026_reproduce_08_1"] = all(abs(v[k] - e12[k]) < 1e-5 for k in e12.index)
+    ms = pd.read_csv(STUDIES / "05_balance_hidrico/results/metrics_summary.csv")
+    ms = ms[(ms.scheme == "F1_loso") & (ms.rain == "siar") & (ms.subset == "validas") & (ms.metric == "R")]
+    ms = ms.set_index(["crop", "soil", "source"]).error_abs_medio_pct
+    q = t29[t29.caso.str.startswith("solo ET0") & (t29.unidad == "%") & (t29.medida == "error absoluto medio")]
+    out["E29_solo_ET0_reproduce_05"] = all(abs(r.media - ms[(r.crop, r.soil, r.et0_corregida)]) < 2e-3 for r in q.itertuples())
+    c = o31["recuentos"]
+    out["E31_recuentos"] = (c["pares_todas"] == 70861 and c["pm_valida_9_activas"] == 67721 and
+                            o31["filas_2026"]["descartadas"] == 72 and len(o31["excluidos"]) == 6)
+    return {k: bool(v) for k, v in out.items()}
+
+
+def main():
+    RES.mkdir(parents=True, exist_ok=True)
+    w = lambda df, n: df.to_csv(RES / n, index=False, float_format="%.6f", lineterminator="\n")  # noqa: E731
+    chk, ok = cohort_check()                                        # antes de E25: si falla, se para
+    t25, l25, p25, r25 = e25()
+    t26, r26 = e26()
+    t27 = e27()
+    t31, o31 = e31()
+    t28, s28, r28 = e28()
+    t29, c29 = e29()
+    ctrl = controls(t25, t26, t27, t28, t29, o31)
+    if not all(ctrl.values()):
+        raise SystemExit(f"control fallido: {ctrl}")
+    w(chk, "e25_comprobacion_cohortes.csv")
+    w(t25, "e25_mezclas_ic.csv")
+    w(l25, "e25_mezclas_metricas.csv")
+    w(p25, "e25_mezclas_por_estacion.csv")
+    w(e25_without(), "e25_mezclas_sin_ib08_ib10.csv")
+    w(t26, "e26_sensibilidad_c1_c2.csv")
+    w(t27, "e27_mm_pareados.csv")
+    w(t28, "e28_sesgo_ene_oct.csv")
+    w(s28, "e28_rango.csv")
+    w(t29, "e29_matriz_et0_lluvia.csv")
+    w(c29, "e29_lluvia_frente_a_et0.csv")
+    for k, v in t31.items():
+        w(v, f"e31_{k}.csv")
+    interp = {"estudio": "08.3", "tipo": "post hoc, declarado (2026-12-16)",
+              "motivo": "revision externa 4, seccion 5 (articulo/REVISION_EXTERNA_4.md)",
+              "criterios": "config/thresholds_v8_3.json",
+              "no_cambia": "ninguna hipotesis ni ningun veredicto prerregistrado",
+              "E25": {"cohortes": ok, "regla": r25}, "E26": r26, "E28": r28, "E31": o31}
+    (RES / "interpretation.json").write_text(json.dumps(interp, indent=2, ensure_ascii=False, default=float) + "\n",
+                                             encoding="utf-8")
+    inputs = ["config/thresholds_v8_3.json", "config/thresholds_v5.json", "data/processed/openmeteo_archive.csv",
+              *(str(p.relative_to(ROOT)) for p in (r08.PRED_032, r08.PRED_033, r08.PRED_035, r08.UNITS_05, B.RAIN_SIAR)),
+              *(f"data/reference/{a}_{b}.csv" for a in ("reference", "siar_inputs") for b in ("2004_2019", "2020_2025", "2026"))]
+    man = {"study": "08.3", "post_hoc": True, "controles": ctrl, "seed": lc.BOOT_SEED, "reps": lc.BOOT_REPS,
+           "inputs_sha256": {p: r81.sha256(ROOT / p) for p in inputs},
+           "outputs_sha256": {p.name: r81.sha256(p) for p in sorted(RES.glob("*.csv"))},
+           "fuentes": "SiAR (MAPA) y Open-Meteo",
+           "env": {"python": sys.version.split()[0], "numpy": np.__version__, "pandas": pd.__version__}}
+    (RES / "run_manifest.json").write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("controles:", ctrl)
+    print(json.dumps({"E25": r25, "E26": r26, "E28": r28}, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    if "E26" in sys.argv:
-        t, r = e26()
-        show(t, ["periodo", "hipotesis", "tipo", "variante", "n", "n_estaciones", "n_bloques", "valor", "ic95_bloques_lo",
-                 "ic95_bloques_hi", "ic95_estacion_boot_lo", "ic95_estacion_boot_hi", "ic95_jackknife_lo",
-                 "ic95_jackknife_hi", "estaciones_gana_A"])
-        print(json.dumps(r, indent=1))
-    if "E27" in sys.argv:
-        show(e27().T.reset_index())
+    main()

@@ -1,0 +1,242 @@
+{
+  "estudio": "08.3",
+  "tipo": "post hoc, declarado (2026-12-16)",
+  "motivo": "revision externa 4, seccion 5 (articulo/REVISION_EXTERNA_4.md)",
+  "criterios": "config/thresholds_v8_3.json",
+  "no_cambia": "ninguna hipotesis ni ningun veredicto prerregistrado",
+  "E25": {
+    "cohortes": {
+      "2020-2025": {
+        "n": 19251,
+        "mismas_filas": true,
+        "serie_analizada_igual": true,
+        "dif_max_media_vs_0.5HGB+0.5IDW": 5.000000000254801e-06,
+        "una_particion_por_estacion": true
+      },
+      "2026": {
+        "n": 2664,
+        "mismas_filas": true,
+        "serie_analizada_igual": true,
+        "dif_max_media_vs_0.5HGB+0.5IDW": 5.00000000069889e-06,
+        "una_particion_por_estacion": true
+      }
+    },
+    "regla": {
+      "2020-2025": {
+        "equivalente_TOST_bloques": {
+          "MIX_FIS": true,
+          "MIX_AHC": true
+        },
+        "equivalente_TOST_boot_estacion": {
+          "MIX_FIS": false,
+          "MIX_AHC": true
+        },
+        "equivalente_TOST_jackknife": {
+          "MIX_FIS": false,
+          "MIX_AHC": true
+        },
+        "media_gana_IC95_bloques": {
+          "MIX_FIS": true,
+          "MIX_AHC": true
+        },
+        "media_gana_IC95_por_estacion": {
+          "MIX_FIS": false,
+          "MIX_AHC": false
+        },
+        "rama": "1: combinar una correccion del sesgo con la red, no HGB en particular"
+      },
+      "2026": {
+        "equivalente_TOST_bloques": {
+          "MIX_FIS": true,
+          "MIX_AHC": true
+        },
+        "equivalente_TOST_boot_estacion": {
+          "MIX_FIS": true,
+          "MIX_AHC": true
+        },
+        "equivalente_TOST_jackknife": {
+          "MIX_FIS": false,
+          "MIX_AHC": false
+        },
+        "media_gana_IC95_bloques": {
+          "MIX_FIS": true,
+          "MIX_AHC": true
+        },
+        "media_gana_IC95_por_estacion": {
+          "MIX_FIS": false,
+          "MIX_AHC": false
+        },
+        "rama": "1: combinar una correccion del sesgo con la red, no HGB en particular"
+      }
+    }
+  },
+  "E26": {
+    "C1|2020-2025": {
+      "variantes": 10,
+      "mantienen_signo": 10,
+      "ic95_bloques_bajo_0": 10,
+      "ic95_boot_estacion_bajo_0": 10,
+      "ic95_jackknife_bajo_0": 10,
+      "valor_min": -0.0712747545865477,
+      "valor_max": -0.0492427925220566,
+      "variante_mas_debil": "sin 2024",
+      "alguna_invierte": false
+    },
+    "C2|2020-2025": {
+      "variantes": 10,
+      "mantienen_signo": 10,
+      "ic95_bloques_bajo_0": 10,
+      "ic95_boot_estacion_bajo_0": 10,
+      "ic95_jackknife_bajo_0": 10,
+      "valor_min": -0.06143401082364558,
+      "valor_max": -0.042469295684443076,
+      "variante_mas_debil": "sin IB08 ni IB10",
+      "alguna_invierte": false
+    },
+    "C1|2026": {
+      "variantes": 14,
+      "mantienen_signo": 14,
+      "ic95_bloques_bajo_0": 14,
+      "ic95_boot_estacion_bajo_0": 14,
+      "ic95_jackknife_bajo_0": 14,
+      "valor_min": -0.0652650894870902,
+      "valor_max": -0.043901232290560255,
+      "variante_mas_debil": "sin 2026-04",
+      "alguna_invierte": false
+    },
+    "C2|2026": {
+      "variantes": 14,
+      "mantienen_signo": 14,
+      "ic95_bloques_bajo_0": 14,
+      "ic95_boot_estacion_bajo_0": 14,
+      "ic95_jackknife_bajo_0": 14,
+      "valor_min": -0.07635513116548381,
+      "valor_max": -0.046152677916448615,
+      "variante_mas_debil": "sin IB08 ni IB10",
+      "alguna_invierte": false
+    }
+  },
+  "E28": {
+    "fuera_del_rango_conjunto": true,
+    "estaciones_fuera_del_rango": 6,
+    "cuales": [
+      "IB01",
+      "IB02",
+      "IB03",
+      "IB04",
+      "IB06",
+      "IB08"
+    ],
+    "lectura": "se mantiene 'el sesgo cambio en 2026'"
+  },
+  "E31": {
+    "excluidos": [
+      {
+        "station_code": "IB02",
+        "year": 2024,
+        "dias_et0_rellenos": 45,
+        "abr_sep": 45,
+        "jun_ago": 22,
+        "primer_dia": "2024-05-25",
+        "ultimo_dia": "2024-09-16"
+      },
+      {
+        "station_code": "IB02",
+        "year": 2025,
+        "dias_et0_rellenos": 130,
+        "abr_sep": 100,
+        "jun_ago": 32,
+        "primer_dia": "2025-03-20",
+        "ultimo_dia": "2025-10-29"
+      },
+      {
+        "station_code": "IB04",
+        "year": 2022,
+        "dias_et0_rellenos": 67,
+        "abr_sep": 55,
+        "jun_ago": 25,
+        "primer_dia": "2022-08-07",
+        "ultimo_dia": "2022-10-12"
+      },
+      {
+        "station_code": "IB05",
+        "year": 2022,
+        "dias_et0_rellenos": 38,
+        "abr_sep": 38,
+        "jun_ago": 0,
+        "primer_dia": "2022-04-04",
+        "ultimo_dia": "2022-05-11"
+      },
+      {
+        "station_code": "IB08",
+        "year": 2024,
+        "dias_et0_rellenos": 91,
+        "abr_sep": 91,
+        "jun_ago": 90,
+        "primer_dia": "2024-06-03",
+        "ultimo_dia": "2024-09-01"
+      },
+      {
+        "station_code": "IB10",
+        "year": 2025,
+        "dias_et0_rellenos": 89,
+        "abr_sep": 57,
+        "jun_ago": 0,
+        "primer_dia": "2025-02-28",
+        "ultimo_dia": "2025-05-27"
+      }
+    ],
+    "tomate": {
+      "inicio": "04-15",
+      "fin": "09-06",
+      "dias_ciclo": 145,
+      "trasplantes_2020_2025": 6,
+      "deficit_al_empezar_mm": 0.0,
+      "lluvia_media_en_ciclo_mm": 108.87153703703704,
+      "lluvia_media_fuera_de_ciclo_mm": 370.17555555555555,
+      "franco_arcilloso": {
+        "R_PM_mm": 559.3379687500001,
+        "Dr_final_medio_mm": 23.946985416666664,
+        "Dr_final_max_mm": 44.3791,
+        "R_menos_I_menos_Dr_final_max": 0.00010000000009569021
+      },
+      "franco_arenoso": {
+        "R_PM_mm": 563.2267833333334,
+        "Dr_final_medio_mm": 21.748424999999997,
+        "Dr_final_max_mm": 35.9713,
+        "R_menos_I_menos_Dr_final_max": 0.00010000000006016307
+      }
+    },
+    "filas_2026": {
+      "total": 2736,
+      "descartadas": 72,
+      "por_entrada_que_falta": {
+        "HumedadMax": 70,
+        "TempMax TempMin HumedadMax HumedadMin HumedadMedia VelViento Radiacion": 1,
+        "TempMin": 1
+      },
+      "por_estacion": {
+        "IB03": 11,
+        "IB04": 4,
+        "IB05": 1,
+        "IB06": 1,
+        "IB10": 43,
+        "IB11": 12
+      }
+    },
+    "recuentos": {
+      "pares_todas": 70861,
+      "pm_valida_9_activas": 67721,
+      "pares_9_activas": 67690,
+      "pm_valida_sin_par_9_activas": 31,
+      "pares_estaciones_no_activas": {
+        "IB07": 2928,
+        "IB101": 243
+      },
+      "rmse_todas": 0.028298163518052984,
+      "sesgo_todas": -0.0015647003946329889,
+      "rmse_9_activas": 0.028152938204813155,
+      "sesgo_9_activas": -0.001545175753332523
+    }
+  }
+}
