@@ -208,6 +208,58 @@ def e25_rule(t):
     return out
 
 
+# ===================================================================================== E26
+HYP = {"C1": (MEDIA, HGB), "C2": (MEDIA, IDW)}
+
+
+def e26_variants(d, lab):
+    """(tipo, nombre, filas, peso igual). Las dos primeras de 'base' no cuentan como variante."""
+    out = [("base", "todas las filas", d, False), ("a", "peso igual por estacion", d, True),
+           ("b", "sin IB08", d[d.station_code != "IB08"], False), ("b", "sin IB10", d[d.station_code != "IB10"], False),
+           ("b", "sin IB08 ni IB10", d[~d.station_code.isin(["IB08", "IB10"])], False)]
+    per = d.date.str[:7] if lab == "2026" else d.date.str[:4]
+    out += [("c", f"sin {p}", d[per != p], False) for p in sorted(per.unique())]
+    return out
+
+
+def e26():
+    rows = []
+    for lab in LABELS:
+        d = daily(lab)
+        for tipo, name, x, eq in e26_variants(d, lab):
+            x = x.reset_index(drop=True)
+            for h, (a, b) in HYP.items():
+                r = ci_k(x, a, b, "rmse", blocks_of(x, lab), eq)
+                rows.append({"periodo": lab, "hipotesis": h, "tipo": tipo, "variante": name, **r,
+                             "signo_negativo": r["valor"] < 0, "ic95_bloques_bajo_0": r["ic95_bloques_hi"] < 0,
+                             "ic95_estacion_boot_bajo_0": r["ic95_estacion_boot_hi"] < 0,
+                             "ic95_jackknife_bajo_0": r["ic95_jackknife_hi"] < 0})
+    t = pd.DataFrame(rows)
+    out = {}
+    for (lab, h), g in t[t.tipo != "base"].groupby(["periodo", "hipotesis"]):
+        out[f"{h}|{lab}"] = {"variantes": len(g), "mantienen_signo": int(g.signo_negativo.sum()),
+                             "ic95_bloques_bajo_0": int(g.ic95_bloques_bajo_0.sum()),
+                             "ic95_boot_estacion_bajo_0": int(g.ic95_estacion_boot_bajo_0.sum()),
+                             "ic95_jackknife_bajo_0": int(g.ic95_jackknife_bajo_0.sum()),
+                             "valor_min": float(g.valor.min()), "valor_max": float(g.valor.max()),
+                             "variante_mas_debil": g.loc[g.valor.idxmax(), "variante"],
+                             "alguna_invierte": bool((g.valor >= 0).any())}
+    return t, out
+
+
+# ===================================================================================== E27
+def e27():
+    rows = []
+    for lab in LABELS:
+        s = r81.abr_sep_weekly(weekly(lab)).reset_index(drop=True)
+        for a, b in HYP.values():
+            r = ci_k(s, a, b, "mae_mm", blocks_of(s, lab, True))
+            rows.append({"periodo": lab, "subconjunto": "abr-sep", **r, "mae_A_mm": float((s[a] - s.pm).abs().mean()),
+                         "mae_B_mm": float((s[b] - s.pm).abs().mean()), "pm_semanal_media_mm": float(s.pm.mean()),
+                         "valor_pct_de_pm": 100 * r["valor"] / float(s.pm.mean())})
+    return pd.DataFrame(rows)
+
+
 def show(df, cols=None):
     with pd.option_context("display.width", 250, "display.max_columns", 50, "display.max_rows", 200,
                            "display.float_format", lambda v: f"{v:.4f}"):
@@ -215,10 +267,11 @@ def show(df, cols=None):
 
 
 if __name__ == "__main__":
-    chk, ok = cohort_check()
-    show(chk)
-    print(json.dumps(ok, indent=1))
-    if "check" not in sys.argv:
-        t, lev, per, rule = e25()
-        show(t.drop(columns=["p_signos"]).T.reset_index())
-        show(lev); show(per); print(json.dumps(rule, indent=1, ensure_ascii=False))
+    if "E26" in sys.argv:
+        t, r = e26()
+        show(t, ["periodo", "hipotesis", "tipo", "variante", "n", "n_estaciones", "n_bloques", "valor", "ic95_bloques_lo",
+                 "ic95_bloques_hi", "ic95_estacion_boot_lo", "ic95_estacion_boot_hi", "ic95_jackknife_lo",
+                 "ic95_jackknife_hi", "estaciones_gana_A"])
+        print(json.dumps(r, indent=1))
+    if "E27" in sys.argv:
+        show(e27().T.reset_index())
