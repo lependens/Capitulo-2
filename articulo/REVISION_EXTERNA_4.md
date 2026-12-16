@@ -89,4 +89,6 @@ Criterio, el de siempre: se corrige en el texto lo que se puede con cifras del r
 >
 > ¿Se abre un estudio 08.3 con E25–E29, o se reparten?
 
+**Incorporado en el borrador 0.9 (2026-12-16):** el estudio 08.3 resolvió E25–E29 y E31 (aviso en `studies/08_3_revision_externa_4/AVISO_PARA_ARTICULO.md`). Cambia una lectura: según E25, la ventaja de la media viene de combinar una corrección del sesgo con la red, no de HGB en particular, porque las mezclas sencillas con la IDW quedan a 0,02–0,03 mm/día, dentro de ±0,05. El resto se añade: C1 y C2 se mantienen en las 14 variantes de 2026; diferencias pareadas en mm; sesgo de 2026 fuera del rango de enero-octubre; matriz ET0 × lluvia; filas, semanas, exclusiones, tomate y viña IB05. EtPMon pasa a 67.690 estación-días de las nueve estaciones. Siguen pendientes E30 y E32.
+
 **Respuesta del director (2026-12-16):** E25–E31 llegarán con el estudio 08.3. Se cierra 3.7 en el informe técnico (sección 3.7). Veysi (2025): verificarla o quitarla; quedó verificada.

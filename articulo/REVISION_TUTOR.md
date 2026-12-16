@@ -13,6 +13,7 @@ Antes de la revisión externa 3 y del envío del resumen (12 de marzo de 2027):
 5. **Coautoría y afiliación**, y los trabajos del grupo que haya que citar.
 6. **Encuadre (E15, aceptado por Josep):** el mensaje central es ahora el sesgo de Open-Meteo y que una corrección sencilla, sobre todo del viento, consigue casi lo mismo que HGB.
 7. **Conclusión principal tras la revisión externa 4 (borrador 0.8).** La conclusión 1 sigue la redacción del revisor: la confirmación en 2026 de la media HGB + IDW frente a sus dos componentes, con el MAE semanal en mm y la condición de tener el dato SiAR del día. El sesgo de Open-Meteo y la calibración del viento pasan a la conclusión 2, y los resultados negativos de riego, al resumen. Ya no hay regla de distancia. ¿Le parece bien este orden?
+8. **Título y énfasis tras el 08.3 (borrador 0.9).** Las medias de la IDW con una corrección sencilla, sin aprendizaje automático, quedan a menos de 0,05 mm/día de la media con HGB. El título («su corrección con aprendizaje automático») sigue siendo correcto, pero el resultado principal ya no depende del aprendizaje automático. ¿Mantenerlo, o poner el énfasis en combinar una corrección del sesgo con la red? Lo deciden Josep y el tutor.
 
 ## 1. Decisiones
 
