@@ -54,6 +54,14 @@ Las previsiones que no se guardan el día que salen ya no se pueden recuperar. P
 - **Primera captura comprobada:** emisión 2026-12-12 00z, 126 estaciones, asset `ecmwf_20261212T092600Z.tar` (1,3 MB, SHA256 coincide), hashes de las 126 respuestas correctos y tabla diaria con `ecmwf_daily.py` (D+1..D+9, 8 pasos al día hasta D+5 y 4 desde D+6). Tarda ~27 min por emisión.
 - Fuente: ECMWF, datos abiertos en tiempo real, CC BY 4.0.
 
+### Estado de la captura (2026-12-16)
+
+8 de las 10 emisiones del 12 al 16 de diciembre capturadas en las 126 estaciones. Faltan las dos del 14: la de 00z falló en el servidor (`StopIteration` al leer el GRIB) y la de 12z se canceló. Ya no se pueden recuperar (los datos abiertos solo se publican unos días).
+
+### Idea (no congelada): previsión oficial de AEMET y SiAR
+
+Capturar también la previsión de AEMET (OpenData, predicción por municipio) y la que publique SiAR (MAPA), si la hay, en los puntos de las 126 estaciones, para comparar la ET0 del método congelado con la previsión oficial. Antes hay que ver: qué variables dan (AEMET por municipio no da radiación ni ET0), horizonte, licencia y clave de API, y cómo pasar de municipio a estación. Si sale adelante será un estudio o anexo aparte, con sus propios criterios fijados antes de mirar resultados; no cambia nada de lo congelado del 06.4.
+
 ## Cupo de Open-Meteo (orden)
 
 1. Descarga del 07 (en marcha, ~1 día).

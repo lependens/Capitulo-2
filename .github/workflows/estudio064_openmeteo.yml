@@ -4,10 +4,10 @@ name: estudio064-openmeteo
 # hasta 2026-10-31) de las 126 estaciones de studies/06_4_prevision_peninsula/data/estaciones_064.csv, con el mismo
 # comando backfill que el workflow backfill y el 04 (mismas variables y misma agregacion), pero:
 #   - NO descarga nada mientras al 07 (estudio07_openmeteo) le quede algun trozo: el cupo es suyo hasta que acabe;
-#   - presupuesto diario de 6.000 llamadas ponderadas (3.000 por hora) para dejar ~4.000 al dia a la web;
+#   - presupuesto diario de 8.000 llamadas ponderadas (3.000 por hora): deja ~2.000 al dia (1.500 para la web de la peninsula y ~200 para la de Baleares);
 #   - primero best_match y, completo, ecmwf_ifs025 (un producto por ejecucion);
 #   - crudos como .tar en la release datos-06-4; en git solo el manifiesto y data/assets.csv (SHA256).
-# Total previsto: ~85.500 llamadas ponderadas (754 trozos estacion-anio), ~15 dias.
+# Total previsto: ~85.500 llamadas ponderadas (754 trozos estacion-anio), ~11 dias.
 
 on:
   schedule:
@@ -28,7 +28,7 @@ env:
   D7: studies/07_validacion_externa
   GH_TOKEN: ${{ github.token }}
   PYTHONPATH: src
-  PRESUPUESTO: "6000"
+  PRESUPUESTO: "8000"
   POR_HORA: "3000"
 
 jobs:
