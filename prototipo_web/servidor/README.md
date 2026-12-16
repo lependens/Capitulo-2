@@ -80,44 +80,39 @@ al día**. Es el mismo script, sin tocar nada, solo con otra frecuencia: cada ej
 estaciones (9 consultas) y, la primera del día, el barrido `hoy−35..hoy−3` (unos 300 registros), que recoge las
 revisiones de SIAR. SIAR Sync no se modifica.
 
-Josep, al apagar O1:
+Comandos preparados (director, 16-12; se ponen hacia el **29-12**, cuando O1 cumpla sus 28 días). El servidor guarda
+el repo en `/home/josep/capitulo-2-sonda` y la línea horaria de O1 lleva la marca `# O1_SONDA`. Lo único que cambia es
+la frecuencia: el mismo script, el mismo bloqueo `flock` y las mismas credenciales.
 
 ```bash
-crontab -l                                   # localiza la línea horaria de siar_latency_server.py (minuto 41)
-crontab -e                                   # cámbiala por la diaria de abajo
+timedatectl | grep "Time zone"                       # el horario del cron es el del reloj del servidor (Europe/Madrid)
+crontab -l > ~/crontab.antes-O1-$(date +%F)          # copia de seguridad
+crontab -l | grep '# O1_SONDA$'                      # debe salir una sola línea, la horaria (minuto 41)
+crontab -l | sed -E '/# O1_SONDA$/{s/^41 \* \* \* \*/41 9 * * */; s/# O1_SONDA$/# SIAR_DIARIA_BALEARES (antes O1_SONDA)/}' | crontab -
+crontab -l                                           # comprobar: 41 9 * * * … siar_latency_server.py … # SIAR_DIARIA_BALEARES
 ```
 
-```cron
-# Verdad del marcador del prototipo web: una captura SIAR al día (09:41 hora local, cuando ya está el dato de ayer)
-41 9 * * * TZ=Europe/Madrid cd $HOME/Capitulo-2 && /usr/bin/python3 tools/siar_latency_server.py >> $HOME/siar_diaria.log 2>&1
-```
+Queda así (una captura al día a las 09:41, cuando SIAR ya tiene el día anterior; la primera del día hace también el
+barrido de revisiones `hoy−35..hoy−3`). La línea de la península (`# SIAR_PENINSULA`, 02:05) no se toca y SIAR Sync
+tampoco. Para volver atrás: `crontab ~/crontab.antes-O1-AAAA-MM-DD`.
 
-Ajusta la ruta del repo a la que use hoy el cron horario. Pega aquí la salida de `crontab -l` cuando esté.
+Después, en el chat del prototipo: comprobar al día siguiente que `data/raw/siar_latencia/capturas/` tiene la captura
+del día y que el marcador sigue leyendo la verdad.
 
 ## SIAR diario de Andalucía y Extremadura (península, 2026-12-12)
 
 Para la IDW y el marcador de la península hace falta la ET0 de SIAR de las 126 estaciones (las de M\*, sin J01) cada día. Lo hace `tools/siar_peninsula.py`, con el mismo cliente, las mismas credenciales y el mismo formato que la sonda O1. **SIAR Sync no se toca.**
 
-- **Cuándo:** cada día a las 02:30, antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h).
+- **Cuándo:** cada día a las 02:05 hora local, antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h) y con tiempo para que el barrido del domingo acabe antes del minuto 41 de O1. Tiene su propio bloqueo `flock` y se corta a los 50 minutos.
 - **Qué pide:** por **provincia** (10 peticiones; la cuenta admite 5 peticiones y 100 registros por minuto, compartidos con SIAR Sync), los días `hoy−3..hoy−1` de las 126 estaciones (~380 registros, unos 3 minutos). Los domingos, además, un barrido `hoy−35..hoy−4` (~4.000 registros) para las revisiones. Si no cabe, se aplaza.
 - **Margen:** nunca pide si después quedarían menos de 1.000 registros (o 100 peticiones).
 - **Salida:** `data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv` y `estado.csv`, con commit y push como la sonda.
 
-Josep, en el servidor (pega la salida):
+Instalado el 2026-12-12 desde Cockpit (repo del servidor: `/home/josep/capitulo-2-sonda`; prueba `--no-push`: «ok»,
+369 registros de 123 estaciones, 10 peticiones, unos 5 minutos). La línea del cron:
 
-```bash
-cd ~/Capitulo-2 && git pull -q            # la ruta de tu copia del repo, la misma del cron de la sonda O1
-python3 tools/siar_peninsula.py --no-push # prueba: no sube nada
-tail -3 data/raw/siar_peninsula/estado.csv
-wc -l data/raw/siar_peninsula/capturas/*.csv
-git checkout -- data/raw/siar_peninsula 2>/dev/null; git clean -fdq data/raw/siar_peninsula   # deshace la prueba
-```
-
-Si sale `ok`, el cron:
-
-```bash
-( crontab -l; echo '30 2 * * * TZ=Europe/Madrid cd $HOME/Capitulo-2 && /usr/bin/python3 tools/siar_peninsula.py >> $HOME/siar_peninsula.log 2>&1' ) | crontab -
-crontab -l
+```cron
+5 2 * * * TZ=Europe/Madrid /usr/bin/flock -n /tmp/siar-peninsula.lock /usr/bin/python3 /home/josep/capitulo-2-sonda/tools/siar_peninsula.py >> /home/josep/siar-peninsula.log 2>&1 # SIAR_PENINSULA
 ```
 
 ## Fase 1b (todavía no)

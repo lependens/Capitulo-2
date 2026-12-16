@@ -54,10 +54,10 @@ class Montaje(unittest.TestCase):
         self.assertEqual(a["BOL_SEMANA"], "2026-12-14 a 2026-12-20")
         self.assertEqual(a["B1_LUGAR"], "39.55, 2.95 (60 m)")
         self.assertEqual(a["B1_CULTIVO_TXT"], "olivo, goteo")
-        self.assertEqual(a["B1_ET0P"], "14,0 mm (error medio ≈ 7–8 %)")
+        self.assertEqual(a["B1_ET0P"], "14,0 mm (error absoluto medio semanal: 7,4\u00a0% en 2020–2025 y 6,1\u00a0% en 2026, estudio 05.1)")
         self.assertEqual(a["B1_LLUVIA"], "0,0 mm (Open-Meteo)")
         self.assertEqual(a["B1_DEMAS"], "5,4 mm (196 litros por árbol)")
-        self.assertEqual(a["B1_ET0S"], "21,0 mm (previsión experimental; error ≈ 9 %)")
+        self.assertEqual(a["B1_ET0S"], "21,0 mm (previsión experimental; error absoluto medio semanal: 8,6\u00a0% en la prueba exploratoria del estudio 04, fase A)")
         self.assertEqual(a["B1_RIEGO_TXT"], "16,3 mm (588 litros por árbol)")
         self.assertEqual(a["B1_AVISO"], "")
         self.assertEqual(a["B2_LUGAR"], "")          # parcelas que no existen: vacias
@@ -71,7 +71,7 @@ class Montaje(unittest.TestCase):
                  "P1_RIEGO": "goteo", "P1_AREA": 100}
         a = B.atributos_semana(attrs, datos_mano("fuera_alto"))
         self.assertEqual(a["B1_ET0P"], "14,0 mm")                       # sin cifra de error
-        self.assertIn("no se ha probado a esta altitud", a["B1_AVISO"])
+        self.assertIn("por encima del límite de altitud comprobado", a["B1_AVISO"])
         self.assertTrue(a["B1_RIEGO_TXT"].startswith("nada"))
 
     def test_punto_inexistente(self):

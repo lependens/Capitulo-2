@@ -13,146 +13,172 @@
 
   var T = {
     es: {
-      titulo: "Cuánto regar esta semana", subtitulo: "Baleares · prototipo gratuito, sin anuncios, sin cookies y sin datos personales",
+      titulo: "¿Cuánto tengo que regar esta semana?", subtitulo: "Illes Balears · prototipo gratuito, sin anuncios ni cookies",
+      titulo_pestana: "Cuánto regar esta semana · Illes Balears (prototipo)", mapa_label: "Mapa de las Illes Balears",
+      zoom_in: "Ampliar el mapa", zoom_out: "Reducir el mapa", punto_sel: "Punto seleccionado", est_aria: "Estación SIAR {c} ({n})",
       tab_riego: "Riego", tab_marcador: "¿Cómo acertamos?",
-      lat: "Latitud", lon: "Longitud", ir: "Ir",
-      ayuda_mapa: "Pincha en el mapa o escribe las coordenadas. Puntos verdes: dentro del rango del modelo; amarillos: por encima de 120 m (sin error conocido); naranjas: por debajo de 4 m; triángulos: estaciones SIAR.",
+      lat: "Latitud", lon: "Longitud", ir: "Ir al punto",
+      ayuda_mapa: "Elige un punto en el mapa o escribe sus coordenadas. Verde: entre {min} y {max} m de altitud. Amarillo: por encima de {max} m. Naranja: por debajo de {min} m. En los puntos amarillos y naranjas no conocemos el error del modelo. Los triángulos son estaciones del SiAR.",
       tu_finca: "Tu finca", cultivo: "Cultivo", kc_modo: "Fase del cultivo", fase_calendario: "Según la fecha (calendario FAO-56)",
-      fase_inicial: "Inicial", fase_desarrollo: "Desarrollo", fase_media: "Media (plena)", fase_final: "Final",
-      fase_fuera: "Fuera de temporada / reposo", suelo: "Suelo", franco_arenoso: "Franco-arenoso", franco_arcilloso: "Franco-arcilloso",
-      sistema: "Sistema de riego", goteo: "Goteo (eficiencia 90 %)", aspersion: "Aspersión (75 %)",
-      superficie_riego: "Superficie / a manta (60 %)", otra: "Otra eficiencia…", eficiencia: "Eficiencia (%)",
-      marco: "Marco de plantación", superficie: "Superficie", elige_punto: "Elige un punto de Baleares en el mapa.",
+      fase_inicial: "Inicial", fase_desarrollo: "Desarrollo", fase_media: "Fase de pleno desarrollo", fase_final: "Final",
+      fase_fuera: "Fuera de temporada o en reposo", suelo: "Suelo", franco_arenoso: "Franco arenoso", franco_arcilloso: "Franco arcillo-limoso",
+      sistema: "Sistema de riego", goteo: "Por goteo (90 % de eficiencia)", aspersion: "Por aspersión (75 %)",
+      superficie_riego: "Por superficie (a manta, 60 %)", otra: "Indica otra eficiencia…", eficiencia: "Eficiencia (%)",
+      marco: "Marco de plantación", marco_ayuda: "Distancia entre plantas × distancia entre filas", superficie: "Superficie",
+      elige_punto: "Elige un punto de las Illes Balears en el mapa.",
       honestidad_t: "Lo que debes saber",
-      h1: "La ET0 de una semana tiene un error medio de un 7–8 % en Baleares. No es igual en todas partes: es sobre todo un sesgo propio de cada sitio, y lejos de las estaciones (por ejemplo, en Menorca) puede ser mayor. Más allá de eso, lo que más se equivoca es la lluvia y el Kc.",
-      h6: "El sesgo del modelo cambió de signo en 2026; lo vigilamos semana a semana en «¿Cómo acertamos?» y lo recalibraremos si hace falta.",
-      h2: "La previsión es la ET0 prevista por Open-Meteo corregida con un coeficiente mensual; es experimental hasta que el estudio 04 (fase B) la valide. Cada día se actualiza: los días ya pasados se sustituyen por la estimación.",
-      h3: "Open-Meteo sin corregir sobreestima la ET0 un ~19 % en Baleares (estudio 01); los riegos «inteligentes» que lo usan riegan de más.",
-      h4: "Son necesidades netas a plena dotación con Kc tabulados de FAO-56. Es una herramienta de apoyo: no sustituye al asesoramiento técnico.",
-      h5: "Fuera de Baleares no hay error conocido: todavía no está disponible.",
-      fuentes: "Fuentes y licencias", f_siar: "datos de las estaciones y referencia de entrenamiento.",
+      h1: "En las pruebas en Baleares, el error absoluto medio de la evapotranspiración de referencia (ET0) semanal, en relación con la ET0 media, fue del 7,4 % entre 2020 y 2025 y del 6,1 % en la prueba de 2026 (estudio 05.1, media del modelo HGB-S0 y la interpolación de las estaciones). En tu finca puede ser mayor, sobre todo lejos de las estaciones. La lluvia y el coeficiente de cultivo (Kc) también influyen mucho en el cálculo del riego.",
+      h6: "En 2026 cambió la tendencia del modelo a estimar de más o de menos. La vigilamos cada semana en «¿Cómo acertamos?» y, si hace falta, ajustaremos el modelo.",
+      h2: "La previsión de la ET0 es experimental. Partimos de los datos de Open-Meteo y les aplicamos un coeficiente de corrección mensual. Cada día actualizamos el total semanal: para los días que ya han pasado, cambiamos la previsión por una estimación. La fase B del estudio 04 todavía está en curso.",
+      h3: "En el estudio 01, la ET0 de Open-Meteo sin corregir era cerca de un 19 % más alta que la referencia del SiAR en Baleares. Usar esa ET0 directamente puede llevar a recomendar demasiada agua.",
+      h4: "El cálculo estima el agua que hace falta para cubrir las necesidades del cultivo, con los coeficientes de cultivo (Kc) de la FAO-56. La cantidad de agua que debes aplicar tiene en cuenta la eficiencia de tu sistema de riego. Es una orientación: sigue el asesoramiento técnico de la finca.",
+      h5: "De momento, el servicio solo está disponible en las Illes Balears.",
+      fuentes: "Fuentes y licencias", f_siar: "datos de las estaciones que hemos usado para entrenar el modelo y ET0 publicada.",
       f_om: "API gratuita de uso no comercial. Por eso no hay anuncios ni cobro.",
-      f_ecmwf: "y los demás modelos meteorológicos que sirve Open-Meteo.", f_ne: "(línea de costa, dominio público).",
-      f_osm: "(mapa)", f_fao: "Crop evapotranspiration, Kc de los cultivos.",
+      f_ecmwf: "y los demás modelos meteorológicos que proporciona Open-Meteo.", f_ne: "(línea de costa, dominio público).",
+      f_osm: "(mapa)", f_fao: "Crop evapotranspiration: coeficientes de cultivo (Kc).",
       f_ef: "Eficiencias orientativas: FAO, Irrigation Water Management, Training manual 4 (1989).",
       f_proy: "Proyecto ET0 (TFG/TFM de Josep):",
-      privacidad: "Esta página no usa cookies ni analítica y todo se calcula en tu navegador; el único formulario es el alta voluntaria en el boletín, que va directa a Brevo. El mapa descarga teselas de OpenStreetMap y la biblioteca Leaflet de unpkg.com.",
-      cultivos: { cesped: "Césped (estación cálida)", almendro: "Almendro", olivo: "Olivo", vina: "Viña (uva de vino)",
+      privacidad: "La consulta y el cálculo del riego se hacen en tu navegador; la página no usa cookies ni analítica. Si te das de alta en el boletín, el formulario envía a Brevo tu correo y los datos que indiques. El mapa descarga teselas de OpenStreetMap y la biblioteca Leaflet de unpkg.com.",
+      priv_enlace: "Privacidad del boletín",
+      cultivos: { cesped: "Césped de especies de clima cálido", almendro: "Almendro", olivo: "Olivo", vina: "Viña (uva para vino)",
                   citricos: "Cítricos", tomate_verano: "Tomate de verano" },
-      fases: { inicial: "inicial", desarrollo: "desarrollo", media: "media", final: "final", fuera: "fuera de temporada",
+      fases: { inicial: "inicial", desarrollo: "desarrollo", media: "pleno desarrollo", final: "final", fuera: "fuera de temporada",
                permanente: "permanente", sin_cultivo: "sin cultivo" },
-      no_disponible: "Todavía no disponible fuera de Baleares.",
-      sin_dato: "No hay punto de la rejilla cerca (¿mar?). Pincha sobre tierra.",
-      punto: "Punto de la rejilla", altitud: "altitud", est_cercana: "estación SIAR más cercana",
-      fuera_alto: "Aquí no tenemos estaciones para comprobarlo. En la península, el modelo sin altitud mantiene un error parecido hasta los ~1.000 m, pero en Baleares no lo hemos verificado ({a} m).",
-      fuera_bajo: "Fuera de dominio: la altitud de este punto ({a} m) queda por debajo de la de las estaciones de entrenamiento ({min} m). El resultado es orientativo y su error no se conoce.",
-      estacion_aqui: "Estación SIAR {c} ({n}). La semana pasada muestra los datos de la propia estación, no el modelo.",
+      no_disponible: "De momento, el servicio solo está disponible en las Illes Balears.",
+      sin_dato: "No tenemos datos cerca del punto elegido. Elige un punto en tierra firme.",
+      punto: "Punto de cálculo", altitud: "altitud", est_cercana: "estación SIAR más cercana",
+      fuera_alto: "Este punto está a {a} m, por encima del límite comprobado en Baleares ({max} m). El resultado es orientativo: aquí no conocemos su error.",
+      fuera_bajo: "Este punto está a {a} m, por debajo del límite comprobado en Baleares ({min} m). El resultado es orientativo: aquí no conocemos su error.",
+      estacion_aqui: "Estación del SiAR {c} ({n}).",
+      estacion_completa: "Para la semana pasada mostramos la ET0 publicada por esta estación.",
       atrib_siar: "Datos: SiAR, Ministerio de Agricultura, Pesca y Alimentación (ET0 que publica SIAR, EtPMon), leídos de su API por la sonda del proyecto.",
-      siar_incompleta: "SIAR aún no ha publicado todos los días de la semana pasada en esta estación; se muestra el modelo.",
+      siar_incompleta: "El SiAR todavía no ha publicado la ET0 de todos los días de la semana pasada para esta estación. Mostramos la estimación del modelo.",
       sem_pasada: "Semana pasada", esta_semana: "Esta semana",
-      et0_corr: "ET0 estimada", et0_siar: "ET0 de SIAR (estación)", et0_om: "ET0 de Open-Meteo sin corregir", lluvia: "Lluvia",
+      et0_corr: "ET0 estimada", et0_siar: "ET0 del SiAR (estación)", et0_om: "ET0 de Open-Meteo sin corregir", lluvia: "Lluvia",
       lluvia_siar: "Lluvia (pluviómetro SIAR)",
-      lluvia_ef: "de ella, efectiva", v_lunes: "Previsión del lunes", v_hoy: "Actualizada hoy",
-      v_hoy_det: "{e} días estimados + {p} previstos", ref: "Lo normal en esta semana (climatología)",
-      error_semana: "error típico ≈ 7–8 % de media en Baleares (05.1)", error_prev: "experimental; error semanal exploratorio ≈ 9 % (04)",
-      error_hoy: "cuanto más avanza la semana, menos se equivoca (ver «¿Cómo acertamos?»)", error_ref: "error semanal ≈ 12 %",
-      sin_error: "sin error conocido", medido: "medido",
-      no_lunes: "No hay emisión del lunes de esta semana.",
-      aviso_om: "Open-Meteo sin corregir da {p} respecto a la ET0 estimada (en Baleares, de media, +19 %).",
-      aviso_lluvia: "La lluvia es la de Open-Meteo: reparte la lluvia en más días que un pluviómetro (estudio 05.1). Si tienes pluviómetro, fíate más de él.",
-      riego: "Riego", riego_pasada: "Lo que necesitaba la semana pasada", riego_lunes: "Esta semana, con la previsión del lunes",
-      riego_hoy: "Esta semana, actualizada hoy", riego_ref: "Esta semana, con lo normal", neto: "neto", bruto: "con la eficiencia del riego",
-      por_arbol: "por árbol o planta", total: "en la superficie", kc: "Kc", fase: "fase",
-      nota_riego_semana: "Riego de la semana = ETc de lunes a domingo − lluvia de la semana pasada que queda en el suelo ({s} mm) − lluvia efectiva de los días ya pasados (la prevista no se cuenta).",
+      lluvia_ef: "lluvia efectiva:", v_lunes: "Previsión del lunes", v_hoy: "Previsión con la última actualización",
+      v_hoy_det: "días con estimación: {e} · días con previsión: {p}", ref: "Media histórica de esta semana (2004–2019)",
+      error_semana: "error absoluto medio semanal: 7,4 % (2020–2025) y 6,1 % (2026) · estudio 05.1",
+      error_prev: "previsión experimental · error absoluto medio semanal: 8,6 % en la prueba exploratoria (estudio 04, fase A)",
+      error_hoy: "cada día hay más días estimados y menos de previsión (ver «¿Cómo acertamos?»)",
+      error_ref: "error absoluto medio semanal: 12,5 % en la prueba exploratoria (estudio 04, fase A)",
+      sin_error: "error no verificado en este punto", medido: "publicada por el SiAR",
+      no_lunes: "La previsión del lunes no está disponible para este punto.",
+      aviso_om: "En este punto y esta semana, la diferencia entre la ET0 de Open-Meteo sin corregir y nuestra estimación es de {p}.",
+      aviso_lluvia: "La lluvia de Open-Meteo es una estimación. En el estudio 05.1 aparecían más días con poca lluvia que en los registros de los pluviómetros. Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
+      riego: "Riego", riego_pasada: "Necesidad de riego de la semana pasada", riego_lunes: "Esta semana, con la previsión del lunes",
+      riego_hoy: "Riego para esta semana (última actualización)", riego_ref: "Riego según la media histórica",
+      neto: "Necesidad neta del cultivo:", bruto: "agua a aplicar con una eficiencia del",
+      por_arbol: "por árbol o planta", total: "en total para la superficie indicada", kc: "Coeficiente de cultivo (Kc)", fase: "fase",
+      nota_riego_semana: "Para calcular la necesidad neta de riego partimos del agua que necesita el cultivo de lunes a domingo (ETc). Le restamos la lluvia de la semana pasada que todavía queda en el suelo ({s} mm) y la lluvia efectiva de los días que ya han pasado. La lluvia prevista queda fuera del cálculo. Si el saldo es negativo, la necesidad es cero.",
       sin_cultivo: "El cultivo no está en campo estos días (fuera de ciclo).",
       incompleto: "Faltan datos de algún día: no se puede calcular.",
-      actualizado: "Calculado el {f} · semana pasada {a} a {b} · esta semana {c} a {d}.",
+      actualizado: "Datos del {f} · semana pasada, del {a} al {b} · esta semana, del {c} al {d}.",
       error_carga: "No se han podido cargar los datos.",
       m_titulo: "¿Cómo acertamos?",
-      m_aviso: "Descriptivo, pocas semanas; la evaluación formal es el estudio 04.",
-      m_verdad: "Solo en las 9 estaciones SIAR, que es donde hay verdad: la ET0 que publica SIAR (EtPMon), leída de su API cada hora por la sonda O1 del proyecto (la última lectura de cada día). Una semana se puntúa en una estación solo si SIAR tiene los 7 días.",
-      m_error: "Error = media del error absoluto de la suma semanal (lunes–domingo) entre estaciones, en mm y en % de la suma real media.",
+      m_aviso: "Seguimiento provisional con pocas semanas. La evaluación formal se hace en la fase B del estudio 04.",
+      m_verdad: "Comparamos los resultados con la ET0 que publica el SiAR (EtPMon) para las nueve estaciones. Para cada día usamos el último dato recogido. Solo contamos una semana si la estación tiene datos de los siete días.",
+      m_error: "Para cada estación, comparamos el total semanal de cada método con el total publicado por el SiAR. Hacemos la media de las diferencias en valor absoluto y la mostramos en mm y como porcentaje del total medio del SiAR de los casos comparados.",
       m_metodos: { a_lunes: "Previsión del lunes", b_miercoles: "Actualizada el miércoles", c_viernes: "Actualizada el viernes",
-                   d_clima: "Climatología", e_pasada: "Como la semana pasada", f_estimada: "Estimación al acabar la semana" },
-      m_desc: { a_lunes: "7 días previstos (ET0 prevista × AHC)", b_miercoles: "2 estimados + 5 previstos",
-                c_viernes: "4 estimados + 3 previstos", d_clima: "media 2004–2019 de esa semana",
+                   d_clima: "Media histórica", e_pasada: "Como la semana pasada", f_estimada: "Estimación al acabar la semana" },
+      m_desc: { a_lunes: "7 días de previsión, con un coeficiente de corrección mensual", b_miercoles: "2 estimados + 5 de previsión",
+                c_viernes: "4 estimados + 3 de previsión", d_clima: "media 2004–2019 de esa semana",
                 e_pasada: "la estimación de la semana anterior", f_estimada: "la estimación con los 7 días ya pasados" },
-      m_acum: "Acumulado desde el inicio", m_semanas: "Por semanas", m_ajuste: "Cuánto baja el error al ajustar a mitad de semana",
-      m_ajuste_det: "Solo las semanas y estaciones con las tres versiones ({n}).", m_metodo: "Método", m_n: "n",
-      m_semana: "Semana", m_real: "Real (media)", m_nada: "Todavía no hay ninguna semana cerrada con las tres versiones en las estaciones. El registro diario empezó el {d}; la primera semana completa se puntuará en cuanto SIAR publique su domingo.",
-      m_sin: "sin verdad completa: {e}", m_grafico: "Error de la semana (%) por método",
-      m_actualizado: "Calculado el {f}; último día de SIAR leído: {u}.", m_loso: "Marcador sin la propia estación desde el {d}: en cada estación, la estimación se hace con un modelo entrenado sin ella y con la IDW de las demás (antes de esa fecha, con ella; es optimista).", m_loso_no: "Hasta ahora la estimación de las estaciones incluye la propia estación: el marcador es optimista."
+      m_acum: "Acumulado desde el inicio", m_semanas: "Por semanas", m_ajuste: "Comparación del error del lunes, el miércoles y el viernes",
+      m_ajuste_det: "Solo comparamos los pares de estación y semana con las tres versiones ({n} en total).", m_metodo: "Método", m_n: "Casos (estación–semana)",
+      m_mae: "Error absoluto medio",
+      m_semana: "Semana", m_real: "ET0 del SiAR (media)", m_nada: "El registro diario empezó el {d}. Todavía no tenemos ninguna semana completa con las tres versiones. La primera se podrá evaluar cuando el SiAR haya publicado sus datos hasta el domingo.",
+      m_sin: "Estaciones sin datos del SiAR para los siete días: {e}", m_grafico: "Error de la semana (%) por método",
+      m_actualizado: "Calculado el {f}; último día del SiAR leído: {u}.",
+      m_loso: "Desde el {d}, en la parte estimada excluimos los datos de la estación evaluada: el modelo se entrenó sin ella y la interpolación usa las demás estaciones. Las estimaciones anteriores incluían datos de la misma estación y podían dar un error demasiado bajo.",
+      m_loso_no: "Las estimaciones incluyen datos de la estación evaluada y el error puede salir demasiado bajo.",
+      m_prev_sin: "En los días de previsión, el coeficiente de corrección mensual de cada estación se calcula con las otras ocho, sin la evaluada.",
+      m_prev_con: "En los días de previsión, el coeficiente de corrección mensual incluye la estación evaluada y el error puede salir demasiado bajo."
     },
     ca: {
-      titulo: "Quant regar aquesta setmana", subtitulo: "Balears · prototip gratuït, sense anuncis, sense galetes i sense dades personals",
+      titulo: "Quant he de regar aquesta setmana?", subtitulo: "Illes Balears · prototip gratuït, sense anuncis ni galetes",
+      titulo_pestana: "Quant regar aquesta setmana · Illes Balears (prototip)", mapa_label: "Mapa de les Illes Balears",
+      zoom_in: "Amplia el mapa", zoom_out: "Redueix el mapa", punto_sel: "Punt seleccionat", est_aria: "Estació del SiAR {c} ({n})",
       tab_riego: "Reg", tab_marcador: "Com encertam?",
-      lat: "Latitud", lon: "Longitud", ir: "Anar",
-      ayuda_mapa: "Clica al mapa o escriu les coordenades. Punts verds: dins el rang del model; grocs: per damunt de 120 m (sense error conegut); taronja: per davall de 4 m; triangles: estacions SIAR.",
+      lat: "Latitud", lon: "Longitud", ir: "Ves al punt",
+      ayuda_mapa: "Tria un punt al mapa o escriu-ne les coordenades. Verd: entre {min} i {max} m d'altitud. Groc: per damunt de {max} m. Taronja: per davall de {min} m. Als punts grocs i taronja no coneixem l'error del model. Els triangles són estacions del SiAR.",
       tu_finca: "La teva finca", cultivo: "Cultiu", kc_modo: "Fase del cultiu", fase_calendario: "Segons la data (calendari FAO-56)",
-      fase_inicial: "Inicial", fase_desarrollo: "Desenvolupament", fase_media: "Mitjana (plena)", fase_final: "Final",
-      fase_fuera: "Fora de temporada / repòs", suelo: "Sòl", franco_arenoso: "Franc-arenós", franco_arcilloso: "Franc-argilós",
-      sistema: "Sistema de reg", goteo: "Degoteig (eficiència 90 %)", aspersion: "Aspersió (75 %)",
-      superficie_riego: "Superfície / a manta (60 %)", otra: "Una altra eficiència…", eficiencia: "Eficiència (%)",
-      marco: "Marc de plantació", superficie: "Superfície", elige_punto: "Tria un punt de les Balears al mapa.",
+      fase_inicial: "Inicial", fase_desarrollo: "Desenvolupament", fase_media: "Fase de ple desenvolupament", fase_final: "Final",
+      fase_fuera: "Fora de temporada o en repòs", suelo: "Sòl", franco_arenoso: "Franc arenós", franco_arcilloso: "Franc argilós llimós",
+      sistema: "Sistema de reg", goteo: "Per degoteig (90 % d'eficiència)", aspersion: "Per aspersió (75 %)",
+      superficie_riego: "Per superfície (a manta, 60 %)", otra: "Indica una altra eficiència…", eficiencia: "Eficiència (%)",
+      marco: "Marc de plantació", marco_ayuda: "Distància entre plantes × distància entre files", superficie: "Superfície",
+      elige_punto: "Tria un punt de les Illes Balears al mapa.",
       honestidad_t: "El que has de saber",
-      h1: "L'ET0 d'una setmana té un error mitjà d'un 7–8 % a les Balears. No és igual a tot arreu: és sobretot un biaix propi de cada lloc, i lluny de les estacions (per exemple, a Menorca) pot ser més gran. Més enllà d'això, el que més s'equivoca és la pluja i el Kc.",
-      h6: "El biaix del model va canviar de signe el 2026; el vigilam setmana a setmana a «Com encertam?» i el recalibrarem si cal.",
-      h2: "La previsió és l'ET0 prevista per Open-Meteo corregida amb un coeficient mensual; és experimental fins que l'estudi 04 (fase B) la validi. S'actualitza cada dia: els dies ja passats se substitueixen per l'estimació.",
-      h3: "Open-Meteo sense corregir sobreestima l'ET0 un ~19 % a les Balears (estudi 01); els regs «intel·ligents» que l'empren reguen de més.",
-      h4: "Són necessitats netes a plena dotació amb Kc tabulats de FAO-56. És una eina de suport: no substitueix l'assessorament tècnic.",
-      h5: "Fora de les Balears no hi ha error conegut: encara no està disponible.",
-      fuentes: "Fonts i llicències", f_siar: "dades de les estacions i referència d'entrenament.",
+      h1: "En les proves a les Balears, l'error absolut mitjà de l'evapotranspiració de referència (ET0) setmanal, en relació amb l'ET0 mitjana, va ser del 7,4 % entre 2020 i 2025 i del 6,1 % en la prova de 2026 (estudi 05.1, mitjana del model HGB-S0 i la interpolació de les estacions). A la teva finca pot ser més alt, sobretot lluny de les estacions. La pluja i el coeficient de cultiu (Kc) també influeixen molt en el càlcul del reg.",
+      h6: "El 2026 va canviar la tendència del model a estimar de més o de manco. La vigilam cada setmana a «Com encertam?» i, si cal, ajustarem el model.",
+      h2: "La previsió de l'ET0 és experimental. Partim de les dades d'Open-Meteo i hi aplicam un coeficient de correcció mensual. Cada dia actualitzam el total setmanal: per als dies que ja han passat, canviam la previsió per una estimació. La fase B de l'estudi 04 encara és en curs.",
+      h3: "A l'estudi 01, l'ET0 d'Open-Meteo sense corregir era prop d'un 19 % més alta que la referència del SiAR a les Balears. Fer servir aquesta ET0 directament pot dur a recomanar massa aigua.",
+      h4: "El càlcul estima l'aigua que cal per cobrir les necessitats del cultiu, amb els coeficients de cultiu (Kc) de la FAO-56. La quantitat d'aigua que has d'aplicar té en compte l'eficiència del teu sistema de reg. És una orientació: segueix l'assessorament tècnic de la finca.",
+      h5: "De moment, el servei només està disponible a les Illes Balears.",
+      fuentes: "Fonts i llicències", f_siar: "dades de les estacions que hem emprat per entrenar el model i ET0 publicada.",
       f_om: "API gratuïta d'ús no comercial. Per això no hi ha anuncis ni cobrament.",
-      f_ecmwf: "i els altres models meteorològics que serveix Open-Meteo.", f_ne: "(línia de costa, domini públic).",
-      f_osm: "(mapa)", f_fao: "Crop evapotranspiration, Kc dels cultius.",
+      f_ecmwf: "i els altres models meteorològics que proporciona Open-Meteo.", f_ne: "(línia de costa, domini públic).",
+      f_osm: "(mapa)", f_fao: "Crop evapotranspiration: coeficients de cultiu (Kc).",
       f_ef: "Eficiències orientatives: FAO, Irrigation Water Management, Training manual 4 (1989).",
       f_proy: "Projecte ET0 (TFG/TFM d'en Josep):",
-      privacidad: "Aquesta pàgina no fa servir galetes ni analítica i tot es calcula al teu navegador; l'únic formulari és l'alta voluntària al butlletí, que va directa a Brevo. El mapa descarrega tessel·les d'OpenStreetMap i la biblioteca Leaflet d'unpkg.com.",
-      cultivos: { cesped: "Gespa (estació càlida)", almendro: "Ametller", olivo: "Olivera", vina: "Vinya (raïm de vi)",
+      privacidad: "La consulta i el càlcul de reg es fan al navegador; la pàgina no fa servir galetes ni analítica. Si et dones d'alta al butlletí, el formulari envia a Brevo el correu electrònic i les dades que hi indiques. El mapa descarrega tessel·les d'OpenStreetMap i la biblioteca Leaflet d'unpkg.com.",
+      priv_enlace: "Privadesa del butlletí",
+      cultivos: { cesped: "Gespa d'espècies de clima càlid", almendro: "Ametller", olivo: "Olivera", vina: "Vinya (raïm per fer vi)",
                   citricos: "Cítrics", tomate_verano: "Tomàtiga d'estiu" },
-      fases: { inicial: "inicial", desarrollo: "desenvolupament", media: "mitjana", final: "final", fuera: "fora de temporada",
+      fases: { inicial: "inicial", desarrollo: "desenvolupament", media: "ple desenvolupament", final: "final", fuera: "fora de temporada",
                permanente: "permanent", sin_cultivo: "sense cultiu" },
-      no_disponible: "Encara no disponible fora de les Balears.",
-      sin_dato: "No hi ha cap punt de la graella a prop (mar?). Clica sobre terra.",
-      punto: "Punt de la graella", altitud: "altitud", est_cercana: "estació SIAR més propera",
-      fuera_alto: "Aquí no tenim estacions per comprovar-ho. A la península, el model sense altitud manté un error semblant fins als ~1.000 m, però a les Balears no ho hem verificat ({a} m).",
-      fuera_bajo: "Fora de domini: l'altitud d'aquest punt ({a} m) queda per davall de la de les estacions d'entrenament ({min} m). El resultat és orientatiu i no se'n coneix l'error.",
-      estacion_aqui: "Estació SIAR {c} ({n}). La setmana passada mostra les dades de la mateixa estació, no el model.",
+      no_disponible: "De moment, el servei només està disponible a les Illes Balears.",
+      sin_dato: "No tenim dades a prop del punt triat. Tria un punt a terra ferma.",
+      punto: "Punt de càlcul", altitud: "altitud", est_cercana: "estació SIAR més propera",
+      fuera_alto: "Aquest punt és a {a} m, per damunt del límit comprovat a les Balears ({max} m). El resultat és orientatiu: aquí no en coneixem l'error.",
+      fuera_bajo: "Aquest punt és a {a} m, per davall del límit comprovat a les Balears ({min} m). El resultat és orientatiu: aquí no en coneixem l'error.",
+      estacion_aqui: "Estació del SiAR {c} ({n}).",
+      estacion_completa: "Per a la setmana passada, mostram l'ET0 publicada per aquesta estació.",
       atrib_siar: "Dades: SiAR, Ministeri d'Agricultura, Pesca i Alimentació (ET0 que publica SIAR, EtPMon), llegides de la seva API per la sonda del projecte.",
-      siar_incompleta: "SIAR encara no ha publicat tots els dies de la setmana passada en aquesta estació; es mostra el model.",
+      siar_incompleta: "El SiAR encara no ha publicat l'ET0 de tots els dies de la setmana passada per a aquesta estació. Mostram l'estimació del model.",
       sem_pasada: "Setmana passada", esta_semana: "Aquesta setmana",
-      et0_corr: "ET0 estimada", et0_siar: "ET0 de SIAR (estació)", et0_om: "ET0 d'Open-Meteo sense corregir", lluvia: "Pluja",
+      et0_corr: "ET0 estimada", et0_siar: "ET0 del SiAR (estació)", et0_om: "ET0 d'Open-Meteo sense corregir", lluvia: "Pluja",
       lluvia_siar: "Pluja (pluviòmetre SIAR)",
-      lluvia_ef: "d'aquesta, efectiva", v_lunes: "Previsió del dilluns", v_hoy: "Actualitzada avui",
-      v_hoy_det: "{e} dies estimats + {p} previstos", ref: "El normal d'aquesta setmana (climatologia)",
-      error_semana: "error típic ≈ 7–8 % de mitjana a les Balears (05.1)", error_prev: "experimental; error setmanal exploratori ≈ 9 % (04)",
-      error_hoy: "com més avança la setmana, menys s'equivoca (vegeu «Com encertam?»)", error_ref: "error setmanal ≈ 12 %",
-      sin_error: "sense error conegut", medido: "mesurat",
-      no_lunes: "No hi ha emissió del dilluns d'aquesta setmana.",
-      aviso_om: "Open-Meteo sense corregir dona {p} respecte de l'ET0 estimada (a les Balears, de mitjana, +19 %).",
-      aviso_lluvia: "La pluja és la d'Open-Meteo: reparteix la pluja en més dies que un pluviòmetre (estudi 05.1). Si tens pluviòmetre, fia-te'n més.",
-      riego: "Reg", riego_pasada: "El que necessitava la setmana passada", riego_lunes: "Aquesta setmana, amb la previsió del dilluns",
-      riego_hoy: "Aquesta setmana, actualitzada avui", riego_ref: "Aquesta setmana, amb el normal", neto: "net", bruto: "amb l'eficiència del reg",
-      por_arbol: "per arbre o planta", total: "a la superfície", kc: "Kc", fase: "fase",
-      nota_riego_semana: "Reg de la setmana = ETc de dilluns a diumenge − pluja de la setmana passada que queda al sòl ({s} mm) − pluja efectiva dels dies ja passats (la prevista no es compta).",
+      lluvia_ef: "pluja efectiva:", v_lunes: "Previsió del dilluns", v_hoy: "Previsió amb la darrera actualització",
+      v_hoy_det: "dies amb estimació: {e} · dies amb previsió: {p}", ref: "Mitjana històrica d'aquesta setmana (2004–2019)",
+      error_semana: "error absolut mitjà setmanal: 7,4 % (2020–2025) i 6,1 % (2026) · estudi 05.1",
+      error_prev: "previsió experimental · error absolut mitjà setmanal: 8,6 % en la prova exploratòria (estudi 04, fase A)",
+      error_hoy: "cada dia hi ha més dies estimats i manco dies de previsió (vegeu «Com encertam?»)",
+      error_ref: "error absolut mitjà setmanal: 12,5 % en la prova exploratòria (estudi 04, fase A)",
+      sin_error: "error no verificat en aquest punt", medido: "publicada pel SiAR",
+      no_lunes: "La previsió de dilluns no està disponible per a aquest punt.",
+      aviso_om: "En aquest punt i aquesta setmana, la diferència entre l'ET0 d'Open-Meteo sense corregir i la nostra estimació és de {p}.",
+      aviso_lluvia: "La pluja d'Open-Meteo és una estimació. En l'estudi 05.1 hi apareixien més dies amb poca pluja que als registres dels pluviòmetres. Si tens un pluviòmetre a la finca, pren-ne les lectures com a referència.",
+      riego: "Reg", riego_pasada: "Necessitat de reg de la setmana passada", riego_lunes: "Aquesta setmana, amb la previsió del dilluns",
+      riego_hoy: "Reg per a aquesta setmana (darrera actualització)", riego_ref: "Reg segons la mitjana històrica",
+      neto: "Necessitat neta del cultiu:", bruto: "aigua que cal aplicar amb una eficiència del",
+      por_arbol: "per arbre o planta", total: "en total per a la superfície indicada", kc: "Coeficient de cultiu (Kc)", fase: "fase",
+      nota_riego_semana: "Per calcular la necessitat neta de reg, partim de l'aigua que necessita el cultiu de dilluns a diumenge (ETc). En restam la pluja de la setmana passada que encara queda al sòl ({s} mm) i la pluja efectiva dels dies que ja han passat. La pluja prevista queda fora del càlcul. Si el saldo és negatiu, la necessitat és zero.",
       sin_cultivo: "El cultiu no és al camp aquests dies (fora de cicle).",
       incompleto: "Falten dades d'algun dia: no es pot calcular.",
-      actualizado: "Calculat el {f} · setmana passada {a} a {b} · aquesta setmana {c} a {d}.",
+      actualizado: "Dades del {f} · setmana passada, del {a} al {b} · aquesta setmana, del {c} al {d}.",
       error_carga: "No s'han pogut carregar les dades.",
       m_titulo: "Com encertam?",
-      m_aviso: "Descriptiu, poques setmanes; l'avaluació formal és l'estudi 04.",
-      m_verdad: "Només a les 9 estacions SIAR, que és on hi ha veritat: l'ET0 que publica SIAR (EtPMon), llegida de la seva API cada hora per la sonda O1 del projecte (la darrera lectura de cada dia). Una setmana es puntua en una estació només si SIAR té els 7 dies.",
-      m_error: "Error = mitjana de l'error absolut de la suma setmanal (dilluns–diumenge) entre estacions, en mm i en % de la suma real mitjana.",
+      m_aviso: "Seguiment provisional amb poques setmanes. L'avaluació formal es fa a la fase B de l'estudi 04.",
+      m_verdad: "Comparam els resultats amb l'ET0 que publica el SiAR (EtPMon) per a les nou estacions. Per a cada dia empram la darrera dada recollida. Només comptam una setmana si l'estació té dades dels set dies.",
+      m_error: "Per a cada estació, comparam el total setmanal de cada mètode amb el total publicat pel SiAR. Feim la mitjana de les diferències en valor absolut i la mostram en mm i com a percentatge del total mitjà del SiAR dels casos comparats.",
       m_metodos: { a_lunes: "Previsió del dilluns", b_miercoles: "Actualitzada el dimecres", c_viernes: "Actualitzada el divendres",
-                   d_clima: "Climatologia", e_pasada: "Com la setmana passada", f_estimada: "Estimació en acabar la setmana" },
-      m_desc: { a_lunes: "7 dies previstos (ET0 prevista × AHC)", b_miercoles: "2 estimats + 5 previstos",
-                c_viernes: "4 estimats + 3 previstos", d_clima: "mitjana 2004–2019 d'aquesta setmana",
+                   d_clima: "Mitjana històrica", e_pasada: "Com la setmana passada", f_estimada: "Estimació en acabar la setmana" },
+      m_desc: { a_lunes: "7 dies de previsió, amb un coeficient de correcció mensual", b_miercoles: "2 estimats + 5 de previsió",
+                c_viernes: "4 estimats + 3 de previsió", d_clima: "mitjana 2004–2019 d'aquesta setmana",
                 e_pasada: "l'estimació de la setmana anterior", f_estimada: "l'estimació amb els 7 dies ja passats" },
-      m_acum: "Acumulat des de l'inici", m_semanas: "Per setmanes", m_ajuste: "Quant baixa l'error en ajustar a mitja setmana",
-      m_ajuste_det: "Només les setmanes i estacions amb les tres versions ({n}).", m_metodo: "Mètode", m_n: "n",
-      m_semana: "Setmana", m_real: "Real (mitjana)", m_nada: "Encara no hi ha cap setmana tancada amb les tres versions a les estacions. El registre diari va començar el {d}; la primera setmana completa es puntuarà quan SIAR publiqui el seu diumenge.",
-      m_sin: "sense veritat completa: {e}", m_grafico: "Error de la setmana (%) per mètode",
-      m_actualizado: "Calculat el {f}; darrer dia de SIAR llegit: {u}.", m_loso: "Marcador sense la mateixa estació des del {d}: a cada estació, l'estimació es fa amb un model entrenat sense ella i amb la IDW de les altres (abans d'aquesta data, amb ella; és optimista).", m_loso_no: "Fins ara l'estimació de les estacions inclou la mateixa estació: el marcador és optimista."
+      m_acum: "Acumulat des de l'inici", m_semanas: "Per setmanes", m_ajuste: "Comparació de l'error del dilluns, el dimecres i el divendres",
+      m_ajuste_det: "Només comparam els parells d'estació i setmana amb les tres versions ({n} en total).", m_metodo: "Mètode", m_n: "Casos (estació–setmana)",
+      m_mae: "Error absolut mitjà",
+      m_semana: "Setmana", m_real: "ET0 del SiAR (mitjana)", m_nada: "El registre diari va començar el {d}. Encara no tenim cap setmana completa amb les tres versions. La primera es podrà avaluar quan el SiAR n'hagi publicat les dades fins diumenge.",
+      m_sin: "Estacions sense dades del SiAR per als set dies: {e}", m_grafico: "Error de la setmana (%) per mètode",
+      m_actualizado: "Calculat el {f}; darrer dia del SiAR llegit: {u}.",
+      m_loso: "Des del {d}, a la part estimada excloem les dades de l'estació avaluada: el model es va entrenar sense ella i la interpolació empra les altres estacions. Les estimacions anteriors incloïen dades de la mateixa estació i podien donar un error massa baix.",
+      m_loso_no: "Les estimacions inclouen dades de l'estació avaluada i l'error pot sortir massa baix.",
+      m_prev_sin: "Als dies de previsió, el coeficient de correcció mensual de cada estació es calcula amb les altres vuit, sense l'avaluada.",
+      m_prev_con: "Als dies de previsió, el coeficient de correcció mensual inclou l'estació avaluada i l'error pot sortir massa baix."
     }
   };
 
@@ -162,9 +188,13 @@
     var s = T[lang][k];
     if (s === undefined) s = T.es[k];
     if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); });
-    return s;
+    return typeof s === "string" ? s.replace(/ %/g, "\u00a0%") : s;   // espacio inseparable antes de %
   }
   function $(id) { return document.getElementById(id); }
+  // Topónimos oficiales (semanal.py los aplica desde el 17-12; esto cubre los datos anteriores)
+  var TOPONIMOS = { "Santa Eulalia": "Santa Eulària des Riu", "Calviá": "Calvià", "S' Estany des Peix": "s'Estany des Peix" };
+  function nombreEst(c) { var n = datos && datos.estaciones[c] ? datos.estaciones[c].nombre : c; return TOPONIMOS[n] || n; }
+  var marcasEst = [];
   function fmt(x, d) {
     if (x === null || x === undefined) return "—";
     return x.toLocaleString(lang === "ca" ? "ca-ES" : "es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -180,6 +210,22 @@
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    document.title = t("titulo_pestana");
+    $("mapa").setAttribute("aria-label", t("mapa_label"));
+    var priv = $("enlace_priv"); if (priv) priv.setAttribute("href", "privacidad.html?lang=" + lang);
+    if (datos) {
+      var dm = datos.modelo.dominio_altitud_m;
+      $("ayuda_mapa").textContent = t("ayuda_mapa", { min: fmt(dm[0], 0), max: fmt(dm[1], 0) });
+    }
+    if (mapa) {
+      var zi = document.querySelector(".leaflet-control-zoom-in"), zo = document.querySelector(".leaflet-control-zoom-out");
+      if (zi) { zi.title = t("zoom_in"); zi.setAttribute("aria-label", t("zoom_in")); }
+      if (zo) { zo.title = t("zoom_out"); zo.setAttribute("aria-label", t("zoom_out")); }
+      if (marcador && marcador.getElement()) { marcador.getElement().title = t("punto_sel"); marcador.getElement().setAttribute("aria-label", t("punto_sel")); }
+      marcasEst.forEach(function (x) {
+        var el = x.m.getElement(); if (el) { el.title = t("est_aria", { c: x.c, n: nombreEst(x.c) }); el.setAttribute("aria-label", el.title); }
+      });
+    }
     llenarCultivos();
     if (datos) {
       $("actualizado").textContent = t("actualizado", { f: datos.fecha_calculo, a: datos.dias_pasada[0], b: datos.dias_pasada[6],
@@ -234,7 +280,8 @@
 
   function seleccionar(lat, lon) {
     seleccion = { lat: lat, lon: lon };
-    if (marcador) marcador.setLatLng([lat, lon]); else if (mapa) marcador = L.marker([lat, lon]).addTo(mapa);
+    if (marcador) marcador.setLatLng([lat, lon]);
+    else if (mapa) marcador = L.marker([lat, lon], { title: t("punto_sel"), alt: t("punto_sel") }).addTo(mapa);
     pintar();
   }
 
@@ -256,10 +303,11 @@
     var esEst = p.id.indexOf("IB") === 0, conError = p.dominio === "dentro";
     var dm = datos.modelo.dominio_altitud_m, h = [];
     if (esEst) {
-      h.push("<p class='info'>" + t("estacion_aqui", { c: esc(p.id), n: esc(datos.estaciones[p.id].nombre) }) + "</p>");
+      h.push("<p class='info'>" + t("estacion_aqui", { c: esc(p.id), n: esc(nombreEst(p.id)) }) +
+             (p.siar_pasada && p.siar_pasada.completa ? " " + t("estacion_completa") : "") + "</p>");
     } else {
       h.push("<p class='meta'>" + t("punto") + " " + p.lat.toFixed(2) + ", " + p.lon.toFixed(2) + " · " + t("altitud") + " " +
-             fmt(p.alt, 0) + " m · " + t("est_cercana") + " " + esc(p.est) + " (" + esc(datos.estaciones[p.est].nombre) + ", " + fmt(p.dist_km, 1) + " km)</p>");
+             fmt(p.alt, 0) + " m · " + t("est_cercana") + " " + esc(p.est) + " (" + esc(nombreEst(p.est)) + ", " + fmt(p.dist_km, 1) + " km)</p>");
     }
     if (p.dominio === "fuera_alto") h.push("<p class='aviso amarillo'>" + t("fuera_alto", { a: fmt(p.alt, 0), max: fmt(dm[1], 0) }) + "</p>");
     if (p.dominio === "fuera_bajo") h.push("<p class='aviso'>" + t("fuera_bajo", { a: fmt(p.alt, 0), min: fmt(dm[0], 0) }) + "</p>");
@@ -323,7 +371,8 @@
     function bloque(titulo, neta, bruta, litros, clase) {
       return "<div class='riego " + (clase || "") + "'><p class='rt'>" + titulo + "</p><p class='rv'>" +
         (bruta === null || bruta === undefined ? t("incompleto") : fmt(bruta, 1) + " mm" + (litros !== null ? " · <b>" + fmt(litros, 0) + " L</b> " + unidadL : "")) +
-        "</p><p class='nota'>" + t("neto") + " " + fmt(neta, 1) + " mm; " + t("bruto") + " " + fmt(base.eficiencia * 100, 0) + " %</p></div>";
+        "</p><p class='nota'>" + t("neto") + " " + fmt(neta, 1) + " mm · " + t("bruto") + " " + fmt(base.eficiencia * 100, 0) + "\u00a0%: " +
+        (bruta === null || bruta === undefined ? "—" : fmt(bruta, 1) + " mm") + "</p></div>";
     }
     h.push(bloque(t("riego_hoy"), rHoy && rHoy.neta, rHoy && rHoy.bruta, rHoy && rHoy.litros, "hoy"));
     if (rLun) h.push(bloque(t("riego_lunes"), rLun.neta, rLun.bruta, rLun.litros, "experimental"));
@@ -372,11 +421,11 @@
     var h = ["<h2>" + t("m_titulo") + "</h2>", "<p class='aviso'>" + t("m_aviso") + "</p>",
              "<p>" + t("m_verdad") + "</p>", "<p class='nota'>" + t("m_error") + "</p>"];
     if (!marc) { el.innerHTML = h.join(""); return; }
-    h.push("<p class='info'>" + (marc.sin_propia_estacion_desde ? t("m_loso", { d: marc.sin_propia_estacion_desde }) : t("m_loso_no")) + "</p>");
+    h.push("<p class='info'>" + (marc.sin_propia_estacion_desde ? t("m_loso", { d: marc.sin_propia_estacion_desde }) : t("m_loso_no")) + " " + t(marc.prevision_ahc_sin_estacion ? "m_prev_sin" : "m_prev_con") + "</p>");
     function celda(r) { return r && r.n ? fmt(r.mae_mm, 2) + " mm · " + fmt(r.pct, 1) + " %" : "—"; }
     var hayAlgo = METODOS.some(function (m) { return marc.acumulado[m] && marc.acumulado[m].n; });
     h.push("<h3>" + t("m_acum") + "</h3><table class='res'><thead><tr><th>" + t("m_metodo") + "</th><th></th><th class='num'>" +
-           t("m_n") + "</th><th class='num'>MAE</th></tr></thead><tbody>");
+           t("m_n") + "</th><th class='num'>" + t("m_mae") + "</th></tr></thead><tbody>");
     METODOS.forEach(function (m) {
       var r = marc.acumulado[m] || {};
       h.push("<tr><th scope='row'><i class='punto' style='background:" + COLOR_MET[m] + "'></i>" + T[lang].m_metodos[m] +
@@ -447,12 +496,15 @@
     });
     Object.keys(datos.estaciones).forEach(function (c) {
       var e = datos.estaciones[c];
-      L.marker([e.lat, e.lon], { icon: L.divIcon({ className: "est", html: "▲", iconSize: [14, 14] }), title: c + " " + e.nombre })
-        .addTo(mapa).on("click", function () { $("lat").value = e.lat; $("lon").value = e.lon; seleccionar(e.lat, e.lon); });
+      var mk = L.marker([e.lat, e.lon], { icon: L.divIcon({ className: "est", html: "▲", iconSize: [14, 14] }),
+                                          title: t("est_aria", { c: c, n: nombreEst(c) }), keyboard: true });
+      marcasEst.push({ m: mk, c: c });
+      mk.addTo(mapa).on("click", function () { $("lat").value = e.lat; $("lon").value = e.lon; seleccionar(e.lat, e.lon); });
     });
   }
 
   function iniciar() {
+    if (/[?&]lang=ca(&|$)/.test(location.search)) lang = "ca";
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       b.addEventListener("click", function () { lang = b.getAttribute("data-lang"); traducir(); });
     });

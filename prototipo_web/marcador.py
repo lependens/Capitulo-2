@@ -37,17 +37,41 @@ def campo_est(entrada, est):
     return "eL" if entrada and est in entrada["puntos"] and "eL" in entrada["puntos"][est] else "e"
 
 
+def cargar_ahc_sin(ruta=None):
+    """{estacion: {mes: coef}} (semanal.py ahc-sin); {} si no existe."""
+    import json
+    from pathlib import Path
+    ruta = Path(ruta) if ruta else Path(__file__).resolve().parent / "datos" / "ahc_sin_estacion.json"
+    if not ruta.exists():
+        return {}
+    return {s: {int(k): v for k, v in m.items()} for s, m in json.loads(ruta.read_text(encoding="utf-8"))["ahc"].items()}
+
+
+def ensamblar_sin(entrada, est, M, ahc_sin):
+    """Como R.ensamblar, pero los dias previstos con la prevision cruda (o) x el AHC de las otras estaciones.
+    Si falta la tabla o la serie cruda, la prevision servida (p)."""
+    vals = []
+    for d in R.dias(M):
+        v, t = R.valor(entrada, est, d, campo_est(entrada, est), "p")
+        if t == "prev" and est in ahc_sin:
+            o, _ = R.valor(entrada, est, d, campo_est(entrada, est), "o")
+            v = round(o * ahc_sin[est][d.month], 3) if o is not None else None
+        vals.append(v)
+    return vals
+
+
 def sin_propia_desde(reg: dict):
     fechas = [k for k, v in reg.items() if any("eL" in p for p in v["puntos"].values())]
     return min(fechas).isoformat() if fechas else None
 
 
-def predicciones(reg: dict, clim: dict, est: str, M: date):
+def predicciones(reg: dict, clim: dict, est: str, M: date, ahc_sin=None):
     """{metodo: valores[7] o None} para la semana que empieza en M."""
     out = {}
     for m, off in (("a_lunes", 0), ("b_miercoles", 2), ("c_viernes", 4)):
         e = reg.get(M + timedelta(days=off))
-        out[m] = R.ensamblar(e, est, M, campo_est(e, est))[0] if e else None
+        out[m] = (ensamblar_sin(e, est, M, ahc_sin) if ahc_sin else R.ensamblar(e, est, M, campo_est(e, est))[0]) \
+            if e and est in e["puntos"] else None
     out["d_clima"] = [clim[est][d.isocalendar()[1]] for d in R.dias(M)] if est in clim else None
     e = reg.get(M)
     out["e_pasada"] = list(e["puntos"][est][campo_est(e, est)]) if e and est in e["puntos"] else None
@@ -66,7 +90,7 @@ def _resumen(pares):
             "pct": round(100 * mae / rm, 2) if rm > 0 else None}
 
 
-def calcular(reg: dict, verdad: dict, clim: dict, hoy: date, estaciones=ESTACIONES):
+def calcular(reg: dict, verdad: dict, clim: dict, hoy: date, estaciones=ESTACIONES, ahc_sin=None):
     if not reg:
         return {"semanas": [], "acumulado": {}, "ajuste_mitad_semana": None}
     primera = R.lunes(min(reg))
@@ -83,7 +107,7 @@ def calcular(reg: dict, verdad: dict, clim: dict, hoy: date, estaciones=ESTACION
                 fila["sin_verdad_completa"].append(s)
                 continue
             r = sum(real)
-            pred = predicciones(reg, clim, s, M)
+            pred = predicciones(reg, clim, s, M, ahc_sin)
             det = {"real_mm": round(r, 3), "fuentes": fuentes}
             for m in METODOS:
                 v = R.suma(pred[m]) if pred[m] is not None else None
@@ -104,7 +128,7 @@ def calcular(reg: dict, verdad: dict, clim: dict, hoy: date, estaciones=ESTACION
     return {"semanas": semanas, "acumulado": {m: _resumen(acum[m]) for m in METODOS}, "ajuste_mitad_semana": ajuste}
 
 
-def main(hoy: date, reg_dir=R.REG_DIR, out=OUT, clim=None, capturas=V.CAPTURAS):
+def main(hoy: date, reg_dir=R.REG_DIR, out=OUT, clim=None, capturas=V.CAPTURAS, ahc_sin_ruta=None):
     reg = R.cargar(reg_dir)
     desde = (R.lunes(min(reg)) - timedelta(days=7)) if reg else hoy
     ver = V.cargar(ESTACIONES, desde, capturas)
@@ -112,7 +136,8 @@ def main(hoy: date, reg_dir=R.REG_DIR, out=OUT, clim=None, capturas=V.CAPTURAS):
         sys.path.insert(0, str(HERE))
         import semanal
         clim = semanal.climatologia_iso()
-    res = calcular(reg, ver, clim, hoy)
+    ahc_sin = cargar_ahc_sin(ahc_sin_ruta)
+    res = calcular(reg, ver, clim, hoy, ahc_sin=ahc_sin)
     fuentes = sorted({v["fuente"] for v in ver.values()})
     doc = {"generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "hoy": hoy.isoformat(),
            "aviso": "Descriptivo, pocas semanas; la evaluacion formal es el estudio 04 (fase B, config/thresholds_v4.json).",
@@ -120,6 +145,7 @@ def main(hoy: date, reg_dir=R.REG_DIR, out=OUT, clim=None, capturas=V.CAPTURAS):
                       "regla": "ultima captura de cada estacion y fecha civil", "ultimo_dia": max((k[1] for k in ver), default=None)},
            "metodos": METODOS, "registro_desde": min(reg).isoformat() if reg else None,
            "sin_propia_estacion_desde": sin_propia_desde(reg),
+           "prevision_ahc_sin_estacion": bool(ahc_sin),
            **res}
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

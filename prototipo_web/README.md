@@ -8,7 +8,7 @@ No es un estudio prerregistrado: es un **producto de prueba** que usa lo que ya 
 
 Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica y sin guardar datos personales**. El usuario pincha en el mapa o escribe sus coordenadas, elige cultivo y sistema de riego, y ve:
 
-1. **ET0 de la semana pasada** en su punto, corregida con HGB-S0, con su error publicado (MAE semanal ≈ 7–8 % de media en Baleares, 05.1).
+1. **ET0 de la semana pasada** en su punto, corregida con HGB-S0, con su error publicado (MAE de la suma semanal de la media HGB-S0 + IDW: 7,4 % en 2020–2025 y 6,1 % en 2026, 05.1).
 2. **Lluvia de la semana pasada** (Open-Meteo, con el aviso de que reparte la lluvia en más días, 05.1). Se sustituirá por lo que decida el 05.2.
 3. **ET0 prevista para la semana que viene**, de dos formas:
    - la previsión de Open-Meteo pasada por HGB-S0, marcada como **experimental** hasta que el 04 la valide;
@@ -53,7 +53,7 @@ Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica
 
 ## Lo que la página debe decir con honestidad
 
-- El error es **semanal ≈ 7–8 % de media en Baleares** (MAE de la suma semanal; sobre todo un sesgo propio de cada sitio, mayor lejos de las estaciones). Más allá de eso, lo que más se equivoca es la lluvia y el Kc.
+- El error es **semanal: 7,4 % (2020–2025) y 6,1 % (2026) en Baleares** (MAE de la suma semanal; sobre todo un sesgo propio de cada sitio, mayor lejos de las estaciones). Más allá de eso, lo que más se equivoca es la lluvia y el Kc.
 - La previsión es experimental.
 - Es una herramienta de apoyo, no sustituye al asesoramiento técnico.
 - Fuera de Baleares no hay error conocido.
@@ -109,7 +109,7 @@ Por encargo del chat director, todos los errores que muestra la web (y el bolet�
 
 | Cifra en la web | Valor | Origen |
 |---|---|---|
-| ET0 de la semana pasada (media HGB-S0 + IDW que sirve la web) | ≈ 7–8 % de media en Baleares | 05.1: MAE semanal 7,4 % (2020–2025) y 6,1 % (2026) |
+| ET0 de la semana pasada (media HGB-S0 + IDW que sirve la web) | 7,4 % (2020–2025) y 6,1 % (2026) | 05.1: MAE de la suma semanal / ET0 media, media S0 |
 | Previsión de la semana (× AHC) | ≈ 9 %, experimental | 04, exploratorio |
 | Climatología | ≈ 12 % | prueba del director |
 | Open-Meteo sin corregir | ~19 % por encima | 01 |
@@ -130,3 +130,15 @@ Antes la semana pasada decía «≈ 10 % (05.1)», que era el RMSE semanal de HG
 - **Marcador:** en cada estación, el modelo entrenado **sin su grupo** (10 grupos, `modelo_peninsula/`) y la IDW sin la estación. El 06.2 comprobó que el modelo completo da 0,15 puntos de ventaja en las estaciones que ya vio.
 - **Previsión:** Open-Meteo × AHC de la península (pool limpio, 2017–2019), «experimental, sin error conocido».
 - **Descarga diaria:** no se activa hasta que el chat del 07 confirme que ha acabado su descarga de Open-Meteo.
+
+## Textos revisados (06_catalan, director 16-12)
+
+Aplicadas en ES y CA las propuestas de `Capitulo-1/cierre_chatgpt/resultados/06_catalan.md`, por la prioridad del director:
+
+- **Cifras exactas con su método:** «error absoluto medio de la ET0 semanal, en relación con la ET0 media: 7,4 % (2020–2025) y 6,1 % (2026), estudio 05.1» (MAE de la suma semanal de la media HGB-S0 + IDW). Previsión del lunes: 8,6 % (RAW_AHC, `best_match`, 04 fase A); media histórica: 12,5 % (CLIMA, 04 fase A). Ya no aparece «7–8 %» ni «≈ 9 %» ni «≈ 12 %».
+- **Necesidad neta frente a agua a aplicar:** la cifra grande es el agua a aplicar (bruta, con la eficiencia); debajo, la necesidad neta del cultivo.
+- **«Sin datos personales»** quitado de la cabecera: el pie explica que el alta del boletín envía a Brevo el correo y los datos indicados. Formulario y política incluyen el caudal del riego.
+- **Leyenda de la versión ES:** el HTML estático ya tiene la leyenda con amarillo; los límites de altitud salen de los datos.
+- **Marcador de la previsión con AHC sin la estación:** en los días de previsión, el marcador usa la previsión cruda (`o`, ya guardada en el registro) × el AHC mensual medio de las **otras 8** estaciones (`datos/ahc_sin_estacion.json`, `semanal.py ahc-sin`, misma función `lc.mean_coefs` del 03.2 sin la evaluada). Se aplica también a las emisiones pasadas, porque `o` está en todas. La web sigue sirviendo el AHC de las 9. Efecto el 16-12 (8 casos): miércoles 16,0 → 16,9 %, viernes 15,9 → 16,4 %.
+- **Topónimos y mapa:** Santa Eulària des Riu, Calvià, s'Estany des Peix (los códigos IB01, IB10 e IB11 no cambian); título de pestaña, etiqueta del mapa, botones de zoom y marcadores traducidos; la política abre en el idioma activo.
+- **Suelos (comprobado antes de cambiar):** la segunda opción usa en `config/thresholds_v5.json` la clase T19 *Silty clay loam* (155 mm/m), así que «Franco-arcilloso» era inexacto: ahora «Franco arcillo-limoso» / «Franc argilós llimós». Los valores no cambian.
