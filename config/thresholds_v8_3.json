@@ -1,0 +1,35 @@
+{
+  "_comment": "Estudio 08.3, post hoc (2026-12-16): analisis pedidos por la revision externa 4 (articulo/REVISION_EXTERNA_4.md, seccion 5: E25-E29 y E31). No cambia ninguna hipotesis prerregistrada ni ningun veredicto; fija antes de calcular como se leera cada resultado en el articulo. Solo Baleares (9 estaciones), mismos datos, predicciones y cohortes que el 03.5, 08, 08.1 y 08.2; nada se reentrena salvo lo indicado.",
+  "version": "8.3",
+  "status": "CONGELADO",
+  "tipo": "post hoc, declarado",
+  "comun": {
+    "periodos": "2020-2025 (TEST) y 2026 (confirmacion), por separado",
+    "metricas": "RMSE diario (mm/dia) y MAE de la suma semanal (mm/semana y %), con abril-septiembre aparte",
+    "ic": "bootstrap de bloques estacion-anio (2020-2025) o estacion-mes (2026) pareado, 2000 replicas, semilla 20261126, y, como solidez, bootstrap de conglomerados por estacion y jackknife de estaciones (como el 08 y el 08.2)"
+  },
+  "E25_mezclas": {
+    "que": "MIX_FIS = 0,5 x PM con el viento calibrado (comparador fisico del 08.1) + 0,5 x IDW; MIX_AHC = 0,5 x OM x AHC + 0,5 x IDW. Ambas, con los mismos componentes ya calculados y sin la estacion evaluada; frente a la media HGB + IDW",
+    "regla": "Si MIX_FIS o MIX_AHC queda dentro de +-0,05 mm/dia (TOST, IC90) de la media HGB + IDW, el articulo dira que la ventaja de la media viene de combinar una correccion del sesgo con la red, no de HGB en particular; si la media gana con IC95 < 0 (y solidez por estacion), el articulo dira que HGB aporta algo frente a las mezclas sencillas; en otro caso, 'sin diferencia concluyente'"
+  },
+  "E26_sensibilidad": {
+    "que": "C1 y C2 (config/thresholds_v3_5.json) con: (a) peso igual por estacion (media de los errores por estacion); (b) sin IB08, sin IB10 y sin las dos; (c) dejando fuera cada mes de 2026 y cada anio de 2020-2025",
+    "regla": "descriptivo: se informa en cuantas variantes C1 y C2 mantienen el signo y el IC95 por debajo de 0; si alguna lo invierte, el articulo lo dice"
+  },
+  "E27_mm_pareados": {
+    "que": "diferencias semanales pareadas media - HGB y media - IDW en mm/semana, abril-septiembre, 2020-2025 y 2026",
+    "regla": "descriptivo, con IC"
+  },
+  "E28_sesgo_ventana": {
+    "que": "sesgo medio de HGB en enero-octubre de cada anio de 2020-2025 frente a enero-octubre de 2026, por estacion y en conjunto",
+    "regla": "si el sesgo de 2026 queda fuera del rango de los anios 2020-2025, el articulo mantiene 'el sesgo cambio en 2026'; si queda dentro, dira que el cambio no se distingue de la variacion entre anios"
+  },
+  "E29_et0_lluvia": {
+    "que": "matriz 2 x 2 del balance del 05 (ET0 SiAR o ET0 corregida x lluvia SiAR o lluvia de Open-Meteo) para un cultivo: el de mas estacion-anios del 05; error de la necesidad neta simulada anual en mm y %",
+    "regla": "descriptivo: reparte el error entre ET0 y lluvia"
+  },
+  "E31_detalles_riego": {
+    "que": "estacion-anios excluidos del balance (cuales y si son en verano), fraccion imputada, semanas perdidas, tomate entre campanias, vinia en IB05 en 2024 en mm y con signo, las 72 filas descartadas en 2026 y la diferencia 70.861 frente a 67.721",
+    "regla": "descriptivo"
+  }
+}
