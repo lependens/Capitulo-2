@@ -1,0 +1,3191 @@
+{
+  "cohorte": {
+    "CLM": {
+      "dias": 87362,
+      "estaciones": 40
+    },
+    "MU": {
+      "dias": 62772,
+      "estaciones": 29
+    },
+    "GAL": {
+      "dias": 8444,
+      "estaciones": 4
+    }
+  },
+  "filas_fuera_de_cohorte_por_motivo": {
+    "sin_pm_valida": 263,
+    "sin_S0": 0,
+    "sin_metodo_principal": 0
+  },
+  "regiones": {
+    "CLM": {
+      "n_dias": 87362,
+      "n_estaciones": 40,
+      "semanas": 12355,
+      "et0_semanal_media_mm": 23.40781264606807,
+      "margen_mm_sem": 1.1703906323034035,
+      "H7_0": {
+        "a": "HGB_S0_T",
+        "b": "OM_crudo",
+        "semanas": 12355,
+        "delta_mm_sem": -0.08840661475107403,
+        "ic95": [
+          -0.5360787930707052,
+          0.3610282284472203
+        ],
+        "ic90": [
+          -0.4571085084743096,
+          0.2833460195626446
+        ],
+        "delta_pct": -0.3776799485189153,
+        "margen_mm_sem": 1.1703906323034035,
+        "mejor": false,
+        "peor": false,
+        "tost_equivalente": true,
+        "cumple": false
+      },
+      "H7_1": {
+        "a": "HGB_S0_T",
+        "b": "HGB_S0_L",
+        "semanas": 12355,
+        "delta_mm_sem": 0.6721383496903881,
+        "ic95": [
+          0.22358131621289584,
+          1.1483250574836497
+        ],
+        "ic90": [
+          0.2983496271884559,
+          1.0781927305310433
+        ],
+        "delta_pct": 2.871427415509884,
+        "margen_mm_sem": 1.1703906323034035,
+        "mejor": false,
+        "peor": true,
+        "tost_equivalente": true,
+        "cumple": true
+      },
+      "H7_2": {
+        "media_T_vs_IDW": {
+          "a": "media_T",
+          "b": "IDW",
+          "semanas": 12355,
+          "delta_mm_sem": 0.5774818643748665,
+          "ic95": [
+            0.3673047095753229,
+            0.7776541211709953
+          ],
+          "ic90": [
+            0.39968008418170403,
+            0.7536689506893514
+          ],
+          "delta_pct": 2.4670475328324586,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "media_T_vs_HGB_S0_T": {
+          "a": "media_T",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": -1.1500023988376977,
+          "ic95": [
+            -1.3526397447806355,
+            -0.9519299308139266
+          ],
+          "ic90": [
+            -1.3242331218356365,
+            -0.9770986277925859
+          ],
+          "delta_pct": -4.912899877600779,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "cumple": false
+      },
+      "H7_3": {
+        "rmse_sem_pct": 19.861803430396165,
+        "umbral_a": 19.00433625,
+        "a": false,
+        "pct_sesgo": 60.0,
+        "umbral_b": 70.905512,
+        "b": true,
+        "prediccion_registrada_rmse_sem_pct": 15.203469,
+        "cumple": false
+      },
+      "H7_4": {
+        "a": "HGB_S0_T",
+        "b": "PM_VIENTO_T",
+        "semanas": 12355,
+        "delta_mm_sem": 0.9246255545845621,
+        "ic95": [
+          0.47159839362370765,
+          1.376442063572559
+        ],
+        "ic90": [
+          0.5443339594857245,
+          1.3003470214986286
+        ],
+        "delta_pct": 3.9500724333585957,
+        "margen_mm_sem": 1.1703906323034035,
+        "mejor": false,
+        "peor": true,
+        "tost_equivalente": false,
+        "cumple": false,
+        "veredicto": "PM_VIENTO mejor (IC95 > 0), por debajo del margen y sin equivalencia"
+      },
+      "sensibilidad": {
+        "H7_1": {
+          "jerarquico_rmse_semanal": {
+            "delta": 0.6721383496903881,
+            "ic95": [
+              -0.338373645929112,
+              1.7756744840218237
+            ],
+            "ic90": [
+              -0.23132729823412626,
+              1.611340686061628
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_2_IDW": {
+          "jerarquico_rmse_semanal": {
+            "delta": 0.5774818643748665,
+            "ic95": [
+              0.07269857780536762,
+              1.0747998776759682
+            ],
+            "ic90": [
+              0.16452512754773418,
+              0.9888313501322401
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_2_T": {
+          "jerarquico_rmse_semanal": {
+            "delta": -1.1500023988376977,
+            "ic95": [
+              -1.632693953331286,
+              -0.691059527546694
+            ],
+            "ic90": [
+              -1.5577485673966012,
+              -0.7439049979080918
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_4": {
+          "jerarquico_rmse_semanal": {
+            "delta": 0.9246255545845621,
+            "ic95": [
+              -0.13334144555821978,
+              2.076224393970334
+            ],
+            "ic90": [
+              0.010934349956667424,
+              1.860178465580301
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        }
+      },
+      "informativo": {
+        "H7_1_con_HGB_TERRENO_T": {
+          "a": "HGB_TERRENO_T",
+          "b": "HGB_S0_L",
+          "semanas": 12355,
+          "delta_mm_sem": -0.04130324515050399,
+          "ic95": [
+            -0.2319986105253031,
+            0.15768246461810842
+          ],
+          "ic90": [
+            -0.1942641562953434,
+            0.11988211447021516
+          ],
+          "delta_pct": -0.17645068240684977,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "cumple": true
+        },
+        "HGB_S0_TL_vs_HGB_S0_T": {
+          "a": "HGB_S0_TL",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": -0.38417381424064256,
+          "ic95": [
+            -0.549094259560486,
+            -0.22247120205242782
+          ],
+          "ic90": [
+            -0.5171279690960879,
+            -0.25084267047529846
+          ],
+          "delta_pct": -1.641220476468459,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "OM_AHC_T_vs_HGB_S0_T": {
+          "a": "OM_AHC_T",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": -1.164844198581502,
+          "ic95": [
+            -1.6062288003688165,
+            -0.7302904030412122
+          ],
+          "ic90": [
+            -1.531989008418889,
+            -0.8004061143552393
+          ],
+          "delta_pct": -4.976305202857844,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "OM_AHC_vecina_vs_HGB_S0_T": {
+          "a": "OM_AHC_vecina",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": -0.6660004085614601,
+          "ic95": [
+            -1.2143872447201183,
+            -0.1508940855956856
+          ],
+          "ic90": [
+            -1.1328686377855473,
+            -0.22260935532497222
+          ],
+          "delta_pct": -2.845205652623555,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "E5_crudo_vs_HGB_S0_T": {
+          "a": "E5_crudo",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": 0.005672339692086581,
+          "ic95": [
+            -0.40700361150234693,
+            0.4157442686338981
+          ],
+          "ic90": [
+            -0.3464347421938327,
+            0.34338207597487347
+          ],
+          "delta_pct": 0.02423267725974128,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "HGB_S0_E5_T_vs_HGB_S0_T": {
+          "a": "HGB_S0_E5_T",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": 0.10600111790211564,
+          "ic95": [
+            0.013380103394500131,
+            0.19981075667929754
+          ],
+          "ic90": [
+            0.026452951248413605,
+            0.18662984403695598
+          ],
+          "delta_pct": 0.45284503727400255,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "media_E5_T_vs_HGB_S0_T": {
+          "a": "media_E5_T",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": -1.1186715647147323,
+          "ic95": [
+            -1.3045265185088188,
+            -0.9271382502624221
+          ],
+          "ic90": [
+            -1.2761631431371103,
+            -0.9595217249573431
+          ],
+          "delta_pct": -4.779052112340968,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "media_wd_T_vs_HGB_S0_T": {
+          "a": "media_wd_T",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": -1.136377858868209,
+          "ic95": [
+            -1.3410337603601392,
+            -0.938759341399161
+          ],
+          "ic90": [
+            -1.3097083570393098,
+            -0.9650460348813096
+          ],
+          "delta_pct": -4.85469478097131,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "PM_vecina_vs_HGB_S0_T": {
+          "a": "PM_vecina",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": -1.1583741082109773,
+          "ic95": [
+            -1.6879175715893298,
+            -0.635573022737414
+          ],
+          "ic90": [
+            -1.599653224616352,
+            -0.7128203476608759
+          ],
+          "delta_pct": -4.948664472524114,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "PM_VIENTO_L_vs_HGB_S0_T": {
+          "a": "PM_VIENTO_L",
+          "b": "HGB_S0_T",
+          "semanas": 12355,
+          "delta_mm_sem": -1.0153373597951934,
+          "ic95": [
+            -1.4618856661950608,
+            -0.5655994373894768
+          ],
+          "ic90": [
+            -1.3883776923748579,
+            -0.6423833022134121
+          ],
+          "delta_pct": -4.337600335184436,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "HGB_S0_T_sin_altitud": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "HGB_S0_T",
+            "semanas": 12355,
+            "delta_mm_sem": -1.264124163753515,
+            "ic95": [
+              -1.6727354090603146,
+              -0.8691081082507606
+            ],
+            "ic90": [
+              -1.61246425418183,
+              -0.9245387317249648
+            ],
+            "delta_pct": -5.4004369518305095,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "IDW",
+            "semanas": 12355,
+            "delta_mm_sem": 0.4633600994590492,
+            "ic95": [
+              0.31408447249785953,
+              0.6147665323317152
+            ],
+            "ic90": [
+              0.33534377391507747,
+              0.5862454939271666
+            ],
+            "delta_pct": 1.979510458602727,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "PM_vecina",
+            "semanas": 12355,
+            "delta_mm_sem": -0.10575005554253769,
+            "ic95": [
+              -0.3636084400505517,
+              0.1579980042048434
+            ],
+            "ic90": [
+              -0.3283978371854253,
+              0.11760210147476806
+            ],
+            "delta_pct": -0.45177247930639547,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "HGB_S0_T",
+            "n": 87362,
+            "delta_mm_dia": -0.16039010400944798,
+            "ic95": [
+              -0.2155440419182218,
+              -0.10913620865395036
+            ],
+            "ic90": [
+              -0.20651183698865672,
+              -0.11564128004813691
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "IDW",
+            "n": 87362,
+            "delta_mm_dia": 0.0715317387802058,
+            "ic95": [
+              0.05200244716868273,
+              0.09103684783592368
+            ],
+            "ic90": [
+              0.054958680706811265,
+              0.08802972248515337
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 10.64774714650265,
+            "mae_sem_pct_b": 13.661034027322154,
+            "delta_pts": -3.0132868808195044,
+            "ic95_pts": [
+              -3.9629293604301505,
+              -2.065391103777116
+            ],
+            "semanas": 12355
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 10.64774714650265,
+            "mae_sem_pct_b": 8.93742439926409,
+            "delta_pts": 1.7103227472385596,
+            "ic95_pts": [
+              1.2314324439860944,
+              2.1906643477613783
+            ],
+            "semanas": 12355
+          }
+        },
+        "HGB_S0_T_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 12355,
+            "delta_mm_sem": -0.5678493186752727,
+            "ic95": [
+              -0.952829390464912,
+              -0.22732797647224168
+            ],
+            "ic90": [
+              -0.887433465317115,
+              -0.2658644452972109
+            ],
+            "delta_pct": -2.4258965468550824,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "IDW",
+            "semanas": 12355,
+            "delta_mm_sem": 1.1596349445372915,
+            "ic95": [
+              0.9248664007670351,
+              1.38760397746993
+            ],
+            "ic90": [
+              0.9585042300570409,
+              1.3530007757878075
+            ],
+            "delta_pct": 4.9540508635781535,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": false
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 12355,
+            "delta_mm_sem": 0.5905247895357046,
+            "ic95": [
+              0.2509368314130648,
+              0.9302173634209872
+            ],
+            "ic90": [
+              0.30536422683422154,
+              0.8827489799807575
+            ],
+            "delta_pct": 2.522767925669031,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 87362,
+            "delta_mm_dia": -0.07424250982580638,
+            "ic95": [
+              -0.12583242320061735,
+              -0.029765753885304943
+            ],
+            "ic90": [
+              -0.11637025815104975,
+              -0.03475082338179163
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "IDW",
+            "n": 87362,
+            "delta_mm_dia": 0.1576793329638474,
+            "ic95": [
+              0.12745674382983235,
+              0.18660123496730957
+            ],
+            "ic90": [
+              0.1322070152025587,
+              0.18201626601385928
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 12.73178555274149,
+            "mae_sem_pct_b": 13.661034027322154,
+            "delta_pts": -0.9292484745806633,
+            "ic95_pts": [
+              -1.6006804901206788,
+              -0.39023775004355743
+            ],
+            "semanas": 12355
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 12.73178555274149,
+            "mae_sem_pct_b": 8.93742439926409,
+            "delta_pts": 3.7943611534774,
+            "ic95_pts": [
+              2.9984206316778215,
+              4.623457956759612
+            ],
+            "semanas": 12355
+          }
+        },
+        "HGB_S0_T_sin_altitud_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 12355,
+            "delta_mm_sem": -1.3367523023526577,
+            "ic95": [
+              -1.7471147871452841,
+              -0.9404470694181746
+            ],
+            "ic90": [
+              -1.6876045126813815,
+              -0.9938942805072754
+            ],
+            "delta_pct": -5.710710020473438,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "IDW",
+            "semanas": 12355,
+            "delta_mm_sem": 0.39073196085990647,
+            "ic95": [
+              0.24949075263722814,
+              0.5322454068507818
+            ],
+            "ic90": [
+              0.27024192077569614,
+              0.5084226262224846
+            ],
+            "delta_pct": 1.6692373899597992,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 12355,
+            "delta_mm_sem": -0.17837819414168044,
+            "ic95": [
+              -0.42647731046098813,
+              0.07927866810921823
+            ],
+            "ic90": [
+              -0.39473566616116773,
+              0.04107869779302898
+            ],
+            "delta_pct": -0.7620455479493234,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 87362,
+            "delta_mm_dia": -0.17011643870987714,
+            "ic95": [
+              -0.2257216709102665,
+              -0.11843738919490548
+            ],
+            "ic90": [
+              -0.21640074752339641,
+              -0.12525640470574326
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "IDW",
+            "n": 87362,
+            "delta_mm_dia": 0.06180540407977664,
+            "ic95": [
+              0.043358757216046415,
+              0.08012230955703764
+            ],
+            "ic90": [
+              0.04595124445628917,
+              0.07755631400893828
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 10.425259425207795,
+            "mae_sem_pct_b": 13.661034027322154,
+            "delta_pts": -3.2357746021143607,
+            "ic95_pts": [
+              -4.202902323229536,
+              -2.2674243301877692
+            ],
+            "semanas": 12355
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 10.425259425207795,
+            "mae_sem_pct_b": 8.93742439926409,
+            "delta_pts": 1.487835025943703,
+            "ic95_pts": [
+              1.0400561002969626,
+              1.9377637767116063
+            ],
+            "semanas": 12355
+          }
+        },
+        "media_T_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 12355,
+            "delta_mm_sem": -1.4181510696309694,
+            "ic95": [
+              -1.8012049150610692,
+              -1.0711091274013396
+            ],
+            "ic90": [
+              -1.732392549594007,
+              -1.121181422071048
+            ],
+            "delta_pct": -6.058451898405737,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_IDW_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "IDW",
+            "semanas": 12355,
+            "delta_mm_sem": 0.30933319358159483,
+            "ic95": [
+              0.1696973471200242,
+              0.43694083566051406
+            ],
+            "ic90": [
+              0.19295140740502595,
+              0.41594872970035685
+            ],
+            "delta_pct": 1.3214955120274987,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 12355,
+            "delta_mm_sem": -0.25977696141999207,
+            "ic95": [
+              -0.5315358724246443,
+              0.02091204676507253
+            ],
+            "ic90": [
+              -0.4856501217637839,
+              -0.02281585219719376
+            ],
+            "delta_pct": -1.1097874258816238,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "media_T_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 87362,
+            "delta_mm_dia": -0.20145628247468872,
+            "ic95": [
+              -0.25268815308597925,
+              -0.15617930524209506
+            ],
+            "ic90": [
+              -0.24344283124562152,
+              -0.16210753594258437
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "media_T_sin_J01",
+            "b": "IDW",
+            "n": 87362,
+            "delta_mm_dia": 0.030465560314965057,
+            "ic95": [
+              0.013605320193758534,
+              0.045832874743548
+            ],
+            "ic90": [
+              0.01627340402822199,
+              0.04363557858893483
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 10.011227206604527,
+            "mae_sem_pct_b": 13.661034027322154,
+            "delta_pts": -3.6498068207176284,
+            "ic95_pts": [
+              -4.4068874378615845,
+              -2.9796130484960472
+            ],
+            "semanas": 12355
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 10.011227206604527,
+            "mae_sem_pct_b": 8.93742439926409,
+            "delta_pts": 1.073802807340435,
+            "ic95_pts": [
+              0.620172596815326,
+              1.5325217579592385
+            ],
+            "semanas": 12355
+          }
+        },
+        "M_estrella": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "M_estrella",
+            "b": "HGB_S0_T",
+            "semanas": 12355,
+            "delta_mm_sem": -1.5287492621682337,
+            "ic95": [
+              -1.9519430800604316,
+              -1.1160525363087104
+            ],
+            "ic90": [
+              -1.882026580432046,
+              -1.1779127552035866
+            ],
+            "delta_pct": -6.530935996811413,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_IDW_semanal": {
+            "a": "M_estrella",
+            "b": "IDW",
+            "semanas": 12355,
+            "delta_mm_sem": 0.1987350010443305,
+            "ic95": [
+              0.08836779552461235,
+              0.3190606278441653
+            ],
+            "ic90": [
+              0.10010376693433051,
+              0.2964090336721923
+            ],
+            "delta_pct": 0.8490114136218235,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "M_estrella",
+            "b": "PM_vecina",
+            "semanas": 12355,
+            "delta_mm_sem": -0.3703751539572564,
+            "ic95": [
+              -0.6061820400517266,
+              -0.1276498139838353
+            ],
+            "ic90": [
+              -0.5737192649128935,
+              -0.16775833219326536
+            ],
+            "delta_pct": -1.5822715242872991,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "M_estrella",
+            "b": "HGB_S0_T",
+            "n": 87362,
+            "delta_mm_dia": -0.19182923236887817,
+            "ic95": [
+              -0.24882800929698917,
+              -0.13773022923088254
+            ],
+            "ic90": [
+              -0.23834901932570524,
+              -0.1455633023993506
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "M_estrella",
+            "b": "IDW",
+            "n": 87362,
+            "delta_mm_dia": 0.04009261042077561,
+            "ic95": [
+              0.024904825232492996,
+              0.056258367255541265
+            ],
+            "ic90": [
+              0.026646894692432893,
+              0.053545367943987184
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 9.669503995463396,
+            "mae_sem_pct_b": 13.661034027322154,
+            "delta_pts": -3.9915300318587605,
+            "ic95_pts": [
+              -5.0354226999445055,
+              -2.981770641617074
+            ],
+            "semanas": 12355
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 9.669503995463396,
+            "mae_sem_pct_b": 8.93742439926409,
+            "delta_pts": 0.7320795961993037,
+            "ic95_pts": [
+              0.4021270617608617,
+              1.0720092488450794
+            ],
+            "semanas": 12355
+          }
+        },
+        "media_M_estrella": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "media_M_estrella",
+            "b": "HGB_S0_T",
+            "semanas": 12355,
+            "delta_mm_sem": -1.7339022739667844,
+            "ic95": [
+              -2.141774194136968,
+              -1.3294789243009209
+            ],
+            "ic90": [
+              -2.0714633967495413,
+              -1.3925743094740908
+            ],
+            "delta_pct": -7.407365652587095,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_IDW_semanal": {
+            "a": "media_M_estrella",
+            "b": "IDW",
+            "semanas": 12355,
+            "delta_mm_sem": -0.006418010754220216,
+            "ic95": [
+              -0.06279379520652623,
+              0.05466613447827691
+            ],
+            "ic90": [
+              -0.056640352081805,
+              0.04247875420266455
+            ],
+            "delta_pct": -0.02741824215385747,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "media_M_estrella",
+            "b": "PM_vecina",
+            "semanas": 12355,
+            "delta_mm_sem": -0.5755281657558071,
+            "ic95": [
+              -0.7929348149597467,
+              -0.34563156341103674
+            ],
+            "ic90": [
+              -0.7575970191930581,
+              -0.3837228869719614
+            ],
+            "delta_pct": -2.45870118006298,
+            "margen_mm_sem": 1.1703906323034035,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "media_M_estrella",
+            "b": "HGB_S0_T",
+            "n": 87362,
+            "delta_mm_dia": -0.23877276546563608,
+            "ic95": [
+              -0.2930905118140332,
+              -0.18589883130186313
+            ],
+            "ic90": [
+              -0.283879865172598,
+              -0.19387604525337834
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "media_M_estrella",
+            "b": "IDW",
+            "n": 87362,
+            "delta_mm_dia": -0.006850922675982307,
+            "ic95": [
+              -0.014814995250252368,
+              0.0012724887344861431
+            ],
+            "ic90": [
+              -0.013646997586201045,
+              -0.0002667823635415287
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 8.991508307765994,
+            "mae_sem_pct_b": 13.661034027322154,
+            "delta_pts": -4.6695257195561615,
+            "ic95_pts": [
+              -5.703786529497539,
+              -3.6899278971686527
+            ],
+            "semanas": 12355
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 8.991508307765994,
+            "mae_sem_pct_b": 8.93742439926409,
+            "delta_pts": 0.0540839085019023,
+            "ic95_pts": [
+              -0.11980434419250098,
+              0.23474129848846936
+            ],
+            "semanas": 12355
+          }
+        }
+      },
+      "estaciones_peor_que_OM": {
+        "HGB_S0_T": 12,
+        "HGB_S0_T_sin_J01": 12
+      },
+      "pct_filas_fuera_de_dominio": 17.279824179849363
+    },
+    "MU": {
+      "n_dias": 62772,
+      "n_estaciones": 29,
+      "semanas": 8861,
+      "et0_semanal_media_mm": 25.036239502455707,
+      "margen_mm_sem": 1.2518119751227854,
+      "H7_0": {
+        "a": "HGB_S0_T",
+        "b": "OM_crudo",
+        "semanas": 8861,
+        "delta_mm_sem": -0.914296285199026,
+        "ic95": [
+          -1.1478324429453652,
+          -0.6887963623375227
+        ],
+        "ic90": [
+          -1.1047155153416763,
+          -0.7198609272958761
+        ],
+        "delta_pct": -3.651891431655885,
+        "margen_mm_sem": 1.2518119751227854,
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": true,
+        "cumple": true
+      },
+      "H7_1": {
+        "a": "HGB_S0_T",
+        "b": "HGB_S0_L",
+        "semanas": 8861,
+        "delta_mm_sem": -1.111429173266794,
+        "ic95": [
+          -1.3746662187643874,
+          -0.812571208111487
+        ],
+        "ic90": [
+          -1.3275362313278356,
+          -0.8566255103427544
+        ],
+        "delta_pct": -4.4392815988111085,
+        "margen_mm_sem": 1.2518119751227854,
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": false,
+        "cumple": true
+      },
+      "H7_2": {
+        "media_T_vs_IDW": {
+          "a": "media_T",
+          "b": "IDW",
+          "semanas": 8861,
+          "delta_mm_sem": -0.2621875445919053,
+          "ic95": [
+            -0.35041373784729285,
+            -0.16952548183411198
+          ],
+          "ic90": [
+            -0.33787891738339837,
+            -0.18241778749467483
+          ],
+          "delta_pct": -1.0472321315115567,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "media_T_vs_HGB_S0_T": {
+          "a": "media_T",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": -0.16303462233153265,
+          "ic95": [
+            -0.2396599007055995,
+            -0.09113355140495072
+          ],
+          "ic90": [
+            -0.2275995536151674,
+            -0.1002300540237521
+          ],
+          "delta_pct": -0.651194530694361,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "cumple": true
+      },
+      "H7_3": {
+        "rmse_sem_pct": 10.510631286740265,
+        "umbral_a": 19.00433625,
+        "a": true,
+        "pct_sesgo": 51.724137931034484,
+        "umbral_b": 70.905512,
+        "b": true,
+        "prediccion_registrada_rmse_sem_pct": 15.203469,
+        "cumple": true
+      },
+      "H7_4": {
+        "a": "HGB_S0_T",
+        "b": "PM_VIENTO_T",
+        "semanas": 8861,
+        "delta_mm_sem": -0.30695461750208386,
+        "ic95": [
+          -0.4822807272446016,
+          -0.1508254716803256
+        ],
+        "ic90": [
+          -0.4501846453400934,
+          -0.16919472343718225
+        ],
+        "delta_pct": -1.2260412250488972,
+        "margen_mm_sem": 1.2518119751227854,
+        "mejor": true,
+        "peor": false,
+        "tost_equivalente": true,
+        "cumple": false,
+        "veredicto": "equivalentes"
+      },
+      "sensibilidad": {
+        "H7_1": {
+          "jerarquico_rmse_semanal": {
+            "delta": -1.1114291732667945,
+            "ic95": [
+              -1.7357790220975786,
+              -0.45528984537267064
+            ],
+            "ic90": [
+              -1.6359209275598916,
+              -0.553238459665858
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_2_IDW": {
+          "jerarquico_rmse_semanal": {
+            "delta": -0.2621875445919053,
+            "ic95": [
+              -0.46721676866977424,
+              -0.0711415600463432
+            ],
+            "ic90": [
+              -0.43841443653219564,
+              -0.10024997230154283
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_2_T": {
+          "jerarquico_rmse_semanal": {
+            "delta": -0.16303462233153265,
+            "ic95": [
+              -0.31757849923843356,
+              -0.016525680020164347
+            ],
+            "ic90": [
+              -0.2898429123117754,
+              -0.03861415473935592
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_4": {
+          "jerarquico_rmse_semanal": {
+            "delta": -0.30695461750208386,
+            "ic95": [
+              -0.6842409995861118,
+              0.055406704932699696
+            ],
+            "ic90": [
+              -0.6226178141154217,
+              -0.00528228340758015
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        }
+      },
+      "informativo": {
+        "H7_1_con_HGB_TERRENO_T": {
+          "a": "HGB_TERRENO_T",
+          "b": "HGB_S0_L",
+          "semanas": 8861,
+          "delta_mm_sem": -0.9988681933779016,
+          "ic95": [
+            -1.2300389433032877,
+            -0.7418548439746373
+          ],
+          "ic90": [
+            -1.191401455394583,
+            -0.7816258495632462
+          ],
+          "delta_pct": -3.9896893991604707,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "cumple": true
+        },
+        "HGB_S0_TL_vs_HGB_S0_T": {
+          "a": "HGB_S0_TL",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": -0.0141775045414132,
+          "ic95": [
+            -0.09082969880880512,
+            0.06375755714194675
+          ],
+          "ic90": [
+            -0.08083919232053456,
+            0.05215781562631487
+          ],
+          "delta_pct": -0.056627931443228856,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "OM_AHC_T_vs_HGB_S0_T": {
+          "a": "OM_AHC_T",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": 0.2241004645660052,
+          "ic95": [
+            0.10751664334182799,
+            0.351495026946833
+          ],
+          "ic90": [
+            0.12437816594262233,
+            0.3274887533924304
+          ],
+          "delta_pct": 0.8951043328373018,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "OM_AHC_vecina_vs_HGB_S0_T": {
+          "a": "OM_AHC_vecina",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": 1.3253875728252673,
+          "ic95": [
+            1.065220983086251,
+            1.586311824671905
+          ],
+          "ic90": [
+            1.105764536480793,
+            1.544966268675316
+          ],
+          "delta_pct": 5.2938763934386595,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": false
+        },
+        "E5_crudo_vs_HGB_S0_T": {
+          "a": "E5_crudo",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": 1.0570789818250348,
+          "ic95": [
+            0.8076521490528896,
+            1.3132339837746907
+          ],
+          "ic90": [
+            0.8429592914783194,
+            1.267351141297628
+          ],
+          "delta_pct": 4.2221955167082905,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": false
+        },
+        "HGB_S0_E5_T_vs_HGB_S0_T": {
+          "a": "HGB_S0_E5_T",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": 0.15446166770252878,
+          "ic95": [
+            0.05882291602661018,
+            0.2490346988825052
+          ],
+          "ic90": [
+            0.07393285530633305,
+            0.23236690871103227
+          ],
+          "delta_pct": 0.6169523489635025,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "media_E5_T_vs_HGB_S0_T": {
+          "a": "media_E5_T",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": -0.07736285781153818,
+          "ic95": [
+            -0.18244833773449143,
+            0.02986613957692515
+          ],
+          "ic90": [
+            -0.1686096921425499,
+            0.01312129336732208
+          ],
+          "delta_pct": -0.30900350591369746,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "media_wd_T_vs_HGB_S0_T": {
+          "a": "media_wd_T",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": -0.16303462233153265,
+          "ic95": [
+            -0.2396599007055995,
+            -0.09113355140495072
+          ],
+          "ic90": [
+            -0.2275995536151674,
+            -0.1002300540237521
+          ],
+          "delta_pct": -0.651194530694361,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "PM_vecina_vs_HGB_S0_T": {
+          "a": "PM_vecina",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": 1.015593408258121,
+          "ic95": [
+            0.7903328565395517,
+            1.2444776712391188
+          ],
+          "ic90": [
+            0.8289825683110202,
+            1.2033177866572924
+          ],
+          "delta_pct": 4.056493420900952,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "PM_VIENTO_L_vs_HGB_S0_T": {
+          "a": "PM_VIENTO_L",
+          "b": "HGB_S0_T",
+          "semanas": 8861,
+          "delta_mm_sem": 0.32493179152740703,
+          "ic95": [
+            0.16850517681240967,
+            0.49264352862508193
+          ],
+          "ic90": [
+            0.19132943525486723,
+            0.46536544016858905
+          ],
+          "delta_pct": 1.2978458346171984,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "HGB_S0_T_sin_altitud": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "HGB_S0_T",
+            "semanas": 8861,
+            "delta_mm_sem": 0.05065298440555743,
+            "ic95": [
+              -0.06068517690606144,
+              0.16980899617398976
+            ],
+            "ic90": [
+              -0.04386879890101014,
+              0.15155412055015563
+            ],
+            "delta_pct": 0.202318660518442,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "IDW",
+            "semanas": 8861,
+            "delta_mm_sem": -0.04849993785481521,
+            "ic95": [
+              -0.1819395847781478,
+              0.08530717865980782
+            ],
+            "ic90": [
+              -0.15916480954967346,
+              0.05608406664423999
+            ],
+            "delta_pct": -0.1937189402987539,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "PM_vecina",
+            "semanas": 8861,
+            "delta_mm_sem": -0.9649404238525636,
+            "ic95": [
+              -1.1915307120944487,
+              -0.742432921183756
+            ],
+            "ic90": [
+              -1.1527742616447083,
+              -0.7820222818480927
+            ],
+            "delta_pct": -3.8541747603825103,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "HGB_S0_T",
+            "n": 62772,
+            "delta_mm_dia": 0.005484041988763955,
+            "ic95": [
+              -0.0071935090704158215,
+              0.019070895689744228
+            ],
+            "ic90": [
+              -0.005338953894460968,
+              0.016990860159621445
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "IDW",
+            "n": 62772,
+            "delta_mm_dia": 0.0390339737989675,
+            "ic95": [
+              0.021457191380173823,
+              0.05602906462359742
+            ],
+            "ic90": [
+              0.024425992874702113,
+              0.0529438687675362
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 8.367513207336597,
+            "mae_sem_pct_b": 8.214047758922158,
+            "delta_pts": 0.15346544841444024,
+            "ic95_pts": [
+              -0.2321626744690982,
+              0.5522959571486294
+            ],
+            "semanas": 8861
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 8.367513207336597,
+            "mae_sem_pct_b": 8.512639297253195,
+            "delta_pts": -0.14512608991659787,
+            "ic95_pts": [
+              -0.5886023825472514,
+              0.2750961748495538
+            ],
+            "semanas": 8861
+          }
+        },
+        "HGB_S0_T_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 8861,
+            "delta_mm_sem": -0.004339241263490834,
+            "ic95": [
+              -0.012410895328063299,
+              0.0038800209900246656
+            ],
+            "ic90": [
+              -0.011181398420405997,
+              0.0026109550447170893
+            ],
+            "delta_pct": -0.01733184116194932,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "IDW",
+            "semanas": 8861,
+            "delta_mm_sem": -0.10349216352386348,
+            "ic95": [
+              -0.24880545855678543,
+              0.04469739169485452
+            ],
+            "ic90": [
+              -0.22473990618370182,
+              0.025124416646391465
+            ],
+            "delta_pct": -0.4133694419791452,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 8861,
+            "delta_mm_sem": -1.019932649521612,
+            "ic95": [
+              -1.2448514509219557,
+              -0.7961075965250795
+            ],
+            "ic90": [
+              -1.2063583677757623,
+              -0.8322636665451459
+            ],
+            "delta_pct": -4.073825262062901,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 62772,
+            "delta_mm_dia": -0.00045935099911942334,
+            "ic95": [
+              -0.001369945736007358,
+              0.00045775900235013297
+            ],
+            "ic90": [
+              -0.0012482666753823035,
+              0.00033834534318022684
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "IDW",
+            "n": 62772,
+            "delta_mm_dia": 0.033090580811084125,
+            "ic95": [
+              0.014095661106156012,
+              0.05227906608484106
+            ],
+            "ic90": [
+              0.017051062197114202,
+              0.049549833249068684
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 8.187168273068199,
+            "mae_sem_pct_b": 8.214047758922158,
+            "delta_pts": -0.026879485853958857,
+            "ic95_pts": [
+              -0.0530531749963296,
+              0.0018453599141192312
+            ],
+            "semanas": 8861
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 8.187168273068199,
+            "mae_sem_pct_b": 8.512639297253195,
+            "delta_pts": -0.3254710241849969,
+            "ic95_pts": [
+              -0.8214926477455542,
+              0.1877623578349981
+            ],
+            "semanas": 8861
+          }
+        },
+        "HGB_S0_T_sin_altitud_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 8861,
+            "delta_mm_sem": 0.051416054993705274,
+            "ic95": [
+              -0.06166668502047601,
+              0.17393015152424338
+            ],
+            "ic90": [
+              -0.04354412146746569,
+              0.15227298898298564
+            ],
+            "delta_pct": 0.2053665247477045,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "IDW",
+            "semanas": 8861,
+            "delta_mm_sem": -0.04773686726666737,
+            "ic95": [
+              -0.17999216706469762,
+              0.08625600571299318
+            ],
+            "ic90": [
+              -0.15947628608803238,
+              0.05711407098699836
+            ],
+            "delta_pct": -0.19067107606949138,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 8861,
+            "delta_mm_sem": -0.9641773532644158,
+            "ic95": [
+              -1.1919666918535958,
+              -0.7405934387715958
+            ],
+            "ic90": [
+              -1.1518069796814434,
+              -0.7802827194044328
+            ],
+            "delta_pct": -3.8511268961532474,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 62772,
+            "delta_mm_dia": 0.00504894142667911,
+            "ic95": [
+              -0.007544525161606241,
+              0.01874839544984586
+            ],
+            "ic90": [
+              -0.0057350673708521345,
+              0.016445574608771624
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "IDW",
+            "n": 62772,
+            "delta_mm_dia": 0.03859887323688266,
+            "ic95": [
+              0.02111393444836841,
+              0.05577505568097868
+            ],
+            "ic90": [
+              0.023922281386330395,
+              0.052661424138929505
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 8.367632183094196,
+            "mae_sem_pct_b": 8.214047758922158,
+            "delta_pts": 0.15358442417203846,
+            "ic95_pts": [
+              -0.22943995753777394,
+              0.5588470599445664
+            ],
+            "semanas": 8861
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 8.367632183094196,
+            "mae_sem_pct_b": 8.512639297253195,
+            "delta_pts": -0.14500711415899964,
+            "ic95_pts": [
+              -0.5885665804677411,
+              0.2770274181202085
+            ],
+            "semanas": 8861
+          }
+        },
+        "media_T_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 8861,
+            "delta_mm_sem": -0.1666228890335315,
+            "ic95": [
+              -0.2432323570301847,
+              -0.09513396163261668
+            ],
+            "ic90": [
+              -0.2312398747729697,
+              -0.10419236407918
+            ],
+            "delta_pct": -0.6655268216985547,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "IDW",
+            "semanas": 8861,
+            "delta_mm_sem": -0.26577581129390415,
+            "ic95": [
+              -0.35601255880136823,
+              -0.17075527359239012
+            ],
+            "ic90": [
+              -0.34263899473504233,
+              -0.18577400331757804
+            ],
+            "delta_pct": -1.0615644225157506,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 8861,
+            "delta_mm_sem": -1.1822162972916526,
+            "ic95": [
+              -1.364579508302979,
+              -1.0021824841525915
+            ],
+            "ic90": [
+              -1.3366100052046377,
+              -1.024990797240338
+            ],
+            "delta_pct": -4.722020242599507,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "media_T_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 62772,
+            "delta_mm_dia": -0.05797948616028076,
+            "ic95": [
+              -0.06737306024280942,
+              -0.04884643810060497
+            ],
+            "ic90": [
+              -0.06570441548535111,
+              -0.05007462084658458
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "media_T_sin_J01",
+            "b": "IDW",
+            "n": 62772,
+            "delta_mm_dia": -0.02442955435007721,
+            "ic95": [
+              -0.036613814624334565,
+              -0.01168114785448295
+            ],
+            "ic90": [
+              -0.03465930680027593,
+              -0.013615940756026165
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 7.640971232019658,
+            "mae_sem_pct_b": 8.214047758922158,
+            "delta_pts": -0.5730765269024994,
+            "ic95_pts": [
+              -0.8422659231014946,
+              -0.3041257558378862
+            ],
+            "semanas": 8861
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 7.640971232019658,
+            "mae_sem_pct_b": 8.512639297253195,
+            "delta_pts": -0.8716680652335376,
+            "ic95_pts": [
+              -1.173929936345844,
+              -0.5657308141912677
+            ],
+            "semanas": 8861
+          }
+        },
+        "M_estrella": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "M_estrella",
+            "b": "HGB_S0_T",
+            "semanas": 8861,
+            "delta_mm_sem": 0.15763004443090844,
+            "ic95": [
+              0.034027211946291235,
+              0.28988722188503874
+            ],
+            "ic90": [
+              0.05031050495350986,
+              0.26634347342750875
+            ],
+            "delta_pct": 0.6296075112056949,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "M_estrella",
+            "b": "IDW",
+            "semanas": 8861,
+            "delta_mm_sem": 0.0584771221705358,
+            "ic95": [
+              -0.08729982349855772,
+              0.20320010751646034
+            ],
+            "ic90": [
+              -0.06345981794944582,
+              0.1792915286300358
+            ],
+            "delta_pct": 0.23356991038849906,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "M_estrella",
+            "b": "PM_vecina",
+            "semanas": 8861,
+            "delta_mm_sem": -0.8579633638272126,
+            "ic95": [
+              -1.0962303374049305,
+              -0.610275669713755
+            ],
+            "ic90": [
+              -1.0616024954639363,
+              -0.662642871490498
+            ],
+            "delta_pct": -3.4268859096952573,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "M_estrella",
+            "b": "HGB_S0_T",
+            "n": 62772,
+            "delta_mm_dia": 0.016907566766824367,
+            "ic95": [
+              0.0027705522098918412,
+              0.03186428683591666
+            ],
+            "ic90": [
+              0.00511777998717243,
+              0.02920757930887908
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "M_estrella",
+            "b": "IDW",
+            "n": 62772,
+            "delta_mm_dia": 0.050457498577027915,
+            "ic95": [
+              0.03127383833646032,
+              0.06926179813255291
+            ],
+            "ic90": [
+              0.03426307169743869,
+              0.06602885840655355
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 8.610176004128249,
+            "mae_sem_pct_b": 8.214047758922158,
+            "delta_pts": 0.39612824520609147,
+            "ic95_pts": [
+              -0.016259487802096934,
+              0.8470402121694582
+            ],
+            "semanas": 8861
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 8.610176004128249,
+            "mae_sem_pct_b": 8.512639297253195,
+            "delta_pts": 0.09753670687505338,
+            "ic95_pts": [
+              -0.4012435094640076,
+              0.5899758971719837
+            ],
+            "semanas": 8861
+          }
+        },
+        "media_M_estrella": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "media_M_estrella",
+            "b": "HGB_S0_T",
+            "semanas": 8861,
+            "delta_mm_sem": -0.016252018670338764,
+            "ic95": [
+              -0.14599906651816363,
+              0.10913567869527396
+            ],
+            "ic90": [
+              -0.12177238956355194,
+              0.09086633779011137
+            ],
+            "delta_pct": -0.06491397667267348,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "media_M_estrella",
+            "b": "IDW",
+            "semanas": 8861,
+            "delta_mm_sem": -0.11540494093071141,
+            "ic95": [
+              -0.19800276279180043,
+              -0.03647149224645374
+            ],
+            "ic90": [
+              -0.18350640187804823,
+              -0.049043640896795894
+            ],
+            "delta_pct": -0.46095157748986937,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "media_M_estrella",
+            "b": "PM_vecina",
+            "semanas": 8861,
+            "delta_mm_sem": -1.0318454269284598,
+            "ic95": [
+              -1.2200964539320398,
+              -0.8450487646443586
+            ],
+            "ic90": [
+              -1.189568090576543,
+              -0.8753388596522136
+            ],
+            "delta_pct": -4.121407397573625,
+            "margen_mm_sem": 1.2518119751227854,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "media_M_estrella",
+            "b": "HGB_S0_T",
+            "n": 62772,
+            "delta_mm_dia": -0.04093584737450079,
+            "ic95": [
+              -0.05591588276415061,
+              -0.02604747342466371
+            ],
+            "ic90": [
+              -0.05347536427549403,
+              -0.028143342524028416
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "media_M_estrella",
+            "b": "IDW",
+            "n": 62772,
+            "delta_mm_dia": -0.007385915564297241,
+            "ic95": [
+              -0.01909767757052709,
+              0.0034505533857780166
+            ],
+            "ic90": [
+              -0.01669368143874213,
+              0.0017823011843522522
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 8.151030930489545,
+            "mae_sem_pct_b": 8.214047758922158,
+            "delta_pts": -0.06301682843261164,
+            "ic95_pts": [
+              -0.47911744033691633,
+              0.35563878409439054
+            ],
+            "semanas": 8861
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 8.151030930489545,
+            "mae_sem_pct_b": 8.512639297253195,
+            "delta_pts": -0.3616083667636497,
+            "ic95_pts": [
+              -0.6270539695297127,
+              -0.09933488741600692
+            ],
+            "semanas": 8861
+          }
+        }
+      },
+      "estaciones_peor_que_OM": {
+        "HGB_S0_T": 7,
+        "HGB_S0_T_sin_J01": 7
+      },
+      "pct_filas_fuera_de_dominio": 5.529535461670808
+    },
+    "GAL": {
+      "n_dias": 8444,
+      "n_estaciones": 4,
+      "semanas": 1159,
+      "et0_semanal_media_mm": 15.393080299284515,
+      "margen_mm_sem": 0.7696540149642258,
+      "H7_0": {
+        "a": "HGB_S0_T",
+        "b": "OM_crudo",
+        "semanas": 1159,
+        "delta_mm_sem": 0.6561388437587143,
+        "ic95": [
+          0.3280398219781727,
+          1.0189513944104196
+        ],
+        "ic90": [
+          0.3769600179678401,
+          0.9500569211920116
+        ],
+        "delta_pct": 4.262557142570174,
+        "margen_mm_sem": 0.7696540149642258,
+        "mejor": false,
+        "peor": true,
+        "tost_equivalente": false,
+        "cumple": false
+      },
+      "H7_1": {
+        "a": "HGB_S0_T",
+        "b": "HGB_S0_L",
+        "semanas": 1159,
+        "delta_mm_sem": 1.9247255583519145,
+        "ic95": [
+          1.6903525084656148,
+          2.2217608812106358
+        ],
+        "ic90": [
+          1.7184328767297106,
+          2.177432917155661
+        ],
+        "delta_pct": 12.503836275325463,
+        "margen_mm_sem": 0.7696540149642258,
+        "mejor": false,
+        "peor": true,
+        "tost_equivalente": false,
+        "cumple": false
+      },
+      "H7_2": {
+        "media_T_vs_IDW": {
+          "a": "media_T",
+          "b": "IDW",
+          "semanas": 1159,
+          "delta_mm_sem": -0.8178520783155907,
+          "ic95": [
+            -0.9769319374175595,
+            -0.6474037124627178
+          ],
+          "ic90": [
+            -0.9512234288462833,
+            -0.6784471013204622
+          ],
+          "delta_pct": -5.313115129748301,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "media_T_vs_HGB_S0_T": {
+          "a": "media_T",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": 0.4321797106539549,
+          "ic95": [
+            0.22913603583243652,
+            0.621518261912985
+          ],
+          "ic90": [
+            0.2598280200204563,
+            0.5934543329632948
+          ],
+          "delta_pct": 2.807623310287305,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "cumple": false
+      },
+      "H7_3": {
+        "rmse_sem_pct": 25.837607844619313,
+        "umbral_a": 19.00433625,
+        "a": false,
+        "pct_sesgo": 100.0,
+        "umbral_b": 70.905512,
+        "b": false,
+        "prediccion_registrada_rmse_sem_pct": 15.203469,
+        "cumple": false
+      },
+      "H7_4": {
+        "a": "HGB_S0_T",
+        "b": "PM_VIENTO_T",
+        "semanas": 1159,
+        "delta_mm_sem": 1.0754234951645958,
+        "ic95": [
+          0.8870877873126773,
+          1.3097471454013718
+        ],
+        "ic90": [
+          0.919658165185491,
+          1.2728838183379743
+        ],
+        "delta_pct": 6.986408660614747,
+        "margen_mm_sem": 0.7696540149642258,
+        "mejor": false,
+        "peor": true,
+        "tost_equivalente": false,
+        "cumple": false,
+        "veredicto": "PM_VIENTO mejor por encima del margen"
+      },
+      "sensibilidad": {
+        "H7_1": {
+          "jerarquico_rmse_semanal": {
+            "delta": 1.9247255583519145,
+            "ic95": [
+              1.4547762000999918,
+              2.5642929572537687
+            ],
+            "ic90": [
+              1.5002674471447213,
+              2.462617489199485
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_2_IDW": {
+          "jerarquico_rmse_semanal": {
+            "delta": -0.8178520783155907,
+            "ic95": [
+              -1.098844298685025,
+              -0.4119510688772342
+            ],
+            "ic90": [
+              -1.0606170951482183,
+              -0.5017597199100647
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_2_T": {
+          "jerarquico_rmse_semanal": {
+            "delta": 0.4321797106539558,
+            "ic95": [
+              -0.09799437208841692,
+              0.7463738235459413
+            ],
+            "ic90": [
+              0.05711220437789271,
+              0.7275036441686843
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        },
+        "H7_4": {
+          "jerarquico_rmse_semanal": {
+            "delta": 1.0754234951645958,
+            "ic95": [
+              0.704973104229145,
+              1.6676465330161407
+            ],
+            "ic90": [
+              0.7379093383622611,
+              1.4965434909297837
+            ]
+          },
+          "mixto": "results/sensibilidad_mixto.json (mixto.py en Actions: aqui no hay statsmodels)"
+        }
+      },
+      "informativo": {
+        "H7_1_con_HGB_TERRENO_T": {
+          "a": "HGB_TERRENO_T",
+          "b": "HGB_S0_L",
+          "semanas": 1159,
+          "delta_mm_sem": 1.0642453351441183,
+          "ic95": [
+            0.8881736660787511,
+            1.2729644392101014
+          ],
+          "ic90": [
+            0.9159590892787086,
+            1.2398845846853461
+          ],
+          "delta_pct": 6.913790576364274,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": false,
+          "cumple": false
+        },
+        "HGB_S0_TL_vs_HGB_S0_T": {
+          "a": "HGB_S0_TL",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": -0.46477227624066497,
+          "ic95": [
+            -0.5424940455747976,
+            -0.3963012742635186
+          ],
+          "ic90": [
+            -0.5299024577978728,
+            -0.40914674488372343
+          ],
+          "delta_pct": -3.0193584857883713,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "OM_AHC_T_vs_HGB_S0_T": {
+          "a": "OM_AHC_T",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": -1.7229830583222956,
+          "ic95": [
+            -2.0093619162657452,
+            -1.468278274346823
+          ],
+          "ic90": [
+            -1.9608514016704273,
+            -1.5120952110491368
+          ],
+          "delta_pct": -11.19323114557118,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "OM_AHC_vecina_vs_HGB_S0_T": {
+          "a": "OM_AHC_vecina",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": -1.5196065750217143,
+          "ic95": [
+            -1.7896587105210429,
+            -1.2994723225622045
+          ],
+          "ic90": [
+            -1.7449838896514027,
+            -1.3349188878279514
+          ],
+          "delta_pct": -9.872010965163009,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "E5_crudo_vs_HGB_S0_T": {
+          "a": "E5_crudo",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": -0.9195453201583126,
+          "ic95": [
+            -1.2228254145968365,
+            -0.6406091527843246
+          ],
+          "ic90": [
+            -1.1661308011714968,
+            -0.6858102844362081
+          ],
+          "delta_pct": -5.973757703330203,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "HGB_S0_E5_T_vs_HGB_S0_T": {
+          "a": "HGB_S0_E5_T",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": -0.3914490511320614,
+          "ic95": [
+            -0.5427390522824859,
+            -0.22729140693226327
+          ],
+          "ic90": [
+            -0.520415035489682,
+            -0.26071558422072505
+          ],
+          "delta_pct": -2.5430196134964382,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true
+        },
+        "media_E5_T_vs_HGB_S0_T": {
+          "a": "media_E5_T",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": 0.25802460551019557,
+          "ic95": [
+            0.02078116254544511,
+            0.48754417424815283
+          ],
+          "ic90": [
+            0.061661241390630256,
+            0.4476267204937345
+          ],
+          "delta_pct": 1.676237637259573,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "media_wd_T_vs_HGB_S0_T": {
+          "a": "media_wd_T",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": 0.31348216639420023,
+          "ic95": [
+            0.12640397722651944,
+            0.48478472887402735
+          ],
+          "ic90": [
+            0.16336223377927497,
+            0.45440439529754584
+          ],
+          "delta_pct": 2.0365135521885844,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true
+        },
+        "PM_vecina_vs_HGB_S0_T": {
+          "a": "PM_vecina",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": -1.6799160729043847,
+          "ic95": [
+            -1.9505970859595478,
+            -1.442809202250744
+          ],
+          "ic90": [
+            -1.9057392546253538,
+            -1.4733237908985573
+          ],
+          "delta_pct": -10.913449681558985,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "PM_VIENTO_L_vs_HGB_S0_T": {
+          "a": "PM_VIENTO_L",
+          "b": "HGB_S0_T",
+          "semanas": 1159,
+          "delta_mm_sem": -2.181650267424951,
+          "ic95": [
+            -2.376434671553785,
+            -2.0346204546387376
+          ],
+          "ic90": [
+            -2.3450247313620163,
+            -2.04769155286777
+          ],
+          "delta_pct": -14.172928517279,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false
+        },
+        "HGB_S0_T_sin_altitud": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "HGB_S0_T",
+            "semanas": 1159,
+            "delta_mm_sem": -0.377599878105658,
+            "ic95": [
+              -0.6529369431244155,
+              -0.13985231353119054
+            ],
+            "ic90": [
+              -0.607758639313718,
+              -0.1759356914943982
+            ],
+            "delta_pct": -2.4530494921358215,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "IDW",
+            "semanas": 1159,
+            "delta_mm_sem": -1.6276316670752036,
+            "ic95": [
+              -1.8591603444962277,
+              -1.389999369504788
+            ],
+            "ic90": [
+              -1.8207231637967585,
+              -1.4343811082010196
+            ],
+            "delta_pct": -10.573787932171427,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "PM_vecina",
+            "semanas": 1159,
+            "delta_mm_sem": 1.3023161947987267,
+            "ic95": [
+              1.0152155223630117,
+              1.5907160762220773
+            ],
+            "ic90": [
+              1.064025249291431,
+              1.545375888365566
+            ],
+            "delta_pct": 8.460400189423163,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": false
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "HGB_S0_T",
+            "n": 8444,
+            "delta_mm_dia": -0.05014727311031986,
+            "ic95": [
+              -0.0846898338217104,
+              -0.01963864822943186
+            ],
+            "ic90": [
+              -0.07913198999723074,
+              -0.023950567392203265
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_altitud",
+            "b": "IDW",
+            "n": 8444,
+            "delta_mm_dia": -0.2404750386234933,
+            "ic95": [
+              -0.27039876738337143,
+              -0.21059297721303355
+            ],
+            "ic90": [
+              -0.2653629684973386,
+              -0.2154695634149358
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 19.692236820258582,
+            "mae_sem_pct_b": 22.3473519734977,
+            "delta_pts": -2.6551151532391235,
+            "ic95_pts": [
+              -4.363708906984998,
+              -1.1233677583988346
+            ],
+            "semanas": 1159
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 19.692236820258582,
+            "mae_sem_pct_b": 27.603896988014906,
+            "delta_pts": -7.911660167756328,
+            "ic95_pts": [
+              -9.101086849429592,
+              -6.763026951510672
+            ],
+            "semanas": 1159
+          }
+        },
+        "HGB_S0_T_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 1159,
+            "delta_mm_sem": -0.018683640281198066,
+            "ic95": [
+              -0.02981878473730106,
+              -0.008509502377998484
+            ],
+            "ic90": [
+              -0.027845326244101586,
+              -0.010234894940589111
+            ],
+            "delta_pct": -0.12137687790835795,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "IDW",
+            "semanas": 1159,
+            "delta_mm_sem": -1.2687154292507437,
+            "ic95": [
+              -1.6083254254824226,
+              -0.9055397811927183
+            ],
+            "ic90": [
+              -1.549209051563212,
+              -0.9673852267882688
+            ],
+            "delta_pct": -8.242115317943965,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 1159,
+            "delta_mm_sem": 1.6612324326231867,
+            "ic95": [
+              1.4258645682045543,
+              1.9291441857106273
+            ],
+            "ic90": [
+              1.4574024602608124,
+              1.8841334912043275
+            ],
+            "delta_pct": 10.792072803650626,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": false
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 8444,
+            "delta_mm_dia": -0.0026060061870550877,
+            "ic95": [
+              -0.004182902525862267,
+              -0.0011790314969974058
+            ],
+            "ic90": [
+              -0.003944912055133587,
+              -0.00139553746817358
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_J01",
+            "b": "IDW",
+            "n": 8444,
+            "delta_mm_dia": -0.19293377170022852,
+            "ic95": [
+              -0.2399352535292112,
+              -0.14283511974517807
+            ],
+            "ic90": [
+              -0.2328644071121672,
+              -0.15132131239812172
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 22.297515600651785,
+            "mae_sem_pct_b": 22.3473519734977,
+            "delta_pts": -0.049836372845917,
+            "ic95_pts": [
+              -0.11392846769625058,
+              0.01261544048691586
+            ],
+            "semanas": 1159
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 22.297515600651785,
+            "mae_sem_pct_b": 27.603896988014906,
+            "delta_pts": -5.306381387363123,
+            "ic95_pts": [
+              -7.605993702983873,
+              -2.8166354388819026
+            ],
+            "semanas": 1159
+          }
+        },
+        "HGB_S0_T_sin_altitud_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 1159,
+            "delta_mm_sem": -0.43112376190148716,
+            "ic95": [
+              -0.6880415139244715,
+              -0.21175580276737785
+            ],
+            "ic90": [
+              -0.647683772069899,
+              -0.2398284146639426
+            ],
+            "delta_pct": -2.800763417842537,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "IDW",
+            "semanas": 1159,
+            "delta_mm_sem": -1.6811555508710327,
+            "ic95": [
+              -1.8971987016181127,
+              -1.4560498158595885
+            ],
+            "ic90": [
+              -1.8624805069813621,
+              -1.5011487597489734
+            ],
+            "delta_pct": -10.921501857878143,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 1159,
+            "delta_mm_sem": 1.2487923110028976,
+            "ic95": [
+              0.9728480853119965,
+              1.5191722613542948
+            ],
+            "ic90": [
+              1.0224479790751377,
+              1.4764853052868103
+            ],
+            "delta_pct": 8.112686263716448,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": false
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 8444,
+            "delta_mm_dia": -0.0568988591892432,
+            "ic95": [
+              -0.08873024457354321,
+              -0.0287318078837014
+            ],
+            "ic90": [
+              -0.08443465097744363,
+              -0.032362890761451164
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "HGB_S0_T_sin_altitud_sin_J01",
+            "b": "IDW",
+            "n": 8444,
+            "delta_mm_dia": -0.24722662470241663,
+            "ic95": [
+              -0.27563760545332716,
+              -0.21913076302942003
+            ],
+            "ic90": [
+              -0.2711943039997623,
+              -0.22351701341034858
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 19.495413743845926,
+            "mae_sem_pct_b": 22.3473519734977,
+            "delta_pts": -2.8519382296517763,
+            "ic95_pts": [
+              -4.486526160801204,
+              -1.3952187894948993
+            ],
+            "semanas": 1159
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 19.495413743845926,
+            "mae_sem_pct_b": 27.603896988014906,
+            "delta_pts": -8.108483244168982,
+            "ic95_pts": [
+              -9.310733838629469,
+              -6.935229856308566
+            ],
+            "semanas": 1159
+          }
+        },
+        "media_T_sin_J01": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "HGB_S0_T",
+            "semanas": 1159,
+            "delta_mm_sem": 0.4245467513265657,
+            "ic95": [
+              0.21842786947975998,
+              0.6136450552814461
+            ],
+            "ic90": [
+              0.24983408935340914,
+              0.5870283585781083
+            ],
+            "delta_pct": 2.758036358364863,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "IDW",
+            "semanas": 1159,
+            "delta_mm_sem": -0.8254850376429799,
+            "ic95": [
+              -0.9822088583306142,
+              -0.6544496139643952
+            ],
+            "ic90": [
+              -0.9583287118003729,
+              -0.6880773756803407
+            ],
+            "delta_pct": -5.3627020816707445,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "media_T_sin_J01",
+            "b": "PM_vecina",
+            "semanas": 1159,
+            "delta_mm_sem": 2.1044628242309504,
+            "ic95": [
+              1.8924724427212636,
+              2.305478850564831
+            ],
+            "ic90": [
+              1.9368448510477163,
+              2.2765257752958337
+            ],
+            "delta_pct": 13.671486039923849,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": false
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "media_T_sin_J01",
+            "b": "HGB_S0_T",
+            "n": 8444,
+            "delta_mm_dia": 0.0470754046037587,
+            "ic95": [
+              0.016997319658106507,
+              0.07435813489226295
+            ],
+            "ic90": [
+              0.021692213932908783,
+              0.07060060484662457
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "media_T_sin_J01",
+            "b": "IDW",
+            "n": 8444,
+            "delta_mm_dia": -0.14325236090941473,
+            "ic95": [
+              -0.16491384028747127,
+              -0.12120210538898489
+            ],
+            "ic90": [
+              -0.16127218554318348,
+              -0.12487357315338614
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 24.67211572939314,
+            "mae_sem_pct_b": 22.3473519734977,
+            "delta_pts": 2.3247637558954364,
+            "ic95_pts": [
+              0.973098413282296,
+              3.5691394697272685
+            ],
+            "semanas": 1159
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 24.67211572939314,
+            "mae_sem_pct_b": 27.603896988014906,
+            "delta_pts": -2.9317812586217697,
+            "ic95_pts": [
+              -4.019184724314588,
+              -1.735155783970526
+            ],
+            "semanas": 1159
+          }
+        },
+        "M_estrella": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "M_estrella",
+            "b": "HGB_S0_T",
+            "semanas": 1159,
+            "delta_mm_sem": -0.8902926002309259,
+            "ic95": [
+              -1.151256759427258,
+              -0.6723354374912982
+            ],
+            "ic90": [
+              -1.1088924430184017,
+              -0.6978035561282595
+            ],
+            "delta_pct": -5.7837195864709905,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_IDW_semanal": {
+            "a": "M_estrella",
+            "b": "IDW",
+            "semanas": 1159,
+            "delta_mm_sem": -2.1403243892004715,
+            "ic95": [
+              -2.3661631112448753,
+              -1.917613808337117
+            ],
+            "ic90": [
+              -2.33400169597067,
+              -1.9519916629781509
+            ],
+            "delta_pct": -13.904458026506598,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "M_estrella",
+            "b": "PM_vecina",
+            "semanas": 1159,
+            "delta_mm_sem": 0.7896234726734588,
+            "ic95": [
+              0.5098991060034028,
+              1.0619295918323788
+            ],
+            "ic90": [
+              0.5581519563104717,
+              1.0189123023695896
+            ],
+            "delta_pct": 5.129730095087994,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": false
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "M_estrella",
+            "b": "HGB_S0_T",
+            "n": 8444,
+            "delta_mm_dia": -0.11288260536368433,
+            "ic95": [
+              -0.14431803075764302,
+              -0.08493782905970884
+            ],
+            "ic90": [
+              -0.13957482441258354,
+              -0.08890752327385829
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "M_estrella",
+            "b": "IDW",
+            "n": 8444,
+            "delta_mm_dia": -0.30321037087685776,
+            "ic95": [
+              -0.33294659957368955,
+              -0.27450695087507015
+            ],
+            "ic90": [
+              -0.3281084171547512,
+              -0.278686702127216
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 16.567587394147846,
+            "mae_sem_pct_b": 22.3473519734977,
+            "delta_pts": -5.779764579349859,
+            "ic95_pts": [
+              -7.4331425131169455,
+              -4.292821610709294
+            ],
+            "semanas": 1159
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 16.567587394147846,
+            "mae_sem_pct_b": 27.603896988014906,
+            "delta_pts": -11.036309593867063,
+            "ic95_pts": [
+              -12.298352925246883,
+              -9.804399412876753
+            ],
+            "semanas": 1159
+          }
+        },
+        "media_M_estrella": {
+          "vs_HGB_S0_T_semanal": {
+            "a": "media_M_estrella",
+            "b": "HGB_S0_T",
+            "semanas": 1159,
+            "delta_mm_sem": 0.014239026007527134,
+            "ic95": [
+              -0.29690352822914595,
+              0.28860401935642827
+            ],
+            "ic90": [
+              -0.2554468933511816,
+              0.25492892462559136
+            ],
+            "delta_pct": 0.09250277222414657,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": false,
+            "peor": false,
+            "tost_equivalente": true
+          },
+          "vs_IDW_semanal": {
+            "a": "media_M_estrella",
+            "b": "IDW",
+            "semanas": 1159,
+            "delta_mm_sem": -1.2357927629620185,
+            "ic95": [
+              -1.3572122196362961,
+              -1.1175030865812374
+            ],
+            "ic90": [
+              -1.3382192797788428,
+              -1.1379674881880286
+            ],
+            "delta_pct": -8.02823566781146,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": true,
+            "peor": false,
+            "tost_equivalente": false
+          },
+          "vs_PM_vecina_semanal": {
+            "a": "media_M_estrella",
+            "b": "PM_vecina",
+            "semanas": 1159,
+            "delta_mm_sem": 1.6941550989119118,
+            "ic95": [
+              1.4210325774290058,
+              1.9420253840079382
+            ],
+            "ic90": [
+              1.467155590834026,
+              1.9035941443775897
+            ],
+            "delta_pct": 11.005952453783133,
+            "margen_mm_sem": 0.7696540149642258,
+            "mejor": false,
+            "peor": true,
+            "tost_equivalente": false
+          },
+          "vs_HGB_S0_T_diario": {
+            "a": "media_M_estrella",
+            "b": "HGB_S0_T",
+            "n": 8444,
+            "delta_mm_dia": -0.005118977475501385,
+            "ic95": [
+              -0.047818143620231894,
+              0.03318791093241539
+            ],
+            "ic90": [
+              -0.0421681405178488,
+              0.027897324449989172
+            ]
+          },
+          "vs_IDW_diario": {
+            "a": "media_M_estrella",
+            "b": "IDW",
+            "n": 8444,
+            "delta_mm_dia": -0.19544674298867482,
+            "ic95": [
+              -0.21188847033950983,
+              -0.17970505003680562
+            ],
+            "ic90": [
+              -0.20911492528389874,
+              -0.18261646657678973
+            ]
+          },
+          "mae_semanal_pts_vs_HGB_S0_T": {
+            "mae_sem_pct_a": 21.752553927338557,
+            "mae_sem_pct_b": 22.3473519734977,
+            "delta_pts": -0.5947980461591489,
+            "ic95_pts": [
+              -2.7120205627610616,
+              1.369562500992553
+            ],
+            "semanas": 1159
+          },
+          "mae_semanal_pts_vs_IDW": {
+            "mae_sem_pct_a": 21.752553927338557,
+            "mae_sem_pct_b": 27.603896988014906,
+            "delta_pts": -5.851343060676354,
+            "ic95_pts": [
+              -6.424130746737711,
+              -5.265831169855722
+            ],
+            "semanas": 1159
+          }
+        }
+      },
+      "estaciones_peor_que_OM": {
+        "HGB_S0_T": 3,
+        "HGB_S0_T_sin_J01": 3
+      },
+      "pct_filas_fuera_de_dominio": 18.593083846518237
+    }
+  },
+  "papel": {
+    "CLM": "confirmatoria",
+    "MU": "confirmatoria",
+    "GAL": "descriptiva"
+  },
+  "galicia_regla_5": {
+    "rmse_sem_pct_HGB_S0_T": 25.837607844619313,
+    "doble_del_06": 30.406938,
+    "supera_el_doble": false
+  },
+  "baleares_L24": {
+    "declaracion": "la PM de Baleares ya es conocida (informativo, L24)",
+    "n": 19251,
+    "metricas": {
+      "HGB_S0_T": {
+        "n": 19251,
+        "mae": 0.411905572633387,
+        "rmse": 0.5443423275936261,
+        "bias": 0.256474263134656,
+        "r2": 0.8984564938984893
+      },
+      "HGB_S0_03_2": {
+        "n": 19251,
+        "mae": 0.31461891953664745,
+        "rmse": 0.4329475667441324,
+        "bias": 0.04176049659757934,
+        "r2": 0.9357639911885249
+      },
+      "OM_crudo": {
+        "n": 19251,
+        "mae": 0.6263410695548284,
+        "rmse": 0.7516114673718415,
+        "bias": 0.5415453716690042,
+        "r2": 0.8064047320032698
+      }
+    },
+    "resumen": [
+      {
+        "method": "HGB_S0_T",
+        "n_dias": 19251,
+        "completo": true,
+        "rmse_dia": 0.5443423275936261,
+        "sesgo_dia": 0.256474263134656,
+        "rmse_sem_mm": 3.1297939523945417,
+        "rmse_sem_pct": 15.466471617041204,
+        "mae_sem_pct": 12.025038774067218,
+        "sesgo_mediana_abs": 0.23563733021416428,
+        "sesgo_p10": 0.046033626433298475,
+        "sesgo_p90": 0.45699698245600096,
+        "pct_est_sesgo_gt_0_2": 66.66666666666666,
+        "n_estaciones": 9
+      },
+      {
+        "method": "HGB_S0_03_2",
+        "n_dias": 19251,
+        "completo": true,
+        "rmse_dia": 0.4329475667441324,
+        "sesgo_dia": 0.04176049659757934,
+        "rmse_sem_mm": 2.150442712840256,
+        "rmse_sem_pct": 10.626821346105084,
+        "mae_sem_pct": 7.909373293227338,
+        "sesgo_mediana_abs": 0.1223593220338983,
+        "sesgo_p10": -0.1381971613868951,
+        "sesgo_p90": 0.24722220232644326,
+        "pct_est_sesgo_gt_0_2": 33.33333333333333,
+        "n_estaciones": 9
+      },
+      {
+        "method": "OM_crudo",
+        "n_dias": 19251,
+        "completo": true,
+        "rmse_dia": 0.7516114673718415,
+        "sesgo_dia": 0.5415453716690042,
+        "rmse_sem_mm": 4.656691317774291,
+        "rmse_sem_pct": 23.01192512707594,
+        "mae_sem_pct": 20.27287838678021,
+        "sesgo_mediana_abs": 0.5532288653483992,
+        "sesgo_p10": 0.31188523691583153,
+        "sesgo_p90": 0.7997609890319505,
+        "pct_est_sesgo_gt_0_2": 100.0,
+        "n_estaciones": 9
+      }
+    ],
+    "rmse_diario_T_menos_03_2": {
+      "a": "HGB_S0_T",
+      "b": "HGB_S0_03_2",
+      "n": 19251,
+      "delta_mm_dia": 0.11139476084949379,
+      "ic95": [
+        0.07213869939090378,
+        0.1564069677957296
+      ],
+      "ic90": [
+        0.07778233658766194,
+        0.14960638043293423
+      ]
+    },
+    "rmse_semanal_T_menos_03_2": {
+      "a": "HGB_S0_T",
+      "b": "HGB_S0_03_2",
+      "semanas": 2719,
+      "delta_mm_sem": 0.9793512395542856,
+      "ic95": [
+        0.6553936293894459,
+        1.3471368046883614
+      ],
+      "ic90": [
+        0.6948368911992494,
+        1.2956529948794893
+      ],
+      "delta_pct": 4.839650270936122,
+      "margen_mm_sem": 1.0117995978300847,
+      "mejor": false,
+      "peor": true,
+      "tost_equivalente": false
+    }
+  }
+}

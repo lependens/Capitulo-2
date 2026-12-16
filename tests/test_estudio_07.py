@@ -75,5 +75,40 @@ class Estudio07Referencia(unittest.TestCase):
         self.assertEqual(len(r7.codes()), 83)
 
 
+try:
+    import numpy as _np  # noqa: F401
+    import pandas as _pd  # noqa: F401
+    HAVE_NP = True
+except ImportError:
+    HAVE_NP = False
+
+
+@unittest.skipUnless(HAVE_NP, "numpy/pandas no instalados")
+class Estudio07Informe(unittest.TestCase):
+    def setUp(self):
+        import numpy as np
+        import pandas as pd
+        spec = importlib.util.spec_from_file_location("run07", ROOT / "studies" / "07_validacion_externa" / "run.py")
+        self.R = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.R)
+        dates = pd.date_range("2020-01-06", periods=28).strftime("%Y-%m-%d")   # lunes: 4 semanas completas
+        rng = np.random.default_rng(0)
+        self.d = pd.DataFrame({"station_code": ["A"] * 28 + ["B"] * 27, "date": list(dates) + list(dates[:27]),
+                               "pm": 3.0, "x": 3.0 + rng.normal(0, 0.1, 55), "y": 3.5})
+
+    def test_semanas_completas(self):
+        w = self.R.weekly(self.d, ["x", "y"])
+        self.assertEqual(len(w), 7)             # B pierde la ultima semana (6 dias)
+        self.assertTrue((w.pm == 21.0).all())
+        self.assertAlmostEqual(float(w.y.iloc[0]), 24.5)
+
+    def test_resumen_sesgo_y_semanal(self):
+        w = self.R.weekly(self.d, ["y"])
+        s = self.R.summary(self.d, w, ["y"])[0]
+        self.assertAlmostEqual(s["rmse_sem_mm"], 3.5)
+        self.assertAlmostEqual(s["rmse_sem_pct"], 100 * 3.5 / 21)
+        self.assertEqual(s["pct_est_sesgo_gt_0_2"], 100.0)
+
+
 if __name__ == "__main__":
     unittest.main()

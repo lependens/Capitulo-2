@@ -1,0 +1,35 @@
+name: estudio07-mixto
+
+# Estudio 07, adenda 7.2: modelo mixto de sensibilidad (statsmodels) sobre results/errores_semanales_abs.csv.gz
+# (errores absolutos semanales, sin PM). Guarda results/sensibilidad_mixto.json en la rama que se indique.
+# Lanzamiento: gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio07-mixto -F client_payload[rama]=RAMA
+
+on:
+  repository_dispatch:
+    types: [estudio07-mixto]
+
+permissions:
+  contents: write
+
+jobs:
+  mixto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.client_payload.rama }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ajustar
+        run: |
+          pip install --quiet pandas statsmodels
+          python studies/07_validacion_externa/mixto.py
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/07_validacion_externa/results/sensibilidad_mixto.json
+          git commit -m "estudio 07: modelo mixto de sensibilidad (adenda 7.2)" || exit 0
+          git push origin HEAD:${{ github.event.client_payload.rama }}
