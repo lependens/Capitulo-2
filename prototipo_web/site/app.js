@@ -2,17 +2,47 @@
 (function () {
   "use strict";
 
-  var BBOX = { oeste: 1.1, sur: 38.6, este: 4.4, norte: 40.15 };
-  var MAX_KM_PUNTO = 4.5;      // mas lejos del punto de rejilla mas cercano: sin dato (mar)
+  // Regiones: Baleares (rejilla 0,05°) y peninsula (Andalucia y Extremadura, rejilla 0,1°, experimental)
+  var REGIONES = {
+    baleares: { bbox: { oeste: 1.1, sur: 38.6, este: 4.4, norte: 40.15 }, maxKm: 4.5, centro: [39.5, 2.9], zoom: 8, dir: "data/" },
+    peninsula: { bbox: { oeste: -7.7, sur: 35.8, este: -1.4, norte: 40.6 }, maxKm: 8.0, centro: [38.3, -5.0], zoom: 7, dir: "data/peninsula/" }
+  };
+  var region = "baleares";
   var KM_ESTACION = 1.0;       // a menos de esto, el punto es la estacion SIAR
   var ARBOLES = { almendro: 1, olivo: 1, vina: 1, citricos: 1 };
-  var COLOR = { dentro: "#2e7d32", fuera_alto: "#e0b000", fuera_bajo: "#ef6c00" };
+  var COLOR = { dentro: "#2e7d32", sobre_800: "#2e7d32", alto_cerca: "#2e7d32", fuera_alto: "#e0b000", fuera_bajo: "#ef6c00" };
+  var CON_ERROR = { dentro: 1, sobre_800: 1, alto_cerca: 1 };   // con error publicado (en la peninsula, con nota)
   var METODOS = ["a_lunes", "b_miercoles", "c_viernes", "d_clima", "e_pasada", "f_estimada"];
   var COLOR_MET = { a_lunes: "#1f5f8b", b_miercoles: "#2e7d32", c_viernes: "#7b3fa0", d_clima: "#8a8a8a",
                     e_pasada: "#b85c00", f_estimada: "#1d2a24" };
 
   var T = {
     es: {
+      region_bal: "Illes Balears", region_pen: "Andalucía y Extremadura (experimental)", region_label: "Zona",
+      banner_pen: "Andalucía y Extremadura: servicio experimental. El error de la estimación está medido (estudio 06.1 y confirmación a ciegas en el 07); el de la previsión todavía no.",
+      pen_no_disp: "Los datos de Andalucía y Extremadura todavía no están disponibles. Vuelve en unos días.",
+      mapa_label_pen: "Mapa de Andalucía y Extremadura",
+      ayuda_mapa_pen: "Elige un punto en el mapa o escribe sus coordenadas. Verde: entre {min} y {max} m de altitud, o algo más alto pero a menos de 100 km de una estación. Amarillo: más alto y lejos de las estaciones. Naranja: por debajo de {min} m. En los puntos amarillos y naranjas no conocemos el error del modelo. Los triángulos son estaciones del SiAR.",
+      no_disponible_pen: "Este punto queda fuera de Andalucía y Extremadura. Elige un punto dentro de la zona o cambia a Illes Balears.",
+      h1_pen: "Andalucía y Extremadura (experimental): el error medio de la ET0 semanal es de aproximadamente el 9 % (estudio 06.1), también lejos de las estaciones; se ha confirmado a ciegas en otras regiones (estudio 07). La estimación es la media del modelo M* y la interpolación de las estaciones del SiAR. La lluvia y el coeficiente de cultivo (Kc) también influyen mucho en el cálculo del riego.",
+      h6_pen: "",
+      h2_pen: "La previsión de la ET0 es experimental y todavía no tiene un error conocido (estudio 06.4 en curso). Partimos de los datos de Open-Meteo y les aplicamos un coeficiente de corrección mensual. Cada día actualizamos el total semanal: para los días que ya han pasado, cambiamos la previsión por una estimación.",
+      h3_pen: "",
+      h5_pen: "De momento, el servicio está disponible en las Illes Balears y, en pruebas, en Andalucía y Extremadura.",
+      error_semana_pen: "experimental · error medio de la ET0 semanal ≈ 9 % (estudio 06.1)",
+      error_prev_pen: "previsión experimental, sin error conocido",
+      error_hoy_pen: "previsión experimental, sin error conocido en los días que faltan",
+      error_ref_pen: "media 2004–2019 de la estación SIAR más cercana; sin error medido",
+      fuera_alto_pen: "Este punto está a {a} m, por encima de la estación más alta del modelo ({max} m) y a más de 100 km de cualquier estación. El resultado es orientativo: aquí no conocemos su error.",
+      fuera_bajo_pen: "Este punto está a {a} m, por debajo del límite comprobado en Andalucía y Extremadura ({min} m). El resultado es orientativo: aquí no conocemos su error.",
+      nota_800: "Este punto está a {a} m. Por encima de 800 m, el error está comprobado con solo 7 estaciones.",
+      nota_alto_cerca: "Este punto está a {a} m, por encima de la estación más alta del modelo ({max} m), pero a menos de 100 km de una estación. Por encima de 800 m, el error está comprobado con solo 7 estaciones.",
+      m_aviso_pen: "Andalucía y Extremadura: seguimiento experimental y provisional, con pocas semanas.",
+      m_verdad_pen: "Comparamos los resultados con la ET0 que publica el SiAR (EtPMon) para las 126 estaciones del modelo. Para cada día usamos el último dato recogido. Solo contamos una semana si la estación tiene datos de los siete días.",
+      m_loso_pen: "Desde el {d}, en la parte estimada excluimos los datos de la estación evaluada: usamos un modelo entrenado sin su grupo de estaciones cercanas (10 grupos) y la interpolación de las demás estaciones.",
+      m_loso_no_pen: "Las estimaciones incluyen datos de la estación evaluada y el error puede salir demasiado bajo.",
+      m_prev_con_pen: "En los días de previsión, el coeficiente de corrección mensual es la media de las 126 estaciones; la evaluada pesa 1/126.",
+      m_prev_sin_pen: "En los días de previsión, el coeficiente de corrección mensual es la media de las 126 estaciones; la evaluada pesa 1/126.",
       titulo: "¿Cuánto tengo que regar esta semana?", subtitulo: "Illes Balears · prototipo gratuito, sin anuncios ni cookies",
       titulo_pestana: "Cuánto regar esta semana · Illes Balears (prototipo)", mapa_label: "Mapa de las Illes Balears",
       zoom_in: "Ampliar el mapa", zoom_out: "Reducir el mapa", punto_sel: "Punto seleccionado", est_aria: "Estación SIAR {c} ({n})",
@@ -97,6 +127,31 @@
       m_prev_con: "En los días de previsión, el coeficiente de corrección mensual incluye la estación evaluada y el error puede salir demasiado bajo."
     },
     ca: {
+      region_bal: "Illes Balears", region_pen: "Andalusia i Extremadura (experimental)", region_label: "Zona",
+      banner_pen: "Andalusia i Extremadura: servei experimental. L'error de l'estimació està mesurat (estudi 06.1 i confirmació a cegues a l'estudi 07); el de la previsió encara no.",
+      pen_no_disp: "Les dades d'Andalusia i Extremadura encara no estan disponibles. Torna d'aquí a uns dies.",
+      mapa_label_pen: "Mapa d'Andalusia i Extremadura",
+      ayuda_mapa_pen: "Tria un punt al mapa o escriu-ne les coordenades. Verd: entre {min} i {max} m d'altitud, o una mica més amunt però a menys de 100 km d'una estació. Groc: més amunt i lluny de les estacions. Taronja: per davall de {min} m. Als punts grocs i taronja no coneixem l'error del model. Els triangles són estacions del SiAR.",
+      no_disponible_pen: "Aquest punt queda fora d'Andalusia i Extremadura. Tria un punt dins la zona o canvia a Illes Balears.",
+      h1_pen: "Andalusia i Extremadura (experimental): l'error mitjà de l'ET0 setmanal és aproximadament del 9 % (estudi 06.1), també lluny de les estacions; s'ha confirmat a cegues en altres regions (estudi 07). L'estimació és la mitjana del model M* i la interpolació de les estacions del SiAR. La pluja i el coeficient de cultiu (Kc) també influeixen molt en el càlcul del reg.",
+      h6_pen: "",
+      h2_pen: "La previsió de l'ET0 és experimental i encara no té un error conegut (estudi 06.4 en curs). Partim de les dades d'Open-Meteo i hi aplicam un coeficient de correcció mensual. Cada dia actualitzam el total setmanal: per als dies que ja han passat, canviam la previsió per una estimació.",
+      h3_pen: "",
+      h5_pen: "De moment, el servei està disponible a les Illes Balears i, en proves, a Andalusia i Extremadura.",
+      error_semana_pen: "experimental · error mitjà de l'ET0 setmanal ≈ 9 % (estudi 06.1)",
+      error_prev_pen: "previsió experimental, sense error conegut",
+      error_hoy_pen: "previsió experimental, sense error conegut als dies que falten",
+      error_ref_pen: "mitjana 2004–2019 de l'estació SIAR més propera; sense error mesurat",
+      fuera_alto_pen: "Aquest punt és a {a} m, per damunt de l'estació més alta del model ({max} m) i a més de 100 km de qualsevol estació. El resultat és orientatiu: aquí no en coneixem l'error.",
+      fuera_bajo_pen: "Aquest punt és a {a} m, per davall del límit comprovat a Andalusia i Extremadura ({min} m). El resultat és orientatiu: aquí no en coneixem l'error.",
+      nota_800: "Aquest punt és a {a} m. Per damunt de 800 m, l'error està comprovat amb només 7 estacions.",
+      nota_alto_cerca: "Aquest punt és a {a} m, per damunt de l'estació més alta del model ({max} m), però a menys de 100 km d'una estació. Per damunt de 800 m, l'error està comprovat amb només 7 estacions.",
+      m_aviso_pen: "Andalusia i Extremadura: seguiment experimental i provisional, amb poques setmanes.",
+      m_verdad_pen: "Comparam els resultats amb l'ET0 que publica el SiAR (EtPMon) per a les 126 estacions del model. Per a cada dia empram la darrera dada recollida. Només comptam una setmana si l'estació té dades dels set dies.",
+      m_loso_pen: "Des del {d}, a la part estimada excloem les dades de l'estació avaluada: empram un model entrenat sense el seu grup d'estacions properes (10 grups) i la interpolació de les altres estacions.",
+      m_loso_no_pen: "Les estimacions inclouen dades de l'estació avaluada i l'error pot sortir massa baix.",
+      m_prev_con_pen: "Als dies de previsió, el coeficient de correcció mensual és la mitjana de les 126 estacions; l'avaluada hi pesa 1/126.",
+      m_prev_sin_pen: "Als dies de previsió, el coeficient de correcció mensual és la mitjana de les 126 estacions; l'avaluada hi pesa 1/126.",
       titulo: "Quant he de regar aquesta setmana?", subtitulo: "Illes Balears · prototip gratuït, sense anuncis ni galetes",
       titulo_pestana: "Quant regar aquesta setmana · Illes Balears (prototip)", mapa_label: "Mapa de les Illes Balears",
       zoom_in: "Amplia el mapa", zoom_out: "Redueix el mapa", punto_sel: "Punt seleccionat", est_aria: "Estació del SiAR {c} ({n})",
@@ -105,7 +160,7 @@
       ayuda_mapa: "Tria un punt al mapa o escriu-ne les coordenades. Verd: entre {min} i {max} m d'altitud. Groc: per damunt de {max} m. Taronja: per davall de {min} m. Als punts grocs i taronja no coneixem l'error del model. Els triangles són estacions del SiAR.",
       tu_finca: "La teva finca", cultivo: "Cultiu", kc_modo: "Fase del cultiu", fase_calendario: "Segons la data (calendari FAO-56)",
       fase_inicial: "Inicial", fase_desarrollo: "Desenvolupament", fase_media: "Fase de ple desenvolupament", fase_final: "Final",
-      fase_fuera: "Fora de temporada o en repòs", suelo: "Sòl", franco_arenoso: "Franc arenós", franco_arcilloso: "Franc argilós llimós",
+      fase_fuera: "Fora de temporada o en repòs", suelo: "Sòl", franco_arenoso: "Franc arenós", franco_arcilloso: "Franc argil·lollimós",
       sistema: "Sistema de reg", goteo: "Per degoteig (90 % d'eficiència)", aspersion: "Per aspersió (75 %)",
       superficie_riego: "Per superfície (a manta, 60 %)", otra: "Indica una altra eficiència…", eficiencia: "Eficiència (%)",
       marco: "Marc de plantació", marco_ayuda: "Distància entre plantes × distància entre files", superficie: "Superfície",
@@ -182,9 +237,10 @@
     }
   };
 
-  var lang = "es", datos = null, marc = null, mapa = null, marcador = null, seleccion = null;
+  var lang = "es", datos = null, marc = null, mapa = null, marcador = null, seleccion = null, capa = null;
 
   function t(k, v) {
+    if (region === "peninsula" && T[lang][k + "_pen"] !== undefined) k = k + "_pen";
     var s = T[lang][k];
     if (s === undefined) s = T.es[k];
     if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); });
@@ -193,6 +249,7 @@
   function $(id) { return document.getElementById(id); }
   // Topónimos oficiales (semanal.py los aplica desde el 17-12; esto cubre los datos anteriores)
   var TOPONIMOS = { "Santa Eulalia": "Santa Eulària des Riu", "Calviá": "Calvià", "S' Estany des Peix": "s'Estany des Peix" };
+  function esEstacion(p) { return !!(datos && datos.estaciones[p.id]); }
   function nombreEst(c) { var n = datos && datos.estaciones[c] ? datos.estaciones[c].nombre : c; return TOPONIMOS[n] || n; }
   var marcasEst = [];
   function fmt(x, d) {
@@ -211,6 +268,10 @@
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     document.title = t("titulo_pestana");
+    document.querySelectorAll(".honestidad li[data-t]").forEach(function (li) { li.hidden = !li.textContent; });
+    document.querySelectorAll("[data-region]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-region") === region)); });
+    $("aviso_region").hidden = region !== "peninsula";
+    var bol = $("boletin"); if (bol) bol.style.display = region === "peninsula" ? "none" : "";
     $("mapa").setAttribute("aria-label", t("mapa_label"));
     var priv = $("enlace_priv"); if (priv) priv.setAttribute("href", "privacidad.html?lang=" + lang);
     if (datos) {
@@ -268,7 +329,7 @@
     // la estacion SIAR si estas a menos de KM_ESTACION; si no, el punto de rejilla mas cercano
     var best = null, bd = Infinity, est = null;
     datos.puntos.forEach(function (p) {
-      if (p.id.indexOf("IB") === 0) {
+      if (esEstacion(p)) {
         var e = datos.estaciones[p.id];
         if (e && km(lat, lon, e.lat, e.lon) <= KM_ESTACION) est = p;
         return;
@@ -294,13 +355,14 @@
     if (!out) return;
     if (!datos || !seleccion) { out.innerHTML = "<p class='vacio'>" + t("elige_punto") + "</p>"; return; }
     var lat = seleccion.lat, lon = seleccion.lon;
+    var BBOX = REGIONES[region].bbox;
     if (lat < BBOX.sur || lat > BBOX.norte || lon < BBOX.oeste || lon > BBOX.este) {
       out.innerHTML = "<p class='aviso'>" + t("no_disponible") + "</p>"; return;
     }
     var m = puntoDe(lat, lon);
-    if (!m.p || m.d > MAX_KM_PUNTO) { out.innerHTML = "<p class='aviso'>" + t("sin_dato") + "</p>"; return; }
+    if (!m.p || m.d > REGIONES[region].maxKm) { out.innerHTML = "<p class='aviso'>" + t("sin_dato") + "</p>"; return; }
     var p = m.p, cultivo = $("cultivo").value, cdef = datos.cultivos[cultivo], suelo = datos.suelos[$("suelo").value];
-    var esEst = p.id.indexOf("IB") === 0, conError = p.dominio === "dentro";
+    var esEst = esEstacion(p), conError = !!CON_ERROR[p.dominio];
     var dm = datos.modelo.dominio_altitud_m, h = [];
     if (esEst) {
       h.push("<p class='info'>" + t("estacion_aqui", { c: esc(p.id), n: esc(nombreEst(p.id)) }) +
@@ -311,6 +373,8 @@
     }
     if (p.dominio === "fuera_alto") h.push("<p class='aviso amarillo'>" + t("fuera_alto", { a: fmt(p.alt, 0), max: fmt(dm[1], 0) }) + "</p>");
     if (p.dominio === "fuera_bajo") h.push("<p class='aviso'>" + t("fuera_bajo", { a: fmt(p.alt, 0), min: fmt(dm[0], 0) }) + "</p>");
+    if (p.dominio === "sobre_800") h.push("<p class='aviso'>" + t("nota_800", { a: fmt(p.alt, 0) }) + "</p>");
+    if (p.dominio === "alto_cerca") h.push("<p class='aviso'>" + t("nota_alto_cerca", { a: fmt(p.alt, 0), max: fmt(dm[1], 0) }) + "</p>");
     function err(txt) { return conError ? txt : t("sin_error"); }
 
     // semana pasada: SIAR en las estaciones (si esta completa), el modelo en el resto
@@ -477,7 +541,7 @@
 
   function iniciarMapa() {
     if (typeof L === "undefined") return;
-    mapa = L.map("mapa", { scrollWheelZoom: true }).setView([39.5, 2.9], 8);
+    mapa = L.map("mapa", { scrollWheelZoom: true }).setView(REGIONES[region].centro, REGIONES[region].zoom);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>"
     }).addTo(mapa);
@@ -489,18 +553,42 @@
 
   function pintarCapas() {
     if (!mapa || !datos) return;
+    if (capa) capa.clearLayers(); else capa = L.layerGroup().addTo(mapa);
+    marcasEst = [];
+    var radio = region === "peninsula" ? 2 : 3;
     datos.puntos.forEach(function (p) {
-      if (p.id.indexOf("IB") === 0) return;
-      L.circleMarker([p.lat, p.lon], { radius: 3, weight: 0, fillOpacity: 0.85,
-        fillColor: COLOR[p.dominio] || "#999", interactive: false }).addTo(mapa);
+      if (esEstacion(p)) return;
+      L.circleMarker([p.lat, p.lon], { radius: radio, weight: 0, fillOpacity: 0.85,
+        fillColor: COLOR[p.dominio] || "#999", interactive: false }).addTo(capa);
     });
     Object.keys(datos.estaciones).forEach(function (c) {
       var e = datos.estaciones[c];
       var mk = L.marker([e.lat, e.lon], { icon: L.divIcon({ className: "est", html: "▲", iconSize: [14, 14] }),
                                           title: t("est_aria", { c: c, n: nombreEst(c) }), keyboard: true });
       marcasEst.push({ m: mk, c: c });
-      mk.addTo(mapa).on("click", function () { $("lat").value = e.lat; $("lon").value = e.lon; seleccionar(e.lat, e.lon); });
+      mk.addTo(capa).on("click", function () { $("lat").value = e.lat; $("lon").value = e.lon; seleccionar(e.lat, e.lon); });
     });
+  }
+
+  function cambiarRegion(r) {
+    region = REGIONES[r] ? r : "baleares";
+    datos = null; marc = null; seleccion = null;
+    if (marcador && mapa) { mapa.removeLayer(marcador); marcador = null; }
+    if (capa) capa.clearLayers();
+    if (mapa) mapa.setView(REGIONES[region].centro, REGIONES[region].zoom);
+    traducir(); pintar(); pintarMarcador();
+    var opts = { credentials: "omit", cache: "no-cache" }, dir = REGIONES[region].dir, pedida = region;
+    fetch(dir + "ultimo.json", opts)
+      .then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); })
+      .then(function (d) { if (pedida !== region) return; datos = d; pintarCapas(); traducir(); pintar(); })
+      .catch(function () {
+        if (pedida !== region) return;
+        $("resultado").innerHTML = "<p class='aviso'>" + t(region === "peninsula" ? "pen_no_disp" : "error_carga") + "</p>";
+      });
+    fetch(dir + "marcador.json", opts)
+      .then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); })
+      .then(function (d) { if (pedida !== region) return; marc = d; pintarMarcador(); })
+      .catch(function () { if (pedida === region) pintarMarcador(); });
   }
 
   function iniciar() {
@@ -532,16 +620,10 @@
     if (location.hash === "#marcador") cambiarPestana("marcador");
     iniciarMapa();
     llenarCultivos();
-    var opts = { credentials: "omit", cache: "no-cache" };
-    fetch("data/ultimo.json", opts)
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { datos = d; pintarCapas(); traducir(); })
-      .catch(function () { $("resultado").innerHTML = "<p class='aviso'>" + t("error_carga") + "</p>"; });
-    fetch("data/marcador.json", opts)
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { marc = d; pintarMarcador(); })
-      .catch(function () { pintarMarcador(); });
-    traducir();
+    document.querySelectorAll("[data-region]").forEach(function (b) {
+      b.addEventListener("click", function () { cambiarRegion(b.getAttribute("data-region")); });
+    });
+    cambiarRegion(/[?&]region=peninsula(&|$)/.test(location.search) ? "peninsula" : "baleares");
   }
 
   document.addEventListener("DOMContentLoaded", iniciar);
