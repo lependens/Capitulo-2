@@ -61,7 +61,7 @@ Las previsiones que no se guardan el día que salen ya no se pueden recuperar. P
 
 ### Criterio para emisiones recuperadas (fijado el 2026-12-16, antes de ver resultados de la fase B)
 
-- **Análisis principal:** solo emisiones capturadas en su ventana normal (lo que la web habría podido mostrar ese día). Las recuperadas después de una réplica de ECMWF no cuentan; las dos del 14-12 quedan como huecos.
+- **Análisis principal:** solo emisiones capturadas en su ventana normal (lo que la web habría podido mostrar ese día). **Ventana normal** (precisado el 2026-12-17, PR #237 de capturas): `fetched_at_utc` ≤ hora base de la emisión + 24 h, sea cual sea el intento que la capturó; con eso la D+1 sigue siendo previsión de futuro. Más tarde de 24 h = recuperada. Las recuperadas después de una réplica de ECMWF no cuentan; las dos del 14-12 quedan como huecos.
 - **Archivo:** las recuperadas se guardan marcadas como tales (URL de la réplica, fecha de descarga, SHA256), en un fichero aparte del manifiesto; no se cambia su formato. Solo valen si son IFS 0,25° con los mismos campos.
 - **Sensibilidad:** se repite el análisis incluyéndolas y se informa de la diferencia (debería ser nula: la emisión es la misma).
 - Vale igual para el seguimiento semanal del 04.
