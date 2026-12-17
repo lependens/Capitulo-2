@@ -2,22 +2,17 @@
 
 Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana». Cuando algo se haga, se marca con [x], la fecha y el PR, sin borrarlo.
 
-Última revisión: 2026-12-17.
+Última revisión: 2026-12-17 (tarde).
 
 ## Península (Andalucía y Extremadura)
 
-- [ ] **Cálculo diario de la península.** Hay que escribirlo y probarlo con datos simulados:
-  - descarga de Open-Meteo de los 1.328 puntos de la rejilla y las 126 estaciones;
-  - M\* en la rejilla y los 10 modelos sin su grupo en las estaciones;
-  - IDW con las capturas SIAR de la península, sin J01 y, en el marcador, sin la estación evaluada;
-  - media 0,5 × M\* + 0,5 × IDW;
-  - previsión de Open-Meteo × el AHC de la península, con la etiqueta «experimental, sin error conocido».
-- [ ] **Registro y marcador de la península.** Sección «Península (experimental)» en «¿Cómo acertamos?».
-- [ ] **Página de la península.** Etiqueta «experimental» en toda la península hasta que el estudio 07 confirme M\* a ciegas. Por encima de 800 m y en los puntos `alto_cerca`, la nota «comprobado con solo 7 estaciones».
-- [ ] **Activar la descarga diaria de Open-Meteo de la península.** Solo cuando:
-  - el código anterior esté probado;
-  - el chat del 06.4 confirme su reparto del cupo, que deja unas 1.500 llamadas al día para el prototipo.
-  - Antes de activarla, decir al director que la cuenta actual es de unas 1.450 llamadas al día en la península y unas 1.660 con Baleares. Cabe, pero con poco margen.
+- [x] **Cálculo diario de la península** (2026-12-17): `semanal_peninsula.py`. M\* (confirmado a ciegas por el 07), IDW sin J01, media, previsión × AHC, 10 modelos por grupos y la IDW sin la estación en el marcador. Probado con datos simulados.
+- [x] **Registro y marcador de la península**, con la sección experimental (2026-12-17).
+- [x] **Página de la península**: selector de zona, textos del director y notas de 800 m (2026-12-17).
+- [ ] **Activar la descarga diaria de Open-Meteo de la península** (crear la variable `PENINSULA_ACTIVA = si`). El director ya aceptó 1.454 + ~210 al día (17-12). Falta:
+  - que el chat del 06.4 diga cuánto le queda de su descarga y a qué ritmo diario;
+  - comprobar en los manifiestos que, con todo sumado, ningún día supera 9.000. El 16-12 llegó a ~18.570 por el solape del 07 con el 06.4.
+  - Si va justo: ya es una descarga al día; se puede aplazar la activación hasta que acabe el 06.4.
 - [ ] Al terminar lo anterior, actualizar el README, `ESTADO.md` e `IDEAS.md`.
 
 ## Servidor (Josep)
@@ -37,8 +32,8 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 
 ## Textos y marcador
 
-- [ ] Que el director confirme la forma catalana «Franc argilós llimós» (USDA *silty clay loam*) o proponga la del TERMCAT.
-- [ ] Revisar la primera semana completa con las tres versiones (14–20 dic) en «¿Cómo acertamos?».
+- [x] Suelo en catalán: «Franc argil·lollimós» (director 17-12). El catàleg de sòls del ICGC escribe la textura «francoargil·lollimosa» (2026-12-17).
+- [ ] **21-12:** revisar la primera semana completa con las tres versiones (14–20 dic) en «¿Cómo acertamos?» y mandar un resumen al director.
 - [x] Propuestas del 06_catalan en ES y CA (2026-12-16, PR #229):
   - cifras de error exactas;
   - necesidad neta frente a agua a aplicar;

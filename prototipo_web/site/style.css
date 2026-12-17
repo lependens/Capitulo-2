@@ -79,3 +79,9 @@ svg.grafico .rej { stroke: var(--linea); stroke-width: 1; }
 .boletin input[type=email] { width: 100%; max-width: 22rem; }
 .boletin .oculto { position: absolute; left: -9999px; }
 .b_lista { font-size: 0.88rem; padding-left: 1.2rem; }
+/* selector de region */
+.region { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .6rem 1rem 0; }
+.region span { font-size: .9rem; color: #5b6b63; }
+.region button { border: 1px solid var(--tinta); background: #fff; border-radius: 4px; padding: .3rem .7rem; cursor: pointer; font: inherit; }
+.region button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+#aviso_region { margin: .5rem 1rem 0; }

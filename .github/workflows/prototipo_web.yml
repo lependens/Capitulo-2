@@ -59,6 +59,34 @@ jobs:
           PYTHONPATH: src
         run: |
           python prototipo_web/semanal.py marcador
+      # Peninsula (Andalucia y Extremadura, experimental). La descarga y el calculo solo con PENINSULA_ACTIVA = si
+      # (decision del director: activar cuando el 06.4 confirme su reparto de la cuota; ~1.454 llamadas al dia).
+      # Si algo falla, Baleares sigue. Lo crudo no va al repo: se guarda 7 dias como artefacto.
+      - name: Peninsula - descargar y calcular
+        if: ${{ !inputs.solo_desplegar && vars.PENINSULA_ACTIVA == 'si' }}
+        continue-on-error: true
+        env:
+          PYTHONPATH: src
+        run: |
+          python prototipo_web/semanal_peninsula.py descargar
+          python prototipo_web/semanal_peninsula.py calcular
+      - name: Peninsula - pagina y marcador (desde el registro)
+        if: ${{ !inputs.solo_desplegar }}
+        continue-on-error: true
+        env:
+          PYTHONPATH: src
+        run: |
+          python prototipo_web/semanal_peninsula.py pagina
+          python prototipo_web/semanal_peninsula.py marcador
+      - name: Peninsula - descarga cruda como artefacto (7 dias)
+        if: ${{ !inputs.solo_desplegar && vars.PENINSULA_ACTIVA == 'si' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: peninsula-cruda-${{ github.run_id }}
+          path: prototipo_web/datos/semanas_peninsula
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Boletin de los lunes (solo si BOLETIN_ACTIVO = si; boletin.py comprueba lunes y una vez por semana)
         if: ${{ !inputs.solo_desplegar && vars.BOLETIN_ACTIVO == 'si' }}
         continue-on-error: true   # si falla no se envia nada y el resto del dia (datos y pagina) sigue

@@ -5,3 +5,8 @@ __pycache__/
 studies/**/results/_tmp*/
 .venv-03/
 .cache_0342/
+
+# Prototipo web, peninsula: lo crudo y las paginas se rehacen en cada ejecucion (solo el registro va al repo)
+prototipo_web/datos/semanas_peninsula/
+prototipo_web/site/data/peninsula/ultimo.json
+prototipo_web/site/data/peninsula/marcador.json
