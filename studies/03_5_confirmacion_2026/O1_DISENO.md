@@ -84,6 +84,13 @@ python3 ~/capitulo-2-sonda/tools/siar_latency_server.py
 ( crontab -l; echo '41 * * * * /usr/bin/flock -n /tmp/siar-latencia.lock /usr/bin/python3 /home/josep/capitulo-2-sonda/tools/siar_latency_server.py >> /home/josep/siar-latencia.log 2>&1 # O1_SONDA' ) | crontab -
 ```
 
+## Incidencia del 14-12-2026: contador por minuto congelado
+
+- **Qué pasó.** La última ejecución correcta es la de las 16:41 (hora local) del 14-12. Desde entonces `Info/ACCESOS` de SIAR no baja el contador por minuto mientras no llega otra consulta de datos. Comprobado el 16-12 con tres lecturas en dos minutos: siempre 4 peticiones de 5 y 36 registros. El cliente de SIAR Sync espera a que baje, sin límite, así que la sonda se quedó colgada con el cerrojo cogido y el cron no pudo lanzar las siguientes. Tras unas 1.000 esperas caía con `RecursionError`, sin anotar nada en `estado.csv`.
+- **Horas perdidas.** Desde las 17:41 del 14-12 hasta que se reinicie. No se recuperan. No se ha mirado ninguna latencia.
+- **Arreglo.** Solo dentro de la sonda y de `siar_peninsula.py` (`espera_acotada`): si al cambiar de minuto los contadores son idénticos, se sigue; si cambian, se espera 5 minutos como mucho y la consulta queda como error. SIAR Sync y `siar_worker.py` no se tocan.
+- **Qué no cambia.** La pregunta, las consultas, el análisis y la lectura fijada.
+
 ## Qué necesita Josep para activarlo
 
 1. **Credenciales.** Crear en Capitulo-2 los secrets `SIAR_NIF` y `SIAR_PASSWORD`, los de la cuenta REGEUS que usa SIAR Sync. Sin ellos el workflow no consulta ni escribe nada.
