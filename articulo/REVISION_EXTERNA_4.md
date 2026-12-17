@@ -89,6 +89,13 @@ Criterio, el de siempre: se corrige en el texto lo que se puede con cifras del r
 >
 > ¿Se abre un estudio 08.3 con E25–E29, o se reparten?
 
+**Cierre de pendientes (2026-12-17):**
+- **E30, cronología:** reconstruida con el historial de git de los dos repositorios (informe técnico, 3.7.4; comunicación, 2.5). Los datos brutos de SiAR de 2026 entraron en Capitulo-1 el 16 de noviembre. Los criterios del 03.5 se fijaron el 30 de noviembre a las 21:58 UTC. Después llegaron la PM de 2026 (22:20), Open-Meteo de 2026 (22:26) y las predicciones (22:35). Lo que se pudiera consultar sin guardarlo no queda acreditado, y el texto lo dice.
+- **E32, SIGPAC:** la ficha del servicio del FOGAIBA dice «CC BY-SA» sin versión. Se documenta tal cual (iteminfo.json, capa con caché «Agost2026») y los derivados se publican con CC BY-SA 4.0 (LICENCIAS.md e informe técnico, cap. 9).
+- **E32, línea 101 del README del 08.2:** corregida: 1,2–2,5 mm es el IC del MAE agregado por *jackknife*, no el rango entre estaciones.
+- **E32, Zenodo:** pendiente de crear la versión nueva cuando el texto de envío esté cerrado; necesita la autorización de Josep.
+- **Referencias:** se confirma el DOI de Raimondi et al. (2026), sin volumen en la ficha de la Universidad de Padua. En lugar del documento de Sevilla sin verificar, se cita la metodología del SAR del IFAPA (Ruiz Baena, s. f.): recomendaciones semanales ajustadas con la semana previa.
+
 **Incorporado en el borrador 0.9 (2026-12-16):** el estudio 08.3 resolvió E25–E29 y E31 (aviso en `studies/08_3_revision_externa_4/AVISO_PARA_ARTICULO.md`). Cambia una lectura: según E25, la ventaja de la media viene de combinar una corrección del sesgo con la red, no de HGB en particular, porque las mezclas sencillas con la IDW quedan a 0,02–0,03 mm/día, dentro de ±0,05. El resto se añade: C1 y C2 se mantienen en las 14 variantes de 2026; diferencias pareadas en mm; sesgo de 2026 fuera del rango de enero-octubre; matriz ET0 × lluvia; filas, semanas, exclusiones, tomate y viña IB05. EtPMon pasa a 67.690 estación-días de las nueve estaciones. Siguen pendientes E30 y E32.
 
 **Respuesta del director (2026-12-16):** E25–E31 llegarán con el estudio 08.3. Se cierra 3.7 en el informe técnico (sección 3.7). Veysi (2025): verificarla o quitarla; quedó verificada.
