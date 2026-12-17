@@ -10,7 +10,7 @@
 | **Copernicus Climate Change Service**: ERA5 y ERA5-Land | Fuentes con licencia candidatas (estudio 03.4.2) | CC BY 4.0, uso comercial con atribución | «ECMWF Reanalysis data (ERA5), © ECMWF, retrieved via the Copernicus Climate Data Store. Licensed under CC-BY-4.0» |
 | **Copernicus Climate Change Service**: AgERA5 v2.0 | Fuente con licencia (03.4, 03.4.1, 03.4.2) y lluvia (05.1) | CC BY 4.0 | C3S, AgERA5 v2.0, doi:10.24381/f9c1f09d |
 | **AEMET OpenData** | Previsión municipal (captura, comparador del 04 fase B), pluviómetros (05.2) y viento diario (09) | Reutilización, incluida la comercial, citando la fuente y sin sugerir aval | «Fuente: AEMET» |
-| **SIGPAC de Baleares** (FOGAIBA, IDEIB) | Fracción regada y cobertura (09) | **CC BY-SA**: los agregados derivados se publican con CC BY-SA | «SIGPAC, FOGAIBA, Govern de les Illes Balears (IDEIB)» |
+| **SIGPAC de Baleares** (FOGAIBA, IDEIB) | Fracción regada y cobertura (09) | **CC BY-SA**, sin versión en la ficha del servicio (`data/raw_09/sigpac/iteminfo.json`); capa `GOIB_SIGPAC_IB`/1, caché «Agost2026», descargada el 2026-12-10. Los agregados derivados se publican con CC BY-SA 4.0 (las licencias BY-SA admiten una versión posterior para las adaptaciones) | «SIGPAC, FOGAIBA, Govern de les Illes Balears (IDEIB)» |
 | Natural Earth | Línea de costa (03.1.2, variante A) | Dominio público | — |
 
 Los resultados derivados (tablas, figuras, modelos) **modifican los datos originales**: agregación diaria, cálculo de la ET0, corrección con modelos y sumas semanales, como exige CC BY 4.0.
