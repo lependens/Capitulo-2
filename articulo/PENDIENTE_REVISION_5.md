@@ -1,5 +1,7 @@
 # Pendiente para el borrador 1.0: junto con la revisión externa 5 (ChatGPT)
 
+**Aplicado el 2026-12-17 en el borrador 1.0.** Detalle en [`REVISION_EXTERNA_5.md`](REVISION_EXTERNA_5.md), sección 3. Se conserva como registro.
+
 Anotado el 2026-12-17. No se toca el texto hasta que llegue el informe de la revisión externa 5: los dos se aplican juntos.
 
 ## 1. Lección de la auditoría estadística (director, 2026-12-17)

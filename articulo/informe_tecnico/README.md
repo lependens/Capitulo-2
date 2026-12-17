@@ -9,7 +9,7 @@ Todo lo hecho en Baleares en Capitulo-2 (estudios 01 a 05.1; 08 y 08.1, de robus
 | [2. Datos e inventario](02_datos.md) | borrador (PR 1) |
 | [3. Métodos comunes](03_metodos.md) | borrador (PR 1) |
 | [4. Resultados, estudio a estudio (4.1–4.6): 01, 02, 03.1, 03.2, 03.1.2, 03.3](04a_resultados.md) | borrador (PR 2) |
-| [4. Resultados, estudio a estudio (4.7–4.11): 03.5, 03.4, 03.4.1, 03.4.2, 04 fase A, 05, 05.1, (4.12) 08, (4.13) 08.1 y (4.14) 09](04b_resultados.md) | borrador (PR 3; 4.12 añadido el 2026-12-08) |
+| [4. Resultados, estudio a estudio (4.7–4.11): 03.5, 03.4, 03.4.1, 03.4.2, 04 fase A, 05, 05.1, (4.12) 08, (4.13) 08.1, (4.14) 09, (4.15) 08.2 y (4.16) 08.3](04b_resultados.md) | borrador (PR 3; 4.12 añadido el 2026-12-08; 4.15–4.16, el 2026-12-17) |
 | [5. Síntesis](05_sintesis.md) | borrador (PR 4) |
 | [6. Lo descartado y por qué](06_descartado.md) | borrador (PR 4) |
 | [7. Limitaciones](07_limitaciones.md) | borrador (PR 4) |
