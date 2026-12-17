@@ -1,0 +1,1056 @@
+{
+  "estudio": "07.1",
+  "tipo": "post hoc, declarado",
+  "regiones": {
+    "CLM": {
+      "n_dias": 87362,
+      "n_estaciones": 40,
+      "semanas": 12355,
+      "et0_semanal_media_mm": 23.40781264606807,
+      "margen_mm_sem": 1.1703906323034035,
+      "comparaciones": {
+        "Q1": {
+          "a": "MSTAR_T",
+          "b": "MSTAR_L",
+          "semanas": 12355,
+          "delta_mm_sem": -0.021616029519484492,
+          "ic95": [
+            -0.07085466224386214,
+            0.024158353256005887
+          ],
+          "ic90": [
+            -0.06137350496155254,
+            0.017442482793890903
+          ],
+          "delta_pct": -0.09234536283387182,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.021616029519484492,
+            "ic95": [
+              -0.12207898179702807,
+              0.0743824501879543
+            ],
+            "ic90": [
+              -0.1075225934038605,
+              0.06284913364394264
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 9.669503995463396,
+            "mae_sem_pct_b": 9.412546567121122,
+            "delta_pts": 0.2569574283422728,
+            "ic95_pts": [
+              0.1236409372161758,
+              0.386071337937533
+            ],
+            "semanas": 12355
+          }
+        },
+        "Q2": {
+          "a": "MSTAR_L",
+          "b": "HGB_S0_L",
+          "semanas": 12355,
+          "delta_mm_sem": -0.8349948829583611,
+          "ic95": [
+            -1.035660664215349,
+            -0.6124440346551699
+          ],
+          "ic90": [
+            -0.9986504118530776,
+            -0.6552315296060888
+          ],
+          "delta_pct": -3.5671632184676576,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.8349948829583611,
+            "ic95": [
+              -1.3077993470405873,
+              -0.3400467603462133
+            ],
+            "ic90": [
+              -1.2379914929191074,
+              -0.42699127489183064
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": false,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 9.412546567121122,
+            "mae_sem_pct_b": 11.94407237520788,
+            "delta_pts": -2.531525808086757,
+            "ic95_pts": [
+              -3.171836898753254,
+              -1.8694978877251944
+            ],
+            "semanas": 12355
+          }
+        },
+        "Q3": {
+          "a": "MSTAR_L",
+          "b": "MSTAR_L_2004",
+          "semanas": 12355,
+          "delta_mm_sem": -0.22217820380557152,
+          "ic95": [
+            -0.27848558076989244,
+            -0.15684425042585637
+          ],
+          "ic90": [
+            -0.2708446944671646,
+            -0.16923577867157286
+          ],
+          "delta_pct": -0.9491626029521042,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.22217820380557196,
+            "ic95": [
+              -0.3410060361435791,
+              -0.07483276833127286
+            ],
+            "ic90": [
+              -0.32545287876141055,
+              -0.0976390122385184
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 9.412546567121122,
+            "mae_sem_pct_b": 10.25411224073594,
+            "delta_pts": -0.8415656736148198,
+            "ic95_pts": [
+              -1.0751564469809956,
+              -0.5946246187540044
+            ],
+            "semanas": 12355
+          }
+        },
+        "Q2b_anadida": {
+          "a": "MSTAR_L_2004",
+          "b": "HGB_S0_L",
+          "semanas": 12355,
+          "delta_mm_sem": -0.6128166791527896,
+          "ic95": [
+            -0.8070087333642567,
+            -0.4027950473996403
+          ],
+          "ic90": [
+            -0.7723399003897781,
+            -0.44612501615930766
+          ],
+          "delta_pct": -2.618000615515553,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.6128166791527891,
+            "ic95": [
+              -1.0560987920214067,
+              -0.1361522248353632
+            ],
+            "ic90": [
+              -0.9968333133306978,
+              -0.21070249654169518
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 10.25411224073594,
+            "mae_sem_pct_b": 11.94407237520788,
+            "delta_pts": -1.6899601344719366,
+            "ic95_pts": [
+              -2.278587764689598,
+              -1.078832187984142
+            ],
+            "semanas": 12355
+          }
+        },
+        "info_MSTAR_L_vs_IDW": {
+          "a": "MSTAR_L",
+          "b": "IDW",
+          "semanas": 12355,
+          "delta_mm_sem": 0.220351030563815,
+          "ic95": [
+            0.07731804481332069,
+            0.37070384833128983
+          ],
+          "ic90": [
+            0.09304597035496591,
+            0.345769950663472
+          ],
+          "delta_pct": 0.9413567764556955,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": 0.220351030563815,
+            "ic95": [
+              -0.09947223959943233,
+              0.5615488426837528
+            ],
+            "ic90": [
+              -0.046972999950567466,
+              0.5072098190424897
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 9.412546567121122,
+            "mae_sem_pct_b": 8.93742439926409,
+            "delta_pts": 0.47512216785703093,
+            "ic95_pts": [
+              0.10010492939771382,
+              0.8798862493875858
+            ],
+            "semanas": 12355
+          }
+        },
+        "info_MSTAR_L_vs_OM_AHC_T": {
+          "a": "MSTAR_L",
+          "b": "OM_AHC_T",
+          "semanas": 12355,
+          "delta_mm_sem": -0.3422890340672473,
+          "ic95": [
+            -0.417536346821387,
+            -0.2545197236343384
+          ],
+          "ic90": [
+            -0.4071481061728936,
+            -0.27007655836566663
+          ],
+          "delta_pct": -1.4622854311196967,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.3422890340672473,
+            "ic95": [
+              -0.4989322656587403,
+              -0.15844082879841834
+            ],
+            "ic90": [
+              -0.47274682517822575,
+              -0.18358088087621208
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 9.412546567121122,
+            "mae_sem_pct_b": 10.370261837161333,
+            "delta_pts": -0.9577152700402101,
+            "ic95_pts": [
+              -1.2195566317466335,
+              -0.6832335725158103
+            ],
+            "semanas": 12355
+          }
+        },
+        "info_media_MSTAR_L_vs_IDW": {
+          "a": "media_MSTAR_L",
+          "b": "IDW",
+          "semanas": 12355,
+          "delta_mm_sem": -0.013970555434564602,
+          "ic95": [
+            -0.0848862386332903,
+            0.06147260160876864
+          ],
+          "ic90": [
+            -0.07720090131610258,
+            0.04893222249796803
+          ],
+          "delta_pct": -0.05968330166428988,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.013970555434564602,
+            "ic95": [
+              -0.17378035864582583,
+              0.15477885216596823
+            ],
+            "ic90": [
+              -0.1498222244817708,
+              0.1289494965490047
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.837911566916112,
+            "mae_sem_pct_b": 8.93742439926409,
+            "delta_pts": -0.09951283234797888,
+            "ic95_pts": [
+              -0.3020729383746905,
+              0.11396499654945293
+            ],
+            "semanas": 12355
+          }
+        },
+        "info_media_MSTAR_L_vs_media_MSTAR_T": {
+          "a": "media_MSTAR_L",
+          "b": "media_MSTAR_T",
+          "semanas": 12355,
+          "delta_mm_sem": -0.007552544680344386,
+          "ic95": [
+            -0.030986924726255517,
+            0.017336917868636562
+          ],
+          "ic90": [
+            -0.027999680632734836,
+            0.012734662176603994
+          ],
+          "delta_pct": -0.03226505951043241,
+          "margen_mm_sem": 1.1703906323034035,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.007552544680344386,
+            "ic95": [
+              -0.055828759868999364,
+              0.04486082123467181
+            ],
+            "ic90": [
+              -0.04948048574483084,
+              0.036228407532471495
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.837911566916112,
+            "mae_sem_pct_b": 8.991508307765994,
+            "delta_pts": -0.15359674084988117,
+            "ic95_pts": [
+              -0.22866395111152205,
+              -0.0809213458809674
+            ],
+            "semanas": 12355
+          }
+        }
+      },
+      "lectura": {
+        "Q1": "equivalentes",
+        "Q2": "quitar la altitud tambien mejora entrenando en la propia region"
+      }
+    },
+    "MU": {
+      "n_dias": 62772,
+      "n_estaciones": 29,
+      "semanas": 8861,
+      "et0_semanal_media_mm": 25.036239502455707,
+      "margen_mm_sem": 1.2518119751227854,
+      "comparaciones": {
+        "Q1": {
+          "a": "MSTAR_T",
+          "b": "MSTAR_L",
+          "semanas": 8861,
+          "delta_mm_sem": -0.07231071563207347,
+          "ic95": [
+            -0.22724828295536864,
+            0.08104467464960291
+          ],
+          "ic90": [
+            -0.20371113800122734,
+            0.05837094578394217
+          ],
+          "delta_pct": -0.28882418873242044,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.07231071563207347,
+            "ic95": [
+              -0.4293668362455976,
+              0.28928011453336955
+            ],
+            "ic90": [
+              -0.3793532005579251,
+              0.23896639906619335
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.610176004128249,
+            "mae_sem_pct_b": 8.923694954118513,
+            "delta_pts": -0.3135189499902646,
+            "ic95_pts": [
+              -0.8195708026631294,
+              0.17960502060950073
+            ],
+            "semanas": 8861
+          }
+        },
+        "Q2": {
+          "a": "MSTAR_L",
+          "b": "HGB_S0_L",
+          "semanas": 8861,
+          "delta_mm_sem": -0.8814884132038121,
+          "ic95": [
+            -1.1125644442755804,
+            -0.6214542178719406
+          ],
+          "ic90": [
+            -1.0755764187271228,
+            -0.6604533318752162
+          ],
+          "delta_pct": -3.520849898872993,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.8814884132038125,
+            "ic95": [
+              -1.4727125032086814,
+              -0.31378551336211563
+            ],
+            "ic90": [
+              -1.3727822418869386,
+              -0.38960641891389
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": false,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.923694954118513,
+            "mae_sem_pct_b": 11.331283229227276,
+            "delta_pts": -2.407588275108762,
+            "ic95_pts": [
+              -3.151904857138575,
+              -1.6160611241710852
+            ],
+            "semanas": 8861
+          }
+        },
+        "Q3": {
+          "a": "MSTAR_L",
+          "b": "MSTAR_L_2004",
+          "semanas": 8861,
+          "delta_mm_sem": -0.07146832599340636,
+          "ic95": [
+            -0.1108671633758459,
+            -0.029190553001799662
+          ],
+          "ic90": [
+            -0.10485994384144719,
+            -0.03621470684352832
+          ],
+          "delta_pct": -0.2854595075526271,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.07146832599340591,
+            "ic95": [
+              -0.16109534117755706,
+              0.029281813836647744
+            ],
+            "ic90": [
+              -0.1448055609829117,
+              0.011110842219649284
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.923694954118513,
+            "mae_sem_pct_b": 9.120748221800406,
+            "delta_pts": -0.19705326768189246,
+            "ic95_pts": [
+              -0.34537758284976977,
+              -0.05019652297711537
+            ],
+            "semanas": 8861
+          }
+        },
+        "Q2b_anadida": {
+          "a": "MSTAR_L_2004",
+          "b": "HGB_S0_L",
+          "semanas": 8861,
+          "delta_mm_sem": -0.8100200872104057,
+          "ic95": [
+            -1.041311654179569,
+            -0.555250780080971
+          ],
+          "ic90": [
+            -1.0103277548917085,
+            -0.5901342397113254
+          ],
+          "delta_pct": -3.2353903913203657,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.8100200872104066,
+            "ic95": [
+              -1.3861884298364966,
+              -0.24291717838277352
+            ],
+            "ic90": [
+              -1.305345397985042,
+              -0.3159655507312867
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": false,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 9.120748221800406,
+            "mae_sem_pct_b": 11.331283229227276,
+            "delta_pts": -2.2105350074268695,
+            "ic95_pts": [
+              -2.941719459697555,
+              -1.4543227899517202
+            ],
+            "semanas": 8861
+          }
+        },
+        "info_MSTAR_L_vs_IDW": {
+          "a": "MSTAR_L",
+          "b": "IDW",
+          "semanas": 8861,
+          "delta_mm_sem": 0.13078783780260927,
+          "ic95": [
+            -0.012804745886626445,
+            0.27382824192434596
+          ],
+          "ic90": [
+            0.007682271972771338,
+            0.2512091425580423
+          ],
+          "delta_pct": 0.5223940991209195,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": 0.13078783780260927,
+            "ic95": [
+              -0.19302127592350518,
+              0.4347233661726069
+            ],
+            "ic90": [
+              -0.1384499261328794,
+              0.3809025207399659
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.923694954118513,
+            "mae_sem_pct_b": 8.512639297253195,
+            "delta_pts": 0.411055656865318,
+            "ic95_pts": [
+              -0.06064202351625725,
+              0.8725930442463762
+            ],
+            "semanas": 8861
+          }
+        },
+        "info_MSTAR_L_vs_OM_AHC_T": {
+          "a": "MSTAR_L",
+          "b": "OM_AHC_T",
+          "semanas": 8861,
+          "delta_mm_sem": 0.005840295496976733,
+          "ic95": [
+            -0.10541514723916696,
+            0.11508340473517602
+          ],
+          "ic90": [
+            -0.0839203106362227,
+            0.0933320317522299
+          ],
+          "delta_pct": 0.023327367100813526,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": 0.005840295496976733,
+            "ic95": [
+              -0.24845571314882947,
+              0.24656870435634562
+            ],
+            "ic90": [
+              -0.2089794420698185,
+              0.2093017161930012
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.923694954118513,
+            "mae_sem_pct_b": 8.80097054546728,
+            "delta_pts": 0.12272440865123475,
+            "ic95_pts": [
+              -0.23228655114789348,
+              0.49652873339376064
+            ],
+            "semanas": 8861
+          }
+        },
+        "info_media_MSTAR_L_vs_IDW": {
+          "a": "media_MSTAR_L",
+          "b": "IDW",
+          "semanas": 8861,
+          "delta_mm_sem": -0.06068373128123827,
+          "ic95": [
+            -0.1396134625829432,
+            0.0180581389383828
+          ],
+          "ic90": [
+            -0.1287616374820007,
+            0.004579417652961148
+          ],
+          "delta_pct": -0.24238357072469308,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.06068373128123827,
+            "ic95": [
+              -0.23395350635746084,
+              0.10481493116446958
+            ],
+            "ic90": [
+              -0.20949989351812276,
+              0.07931939496216603
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.363041074364153,
+            "mae_sem_pct_b": 8.512639297253195,
+            "delta_pts": -0.1495982228890429,
+            "ic95_pts": [
+              -0.39914338921424697,
+              0.10483492621647594
+            ],
+            "semanas": 8861
+          }
+        },
+        "info_media_MSTAR_L_vs_media_MSTAR_T": {
+          "a": "media_MSTAR_L",
+          "b": "media_MSTAR_T",
+          "semanas": 8861,
+          "delta_mm_sem": 0.054721209649473135,
+          "ic95": [
+            -0.029038174960792848,
+            0.1401551449521223
+          ],
+          "ic90": [
+            -0.016643552926432492,
+            0.12728086410881626
+          ],
+          "delta_pct": 0.21856800676517632,
+          "margen_mm_sem": 1.2518119751227854,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": 0.05472120964947358,
+            "ic95": [
+              -0.14160824933344712,
+              0.2501075456444682
+            ],
+            "ic90": [
+              -0.11616336026983061,
+              0.22364625020457982
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.363041074364153,
+            "mae_sem_pct_b": 8.151030930489545,
+            "delta_pts": 0.21201014387460682,
+            "ic95_pts": [
+              -0.05109479093382382,
+              0.48514791017186754
+            ],
+            "semanas": 8861
+          }
+        }
+      },
+      "lectura": {
+        "Q1": "equivalentes",
+        "Q2": "quitar la altitud tambien mejora entrenando en la propia region"
+      }
+    },
+    "GAL": {
+      "n_dias": 8444,
+      "n_estaciones": 4,
+      "semanas": 1159,
+      "et0_semanal_media_mm": 15.393080299284515,
+      "margen_mm_sem": 0.7696540149642258,
+      "comparaciones": {
+        "Q1": {
+          "a": "MSTAR_T",
+          "b": "MSTAR_L",
+          "semanas": 1159,
+          "delta_mm_sem": 1.3784099285030202,
+          "ic95": [
+            1.135091744785338,
+            1.5847694486002357
+          ],
+          "ic90": [
+            1.1845292786907098,
+            1.5554907036266128
+          ],
+          "delta_pct": 8.954737464515729,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": false,
+          "peor": true,
+          "tost_equivalente": false,
+          "jerarquico": {
+            "delta": 1.3784099285030207,
+            "ic95": [
+              0.8865596458952195,
+              1.8087035420204336
+            ],
+            "ic90": [
+              0.9582985633661399,
+              1.7286779632241611
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": false,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 16.567587394147846,
+            "mae_sem_pct_b": 8.356648426889576,
+            "delta_pts": 8.21093896725827,
+            "ic95_pts": [
+              6.716558868235896,
+              9.495919436126723
+            ],
+            "semanas": 1159
+          }
+        },
+        "Q2": {
+          "a": "MSTAR_L",
+          "b": "HGB_S0_L",
+          "semanas": 1159,
+          "delta_mm_sem": -0.3439769703820317,
+          "ic95": [
+            -0.5395404135574928,
+            -0.10196567319509875
+          ],
+          "ic90": [
+            -0.5161013172168238,
+            -0.15202676721908462
+          ],
+          "delta_pct": -2.2346207756612566,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.3439769703820317,
+            "ic95": [
+              -0.7755639458603183,
+              0.23604955122948235
+            ],
+            "ic90": [
+              -0.7061799257008184,
+              0.16970090922759715
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.356648426889576,
+            "mae_sem_pct_b": 9.84440682705418,
+            "delta_pts": -1.4877584001646038,
+            "ic95_pts": [
+              -2.6241807339537964,
+              -0.1918821802141111
+            ],
+            "semanas": 1159
+          }
+        },
+        "Q3": {
+          "a": "MSTAR_L",
+          "b": "MSTAR_L_2004",
+          "semanas": 1159,
+          "delta_mm_sem": -0.0885452251921568,
+          "ic95": [
+            -0.16707374941522493,
+            0.006530468547216091
+          ],
+          "ic90": [
+            -0.1565920712063766,
+            -0.011102300015490637
+          ],
+          "delta_pct": -0.575227462409018,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": false,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.0885452251921568,
+            "ic95": [
+              -0.2096910028888464,
+              0.1311635930470733
+            ],
+            "ic90": [
+              -0.20195164999812087,
+              0.0819014835605213
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.356648426889576,
+            "mae_sem_pct_b": 8.816508593097971,
+            "delta_pts": -0.45986016620839687,
+            "ic95_pts": [
+              -1.0778282443430736,
+              0.1903045148172452
+            ],
+            "semanas": 1159
+          }
+        },
+        "Q2b_anadida": {
+          "a": "MSTAR_L_2004",
+          "b": "HGB_S0_L",
+          "semanas": 1159,
+          "delta_mm_sem": -0.2554317451898749,
+          "ic95": [
+            -0.4268092719154519,
+            -0.05366227495931798
+          ],
+          "ic90": [
+            -0.40034112650425796,
+            -0.08636301377471438
+          ],
+          "delta_pct": -1.6593933132522383,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.2554317451898749,
+            "ic95": [
+              -0.6086190051115886,
+              0.2444598146391538
+            ],
+            "ic90": [
+              -0.5760576943163237,
+              0.16262315859329482
+            ]
+          },
+          "solido": false,
+          "jerarquico_ic90_dentro_del_margen": true,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.816508593097971,
+            "mae_sem_pct_b": 9.84440682705418,
+            "delta_pts": -1.0278982339562068,
+            "ic95_pts": [
+              -2.078508415637654,
+              0.10138427719686845
+            ],
+            "semanas": 1159
+          }
+        },
+        "info_MSTAR_L_vs_IDW": {
+          "a": "MSTAR_L",
+          "b": "IDW",
+          "semanas": 1159,
+          "delta_mm_sem": -3.5187343177034918,
+          "ic95": [
+            -3.7863066436851764,
+            -3.2226904651668913
+          ],
+          "ic90": [
+            -3.738327925812331,
+            -3.282716672758176
+          ],
+          "delta_pct": -22.859195491022323,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false,
+          "jerarquico": {
+            "delta": -3.5187343177034927,
+            "ic95": [
+              -3.980563560250211,
+              -2.8210598687782107
+            ],
+            "ic90": [
+              -3.9298323031729785,
+              -2.9538712011981185
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": false,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.356648426889576,
+            "mae_sem_pct_b": 27.603896988014906,
+            "delta_pts": -19.24724856112534,
+            "ic95_pts": [
+              -21.301587800286207,
+              -17.02485544461514
+            ],
+            "semanas": 1159
+          }
+        },
+        "info_MSTAR_L_vs_OM_AHC_T": {
+          "a": "MSTAR_L",
+          "b": "OM_AHC_T",
+          "semanas": 1159,
+          "delta_mm_sem": -0.5457194704116506,
+          "ic95": [
+            -0.7879621969385414,
+            -0.29858435925443466
+          ],
+          "ic90": [
+            -0.75443785404169,
+            -0.33598120051673264
+          ],
+          "delta_pct": -3.54522590541554,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": true,
+          "jerarquico": {
+            "delta": -0.5457194704116506,
+            "ic95": [
+              -1.096219031105633,
+              -0.09716015172150287
+            ],
+            "ic90": [
+              -0.9742182544342272,
+              -0.11845013559217606
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": false,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 8.356648426889576,
+            "mae_sem_pct_b": 10.996512296981297,
+            "delta_pts": -2.6398638700917223,
+            "ic95_pts": [
+              -3.9564792206098853,
+              -1.4165980735827646
+            ],
+            "semanas": 1159
+          }
+        },
+        "info_media_MSTAR_L_vs_IDW": {
+          "a": "media_MSTAR_L",
+          "b": "IDW",
+          "semanas": 1159,
+          "delta_mm_sem": -2.0594085129780693,
+          "ic95": [
+            -2.151660756334069,
+            -1.9670841611234258
+          ],
+          "ic90": [
+            -2.1381052560787976,
+            -1.9818576654956153
+          ],
+          "delta_pct": -13.378794061600473,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false,
+          "jerarquico": {
+            "delta": -2.05940851297807,
+            "ic95": [
+              -2.1982426994229183,
+              -1.9010053194125927
+            ],
+            "ic90": [
+              -2.1768163523568242,
+              -1.9271022259508201
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": false,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 16.274404327697315,
+            "mae_sem_pct_b": 27.603896988014906,
+            "delta_pts": -11.329492660317596,
+            "ic95_pts": [
+              -11.981026148403009,
+              -10.671239596948269
+            ],
+            "semanas": 1159
+          }
+        },
+        "info_media_MSTAR_L_vs_media_MSTAR_T": {
+          "a": "media_MSTAR_L",
+          "b": "media_MSTAR_T",
+          "semanas": 1159,
+          "delta_mm_sem": -0.8236157500160508,
+          "ic95": [
+            -0.909613336245611,
+            -0.7414978987077684
+          ],
+          "ic90": [
+            -0.8966088311940277,
+            -0.7508736037912833
+          ],
+          "delta_pct": -5.350558393789014,
+          "margen_mm_sem": 0.7696540149642258,
+          "mejor": true,
+          "peor": false,
+          "tost_equivalente": false,
+          "jerarquico": {
+            "delta": -0.8236157500160508,
+            "ic95": [
+              -1.0121365908653221,
+              -0.6646619192029094
+            ],
+            "ic90": [
+              -0.982163729362147,
+              -0.6775327424085974
+            ]
+          },
+          "solido": true,
+          "jerarquico_ic90_dentro_del_margen": false,
+          "mae_semanal_pts": {
+            "mae_sem_pct_a": 16.274404327697315,
+            "mae_sem_pct_b": 21.752553927338557,
+            "delta_pts": -5.478149599641241,
+            "ic95_pts": [
+              -5.8483222874844225,
+              -5.116110377486145
+            ],
+            "semanas": 1159
+          }
+        }
+      },
+      "lectura": "descriptiva, sin veredicto"
+    }
+  },
+  "reproduce_07": {
+    "comparados": 24,
+    "n_iguales": true,
+    "max_dif_abs_rmse_sem_pct": 4.88210837090719e-07,
+    "max_dif_abs_rmse_dia": 4.782472022846207e-07
+  }
+}
