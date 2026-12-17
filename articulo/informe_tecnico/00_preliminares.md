@@ -4,7 +4,7 @@
 
 **Autor:** Josep Maria Iglesias Franco, graduado en Ingeniería Agroalimentaria y del Medio Rural (UIB, 2018) y máster en Ingeniería Agronómica (UIB, 2021). Sin afiliación institucional por ahora [PENDIENTE: decidir con el tutor la afiliación que se pone en los envíos]. **Revisión y posible coautoría:** el tutor [PENDIENTE: nombre y conformidad del tutor antes de publicarlo].
 
-**Versión:** borrador 0.2, 2026-12-12 (añade el 08.1 y el 09; la 0.1 es del 2026-12-08). Repositorio: [`lependens/Capitulo-2`](https://github.com/lependens/Capitulo-2). Cifras tomadas del repositorio a fecha de 2026-12-12.
+**Versión:** borrador 0.3, 2026-12-17 (añade el 08.2 y el 08.3 en 4.15–4.16, la ruta de reproducción en 3.7 y la cronología de 2026 en 3.7.4; la 0.2 es del 2026-12-12 y la 0.1, del 2026-12-08). Repositorio: [`lependens/Capitulo-2`](https://github.com/lependens/Capitulo-2). Cifras tomadas del repositorio a fecha de 2026-12-17.
 
 **Cómo citarlo:** Iglesias Franco, J. M. (2026). *La ET0 de una parcela sin estación en Baleares: Open-Meteo corregido con aprendizaje automático frente a la red SiAR. Informe técnico.* Repositorio Capitulo-2. Zenodo. doi:10.5281/zenodo.25024994 (todas las versiones; versión 10.5281/zenodo.25065552).
 
