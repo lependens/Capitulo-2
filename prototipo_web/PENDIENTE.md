@@ -9,10 +9,12 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 - [x] **Cálculo diario de la península** (2026-12-17): `semanal_peninsula.py`. M\* (confirmado a ciegas por el 07), IDW sin J01, media, previsión × AHC, 10 modelos por grupos y la IDW sin la estación en el marcador. Probado con datos simulados.
 - [x] **Registro y marcador de la península**, con la sección experimental (2026-12-17).
 - [x] **Página de la península**: selector de zona, textos del director y notas de 800 m (2026-12-17).
-- [ ] **Activar la descarga diaria de Open-Meteo de la península** (crear la variable `PENINSULA_ACTIVA = si`). El director ya aceptó 1.454 + ~210 al día (17-12). Falta:
-  - que el chat del 06.4 diga cuánto le queda de su descarga y a qué ritmo diario;
-  - comprobar en los manifiestos que, con todo sumado, ningún día supera 9.000. El 16-12 llegó a ~18.570 por el solape del 07 con el 06.4.
-  - Si va justo: ya es una descarga al día; se puede aplazar la activación hasta que acabe el 06.4.
+- [ ] **Activar la descarga diaria de Open-Meteo de la península**: Josep crea la variable `PENINSULA_ACTIVA = si`. Cupo confirmado (17-12):
+  - El chat del 06.4 tiene un tope de 7.000 por día UTC y 3.000 por hora (PR #255). Le quedan unas 79.000 llamadas; acaba hacia el 29-12.
+  - Prototipo: 1.454 de la península y unas 210 de Baleares. En total, 8.664 al día como máximo, por debajo de 9.000.
+  - En el peor caso por hora: 3.000 + 1.454 = 4.454.
+  - Los días del 1 al 3-12 que pasaron de 10.000 no son del 06.4: su descarga empezó el 16-12.
+- [ ] Al día siguiente de activarla, comprobar el registro de la península, la página y el gasto real en el manifiesto del artefacto.
 - [ ] Al terminar lo anterior, actualizar el README, `ESTADO.md` e `IDEAS.md`.
 
 ## Servidor (Josep)
