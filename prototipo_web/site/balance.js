@@ -21,8 +21,21 @@
   // Eficiencias de aplicacion orientativas (FAO, Irrigation Water Management, Training manual 4, Brouwer et al. 1989)
   var EFICIENCIAS = { goteo: 0.9, aspersion: 0.75, superficie: 0.6 };
 
+  var DIAS = 7;
+
+  // Una semana es completa solo con exactamente 7 numeros finitos (auditoria 10: una serie corta o con texto no da total)
   function completo(a) {
-    return Array.isArray(a) && a.length > 0 && a.every(function (v) { return v !== null && v !== undefined && isFinite(v); });
+    return Array.isArray(a) && a.length === DIAS && a.every(function (v) { return typeof v === "number" && isFinite(v); });
+  }
+
+  function kcValido(kc) {   // 7 posiciones; null = sin cultivo ese dia
+    return Array.isArray(kc) && kc.length === DIAS &&
+      kc.every(function (k) { return k === null || (typeof k === "number" && isFinite(k)); });
+  }
+
+  function faltan(a) {      // dias sin dato de una serie de 7 (o 7 si la serie no vale)
+    if (!Array.isArray(a) || a.length !== DIAS) return DIAS;
+    return a.filter(function (v) { return !(typeof v === "number" && isFinite(v)); }).length;
   }
 
   function suma(a) {
@@ -31,7 +44,7 @@
   }
 
   function etc(kc, et0) {
-    if (!completo(et0)) return null;
+    if (!completo(et0) || !kcValido(kc)) return null;
     var s = 0;
     for (var i = 0; i < et0.length; i++) {
       var k = kc[i];
@@ -93,17 +106,23 @@
   /* Semana en curso (lunes-domingo), fase 1c:
    *  neto = max(0, ETc de la semana - sobrante de la semana pasada - lluvia efectiva de los dias ya pasados).
    *  La lluvia prevista no se cuenta. e: {et0Pasada, kcPasada, lluviaPasada, raw, et0Semana[7], kcSemana[7],
-   *  lluviaSemana[7] (null en los dias que faltan), eficiencia, superficieM2} */
+   *  lluviaSemana[7] (null en los dias que faltan), pasados[7] (true = dia ya pasado), eficiencia, superficieM2}
+   *  Un dia ya pasado sin lluvia no cuenta como cero: la lluvia es desconocida y no hay resultado
+   *  (lluviaDesconocida = true). Sin «pasados» (previsiones del lunes y media historica) no se cuenta lluvia. */
   function semanaEnCurso(e) {
     var ant = necesidad({ et0Pasada: e.et0Pasada, kcPasada: e.kcPasada, lluviaPasada: e.lluviaPasada,
                           et0Proxima: e.et0Pasada, kcProxima: e.kcPasada, raw: e.raw, eficiencia: e.eficiencia,
                           superficieM2: 0 });
     var out = { sobrante: ant.sobrante, etcSemana: etc(e.kcSemana, e.et0Semana), lluviaEfectiva: 0,
-                neta: null, bruta: null, litros: null };
+                neta: null, bruta: null, litros: null,
+                lluviaDesconocida: ant.lluviaEfectiva === null && completo(e.et0Pasada) };
     if (out.etcSemana === null || out.sobrante === null) return out;
-    for (var i = 0; i < 7; i++) {
+    var pasados = e.pasados || [];
+    for (var i = 0; i < DIAS; i++) {
+      if (!pasados[i]) continue;                       // dia que falta: la lluvia prevista no se cuenta
       var l = e.lluviaSemana ? e.lluviaSemana[i] : null;
-      if (l !== null && l !== undefined && l > 0 && l >= UMBRAL_LLUVIA * e.et0Semana[i]) out.lluviaEfectiva += l;
+      if (typeof l !== "number" || !isFinite(l)) { out.lluviaDesconocida = true; return out; }
+      if (l > 0 && l >= UMBRAL_LLUVIA * e.et0Semana[i]) out.lluviaEfectiva += l;
     }
     out.neta = Math.max(0, out.etcSemana - out.sobrante - out.lluviaEfectiva);
     if (!(e.eficiencia > 0 && e.eficiencia <= 1)) throw new Error("eficiencia fuera de (0, 1]");
@@ -113,5 +132,6 @@
   }
 
   return { semanaEnCurso: semanaEnCurso, UMBRAL_LLUVIA: UMBRAL_LLUVIA, EFICIENCIAS: EFICIENCIAS, suma: suma, etc: etc,
-           lluviaEfectiva: lluviaEfectiva, raw: raw, kcDeFase: kcDeFase, necesidad: necesidad };
+           lluviaEfectiva: lluviaEfectiva, raw: raw, kcDeFase: kcDeFase, necesidad: necesidad, completo: completo,
+           faltan: faltan };
 });

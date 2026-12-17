@@ -41,8 +41,8 @@
       m_verdad_pen: "Comparamos los resultados con la ET0 que publica el SiAR (EtPMon) para las 126 estaciones del modelo. Para cada día usamos el último dato recogido. Solo contamos una semana si la estación tiene datos de los siete días.",
       m_loso_pen: "Desde el {d}, en la parte estimada excluimos los datos de la estación evaluada: usamos un modelo entrenado sin su grupo de estaciones cercanas (10 grupos) y la interpolación de las demás estaciones.",
       m_loso_no_pen: "Las estimaciones incluyen datos de la estación evaluada y el error puede salir demasiado bajo.",
-      m_prev_con_pen: "En los días de previsión, el coeficiente de corrección mensual es la media de las 126 estaciones; la evaluada pesa 1/126.",
-      m_prev_sin_pen: "En los días de previsión, el coeficiente de corrección mensual es la media de las 126 estaciones; la evaluada pesa 1/126.",
+      m_prev_con_pen: "En los días de previsión, el coeficiente de corrección mensual incluye la estación evaluada y el error puede salir demasiado bajo.",
+      m_prev_sin_pen: "En los días de previsión, el coeficiente de corrección mensual de cada estación se calcula con las otras 125, sin la evaluada.",
       titulo: "¿Cuánto tengo que regar esta semana?", subtitulo: "Illes Balears · prototipo gratuito, sin anuncios ni cookies",
       titulo_pestana: "Cuánto regar esta semana · Illes Balears (prototipo)", mapa_label: "Mapa de las Illes Balears",
       zoom_in: "Ampliar el mapa", zoom_out: "Reducir el mapa", punto_sel: "Punto seleccionado", est_aria: "Estación SIAR {c} ({n})",
@@ -54,7 +54,7 @@
       fase_fuera: "Fuera de temporada o en reposo", suelo: "Suelo", franco_arenoso: "Franco arenoso", franco_arcilloso: "Franco arcillo-limoso",
       sistema: "Sistema de riego", goteo: "Por goteo (90 % de eficiencia)", aspersion: "Por aspersión (75 %)",
       superficie_riego: "Por superficie (a manta, 60 %)", otra: "Indica otra eficiencia…", eficiencia: "Eficiencia (%)",
-      marco: "Marco de plantación", marco_ayuda: "Distancia entre plantas × distancia entre filas", superficie: "Superficie",
+      marco: "Marco de plantación", dist_plantas: "Distancia entre plantas (m)", dist_filas: "Distancia entre filas (m)", sup_m2: "Superficie (m²)", marco_ayuda: "Distancia entre plantas × distancia entre filas", superficie: "Superficie",
       elige_punto: "Elige un punto de las Illes Balears en el mapa.",
       honestidad_t: "Lo que debes saber",
       h1: "En las pruebas en Baleares, el error absoluto medio de la evapotranspiración de referencia (ET0) semanal, en relación con la ET0 media, fue del 7,4 % entre 2020 y 2025 y del 6,1 % en la prueba de 2026 (estudio 05.1, media del modelo HGB-S0 y la interpolación de las estaciones). En tu finca puede ser mayor, sobre todo lejos de las estaciones. La lluvia y el coeficiente de cultivo (Kc) también influyen mucho en el cálculo del riego.",
@@ -104,6 +104,9 @@
       nota_riego_semana: "Para calcular la necesidad neta de riego partimos del agua que necesita el cultivo de lunes a domingo (ETc). Le restamos la lluvia de la semana pasada que todavía queda en el suelo ({s} mm) y la lluvia efectiva de los días que ya han pasado. La lluvia prevista queda fuera del cálculo. Si el saldo es negativo, la necesidad es cero.",
       sin_cultivo: "El cultivo no está en campo estos días (fuera de ciclo).",
       incompleto: "Faltan datos de algún día: no se puede calcular.",
+      incompleto_lluvia: "Falta la lluvia de algún día ya pasado: no la contamos como cero y no podemos calcular el riego.",
+      lluvia_falta: "falta el dato de {n} día(s)",
+      aviso_lluvia_falta: "La lluvia de la semana pasada está incompleta: falta el dato de {n} día(s). No lo contamos como cero, así que no calculamos el riego que depende de esa lluvia hasta que se publique.",
       actualizado: "Datos del {f} · semana pasada, del {a} al {b} · esta semana, del {c} al {d}.",
       error_carga: "No se han podido cargar los datos.",
       m_titulo: "¿Cómo acertamos?",
@@ -150,8 +153,8 @@
       m_verdad_pen: "Comparam els resultats amb l'ET0 que publica el SiAR (EtPMon) per a les 126 estacions del model. Per a cada dia empram la darrera dada recollida. Només comptam una setmana si l'estació té dades dels set dies.",
       m_loso_pen: "Des del {d}, a la part estimada excloem les dades de l'estació avaluada: empram un model entrenat sense el seu grup d'estacions properes (10 grups) i la interpolació de les altres estacions.",
       m_loso_no_pen: "Les estimacions inclouen dades de l'estació avaluada i l'error pot sortir massa baix.",
-      m_prev_con_pen: "Als dies de previsió, el coeficient de correcció mensual és la mitjana de les 126 estacions; l'avaluada hi pesa 1/126.",
-      m_prev_sin_pen: "Als dies de previsió, el coeficient de correcció mensual és la mitjana de les 126 estacions; l'avaluada hi pesa 1/126.",
+      m_prev_con_pen: "Als dies de previsió, el coeficient de correcció mensual inclou l'estació avaluada i l'error pot sortir massa baix.",
+      m_prev_sin_pen: "Als dies de previsió, el coeficient de correcció mensual de cada estació es calcula amb les altres 125, sense l'avaluada.",
       titulo: "Quant he de regar aquesta setmana?", subtitulo: "Illes Balears · prototip gratuït, sense anuncis ni galetes",
       titulo_pestana: "Quant regar aquesta setmana · Illes Balears (prototip)", mapa_label: "Mapa de les Illes Balears",
       zoom_in: "Amplia el mapa", zoom_out: "Redueix el mapa", punto_sel: "Punt seleccionat", est_aria: "Estació del SiAR {c} ({n})",
@@ -163,7 +166,7 @@
       fase_fuera: "Fora de temporada o en repòs", suelo: "Sòl", franco_arenoso: "Franc arenós", franco_arcilloso: "Franc argil·lollimós",
       sistema: "Sistema de reg", goteo: "Per degoteig (90 % d'eficiència)", aspersion: "Per aspersió (75 %)",
       superficie_riego: "Per superfície (a manta, 60 %)", otra: "Indica una altra eficiència…", eficiencia: "Eficiència (%)",
-      marco: "Marc de plantació", marco_ayuda: "Distància entre plantes × distància entre files", superficie: "Superfície",
+      marco: "Marc de plantació", dist_plantas: "Distància entre plantes (m)", dist_filas: "Distància entre files (m)", sup_m2: "Superfície (m²)", marco_ayuda: "Distància entre plantes × distància entre files", superficie: "Superfície",
       elige_punto: "Tria un punt de les Illes Balears al mapa.",
       honestidad_t: "El que has de saber",
       h1: "En les proves a les Balears, l'error absolut mitjà de l'evapotranspiració de referència (ET0) setmanal, en relació amb l'ET0 mitjana, va ser del 7,4 % entre 2020 i 2025 i del 6,1 % en la prova de 2026 (estudi 05.1, mitjana del model HGB-S0 i la interpolació de les estacions). A la teva finca pot ser més alt, sobretot lluny de les estacions. La pluja i el coeficient de cultiu (Kc) també influeixen molt en el càlcul del reg.",
@@ -213,6 +216,9 @@
       nota_riego_semana: "Per calcular la necessitat neta de reg, partim de l'aigua que necessita el cultiu de dilluns a diumenge (ETc). En restam la pluja de la setmana passada que encara queda al sòl ({s} mm) i la pluja efectiva dels dies que ja han passat. La pluja prevista queda fora del càlcul. Si el saldo és negatiu, la necessitat és zero.",
       sin_cultivo: "El cultiu no és al camp aquests dies (fora de cicle).",
       incompleto: "Falten dades d'algun dia: no es pot calcular.",
+      incompleto_lluvia: "Falta la pluja d'algun dia ja passat: no la comptam com a zero i no podem calcular el reg.",
+      lluvia_falta: "falta la dada de {n} dia(es)",
+      aviso_lluvia_falta: "La pluja de la setmana passada és incompleta: falta la dada de {n} dia(es). No la comptam com a zero, així que no calculam el reg que en depèn fins que es publiqui.",
       actualizado: "Dades del {f} · setmana passada, del {a} al {b} · aquesta setmana, del {c} al {d}.",
       error_carga: "No s'han pogut carregar les dades.",
       m_titulo: "Com encertam?",
@@ -378,19 +384,21 @@
     // semana pasada: SIAR en las estaciones (si esta completa), el modelo en el resto
     var siar = esEst && p.siar_pasada && p.siar_pasada.completa ? p.siar_pasada : null;
     var et0Pas = siar ? siar.et0 : p.et0_pasada;
-    var llPas = siar ? siar.lluvia.map(function (x) { return x === null ? 0 : x; }) : p.lluvia_pasada;
+    var llPas = siar ? siar.lluvia : p.lluvia_pasada;   // un dia sin lluvia es desconocido, no cero (auditoria 10)
+    var nFaltaLl = Balance.faltan(llPas);
     var ePas = Balance.suma(et0Pas), oPas = Balance.suma(p.om_pasada), lPas = Balance.suma(llPas);
     var pe = Balance.lluviaEfectiva(llPas, et0Pas);
     h.push("<table class='res'><caption>" + t("sem_pasada") + " (" + datos.dias_pasada[0] + " – " + datos.dias_pasada[6] + ")</caption>");
     if (siar) {
       h.push(fila(t("et0_siar"), fmt(ePas, 1) + " mm", t("medido")));
-      h.push(fila(t("lluvia_siar"), fmt(lPas, 1) + " mm", t("lluvia_ef") + " " + fmt(pe, 1) + " mm"));
+      h.push(fila(t("lluvia_siar"), fmt(lPas, 1) + " mm", nFaltaLl ? t("lluvia_falta", { n: nFaltaLl }) : t("lluvia_ef") + " " + fmt(pe, 1) + " mm"));
     } else {
       h.push(fila(t("et0_corr"), fmt(ePas, 1) + " mm", err(t("error_semana"))));
       h.push(fila(t("et0_om"), fmt(oPas, 1) + " mm", ""));
-      h.push(fila(t("lluvia"), fmt(lPas, 1) + " mm", t("lluvia_ef") + " " + fmt(pe, 1) + " mm"));
+      h.push(fila(t("lluvia"), fmt(lPas, 1) + " mm", nFaltaLl ? t("lluvia_falta", { n: nFaltaLl }) : t("lluvia_ef") + " " + fmt(pe, 1) + " mm"));
     }
     h.push("</table>");
+    if (nFaltaLl) h.push("<p class='aviso'>" + t("aviso_lluvia_falta", { n: nFaltaLl }) + "</p>");
     if (siar) h.push("<p class='nota'>" + t("atrib_siar") + "</p>");
     else {
       if (esEst) h.push("<p class='nota'>" + t("siar_incompleta") + "</p>");
@@ -417,11 +425,12 @@
     var base = { et0Pasada: et0Pas, kcPasada: kp, lluviaPasada: llPas, raw: Balance.raw(cdef, suelo),
                  eficiencia: eficiencia(), superficieM2: superficie() };
     var rPas = Balance.necesidad(Object.assign({}, base, { et0Proxima: et0Pas, kcProxima: kp }));
-    function sem(et0, lluvia) {
+    function sem(et0, lluvia, pasados) {
       if (!et0) return null;
-      return Balance.semanaEnCurso(Object.assign({}, base, { et0Semana: et0, kcSemana: kn, lluviaSemana: lluvia }));
+      return Balance.semanaEnCurso(Object.assign({}, base, { et0Semana: et0, kcSemana: kn, lluviaSemana: lluvia, pasados: pasados }));
     }
-    var rLun = sem(p.semana_lunes, null), rHoy = sem(p.semana_hoy, p.lluvia_semana), rRef = sem(p.clim_semana, null);
+    var pasados = tipos.map(function (x) { return x === "est"; });
+    var rLun = sem(p.semana_lunes, null), rHoy = sem(p.semana_hoy, p.lluvia_semana, pasados), rRef = sem(p.clim_semana, null);
     var faseTxt = $("fase").value === "calendario" ? T[lang].fases[datos.kc[cultivo].fase_proxima[0]] : t("fase_" + $("fase").value).toLowerCase();
     var kcMed = kn.filter(function (x) { return x !== null; });
     h.push("<h3>" + t("riego") + " · " + esc(T[lang].cultivos[cultivo]) + "</h3>");
@@ -430,16 +439,17 @@
     if (!kcMed.length) { h.push("<p class='info'>" + t("sin_cultivo") + "</p>"); out.innerHTML = h.join(""); return; }
     var porArbol = document.querySelector("input[name=area]:checked").value === "marco";
     var unidadL = porArbol ? t("por_arbol") : t("total");
-    function bloque(titulo, neta, bruta, litros, clase) {
+    function bloque(titulo, neta, bruta, litros, clase, sinLluvia) {
       return "<div class='riego " + (clase || "") + "'><p class='rt'>" + titulo + "</p><p class='rv'>" +
-        (bruta === null || bruta === undefined ? t("incompleto") : fmt(bruta, 1) + " mm" + (litros !== null ? " · <b>" + fmt(litros, 0) + " L</b> " + unidadL : "")) +
+        (bruta === null || bruta === undefined ? t(sinLluvia ? "incompleto_lluvia" : "incompleto") : fmt(bruta, 1) + " mm" + (litros !== null ? " · <b>" + fmt(litros, 0) + " L</b> " + unidadL : "")) +
         "</p><p class='nota'>" + t("neto") + " " + fmt(neta, 1) + " mm · " + t("bruto") + " " + fmt(base.eficiencia * 100, 0) + "\u00a0%: " +
         (bruta === null || bruta === undefined ? "—" : fmt(bruta, 1) + " mm") + "</p></div>";
     }
-    h.push(bloque(t("riego_hoy"), rHoy && rHoy.neta, rHoy && rHoy.bruta, rHoy && rHoy.litros, "hoy"));
-    if (rLun) h.push(bloque(t("riego_lunes"), rLun.neta, rLun.bruta, rLun.litros, "experimental"));
-    h.push(bloque(t("riego_ref"), rRef && rRef.neta, rRef && rRef.bruta, rRef && rRef.litros, ""));
-    h.push(bloque(t("riego_pasada"), rPas.netaPasada, rPas.brutaPasada, rPas.litrosPasada, "pasada"));
+    var llDesc = !!nFaltaLl && Balance.completo(et0Pas);
+    h.push(bloque(t("riego_hoy"), rHoy && rHoy.neta, rHoy && rHoy.bruta, rHoy && rHoy.litros, "hoy", rHoy && rHoy.lluviaDesconocida));
+    if (rLun) h.push(bloque(t("riego_lunes"), rLun.neta, rLun.bruta, rLun.litros, "experimental", rLun.lluviaDesconocida));
+    h.push(bloque(t("riego_ref"), rRef && rRef.neta, rRef && rRef.bruta, rRef && rRef.litros, "", rRef && rRef.lluviaDesconocida));
+    h.push(bloque(t("riego_pasada"), rPas.netaPasada, rPas.brutaPasada, rPas.litrosPasada, "pasada", llDesc));
     if (rHoy && rHoy.sobrante !== null) h.push("<p class='nota'>" + t("nota_riego_semana", { s: fmt(rHoy.sobrante, 1) }) + "</p>");
     out.innerHTML = h.join("");
   }
@@ -486,14 +496,14 @@
     h.push("<p class='info'>" + (marc.sin_propia_estacion_desde ? t("m_loso", { d: marc.sin_propia_estacion_desde }) : t("m_loso_no")) + " " + t(marc.prevision_ahc_sin_estacion ? "m_prev_sin" : "m_prev_con") + "</p>");
     function celda(r) { return r && r.n ? fmt(r.mae_mm, 2) + " mm · " + fmt(r.pct, 1) + " %" : "—"; }
     var hayAlgo = METODOS.some(function (m) { return marc.acumulado[m] && marc.acumulado[m].n; });
-    h.push("<h3>" + t("m_acum") + "</h3><table class='res'><thead><tr><th>" + t("m_metodo") + "</th><th></th><th class='num'>" +
+    h.push("<h3 id='h_acum'>" + t("m_acum") + "</h3><div class='tabla-ancha' role='region' tabindex='0' aria-labelledby='h_acum'><table class='res'><thead><tr><th>" + t("m_metodo") + "</th><th></th><th class='num'>" +
            t("m_n") + "</th><th class='num'>" + t("m_mae") + "</th></tr></thead><tbody>");
     METODOS.forEach(function (m) {
       var r = marc.acumulado[m] || {};
       h.push("<tr><th scope='row'><i class='punto' style='background:" + COLOR_MET[m] + "'></i>" + T[lang].m_metodos[m] +
              "</th><td class='nota'>" + T[lang].m_desc[m] + "</td><td class='num'>" + (r.n || 0) + "</td><td class='num'>" + celda(r) + "</td></tr>");
     });
-    h.push("</tbody></table>");
+    h.push("</tbody></table></div>");
     var aj = marc.ajuste_mitad_semana;
     h.push("<h3>" + t("m_ajuste") + "</h3>");
     if (aj) {
@@ -506,9 +516,9 @@
       h.push("<p class='info'>" + t("m_nada", { d: marc.registro_desde || "—" }) + "</p>");
     }
     if (marc.semanas.length) {
-      h.push("<h3>" + t("m_semanas") + "</h3>");
+      h.push("<h3 id='h_semanas'>" + t("m_semanas") + "</h3>");
       if (hayAlgo) h.push("<p class='nota'>" + t("m_grafico") + "</p>" + grafico(marc.semanas));
-      h.push("<div class='tabla-ancha'><table class='res'><thead><tr><th>" + t("m_semana") + "</th><th class='num'>" + t("m_real") + "</th>");
+      h.push("<div class='tabla-ancha' role='region' tabindex='0' aria-labelledby='h_semanas'><table class='res'><thead><tr><th>" + t("m_semana") + "</th><th class='num'>" + t("m_real") + "</th>");
       METODOS.forEach(function (m) { h.push("<th class='num'>" + T[lang].m_metodos[m] + "</th>"); });
       h.push("</tr></thead><tbody>");
       marc.semanas.slice().reverse().forEach(function (s) {
@@ -529,9 +539,13 @@
     el.innerHTML = h.join("");
   }
 
-  function cambiarPestana(nombre) {
-    $("tab_riego").setAttribute("aria-selected", String(nombre === "riego"));
-    $("tab_marcador").setAttribute("aria-selected", String(nombre === "marcador"));
+  function cambiarPestana(nombre, foco) {
+    ["riego", "marcador"].forEach(function (n) {
+      var b = $("tab_" + n);
+      b.setAttribute("aria-selected", String(n === nombre));
+      b.tabIndex = n === nombre ? 0 : -1;
+      if (foco && n === nombre) b.focus();
+    });
     $("vista_riego").hidden = nombre !== "riego";
     $("marcador").hidden = nombre !== "marcador";
     if (nombre === "riego" && mapa) setTimeout(function () { mapa.invalidateSize(); }, 0);
@@ -596,6 +610,15 @@
     });
     $("tab_riego").addEventListener("click", function () { cambiarPestana("riego"); });
     $("tab_marcador").addEventListener("click", function () { cambiarPestana("marcador"); });
+    document.querySelector(".pestanas").addEventListener("keydown", function (ev) {
+      var orden = ["riego", "marcador"], act = orden.indexOf(document.activeElement.id.replace("tab_", ""));
+      if (act < 0) return;
+      var nuevo = { ArrowRight: (act + 1) % 2, ArrowLeft: (act + 1) % 2, Home: 0, End: 1 }[ev.key];
+      if (nuevo === undefined) return;
+      ev.preventDefault();
+      cambiarPestana(orden[nuevo], true);
+    });
+    $("coords").addEventListener("submit", function (ev) { ev.preventDefault(); $("ir").click(); });
     ["cultivo", "fase", "suelo", "sistema", "eficiencia", "marco_a", "marco_b", "sup"].forEach(function (id) {
       $(id).addEventListener("input", pintar); $(id).addEventListener("change", pintar);
     });

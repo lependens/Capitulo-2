@@ -2,7 +2,7 @@
 
 Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana». Cuando algo se haga, se marca con [x], la fecha y el PR, sin borrarlo.
 
-Última revisión: 2026-12-17 (tarde).
+Última revisión: 2026-12-17 (noche).
 
 ## Península (Andalucía y Extremadura)
 
@@ -43,3 +43,20 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
   - leyenda;
   - topónimos y mapa;
   - marcador de la previsión con un AHC que no ve la estación evaluada.
+
+## Auditoría 10 (ChatGPT, revisada por el director; `Capitulo-1/cierre_chatgpt/resultados/10_web.md`)
+
+Hecho el 2026-12-17, por la prioridad que marcó el director:
+- [x] (1) M3: en el marcador de la península, la previsión usa el AHC de las otras 125 estaciones (`modelo_peninsula/ahc_sin_estacion.py`; con las 126 reproduce el de la ficha). M1, en parte: un día es de previsión por su fecha, aunque falte el valor servido, y si falta el mes en la tabla la semana no se puntúa.
+- [x] (2) C1 y C2: la lluvia SiAR o de Open-Meteo que falta ya no se cuenta como cero. Sale «falta el dato de N días», un aviso, y no se calcula el riego que depende de ella. En la semana en curso, la lluvia de un día ya pasado sin dato deja el riego sin resultado.
+- [x] (3) R1: un total semanal exige exactamente 7 números (JS y Python). Una serie de 6, un texto o un Kc de otra longitud no dan total.
+- [x] (4) P1 y P3: la política (versión 1.2) incluye los resultados semanales que se guardan en Brevo, el idioma y la superficie derivada del marco. Explica la baja: Brevo marca el contacto como dado de baja y conserva los datos hasta que se pide la supresión, que se hace en un mes como máximo.
+- [x] (5) A1: etiquetas «Distancia entre plantas (m)», «Distancia entre filas (m)» y «Superficie (m²)». A2: pestañas con flechas, Inicio y Fin, `aria-controls` y `tabpanel`; Enter en las coordenadas. A3: sin desplazamiento horizontal a 320 px, en ES y CA y en las dos pestañas; las tablas anchas del marcador se desplazan en su propia región etiquetada.
+
+Pendiente de decidir o de hacer (no prioritario según el director):
+- [ ] **Decisión:** al darse de baja, ¿borrar automáticamente las parcelas y los resultados del contacto en Brevo? Ahora se conservan hasta que se pida la supresión.
+- [ ] C3 (descripción del balance como orientación con arrastre simplificado), C4 (validar la eficiencia y el área), C5 (precisión del registro), C6 (fin de ciclo y cambio de fase), C7 (nombres de las ventanas).
+- [ ] M1 (procedencia por estación y emisión en el marcador), M2 (hiperparámetros compartidos: decirlo), M4 (SiAR medio por método y gráfico con huecos), M5 (horizonte del 8,6 %).
+- [ ] P2: en la política, una sección sobre la consulta del mapa (GitHub Pages, OpenStreetMap, unpkg).
+- [ ] A4 (contraste de los bordes y de los colores del mapa), A5 (tamaño de los iconos de las estaciones), A6 (trazos en el gráfico y `role=status` en el boletín).
+- [ ] R2 (avisar si los datos son de una semana pasada), R3 (validar la descarga antes de darla por buena), R4 (validar los JSON en la web y la carrera al cambiar de zona), R5 (escritura atómica del registro), R6 (recálculo histórico solo con emisiones hasta la fecha).

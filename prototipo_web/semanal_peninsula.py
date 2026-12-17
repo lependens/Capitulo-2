@@ -6,7 +6,7 @@ Decisiones del director (2026-12-11, 12 y 17; README, «Peninsula»):
 - Error publicado: el del 06.1 (MAE semanal ~9 %, tambien lejos de las estaciones). Por encima de 800 m, nota de las
   7 estaciones. Prevision: Open-Meteo x AHC mensual de la peninsula, «experimental, sin error conocido» (06.4 abierto).
 - Marcador: en cada estacion, el modelo entrenado sin su grupo KMeans (10 grupos, semilla 20261201) y la IDW sin la
-  estacion. La prevision usa el AHC de las 126 estaciones (el peso de la evaluada es 1/126).
+  estacion. La prevision, la cruda x el AHC de las otras 125 (como en Baleares; auditoria 10, director 17-12).
 
 Producto, no estudio: aplica los modelos de prototipo_web/modelo_peninsula/ (SHA256 comprobado) y no recalcula
 errores.
@@ -58,6 +58,7 @@ FICHA = HERE / "modelo_peninsula" / "ficha.json"
 REJILLA = HERE / "datos" / "rejilla_peninsula.csv"
 RAW_DIR = HERE / "datos" / "semanas_peninsula"
 CLIMA = HERE / "datos" / "clima_peninsula.json"
+AHC_SIN = HERE / "datos" / "ahc_sin_estacion_peninsula.json"   # modelo_peninsula/ahc_sin_estacion.py
 SITE_DATA = HERE / "site" / "data" / "peninsula"
 REG_DIR = SITE_DATA / "registro"
 CAPTURAS = ROOT / "data" / "raw" / "siar_peninsula" / "capturas"
@@ -318,7 +319,8 @@ def cmd_marcador(hoy: date, reg_dir=REG_DIR, out=SITE_DATA / "marcador.json", ca
     codes = sorted(ficha()["estaciones"])
     desde = (R.lunes(min(reg)) - timedelta(days=7)) if reg else hoy
     ver = verdad(codes, desde, capturas)
-    res = Mk.calcular(reg, ver, clima(), hoy, estaciones=codes)
+    ahc_sin = Mk.cargar_ahc_sin(AHC_SIN)
+    res = Mk.calcular(reg, ver, clima(), hoy, estaciones=codes, ahc_sin=ahc_sin)
     doc = {"generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "hoy": hoy.isoformat(),
            "region": "peninsula", "experimental": True,
            "aviso": "Descriptivo y experimental; el error publicado de la estimacion es el del 06.1.",
@@ -327,9 +329,9 @@ def cmd_marcador(hoy: date, reg_dir=REG_DIR, out=SITE_DATA / "marcador.json", ca
                       "regla": "ultima captura de cada estacion y fecha civil",
                       "ultimo_dia": max((k[1] for k in ver), default=None)},
            "estimacion_sin": "modelo sin el grupo KMeans de la estacion + IDW sin la estacion",
-           "prevision_ahc": "AHC mensual de las 126 estaciones (la evaluada pesa 1/126)",
+           "prevision_ahc": "prevision cruda x AHC mensual de las otras 125 estaciones (sin la evaluada)",
            "metodos": Mk.METODOS, "registro_desde": min(reg).isoformat() if reg else None,
-           "sin_propia_estacion_desde": Mk.sin_propia_desde(reg), "prevision_ahc_sin_estacion": False, **res}
+           "sin_propia_estacion_desde": Mk.sin_propia_desde(reg), "prevision_ahc_sin_estacion": bool(ahc_sin), **res}
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps({"peninsula_marcador": len(res["semanas"]), "acumulado": res["acumulado"]}, ensure_ascii=False))

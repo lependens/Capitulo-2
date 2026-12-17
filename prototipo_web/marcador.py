@@ -49,14 +49,17 @@ def cargar_ahc_sin(ruta=None):
 
 def ensamblar_sin(entrada, est, M, ahc_sin):
     """Como R.ensamblar, pero los dias previstos con la prevision cruda (o) x el AHC de las otras estaciones.
-    Si falta la tabla o la serie cruda, la prevision servida (p)."""
+    Que un dia es previsto lo decide la fecha (>= emision), no que haya valor servido. Si la estacion no esta en la
+    tabla, la prevision servida (p); si falta o o el mes, None (la semana no se puntua)."""
+    em = date.fromisoformat(entrada["emision"])
     vals = []
     for d in R.dias(M):
-        v, t = R.valor(entrada, est, d, campo_est(entrada, est), "p")
-        if t == "prev" and est in ahc_sin:
+        if d >= em and est in ahc_sin:
             o, _ = R.valor(entrada, est, d, campo_est(entrada, est), "o")
-            v = round(o * ahc_sin[est][d.month], 3) if o is not None else None
-        vals.append(v)
+            k = ahc_sin[est].get(d.month)
+            vals.append(round(o * k, 3) if o is not None and k is not None else None)
+        else:
+            vals.append(R.valor(entrada, est, d, campo_est(entrada, est), "p")[0])
     return vals
 
 

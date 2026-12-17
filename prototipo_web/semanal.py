@@ -243,8 +243,10 @@ def cmd_ahc_sin(out=AHC_SIN):
     print(f"AHC sin estacion: {len(tabla)} estaciones -> {out}")
 
 
-def suma(vals):
-    return None if any(v is None for v in vals) else round(sum(vals), 2)
+def suma(vals, n=7):
+    """Total semanal: None si la serie no tiene exactamente n valores numericos."""
+    t = _reg().suma(vals, n)
+    return None if t is None else round(t, 2)
 
 
 def cultivos_json():

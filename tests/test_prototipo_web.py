@@ -295,7 +295,13 @@ class BalancePagina(unittest.TestCase):
         self.assertIsNone(r["netaPasada"])
         self.assertIsNone(r["netaProxima"])
         # tomate fuera de ciclo: Kc null -> ETc 0
-        self.assertAlmostEqual(self._run("B.etc([null,null],[3,3])"), 0.0)
+        self.assertAlmostEqual(self._run("B.etc([null,null,null,null,null,null,null],[3,3,3,3,3,3,3])"), 0.0)
+        # auditoria 10 (R1): una serie que no tiene exactamente 7 numeros no da total
+        self.assertIsNone(self._run("B.etc([1,1,1,1,1,1],[2,2,2,2,2,2])"))
+        self.assertIsNone(self._run("B.suma([2,2,2,2,2,2])"))
+        self.assertIsNone(self._run("B.suma(['2','3',1,1,1,1,1])"))
+        self.assertIsNone(self._run("B.etc([1],[2,2,2,2,2,2,2])"))
+        self.assertAlmostEqual(self._run("B.suma([2,2,2,2,2,2,2])"), 14.0)
 
     def test_pagina_sin_cookies_ni_envios(self):
         txt = "".join((PW / "site" / f).read_text(encoding="utf-8") for f in ("index.html", "app.js", "balance.js"))

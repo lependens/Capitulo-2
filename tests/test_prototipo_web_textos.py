@@ -75,3 +75,41 @@ class Textos(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Auditoria10(unittest.TestCase):
+    def test_suma_python_exige_siete(self):
+        R = _load("prototipo_registro_t", WEB / "registro.py")
+        self.assertIsNone(R.suma([1, 1, 1, 1, 1, 1]))
+        self.assertIsNone(R.suma([1, 1, 1, 1, 1, 1, "1"]))
+        self.assertIsNone(R.suma([1, 1, 1, 1, 1, 1, float("nan")]))
+        self.assertEqual(R.suma([1, 1, 1, 1, 1, 1, 1]), 7)
+
+    def test_prevision_por_fecha_aunque_falte_p(self):
+        M = _load("prototipo_marcador_t3", WEB / "marcador.py")
+        e = {"emision": "2026-12-09", "puntos": {"IB04": {
+            "e": [1, 1, 1, 1, 1, 2.0, 2.5], "p": [None] * 7, "o": [2.0] * 7}}}
+        self.assertEqual(M.ensamblar_sin(e, "IB04", date(2026, 12, 7), {"IB04": {12: 0.5}}),
+                         [2.0, 2.5, 1.0, 1.0, 1.0, 1.0, 1.0])
+        # falta el mes en la tabla: la semana no se puntua
+        self.assertIsNone(M.ensamblar_sin(e, "IB04", date(2026, 12, 7), {"IB04": {1: 0.5}})[2])
+
+    def test_ahc_peninsula_sin_estacion(self):
+        t = json.loads((WEB / "datos" / "ahc_sin_estacion_peninsula.json").read_text())["ahc"]
+        f = json.loads((WEB / "modelo_peninsula" / "ficha.json").read_text())
+        self.assertEqual(sorted(t), sorted(f["estaciones"]))
+        # la media de las 126 da el AHC de la ficha; cada tabla «sin» difiere un poco de ella
+        self.assertTrue(all(len(v) == 12 for v in t.values()))
+        self.assertNotEqual(t["AL01"]["7"], f["ahc_mensual"]["valores"]["7"])
+
+    def test_politica_y_accesibilidad(self):
+        pol = (WEB / "site" / "privacidad.html").read_text(encoding="utf-8")
+        for txt in ("resultados semanales", "resultats setmanals", "Al darte de baja", "En donar-te de baixa"):
+            self.assertIn(txt, pol)
+        idx = (WEB / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('aria-controls="marcador"', idx)
+        self.assertIn('data-t="dist_plantas"', idx)
+        self.assertNotIn("> m</label>", idx)
+        app = (WEB / "site" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("ArrowRight", app)
+        self.assertNotIn("x === null ? 0 : x", app)          # la lluvia SiAR que falta no pasa a cero
