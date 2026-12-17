@@ -1,6 +1,6 @@
 # Traspaso del chat «director» del proyecto ET0
 
-Versión 3: 2026-12-17 (sustituye a la del 2026-12-10). La escribe el director saliente para el que entra. **Léelo entero antes de responder a Josep.** Es una foto del 17 de diciembre: antes de afirmar nada, comprueba el estado real del repo (`git pull`) y lee `ESTADO.md`.
+Versión 3.1: 2026-12-17 tarde (sustituye a la del 2026-12-10). La escribe el director saliente para el que entra. **Léelo entero antes de responder a Josep.** Es una foto del 17 de diciembre: antes de afirmar nada, comprueba el estado real del repo (`git pull`) y lee `ESTADO.md`.
 
 > Copia pública. La versión completa, con una sección privada más, está en el proyecto de claude.ai.
 
@@ -64,6 +64,7 @@ Dar la **ET0 de una ubicación sin estación** con un error conocido frente a la
 3. **Lecciones metodológicas (desde el 06):**
    - **«Sólido»** = el IC principal y el **bootstrap jerárquico** (estaciones como unidad) del mismo lado de 0. Lo que solo pasa con el principal es frágil (pasó en el 06 y en el 07).
    - **El modelo mixto con solo intercepto por estación da IC demasiado estrechos**: es informativo, nunca decide.
+   - **Auditoría estadística de ChatGPT (encargo 8, simulación):** el IC de bloques estación-año cubre solo el **60–65 %** (no el 95 %) cuando se generaliza a estaciones nuevas; el mixto con solo intercepto, el 23 %. El jerárquico cubre 90–95 % y el **jackknife de estación con t**, 94–96 %. **Para estudios nuevos: principal = jackknife-t de estación (9 estaciones) o bootstrap de estaciones enteras (126), con el jerárquico como comprobación.** Con un año común a todas las estaciones, ninguno cubre bien: hacen falta varios años.
    - **Si el TEST ya se ha mirado, elige con DESARROLLO** (validación agrupada por estación) y trata el TEST como segunda lectura; la prueba ciega es otra región o un año nuevo.
    - **Variables estáticas del sitio (altitud) = identificador** y fallos fuera de dominio. M\* (sin altitud) transfiere; HGB-S0 (con altitud) no.
    - **Limpia la referencia antes de entrenar** (J01 contaminaba a sus vecinas de altitud).
@@ -131,7 +132,7 @@ Open-Meteo: datos CC BY 4.0, API gratuita no comercial. ERA5, AgERA5 y ECMWF ope
 
 ## 9. Próximos pasos (en orden)
 
-1. **M\* en Baleares** (06.1, informativo; prompt dado a Josep el 17-12).
+1. **Hecho el 17-12:** M\* en Baleares no se traslada (13,6 %; M\*-B 9,2 %, peor que HGB-S0): **la web de Baleares sigue con HGB-S0 + IDW**. 07.1: M\* transferido = M\* local en CLM y Murcia; Galicia y Baleares necesitan su propio modelo. **Regla del director: ninguna región nueva se sirve sin comprobar el modelo con sus propias estaciones.** No citar el «techo local» del 07 como techo (llevaba altitud).
 2. **Web de la península:** código, marcador con 10 modelos, etiqueta experimental con el error medido (≈ 9–10 % semanal) y cupo.
 3. **ChatGPT antes del 3-1:** encargos 09, 07, 08 y 10, y **revisión externa 5 del borrador 0.9** fuera de su proyecto.
 4. **~29–30 dic:** O1 se cierra → chat del 03.6; cron diario de la web en el servidor.
