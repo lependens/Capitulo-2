@@ -128,3 +128,19 @@ Comprobado el 2026-12-16 sobre `main`: los informes del 03.2, 03.3, 03.5, 05, 05
 - **Entradas:** las 13 de S0, las mismas que HGB. Las predicciones negativas se recortan a 0: Ridge tuvo 489 en total en el 03.2 (F1 + F2).
 - **Elegido en S0, F1** (`results/model_selection.csv` del 03.2): α = 100 en 7 de las 9 particiones, 10 al dejar fuera IB08 y 0,1 al dejar fuera IB11.
 - **2026:** el 08.1 (E18) reajusta Ridge con el α guardado de cada partición, sin volver a elegirlo, y reproduce las predicciones de 2020–2025 del 03.2 con diferencia máxima 3·10⁻¹³.
+
+### 3.7.4 Cronología de los datos de 2026 (E30)
+
+Reconstruida con el historial de git de los dos repositorios (`gh api .../commits`), en UTC:
+
+| Fecha y hora (UTC) | Repositorio | Qué entra |
+|---|---|---|
+| hasta el 2026-11-16 | Capitulo-1 | Los datos brutos de SiAR (`datos_siar_baleares/`) terminan el 31-12-2025. Los experimentos de Capitulo-1 (AHC, ML clásico, ET0 V2) se evalúan hasta 2025 (`scientific_pipeline/experiments/*.json`). |
+| 2026-11-16, 11:20–16:35 | Capitulo-1 | La sincronización automática («Automático SIAR») añade los datos brutos de SiAR de enero-octubre de 2026 (`datos_siar_v3/IB*_datos_completos.csv`), con la EtPMon que publica SiAR. |
+| 2026-11-30, 21:58:12 | Capitulo-2 | Commit `57c83b2`: criterios del 03.5 (`config/thresholds_v3_5.json`). Hasta ese commit, Capitulo-2 no tiene ningún dato de 2026 de enero a octubre: Open-Meteo termina el 31-12-2025, y la referencia y las entradas SiAR, en 2025. |
+| 2026-11-30, 22:20:41 | Capitulo-2 | Commit `1c6456a`: PM de 2026 (`data/reference/reference_2026.csv`) con el código de Capitulo-1. |
+| 2026-11-30, 22:26:10 | Capitulo-2 | Commit `9a66f54`: Open-Meteo de 2026 (*backfill* del archivo). |
+| 2026-11-30, 22:35:13 | Capitulo-2 | Commit `843c5a9`: reajuste y predicciones de 2026, C1–C4. |
+
+**Qué acredita:** ninguna PM de 2026, ningún dato de Open-Meteo de 2026 y ninguna predicción de 2026 se guardaron antes de fijar los criterios. **Qué no acredita:** lo que se pudiera consultar sin guardarlo. Los datos brutos de SiAR de 2026, con su EtPMon, estaban en Capitulo-1 desde el 16 de noviembre, y el historial no excluye que se miraran. La cronología se reconstruyó de forma retrospectiva, como pidió la revisión externa 4.
+

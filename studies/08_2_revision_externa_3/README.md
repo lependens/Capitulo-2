@@ -98,7 +98,7 @@ Por estación: la media gana en todas salvo IB02 (+0,005); las mayores ganancias
 
 1.348 semanas en abril–septiembre de 2020–2025, 212 en abril–septiembre de 2026 y 353 en 2026. Los bloques de 2026 son estación-mes (decisión 2). **Regla:** descriptivo, no decide nada.
 
-Lectura práctica: en temporada de riego, con la media se falla de media unos 2 mm por semana sobre una ET0 de unos 30 mm (entre 1,2 y 2,5 según el sitio); con Open-Meteo sin corregir, casi 4.
+Lectura práctica: en temporada de riego, con la media se falla de media unos 2 mm por semana sobre una ET0 de unos 30 mm (IC 95 % del MAE agregado por *jackknife* de estación, de 1,2 a 2,5 mm; no es el rango entre estaciones, que no se ha calculado. Corregido el 2026-12-17 a raíz de la revisión externa 4); con Open-Meteo sin corregir, casi 4.
 
 ## E21. Corte del día de Open-Meteo (±1 h)
 
