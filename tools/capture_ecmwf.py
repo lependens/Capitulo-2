@@ -16,12 +16,16 @@ Uso:
     # estudio 06.4: 126 estaciones de Andalucia y Extremadura, crudos fuera de git (release datos-06-4)
     PYTHONPATH=src python tools/capture_ecmwf.py --stations-csv studies/06_4_prevision_peninsula/data/estaciones_064.csv \
         --raw-dir studies/06_4_prevision_peninsula/data/raw_ecmwf
+    # ademas de la ultima emision, la anterior si falta y salio hace 24 h o menos (varios intentos al dia)
+    PYTHONPATH=src python tools/capture_ecmwf.py --max-edad-h 24 --reintentos 3
 """
 
 import argparse
 import json
 import sys
 import tempfile
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -51,6 +55,37 @@ def add_points(payload, name, step, points):
     ]
 
 
+def emisiones_pendientes(latest, now, max_edad_h, done, codes):
+    """Emisiones 00z/12z ya publicadas (<= latest), de max_edad_h horas o menos, a las que les falta alguna estacion.
+
+    Primero la mas antigua, que es la que antes deja de contar. La edad se mide desde la hora nominal. Lo que ya esta
+    en el manifiesto (done: pares estacion, etiqueta) no se vuelve a pedir.
+    """
+    out, run = [], latest
+    while now - run <= timedelta(hours=max_edad_h):
+        if any((c, tag_of(run)) not in done for c in codes):
+            out.append(run)
+        run -= timedelta(hours=12)
+    return out[::-1]
+
+
+def tag_of(run):
+    return f"{run:%Y-%m-%d}_{run:%H}z"
+
+
+def _retrieve(client, run, target, req, reintentos, pausa=60):
+    """Descarga una emision; si la conexion se corta, empieza de nuevo hasta agotar los reintentos."""
+    for i in range(reintentos + 1):
+        try:
+            return client.retrieve(date=run.strftime("%Y-%m-%d"), time=run.hour, target=str(target),
+                                   **{k: v for k, v in req.items() if k != "time"})
+        except Exception as e:  # noqa: BLE001 - cortes de red de varias bibliotecas (requests, multiurl)
+            if i == reintentos:
+                raise
+            print(f"! {tag_of(run)}: {type(e).__name__}; reintento {i + 1} de {reintentos}", file=sys.stderr)
+            time.sleep(pausa)
+
+
 def _nearest(gid, lat, lon):
     import eccodes
 
@@ -66,6 +101,9 @@ def main(argv=None):
                     help="rejilla: 0p25 (serie historica) o 0p1 (desde el 20-10-2026, misma prevision de ~9 km, L26)")
     ap.add_argument("--stations-csv", type=Path, default=None, help="catalogo de estaciones (por defecto config/stations.csv)")
     ap.add_argument("--raw-dir", type=Path, default=store.RAW_DIR, help="directorio de crudos y manifiesto")
+    ap.add_argument("--max-edad-h", type=float, default=None,
+                    help="ademas de la ultima, las emisiones 00z/12z que falten con esta edad como mucho (h)")
+    ap.add_argument("--reintentos", type=int, default=0, help="reintentos de la descarga si se corta la conexion")
     a = ap.parse_args(argv)
 
     from ecmwf.opendata import Client
@@ -77,16 +115,35 @@ def main(argv=None):
     if a.time is not None:
         req["time"] = a.time
     latest = client.latest(**{k: v for k, v in req.items() if k in ("type", "stream", "time", "param", "step")})
-    tag = f"{latest:%Y-%m-%d}_{latest:%H}z"
     stations = load_stations(a.stations_csv, codes=a.stations) if a.stations_csv else load_stations(codes=a.stations)
     done = {(r["station_code"], r["tag"]) for r in store.read_manifest(a.raw_dir) if r["product"] == product}
-    if all((s.code, tag) in done for s in stations):
-        print(f"= {tag}: ya capturada")
+    if a.max_edad_h is None:
+        runs = [latest] if any((s.code, tag_of(latest)) not in done for s in stations) else []
+    else:
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        runs = emisiones_pendientes(latest.replace(tzinfo=None), now, a.max_edad_h, done, [s.code for s in stations])
+    if not runs:
+        print(f"= {tag_of(latest)}: ya capturada")
         return 0
 
+    fails = 0
+    for run in runs:  # cada emision es independiente: si una falla, se intenta la otra
+        try:
+            fails += _capture_run(client, run, req, stations, done, product, grid, a)
+        except Exception as e:  # noqa: BLE001
+            if len(runs) == 1:
+                raise
+            print(f"! {tag_of(run)}: {type(e).__name__}: {e}", file=sys.stderr)
+            fails += 1
+    return 1 if fails else 0
+
+
+def _capture_run(client, run, req, stations, done, product, grid, a):
+    """Descarga y guarda una emision en todas las estaciones. Devuelve cuantas estaciones quedaron sin campos."""
+    tag = tag_of(run)
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "fc.grib2"
-        client.retrieve(date=latest.strftime("%Y-%m-%d"), time=latest.hour, target=str(target), **req)
+        _retrieve(client, run, target, req, a.reintentos)
         fields = _collect(target, stations)
 
     url = f"ecmwf-opendata source={SOURCE} resol={a.resol} stream=oper type=fc run={tag} params={','.join(PARAMS)}"
@@ -102,7 +159,7 @@ def main(argv=None):
         body = json.dumps(payload, sort_keys=True).encode("utf-8")
         store.save_raw(product, code, tag, url, body, raw_dir=a.raw_dir)
         print(f"+ {product} {code} {tag}: {len(body)} bytes")
-    return 1 if fails else 0
+    return fails
 
 
 def _collect(path, stations):
