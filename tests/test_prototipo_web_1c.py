@@ -182,6 +182,7 @@ class SemanaEnCursoPagina(unittest.TestCase):
         js = ("const B=require(%s);console.log(JSON.stringify(B.semanaEnCurso({et0Pasada:[2,2,2,2,2,2,2],"
               "kcPasada:[.5,.5,.5,.5,.5,.5,.5],lluviaPasada:[0,0,10,0,0,0,0],raw:101.4,"
               "et0Semana:[3,3,3,3,3,3,3],kcSemana:[.5,.5,.5,.5,.5,.5,.5],lluviaSemana:[1,0.5,null,null,null,null,null],"
+              "pasados:[true,true,false,false,false,false,false],"
               "eficiencia:.9,superficieM2:36})))") % json.dumps(str(PW / "site/balance.js"))
         r = json.loads(subprocess.run([NODE, "-e", js], check=True, capture_output=True, text=True).stdout)
         self.assertAlmostEqual(r["sobrante"], 3.0)
@@ -190,6 +191,26 @@ class SemanaEnCursoPagina(unittest.TestCase):
         self.assertAlmostEqual(r["neta"], 6.5)
         self.assertAlmostEqual(r["bruta"], 6.5 / 0.9)
         self.assertAlmostEqual(r["litros"], 6.5 / 0.9 * 36)
+
+    def _sem(self, extra):
+        js = ("const B=require(%s);console.log(JSON.stringify(B.semanaEnCurso({et0Pasada:[2,2,2,2,2,2,2],"
+              "kcPasada:[.5,.5,.5,.5,.5,.5,.5],raw:101.4,et0Semana:[3,3,3,3,3,3,3],kcSemana:[.5,.5,.5,.5,.5,.5,.5],"
+              "eficiencia:.9,superficieM2:36," + extra + "})))") % json.dumps(str(PW / "site/balance.js"))
+        return json.loads(subprocess.run([NODE, "-e", js], check=True, capture_output=True, text=True).stdout)
+
+    def test_lluvia_pasada_desconocida_no_es_cero(self):
+        # auditoria 10 (C1/C2): un dia ya pasado sin lluvia deja la semana sin resultado, no como si no lloviera
+        r = self._sem("lluviaPasada:[0,0,10,0,0,0,0],lluviaSemana:[null,0.5,null,null,null,null,null],"
+                      "pasados:[true,true,false,false,false,false,false]")
+        self.assertTrue(r["lluviaDesconocida"])
+        self.assertIsNone(r["neta"])
+        r = self._sem("lluviaPasada:[0,0,null,0,0,0,0],lluviaSemana:null")      # SiAR de la semana pasada con hueco
+        self.assertTrue(r["lluviaDesconocida"])
+        self.assertIsNone(r["neta"])
+        # sin mascara (lunes, media historica): la lluvia no se cuenta y hay resultado
+        r = self._sem("lluviaPasada:[0,0,10,0,0,0,0],lluviaSemana:null")
+        self.assertFalse(r["lluviaDesconocida"])
+        self.assertAlmostEqual(r["neta"], 7.5)
 
 
 if __name__ == "__main__":

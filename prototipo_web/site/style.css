@@ -85,3 +85,20 @@ svg.grafico .rej { stroke: var(--linea); stroke-width: 1; }
 .region button { border: 1px solid var(--tinta); background: #fff; border-radius: 4px; padding: .3rem .7rem; cursor: pointer; font: inherit; }
 .region button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
 #aviso_region { margin: .5rem 1rem 0; }
+/* auditoria 10 (A3): sin desplazamiento horizontal de la pagina a 320 px */
+main, .mapa-col, .panel, fieldset, #resultado, .marcador { min-width: 0; }
+main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 0.8rem; } }
+input, select { max-width: 100%; min-width: 0; }
+header { flex-wrap: wrap; }
+.fila { flex-wrap: wrap; align-items: end; }
+.fila label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--suave); }
+.radio { flex-wrap: wrap; }
+@media (max-width: 480px) {
+  fieldset > label { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .coords input { width: 6.5rem; }
+  .pestanas, .honestidad, footer { padding-left: 0.8rem; padding-right: 0.8rem; }
+  .marcador { padding: 0.8rem; }
+  table.res td, table.res th { overflow-wrap: anywhere; }
+}
+.tabla-ancha:focus { outline: 2px solid var(--azul); outline-offset: 2px; }

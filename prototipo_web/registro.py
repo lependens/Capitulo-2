@@ -104,5 +104,10 @@ def ultima_estimacion(registro: dict, punto: str, dias_obj, campo="e"):
     return out
 
 
-def suma(vals):
-    return None if (not vals or any(v is None for v in vals)) else sum(vals)
+def suma(vals, n=7):
+    """Total de una semana: solo con exactamente n valores numericos (una serie incompleta no da total)."""
+    if not isinstance(vals, (list, tuple)) or len(vals) != n:
+        return None
+    if any(v is None or isinstance(v, bool) or not isinstance(v, (int, float)) or v != v for v in vals):
+        return None
+    return sum(vals)
