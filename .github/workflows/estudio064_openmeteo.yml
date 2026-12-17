@@ -4,10 +4,11 @@ name: estudio064-openmeteo
 # hasta 2026-10-31) de las 126 estaciones de studies/06_4_prevision_peninsula/data/estaciones_064.csv, con el mismo
 # comando backfill que el workflow backfill y el 04 (mismas variables y misma agregacion), pero:
 #   - NO descarga nada mientras al 07 (estudio07_openmeteo) le quede algun trozo: el cupo es suyo hasta que acabe;
-#   - presupuesto diario de 8.000 llamadas ponderadas (3.000 por hora): deja ~2.000 al dia (1.500 para la web de la peninsula y ~200 para la de Baleares);
+#   - tope de 7.000 llamadas ponderadas por dia UTC (3.000 por hora), descontando lo ya gastado ese dia y sin pasar
+#     de medianoche: con la web (~1.660/dia) ningun dia pasa de 9.000 (regla del director, 2026-12-17);
 #   - primero best_match y, completo, ecmwf_ifs025 (un producto por ejecucion);
 #   - crudos como .tar en la release datos-06-4; en git solo el manifiesto y data/assets.csv (SHA256).
-# Total previsto: ~85.500 llamadas ponderadas (754 trozos estacion-anio), ~11 dias.
+# Total previsto: ~85.500 llamadas ponderadas (754 trozos estacion-anio), ~12 dias.
 
 on:
   schedule:
@@ -28,7 +29,7 @@ env:
   D7: studies/07_validacion_externa
   GH_TOKEN: ${{ github.token }}
   PYTHONPATH: src
-  PRESUPUESTO: "8000"
+  TOPE: "7000"
   POR_HORA: "3000"
 
 jobs:
@@ -58,6 +59,9 @@ jobs:
         env:
           P: ${{ steps.p.outputs.producto }}
         run: |
+          PRESUPUESTO=$(python $D/datos064.py presupuesto --tope "$TOPE" --por-hora "$POR_HORA")
+          echo "presupuesto de hoy: $PRESUPUESTO"
+          if [ "$PRESUPUESTO" -lt 500 ]; then echo "poco margen hoy: se deja para manana"; exit 0; fi
           mkdir -p "$D/data/raw_om"
           python $D/datos064.py lista --fuente om > _antes.txt
           if [ "$P" = "previous_runs" ]; then S=2024-01-20; else S=2024-03-07; fi
