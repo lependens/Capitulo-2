@@ -2,7 +2,7 @@
 
 **Léelo primero si vuelves tras unos días.** Es la única página que dice qué está en marcha, quién lo lleva y a qué espera. Los resultados no están aquí: están en el README de cada estudio y, resumidos, en [`docs/IDEAS_Y_MEJORAS.md`](docs/IDEAS_Y_MEJORAS.md).
 
-Última actualización: 2026-12-16 (chat del 08.3: cierre).
+Última actualización: 2026-12-17 (chat del 06.1: punto 4, M\* en Baleares).
 
 ## En marcha y pendiente (por prioridad)
 
@@ -35,7 +35,7 @@
 
 ## Cerrado (detalle en cada estudio)
 
-01, 02, 03.1, 03.1.2, 03.2, 03.3, 03.4, 03.4.1, 03.4.2, 03.5, 05, 05.1, [06.1](studies/06_1_limpieza_hgb/README.md) (2026-12-11; M\* para el 07 y Baleares en `modelo/`), [06.2](studies/06_2_sesgo_sitio/README.md) (2026-12-11; H62.1–H62.5 sí: el sesgo del sitio no se mapea, pero 4 semanas de calibración bajan el error de verano del 8,2 al 6,5 %, un sensor T + HR al 8,2 % y el margen «±» cubre el 89,8 %; aviso al director), [08](studies/08_robustez_comunicacion/README.md) (post hoc, 2026-12-08) , [08.1](studies/08_1_robustez_2/README.md) (post hoc, 2026-12-09; cifras de los dos avisadas al chat del artículo), [08.2](studies/08_2_revision_externa_3/README.md) (post hoc, 2026-12-12; E21–E24 de la revisión externa 3) y [08.3](studies/08_3_revision_externa_4/README.md) (post hoc, 2026-12-16; E25–E29 y E31 de la revisión externa 4): ver la hoja de ruta del [README](README.md).
+01, 02, 03.1, 03.1.2, 03.2, 03.3, 03.4, 03.4.1, 03.4.2, 03.5, 05, 05.1, [06.1](studies/06_1_limpieza_hgb/README.md) (2026-12-11; M\* para el 07 y Baleares en `modelo/`; punto 4, Baleares, post hoc 2026-12-17: M\* sin reentrenar sobreestima +0,32 mm/día y M\*-B y su media con la IDW son peores que HGB-S0 + IDW → propuesta: la web sigue igual), [06.2](studies/06_2_sesgo_sitio/README.md) (2026-12-11; H62.1–H62.5 sí: el sesgo del sitio no se mapea, pero 4 semanas de calibración bajan el error de verano del 8,2 al 6,5 %, un sensor T + HR al 8,2 % y el margen «±» cubre el 89,8 %; aviso al director), [08](studies/08_robustez_comunicacion/README.md) (post hoc, 2026-12-08) , [08.1](studies/08_1_robustez_2/README.md) (post hoc, 2026-12-09; cifras de los dos avisadas al chat del artículo), [08.2](studies/08_2_revision_externa_3/README.md) (post hoc, 2026-12-12; E21–E24 de la revisión externa 3) y [08.3](studies/08_3_revision_externa_4/README.md) (post hoc, 2026-12-16; E25–E29 y E31 de la revisión externa 4): ver la hoja de ruta del [README](README.md).
 
 ## Cómo se mantiene esta página
 
