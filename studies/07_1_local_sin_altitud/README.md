@@ -1,0 +1,28 @@
+# Estudio 07.1: M\* transferido frente a M\* entrenado en la región (post hoc)
+
+Estado: **PLAN**. Reglas de lectura en [`config/thresholds_estudio_07_1.json`](../../config/thresholds_estudio_07_1.json), fijadas antes de calcular (2026-12-17). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+
+## Por qué
+
+En el 07, el «techo local» (HGB-S0-L: un modelo entrenado dentro de cada región) **llevaba la altitud**, el diseño que ya sabemos que falla. Por eso, que M\* le gane no dice si transferir vale lo mismo que entrenar en la región: mezcla dos efectos, la altitud y el origen de los datos. Aquí se compara **de igual a igual**: la misma receta de M\* (S0 sin altitud, entrenada con 2017–2019), pero entrenada con las estaciones de la propia región.
+
+**Post hoc y declarado:** el TEST de estas regiones ya se miró en el 07. No cambia ningún veredicto del 07.
+
+## Qué se compara
+
+| | Pregunta | Comparación |
+|---|---|---|
+| **Q1** | ¿Transferir M\* vale lo mismo que entrenarlo en la región? | M\* transferido − M\* local |
+| **Q2** | ¿Quitar la altitud también ayuda dentro de la región? | M\* local − HGB-S0-L (con altitud) |
+| Q3 | ¿Importa el periodo de entrenamiento dentro de la región? | M\* local 2017–2019 − M\* local 2004–2019 (informativo) |
+
+Por regiones: Castilla-La Mancha y Murcia; Galicia, solo descriptiva (4 estaciones). Métrica del 07: RMSE semanal en %, con el MAE semanal al lado. IC de bloques y, para decir «sólido», el bootstrap jerárquico.
+
+## Cómo se leerá (fijado antes)
+
+- **Equivalentes** (dentro de ±5 % de la ET0 semanal): «transferir M\* vale lo mismo que entrenarlo en la región». Es lo mejor para el servicio: un solo modelo sirve en regiones nuevas sin estaciones propias.
+- **Gana el local con solidez:** «los datos locales mejoran en X; transferir cuesta X».
+- **Gana el transferido con solidez:** «con los datos de una sola región el modelo aprende peor que con Andalucía y Extremadura».
+- Si no, «sin diferencia concluyente».
+
+Coste: unos 146 ajustes pequeños de HGB en local (~45 min, como el 07).

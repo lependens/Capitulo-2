@@ -1,0 +1,29 @@
+{
+  "_comment": "Estudio 07.1, post hoc (2026-12-17): comparacion de igual a igual entre M* transferido (06.1, sin reentrenar) y la misma receta entrenada dentro de cada region del 07. Motivo: en el 07 el 'techo local' HGB-S0-L llevaba la altitud (diseno viejo), asi que no separa 'transferir frente a entrenar en la region' del efecto de la altitud. El TEST de estas regiones ya se miro en el 07: todo es post hoc y no cambia ningun veredicto del 07. Nombre distinto de thresholds_v7_1.json (adenda 1 del 07).",
+  "version": "07.1",
+  "status": "CONGELADO",
+  "tipo": "post hoc, declarado",
+  "universo": "las estaciones incluidas del 07 (CLM 40, Murcia 29, Galicia 4; studies/07_validacion_externa), misma PM, mismas cohortes, filas y semanas que el 07",
+  "metodos": {
+    "MSTAR_T": "M* del 06.1 sin reentrenar (ya calculado en el 07)",
+    "MSTAR_L": "receta de M*: columnas S0 sin altitude_m, hiperparametros del 06, entrenada con 2017-2019 de las demas estaciones de la MISMA region (LOSO dentro de la region)",
+    "MSTAR_L_2004": "igual que MSTAR_L pero entrenada con 2004-2019 (informativo: efecto del periodo dentro de la region)",
+    "HGB_S0_L": "techo local del 07, con altitud (ya calculado)",
+    "media_MSTAR_L": "0,5 x MSTAR_L + 0,5 x IDW (informativo)",
+    "comparadores": "IDW, OM x AHC del 06, PM_VIENTO_T e HGB-S0-T, tal como en el 07"
+  },
+  "nota_murcia": "Las estaciones MU1xx empiezan en 2012: en MSTAR_L_2004 entrenan con lo que tengan. Si una estacion no tiene 2017-2019, MSTAR_L la evalua igual (entrenan las demas) y se informa cuantas estaciones entrenan.",
+  "estadistica": {
+    "metrica_principal": "RMSE de la suma semanal en % de la ET0 semanal media de la region (la del 07), con el MAE semanal en % al lado",
+    "ic": "bootstrap de bloques estacion-anio pareado, 2000 replicas, semilla 20261126 (weekly_ci del 07)",
+    "solidez": "bootstrap jerarquico de estaciones (sens del 07). SOLIDO si los dos IC95 estan del mismo lado de 0",
+    "margen": "5 % de la ET0 semanal media de la region (1,17 mm CLM, 1,25 mm Murcia), TOST con IC90"
+  },
+  "comparaciones": {
+    "Q1_transferir_frente_a_local": "MSTAR_T - MSTAR_L, por region",
+    "Q2_altitud_dentro_de_la_region": "MSTAR_L - HGB_S0_L, por region",
+    "Q3_periodo": "MSTAR_L - MSTAR_L_2004, informativo"
+  },
+  "regla_lectura": "Q1 (CLM y Murcia por separado): si el IC90 de MSTAR_T - MSTAR_L cae dentro de +-margen, 'transferir M* vale lo mismo que entrenarlo en la region'; si MSTAR_L gana con IC95 < 0 y solido, 'los datos locales mejoran en X; transferir cuesta X'; si MSTAR_T gana con IC95 < 0 y solido, 'con los datos de una sola region el modelo aprende peor que con Andalucia y Extremadura'; en otro caso, 'sin diferencia concluyente'. Q2: si MSTAR_L - HGB_S0_L < 0 con IC95 < 0 y solido, 'quitar la altitud tambien mejora entrenando en la propia region'. Galicia (4 estaciones, 3 para entrenar): solo descriptiva. Ninguna lectura cambia los veredictos del 07.",
+  "coste": "unas 73 x 2 ajustes HGB pequenos (local, ~45 min como el 07)"
+}
