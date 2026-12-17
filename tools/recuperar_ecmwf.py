@@ -7,8 +7,8 @@ Reglas del estudio 04 (config/thresholds_v4_2.json, 2026-12-16):
 - van al manifiesto comun (producto ecmwf_ifs) con source=<replica>, la URL y la hora real de descarga;
 - lo crudo no se sobrescribe y lo que ya esta en el manifiesto no se pide.
 
-    PYTHONPATH=src python tools/recuperar_ecmwf.py --source aws --comprobar 2026-12-01 2026-12-14
-    PYTHONPATH=src python tools/recuperar_ecmwf.py --source aws --comprobar 2026-12-01 2026-12-14 \\
+    PYTHONPATH=src python tools/recuperar_ecmwf.py --source google --comprobar 2026-12-01 2026-12-14
+    PYTHONPATH=src python tools/recuperar_ecmwf.py --source google --comprobar 2026-12-01 2026-12-14 \\
         --recuperar 2026-12-09 2026-12-15 --informe studies/04_prevision_et0/replica_ecmwf.json
 
 Fuente: ECMWF, datos abiertos (CC BY 4.0).
@@ -25,7 +25,7 @@ from openmeteo_et0 import store
 from openmeteo_et0.ecmwf_daily import fuente_captura
 from openmeteo_et0.stations import load_stations
 
-REPLICAS = ("aws", "google", "azure")
+REPLICAS = ("google", "azure", "aws")
 
 
 def descargar(client, run, stations):
@@ -85,7 +85,7 @@ def comprobar(client, run, stations, raw_dir):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--source", choices=REPLICAS, default="aws")
+    ap.add_argument("--source", choices=REPLICAS, default="google")
     ap.add_argument("--comprobar", nargs="+", required=True, metavar="AAAA-MM-DD",
                     help="pasadas 00z ya capturadas del servidor de ECMWF, para comparar")
     ap.add_argument("--recuperar", nargs="*", default=[], metavar="AAAA-MM-DD", help="pasadas 00z que faltan")

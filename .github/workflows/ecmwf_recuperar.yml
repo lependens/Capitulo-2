@@ -12,8 +12,8 @@ on:
       source:
         description: Replica
         type: choice
-        options: [aws, google, azure]
-        default: aws
+        options: [google, azure, aws]  # aws limita las peticiones (503): el 17-12-2026 no acabo una pasada en 2 h
+        default: google
       comprobar:
         description: Pasadas 00z ya capturadas con las que comparar
         default: "2026-12-01 2026-12-14"
@@ -45,7 +45,7 @@ jobs:
       - name: Comparar la replica y recuperar lo que falta
         env:
           PYTHONPATH: src
-          SOURCE: ${{ inputs.source || 'aws' }}
+          SOURCE: ${{ inputs.source || 'google' }}
           COMPROBAR: ${{ inputs.comprobar || '2026-12-01 2026-12-14' }}
           RECUPERAR: ${{ inputs.recuperar }}
         run: |

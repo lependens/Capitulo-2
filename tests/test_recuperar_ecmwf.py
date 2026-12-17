@@ -61,7 +61,7 @@ class RecuperarTests(unittest.TestCase):
         code, _, inf = self.run_main()
         self.assertEqual((code, inf["coincide"], len(self.nuevas())), (0, True, len(self.sts)))
         r = self.nuevas()[0]
-        self.assertEqual(rec.fuente_captura(r["url"]), "aws")
+        self.assertEqual(rec.fuente_captura(r["url"]), "google")
         self.assertIn("https://replica.example/x.grib2", r["url"])
         self.assertTrue(r["file"].startswith(f"ecmwf_ifs/{r['station_code']}/2026-12-15_00z__"))
         self.assertEqual(self.run_main()[:2], (0, ["2026-12-14_00z"]))  # la segunda vez no se pide ni se duplica
