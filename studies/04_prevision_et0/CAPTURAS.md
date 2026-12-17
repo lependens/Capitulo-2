@@ -29,9 +29,17 @@ Hora de emisión: AEMET da `elaborado` (la de la prueba, 19:59) y la actualiza v
 
 ## Incidencias
 
-- **SIAR sin previsión desde el 24-11-2026.** La última captura con datos del servidor `iaserver` es del 23-11-2026 a las 20:00. Desde entonces SIAR responde, pero sin filas, también en su web. Se registra como `sin_prevision`; cuando SIAR vuelva, se guardará sola.
+- **SIAR sin previsión del 24-11 al 14-12-2026 (por la mañana); ya funciona.** La última captura con datos del servidor `iaserver` es del 23-11-2026 a las 20:00. Desde entonces SIAR responde, pero sin filas, también en su web. Se registra como `sin_prevision`; cuando SIAR vuelva, se guardará sola.
 - Comarcas SIAR: Mallorca 702 e Ibiza 701 (IB01 e IB11, tomada de la captura del servidor). **IB08 (Menorca, comarca 703) no está disponible en SIAR**: su catálogo de cultivos (`necesidadesHidricasRest/obtenerCultivosXComarca?idComarca=703`) da error, y el cálculo devuelve HTTP 500 (visto del 28 al 30-11). Se marca `no_disponible` y no hace fallar la captura. Seguramente por eso el servidor no la capturaba. AEMET sí la captura.
 
 ## Relación con el servidor (Capitulo-1)
 
 La captura SIAR del servidor sigue funcionando en paralelo como respaldo (08:00, 14:00 y 20:00; 8 estaciones, **no captura IB08**) y no se toca. Sus crudos del 24-11 al 27-11 también están vacíos.
+
+Comparación con el servidor (2026-12-16): SIAR idéntico byte a byte el 14 y el 15-12 en las 8 estaciones; AEMET, 469 de 469 previsiones comunes iguales (temperatura y humedad). La de AEMET del servidor falla desde el 9-12. GitHub es la serie principal y el servidor, el respaldo.
+
+## Open-Meteo y ECMWF: intentos y emisiones recuperadas (2026-12-17)
+
+- **Varios intentos al día** en `daily_forecast` (6), `ecmwf_forecast` (6) y `ecmwf_forecast_0p1` (6), porque GitHub retrasa el cron horas o se lo salta. Cada intento pide solo lo que falta. El 04 usa la primera captura válida (`config/thresholds_v4_2.json`).
+- **Emisiones recuperadas:** `ecmwf_recuperar` (a mano) descarga de una réplica las pasadas 00z perdidas. Antes compara la réplica, valor a valor, con pasadas que ya teníamos del servidor de ECMWF; si algo difiere, no guarda nada. El resultado queda en `replica_ecmwf.json`. Van al manifiesto común con `source=<réplica>`. **Comprobado el 2026-12-17 con la réplica de Google:** las pasadas 00z del 1 y del 14-12 coinciden en las 9 estaciones (28.080 valores, 0 diferencias). La de AWS limita las peticiones (HTTP 503) y no acabó una pasada en 2 h.
+- Las capturas de Open-Meteo perdidas (2 y 15-12) no se recuperan.
