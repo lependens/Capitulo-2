@@ -1,0 +1,72 @@
+name: ecmwf-recuperar
+
+# Recupera pasadas 00z de ECMWF perdidas desde una replica de sus datos abiertos (estudio 04, adenda 4.2).
+# Solo a mano. Antes compara la replica con pasadas que ya tenemos; si algun valor difiere, no guarda nada.
+# En un PR que toca la herramienta solo hace la comparacion, sin guardar.
+# Ejemplo: gh api repos/lependens/Capitulo-2/actions/workflows/ecmwf_recuperar.yml/dispatches -f ref=main \
+#            -f 'inputs[recuperar]=2026-12-09 2026-12-15'
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Replica
+        type: choice
+        options: [aws, google, azure]
+        default: aws
+      comprobar:
+        description: Pasadas 00z ya capturadas con las que comparar
+        default: "2026-12-01 2026-12-14"
+      recuperar:
+        description: Pasadas 00z que faltan (AAAA-MM-DD, separadas por espacios)
+        default: ""
+  pull_request:
+    paths: [tools/recuperar_ecmwf.py, .github/workflows/ecmwf_recuperar.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ecmwf-forecast  # el de la captura de Baleares: comparten manifiesto y tabla diaria
+  cancel-in-progress: false
+
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ecmwf-opendata eccodes
+      - name: Comparar la replica y recuperar lo que falta
+        env:
+          PYTHONPATH: src
+          SOURCE: ${{ inputs.source || 'aws' }}
+          COMPROBAR: ${{ inputs.comprobar || '2026-12-01 2026-12-14' }}
+          RECUPERAR: ${{ inputs.recuperar }}
+        run: |
+          python tools/recuperar_ecmwf.py --source "$SOURCE" --comprobar $COMPROBAR --recuperar $RECUPERAR \
+            --informe studies/04_prevision_et0/replica_ecmwf.json
+      - name: Guardar datos en el repositorio
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+        env:
+          PYTHONPATH: src
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw studies/04_prevision_et0/replica_ecmwf.json
+          git diff --cached --quiet || git commit -m "data: ECMWF 00z recuperadas de una replica"
+          git pull --rebase
+          python -m openmeteo_et0 build-processed --product ecmwf_ifs
+          git add data/processed
+          git diff --cached --quiet || git commit -m "data: tabla diaria ECMWF"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep 10
+            git pull --rebase
+          done
+          exit 1

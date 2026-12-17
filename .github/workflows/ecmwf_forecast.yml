@@ -3,35 +3,38 @@ name: ecmwf-forecast
 # Captura de la prevision de ECMWF (datos abiertos, CC-BY-4.0) en los puntos de las estaciones.
 # Fuente con licencia que permite uso comercial citando a ECMWF; la serie "tal como se emitio" no se puede reconstruir.
 # Dos emisiones al dia (00z y 12z). La publicacion llega unas 7-8 h despues de la hora nominal.
+# Un intento cada pocas horas: GitHub retrasa el cron 4-20 h o se lo salta. Si no falta nada, no pide nada.
+# Tambien recoge la emision anterior si falta y salio hace 24 h o menos.
 
 on:
   schedule:
-    - cron: "40 9 * * *"  # emision 00z
-    - cron: "40 21 * * *" # emision 12z
+    - cron: "40 1,5,9,13,17,21 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: data-commits
+  group: ecmwf-forecast
   cancel-in-progress: false
 
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # la punta de la rama: si ya hay captura, no se repite
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Instalar cliente y lector GRIB
         run: pip install ecmwf-opendata eccodes
-      - name: Capturar ultima emision
+      - name: Capturar las emisiones que falten
         env:
           PYTHONPATH: src
-        run: python tools/capture_ecmwf.py
+        run: python tools/capture_ecmwf.py --max-edad-h 24 --reintentos 3
       - name: Guardar datos en el repositorio
         if: always()
         env:
@@ -50,4 +53,10 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "data: tabla diaria ECMWF"
           fi
-          git push
+          # otra captura puede haber subido a la vez: se integra y se reintenta
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep 10
+            git pull --rebase
+          done
+          exit 1

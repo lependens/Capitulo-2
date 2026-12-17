@@ -3,17 +3,18 @@ name: daily-forecast
 # Captura diaria de la prevision de Open-Meteo (16 dias) de las 9 estaciones.
 # Esa serie no se puede reconstruir despues, por eso se guarda cada dia.
 # El commit diario evita ademas que GitHub desactive el cron por inactividad (60 dias en repos publicos).
+# Un intento cada pocas horas: GitHub retrasa el cron 4-20 h o se lo salta. Si no falta nada, no pide nada.
 
 on:
   schedule:
-    - cron: "17 4 * * *" # 04:17 UTC
+    - cron: "17 4,7,10,13,16,19 * * *"  # UTC; cuenta la primera captura del dia
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: data-commits
+  group: daily-forecast
   cancel-in-progress: false
 
 jobs:
@@ -22,6 +23,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # la punta de la rama: si ya hay captura, no se repite
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -48,4 +51,10 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "data: tabla procesada forecast"
           fi
-          git push
+          # otra captura puede haber subido a la vez: se integra y se reintenta
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep 10
+            git pull --rebase
+          done
+          exit 1
