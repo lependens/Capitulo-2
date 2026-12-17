@@ -362,6 +362,30 @@ En 2026, **H1 y H2 sí se sostienen con los tres IC por estación**. En 2020–2
 
 ---
 
+## 4.15 Estudio 08.2: análisis pedidos por la revisión externa 3 (post hoc)
+
+**Criterio:** `config/thresholds_v8_2.json` (2026-12-12), con las reglas de lectura fijadas antes de calcular. No cambia ninguna hipótesis.
+
+- **E23, tabla 1a pareada.** El 01 y el 08.1 usan los mismos 19.251 días (mismo SHA256). RMSE diario de 2020–2025: ET0 nativa de Open-Meteo 0,752; PM con sus entradas 0,737; PM de SiAR con solo su viento 0,658; PM con el viento calibrado 0,463. Calibrar el viento baja el RMSE 0,27–0,29 mm/día con los tres tipos de IC y en las 9 estaciones. Calcular la PM con las entradas de la rejilla cambia poco: −0,015, y con la estación como unidad el IC incluye 0.
+- **E22, C2 con la estación como unidad.** −0,069; *bootstrap* por estación [−0,104; −0,035], *jackknife* [−0,114; −0,024]. Gana en 8 de 9 estaciones (pierde en IB02 por +0,005). C2 se mantiene como confirmación.
+- **E24, error semanal en mm.** De abril a septiembre, la media falla 1,9 mm/semana en 2020–2025 y 1,7 en 2026; HGB, 2,1 y 2,0; la IDW, 2,2 y 2,1; Open-Meteo sin corregir, 3,7 y 2,6. Es descriptivo (`e24_mae_semanal_mm.csv`).
+- **E21, corte del día ±1 h.** No se midió: del producto `archive` faltan variables horarias. Queda como limitación.
+
+Detalle: [`studies/08_2_revision_externa_3/README.md`](../../studies/08_2_revision_externa_3/README.md).
+
+## 4.16 Estudio 08.3: análisis pedidos por la revisión externa 4 (post hoc)
+
+**Criterio:** `config/thresholds_v8_3.json`. No cambia ninguna hipótesis ni ningún veredicto. Cambia una lectura: la de E25.
+
+- **E25, mezclas sin aprendizaje automático.** La media de la IDW con el viento calibrado tiene +0,026 mm/día más de error que la media HGB + IDW en 2020–2025 y +0,022 en 2026. Con el coeficiente mensual, +0,027 y +0,026. Las dos quedan dentro de ±0,05 (IC 90 %) en los dos periodos. **Lectura:** la ventaja de la media viene de combinar una corrección del sesgo con la red, no de HGB en particular. Con IC 95 % por bloques la media con HGB gana en los cuatro casos; con *jackknife*, en ninguno. Sin IB08 ni IB10, la mezcla con el viento calibrado da lo mismo: −0,005 y 0,000.
+- **E26, sensibilidad de C1 y C2.** Mantienen el signo y el IC 95 % por debajo de 0 en 14 de 14 variantes de 2026 y en 10 de 10 de 2020–2025: peso igual por estación, sin IB08, sin IB10 y dejando fuera un mes o un año. La estimación de C1 baja de 0,05 en 5 de las 14.
+- **E27, diferencias pareadas en mm/semana** (abril a septiembre). Media − HGB: −0,23 (2020–2025) y −0,27 (2026). Media − IDW: −0,30 y −0,33. Con la estación como unidad, solo se sostiene frente a la IDW en 2026.
+- **E28, sesgo por ventana.** En enero-octubre fue de +0,02 a +0,12 mm/día en 2020–2025 y de −0,07 en 2026: fuera del rango en el conjunto y en 6 de 9 estaciones.
+- **E29, ET0 frente a lluvia** (césped, franco-arenoso, 48 estación-años). Error absoluto anual: 50 mm cambiando solo la ET0, 60 cambiando solo la lluvia y 63 cambiando las dos. El sesgo viene de la lluvia (−50 frente a +8 mm/año).
+- **E31, detalles.** La comparación con EtPMon pasa a 67.690 estación-días de las nueve estaciones. Se documentan las 72 filas descartadas en 2026, las semanas perdidas, los seis estación-años excluidos del riego, la imputación (0,10 % de ET0) y la viña de IB05 en 2024 (+84 mm).
+
+Detalle: [`studies/08_3_revision_externa_4/README.md`](../../studies/08_3_revision_externa_4/README.md).
+
 ## Resumen de 4.7–4.14
 
 | Estudio | Veredicto | Consecuencia |
