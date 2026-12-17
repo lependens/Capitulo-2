@@ -4,8 +4,8 @@
 
   // Regiones: Baleares (rejilla 0,05°) y peninsula (Andalucia y Extremadura, rejilla 0,1°, experimental)
   var REGIONES = {
-    baleares: { bbox: { oeste: 1.1, sur: 38.6, este: 4.4, norte: 40.15 }, maxKm: 4.5, centro: [39.5, 2.9], zoom: 8, dir: "data/" },
-    peninsula: { bbox: { oeste: -7.7, sur: 35.8, este: -1.4, norte: 40.6 }, maxKm: 8.0, centro: [38.3, -5.0], zoom: 7, dir: "data/peninsula/" }
+    baleares: { bbox: { oeste: 1.1, sur: 38.6, este: 4.4, norte: 40.15 }, maxKm: 4.5, centro: [39.5, 2.9], zoom: 8, dir: "data/", dom: [4, 120] },
+    peninsula: { bbox: { oeste: -7.7, sur: 35.8, este: -1.4, norte: 40.6 }, maxKm: 8.0, centro: [38.3, -5.0], zoom: 7, dir: "data/peninsula/", dom: [1, 1201] }
   };
   var region = "baleares";
   var KM_ESTACION = 1.0;       // a menos de esto, el punto es la estacion SIAR
@@ -21,7 +21,7 @@
       region_bal: "Illes Balears", region_pen: "Andalucía y Extremadura (experimental)", region_label: "Zona",
       banner_pen: "Andalucía y Extremadura: servicio experimental. El error de la estimación está medido (estudio 06.1 y confirmación a ciegas en el 07); el de la previsión todavía no.",
       pen_no_disp: "Los datos de Andalucía y Extremadura todavía no están disponibles. Vuelve en unos días.",
-      mapa_label_pen: "Mapa de Andalucía y Extremadura",
+      mapa_label_pen: "Mapa de Andalucía y Extremadura", titulo_pestana_pen: "Cuánto regar esta semana · Andalucía y Extremadura (experimental)",
       ayuda_mapa_pen: "Elige un punto en el mapa o escribe sus coordenadas. Verde: entre {min} y {max} m de altitud, o algo más alto pero a menos de 100 km de una estación. Amarillo: más alto y lejos de las estaciones. Naranja: por debajo de {min} m. En los puntos amarillos y naranjas no conocemos el error del modelo. Los triángulos son estaciones del SiAR.",
       no_disponible_pen: "Este punto queda fuera de Andalucía y Extremadura. Elige un punto dentro de la zona o cambia a Illes Balears.",
       h1_pen: "Andalucía y Extremadura (experimental): el error medio de la ET0 semanal es de aproximadamente el 9 % (estudio 06.1), también lejos de las estaciones; se ha confirmado a ciegas en otras regiones (estudio 07). La estimación es la media del modelo M* y la interpolación de las estaciones del SiAR. La lluvia y el coeficiente de cultivo (Kc) también influyen mucho en el cálculo del riego.",
@@ -130,7 +130,7 @@
       region_bal: "Illes Balears", region_pen: "Andalusia i Extremadura (experimental)", region_label: "Zona",
       banner_pen: "Andalusia i Extremadura: servei experimental. L'error de l'estimació està mesurat (estudi 06.1 i confirmació a cegues a l'estudi 07); el de la previsió encara no.",
       pen_no_disp: "Les dades d'Andalusia i Extremadura encara no estan disponibles. Torna d'aquí a uns dies.",
-      mapa_label_pen: "Mapa d'Andalusia i Extremadura",
+      mapa_label_pen: "Mapa d'Andalusia i Extremadura", titulo_pestana_pen: "Quant regar aquesta setmana · Andalusia i Extremadura (experimental)",
       ayuda_mapa_pen: "Tria un punt al mapa o escriu-ne les coordenades. Verd: entre {min} i {max} m d'altitud, o una mica més amunt però a menys de 100 km d'una estació. Groc: més amunt i lluny de les estacions. Taronja: per davall de {min} m. Als punts grocs i taronja no coneixem l'error del model. Els triangles són estacions del SiAR.",
       no_disponible_pen: "Aquest punt queda fora d'Andalusia i Extremadura. Tria un punt dins la zona o canvia a Illes Balears.",
       h1_pen: "Andalusia i Extremadura (experimental): l'error mitjà de l'ET0 setmanal és aproximadament del 9 % (estudi 06.1), també lluny de les estacions; s'ha confirmat a cegues en altres regions (estudi 07). L'estimació és la mitjana del model M* i la interpolació de les estacions del SiAR. La pluja i el coeficient de cultiu (Kc) també influeixen molt en el càlcul del reg.",
@@ -274,10 +274,8 @@
     var bol = $("boletin"); if (bol) bol.style.display = region === "peninsula" ? "none" : "";
     $("mapa").setAttribute("aria-label", t("mapa_label"));
     var priv = $("enlace_priv"); if (priv) priv.setAttribute("href", "privacidad.html?lang=" + lang);
-    if (datos) {
-      var dm = datos.modelo.dominio_altitud_m;
-      $("ayuda_mapa").textContent = t("ayuda_mapa", { min: fmt(dm[0], 0), max: fmt(dm[1], 0) });
-    }
+    var dm = datos ? datos.modelo.dominio_altitud_m : REGIONES[region].dom;
+    $("ayuda_mapa").textContent = t("ayuda_mapa", { min: fmt(dm[0], 0), max: fmt(dm[1], 0) });
     if (mapa) {
       var zi = document.querySelector(".leaflet-control-zoom-in"), zo = document.querySelector(".leaflet-control-zoom-out");
       if (zi) { zi.title = t("zoom_in"); zi.setAttribute("aria-label", t("zoom_in")); }
