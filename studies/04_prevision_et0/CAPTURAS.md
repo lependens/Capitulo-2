@@ -41,5 +41,5 @@ Comparación con el servidor (2026-12-16): SIAR idéntico byte a byte el 14 y el
 ## Open-Meteo y ECMWF: intentos y emisiones recuperadas (2026-12-17)
 
 - **Varios intentos al día** en `daily_forecast` (6), `ecmwf_forecast` (6) y `ecmwf_forecast_0p1` (6), porque GitHub retrasa el cron horas o se lo salta. Cada intento pide solo lo que falta. El 04 usa la primera captura válida (`config/thresholds_v4_2.json`).
-- **Emisiones recuperadas:** `ecmwf_recuperar` (a mano) descarga de una réplica las pasadas 00z perdidas. Antes compara la réplica, valor a valor, con pasadas que ya teníamos del servidor de ECMWF; si algo difiere, no guarda nada. El resultado queda en `replica_ecmwf.json`. Van al manifiesto común con `source=<réplica>`.
+- **Emisiones recuperadas:** `ecmwf_recuperar` (a mano) descarga de una réplica las pasadas 00z perdidas. Antes compara la réplica, valor a valor, con pasadas que ya teníamos del servidor de ECMWF; si algo difiere, no guarda nada. El resultado queda en `replica_ecmwf.json`. Van al manifiesto común con `source=<réplica>`. **Comprobado el 2026-12-17 con la réplica de Google:** las pasadas 00z del 1 y del 14-12 coinciden en las 9 estaciones (28.080 valores, 0 diferencias). La de AWS limita las peticiones (HTTP 503) y no acabó una pasada en 2 h.
 - Las capturas de Open-Meteo perdidas (2 y 15-12) no se recuperan.

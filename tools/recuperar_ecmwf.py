@@ -28,12 +28,17 @@ from openmeteo_et0.stations import load_stations
 REPLICAS = ("google", "azure", "aws")
 
 
+def urls_de(res):
+    """URL de los ficheros de la replica. ecmwf-opendata devuelve pares (URL, trozos del GRIB)."""
+    return [u if isinstance(u, str) else str(u[0]) for u in getattr(res, "urls", None) or []]
+
+
 def descargar(client, run, stations):
     """({estacion: payload}, [URL de la replica]) de una pasada."""
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "fc.grib2"
         res = c._retrieve(client, run, target, dict(type="fc", stream="oper", step=c.STEPS, param=c.PARAMS), 3)
-        return c._collect(target, stations), [str(u) for u in getattr(res, "urls", [])]
+        return c._collect(target, stations), urls_de(res)
 
 
 def completa(payload):

@@ -75,6 +75,10 @@ class RecuperarTests(unittest.TestCase):
         code, _, _ = self.run_main(cortar=["IB01"])
         self.assertEqual((code, len(self.nuevas())), (1, len(self.sts) - 1))
 
+    def test_url_sin_los_trozos(self):
+        res = types.SimpleNamespace(urls=[("https://r.example/a.grib2", ((1, 2), (3, 4))), "https://r.example/b.grib2"])
+        self.assertEqual(rec.urls_de(res), ["https://r.example/a.grib2", "https://r.example/b.grib2"])
+
     def test_diferencias_detecta_pasos_y_parametros(self):
         a = payload(self.sts[0])
         b = copy.deepcopy(a)
