@@ -154,5 +154,24 @@ class Informe061Test(unittest.TestCase):
         self.assertFalse(self.I.verdict_better(c2)["cumple"])
 
 
+@unittest.skipUnless(HAVE, "requiere numpy, pandas y scikit-learn")
+class Baleares061Test(unittest.TestCase):
+    def test_jerarquico_signo_y_punto(self):
+        import numpy as np
+        import pandas as pd
+        B = _load("estudio06_1_baleares", "studies/06_1_limpieza_hgb/baleares.py")
+        rng = np.random.default_rng(0)
+        n = 9 * 6 * 20
+        u = pd.DataFrame({"station_code": np.repeat([f"S{i}" for i in range(9)], 120),
+                          "blk": np.tile(np.repeat(range(6), 20), 9), "pm": 20 + rng.random(n)})
+        u["fa"], u["fb"] = rng.random(n), rng.random(n) + 0.5
+        d0, lo, hi = B.hier(u, "mae")
+        self.assertAlmostEqual(d0, 100 * (u.fa.sum() - u.fb.sum()) / u.pm.sum())
+        self.assertTrue(lo < d0 < hi < 0)
+        r0, rlo, rhi = B.hier(u, "rmse")
+        self.assertAlmostEqual(r0, np.sqrt(u.fa.mean()) - np.sqrt(u.fb.mean()))
+        self.assertTrue(rhi < 0)
+
+
 if __name__ == "__main__":
     unittest.main()

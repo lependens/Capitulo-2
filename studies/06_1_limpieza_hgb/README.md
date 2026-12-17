@@ -202,6 +202,48 @@ Lectura: **la ventana de 3 y 7 días no aporta nada** (B8 empata con M\* con 12 
 
 **Fuentes:** PM de referencia calculada con datos de **SiAR (Ministerio de Agricultura, Pesca y Alimentación)**; entradas de **Open-Meteo** (Zippenfenig, P., Open-Meteo.com Weather API, doi:10.5281/zenodo.7970649; CC BY 4.0, uso no comercial); terreno relativo de B2 con el **Copernicus DEM GLO-30** («produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved»).
 
+## Post hoc: M\* en Baleares (punto 4 de la regla; pedido por el director el 2026-12-17)
+
+**Post hoc**: los datos de Baleares ya se habían visto (03.2, 03.5, 08); solo propuesta, decide el director. Código: [`baleares.py`](baleares.py) (importa el 08 y, a través de él, el 03.2, el 03.5 y el 05.1). Resultados en [`results/baleares/`](results/baleares/).
+
+- **M\*** sin reentrenar: `modelo/m_estrella.joblib`, SHA256 comprobado (`16f46422…8154`), con las entradas de Open-Meteo del 03.2.
+- **M\*-B** (declarado aquí): la misma receta (S0 sin altitud, 2017–2019, hiperparámetros del 06) reentrenada en Baleares en LOSO (9 celdas; las filas de DESARROLLO de la celda HGB-S0 del 03.2 recortadas a 2017–2019, unos 8.450 días por celda).
+- **Filas:** las del 08 (19.251 días de 2020–2025; 2.719 semanas) y las del 03.5 (2.664 días de enero–octubre de 2026; 353 semanas). Control: HGB-S0 del 03.2 da 0,433 mm/día.
+- **IC:** bloques estación-año (estación-mes en 2026) y bootstrap jerárquico (estaciones con reemplazo y, dentro, sus bloques; 2.000 réplicas).
+
+**Errores, 2020–2025** (entre paréntesis, 2026):
+
+| Método | RMSE diario | Sesgo | MAE semanal |
+|---|---|---|---|
+| **Media HGB-S0 + IDW (lo que sirve la web)** | **0,377** (0,388) | +0,04 | **7,4 %** (6,1 %) |
+| Media M\*-B + IDW | 0,407 (0,420) | +0,02 | 8,6 % (7,1 %) |
+| HGB-S0 del 03.2 | 0,433 (0,439) | +0,04 | 7,9 % (6,9 %) |
+| IDW | 0,434 (0,457) | +0,05 | 9,1 % (7,5 %) |
+| Media M\* + IDW | 0,437 (0,419) | +0,18 | 9,7 % (7,0 %) |
+| PM con viento corregido | 0,463 (0,455) | +0,13 | 9,2 % (7,2 %) |
+| M\*-B | 0,472 (0,492) | −0,01 | 9,2 % (8,4 %) |
+| OM × AHC | 0,483 (0,503) | 0,00 | 9,0 % (8,5 %) |
+| **M\* sin reentrenar** | **0,581** (0,507) | **+0,32** | **13,6 %** (8,8 %) |
+
+**Pregunta de la web** (A − B frente a la media HGB-S0 + IDW; IC95 de bloques y jerárquico):
+
+| A | RMSE diario Δ | MAE semanal Δ (puntos) | Lectura |
+|---|---|---|---|
+| M\*-B | +0,095 [+0,075; +0,113]; jer. [+0,053; +0,133] | +1,8 [+1,0; +2,5]; jer. [+0,1; +3,3] | **peor** |
+| Media M\*-B + IDW | +0,031 [+0,019; +0,041]; jer. [+0,003; +0,054] | +1,2 [+0,6; +1,7]; jer. [−0,1; +2,4] | **peor** |
+| En 2026 | M\*-B +0,105; media M\*-B + IDW +0,032 (los dos IC > 0) | +2,3 y +1,0 (IC > 0) | peor |
+
+**Respuesta: no.** Ni M\*-B ni su media con la IDW mejoran a lo que sirve hoy; los dos son peores en las dos métricas y en los dos periodos. **Propuesta: la web de Baleares sigue con HGB-S0 + IDW.**
+
+Otras lecturas (informativo):
+- **M\* no se traslada a Baleares**: sobreestima +0,32 mm/día y solo gana a Open-Meteo crudo. Es peor que todos los demás métodos, también que OM × AHC (+0,099 [+0,061; +0,135]). En 2026 su sesgo baja a +0,14. Lo aprendido en la península (interior, más continental) no sirve en estaciones costeras e insulares sin recalibrar.
+- **M\*-B es peor que HGB-S0** (+0,039 [+0,018; +0,057]; jerárquico cruza 0) y empata con la IDW, OM × AHC y el PM con viento corregido. En Baleares, quitar la altitud y acortar a 2017–2019 no ayuda: con 9 estaciones, la altitud sirve de identificador (IB08 e IB10, como en E4.3 del 08) y 2004–2019 da más datos. Por estación (RMSE), M\*-B gana a HGB-S0 en 3 de 9 (IB04, IB05 e IB06) y pierde en 6 (IB01, IB02, IB03, IB08, IB10 e IB11).
+- **M\*-B frente a M\*:** −0,110 [−0,149; −0,068]. Reentrenar en la región es imprescindible.
+
+**Salvedades:** post hoc; 9 estaciones (poca potencia para el jerárquico); M\*-B usa los hiperparámetros del 06, no los elegidos en el 03.2 para HGB-S0.
+
+**Fuentes:** PM de referencia de **SiAR (MAPA)**; entradas de **Open-Meteo** (CC BY 4.0).
+
 ## Riesgos
 
 - El test ya se ha mirado: la conclusión fuerte la da el 07.
