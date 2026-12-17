@@ -59,6 +59,25 @@ class PresupuestoOpenMeteoTests(unittest.TestCase):
                 self.assertTrue(peso_min < dat.peso(pend, prod) < peso_max)
 
 
+class TopeDiarioTests(unittest.TestCase):
+    def test_descuenta_lo_gastado_y_no_pasa_de_medianoche(self):
+        from datetime import datetime, timezone
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            st, a, b = dat.trozos("previous_runs")[0]
+            from openmeteo_et0 import client
+            params = client.build_params("previous_runs", st, start=a, end=b)
+            from urllib.parse import urlencode
+            url = "https://x/v1/forecast?" + urlencode(params)
+            store.save_raw("previous_runs", st.code, f"{a}_{b}", url, b"{}", raw_dir=raw)
+            hoy = store.read_manifest(raw)[0]["fetched_at_utc"]
+            w = client.call_weight(params)
+            now = datetime.fromisoformat(hoy.replace("Z", "+00:00")).replace(hour=8, minute=0, tzinfo=timezone.utc)
+            self.assertEqual(dat.presupuesto(7000, 3000, now=now, raw_dir=raw), int(7000 - w))
+            tarde = now.replace(hour=23, minute=0)
+            self.assertLess(dat.presupuesto(7000, 3000, now=tarde, raw_dir=raw), 2100)
+
+
 class CapturaPeninsulaTests(unittest.TestCase):
     def _run(self, raw, csv_path):
         fake_client = mock.MagicMock()

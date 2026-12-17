@@ -7,6 +7,7 @@ empaquetado del 06 (studies/06_andalucia_extremadura/descarga.py) importandolo.
 
     pendientes --producto P        trozos estacion-anio que faltan de previous runs (0 = completo)
     peso --producto P              llamadas ponderadas de Open-Meteo que faltan (formula de client.call_weight)
+    presupuesto --tope N --por-hora H   ponderadas que quedan hoy (dia UTC) sin pasar de N ni de medianoche
     estaciones                     regenera data/estaciones_064.csv (126 de la lista limpia del 06.1)
     lista --fuente ecmwf|om        ficheros crudos presentes (para --antes)
     empaquetar --fuente ecmwf|om --antes LISTA --tar SALIDA --asset NOMBRE
@@ -74,6 +75,27 @@ def peso(chunks, producto):
     return sum(client.call_weight(client.build_params(producto, st, start=a, end=b)) for st, a, b in chunks)
 
 
+def gastado_por_dia(raw_dir=RAWS["om"]):
+    """Llamadas ponderadas por dia UTC de fetched_at_utc, con la misma formula que client.call_weight."""
+    from urllib.parse import parse_qs, urlparse
+    from openmeteo_et0 import client, store
+    out = {}
+    for r in store.read_manifest(raw_dir):
+        q = {k: v[0] for k, v in parse_qs(urlparse(r["url"]).query).items()}
+        day = r["fetched_at_utc"][:10]
+        out[day] = out.get(day, 0.0) + client.call_weight(q)
+    return out
+
+
+def presupuesto(tope, por_hora, now=None, raw_dir=RAWS["om"]):
+    """Lo que se puede gastar hoy: tope diario menos lo ya gastado hoy, y sin pasar de las 24:00 UTC."""
+    from datetime import datetime, timezone
+    now = now or datetime.now(timezone.utc)
+    usado = gastado_por_dia(raw_dir).get(now.strftime("%Y-%m-%d"), 0.0)
+    horas = 24 - now.hour - now.minute / 60 - 0.25  # margen de 15 min
+    return max(0, int(min(tope - usado, horas * por_hora * 0.9)))
+
+
 def build_estaciones(cat=CAT06, limpieza=LIMPIEZA, out=ESTACIONES):
     keep = set(lista_limpia(limpieza))
     with open(cat, newline="", encoding="utf-8") as f:
@@ -93,6 +115,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("estaciones")
+    pr = sub.add_parser("presupuesto")
+    pr.add_argument("--tope", type=float, required=True)
+    pr.add_argument("--por-hora", type=float, required=True)
     for name in ("pendientes", "peso"):
         q = sub.add_parser(name)
         q.add_argument("--producto", choices=sorted(PERIODOS), required=True)
@@ -110,6 +135,8 @@ def main(argv=None):
     d6 = _descarga06()
     if a.cmd == "estaciones":
         print(build_estaciones())
+    elif a.cmd == "presupuesto":
+        print(presupuesto(a.tope, a.por_hora))
     elif a.cmd == "pendientes":
         print(len(pendientes(a.producto)))
     elif a.cmd == "peso":
