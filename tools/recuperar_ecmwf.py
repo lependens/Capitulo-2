@@ -1,15 +1,20 @@
-"""Recupera pasadas 00z de ECMWF (IFS 0,25 grados) que no se capturaron a tiempo, desde una replica de sus datos abiertos.
+"""Recupera pasadas de ECMWF (IFS 0,25 grados) que no se capturaron a tiempo, desde una replica de sus datos abiertos.
 
 Reglas del estudio 04 (config/thresholds_v4_2.json, 2026-12-16):
 - antes de usar una replica se descargan de ella pasadas que ya tenemos del servidor de ECMWF y deben coincidir valor a
   valor (mismos puntos, parametros, pasos y valores); si no coinciden, no se recupera nada;
-- solo la misma pasada 00z; nunca otra en su lugar;
+- solo la misma pasada; nunca otra en su lugar (el 04 solo usa la 00z; la 12z, solo con --con-12z, para el 06.4);
 - van al manifiesto comun (producto ecmwf_ifs) con source=<replica>, la URL y la hora real de descarga;
 - lo crudo no se sobrescribe y lo que ya esta en el manifiesto no se pide.
 
     PYTHONPATH=src python tools/recuperar_ecmwf.py --source google --comprobar 2026-12-01 2026-12-14
     PYTHONPATH=src python tools/recuperar_ecmwf.py --source google --comprobar 2026-12-01 2026-12-14 \\
         --recuperar 2026-12-09 2026-12-15 --informe studies/04_prevision_et0/replica_ecmwf.json
+
+    # estudio 06.4 (126 estaciones, su propio manifiesto; criterio en su README)
+    D=studies/06_4_prevision_peninsula/data; PYTHONPATH=src python tools/recuperar_ecmwf.py \\
+        --stations-csv $D/estaciones_064.csv --raw-dir $D/raw_ecmwf --con-12z \\
+        --comprobar 2026-12-13_12z --recuperar 2026-12-14_00z 2026-12-14_12z
 
 Fuente: ECMWF, datos abiertos (CC BY 4.0).
 """
@@ -88,31 +93,40 @@ def comprobar(client, run, stations, raw_dir):
             "ejemplos": dif[:10], "coincide": n > 0 and not dif, "url_replica": urls[0] if urls else ""}
 
 
+def leer_pasada(texto, con_12z=False):
+    """'AAAA-MM-DD' (00z) o 'AAAA-MM-DD_HHz'. La 12z solo si se pide con --con-12z."""
+    run = datetime.strptime(texto, "%Y-%m-%d_%Hz" if "_" in texto else "%Y-%m-%d")
+    if run.hour not in ((0, 12) if con_12z else (0,)):
+        raise SystemExit(f"{texto}: pasada no admitida" + ("" if con_12z else " (solo 00z; la 12z pide --con-12z)"))
+    return run
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", choices=REPLICAS, default="google")
-    ap.add_argument("--comprobar", nargs="+", required=True, metavar="AAAA-MM-DD",
-                    help="pasadas 00z ya capturadas del servidor de ECMWF, para comparar")
-    ap.add_argument("--recuperar", nargs="*", default=[], metavar="AAAA-MM-DD", help="pasadas 00z que faltan")
+    ap.add_argument("--comprobar", nargs="+", required=True, metavar="AAAA-MM-DD[_HHz]",
+                    help="pasadas ya capturadas del servidor de ECMWF, para comparar")
+    ap.add_argument("--recuperar", nargs="*", default=[], metavar="AAAA-MM-DD[_HHz]", help="pasadas que faltan")
     ap.add_argument("--raw-dir", type=Path, default=store.RAW_DIR)
     ap.add_argument("--informe", type=Path, default=None, help="JSON con el resultado de la comprobacion")
+    ap.add_argument("--stations-csv", type=Path, default=None, help="catalogo de estaciones (defecto: Baleares)")
+    ap.add_argument("--con-12z", action="store_true", help="admitir tambien pasadas 12z")
     a = ap.parse_args(argv)
+    check_runs = [leer_pasada(d, a.con_12z) for d in a.comprobar]
+    missing_runs = [leer_pasada(d, a.con_12z) for d in a.recuperar]
 
     from ecmwf.opendata import Client
 
-    def run_of(d):
-        return datetime.strptime(d, "%Y-%m-%d")  # siempre la 00z
-
     client = Client(source=a.source, resol="0p25")
-    stations = load_stations()
-    checks = [comprobar(client, run_of(d), stations, a.raw_dir) for d in a.comprobar]
+    stations = load_stations(a.stations_csv) if a.stations_csv else load_stations()
+    checks = [comprobar(client, run, stations, a.raw_dir) for run in check_runs]
     ok = all(x["coincide"] for x in checks)
     informe = {"replica": a.source, "comprobado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "coincide": ok, "comprobaciones": checks, "recuperadas": []}
     fails = 0
     if ok:
-        for d in a.recuperar:
-            run, tag = run_of(d), c.tag_of(run_of(d))
+        for run in missing_runs:
+            tag = c.tag_of(run)
             sts = [s for s in stations if s.code not in capturadas(a.raw_dir, tag)]
             if not sts:
                 print(f"= {tag}: ya capturada")

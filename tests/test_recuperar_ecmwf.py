@@ -75,6 +75,14 @@ class RecuperarTests(unittest.TestCase):
         code, _, _ = self.run_main(cortar=["IB01"])
         self.assertEqual((code, len(self.nuevas())), (1, len(self.sts) - 1))
 
+    def test_la_12z_solo_si_se_pide(self):
+        self.assertEqual(c.tag_of(rec.leer_pasada("2026-12-14")), "2026-12-14_00z")
+        self.assertEqual(c.tag_of(rec.leer_pasada("2026-12-14_12z", con_12z=True)), "2026-12-14_12z")
+        with self.assertRaises(SystemExit):
+            rec.leer_pasada("2026-12-14_12z")
+        with self.assertRaises(SystemExit):
+            rec.leer_pasada("2026-12-14_06z", con_12z=True)
+
     def test_url_sin_los_trozos(self):
         res = types.SimpleNamespace(urls=[("https://r.example/a.grib2", ((1, 2), (3, 4))), "https://r.example/b.grib2"])
         self.assertEqual(rec.urls_de(res), ["https://r.example/a.grib2", "https://r.example/b.grib2"])

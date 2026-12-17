@@ -1,0 +1,78 @@
+name: estudio-06-4-recuperar
+
+# Recupera de una replica las emisiones ECMWF perdidas de las 126 estaciones del 06.4 (criterio en su README).
+# Solo a mano. Antes compara la replica con una emision ya capturada, valor a valor; si algo difiere, no guarda nada.
+# En un PR que toca este fichero solo hace la comparacion. Van al mismo manifiesto, con source=<replica> en `url`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      comprobar:
+        description: Emision ya capturada con la que comparar (AAAA-MM-DD_HHz)
+        default: "2026-12-13_12z"
+      comprobar_asset:
+        description: Fichero de la release datos-06-4 que la contiene
+        default: "ecmwf_20261214T021830Z.tar"
+      recuperar:
+        description: Emisiones que faltan (AAAA-MM-DD_HHz, separadas por espacios)
+        default: "2026-12-14_00z 2026-12-14_12z"
+  pull_request:
+    paths: [.github/workflows/estudio064_recuperar.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio064-ecmwf  # el de su captura: comparten manifiesto
+  cancel-in-progress: false
+
+env:
+  D: studies/06_4_prevision_peninsula
+  PYTHONPATH: src
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150  # ~16 min por emision
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ecmwf-opendata eccodes
+      - name: Traer de la release la emision con la que comparar
+        env:
+          ASSET: ${{ inputs.comprobar_asset || 'ecmwf_20261214T021830Z.tar' }}
+        run: |
+          gh release download datos-06-4 -p "$ASSET" -D _ref
+          grep "^$ASSET," "$D/data/assets.csv" | cut -d, -f2 | sed "s|\$|  _ref/$ASSET|" | sha256sum -c -
+          tar -xf "_ref/$ASSET" -C "$D/data/raw_ecmwf"
+          python $D/datos064.py lista --fuente ecmwf > _antes.txt
+      - name: Comparar la replica y recuperar lo que falta
+        env:
+          COMPROBAR: ${{ inputs.comprobar || '2026-12-13_12z' }}
+          RECUPERAR: ${{ inputs.recuperar }}
+        run: |
+          python tools/recuperar_ecmwf.py --source google --con-12z --stations-csv "$D/data/estaciones_064.csv" \
+            --raw-dir "$D/data/raw_ecmwf" --comprobar $COMPROBAR --recuperar $RECUPERAR \
+            --informe "$D/data/replica_ecmwf.json"
+      - name: Subir crudos a la release y guardar el manifiesto
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+        run: |
+          ASSET="ecmwf_recuperadas_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/datos064.py empaquetar --fuente ecmwf --antes _antes.txt --tar "$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" != "0" ]; then gh release upload datos-06-4 "$ASSET"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/data"
+          git diff --cached --quiet && exit 0
+          git commit -m "data: estudio 06.4, emisiones ECMWF recuperadas de una replica ($N ficheros)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && exit 0
+            sleep 15
+          done
+          exit 1
