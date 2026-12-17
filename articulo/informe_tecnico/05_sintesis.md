@@ -21,7 +21,7 @@ Ridge-S0, con las mismas entradas que HGB-S0: 0,484 / 0,491 mm/día y 10,1 % sem
 
 Lectura en cinco puntos:
 
-0. **Una corrección sencilla del sesgo, sobre todo del viento, consigue casi lo mismo que el modelo** (08.1). HGB-S0 − físico da −0,030 en 2020–2025 y −0,016 en 2026; con la estación como unidad es un empate, y en el riego también. Lo que el modelo aprende es sobre todo a bajar el viento hasta el de SiAR, que mide poco (09).
+0. **Una corrección sencilla del sesgo, sobre todo del viento, consigue casi lo mismo que el modelo** (08.1). HGB-S0 − físico da −0,030 en 2020–2025 y −0,016 en 2026; con la estación como unidad no hay diferencia concluyente, y en el riego tampoco. Qué aprende el modelo no se deduce de esta comparación.
 
 1. **Corregir Open-Meteo es lo que importa.** Sin corregir, su ET0 sale casi un 19 % alta en la semana y en el riego eso es un 10–29 % de agua de más (05). Cualquier corrección deja el sesgo semanal por debajo del 2 % (salvo HGB-S2, +3 %).
 2. **Entre correcciones, las diferencias son pequeñas pero tienen un orden estable.** En las tres métricas la estación más cercana queda la última de las corregidas y HGB-S0 por delante de la IDW y del AHC. En la semana, HGB-S0 gana a la estación más cercana con IC por debajo de 0 en 2020–2025 y en 2026 (−2,4 y −1,7 puntos de MAE). Frente a la IDW, solo en 2020–2025. Pero las ventajas son pequeñas y no se generalizan: con la estación como unidad, H1 y H2 quedan en el límite (*jackknife* hasta +0,002 y +0,013; 08). En abril-septiembre las diferencias se estrechan (HGB-S0 7,0 %, IDW 7,2 %). En el riego, HGB-S0 no se distingue del coeficiente mensual en ningún cultivo, y de la IDW solo en 3 de 6 (B5.2 y B5.3 no se cumplen; IC del 08).
@@ -45,7 +45,7 @@ En F1 la estación de entrenamiento más cercana está a 10–32 km, salvo IB08 
 
 - **El error del modelo cambia menos con la distancia que el de la red.** Lejos de la red, HGB-S0 gana a todos los comparadores de vecindad (03.2, IC < 0), pero la distancia está mezclada con la identidad del sitio: IB01 está por encima del rango de altitud del entrenamiento e IB08 es donde Open-Meteo tiene más sesgo. Lo mismo se vio con los modelos de sensor del 03.1 (descriptivo).
 - **La red como *input* del modelo se rompe lejos** (+0,12 a +0,17, 03.3; también con sensor, 03.1.2): la distancia a la red, casi constante por estación, parece actuar como identificador.
-- **La media pierde donde la red está lejos** (Menorca en 2020–2025 y en 2026): el peso de la red debería bajar con la distancia. Es la hipótesis H6.3 del estudio 06.
+- **Media − HGB va en sentidos opuestos en los dos grupos de islas** (F2): pierde al dejar fuera Menorca (+0,015 en 2020–2025, +0,054 en 2026) y gana al dejar fuera Ibiza y Formentera (−0,004 y −0,045). Con una sola estación en Menorca, no permite fijar una regla de distancia; la dependencia de la distancia se estudia con más estaciones (H6.3, estudio 06).
 - Con 3 islas y 1–2 estaciones en las pequeñas, esto es una pista, no una curva. La curva de distancia (25–100 km) es el estudio 06.
 
 ## 5.3 El error que queda es sesgo local, no ruido
@@ -69,7 +69,7 @@ En F1 la estación de entrenamiento más cercana está a 10–32 km, salvo IB08 
 | HGB-S0 tiene un error semanal de ~8 % de MAE (7 % de abril a septiembre) | Descriptivo (05.1); el MAE, sus IC y la temporada, *post hoc* (05.1 y 08) |
 | El cambio de modelo de `best_match` hacia 2017 no perjudica | *Post hoc* (08): entrenar con 2017–2019 empeora +0,017, equivalente; mezcla homogeneidad y tamaño |
 | El sesgo de Open-Meteo es sobre todo el viento | Diagnóstico (01) y comparador físico *post hoc* (08): corregir solo el viento quita el 76 % del sesgo |
-| Una corrección física del viento consigue casi lo mismo que HGB-S0 | *Post hoc* (08.1): empate con la estación como unidad, en diario, en la semana y en el riego |
+| Una corrección física del viento consigue casi lo mismo que HGB-S0 | *Post hoc* (08.1): sin diferencia concluyente con la estación como unidad, en diario, en la semana y en el riego |
 | Parte del «viento doble» es de SiAR, no de Open-Meteo | Criterio previo (09, H9.1 y H9.2): SiAR/AEMET 0,61; Open-Meteo/AEMET 1,31 (el *jackknife* incluye 1); pendiente del tutor |
 | El sesgo de HGB-S0 es estable | **No** (08.1): cambia de signo en 2026; hay que recalibrar |
 | El regadío del entorno explica el sesgo local | **Sin apoyo** (09), con 9 puntos |

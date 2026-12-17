@@ -8,7 +8,7 @@ Mismo formato y convenciones que [4.1–4.6](04a_resultados.md). En 2026 el IC 9
 
 **Pregunta.** Tres estudios (03.2, 03.3, 03.1.2) coincidían, todos *post hoc*, en que **promediar** el modelo con la IDW de la red del día mejora a los dos. ¿Se confirma en un periodo que nadie había mirado? Y tres preguntas para montar el servicio: (O1) ¿a qué hora publica SIAR el dato del día?; (O2) ¿cuánto se pierde aplicando HGB-S0 a la Open-Meteo «del mismo día» en lugar del reanálisis, que llega con ~5 días de retraso?; (O3) ¿y si solo hay la red de ayer?
 
-**Criterio** (`config/thresholds_v3_5.json`, 2026-11-30, **antes de exportar ni mirar ningún dato de 2026**). Periodo: 2026-01-01 a 2026-10-31. Modelos de 2004–2019 sin reentrenar; peso de la media fijo (0,5). Hipótesis en F1:
+**Criterio** (`config/thresholds_v3_5.json`, 2026-11-30, antes de que la PM, el Open-Meteo y las predicciones de 2026 entraran en el historial del repositorio; los datos brutos de SiAR de 2026 estaban en Capitulo-1 desde el 16 de noviembre, 3.7.4). Periodo: 2026-01-01 a 2026-10-31. Modelos de 2004–2019 sin reentrenar; peso de la media fijo (0,5). Hipótesis en F1:
 - **C1:** media HGB-S0 + IDW < HGB-S0. **C2:** media < IDW. **C3:** media HGB-S2 + IDW < HGB-S2 (usuario con termohigrómetro).
 - **C4** (informativo): aviso si el RMSE de 2026 de HGB-S0 o de la IDW cambia más de 0,10 frente a 2020–2025.
 - **Regla:** C1 y C2 → la media queda **confirmada** cerca de la red y pasa a brazo principal en Andalucía; si además los dos Δ ≤ −0,05, «con interés práctico». Solo una → confirmación parcial. Ninguna → el 0,377 fue efecto del periodo.
@@ -328,7 +328,7 @@ En 2026, **H1 y H2 sí se sostienen con los tres IC por estación**. En 2020–2
 
 **E20. Distancia a la estación de entrenamiento más cercana** (km): IB03 10,7; IB05 10,7; IB06 16,0; IB02 16,0; IB10 22,4; IB04 22,4; IB01 31,7; IB11 31,7; IB08 92,8. La figura 1 de la comunicación ordena las estaciones así.
 
-**Lectura para el informe.** Cambian dos cosas del mensaje. Primero, una corrección física sencilla consigue casi lo mismo que HGB-S0, de modo que lo que más aprende el modelo es a bajar el viento. Segundo, el sesgo no es estable, y un servicio tendría que recalibrar. En 2026, H1 y H2 salen más sólidas que en 2020–2025.
+**Lectura para el informe.** Cambian dos cosas del mensaje. Primero, una corrección física sencilla consigue casi lo mismo que HGB-S0; qué aprende el modelo no se deduce de esta comparación. Segundo, el sesgo no es estable, y un servicio tendría que vigilarlo (no se ha comprobado que recalibrar mejore). En 2026, H1 y H2 salen más sólidas que en 2020–2025.
 
 ---
 
@@ -358,7 +358,7 @@ En 2026, **H1 y H2 sí se sostienen con los tres IC por estación**. En 2020–2
 
 **Salvedades.** La altura del anemómetro de AEMET no está verificada in situ. AEMET no es una verdad absoluta: hay cambios de emplazamiento, como B346X → B341X. El IC de bloques está estratificado por par y no recoge la variación entre pares; por eso se da el *jackknife* al lado.
 
-**Lectura para el informe.** La referencia de todo el trabajo es la **ET0 agraria de SiAR, con el abrigo de sus emplazamientos**. Es la que usa el regante que sigue a SiAR, pero no la de un emplazamiento estándar FAO-56, y en tres estaciones deriva con el tiempo. Lo que aprende la corrección es, sobre todo, a bajar el viento hasta el de SiAR. **Pendiente del tutor:** el viento de SiAR toca una línea de trabajo del grupo. En la comunicación, el 09 va como apoyo de la interpretación, marcado para poder quitarlo.
+**Lectura para el informe.** La referencia de todo el trabajo es la **ET0 agraria de SiAR**, cuyas estaciones miden menos viento que AEMET por causas no identificadas. Es la que usa el regante que sigue a SiAR, pero no tiene por qué ser la de un emplazamiento estándar FAO-56, y en tres estaciones deriva con el tiempo. **Pendiente del tutor:** el viento de SiAR toca una línea de trabajo del grupo. En la comunicación, el 09 va como apoyo de la interpretación, marcado para poder quitarlo.
 
 ---
 
@@ -398,4 +398,4 @@ Detalle: [`studies/08_3_revision_externa_4/README.md`](../../studies/08_3_revisi
 | 05.1 | La lluvia de Open-Meteo no se corrige con su histórico (cambio de régimen hacia 2017–2018); Kc dual no cambia la conclusión; ET0 semanal con HGB-S0: MAE 7,9 % | El servicio usa la lluvia de Open-Meteo con aviso y publica el error semanal |
 | 08 (post hoc) | H1 y H2 no se sostienen con el *jackknife* por estación; `best_match` no perjudica (+0,017, equivalente); abril–septiembre 7,0 %; p90 de riego por finca 15–26 %; en el riego HGB-S0 no se distingue del coeficiente mensual; la PM con viento corregido quita el 76 % del sesgo | Las ventajas valen para estos 9 sitios, sin generalizar; se cuentan así en la comunicación 0.3 |
 | 08.1 (post hoc) | En 2026, H1 y H2 se sostienen con los tres IC por estación; HGB-S0 empata con la PM con viento corregido por estación; media − HGB-S0 sólida por estación; el sesgo cambia de signo en 2026 | Mensaje central: una corrección sencilla del sesgo, sobre todo del viento, consigue casi lo mismo que el modelo; recalibrar el servicio |
-| 09 | SiAR registra 0,61 veces el viento de AEMET y Open-Meteo 1,31: el 64 % de la diferencia está en SiAR; deriva en IB10, IB08 e IB04; el regadío del entorno no explica nada | La referencia es la ET0 agraria de SiAR, con su abrigo (pendiente del tutor) |
+| 09 | SiAR registra 0,61 veces el viento de AEMET y Open-Meteo 1,31: el 64 % de la diferencia está en SiAR; deriva en IB10, IB08 e IB04; el regadío del entorno no explica nada | La referencia es la ET0 agraria de SiAR, de viento bajo por causas no identificadas (pendiente del tutor) |
