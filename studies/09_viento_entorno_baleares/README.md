@@ -205,4 +205,4 @@ Porcentaje de las hectáreas regadas (superficie × coeficiente) según la dista
 - **El entorno regado (SIGPAC) no explica ni el viento bajo ni el sesgo** en estas 9 estaciones (L22 sin apoyo en Baleares).
 - **Cobertura:** el 71 % del regadío está a < 10 km de una SiAR (Menorca, 27 %).
 
-**Nota:** toca la línea de tesis del grupo (representatividad de las redes). Se hace a escala de Baleares como introducción, por decisión de Josep.
+**Nota:** toca una línea de trabajo del grupo de investigación (representatividad de las redes). Se hace a escala de Baleares como introducción, por decisión de Josep.
