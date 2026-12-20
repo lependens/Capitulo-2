@@ -1,6 +1,6 @@
 # Traspaso del chat «director» del proyecto ET0
 
-Versión 3.1: 2026-12-17 tarde (sustituye a la del 2026-12-10). La escribe el director saliente para el que entra. **Léelo entero antes de responder a Josep.** Es una foto del 17 de diciembre: antes de afirmar nada, comprueba el estado real del repo (`git pull`) y lee `ESTADO.md`.
+Versión 3.2: 2026-12-20 (sustituye a la 3.1 del 2026-12-17). La escribe el director saliente para el que entra. **Léelo entero antes de responder a Josep.** Es una foto del 17 de diciembre: antes de afirmar nada, comprueba el estado real del repo (`git pull`) y lee `ESTADO.md`.
 
 > Copia pública. La versión completa, con una sección privada más, está en el proyecto de claude.ai.
 
@@ -83,7 +83,7 @@ Dar la **ET0 de una ubicación sin estación** con un error conocido frente a la
 - **`docs/IDEAS_Y_MEJORAS.md`:** lo que sabemos, líneas L1–L35 (L29–L35 nuevas el 10-12), plan 06.x y registro.
 - **Docs privados del proyecto de claude.ai:** este traspaso y los avisos (`AVISO_06_…`, `AVISO_06_1_…`, `AVISO_06_2_…`, `AVISO_08_…` a `AVISO_08_3_…`, `AVISO_09_…`).
 - **Estudio nuevo:** tú preparas README, JSON y prompt en una rama → Josep fusiona → abre un chat del proyecto → te trae el informe → lo revisas con lupa.
-- **ChatGPT (suscripción de Josep hasta el 3-1-2027):** `Capitulo-1/cierre_chatgpt/` con 10 encargos y `resultados/`. Hechos: 01 (revisión del artículo = revisión externa 4), 02 (bibliografía), 03 (auditoría de la PM), 04 (tests y docs), 05 (mercado y licencias), 06 (catalán de la web). Pendientes: **09 → 07 → 08 → 10** (viento en calma y elegibilidad; réplica independiente del 06.1; auditoría estadística; auditoría de la web). Usa a ChatGPT como **segunda opinión independiente**: solo lee Capitulo-2; en Capitulo-1, rama y PR. La revisión del artículo, **fuera de su proyecto**, para que sea ciega.
+- **ChatGPT (suscripción de Josep hasta el 3-1-2027):** `Capitulo-1/cierre_chatgpt/` con 10 encargos y `resultados/`. **Los 10 hechos (17-12)**, más la segunda ronda de la revisión del artículo (revisión externa 5). 07: réplica del 06.1 exacta. 08: auditoría estadística (sección 4). 09: el mínimo de viento de 0,5 m/s sube la PM +0,03 mm/semana de media en Andalucía y Extremadura (máx. +4 mm en una semana). 10: auditoría de la web, lo prioritario ya aplicado. Usa a ChatGPT como **segunda opinión independiente**: solo lee Capitulo-2; en Capitulo-1, rama y PR. La revisión del artículo, **fuera de su proyecto**, para que sea ciega.
 
 **Chats que hay ahora:** 04 (fase B), 05.2, 06.4, prototipo web, artículo, capturas, revisor externo (fuera del proyecto) y los que se abran (03.6). Cerrados: 06, 06.1, 06.2, 07, 08.2, 08.3, 09.
 
@@ -100,11 +100,11 @@ Dar la **ET0 de una ubicación sin estación** con un error conocido frente a la
 | **06.4 Previsión en la península** | Criterios congelados; captura ECMWF de las 126 funcionando; descarga de *previous runs* en curso | Revisar su fase A cuando llegue |
 | **07 Validación externa** | **Cerrado (16-12).** Murcia cumple todo; la meseta falla con HGB-S0 (altitud: 19,9 → 14,5 % sin ella; >800 m, 31 %). **M\* aprueba a ciegas**: MAE semanal CLM 9,7 %, Murcia 8,6 % (RMSE 13,3 % y 11,1 %). PM_VIENTO iguala o mejora a HGB-S0. Galicia necesita validación propia. **Decisión del director: modelo peninsular = M\*** (y M\* + IDW cerca de la red) | Llevarlo al artículo de revista |
 | **08.2 / 08.3 (post hoc de las revisiones 3 y 4)** | Cerrados. **E25: las mezclas sencillas (IDW + viento calibrado, IDW + coeficiente) quedan a 0,02–0,03 mm/día de la media con HGB** → la ventaja viene de combinar corrección + red, no del ML. C1 y C2 aguantan 14 de 14 variantes. Sesgo de 2026 fuera del rango de 2020–2025 | — |
-| **Artículo (congreso)** | **Borrador 0.9.** Revisión externa 4 = revisión mayor; corregido en 0.8–0.9. Título y énfasis tras E25: abiertos para el tutor (`articulo/REVISION_TUTOR.md`, punto 8). Resumen: 12-03-2027; texto: 21-05-2027 | Revisión externa 5 del 0.9 con ChatGPT antes del 3 de enero; después, tutor |
+| **Artículo (congreso)** | **Borrador 1.0.** Revisión externa 5 = revisión menor; aplicada con la lección estadística. Lo deseable (E33, E34) va al **08.4** (post hoc, criterios por congelar). Título y énfasis tras E25: abiertos para el tutor (`articulo/REVISION_TUTOR.md`, punto 8). Resumen: 12-03-2027; texto: 21-05-2027 | Revisar el 08.4; después, tutor |
 | **Web** | Baleares publicada con textos revisados (catalán, privacidad, cifras exactas, marcador sin la estación). Península: plan hecho, código por escribir; cron SIAR de la península en el servidor | Responder sus dudas (`prototipo_web/PENDIENTE.md`) |
-| **Boletín** | Prueba privada correcta. Falta el visto bueno de Josep para abrirlo | — |
+| **Boletín** | Visto bueno de Josep (20-12). Al darse de baja se borran los datos del contacto. Lo aplica el chat del prototipo | Comprobar la política 1.3 |
 | **04 fase B** | En test desde el 9-12; veredicto 30-11-2027. P4.4 compara con la previsión oficial SIAR/AEMET | Seguimiento |
-| **O1 → 03.6** | Sonda hasta ~29-12; prompt del 03.6 listo; recordatorio programado el 29-12 a las 10:00 | Revisar su resultado |
+| **O1 → 03.6** | Sonda parada del 14 al 17-12: 28 días válidos el **31-12** (no antes). Recordatorio y ejecución del 03.6 movidos al **2-1-2027** | Revisar su resultado |
 | **05.2 Lluvia** | IMERG accesible (V07C desde 2026) | Esperar |
 | **03.5.1** | Abrir a principios de mayo de 2027 | — |
 
@@ -133,9 +133,10 @@ Open-Meteo: datos CC BY 4.0, API gratuita no comercial. ERA5, AgERA5 y ECMWF ope
 ## 9. Próximos pasos (en orden)
 
 1. **Hecho el 17-12:** M\* en Baleares no se traslada (13,6 %; M\*-B 9,2 %, peor que HGB-S0): **la web de Baleares sigue con HGB-S0 + IDW**. 07.1: M\* transferido = M\* local en CLM y Murcia; Galicia y Baleares necesitan su propio modelo. **Regla del director: ninguna región nueva se sirve sin comprobar el modelo con sus propias estaciones.** No citar el «techo local» del 07 como techo (llevaba altitud).
-2. **Web de la península:** código, marcador con 10 modelos, etiqueta experimental con el error medido (≈ 9–10 % semanal) y cupo.
-3. **ChatGPT antes del 3-1:** encargos 09, 07, 08 y 10, y **revisión externa 5 del borrador 0.9** fuera de su proyecto.
-4. **~29–30 dic:** O1 se cierra → chat del 03.6; cron diario de la web en el servidor.
+2. **Web de la península:** activada el 20-12; comprobar el 21-12 registro, página y cupo.
+3. **08.4** (E33–E34, post hoc): Josep congela, chat de ejecución, revisión y aviso al artículo. Después, **una sola release de Zenodo** (enero).
+4. **31-12 / 2-1:** O1 cumple 28 días → 03.6 (programado el 2-1); cron diario de la web en el servidor.
+4b. **SIAR Sync de Baleares:** los CSV de Capitulo-1 acaban el 1-12; que Josep lo compruebe (lo necesitan el 04 fase B y el 03.5.1).
 5. **Enero:** revisar todo lo de ChatGPT; **resumen de una página para el tutor** (Baleares + península + 07); reunión con el tutor.
 6. **Artículo de congreso:** cerrar con el tutor (título, 09, coautoría) antes del 12-03.
 7. **Artículo de revista:** Baleares + península + 07.

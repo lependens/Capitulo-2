@@ -19,7 +19,7 @@ Antes de la revisión externa 3 y del envío del resumen (12 de marzo de 2027):
 
 ## 1. Decisiones
 
-1. **Autoría y afiliación.** Josep como primer autor; quién más firma. Josep no tiene afiliación institucional ahora: ¿cómo se firma (independiente, UIB a través del coautor, o el programa de doctorado si se matricula antes)?
+1. **Autoría y afiliación.** Josep como primer autor; quién más firma. Josep no tiene afiliación institucional ahora: ¿cómo se firma (independiente o UIB a través del coautor)?
 2. **Dónde enviar.** Propuesta: comunicación al 41 Congreso Nacional de Riegos (resumen hasta el 12 de marzo de 2027, texto hasta el 21 de mayo; área 1, programación del riego, o área 3, inteligencia artificial y apoyo a la decisión). Después, un artículo de revista con Andalucía y Extremadura (estudios 06 y 07). ¿Está bien el orden? ¿Encaja con otros trabajos del grupo en preparación, para no solaparse ni competir?
 3. **Originalidad.** Las actas del congreso se publican con identificador permanente. ¿Qué se reserva para la revista (la península) para que el artículo aporte datos nuevos?
 4. **Informe técnico en Zenodo** (con DOI, para citarlo desde la comunicación): ¿se publica, con qué autoría y cuándo? Falta también la licencia del repositorio.

@@ -33,16 +33,9 @@ Un artículo no puede contarlo todo: los revisores piden una pregunta y una resp
 
 **Propuesta:** comunicación a un congreso de 2027 con Baleares (rápido y barato) y, después, artículo en revista con la península (06 y 07).
 
-## Si algún artículo tiene que contar para una tesis por compendio (UIB)
+## Dónde publicar después
 
-Según el reglamento de doctorado de la UIB de 2025 (art. 20.5, consultado el 2026-12-08; la comisión académica de cada programa puede añadir requisitos):
-
-- Al menos **tres contribuciones publicadas o aceptadas**, con el doctorando **primer autor en dos y segundo en otra**.
-- Publicadas o aceptadas **dentro del periodo de permanencia en el programa**: lo aceptado antes de matricularse no cuenta.
-- En revistas de JCR, SCOPUS o las bases de la CNEAI, **una del primer cuartil y otra del segundo** (o la vía de los criterios de sexenios de ANECA).
-- Las actas de congreso no se mencionan: la comunicación al Congreso de Riegos no contaría; el artículo de revista con la península, sí podría si se acepta después de la matrícula y encaja en el plan de la tesis.
-
-Hay que confirmarlo con el tutor y con el programa antes de fijar fechas de envío.
+Qué se reserva para la revista y cuándo se envía se decide con el tutor (`REVISION_TUTOR.md`, sección 1).
 
 ## Tiempo y dinero (estimación)
 
