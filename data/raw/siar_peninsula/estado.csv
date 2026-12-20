@@ -6,3 +6,4 @@ run_id,inicio_utc,fin_utc,hora_local,estado,barrido,detalle,peticiones_dia,max_p
 20261217T020506Z,2026-12-17T02:05:06Z,2026-12-17T03:43:02Z,2026-12-17 03:05,parcial,no,tope de duracion: faltan peticiones; 1 consultas con error,4,7200,36,10000,1,30
 20261218T020504Z,2026-12-18T02:05:04Z,2026-12-18T02:08:04Z,2026-12-18 03:05,parcial,no,3 consultas con error,36,7200,337,10000,7,245
 20261219T020504Z,2026-12-19T02:05:04Z,2026-12-19T02:08:04Z,2026-12-19 03:05,parcial,no,3 consultas con error,36,7200,337,10000,7,246
+20261220T020504Z,2026-12-20T02:05:04Z,2026-12-20T02:19:26Z,2026-12-20 03:05,parcial,si,44 consultas con error,36,7200,338,10000,18,769
