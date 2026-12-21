@@ -1,0 +1,25 @@
+{
+ "_comment": "Estudio 08.4, post hoc (2026-12-20): lo deseable de la revision externa 5 (articulo/REVISION_EXTERNA_5.md, seccion 5: E33 y E34). No cambia ninguna hipotesis prerregistrada ni ningun veredicto. Fija antes de calcular como se leera cada resultado. Solo Baleares (9 estaciones), mismos datos, predicciones y cohortes que el 08.3; nada se reentrena.",
+ "version": "8.4",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "tipo": "post hoc, declarado",
+ "comun": {
+  "periodos": "2020-2025 (TEST) y 2026 (ene-oct), por separado",
+  "fuentes": "las del 08.3: MEDIA = 0,5 HGB-S0 + 0,5 IDW; MIX_FIS = 0,5 PM con viento calibrado + 0,5 IDW; MIX_AHC = 0,5 OM x AHC + 0,5 IDW; HGB-S0; IDW; OM crudo = ET0 nativa de Open-Meteo (la de la tabla 1). Nueva: MIX_CRUDO = 0,5 OM crudo + 0,5 IDW. Todas sin la estacion evaluada",
+  "metricas": "RMSE diario (mm/dia) y MAE de la suma semanal lunes-domingo (mm/semana y %), todo el anio y abril-septiembre",
+  "ic_principal": "jackknife de estacion con t de 8 g.l. (leccion de la auditoria estadistica, encargo 8: es la referencia para generalizar a puntos sin estacion); IC 95 % y, para TOST, IC 90 %",
+  "ic_secundario": "bootstrap de bloques estacion-anio (2020-2025) o estacion-mes (2026), pareado, 2.000 replicas, semilla 20261126, como en el 08.3",
+  "decimales": "los extremos de los IC se guardan y se publican con 4 decimales; la regla se aplica a los valores sin redondear",
+  "margen_tost_diario": 0.05,
+  "margen_tost_semanal_pct": 5.0
+ },
+ "E33_mezcla_con_rejilla_cruda": {
+  "que": "MIX_CRUDO frente a IDW, MIX_AHC, MIX_FIS y MEDIA (RMSE diario y MAE semanal), y contrastes semanales entre MIX_FIS y MIX_AHC (todo el anio y abril-septiembre). Descriptivo: sesgo de MIX_CRUDO",
+  "regla": "(a) Si MIX_CRUDO - MIX_AHC y MIX_CRUDO - MIX_FIS tienen el IC 95 % jackknife por encima de 0 en los dos periodos, el articulo dira que 'corregir la rejilla antes de promediar con la red es necesario: promediar la red con Open-Meteo sin corregir pierde la mejora'. (b) Si MIX_CRUDO - IDW tiene el IC 95 % jackknife por debajo de 0 en los dos periodos, dira ademas que 'incluso sin corregir, promediar con la rejilla mejora a la red sola'. (c) En otro caso, cada parte se cuenta como 'sin diferencia concluyente con la estacion como unidad'. Entre MIX_FIS y MIX_AHC: si el IC 90 % jackknife semanal queda dentro de +-5 puntos en los dos periodos, 'las dos mezclas son equivalentes en la semana'; si no, 'no se puede elegir entre ellas con estos datos'"
+ },
+ "E34_peso_igual_y_semanas": {
+  "que": "abril-septiembre: MAE semanal (mm/semana y %) de MEDIA, HGB-S0, IDW, MIX_FIS y MIX_AHC calculado por estacion y promediado con peso igual (media de las 9), junto al agrupado; contrastes MEDIA - HGB-S0 y MEDIA - IDW con peso igual. Tabla de semanas validas por estacion, periodo y temporada (todo el anio y abril-septiembre)",
+  "regla": "Si con peso igual alguno de los dos contrastes cambia de signo o su IC 95 % jackknife deja de estar por debajo de 0 cuando con el agrupado lo estaba (o al reves), el articulo lo dira en 3.3 con las dos cifras; si no, una frase: 'con el mismo peso por estacion el resultado no cambia'. La tabla de semanas va al suplemento"
+ },
+ "fuera": "Balance de riego de las mezclas (necesita simular, se deja como limitacion); exposicion de cada estacion y marcas de calidad excluyentes (no estan en el repositorio)"
+}
