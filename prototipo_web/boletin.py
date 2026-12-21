@@ -218,14 +218,39 @@ def lista_id():
             return None
 
 
-def contactos(lid):
+def _todos(lid):
     out = []
     for off in range(0, 100000, 500):
         r = _api("GET", f"/contacts/lists/{lid}/contacts?limit=500&offset={off}")
         cs = r.get("contacts", [])
-        out += [c for c in cs if not c.get("emailBlacklisted") and lid not in (c.get("listUnsubscribed") or [])]
+        out += cs
         if len(cs) < 500:
             return out
+
+
+def es_baja(c, lid):
+    """Dado de baja: bloqueado en Brevo (enlace de baja de la campana) o desapuntado de la lista."""
+    return bool(c.get("emailBlacklisted")) or lid in (c.get("listUnsubscribed") or [])
+
+
+def contactos(lid, todos=None):
+    todos = _todos(lid) if todos is None else todos
+    return [c for c in todos if not es_baja(c, lid)]
+
+
+def borrar_bajas(lid, todos=None):
+    """Decision de Josep (20-12): al darse de baja se borra el contacto de Brevo, con sus parcelas y resultados.
+    Se hace al empezar cada envio. El registro solo guarda cuantos se borran, nunca el correo ni el id."""
+    todos = _todos(lid) if todos is None else todos
+    bajas = [c for c in todos if es_baja(c, lid)]
+    fallos = 0
+    for c in bajas:
+        try:
+            _api("DELETE", f"/contacts/{c['id']}?identifierType=contact_id")
+        except BrevoError:
+            fallos += 1          # sin detalles: el mensaje podria llevar datos del contacto
+    print(json.dumps({"bajas_borradas": len(bajas) - fallos, "bajas_con_error": fallos}))
+    return len(bajas) - fallos, fallos
 
 
 def remitente():
@@ -276,7 +301,9 @@ def cmd_enviar(prueba: bool, hoy: date | None = None):
     lid = lista_id()
     if lid is None:
         raise BrevoError("no existe la lista; ejecuta «preparar»")
-    cs = contactos(lid)
+    todos = _todos(lid)
+    borradas, fallos_baja = borrar_bajas(lid, todos)     # 0) primero, borrar las bajas (politica 1.3)
+    cs = contactos(lid, todos)
     if prueba:
         dest = os.environ.get("BOLETIN_CORREO_PRUEBA", "").strip().lower()
         if not dest:
@@ -305,6 +332,7 @@ def cmd_enviar(prueba: bool, hoy: date | None = None):
     _api("POST", f"/emailCampaigns/{camp['id']}/sendNow")
     est = _estado()
     est[semana] = {"campana": camp["id"], "contactos": len(cambios), "con_parcelas": con_parcelas,
+                   "bajas_borradas": borradas, "bajas_con_error": fallos_baja,
                    "enviado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     ESTADO.parent.mkdir(parents=True, exist_ok=True)
     ESTADO.write_text(json.dumps(est, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

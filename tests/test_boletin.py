@@ -122,9 +122,9 @@ class Parcelas(unittest.TestCase):
 class Brevo(unittest.TestCase):
     """Con la API simulada: si falla algo antes de la campana, no se envia nada; y no se imprime ningun correo."""
 
-    def _run(self, fallo_put=False, prueba=False):
+    def _run(self, fallo_put=False, prueba=False, bajas=(), fallo_delete=False):
         llamadas = []
-        contactos = [{"id": 1, "email": "uno@ejemplo.org", "attributes": {"P1_PUNTO": "P39.55_2.95", "P1_CULTIVO": "olivo",
+        contactos = list(bajas) + [{"id": 1, "email": "uno@ejemplo.org", "attributes": {"P1_PUNTO": "P39.55_2.95", "P1_CULTIVO": "olivo",
                                                                           "P1_RIEGO": "goteo", "P1_AREA": 36}},
                      {"id": 2, "email": "dos@ejemplo.org", "attributes": {}}]
 
@@ -134,6 +134,10 @@ class Brevo(unittest.TestCase):
                 return {"lists": [{"id": 7, "name": B.LISTA}]}
             if ruta.startswith("/contacts/lists/7/contacts"):
                 return {"contacts": contactos}
+            if metodo == "DELETE" and ruta.startswith("/contacts/"):
+                if fallo_delete:
+                    raise B.BrevoError("DELETE /contacts/…: HTTP 500")
+                return {}
             if metodo == "PUT":
                 if fallo_put:
                     raise B.BrevoError("PUT /contacts/…: HTTP 500")
@@ -185,6 +189,31 @@ class Brevo(unittest.TestCase):
         self.assertIn(("DELETE", "/emailCampaigns/99"), llamadas)
         self.assertNotIn(("POST", "/emailCampaigns/99/sendNow"), llamadas)
         self.assertIsNone(estado)
+        self.assertNotIn("@", salida)
+
+    @unittest.skipUnless(NODE, "node no instalado")
+    def test_bajas_se_borran_al_empezar(self):
+        bajas = [{"id": 3, "email": "tres@ejemplo.org", "emailBlacklisted": True, "attributes": {"P1_PUNTO": "P39.55_2.95"}},
+                 {"id": 4, "email": "cuatro@ejemplo.org", "listUnsubscribed": [7], "attributes": {}}]
+        llamadas, salida, err, estado = self._run(bajas=bajas)
+        self.assertIsNone(err)
+        borrados = [r for m, r in llamadas if m == "DELETE" and r.startswith("/contacts/")]
+        self.assertEqual(borrados, ["/contacts/3", "/contacts/4"])
+        # se borran antes de escribir cifras y no se les escribe nada
+        primer_put = next(i for i, (m, _) in enumerate(llamadas) if m == "PUT")
+        self.assertLess(max(i for i, (m, r) in enumerate(llamadas) if r in borrados), primer_put)
+        self.assertNotIn(("PUT", "/contacts/3"), llamadas)
+        self.assertEqual(estado["2026-12-14"]["bajas_borradas"], 2)
+        self.assertEqual(estado["2026-12-14"]["contactos"], 2)
+        self.assertNotIn("@", salida + json.dumps(estado))
+        self.assertNotIn("tres", salida + json.dumps(estado))
+
+    @unittest.skipUnless(NODE, "node no instalado")
+    def test_fallo_al_borrar_una_baja_no_para_y_no_filtra_datos(self):
+        bajas = [{"id": 3, "email": "tres@ejemplo.org", "emailBlacklisted": True, "attributes": {}}]
+        llamadas, salida, err, estado = self._run(bajas=bajas, fallo_delete=True)
+        self.assertIsNone(err)
+        self.assertEqual(estado["2026-12-14"]["bajas_con_error"], 1)
         self.assertNotIn("@", salida)
 
     def test_errores_sin_correos(self):

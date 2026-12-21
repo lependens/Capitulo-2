@@ -2,7 +2,7 @@
 
 Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana». Cuando algo se haga, se marca con [x], la fecha y el PR, sin borrarlo.
 
-Última revisión: 2026-12-17 (noche).
+Última revisión: 2026-12-21.
 
 ## Península (Andalucía y Extremadura)
 
@@ -26,7 +26,7 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 
 ## Boletín
 
-- [ ] **Abrir el boletín al público.** Los textos del 06_catalan ya están aplicados (2026-12-16, PR #229). Falta que Josep dé el visto bueno final.
+- [x] **Abrir el boletín al público** (visto bueno de Josep, 20-12; alta abierta el 2026-12-21, con el borrado de bajas ya activo).
 - [ ] Mejoras posibles, por decidir:
   - aviso de lluvia prevista;
   - riego deficitario controlado;
@@ -54,7 +54,7 @@ Hecho el 2026-12-17, por la prioridad que marcó el director:
 - [x] (5) A1: etiquetas «Distancia entre plantas (m)», «Distancia entre filas (m)» y «Superficie (m²)». A2: pestañas con flechas, Inicio y Fin, `aria-controls` y `tabpanel`; Enter en las coordenadas. A3: sin desplazamiento horizontal a 320 px, en ES y CA y en las dos pestañas; las tablas anchas del marcador se desplazan en su propia región etiquetada.
 
 Pendiente de decidir o de hacer (no prioritario según el director):
-- [ ] **Decisión:** al darse de baja, ¿borrar automáticamente las parcelas y los resultados del contacto en Brevo? Ahora se conservan hasta que se pida la supresión.
+- [x] **Decisión (Josep, 20-12):** al darse de baja se borra el contacto de Brevo con sus parcelas y resultados. `boletin.py` lo hace al empezar cada envío y solo registra cuántos borra. Política versión 1.3 (2026-12-21).
 - [ ] C3 (descripción del balance como orientación con arrastre simplificado), C4 (validar la eficiencia y el área), C5 (precisión del registro), C6 (fin de ciclo y cambio de fase), C7 (nombres de las ventanas).
 - [ ] M1 (procedencia por estación y emisión en el marcador), M2 (hiperparámetros compartidos: decirlo), M4 (SiAR medio por método y gráfico con huecos), M5 (horizonte del 8,6 %).
 - [ ] P2: en la política, una sección sobre la consulta del mapa (GitHub Pages, OpenStreetMap, unpkg).
