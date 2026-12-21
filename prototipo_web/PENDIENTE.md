@@ -2,14 +2,14 @@
 
 Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana». Cuando algo se haga, se marca con [x], la fecha y el PR, sin borrarlo.
 
-Última revisión: 2026-12-21.
+Última revisión: 2026-12-21 (10:00).
 
 ## Península (Andalucía y Extremadura)
 
 - [x] **Cálculo diario de la península** (2026-12-17): `semanal_peninsula.py`. M\* (confirmado a ciegas por el 07), IDW sin J01, media, previsión × AHC, 10 modelos por grupos y la IDW sin la estación en el marcador. Probado con datos simulados.
 - [x] **Registro y marcador de la península**, con la sección experimental (2026-12-17).
 - [x] **Página de la península**: selector de zona, textos del director y notas de 800 m (2026-12-17).
-- [ ] **Activar la descarga diaria de Open-Meteo de la península**: Josep crea la variable `PENINSULA_ACTIVA = si`. Cupo confirmado (17-12):
+- [ ] **Activar la descarga diaria de Open-Meteo de la península**: la variable existe, pero su valor es «PENINSULA_ACTIVA = si» y debe ser solo `si`. Lo mismo pasa con `BOLETIN_ACTIVO` (21-12). Para editarla, GitHub pide confirmar el acceso desde GitHub Mobile. Cupo confirmado (17-12):
   - El chat del 06.4 tiene un tope de 7.000 por día UTC y 3.000 por hora (PR #255). Le quedan unas 79.000 llamadas; acaba hacia el 29-12.
   - Prototipo: 1.454 de la península y unas 210 de Baleares. En total, 8.664 al día como máximo, por debajo de 9.000.
   - En el peor caso por hora: 3.000 + 1.454 = 4.454.
@@ -35,7 +35,8 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 ## Textos y marcador
 
 - [x] Suelo en catalán: «Franc argil·lollimós» (director 17-12). El catàleg de sòls del ICGC escribe la textura «francoargil·lollimosa» (2026-12-17).
-- [ ] **21-12:** revisar la primera semana completa con las tres versiones (14–20 dic) en «¿Cómo acertamos?» y mandar un resumen al director.
+- [x] **21-12:** primera semana completa (14–20 dic) revisada; resumen enviado al director a través de Josep. Todos los métodos se quedan cortos: la ET0 real (8,6 mm de media) superó mucho a la media histórica. Error de la estimación sin la estación: 17,2 %. Viernes 20,5 %, lunes 24,3 % y miércoles 27,6 % (8 estaciones; IB08 sin verdad completa).
+- [ ] Ver por qué IB08 no tiene los 7 días de verdad SIAR en las dos semanas evaluadas.
 - [x] Propuestas del 06_catalan en ES y CA (2026-12-16, PR #229):
   - cifras de error exactas;
   - necesidad neta frente a agua a aplicar;
