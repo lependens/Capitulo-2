@@ -11,6 +11,8 @@ empaquetado del 06 (studies/06_andalucia_extremadura/descarga.py) importandolo.
     estaciones                     regenera data/estaciones_064.csv (126 de la lista limpia del 06.1)
     lista --fuente ecmwf|om        ficheros crudos presentes (para --antes)
     empaquetar --fuente ecmwf|om --antes LISTA --tar SALIDA --asset NOMBRE
+    verificar --fuente ecmwf|om --antes LISTA   hash de los crudos nuevos contra el manifiesto (los de otros dias
+                                   no estan en el runner, solo en la release)
     comprobar --dir DIR [--prefijo P]
 """
 from __future__ import annotations
@@ -96,6 +98,22 @@ def presupuesto(tope, por_hora, now=None, raw_dir=RAWS["om"]):
     return max(0, int(min(tope - usado, horas * por_hora * 0.9)))
 
 
+def verificar_nuevos(before, raw_dir):
+    """Errores de los crudos presentes que no estaban en before: sin fila en el manifiesto o con otro hash."""
+    import hashlib
+    from openmeteo_et0 import store
+    filas = {r["file"]: r["sha256_response"] for r in store.read_manifest(raw_dir)}
+    errs = []
+    for f in _descarga06().present_files(raw_dir):
+        if f in set(before):
+            continue
+        if f not in filas:
+            errs.append(f"sin fila en el manifiesto {f}")
+        elif hashlib.sha256(store.load_raw(f, raw_dir)).hexdigest() != filas[f]:
+            errs.append(f"hash distinto {f}")
+    return errs
+
+
 def build_estaciones(cat=CAT06, limpieza=LIMPIEZA, out=ESTACIONES):
     keep = set(lista_limpia(limpieza))
     with open(cat, newline="", encoding="utf-8") as f:
@@ -128,6 +146,9 @@ def main(argv=None):
     e.add_argument("--antes", required=True)
     e.add_argument("--tar", required=True)
     e.add_argument("--asset", required=True)
+    ve = sub.add_parser("verificar")
+    ve.add_argument("--fuente", choices=sorted(RAWS), required=True)
+    ve.add_argument("--antes", required=True)
     c = sub.add_parser("comprobar")
     c.add_argument("--dir", required=True)
     c.add_argument("--prefijo", default="")
@@ -144,6 +165,13 @@ def main(argv=None):
     elif a.cmd == "lista":
         raw = RAWS[a.fuente]
         print("\n".join(d6.present_files(raw)) if raw.exists() else "")
+    elif a.cmd == "verificar":
+        before = Path(a.antes).read_text(encoding="utf-8").split() if Path(a.antes).exists() else []
+        errs = verificar_nuevos(before, RAWS[a.fuente])
+        for x in errs:
+            print(x, file=sys.stderr)
+        print("OK" if not errs else f"{len(errs)} errores")
+        return 1 if errs else 0
     elif a.cmd == "empaquetar":
         before = Path(a.antes).read_text(encoding="utf-8").split() if Path(a.antes).exists() else []
         print(d6.package(before, Path(a.tar), a.asset, raw_dir=RAWS[a.fuente], assets_csv=ASSETS))

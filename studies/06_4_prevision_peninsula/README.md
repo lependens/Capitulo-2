@@ -59,6 +59,13 @@ Las previsiones que no se guardan el día que salen ya no se pueden recuperar. P
 
 8 de las 10 emisiones del 12 al 16 de diciembre capturadas en las 126 estaciones. Faltan las dos del 14: la de 00z falló en el servidor (`StopIteration` al leer el GRIB) y la de 12z se canceló. Ya no se pueden recuperar (los datos abiertos solo se publican unos días).
 
+### Subidas perdidas del 18 y 19-12 (corregido el 2026-12-21)
+
+Dos ejecuciones subieron su `.tar` a la release pero no su manifiesto, por un conflicto en `assets.csv` con el otro workflow del 06.4. Desde entonces los CSV se unen (`merge=union`) y, si no se consigue subir, el workflow acaba en rojo (`subir_manifiesto.sh`). No se perdió ningún dato; estos dos assets **no están en `assets.csv` y no se usan**:
+
+- `ecmwf_20261218T213042Z.tar`: emisión 2026-12-18 12z. Se volvió a capturar el 19-12 a las 06 UTC, dentro de la ventana de 24 h, con las 126 respuestas idénticas (mismo SHA256).
+- `openmeteo_20261219T210915Z.tar`: 41 trozos de `previous_runs`, descargados de nuevo el 20-12.
+
 ### Criterio para emisiones recuperadas (fijado el 2026-12-16, antes de ver resultados de la fase B)
 
 - **Análisis principal:** solo emisiones capturadas en su ventana normal (lo que la web habría podido mostrar ese día). **Ventana normal** (precisado el 2026-12-17, PR #237 de capturas): `fetched_at_utc` ≤ hora base de la emisión + 24 h, sea cual sea el intento que la capturó; con eso la D+1 sigue siendo previsión de futuro. Más tarde de 24 h = recuperada. Las recuperadas después de una réplica de ECMWF no cuentan; las dos del 14-12 quedan como huecos.

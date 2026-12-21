@@ -71,8 +71,4 @@ jobs:
           git add "$D/data"
           git diff --cached --quiet && exit 0
           git commit -m "data: estudio 06.4, emisiones ECMWF recuperadas de una replica ($N ficheros)"
-          for i in 1 2 3 4 5; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && exit 0
-            sleep 15
-          done
-          exit 1
+          bash $D/subir_manifiesto.sh "${GITHUB_REF_NAME}" "$ASSET"

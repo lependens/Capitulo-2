@@ -1,6 +1,9 @@
 """Estudio 06.4: lista de estaciones y captura ECMWF en las 126 (sin red: cliente simulado)."""
 import csv
+import gzip
 import importlib.util
+import os
+import subprocess
 import sys
 import tempfile
 import types
@@ -76,6 +79,66 @@ class TopeDiarioTests(unittest.TestCase):
             self.assertEqual(dat.presupuesto(7000, 3000, now=now, raw_dir=raw), int(7000 - w))
             tarde = now.replace(hour=23, minute=0)
             self.assertLess(dat.presupuesto(7000, 3000, now=tarde, raw_dir=raw), 2100)
+
+
+class VerificarNuevosTests(unittest.TestCase):
+    def test_solo_mira_lo_nuevo_y_detecta_hash_distinto(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            viejo = store.save_raw("previous_runs", "AL01", "a", "x", b"{}", raw_dir=raw)
+            viejo.unlink()  # de otro dia: solo en la release
+            nuevo = store.save_raw("previous_runs", "AL02", "a", "x", b"{}", raw_dir=raw)
+            self.assertEqual(dat.verificar_nuevos([], raw), [])
+            with gzip.open(nuevo, "wb") as f:
+                f.write(b"otro")
+            self.assertEqual(len(dat.verificar_nuevos([], raw)), 1)
+
+
+class SubirManifiestoTests(unittest.TestCase):
+    """Dos workflows anaden una linea a la vez al mismo CSV (caso real del 18-12-2026)."""
+    REL = "studies/06_4_prevision_peninsula/data/assets.csv"
+
+    def _git(self, d, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a],
+                              cwd=d, check=True, capture_output=True, text=True).stdout
+
+    def _escenario(self, tmp, attrs):
+        tmp = Path(tmp)
+        self._git(tmp, "init", "-q", "--bare", "-b", "main", "o.git")
+        self._git(tmp, "clone", "-q", "o.git", "a")
+        a = tmp / "a"
+        self._git(a, "checkout", "-q", "-B", "main")
+        (a / self.REL).parent.mkdir(parents=True)
+        (a / self.REL).write_text("asset,sha256\nbase,0\n")
+        (a / ".gitattributes").write_text(attrs)
+        self._git(a, "add", "-A")
+        self._git(a, "commit", "-qm", "base")
+        self._git(a, "push", "-q", "origin", "main")
+        self._git(tmp, "clone", "-q", "o.git", "b")
+        for d, linea in ((a, "uno,1\n"), (tmp / "b", "dos,2\n")):
+            with open(d / self.REL, "a") as f:
+                f.write(linea)
+            self._git(d, "commit", "-qam", linea)
+        self._git(a, "push", "-q", "origin", "main")
+        env = dict(os.environ, ESPERA="0", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        r = subprocess.run(["bash", str(D / "subir_manifiesto.sh"), "main", "x.tar"], cwd=tmp / "b", env=env,
+                           capture_output=True, text=True)
+        return r, self._git(tmp / "o.git", "show", f"main:{self.REL}"), tmp / "b"
+
+    def test_conserva_las_dos_lineas(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, csv_final, _ = self._escenario(tmp, (ROOT / ".gitattributes").read_text())
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(sorted(csv_final.split()), ["asset,sha256", "base,0", "dos,2", "uno,1"])
+
+    def test_si_no_puede_subir_sale_con_error_y_sin_rebase_a_medias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r, csv_final, b = self._escenario(tmp, "")
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("x.tar", r.stdout)
+            self.assertNotIn("dos,2", csv_final)
+            self.assertFalse((b / ".git/rebase-merge").exists())
 
 
 class CapturaPeninsulaTests(unittest.TestCase):

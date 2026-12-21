@@ -68,7 +68,7 @@ jobs:
           python -m openmeteo_et0 backfill --product "$P" --start "$S" --end 2026-10-31 \
             --stations-csv "$D/data/estaciones_064.csv" --raw-dir "$D/data/raw_om" \
             --max-weight "$PRESUPUESTO" --hourly-weight "$POR_HORA" --pause 4 || echo "hubo descargas fallidas: se reintentan manana"
-          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_om"
+          python $D/datos064.py verificar --fuente om --antes _antes.txt  # solo lo de hoy: lo anterior esta en la release
       - name: Subir crudos nuevos y guardar el manifiesto
         if: always() && steps.p.outputs.producto != ''
         run: |
@@ -84,7 +84,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$D/data"
           git commit -m "data: estudio 06.4 previous runs ($N crudos nuevos)"
-          for i in 1 2 3 4 5; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
-            sleep 15
-          done
+          bash $D/subir_manifiesto.sh "${GITHUB_REF_NAME}" "$ASSET"
