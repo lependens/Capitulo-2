@@ -3,7 +3,7 @@ import csv
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -12,82 +12,133 @@ sys.path.insert(0, str(ROOT / "tools"))
 import siar_peninsula as P  # noqa: E402
 
 
+class Reloj:
+    """Hora simulada: sleep la adelanta."""
+    def __init__(self, *a):
+        self.t = datetime(*a, tzinfo=timezone.utc)
+
+    def now(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += timedelta(seconds=s)
+
+
 class FakeWorker:
     SIAR_NIF, SIAR_PASSWORD = "x", "y"
     CANONICAL_COLUMNS = ["Fecha", "Estacion", "EtPMon", "Precipitacion"]
     FIELD_ALIASES = {}
+    API_BASE, TIPO_DATOS = "https://x", "Diarios"
 
-    class SiarDailyLimitError(Exception):
-        pass
-
-    def __init__(self):
-        self.llamadas = []
+    def __init__(self, reloj, fallan=lambda prov, n: False):
+        self.reloj, self.fallan, self.llamadas, self.horas = reloj, fallan, [], []
 
     @staticmethod
     def _siar_timestamp_to_civil_date(raw):
         return date.fromisoformat(raw[:10])
 
-    API_BASE, TIPO_DATOS = "https://x", "Diarios"
-
-    def esperar_cuota(self, token, n):
-        return {}
-
     def _siar_get(self, url, params, timeout):
-        self.llamadas.append((url.rsplit("/", 1)[1], params["Id"], params["FechaInicial"], params["FechaFinal"]))
-        datos = [{"Fecha": params["FechaInicial"] + "T00:00:00", "Estacion": e, "EtPMon": 1.5, "Precipitacion": 0.0}
-                 for e in ("AL01", "AL99", "BA01")]                 # AL99 no es de M*: no se guarda
+        prov, a, b = params["Id"], date.fromisoformat(params["FechaInicial"]), date.fromisoformat(params["FechaFinal"])
+        n = sum(1 for x in self.llamadas if x == (prov, a, b))
+        self.llamadas.append((prov, a, b))
+        self.horas.append(self.reloj.t)
+        mal = self.fallan(prov, n)
+        datos = [{"Fecha": (a + timedelta(days=k)).isoformat() + "T00:00:00", "Estacion": e, "EtPMon": 1.5,
+                  "Precipitacion": 0.0} for k in range((b - a).days + 1) for e in (prov + "01", prov + "99")]
 
         class R:
-            status_code = 200
+            status_code = 403 if mal else 200
+            text = "limite superado token=SECRETO" if mal else ""
 
             def json(self):
                 return {"datos": datos}
         return R()
 
-    def obtener_token_siar(self, a, b):
-        return "t"
+
+INFO = {"MaxAccesosDia": 7200, "NumAccesosDiaActual": 0, "MaxRegistrosDia": 10000, "RegistrosAcumuladosDia": 0}
+
+
+def leer(p):
+    with open(p, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 
 class Peninsula(unittest.TestCase):
-    def test_estaciones_y_plan(self):
+    def correr(self, raw, w, reloj, ests=("AL02", "AL01", "BA01"), info=INFO):
+        with mock.patch.object(P.probe, "authenticate", return_value=("SECRETO", dict(info))):
+            return P.capturar(w, Path(raw), now=reloj.now, ests=list(ests), sleep=reloj.sleep)
+
+    def test_estaciones(self):
         e = P.estaciones()
         self.assertEqual(len(e), 126)
         self.assertNotIn("J01", e)
-        self.assertEqual([x[0] for x in P.plan(date(2026, 12, 14), False)], ["diaria"])          # lunes
-        self.assertEqual([x[0] for x in P.plan(date(2026, 12, 13), False)], ["diaria", "barrido"])  # domingo
-        self.assertEqual([x[0] for x in P.plan(date(2026, 12, 13), True)], ["diaria"])
-        self.assertEqual(P.necesidad(P.plan(date(2026, 12, 14), False), e), (12, 378))     # 10 provincias
-        self.assertEqual(sorted(P.provincias(e)), ["AL", "BA", "CA", "CC", "CO", "GR", "H", "J", "MA", "SE"])
+        provs = P.provincias(e)
+        self.assertEqual(sorted(provs), ["AL", "BA", "CA", "CC", "CO", "GR", "H", "J", "MA", "SE"])
+        self.assertEqual(sorted(p for d in P.BARRIDO_DIA.values() for p in d), sorted(provs))   # todas, una vez por semana
 
-    def test_tramos_bajo_100_registros(self):
-        tr = P.tramos(date(2026, 11, 9), date(2026, 12, 10), 19)       # Sevilla, 32 dias: 4 dias por tramo (76)
-        self.assertEqual(len(tr), 8)
-        self.assertTrue(all(19 * ((b - a).days + 1) <= 90 for a, b in tr))
-        self.assertEqual((tr[0][0], tr[-1][1]), (date(2026, 11, 9), date(2026, 12, 10)))
+    def test_noche_normal_cabe_antes_de_o1_y_bajo_100_registros(self):
+        act = P.activas()
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(P, "huecos", return_value=[]):
+            for k in range(7):
+                hoy = date(2026, 12, 21) + timedelta(days=k)
+                pet = P.peticiones(Path(tmp), hoy, P.estaciones())
+                self.assertEqual(sum(x[0] == "diaria" for x in pet), 10)
+                self.assertLessEqual(len(pet), 24)
+                self.assertTrue(all(act[p] * ((b - a).days + 1) <= 70 for _c, p, a, b, _e in pet))
+
+    def test_huecos(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "capturas").mkdir()
+            hoy = date(2026, 12, 22)
+            with open(Path(tmp) / "capturas" / "x.csv", "w") as f:
+                f.write("estacion,fecha_civil\n")
+                for k in range(4, 13):
+                    if k not in (4, 5, 8):
+                        f.write(f"BA01,{hoy - timedelta(days=k)}\n")
+            self.assertEqual(P.huecos(Path(tmp), hoy, ["BA"]),
+                             [("BA", date(2026, 12, 14), date(2026, 12, 14)), ("BA", date(2026, 12, 17), date(2026, 12, 18))])
 
     def test_margen(self):
-        info = {"MaxAccesosDia": 7200, "NumAccesosDiaActual": 0, "MaxRegistrosDia": 10000, "RegistrosAcumuladosDia": 8622}
-        e = P.estaciones()
-        self.assertEqual(P.cabe(P.plan(date(2026, 12, 14), False), e, info), "")              # 8622 + 378 + 1000 = 10000
-        info["RegistrosAcumuladosDia"] = 8623
-        self.assertIn("registros", P.cabe(P.plan(date(2026, 12, 14), False), e, info))
+        pet = [("diaria", "CO", date(2026, 12, 11), date(2026, 12, 13), ["CO01"])]
+        n = P.necesidad(pet)[1]
+        self.assertEqual(n, P.activas()["CO"] * 3)
+        self.assertEqual(P.cabe(pet, dict(INFO, RegistrosAcumuladosDia=9000 - n)), "")
+        self.assertIn("registros", P.cabe(pet, dict(INFO, RegistrosAcumuladosDia=9001 - n)))
 
-    def test_captura_y_reserva(self):
-        w = FakeWorker()
-        info = {"MaxAccesosDia": 7200, "NumAccesosDiaActual": 0, "MaxRegistrosDia": 10000, "RegistrosAcumuladosDia": 0}
-        now = lambda: datetime(2026, 12, 14, 1, 30, tzinfo=timezone.utc)  # noqa: E731
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(P.probe, "authenticate", return_value=("t", info)):
-            raw = Path(tmp)
-            self.assertEqual(P.capturar(w, raw, now=now, ests=["AL01", "BA01"]), "ok")
-            self.assertEqual(w.llamadas, [("PROVINCIA", "AL", "2026-12-11", "2026-12-13"),
-                                          ("PROVINCIA", "BA", "2026-12-11", "2026-12-13")])
-            with open(raw / "capturas" / "2026-12-14.csv", encoding="utf-8") as f:
-                rows = list(csv.DictReader(f))
-            self.assertEqual((rows[0]["estacion"], rows[0]["fecha_civil"], rows[0]["EtPMon"]), ("AL01", "2026-12-11", "1.5"))
-            self.assertEqual(sorted(r["estacion"] for r in rows), ["AL01", "BA01"])
-            info["RegistrosAcumuladosDia"] = 9500                    # sin margen: no se pide nada
-            self.assertEqual(P.capturar(w, raw, now=now, ests=["AL01"]), "cuota_reservada")
-            self.assertEqual(len(w.llamadas), 2)
+    def test_una_por_minuto_reintento_y_codigo_http(self):
+        reloj = Reloj(2026, 12, 16, 1, 5, 4)                     # miercoles: barrido de CC, que aqui no esta
+        w = FakeWorker(reloj, fallan=lambda prov, n: prov == "BA" and n == 0)      # BA falla la primera vez
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(P, "huecos", return_value=[]):
+            self.assertEqual(self.correr(tmp, w, reloj), "ok")
+            self.assertEqual([x[0] for x in w.llamadas], ["AL", "BA", "BA"])
+            minutos = [h.replace(second=0, microsecond=0) for h in w.horas]
+            self.assertEqual(len(set(minutos)), 3)
+            c = leer(Path(tmp) / "consultas.csv")
+            self.assertEqual([(r["http"], r["intento"]) for r in c], [("200", "1"), ("403", "1"), ("200", "2")])
+            self.assertNotIn("SECRETO", (Path(tmp) / "consultas.csv").read_text())
+            rows = leer(Path(tmp) / "capturas" / "2026-12-16.csv")
+            self.assertEqual(sorted({r["estacion"] for r in rows}), ["AL01", "BA01"])       # las 99 no son de M*
+            self.assertEqual(len(rows), 6)
+
+    def test_fallo_persistente_y_tope(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(P, "huecos", return_value=[]):
+            reloj = Reloj(2026, 12, 16, 1, 5)
+            w = FakeWorker(reloj, fallan=lambda prov, n: prov == "BA")
+            self.assertEqual(self.correr(tmp, w, reloj), "parcial")
+            self.assertIn("diaria BA", leer(Path(tmp) / "estado.csv")[-1]["detalle"])
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(P, "MAX_MINUTOS", 5):
+            reloj = Reloj(2026, 12, 15, 1, 5)
+            w = FakeWorker(reloj)
+            self.assertEqual(self.correr(tmp, w, reloj, ests=P.estaciones()), "parcial")
+            self.assertLessEqual(len(w.llamadas), 7)
+            self.assertIn("tope de duracion", leer(Path(tmp) / "estado.csv")[-1]["detalle"])
+
+    def test_sin_margen_no_pide(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            reloj = Reloj(2026, 12, 16, 1, 5)
+            w = FakeWorker(reloj)
+            self.assertEqual(self.correr(tmp, w, reloj, info=dict(INFO, RegistrosAcumuladosDia=9500)), "cuota_reservada")
+            self.assertEqual(w.llamadas, [])
 
 
 if __name__ == "__main__":
