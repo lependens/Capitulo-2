@@ -88,7 +88,7 @@ Criterios: `config/thresholds_v4.json` (congelado) + adenda `config/thresholds_v
 
 **Captura ECMWF**: `ecmwf_daily.py` saca también el viento máximo (máximo de los pasos), input del HGB (adenda 4.1).
 
-**Pendiente**: la PM SIAR de 2026-11 en adelante en `data/reference` (Capitulo-1); el código de la evaluación final (se escribe antes del 2027-11-30 y no se ejecuta hasta entonces).
+**Referencia del test** (2026-12-21): `data/reference/reference_2026_11.csv` (noviembre, Capitulo-1 `datos_siar_v3`) y `reference_2026_12.csv` (1–18 de diciembre, sonda O1 con `tools/siar_o1_a_crudo.py`: última captura completa por día, que recoge las revisiones), ambas con `tools/build_reference_from_raw.py`, manifiesto y SHA256. Comprobado antes: control 2025 superado, enero–octubre de 2026 reproducido byte a byte, y en el solape 28-10 a 01-12 (314 estación-día) las dos fuentes dan las 21 variables idénticas y la misma PM. IB08 no tiene datos de SIAR desde el 10-12 (salvo el 12). Diciembre se amplía por tramos ya barridos. **Pendiente**: el código de la evaluación final (se escribe antes del 2027-11-30 y no se ejecuta hasta entonces).
 
 ## Fase A: informe exploratorio (2026-12-03)
 

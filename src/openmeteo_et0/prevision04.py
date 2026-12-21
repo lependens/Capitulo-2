@@ -26,7 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MODELOS = ROOT / "studies/04_prevision_et0/faseB/modelos"
 FORECAST_CSV = ROOT / "data/processed/openmeteo_forecast.csv"
-REFERENCIA = [ROOT / f"data/reference/reference_{p}.csv" for p in ("2020_2025", "2026")]
+# reference_2020_2025, reference_2026 (ene-oct), reference_2026_11, reference_2026_12, ... (las nuevas entran solas)
+REFERENCIA = [ROOT / "data/reference/reference_2020_2025.csv"] + sorted((ROOT / "data/reference").glob("reference_2026*.csv"))
 CAPTURAS_SIAR = ROOT / "data/raw/siar_latencia/capturas"
 ESTACIONES = ["IB01", "IB02", "IB03", "IB04", "IB05", "IB06", "IB08", "IB10", "IB11"]
 FC_COLS = ["et0_om_mm", "tmax_c", "tmin_c", "shortwave_sum_mj_m2", "wind10_mean_ms", "wind10_max_ms",
