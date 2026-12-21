@@ -1,0 +1,72 @@
+{
+  "source_file": "classical-baselines_2026-11-01_2026-11-30.csv (generado al vuelo, no se guarda)",
+  "source_sha256": "9baaab641e1c6250a919b4a1eb0b40b1d5c3914e130ce5115208cc5d62ef2175",
+  "output_file": "reference_2026_11.csv",
+  "output_sha256": "29214818daa8bfbd1041471a8b02b11547a183f4111ee38d28ed7cea72d155da",
+  "rows": 270,
+  "period": [
+    "2026-11-01",
+    "2026-11-30"
+  ],
+  "columns": [
+    "station_code",
+    "date",
+    "ET0_PM_FAO56_V1",
+    "ET0_HS_RA_V1",
+    "ET0_VALIANTZAS_V1",
+    "ET0_HG_RS_V1",
+    "EtPMon",
+    "evaluated_PM",
+    "quality_status",
+    "observation_status"
+  ],
+  "note": "Subconjunto del CSV de Capitulo-1; PM_FAO56_V1 es referencia calculada (FAO-56), no ET0 medida. Origen de datos: SiAR (MAPA); citar siempre.",
+  "build": {
+    "capitulo1_git_sha": "970ed4443573dabaff9ae583b28f81ae96b14cc9",
+    "siar_science_version": "0.1.0",
+    "raw_subdir": "datos_siar_v3",
+    "raw_files_sha256": {
+      "IB01_datos_completos.csv": "5a5dbfbefa73c53988e30ea755636d8aac79fcc8ec18d1f6635b3598d99fda95",
+      "IB02_datos_completos.csv": "a6395cadea6f44835602681ca0306490c6bf6246b44df8e1234b41de0e3b538c",
+      "IB03_datos_completos.csv": "80e9e43b7aebb1e7d56cee466548efa57a538ebe5a9d50db6c838ad76712f0f7",
+      "IB04_datos_completos.csv": "3ffff8d6d98e244dd56272546645e53c83753dda2d9d7344ded0ec8f50ad11c4",
+      "IB05_datos_completos.csv": "a4c312a4e7c598423c8b34124715dad7f60028b8dc4816d244b5787c09ea5c27",
+      "IB06_datos_completos.csv": "906d1a857c45403cb7a6c280610d5885ebad06bb37cbd396285f5aef079793b7",
+      "IB08_datos_completos.csv": "ca201d58d7e7ac8adf8bc4c44dd2f12ebe111f501660b0b3ce365a0b3208bf91",
+      "IB10_datos_completos.csv": "05f55add01024cad7301db355dd05fa4aa2a2d4e4266e9308776d927c6d31edf",
+      "IB11_datos_completos.csv": "1d4cc615ff88b95cf61210bf50bdff401008450d5a1a468181b0a9fd0bb65bcf"
+    },
+    "quality_status_source": {
+      "file": "data_quality/siar/post/SIAR-QA-POST-20261020T193140Z/siar_station_audit.csv",
+      "sha256": "e444cebf4165939c24cb0e9c132b241363bb60b0808e4403e1cf2ac33bd6be7d",
+      "by_station": {
+        "IB01": "WARN",
+        "IB02": "WARN",
+        "IB03": "WARN",
+        "IB04": "WARN",
+        "IB05": "WARN",
+        "IB06": "WARN",
+        "IB08": "WARN",
+        "IB10": "WARN",
+        "IB11": "WARN"
+      },
+      "active_cutoff_date": {
+        "IB01": "2025-12-31",
+        "IB02": "2025-12-31",
+        "IB03": "2025-12-31",
+        "IB04": "2025-12-31",
+        "IB05": "2025-12-31",
+        "IB06": "2025-12-31",
+        "IB08": "2025-12-31",
+        "IB10": "2025-12-31",
+        "IB11": "2025-12-31"
+      }
+    },
+    "station_metadata_source": "scientific_pipeline/results/pm-vpd-20261023T194553Z/dataset-build-manifest.json",
+    "rows": 270,
+    "combined_csv": "classical-baselines_2026-11-01_2026-11-30.csv",
+    "combined_csv_sha256": "9baaab641e1c6250a919b4a1eb0b40b1d5c3914e130ce5115208cc5d62ef2175"
+  },
+  "procedure": "tools/build_reference_from_raw.py: siar_science.pipeline.calculate + export.write_combined_csv de Capitulo-1 sobre los CSV crudos; luego tools/export_reference.py. quality_status arrastrado del QA POST vigente (sin auditoria del periodo nuevo).",
+  "comprobacion_solape": "identica a la misma construccion desde la sonda O1 en 269 estacion-dia (diferencia maxima de PM 0); IB10 2026-11-25 sin PM en ambas"
+}
