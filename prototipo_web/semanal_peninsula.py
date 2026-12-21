@@ -67,6 +67,8 @@ PRODUCT = "forecast_rejilla_peninsula"
 LOTE_EST = "estaciones"
 EXCLUIR_IDW = {"J01"}
 MAX_PESO = 1700            # ~1.454 localizaciones de peso 1; tope por ejecucion (el 06.4 comparte la cuota diaria)
+PAUSA_S = 6.0              # 50 localizaciones por lote: ~500 por minuto (el limite gratuito es 600)
+MAX_FALLOS = 3             # si fallan tantos lotes, se para: sin todos los lotes no hay calculo
 CAMPOS_REJILLA = ("e", "oe", "l", "p")
 MODELO = "B6_SIN_ALT_2017"
 
@@ -105,16 +107,19 @@ def cmd_descargar(f: date, fetcher=client.fetch, sleep=time.sleep, raw_dir=RAW_D
         if usados + w > MAX_PESO:
             raise SystemExit(f"tope de cuota alcanzado ({usados:.0f} + {w:.0f} > {MAX_PESO})")
         url = S.URL + "?" + urllib.parse.urlencode(p, safe=",")
+        t0 = time.monotonic()
         try:
             body = fetcher(url)
             S.respuestas_por_punto(body, len(lote))
             store.save_raw(PRODUCT, code, tag, url, body, raw_dir)
             usados += w
-            print(f"+ {code} {tag}: {len(lote)} puntos (peso {w:.0f}, acumulado {usados:.0f})")
+            print(f"+ {code} {tag}: {len(lote)} puntos (peso {w:.0f}, acumulado {usados:.0f}, {time.monotonic() - t0:.0f} s)")
         except Exception as e:  # noqa: BLE001
             fallos.append(f"{code}: {e}")
             print(f"! {code}: {e}", file=sys.stderr)
-        sleep(S.PAUSA_S)
+        if len(fallos) >= MAX_FALLOS:
+            break
+        sleep(PAUSA_S)
     if fallos:
         raise SystemExit("fallos: " + "; ".join(fallos))
     print(f"descarga peninsula {tag}: peso {usados:.0f}")
