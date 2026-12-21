@@ -1,0 +1,113 @@
+{
+  "estudio": "08.4",
+  "tipo": "post hoc, declarado (2026-12-20)",
+  "motivo": "revision externa 5, seccion 5 (articulo/REVISION_EXTERNA_5.md)",
+  "criterios": "config/thresholds_v8_4.json",
+  "no_cambia": "ninguna hipotesis ni ningun veredicto prerregistrado",
+  "ic_de_la_regla": "jackknife de estacion, t con 8 g.l., extremos sin redondear",
+  "cohortes": {
+    "2020-2025": {
+      "n": 19251,
+      "mismas_filas": true,
+      "serie_analizada_igual": true,
+      "dif_max_media_vs_0.5HGB+0.5IDW": 5.000000000254801e-06,
+      "una_particion_por_estacion": true
+    },
+    "2026": {
+      "n": 2664,
+      "mismas_filas": true,
+      "serie_analizada_igual": true,
+      "dif_max_media_vs_0.5HGB+0.5IDW": 5.00000000069889e-06,
+      "una_particion_por_estacion": true
+    }
+  },
+  "E33": {
+    "regla": "(a) Si MIX_CRUDO - MIX_AHC y MIX_CRUDO - MIX_FIS tienen el IC 95 % jackknife por encima de 0 en los dos periodos, el articulo dira que 'corregir la rejilla antes de promediar con la red es necesario: promediar la red con Open-Meteo sin corregir pierde la mejora'. (b) Si MIX_CRUDO - IDW tiene el IC 95 % jackknife por debajo de 0 en los dos periodos, dira ademas que 'incluso sin corregir, promediar con la rejilla mejora a la red sola'. (c) En otro caso, cada parte se cuenta como 'sin diferencia concluyente con la estacion como unidad'. Entre MIX_FIS y MIX_AHC: si el IC 90 % jackknife semanal queda dentro de +-5 puntos en los dos periodos, 'las dos mezclas son equivalentes en la semana'; si no, 'no se puede elegir entre ellas con estos datos'",
+    "a": {
+      "ic95_jackknife_por_encima_de_0": {
+        "MIX_AHC|2020-2025": false,
+        "MIX_AHC|2026": false,
+        "MIX_FIS|2020-2025": true,
+        "MIX_FIS|2026": false
+      },
+      "se_cumple": false,
+      "lectura": "sin diferencia concluyente con la estacion como unidad"
+    },
+    "b": {
+      "ic95_jackknife_por_debajo_de_0": {
+        "2020-2025": false,
+        "2026": false
+      },
+      "se_cumple": false,
+      "lectura": "sin diferencia concluyente con la estacion como unidad"
+    },
+    "mezclas_en_la_semana": {
+      "ic90_jackknife_dentro_de_5_puntos": {
+        "todo el anio|2020-2025": true,
+        "todo el anio|2026": true,
+        "abr-sep|2020-2025": true,
+        "abr-sep|2026": true
+      },
+      "se_cumple": true,
+      "lectura": "las dos mezclas son equivalentes en la semana"
+    },
+    "comprobacion_semanal_fuera_de_la_regla": {
+      "todo el anio": {
+        "a": {
+          "MIX_AHC|2020-2025": false,
+          "MIX_AHC|2026": false,
+          "MIX_FIS|2020-2025": true,
+          "MIX_FIS|2026": false
+        },
+        "b": {
+          "2020-2025": false,
+          "2026": false
+        }
+      },
+      "abr-sep": {
+        "a": {
+          "MIX_AHC|2020-2025": false,
+          "MIX_AHC|2026": false,
+          "MIX_FIS|2020-2025": false,
+          "MIX_FIS|2026": false
+        },
+        "b": {
+          "2020-2025": false,
+          "2026": false
+        }
+      }
+    }
+  },
+  "E34": {
+    "regla": "Si con peso igual alguno de los dos contrastes cambia de signo o su IC 95 % jackknife deja de estar por debajo de 0 cuando con el agrupado lo estaba (o al reves), el articulo lo dira en 3.3 con las dos cifras; si no, una frase: 'con el mismo peso por estacion el resultado no cambia'. La tabla de semanas va al suplemento",
+    "contrastes": {
+      "media_S0 - S0|HGB|2020-2025": {
+        "agrupado_bajo_0": false,
+        "peso_igual_bajo_0": false,
+        "cambia_signo": false,
+        "cambia": false
+      },
+      "media_S0 - PM_IDW_estaciones_entrenamiento_mismo_dia|2020-2025": {
+        "agrupado_bajo_0": false,
+        "peso_igual_bajo_0": false,
+        "cambia_signo": false,
+        "cambia": false
+      },
+      "media_S0 - S0|HGB|2026": {
+        "agrupado_bajo_0": false,
+        "peso_igual_bajo_0": false,
+        "cambia_signo": false,
+        "cambia": false
+      },
+      "media_S0 - PM_IDW_estaciones_entrenamiento_mismo_dia|2026": {
+        "agrupado_bajo_0": true,
+        "peso_igual_bajo_0": true,
+        "cambia_signo": false,
+        "cambia": false
+      }
+    },
+    "cambian": [],
+    "lectura": "con el mismo peso por estacion el resultado no cambia",
+    "comprobacion_en_pct_fuera_de_la_regla": []
+  }
+}

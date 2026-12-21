@@ -1,0 +1,62 @@
+{
+  "study": "08.4",
+  "post_hoc": true,
+  "controles": {
+    "E25_reproducido_antes_de_calcular": true,
+    "niveles_reproducen_08_3": true,
+    "OM_crudo_es_el_de_la_tabla_1": true,
+    "sesgo_MIX_CRUDO_es_la_media_de_los_dos": true,
+    "E34_agrupado_reproduce_E27": true,
+    "peso_igual_es_la_media_de_las_9": true,
+    "semanas_reproducen_E31": true
+  },
+  "E25_diferencia_maxima": 5.000000000005e-07,
+  "seed": 20261126,
+  "reps": 2000,
+  "inputs_sha256": {
+    "config/thresholds_v8_3.json": "a0751026890d6c49e40507fbc8bceb2a2646e9b367afdb51e73b543ba6d73a9c",
+    "config/thresholds_v5.json": "059883f7728970f6b20d95b0ab27ecfd26f72d44b2ba808b38ac1a6c587add92",
+    "data/processed/openmeteo_archive.csv": "6a2739f093b285ff2477e050bbe1cb5d13192c8c87f4a74959b7420b45bc2c2c",
+    "studies/03_2_loso_openmeteo_ml/results/predictions_test.csv.gz": "a44f49bc611b85a98ef5ef446d141faacb4c60b0c9e577516cce5fde3a502be0",
+    "studies/03_3_om_red_residual/results/predictions_test.csv.gz": "3d7c81b6c861176e8077f71709ad8a3799eaee4e222d28e65c11569020300bba",
+    "studies/03_5_confirmacion_2026/results/predictions_2026.csv.gz": "98ce118f2448fecfb3e8101674e72aba717e4f8fd8721205599190a5d70e77bb",
+    "studies/05_balance_hidrico/results/units.csv.gz": "3bd2a782d11a585ea40b565aa1dc5e01bf91a80d94f31d28129da616da9e8ff4",
+    "data/reference/siar_lluvia_2020_2025.csv": "72014c718b4c45900c9e2a4157e767273a542e8b52cf749eeba34a5fa691d039",
+    "data/reference/reference_2004_2019.csv": "b41eb1ca58465ad3bb25694a2d05b117bbcdd5ce0047728f0565c527d3b3fa4e",
+    "data/reference/reference_2020_2025.csv": "ce90829304ca2b69b89ceee4c459cb204cdc83b76180d6e9a229308ddb779060",
+    "data/reference/reference_2026.csv": "f1c1d0404c75b86d212e93f49a0e0074df8d81411aa57b9c90a168d789aabd62",
+    "data/reference/siar_inputs_2004_2019.csv": "0e9412abb8a9ab1ad549c99cbd865b3376d182369d1c01e23320a9ab2878e23c",
+    "data/reference/siar_inputs_2020_2025.csv": "1d99523c0413eb59b432da5fe7a765d46660fcdd3cd267700e574b15373651e6",
+    "data/reference/siar_inputs_2026.csv": "eb2da49ca17e1b38fb474ee3f6306a37031efb45e72c251a2d258e6fed5e02af",
+    "config/thresholds_v8_4.json": "efbec384c71bbb15d4f8c29111984b336d2572f49d51a4b1b66cf069a2fa7d1c",
+    "studies/08_1_robustez_2/results/cells/F1_IB01__S0__Ridge_2026.json.gz": "6a6530eef29f124007ce28fa109ef601e93404276ea7e5a83781a70695bc70f0",
+    "studies/08_1_robustez_2/results/cells/F1_IB02__S0__Ridge_2026.json.gz": "aa3d3e6c57ebc6645fd3440971076e5fe225b8c9001c1326f834a659d793185e",
+    "studies/08_1_robustez_2/results/cells/F1_IB03__S0__Ridge_2026.json.gz": "2608fbf34a146a0ea61ca3fb6319c214510cd5e4ce3da0298d834739c7849ebb",
+    "studies/08_1_robustez_2/results/cells/F1_IB04__S0__Ridge_2026.json.gz": "ac22b8714bdf508840359d7eefa705045524f65fd2964b703939bce4e97a7837",
+    "studies/08_1_robustez_2/results/cells/F1_IB05__S0__Ridge_2026.json.gz": "856330e0c51ba6f5ae08e1f3ad9479238a5bc98f4395575d91934c75fd824b5b",
+    "studies/08_1_robustez_2/results/cells/F1_IB06__S0__Ridge_2026.json.gz": "d85b08f2c3cb2082d3c17a016078c3fecd0ed0374db847384468e86c5fef949a",
+    "studies/08_1_robustez_2/results/cells/F1_IB08__S0__Ridge_2026.json.gz": "b7c688a98380f2817bf70e9199dff26b9a725db75a8ca57e1a14d0a115a2e9bf",
+    "studies/08_1_robustez_2/results/cells/F1_IB10__S0__Ridge_2026.json.gz": "2e21d6e4743557976f5bdf5018335f176286cf01e7c1a52f7c79a7f43742c654",
+    "studies/08_1_robustez_2/results/cells/F1_IB11__S0__Ridge_2026.json.gz": "a969b2f7b2d7a030bcd942f7c54ef0b584f4f751b9f32cb65013f6e7b97f1e6b",
+    "studies/08_3_revision_externa_4/results/e25_mezclas_ic.csv": "e49954c52823d39e5065b63e42b0e847e9ed04a5ba7d08b58c47d722f8dd38cc",
+    "studies/08_3_revision_externa_4/results/e25_mezclas_metricas.csv": "869ad544eb7824add0acb661b744b6b5a7a913e29b865acf8c059e33cc6e6c2b",
+    "studies/08_3_revision_externa_4/results/e27_mm_pareados.csv": "b713ec42df9fbed2c61e4bc5f8e5fccd93e823121c306b1b6d23927a2bcb97c2",
+    "studies/08_3_revision_externa_4/results/e31_semanas.csv": "d63100f581395a43265a8b43c03626ed30d1f5d2c20d9f0a221d7c973956b562",
+    "studies/08_1_robustez_2/results/e9_abr_sep_mae_ic.csv": "a7beee29ba3ca9b7905b6ce0f19d0d1536346c4b6d7405652eca2a0f844a0067"
+  },
+  "outputs_sha256": {
+    "e33_metricas.csv": "93531f552a7b3e03ee8f9a366be222ab2fe8e8d107d98a733732b29c33b154aa",
+    "e33_mezcla_cruda_ic.csv": "0ba4300f014e4fabdcc63d5cdbc4d5c52d4ecd4de92a0daa5dc18d0fb2291b04",
+    "e33_por_estacion.csv": "fd9a28800810e7607886990abd2be140ad13235ef093bc279ad1a121d511672d",
+    "e34_contrastes_ic.csv": "ed9a05b32c0bf5c7fa0646410901545b56ed270e07fc0f4bf94c758a1ee8418d",
+    "e34_peso_igual.csv": "e3c0286cbe9dc2acb77f25b0dd9a7bc9b6009b359e66dd7bafceb8a0a6749f21",
+    "e34_por_estacion.csv": "46b1c7dbb80c957385fff96666403d4858296d96ccbf49a1a1a1c9fc332c70c4",
+    "e34_semanas.csv": "11f5ca8947e18515780ee60acd48e8e3203d06f154f5f6b269a4a9d5d2930382"
+  },
+  "fuentes": "SiAR (MAPA) y Open-Meteo",
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  }
+}
