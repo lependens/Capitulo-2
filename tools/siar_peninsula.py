@@ -1,26 +1,31 @@
 """SIAR diario de Andalucia y Extremadura para el prototipo web (IDW y marcador de la peninsula).
 
-Se ejecuta en el servidor de casa una vez al dia, de madrugada (02:30 local, antes de que SIAR Sync gaste la cuota),
-con el mismo cliente, credenciales y formato que la sonda O1 (tools/siar_latency_server.py y siar_latency_probe.py),
-SIN tocar SIAR Sync:
-  - se pide POR PROVINCIA (ambito PROVINCIA de la API; 10 provincias), no estacion a estacion: la cuenta solo admite
-    5 peticiones y 100 registros por minuto, compartidos con SIAR Sync. Cada peticion se parte en tramos de dias para
-    no pasar de MAX_REG_PETICION registros. Se guardan solo las 126 estaciones de M*;
-  - diaria: hoy-3 .. hoy-1 de las 126 estaciones de entrenamiento de M* (06.1, sin J01): ~380 registros, ~12 peticiones;
-  - los domingos, ademas, un barrido hoy-35 .. hoy-4 (~4.000 registros) para recoger revisiones de SIAR. Si no cabe, se
-    aplaza al domingo siguiente;
-  - nunca pide si despues quedarian menos de MARGEN registros o peticiones (el margen de Josep para SIAR Sync).
-Salida: data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv (columnas de la sonda O1) y estado.csv; commit y push.
+Se ejecuta en el servidor de casa una vez al dia, de madrugada (cron 02:05 local, antes de que SIAR Sync gaste la
+cuota), con el mismo cliente, credenciales y formato que la sonda O1, SIN tocar SIAR Sync:
+  - se pide POR PROVINCIA (ambito PROVINCIA; 10 provincias). SIAR devuelve TODAS las estaciones activas de la provincia;
+    se guardan solo las 126 de M*;
+  - UNA CONSULTA POR MINUTO, y cada una con MAX_REG_PETICION registros como mucho contando las estaciones reales. La
+    cuenta admite 100 registros por minuto y desde el 14-12-2026 el contador por minuto de SIAR esta congelado: no
+    sirve para saber si el minuto esta lleno (del 18 al 21-12 fallaron cada noche BA, GR y H);
+  - diaria: hoy-3 .. hoy-1 (10 consultas);
+  - repesca: provincias y dias de hoy-REPESCA[0] .. hoy-REPESCA[1] sin ninguna fila en las capturas;
+  - barrido de revisiones hoy-35 .. hoy-4, repartido por provincias en los siete dias de la semana (BARRIDO_DIA);
+  - lo que falla se vuelve a pedir una vez al final. Cada consulta queda en consultas.csv con su codigo HTTP;
+  - nunca pide si despues quedarian menos de MARGEN registros o peticiones (el margen de Josep para SIAR Sync), y
+    termina antes del minuto 41, el de la sonda O1.
+Salida: data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv (columnas de la sonda O1), estado.csv y consultas.csv; commit y push.
 
-    python3 tools/siar_peninsula.py              # en el servidor (cron 02:30)
+    python3 tools/siar_peninsula.py              # en el servidor (cron 02:05)
     python3 tools/siar_peninsula.py --no-push    # prueba sin subir
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
+import time
 from datetime import timedelta
 from pathlib import Path
 
@@ -32,10 +37,16 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_REL = "data/raw/siar_peninsula"
 FICHA_MSTAR = ROOT / "studies/06_1_limpieza_hgb/modelo/ficha.json"
 DIAS_ATRAS = (3, 1)          # hoy-3 .. hoy-1
-BARRIDO = (35, 4)            # hoy-35 .. hoy-4, los domingos
+REPESCA = (12, 4)           # hoy-12 .. hoy-4: provincias y dias sin ninguna fila
+BARRIDO = (35, 4)           # hoy-35 .. hoy-4
+BARRIDO_DIA = {0: ("SE",), 1: ("BA",), 2: ("CC",), 3: ("J",), 4: ("AL", "CA"), 5: ("CO", "GR"), 6: ("H", "MA")}
+CATALOGO = ROOT / "studies/06_andalucia_extremadura/data/catalogo_estaciones.csv"
 MARGEN = 1000
-MAX_REG_PETICION = 90       # < 100 registros por minuto de la cuenta
-MAX_MINUTOS = 50            # tope de duracion: lo que no quepa queda para el dia siguiente (estado «parcial»)
+MAX_REG_PETICION = 70       # de los 100 por minuto de la cuenta
+MAX_MINUTOS = 34            # 02:05 -> 02:39: antes de la sonda O1 (minuto 41)
+MAX_SEGUIDOS = 5            # si fallan tantas consultas seguidas, se para (cuota o servicio caido)
+CONSULTAS_COLS = ["run_id", "hora_utc", "intento", "consulta", "provincia", "desde", "hasta", "http", "registros",
+                  "filas", "detalle"]
 ESTADO_COLS = ["run_id", "inicio_utc", "fin_utc", "hora_local", "estado", "barrido", "detalle",
                "peticiones_dia", "max_peticiones_dia", "registros_dia", "max_registros_dia", "consultas_ok", "filas"]
 
@@ -53,6 +64,17 @@ def provincias(ests):
     return out
 
 
+def activas():
+    """{provincia: estaciones activas en SIAR}: las que devuelve el ambito PROVINCIA, no solo las de M*."""
+    out = {}
+    with open(CATALOGO, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if not (r.get("fecha_baja") or "").strip():
+                p = r["station_code"].rstrip("0123456789")
+                out[p] = out.get(p, 0) + 1
+    return out
+
+
 def tramos(ini, fin, n_est, max_reg=MAX_REG_PETICION):
     """Parte [ini, fin] en tramos de dias con n_est x dias <= max_reg."""
     paso = max(1, max_reg // max(n_est, 1))
@@ -64,34 +86,61 @@ def tramos(ini, fin, n_est, max_reg=MAX_REG_PETICION):
     return out
 
 
-def peticiones(p, ests):
-    """[(consulta, provincia, ini, fin, estaciones)] de un plan."""
-    out = []
-    for consulta, ini, fin in p:
-        for prov, es in sorted(provincias(ests).items()):
-            for a, b in tramos(ini, fin, len(es)):
-                out.append((consulta, prov, a, b, es))
+def con_filas(raw):
+    """{(provincia, fecha ISO)} con alguna fila en las capturas guardadas."""
+    out = set()
+    for f in sorted((raw / "capturas").glob("*.csv")):
+        with open(f, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                out.add((r["estacion"].rstrip("0123456789"), r["fecha_civil"]))
     return out
 
 
-def plan(hoy, barrido_hecho_esta_semana):
-    out = [("diaria", hoy - timedelta(days=DIAS_ATRAS[0]), hoy - timedelta(days=DIAS_ATRAS[1]))]
-    if hoy.weekday() == 6 and not barrido_hecho_esta_semana:
-        out.append(("barrido", hoy - timedelta(days=BARRIDO[0]), hoy - timedelta(days=BARRIDO[1])))
+def huecos(raw, hoy, provs):
+    """[(provincia, desde, hasta)]: rachas de dias de la ventana de repesca sin ninguna fila."""
+    hay, out = con_filas(raw), []
+    for p in sorted(provs):
+        racha = None
+        for k in range(REPESCA[0], REPESCA[1] - 1, -1):
+            d = hoy - timedelta(days=k)
+            if (p, d.isoformat()) in hay:
+                racha = None
+            elif racha:
+                racha[2] = d
+            else:
+                racha = [p, d, d]
+                out.append(racha)
+    return [tuple(x) for x in out]
+
+
+def peticiones(raw, hoy, ests):
+    """[(consulta, provincia, desde, hasta, estaciones)] por orden de prioridad: diaria, repesca, barrido."""
+    provs, act, out = provincias(ests), activas(), []
+
+    def anadir(consulta, p, a, b):
+        for x, y in tramos(a, b, max(act.get(p, 0), len(provs[p]))):
+            out.append((consulta, p, x, y, provs[p]))
+
+    for p in sorted(provs):
+        anadir("diaria", p, hoy - timedelta(days=DIAS_ATRAS[0]), hoy - timedelta(days=DIAS_ATRAS[1]))
+    for p, a, b in huecos(raw, hoy, provs):
+        anadir("repesca", p, a, b)
+    for p in BARRIDO_DIA[hoy.weekday()]:
+        if p in provs:
+            anadir("barrido", p, hoy - timedelta(days=BARRIDO[0]), hoy - timedelta(days=BARRIDO[1]))
     return out
 
 
-def necesidad(p, ests):
-    """(peticiones, registros) que gasta un plan (registros: todas las estaciones de cada provincia que devuelve SIAR,
-    aproximado por las de M*)."""
-    pet = peticiones(p, ests)
-    return len(pet) + 2, sum(len(es) * ((b - a).days + 1) for _c, _p, a, b, es in pet)
+def necesidad(pet):
+    """(peticiones, registros) que gasta una lista de consultas."""
+    act = activas()
+    return len(pet) + 2, sum(max(act.get(p, 0), len(es)) * ((b - a).days + 1) for _c, p, a, b, es in pet)
 
 
-def cabe(p, ests, info, margen=MARGEN):
+def cabe(pet, info, margen=MARGEN):
     max_req, used = int(info.get("MaxAccesosDia") or 0), int(info.get("NumAccesosDiaActual") or 0)
     max_rec, used_rec = int(info.get("MaxRegistrosDia") or 0), int(info.get("RegistrosAcumuladosDia") or 0)
-    req, rec = necesidad(p, ests)
+    req, rec = necesidad(pet)
     if max_req and max_req - used - req < margen // 10:
         return f"peticiones: quedan {max_req - used}, hacen falta {req} y el margen"
     if max_rec and max_rec - used_rec - rec < margen:
@@ -99,29 +148,32 @@ def cabe(p, ests, info, margen=MARGEN):
     return ""
 
 
-def pedir_provincia(worker, token, prov, a, b, esperados):
-    """Datos diarios de una provincia (ambito PROVINCIA), respetando la cuota por minuto con el propio cliente.
-    Devuelve la lista de registros o None si la peticion falla."""
-    worker.esperar_cuota(token, esperados)
-    r = worker._siar_get(f"{worker.API_BASE}/Datos/{worker.TIPO_DATOS}/PROVINCIA",
-                         params={"token": token, "Id": prov, "FechaInicial": a.isoformat(),
-                                 "FechaFinal": b.isoformat(), "DatosCalculados": "true"}, timeout=60)
+def pedir_provincia(worker, token, prov, a, b):
+    """(datos o None, codigo HTTP, detalle). El detalle nunca lleva el token."""
+    try:
+        r = worker._siar_get(f"{worker.API_BASE}/Datos/{worker.TIPO_DATOS}/PROVINCIA",
+                             params={"token": token, "Id": prov, "FechaInicial": a.isoformat(),
+                                     "FechaFinal": b.isoformat(), "DatosCalculados": "true"}, timeout=60)
+    except Exception as exc:  # noqa: BLE001  (red: el texto puede llevar la URL con el token; solo el tipo)
+        return None, "", type(exc).__name__
+    texto = " ".join(str(getattr(r, "text", "") or "").replace(token, "***").split())[:160]
     if r.status_code != 200:
-        return None
-    d = r.json()
-    datos = d.get("datos") if isinstance(d, dict) else d
-    return datos if isinstance(datos, list) else None
+        return None, r.status_code, texto
+    try:
+        d = r.json()
+    except ValueError:
+        return None, 200, "respuesta no JSON"
+    datos = next((d[k] for k in ("datos", "Datos") if d.get(k) is not None), None) if isinstance(d, dict) else d
+    return (datos, 200, "") if isinstance(datos, list) else (None, 200, texto or "sin lista de datos")
 
 
-def barrido_hecho(raw, hoy):
-    lunes = hoy - timedelta(days=hoy.weekday())
-    for r in probe.read_csv(raw / "estado.csv"):
-        if r.get("barrido") == "si" and r.get("estado") in ("ok", "parcial") and r["hora_local"][:10] >= lunes.isoformat():
-            return True
-    return False
+def siguiente_minuto(now, sleep):
+    """Espera al segundo 2 del minuto siguiente."""
+    t = now()
+    sleep(62 - t.second - t.microsecond / 1e6)
 
 
-def capturar(worker, raw, now=probe.utc_now, ests=None):
+def capturar(worker, raw, now=probe.utc_now, ests=None, sleep=time.sleep):
     ests = ests or estaciones()
     start = now()
     hoy = start.astimezone(probe.TZ).date()
@@ -129,10 +181,9 @@ def capturar(worker, raw, now=probe.utc_now, ests=None):
     st = dict(run_id=run_id, inicio_utc=probe.iso(start), fin_utc="", hora_local=start.astimezone(probe.TZ).strftime("%Y-%m-%d %H:%M"),
               estado="", barrido="no", detalle="", peticiones_dia="", max_peticiones_dia="", registros_dia="",
               max_registros_dia="", consultas_ok=0, filas=0)
-    filas = []
 
     def fin(estado, detalle=""):
-        st.update(estado=estado, detalle=detalle[:300], fin_utc=probe.iso(now()), filas=len(filas))
+        st.update(estado=estado, detalle=detalle[:300], fin_utc=probe.iso(now()))
         probe.append_csv(raw / "estado.csv", ESTADO_COLS, [st])
         return estado
 
@@ -144,43 +195,57 @@ def capturar(worker, raw, now=probe.utc_now, ests=None):
         return fin("cuota_agotada", str(exc))
     st.update(peticiones_dia=info.get("NumAccesosDiaActual", ""), max_peticiones_dia=info.get("MaxAccesosDia", ""),
               registros_dia=info.get("RegistrosAcumuladosDia", ""), max_registros_dia=info.get("MaxRegistrosDia", ""))
-    p = plan(hoy, barrido_hecho(raw, hoy))
-    falta = cabe(p, ests, info)
-    if falta and len(p) > 1:
-        p = p[:1]
-        st["detalle"] = f"barrido aplazado ({falta})"
-        falta = cabe(p, ests, info)
+    pet, notas = peticiones(raw, hoy, ests), []
+    for quitar in ("barrido", "repesca"):                      # si no cabe, primero cae el barrido y luego la repesca
+        falta = cabe(pet, info)
+        if falta and any(x[0] == quitar for x in pet):
+            pet = [x for x in pet if x[0] != quitar]
+            notas.append(f"{quitar} aplazado ({falta})")
+    falta = cabe(pet, info)
     if falta:
         return fin("cuota_reservada", falta)
-    st["barrido"] = "si" if len(p) > 1 else "no"
-    fallos, pet = 0, peticiones(p, ests)
+    st["barrido"] = "si" if any(x[0] == "barrido" for x in pet) else "no"
     cols = probe.capture_cols(worker)
     destino = raw / "capturas" / f"{start.strftime('%Y-%m-%d')}.csv"
-    for consulta, prov, a, b, es in pet:
-        if (now() - start).total_seconds() > MAX_MINUTOS * 60:
-            st["detalle"] = (st["detalle"] + "; " if st["detalle"] else "") + "tope de duracion: faltan peticiones"
-            fallos += 1
+    cola, sin_datos, seguidos, primera = [(1, x) for x in pet], [], 0, True
+    while cola:
+        intento, x = cola.pop(0)
+        if (now() - start).total_seconds() > MAX_MINUTOS * 60 or seguidos >= MAX_SEGUIDOS:
+            notas.append("tope de duracion" if seguidos < MAX_SEGUIDOS else f"{seguidos} fallos seguidos")
+            sin_datos += [x] + [y for _i, y in cola]
             break
+        if not primera:
+            siguiente_minuto(now, sleep)
+        primera = False
+        consulta, prov, a, b, es = x
         ts = now()
-        try:
-            datos = pedir_provincia(worker, token, prov, a, b, len(es) * ((b - a).days + 1))
-        except worker.SiarDailyLimitError as exc:
-            return fin("cuota_agotada", f"{prov}: {exc}")
-        if datos is None:
-            fallos += 1
-            continue
-        st["consultas_ok"] += 1
+        datos, http, detalle = pedir_provincia(worker, token, prov, a, b)
         nuevas = []
         for est in es:
             nuevas.extend(probe.capture_rows(worker, run_id, ts, est, consulta,
-                                             [d for d in datos if d.get("Estacion") == est]))
+                                             [d for d in datos or [] if d.get("Estacion") == est]))
+        probe.append_csv(raw / "consultas.csv", CONSULTAS_COLS, [dict(
+            run_id=run_id, hora_utc=probe.iso(ts), intento=intento, consulta=consulta, provincia=prov,
+            desde=a.isoformat(), hasta=b.isoformat(), http=http, registros="" if datos is None else len(datos),
+            filas=len(nuevas), detalle=detalle)])
+        print(f"{consulta} {prov} {a}..{b}: HTTP {http}, {len(nuevas)} filas {detalle}", flush=True)
+        if datos is None:
+            seguidos += 1
+            if intento == 1:
+                cola.append((2, x))
+            else:
+                sin_datos.append(x)
+            continue
+        seguidos = 0
+        st["consultas_ok"] += 1
+        st["filas"] += len(nuevas)
         probe.append_csv(destino, cols, nuevas)       # se guarda al momento: un corte no pierde lo ya pedido
-        filas.extend(nuevas)
-        print(f"{prov} {a}..{b}: {len(nuevas)} filas", flush=True)
-    if fallos and not st["consultas_ok"]:
-        fin("error", "todas las consultas fallaron")
+    if sin_datos:
+        notas.append(f"{len(sin_datos)} consultas sin datos: " + ", ".join(f"{c} {p} {a:%d-%m}" for c, p, a, _b, _e in sin_datos))
+    if not st["consultas_ok"]:
+        fin("error", "; ".join(notas))
         raise RuntimeError("SIAR: todas las consultas fallaron")
-    return fin("parcial" if fallos else "ok", "; ".join(x for x in (st["detalle"], f"{fallos} consultas con error" if fallos else "") if x))
+    return fin("parcial" if sin_datos else "ok", "; ".join(notas))
 
 
 def main(argv=None):

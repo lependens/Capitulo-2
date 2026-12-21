@@ -103,8 +103,8 @@ del día y que el marcador sigue leyendo la verdad.
 
 Para la IDW y el marcador de la península hace falta la ET0 de SIAR de las 126 estaciones (las de M\*, sin J01) cada día. Lo hace `tools/siar_peninsula.py`, con el mismo cliente, las mismas credenciales y el mismo formato que la sonda O1. **SIAR Sync no se toca.**
 
-- **Cuándo:** cada día a las 02:05 hora local, antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h) y con tiempo para que el barrido del domingo acabe antes del minuto 41 de O1. Tiene su propio bloqueo `flock` y se corta a los 50 minutos.
-- **Qué pide:** por **provincia** (10 peticiones; la cuenta admite 5 peticiones y 100 registros por minuto, compartidos con SIAR Sync), los días `hoy−3..hoy−1` de las 126 estaciones (~380 registros, unos 3 minutos). Los domingos, además, un barrido `hoy−35..hoy−4` (~4.000 registros) para las revisiones. Si no cabe, se aplaza.
+- **Cuándo:** cada día a las 02:05 hora local, antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h). Se corta a los 34 minutos, para acabar antes del minuto 41 de O1. Tiene su propio bloqueo `flock`.
+- **Qué pide:** por **provincia**, **una consulta por minuto** y 70 registros como máximo en cada una (la cuenta admite 100 por minuto y SIAR devuelve todas las estaciones de la provincia, no solo las del modelo). Primero los días `hoy−3..hoy−1` (10 consultas), luego la repesca de provincias y días sin ninguna fila (`hoy−12..hoy−4`) y al final el barrido de revisiones `hoy−35..hoy−4`, que toca a unas provincias distintas cada día de la semana. Lo que falla se repite una vez. Cada consulta queda en `consultas.csv` con su código HTTP.
 - **Margen:** nunca pide si después quedarían menos de 1.000 registros (o 100 peticiones).
 - **Salida:** `data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv` y `estado.csv`, con commit y push como la sonda.
 
