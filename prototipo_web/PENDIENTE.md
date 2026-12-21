@@ -2,14 +2,14 @@
 
 Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana». Cuando algo se haga, se marca con [x], la fecha y el PR, sin borrarlo.
 
-Última revisión: 2026-12-21 (10:00).
+Última revisión: 2026-12-21 (23:15).
 
 ## Península (Andalucía y Extremadura)
 
 - [x] **Cálculo diario de la península** (2026-12-17): `semanal_peninsula.py`. M\* (confirmado a ciegas por el 07), IDW sin J01, media, previsión × AHC, 10 modelos por grupos y la IDW sin la estación en el marcador. Probado con datos simulados.
 - [x] **Registro y marcador de la península**, con la sección experimental (2026-12-17).
 - [x] **Página de la península**: selector de zona, textos del director y notas de 800 m (2026-12-17).
-- [ ] **Activar la descarga diaria de Open-Meteo de la península**: la variable existe, pero su valor es «PENINSULA_ACTIVA = si» y debe ser solo `si`. Lo mismo pasa con `BOLETIN_ACTIVO` (21-12). Para editarla, GitHub pide confirmar el acceso desde GitHub Mobile. Cupo confirmado (17-12):
+- [ ] **Activar la descarga diaria de Open-Meteo de la península**: las dos variables ya valen `si` (21-12, 22:47). La primera descarga se atascó: 18 minutos sin terminar, sin causa conocida porque no mostraba el avance. La cancelé. Desde el PR #273 va después del boletín y del guardado de Baleares, con 6 s de pausa entre lotes, límite de 15 minutos y avance visible. **Falta comprobar que la siguiente ejecución la completa.**
   - El chat del 06.4 tiene un tope de 7.000 por día UTC y 3.000 por hora (PR #255). Le quedan unas 79.000 llamadas; acaba hacia el 29-12.
   - Prototipo: 1.454 de la península y unas 210 de Baleares. En total, 8.664 al día como máximo, por debajo de 9.000.
   - En el peor caso por hora: 3.000 + 1.454 = 4.454.
@@ -27,6 +27,8 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 ## Boletín
 
 - [x] **Abrir el boletín al público** (visto bueno de Josep, 20-12; alta abierta el 2026-12-21, con el borrado de bajas ya activo).
+- [x] Primer boletín real enviado el 2026-12-21 a las 23:12 (semana del 21-12): 1 contacto, 0 bajas borradas. Salió a mano con el modo `enviar` de `boletin.yml`; los lunes siguientes sale solo.
+- [ ] Comprobar el lunes 28-12 que el boletín sale solo.
 - [ ] Mejoras posibles, por decidir:
   - aviso de lluvia prevista;
   - riego deficitario controlado;
