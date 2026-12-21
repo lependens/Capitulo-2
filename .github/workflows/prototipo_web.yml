@@ -59,14 +59,35 @@ jobs:
           PYTHONPATH: src
         run: |
           python prototipo_web/semanal.py marcador
+      - name: Boletin de los lunes (solo si BOLETIN_ACTIVO = si; boletin.py comprueba lunes y una vez por semana)
+        if: ${{ !inputs.solo_desplegar && vars.BOLETIN_ACTIVO == 'si' }}
+        continue-on-error: true   # si falla no se envia nada y el resto del dia (datos y pagina) sigue
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: python prototipo_web/boletin.py enviar
+      - name: Guardar en el repositorio
+        if: ${{ !inputs.solo_desplegar }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototipo_web/datos/semanas prototipo_web/site/data
+          git add prototipo_web/datos/boletin_envios.json 2>/dev/null || true
+          git commit -m "data: semana del prototipo web $(date -u +%F)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done
       # Peninsula (Andalucia y Extremadura, experimental). La descarga y el calculo solo con PENINSULA_ACTIVA = si
       # (decision del director: activar cuando el 06.4 confirme su reparto de la cuota; ~1.454 llamadas al dia).
-      # Si algo falla, Baleares sigue. Lo crudo no va al repo: se guarda 7 dias como artefacto.
+      # Va despues del boletin y del guardado de Baleares, y con limite de tiempo propio: si se atasca (21-12), el
+      # resto del dia ya esta hecho. Si algo falla, Baleares sigue. Lo crudo no va al repo: se guarda 7 dias como artefacto.
       - name: Peninsula - descargar y calcular
         if: ${{ !inputs.solo_desplegar && vars.PENINSULA_ACTIVA == 'si' }}
         continue-on-error: true
+        timeout-minutes: 15
         env:
           PYTHONPATH: src
+          PYTHONUNBUFFERED: "1"
         run: |
           python prototipo_web/semanal_peninsula.py descargar
           python prototipo_web/semanal_peninsula.py calcular
@@ -87,20 +108,14 @@ jobs:
           path: prototipo_web/datos/semanas_peninsula
           retention-days: 7
           if-no-files-found: ignore
-      - name: Boletin de los lunes (solo si BOLETIN_ACTIVO = si; boletin.py comprueba lunes y una vez por semana)
-        if: ${{ !inputs.solo_desplegar && vars.BOLETIN_ACTIVO == 'si' }}
-        continue-on-error: true   # si falla no se envia nada y el resto del dia (datos y pagina) sigue
-        env:
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-        run: python prototipo_web/boletin.py enviar
-      - name: Guardar en el repositorio
-        if: ${{ !inputs.solo_desplegar }}
+      - name: Guardar el registro de la peninsula
+        if: ${{ !inputs.solo_desplegar && vars.PENINSULA_ACTIVA == 'si' }}
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add prototipo_web/datos/semanas prototipo_web/site/data
-          git add prototipo_web/datos/boletin_envios.json 2>/dev/null || true
-          git commit -m "data: semana del prototipo web $(date -u +%F)" || exit 0
+          git add prototipo_web/site/data/peninsula 2>/dev/null || true
+          git commit -m "data: registro de la peninsula $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 10

@@ -3,20 +3,25 @@ name: boletin
 # Boletin de los lunes (prototipo_web/BOLETIN.md, boletin.py). A mano:
 #   preparar: crea en Brevo la lista y los atributos (una vez).
 #   prueba:   todo el proceso, pero el correo solo va a BOLETIN_CORREO_PRUEBA.
-# El envio real lo hace el workflow prototipo-web los lunes cuando la variable del repo BOLETIN_ACTIVO vale «si».
+#   enviar:   envio real a mano, si el automatico fallo. boletin.py exige lunes y no repite una semana ya enviada.
+# El envio real lo hace normalmente el workflow prototipo-web los lunes cuando la variable del repo BOLETIN_ACTIVO vale «si».
 # Nunca se imprimen ni se guardan correos ni datos de contactos.
 
 on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "preparar o prueba"
+        description: "prueba, preparar o enviar (envio real a toda la lista)"
         type: choice
-        options: [prueba, preparar]
+        options: [prueba, preparar, enviar]
         default: prueba
 
 permissions:
-  contents: read
+  contents: write     # solo para guardar datos/boletin_envios.json (cuentas, sin datos personales)
+
+concurrency:
+  group: boletin
+  cancel-in-progress: false
 
 jobs:
   boletin:
@@ -35,3 +40,14 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BOLETIN_CORREO_PRUEBA: ${{ secrets.BOLETIN_CORREO_PRUEBA }}
         run: python prototipo_web/boletin.py "${{ inputs.modo }}"
+      - name: Guardar el estado del envio
+        if: ${{ inputs.modo == 'enviar' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototipo_web/datos/boletin_envios.json
+          git commit -m "data: boletin enviado $(date -u +%F)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done
