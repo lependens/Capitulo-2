@@ -33,3 +33,13 @@ Open-Meteo crudo tiene un sesgo de +0,54 mm/día en Baleares, así que `MIX_CRUD
 El balance de riego de las mezclas (habría que simular; queda como limitación) y la exposición y las marcas de calidad de cada estación (no están en el repositorio).
 
 Fuentes de datos: SiAR (MAPA) y Open-Meteo.
+
+---
+
+## Decisiones de implementación (no fijadas en el JSON; escritas el 2026-12-21, antes de calcular)
+
+1. **E33, (a) y (b).** La regla no dice con qué métrica se lee. Se usa el **RMSE diario**, la métrica prerregistrada y la de E25. El MAE semanal va al lado; si diera otra lectura, se dice.
+2. **E33, las dos mezclas en la semana.** «±5 puntos» = puntos de % de la ET0 semanal media (el margen del 5 % del 04 y del 07), con el denominador fijo. Tiene que cumplirse **en todo el año y en abril–septiembre**, en los dos periodos: es la lectura más exigente de «semanal».
+3. **E34, peso igual.** Se calcula el MAE de cada estación y se hace la media de los 9. En %, cada estación se divide por su propia ET0 semanal media. La regla se aplica en mm/semana, como E27; los % van al lado.
+4. **E34, regla.** Se mira en cada contraste y periodo por separado (4 casos). Basta con que cambie uno para que el artículo lo diga.
+5. **Semanas.** El recuento es el de E31 del 08.3: semanas de lunes a domingo completas; una semana es de abril–septiembre si su jueves cae en esos meses.
