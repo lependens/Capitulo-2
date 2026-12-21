@@ -36,7 +36,7 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 
 - [x] Suelo en catalán: «Franc argil·lollimós» (director 17-12). El catàleg de sòls del ICGC escribe la textura «francoargil·lollimosa» (2026-12-17).
 - [x] **21-12:** primera semana completa (14–20 dic) revisada; resumen enviado al director a través de Josep. Todos los métodos se quedan cortos: la ET0 real (8,6 mm de media) superó mucho a la media histórica. Error de la estimación sin la estación: 17,2 %. Viernes 20,5 %, lunes 24,3 % y miércoles 27,6 % (8 estaciones; IB08 sin verdad completa).
-- [ ] Ver por qué IB08 no tiene los 7 días de verdad SIAR en las dos semanas evaluadas.
+- [x] Ver por qué IB08 no tiene los 7 días de verdad SIAR (director, 21-12): SIAR devuelve vacíos sus registros desde el 10-12, salvo el 12-12, también en la descarga de SIAR Sync de Capitulo-1. No es un fallo de la web.
 - [x] Propuestas del 06_catalan en ES y CA (2026-12-16, PR #229):
   - cifras de error exactas;
   - necesidad neta frente a agua a aplicar;
