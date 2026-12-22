@@ -2,14 +2,15 @@
 
 Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana». Cuando algo se haga, se marca con [x], la fecha y el PR, sin borrarlo.
 
-Última revisión: 2026-12-21 (23:15).
+Última revisión: 2026-12-22.
 
 ## Península (Andalucía y Extremadura)
 
 - [x] **Cálculo diario de la península** (2026-12-17): `semanal_peninsula.py`. M\* (confirmado a ciegas por el 07), IDW sin J01, media, previsión × AHC, 10 modelos por grupos y la IDW sin la estación en el marcador. Probado con datos simulados.
 - [x] **Registro y marcador de la península**, con la sección experimental (2026-12-17).
 - [x] **Página de la península**: selector de zona, textos del director y notas de 800 m (2026-12-17).
-- [ ] **Activar la descarga diaria de Open-Meteo de la península**: las dos variables ya valen `si` (21-12, 22:47). La primera descarga se atascó: 18 minutos sin terminar, sin causa conocida porque no mostraba el avance. La cancelé. Desde el PR #273 va después del boletín y del guardado de Baleares, con 6 s de pausa entre lotes, límite de 15 minutos y avance visible. **Falta comprobar que la siguiente ejecución la completa.**
+- [x] **Descarga diaria de Open-Meteo de la península activa** desde el 22-12: 1.454 puntos, primer registro y página publicados. El atasco del 21-12 eran peticiones sin respuesta que agotaban 90 s de espera; ahora la espera es de 20 s. Se descarga una vez al día (si ya está en el registro no se repite) y nunca entre la medianoche de Madrid y la de UTC, para no sumar dos días en la misma cuota.
+- [ ] La semana pasada y el riego de la península salen incompletos hasta el lunes 28-12, porque el registro empezó el martes 22.
   - El chat del 06.4 tiene un tope de 7.000 por día UTC y 3.000 por hora (PR #255). Le quedan unas 79.000 llamadas; acaba hacia el 29-12.
   - Prototipo: 1.454 de la península y unas 210 de Baleares. En total, 8.664 al día como máximo, por debajo de 9.000.
   - En el peor caso por hora: 3.000 + 1.454 = 4.454.
@@ -19,10 +20,10 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 
 ## Servidor (Josep)
 
-- [ ] **Hacia el 29-12, cuando O1 cumpla sus 28 días:** cambiar el cron horario de O1 por el diario de las 09:41. Los comandos están en `servidor/README.md`, en la sección «Verdad del marcador cuando acabe O1».
-  - Antes, comprobar que el reloj del servidor está en hora de Madrid.
+- [ ] **Hacia el 29-12, cuando O1 cumpla sus 28 días:** cambiar el cron horario de O1 por el diario de las 08:41 UTC (09:41 en Madrid). Los comandos están en `servidor/README.md`, en la sección «Verdad del marcador cuando acabe O1».
+  - El cron del servidor va en UTC (visto el 22-12); los comandos ya lo tienen en cuenta.
   - Al día siguiente, comprobar que hay captura del día en `data/raw/siar_latencia/capturas/` y que el marcador la lee.
-- [ ] **Capturas SIAR de la península incompletas desde el 15-12** (lo detectó el chat de revisión de capturas). Del 15 al 17-12 solo entró AL; del 18 al 21-12 fallaron cada noche BA, GR y H; el barrido del 20-12 falló en 44 consultas. Causa probable: más de 100 registros por minuto, porque SIAR devuelve todas las estaciones de la provincia y su contador por minuto está congelado desde el 14-12. Corregido el 21-12: una consulta por minuto, tramos de 70 registros como máximo, código HTTP en `consultas.csv`, repesca de huecos y barrido repartido entre los siete días. **Falta comprobar la captura del 22-12.**
+- [x] **Capturas SIAR de la península incompletas del 15 al 21-12** (lo detectó el chat de revisión de capturas). Causa probable: más de 100 registros por minuto, porque SIAR devuelve todas las estaciones de la provincia y su contador por minuto está congelado desde el 14-12. Corregido el 21-12 (PR #275): una consulta por minuto, tramos de 70 registros como máximo, código HTTP en `consultas.csv`, repesca de huecos y barrido repartido entre los siete días. Comprobado el 22-12: 31 de 31 consultas con HTTP 200 en 30 minutos; repescados el 14, el 17 y el 18-12.
 - [ ] Desde el 15-12 SIAR no da datos de 12 estaciones de BA (BA08, BA101–106, BA203–206 y BA210) ni de 4 de CC (CC101, CC103–105), aunque la consulta de la provincia salga bien. Ver si vuelven.
 - [x] Cron SIAR de la península a las 02:05, con `flock` (2026-12-12, PR #217).
 

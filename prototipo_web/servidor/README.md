@@ -85,14 +85,14 @@ el repo en `/home/josep/capitulo-2-sonda` y la línea horaria de O1 lleva la mar
 la frecuencia: el mismo script, el mismo bloqueo `flock` y las mismas credenciales.
 
 ```bash
-timedatectl | grep "Time zone"                       # el horario del cron es el del reloj del servidor (Europe/Madrid)
+timedatectl | grep "Time zone"                       # el cron va en UTC (visto el 22-12: 02:05 UTC = 03:05 en Madrid)
 crontab -l > ~/crontab.antes-O1-$(date +%F)          # copia de seguridad
 crontab -l | grep '# O1_SONDA$'                      # debe salir una sola línea, la horaria (minuto 41)
-crontab -l | sed -E '/# O1_SONDA$/{s/^41 \* \* \* \*/41 9 * * */; s/# O1_SONDA$/# SIAR_DIARIA_BALEARES (antes O1_SONDA)/}' | crontab -
-crontab -l                                           # comprobar: 41 9 * * * … siar_latency_server.py … # SIAR_DIARIA_BALEARES
+crontab -l | sed -E '/# O1_SONDA$/{s/^41 \* \* \* \*/41 8 * * */; s/# O1_SONDA$/# SIAR_DIARIA_BALEARES (antes O1_SONDA)/}' | crontab -
+crontab -l                                           # comprobar: 41 8 * * * … siar_latency_server.py … # SIAR_DIARIA_BALEARES
 ```
 
-Queda así (una captura al día a las 09:41, cuando SIAR ya tiene el día anterior; la primera del día hace también el
+Queda así (una captura al día a las 08:41 UTC, que son las 09:41 en Madrid en invierno y las 10:41 en verano, cuando SIAR ya tiene el día anterior; la primera del día hace también el
 barrido de revisiones `hoy−35..hoy−3`). La línea de la península (`# SIAR_PENINSULA`, 02:05) no se toca y SIAR Sync
 tampoco. Para volver atrás: `crontab ~/crontab.antes-O1-AAAA-MM-DD`.
 
@@ -103,7 +103,7 @@ del día y que el marcador sigue leyendo la verdad.
 
 Para la IDW y el marcador de la península hace falta la ET0 de SIAR de las 126 estaciones (las de M\*, sin J01) cada día. Lo hace `tools/siar_peninsula.py`, con el mismo cliente, las mismas credenciales y el mismo formato que la sonda O1. **SIAR Sync no se toca.**
 
-- **Cuándo:** cada día a las 02:05 hora local, antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h). Se corta a los 34 minutos, para acabar antes del minuto 41 de O1. Tiene su propio bloqueo `flock`.
+- **Cuándo:** cada día a las 02:05 UTC (03:05 en Madrid en invierno, 04:05 en verano), antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h). Se corta a los 34 minutos, para acabar antes del minuto 41 de O1. Tiene su propio bloqueo `flock`.
 - **Qué pide:** por **provincia**, **una consulta por minuto** y 70 registros como máximo en cada una (la cuenta admite 100 por minuto y SIAR devuelve todas las estaciones de la provincia, no solo las del modelo). Primero los días `hoy−3..hoy−1` (10 consultas), luego la repesca de provincias y días sin ninguna fila (`hoy−12..hoy−4`) y al final el barrido de revisiones `hoy−35..hoy−4`, que toca a unas provincias distintas cada día de la semana. Lo que falla se repite una vez. Cada consulta queda en `consultas.csv` con su código HTTP.
 - **Margen:** nunca pide si después quedarían menos de 1.000 registros (o 100 peticiones).
 - **Salida:** `data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv` y `estado.csv`, con commit y push como la sonda.
