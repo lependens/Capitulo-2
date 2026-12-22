@@ -67,6 +67,7 @@ PRODUCT = "forecast_rejilla_peninsula"
 LOTE_EST = "estaciones"
 EXCLUIR_IDW = {"J01"}
 MAX_PESO = 1700            # ~1.454 localizaciones de peso 1; tope por ejecucion (el 06.4 comparte la cuota diaria)
+TIMEOUT_S = 20             # espera por peticion
 PAUSA_S = 6.0              # 50 localizaciones por lote: ~500 por minuto (el limite gratuito es 600)
 MAX_FALLOS = 3             # si fallan tantos lotes, se para: sin todos los lotes no hay calculo
 CAMPOS_REJILLA = ("e", "oe", "l", "p")
@@ -94,8 +95,25 @@ def grupos(puntos_rejilla, f=None):
 
 # ---------------------------------------------------------------- descarga
 
-def cmd_descargar(f: date, fetcher=client.fetch, sleep=time.sleep, raw_dir=RAW_DIR, rejilla=REJILLA):
+def pedir(url):
+    """client.fetch con espera corta: alguna peticion se queda sin respuesta y agota la espera (22-12: 6 x 95 s);
+    las que contestan tardan menos de 1 s."""
+    return client.fetch(url, timeout=TIMEOUT_S)
+
+
+def fuera_de_hora(ahora=None):
+    """True si en Madrid ya es el dia siguiente pero en UTC no: la cuota de Open-Meteo va por dia UTC, y descargar
+    entonces sumaria dos dias de peninsula en el mismo dia de cuota. Lo hace la siguiente ejecucion."""
+    from zoneinfo import ZoneInfo
+    ahora = ahora or datetime.now(timezone.utc)
+    return ahora.astimezone(ZoneInfo(S.TZ)).date() != ahora.date()
+
+
+def cmd_descargar(f: date, fetcher=pedir, sleep=time.sleep, raw_dir=RAW_DIR, rejilla=REJILLA, reg_dir=REG_DIR):
     import urllib.parse
+    if (Path(reg_dir) / f"{f.isoformat()}.json").exists():      # lo crudo no va al repo: el registro dice si ya se hizo
+        print(f"peninsula {f}: ya esta en el registro, no se descarga otra vez")
+        return
     tag = f.isoformat()
     usados, fallos = 0.0, []
     for code, lote in grupos(S.leer_rejilla(rejilla)):
@@ -349,5 +367,8 @@ if __name__ == "__main__":
     ap.add_argument("--fecha", default="")
     a = ap.parse_args()
     fecha = date.fromisoformat(a.fecha) if a.fecha else S.hoy_local()
+    if a.etapa in ("descargar", "calcular") and not a.fecha and fuera_de_hora():
+        print("peninsula: en UTC todavia es el dia anterior; lo hace la siguiente ejecucion")
+        raise SystemExit(0)
     {"descargar": cmd_descargar, "calcular": cmd_calcular, "pagina": cmd_pagina,
      "marcador": cmd_marcador, "clima": lambda _f: cmd_clima()}[a.etapa](fecha)

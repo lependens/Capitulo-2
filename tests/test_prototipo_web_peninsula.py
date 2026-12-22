@@ -45,6 +45,12 @@ class Peninsula(unittest.TestCase):
         self.assertLessEqual(peso, P.MAX_PESO)
         self.assertNotIn("J01", P.ficha()["estaciones"])
 
+    def test_no_dos_dias_en_la_misma_cuota_utc(self):
+        from datetime import datetime, timezone
+        self.assertTrue(P.fuera_de_hora(datetime(2026, 12, 21, 23, 35, tzinfo=timezone.utc)))
+        self.assertFalse(P.fuera_de_hora(datetime(2026, 12, 22, 5, 15, tzinfo=timezone.utc)))
+        self.assertTrue(P.fuera_de_hora(datetime(2026, 7, 1, 22, 30, tzinfo=timezone.utc)))
+
     def test_clima_126(self):
         c = P.clima()
         self.assertEqual(len(c), 126)
@@ -67,9 +73,13 @@ class Peninsula(unittest.TestCase):
                 n = len(url.split("latitude=")[1].split("&")[0].split(","))
                 return json.dumps([tpl] * n).encode()
 
-            P.cmd_descargar(F, fetcher=fetcher, sleep=lambda s: None, raw_dir=t / "raw", rejilla=rj)
+            P.cmd_descargar(F, fetcher=fetcher, sleep=lambda s: None, raw_dir=t / "raw", rejilla=rj, reg_dir=t / "reg")
             self.assertTrue(P.cmd_calcular(F, raw_dir=t / "raw", rejilla=rj, reg_dir=t / "reg"))
             self.assertFalse(P.cmd_calcular(F, raw_dir=t / "raw", rejilla=rj, reg_dir=t / "reg"))   # una vez
+
+            def prohibido(url):
+                raise AssertionError("no debe volver a descargar un dia que ya esta en el registro")
+            P.cmd_descargar(F, fetcher=prohibido, sleep=lambda s: None, raw_dir=t / "otra", rejilla=rj, reg_dir=t / "reg")
             reg = json.loads((t / "reg" / "2026-12-17.json").read_text())
             g = reg["puntos"][rej[0]["punto_id"]]
             self.assertEqual(sorted(g), sorted(P.CAMPOS_REJILLA))          # rejilla: solo lo de la pagina

@@ -1,6 +1,6 @@
 """SIAR diario de Andalucia y Extremadura para el prototipo web (IDW y marcador de la peninsula).
 
-Se ejecuta en el servidor de casa una vez al dia, de madrugada (cron 02:05 local, antes de que SIAR Sync gaste la
+Se ejecuta en el servidor de casa una vez al dia, de madrugada (cron 02:05 UTC, antes de que SIAR Sync gaste la
 cuota), con el mismo cliente, credenciales y formato que la sonda O1, SIN tocar SIAR Sync:
   - se pide POR PROVINCIA (ambito PROVINCIA; 10 provincias). SIAR devuelve TODAS las estaciones activas de la provincia;
     se guardan solo las 126 de M*;
