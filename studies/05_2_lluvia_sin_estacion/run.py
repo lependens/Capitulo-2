@@ -153,7 +153,7 @@ def load_opera(cal):
 def cohort(cal, stations):
     c = pd.read_csv(COHORT_0520, usecols=["scheme", "station_code", "date", "en_cohorte"])
     c = c[c.scheme == "F1_loso"]
-    w = c.pivot(index="date", columns="station_code", values="en_cohorte").astype(bool)
+    w = c.pivot(index="date", columns="station_code", values="en_cohorte")
     p = pd.read_csv(PRED_2026, usecols=["scheme", "station_code", "date", "en_cohorte"])
     p = p[(p.scheme == "F1_loso") & p.en_cohorte.astype(bool)]
     w26 = p.assign(v=True).pivot(index="date", columns="station_code", values="v")
@@ -379,6 +379,25 @@ def riego_summary(u, sources, y0, y1, soil=SOIL):
     return pd.DataFrame(rows)
 
 
+def riego_pairs(u, sources, y0, y1):
+    """Error de riego de cada fuente frente a R0 en las unidades comunes a las dos, con IC95 por bloques estacion-anio."""
+    x = u[(u.year >= y0) & (u.year <= y1) & u.valida]
+    rows = []
+    for (soil, crop), g in x.groupby(["soil", "crop"]):
+        k = g.pivot_table(index=["station_code", "year"], columns="rain", values="e").abs() * 100
+        for s in sources:
+            if s == "R0" or s not in k or "R0" not in k:
+                continue
+            q = k[["R0", s]].dropna()
+            if q.empty:
+                continue
+            dif = (q["R0"] - q[s]).to_numpy()
+            lo, hi = np.percentile(dif[R05.boot_idx(len(dif))].mean(1), [2.5, 97.5])
+            rows.append({"soil": soil, "crop": crop, "fuente": s, "n": len(q), "mae_pct_R0": q["R0"].mean(),
+                         "mae_pct_fuente": q[s].mean(), "mejora_puntos": dif.mean(), "ic_lo": lo, "ic_hi": hi})
+    return pd.DataFrame(rows)
+
+
 # --------------------------------------------------------------------------------------------- run
 def run():
     t0 = time.time()
@@ -401,6 +420,8 @@ def run():
     h["H52_1"]["cumple"] = bool(h["H52_1"]["delta"] < 0 and h["H52_1"]["ic95"][1] < 0 and abs(h["H52_1"]["delta"]) >= 1.0)
     h["H52_2"] = paired(w, "R6a", "R4", 2020, 2025)
     h["H52_2"]["cumple"] = bool(h["H52_2"]["delta"] < 0 and h["H52_2"]["ic95"][1] < 0)
+    h["frente_a_R2_2020_2025"] = [paired(w, s, "R2", 2020, 2023 if s == "R5" else 2025) for s in SOURCES
+                                  if s != "R2" and w[s].notna().any()]
     h["pares_informativos"] = [paired(w, a, b, y0, y1) for a, b, (y0, y1) in (
         ("R8", "R0", (2023, 2025)), ("R8", "R2", (2023, 2025)), ("R4", "R2", (2026, 2026)),
         ("R6a", "R4", (2026, 2026)), ("R8", "R0", (2026, 2026)), ("R6a", "R6", (2020, 2025)),
@@ -416,9 +437,16 @@ def run():
     rs.to_csv(RESULTS / "riego_2023_2025.csv", index=False, float_format="%.3f")
     riego_summary(u, srcs, 2026, 2026).to_csv(RESULTS / "riego_2026.csv", index=False, float_format="%.3f")
     riego_summary(u, srcs, 2020, 2025).to_csv(RESULTS / "riego_2020_2025.csv", index=False, float_format="%.3f")
-    mejora = {r.crop: float(getattr(r, f"mae_pct_R0") - getattr(r, f"mae_pct_{r8}")) for r in rs.itertuples()}
+    # H52.3: solo las unidades comunes a R8 y R0 (regla del README), no a todas las fuentes
+    par = riego_pairs(u, srcs, 2023, 2025)
+    par.to_csv(RESULTS / "riego_pares_R0_2023_2025.csv", index=False, float_format="%.3f")
+    riego_pairs(u, srcs, 2020, 2025).to_csv(RESULTS / "riego_pares_R0_2020_2025.csv", index=False, float_format="%.3f")
+    riego_pairs(u, srcs, 2026, 2026).to_csv(RESULTS / "riego_pares_R0_2026.csv", index=False, float_format="%.3f")
+    h52 = par[(par.fuente == r8) & (par.soil == SOIL)]
+    mejora = {r.crop: float(r.mejora_puntos) for r in h52.itertuples()}
     n_ok = sum(v >= 2.0 for v in mejora.values())
-    h["H52_3"] = {"R8": r8, "periodo": "2023-2025", "suelo": SOIL, "mejora_puntos_por_cultivo": mejora,
+    h["H52_3"] = {"R8": r8, "periodo": "2023-2025", "suelo": SOIL,
+                  "n_unidades": int(h52.n.min()) if len(h52) else 0, "mejora_puntos_por_cultivo": mejora,
                   "cultivos_con_mejora_>=2": n_ok, "cumple": bool(n_ok >= 4)}
     h["excluidos_AEMET_<2km"] = excl
     h["segundos"] = round(time.time() - t0, 1)

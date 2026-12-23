@@ -56,6 +56,16 @@ class TestEstudio052(unittest.TestCase):
         self.assertAlmostEqual(lo, -2.0)
         self.assertAlmostEqual(hi, -2.0)
 
+    def test_riego_pairs_unidades_comunes_a_dos(self):
+        import pandas as pd
+        rows = [("IB01", y, r, e) for y in (2023, 2024) for r, e in (("R0", 0.10), ("R4", -0.04))]
+        rows.append(("IB01", 2023, "R5", 0.01))  # R5 acaba en 2023: no debe quitar 2024 al par R4-R0
+        u = pd.DataFrame(rows, columns=["station_code", "year", "rain", "e"]).assign(soil="s", crop="c", valida=True)
+        p = self.M.riego_pairs(u, ["R0", "R4", "R5"], 2023, 2025).set_index("fuente")
+        self.assertEqual(p.loc["R4", "n"], 2)
+        self.assertEqual(p.loc["R5", "n"], 1)
+        self.assertAlmostEqual(p.loc["R4", "mejora_puntos"], 6.0)
+
     def test_select_r8_common_weeks(self):
         import numpy as np
         import pandas as pd
