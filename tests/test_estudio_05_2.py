@@ -66,6 +66,12 @@ class TestEstudio052(unittest.TestCase):
         self.assertEqual(p.loc["R5", "n"], 1)
         self.assertAlmostEqual(p.loc["R4", "mejora_puntos"], 6.0)
 
+    def test_adenda2_combina_radar_y_pluviometros(self):
+        import pandas as pd
+        A = _load("adenda2_052", ROOT / "studies/05_2_lluvia_sin_estacion/adenda2.py")
+        r = A.combine(pd.Series([0.0, None, 5.0]), pd.Series([2.0, 3.0, 4.0]))
+        self.assertEqual(list(r), [0.0, 3.0, 5.0])  # el 0 del radar es dato, no hueco
+
     def test_select_r8_common_weeks(self):
         import numpy as np
         import pandas as pd

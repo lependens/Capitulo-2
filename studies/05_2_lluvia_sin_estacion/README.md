@@ -1,8 +1,8 @@
 # Estudio 05.2: la lluvia de una finca sin pluviómetro (Baleares)
 
-Estado: **EJECUTADO (2026-12-23), salvo H52.3, que no es evaluable con las reglas fijadas y espera una decisión de Josep** (ver «Resultados»). Criterios congelados en [`config/thresholds_v5_2.json`](../../config/thresholds_v5_2.json) y su adenda [`thresholds_v5_2_1.json`](../../config/thresholds_v5_2_1.json). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EJECUTADO (2026-12-23), con la adenda 2 (post hoc)** (ver «Resultados» y «Adenda 2»). Criterios congelados en [`config/thresholds_v5_2.json`](../../config/thresholds_v5_2.json) y sus adendas [1](../../config/thresholds_v5_2_1.json) y [2](../../config/thresholds_v5_2_2.json). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
-**En una frase:** sumar los pluviómetros de AEMET a los de SIAR baja el error semanal de la lluvia de 4,5 a 3,6 mm (Open-Meteo: 5,8), pero no llega al umbral de 1 mm (H52.1 no); el radar ajustado no mejora de forma demostrable a esos pluviómetros (H52.2 no), y el efecto en el riego de la fuente elegida, el radar ajustado, no se puede evaluar porque le faltan demasiados días.
+**En una frase:** sumar los pluviómetros de AEMET a los de SIAR baja el error semanal de la lluvia de 4,5 a 3,6 mm (Open-Meteo: 5,8), pero no llega al umbral de 1 mm (H52.1 no); el radar ajustado no mejora de forma demostrable a esos pluviómetros (H52.2 no), y el efecto en el riego de la fuente elegida, el radar ajustado, no se puede evaluar porque le faltan demasiados días. Combinado con los pluviómetros (adenda 2, post hoc) cumple el criterio de riego por la mínima, pero los pluviómetros solos dan un riego igual o mejor.
 
 ## Por qué
 
@@ -185,3 +185,27 @@ R4 mejora ≥ 2 puntos en 5 de 6 cultivos (el tomate, justo en el límite), pero
 ## Adenda 2 (2026-12-23, congelada antes de calcular la combinación)
 
 Josep elige la opción A. [`config/thresholds_v5_2_2.json`](../../config/thresholds_v5_2_2.json) define **R8b: radar ajustado (R6a) los días que lo hay y SIAR + AEMET (R4) los demás**, sin límite de días rellenos y con el criterio de H52.3 (≥ 2 puntos en ≥ 4 de 6 cultivos, 2023–2025, franco arenoso). **Es una prueba posterior a los resultados:** el riego con R4 ya se conocía; el de R8b, no. H52.3 original queda como no evaluable.
+
+### Resultado de la adenda 2
+
+`python studies/05_2_lluvia_sin_estacion/adenda2.py` (`results/adenda2*`). El 84 % de los días de 2023–2025 vienen del radar y el resto de R4. Error absoluto medio del riego anual, 23 año-estaciones, franco arenoso, 2023–2025:
+
+| Cultivo | R0 Open-Meteo | R8b combinada | R4 SIAR + AEMET | Mejora de R8b sobre R0, puntos [IC 95 %] | Mejora de R8b sobre R4 |
+|---|---|---|---|---|---|
+| Almendro | 12,8 % | 10,8 % | 9,5 % | **2,1** [−2,8; 6,6] | −1,3 |
+| Césped | 9,7 % | 9,2 % | 7,8 % | 0,4 [−4,2; 5,1] | −1,4 |
+| Cítricos | 18,1 % | 13,7 % | 12,9 % | **4,4** [−2,7; 11,0] | −0,9 |
+| Olivo | 17,2 % | 14,7 % | 12,3 % | **2,5** [−7,1; 10,9] | −2,4 |
+| Tomate de verano | 7,7 % | 7,0 % | 5,7 % | 0,6 [−2,4; 3,5] | −1,4 |
+| Viña | 16,2 % | 13,4 % | 8,4 % | **2,7** [−6,2; 10,1] | −5,0 |
+
+- **H52.3b se cumple por la mínima:** ≥ 2 puntos en 4 de 6 cultivos, justo los exigidos, y el almendro queda en 2,06. El criterio usa la estimación puntual; los seis IC incluyen el 0.
+- **El radar no añade nada a los pluviómetros.** R8b riega peor que R4 en los 6 cultivos en 2023–2025 (todos los IC incluyen el 0) y su error semanal es el mismo: 3,56 frente a 3,55 mm (+0,02 [−0,33; +0,34]). Es coherente con H52.2.
+- **2026 (8 unidades) no lo confirma con claridad:** R8b mejora a Open-Meteo en 4 cultivos, pero empeora en olivo (−7,0) y viña (−2,2).
+- **Error semanal de R8b frente a Open-Meteo:** 3,60 frente a 5,85 mm en 2020–2025 (−2,24 [−2,58; −1,91]).
+
+**Regla 1, aplicada a la letra:** H52.3b se cumple, luego el servicio usaría R8b y publicaría su error semanal, 3,6 mm.
+
+**Recomendación del estudio, que se aparta de la letra y decide Josep:** usar **R4 (SIAR + AEMET)**. Da el mismo error semanal y un riego igual o mejor, y evita depender de OPERA, que en 2026 no cubre Ibiza ni Formentera dos de cada tres días. Tiene en contra que se elige con los resultados a la vista y que H52.1 no llegó a su umbral.
+
+**Control y corrección.** El primer cálculo leía la tabla diaria redondeada a 3 decimales y no reproducía el balance publicado (hasta 5,8 mm de riego de diferencia, porque el balance riega por umbral). Con las series completas la diferencia es de 0,00005 mm. Las mejoras son iguales hasta la centésima y el veredicto no cambia.
