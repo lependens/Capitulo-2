@@ -180,7 +180,7 @@ R4 mejora ≥ 2 puntos en 5 de 6 cultivos (el tomate, justo en el límite), pero
 - La red AEMET son 44 estaciones automáticas, sin colaboradores, y su día va de 07 a 07 h.
 - R6a solo se evalúa en semanas con el radar completo; no se sabe cómo le iría en las demás. Los huecos de Ibiza y Formentera en 2026 lo hacen poco fiable como fuente única.
 - EURADCLIM puede incluir pluviómetros de AEMET cercanos a las estaciones evaluadas.
-- **Por comprobar:** con cuántos días de retraso publica AEMET los valores diarios. Si es de varios días, R4 no serviría para la semana recién terminada.
+- **Retraso de AEMET (una sola comprobación, 2026-12-23 por la tarde):** el último día publicado era el 20, unos 3 días de retraso, con 41–42 estaciones de Baleares. R4 completa de una semana lunes–domingo estaría hacia el miércoles; hasta entonces, los últimos días solo tendrían SIAR (R2).
 
 ## Adenda 2 (2026-12-23, congelada antes de calcular la combinación)
 
