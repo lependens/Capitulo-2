@@ -20,6 +20,7 @@ import gzip
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -280,6 +281,31 @@ def imerg_day(day, hdr):
     return day, None, None
 
 
+def imerg_parse(txt):
+    """Respuesta .ascii de OPeNDAP -> {(lon, lat) del centro de celda, redondeados a 0,01: mm}. Error si no hay rejilla."""
+    lats, grid = None, {}
+    for line in txt.splitlines():
+        line = line.strip()
+        if line.startswith("precipitation.lat,"):
+            lats = [round(float(x), 2) for x in line.split(",")[1:]]
+            continue
+        m = re.match(r"precipitation\.precipitation\[precipitation\.time=[^\]]*\]\[precipitation\.lon=([-\d.]+)\],(.*)", line)
+        if m:
+            vals = [float(x) for x in m.group(2).split(",")]
+            if lats is None or len(vals) != len(lats):
+                raise ValueError("IMERG: fila sin latitudes o de otra longitud")
+            for la, v in zip(lats, vals):
+                grid[(round(float(m.group(1)), 2), la)] = v
+    if len(grid) != (LON1 - LON0 + 1) * (LAT1 - LAT0 + 1):
+        raise ValueError(f"IMERG: {len(grid)} celdas leidas, se esperaban {(LON1 - LON0 + 1) * (LAT1 - LAT0 + 1)}")
+    return grid
+
+
+def imerg_cell(lat, lon):
+    """Centro de la celda de 0,1 grados que contiene el punto."""
+    return round(math.floor(lon * 10 + 1e-9) / 10 + 0.05, 2), round(math.floor(lat * 10 + 1e-9) / 10 + 0.05, 2)
+
+
 def imerg(out, year=None):
     tok = os.environ["EARTHDATA_TOKEN"].strip()
     hdr = {"Authorization": f"Bearer {tok}"}
@@ -287,32 +313,34 @@ def imerg(out, year=None):
     d0 = dt.date(year or 2020, 1, 1)
     d1 = min(dt.date(year, 12, 31), END) if year else END
     days = [d0 + dt.timedelta(days=i) for i in range((d1 - d0).days + 1)]
+    got = {}
+    for ronda in range(4):  # rondas de repesca de los dias que fallan
+        todo = [d for d in days if d not in got]
+        if not todo:
+            break
+        if ronda:
+            log(f"IMERG: repesca {ronda}, {len(todo)} dias")
+            time.sleep(120)
+        with cf.ThreadPoolExecutor(3) as ex:
+            for n, (day, fn, b) in enumerate(ex.map(lambda d: imerg_day(d, hdr), todo)):
+                if b is not None:
+                    got[day] = (fn, sha(b), imerg_parse(b.decode()))
+                if n % 100 == 0:
+                    log(f"  IMERG {day}: {fn} {'ok' if b is not None else 'FALLO'}")
     rows, man = [], []
-    with cf.ThreadPoolExecutor(12) as ex:
-        for n, (day, fn, b) in enumerate(ex.map(lambda d: imerg_day(d, hdr), days)):
-            if b is None:
-                man.append((str(day), fn or "", "", "sin fichero"))
-                continue
-            man.append((str(day), fn, sha(b), ""))
-            # formato ascii: lineas "precipitation[0][i], v0, v1, ..." con i indice de lon relativo
-            grid = {}
-            for line in b.decode().splitlines():
-                m = re.match(r"(?:precipitation\.)?precipitation\[0\]\[(\d+)\],\s*(.*)", line.strip())
-                if m:
-                    k = int(m.group(1))
-                    grid[k - LON0 if k >= LON0 else k] = [float(x) for x in m.group(2).split(",")]
-            if n == 0:
-                log("IMERG respuesta de ejemplo:", b[:600].decode(errors="replace"))
-            for code, (lat, lon) in pts.items():
-                i, j = int((lon + 180) / 0.1) - LON0, int((lat + 90) / 0.1) - LAT0
-                v = grid.get(i, [])[j] if j < len(grid.get(i, [])) else None
-                rows.append((code, str(day), "" if v is None or v < 0 else f"{v:.2f}"))
-            if n % 200 == 0:
-                log(f"  IMERG {day}: {fn}")
+    for day in days:
+        fn, h, grid = got.get(day, ("", "", None))
+        man.append((str(day), fn, h, "" if grid else "sin fichero"))
+        for code, (lat, lon) in pts.items():
+            v = grid[imerg_cell(lat, lon)] if grid else None
+            rows.append((code, str(day), "" if v is None or v < 0 else f"{v:.3f}"))
     sfx = f"_{year}" if year else ""
     write_gz_csv(os.path.join(out, f"imerg/imerg_daily{sfx}.csv.gz"), ["point", "date", "precip_mm"], rows)
     write_gz_csv(os.path.join(out, f"imerg/manifest_imerg{sfx}.csv.gz"), ["date", "file", "sha256_respuesta", "error"], man)
-    log(f"IMERG: {len(rows)} punto-dias; dias sin fichero {sum(1 for m in man if m[3])}")
+    log(f"IMERG {year or ''}: {sum(1 for r in rows if r[2])}/{len(rows)} punto-dias con dato; dias sin fichero "
+        f"{len(days) - len(got)}: {[str(d) for d in days if d not in got][:20]}")
+    if len(got) < 0.95 * len(days):
+        raise SystemExit("IMERG: faltan mas del 5 % de los dias")
 
 
 # ---------------------------------------------------------------------------------- Open-Meteo 2026
