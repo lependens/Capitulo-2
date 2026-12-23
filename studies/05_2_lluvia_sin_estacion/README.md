@@ -85,6 +85,7 @@ Código: `run.py` (importa el balance y el bootstrap del 05 y la IDW del 05.1); 
 - **R8** = la de menor MAE semanal en 2020–2022 entre R3, R4, R6, R6a y R7, en las semanas comunes a todas.
 - **Periodos.** H52.1 y H52.2: 2020–2025. H52.3: 2023–2025 (años no usados para elegir R8). 2026: confirmación descriptiva.
 - **Balance.** El del 05 (Kc simple, 6 cultivos, 2 suelos) con la ET0 de HGB-S0 (F1) y cada lluvia, frente a PM y la lluvia SIAR (relleno del 05). 2020–2025 seguido; 2026 desde Dr = 0 hasta el 31 de octubre. Los huecos de una fuente se rellenan con R2 y se cuentan: el año-estación con más de 18 días rellenos queda fuera para esa fuente. Unidades válidas como en el 05 (≤ 36 días fuera de la cohorte). H52.3, con `franco_arenoso` y en las unidades comunes a R8 y R0.
+- **Corrección del 2026-12-23, antes de ver resultados.** El código exigía a cada unidad de riego tener todas las fuentes, lo que dejaba H52.3 solo en 2023 (fin de EURADCLIM), en contra de la regla anterior. Ahora compara cada fuente con R0 en las unidades comunes a las dos (`riego_pairs`). También se corrige el lector de IMERG, que no reconocía el formato de OPeNDAP y dejaba la serie vacía sin avisar. Desde 2026 los ficheros de IMERG son V07C; hasta entonces, V07B.
 
 ## Riesgos
 
