@@ -339,14 +339,32 @@ def imerg4(out):
         log(f"IMERG {day}: {fn}; {time.time() - t0:.0f} s; {(b or b'')[:400]!r}")
 
 
+def latencia_aemet(out):
+    """Ultimo dia publicado de los valores climatologicos diarios en Baleares (retraso de R4 en un servicio)."""
+    key = os.environ.get("AEMET_API_KEY", "").strip()
+    hoy = dt.datetime.now(dt.timezone.utc).date()
+    ini = hoy - dt.timedelta(days=13)
+    st, desc, data = aemet_call(f"/valores/climatologicos/diarios/datos/fechaini/{ini}T00:00:00UTC/"
+                                f"fechafin/{hoy}T23:59:59UTC/todasestaciones", key)
+    log(f"AEMET latencia, peticion del {hoy}: {st} {desc}")
+    if data is None:
+        return
+    n = {}
+    for r in json.loads(data.decode("latin-1")):
+        if "BALEAR" in (r.get("provincia") or "").upper() and r.get("prec") not in (None, ""):
+            n[r["fecha"]] = n.get(r["fecha"], 0) + 1
+    log("  estaciones de Baleares con prec por dia:", dict(sorted(n.items())))
+
+
 def main():
     out = sys.argv[1]
     what = sys.argv[2] if len(sys.argv) > 2 else "todo"
     os.makedirs(out, exist_ok=True)
     for name, fn in (("opera", opera), ("euradclim", euradclim), ("imerg", imerg), ("aemet", aemet),
                      ("opera2", opera2), ("euradclim2", euradclim2), ("imerg2", imerg2),
-                     ("opera3", opera3), ("euradclim3", euradclim3), ("imerg4", imerg4)):
-        if what == name or (what == "todo" and not name.endswith("2")) or (what == "fase0b" and name.endswith("2")) or (what == "fase0c" and name.endswith("3")):
+                     ("opera3", opera3), ("euradclim3", euradclim3), ("imerg4", imerg4),
+                     ("latencia_aemet", latencia_aemet)):
+        if what == name or (what == "todo" and name in ("opera", "euradclim", "imerg", "aemet")) or (what == "fase0b" and name.endswith("2")) or (what == "fase0c" and name.endswith("3")):
             log(f"===== {name}")
             try:
                 fn(out)
