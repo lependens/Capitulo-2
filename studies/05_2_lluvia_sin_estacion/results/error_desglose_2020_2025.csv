@@ -1,0 +1,190 @@
+por,grupo,fuente,n,mae,rmse,sesgo
+station_code,IB01,R0,313,5.702,15.326,-0.870
+station_code,IB01,R1,313,4.503,11.346,-2.495
+station_code,IB01,R2,313,4.485,11.239,-1.979
+station_code,IB01,R3,313,3.398,8.083,-0.433
+station_code,IB01,R4,313,3.365,8.046,-0.476
+station_code,IB01,R5,198,4.039,10.216,-0.987
+station_code,IB01,R6,173,5.684,14.731,-3.836
+station_code,IB01,R6a,173,2.907,9.179,-1.120
+station_code,IB01,R7,313,22.325,29.577,20.356
+station_code,IB02,R0,283,6.074,10.508,0.138
+station_code,IB02,R1,283,5.196,11.190,2.285
+station_code,IB02,R2,283,3.116,6.280,-0.088
+station_code,IB02,R3,283,3.520,7.605,0.100
+station_code,IB02,R4,283,3.373,7.209,0.083
+station_code,IB02,R5,200,3.023,5.690,0.479
+station_code,IB02,R6,180,4.360,8.461,-2.724
+station_code,IB02,R6a,180,3.294,6.442,-0.086
+station_code,IB02,R7,283,8.655,15.022,3.718
+station_code,IB03,R0,313,6.320,12.954,0.681
+station_code,IB03,R1,313,4.232,11.387,-0.926
+station_code,IB03,R2,313,3.814,10.032,-0.459
+station_code,IB03,R3,313,4.020,11.069,0.093
+station_code,IB03,R4,313,3.783,10.315,0.037
+station_code,IB03,R5,200,2.930,6.026,1.077
+station_code,IB03,R6,187,4.107,8.212,-2.702
+station_code,IB03,R6a,187,2.583,4.998,-0.400
+station_code,IB03,R7,313,8.617,16.255,3.987
+station_code,IB04,R0,301,5.260,9.699,1.670
+station_code,IB04,R1,301,4.263,10.009,0.738
+station_code,IB04,R2,301,3.758,8.374,1.786
+station_code,IB04,R3,301,3.534,7.799,1.569
+station_code,IB04,R4,301,3.477,7.676,1.590
+station_code,IB04,R5,188,2.763,6.739,0.047
+station_code,IB04,R6,167,3.456,8.785,-2.546
+station_code,IB04,R6a,167,2.979,7.703,-0.916
+station_code,IB04,R7,301,8.579,15.157,6.034
+station_code,IB05,R0,307,5.913,9.986,1.606
+station_code,IB05,R1,307,4.261,11.485,0.942
+station_code,IB05,R2,307,4.168,10.071,1.020
+station_code,IB05,R3,307,4.320,9.636,0.611
+station_code,IB05,R4,307,4.177,9.004,0.668
+station_code,IB05,R5,194,3.120,6.499,0.874
+station_code,IB05,R6,176,4.458,9.375,-3.214
+station_code,IB05,R6a,176,3.445,7.760,-1.112
+station_code,IB05,R7,307,9.126,16.098,5.007
+station_code,IB06,R0,311,7.491,13.276,0.742
+station_code,IB06,R1,311,5.251,11.048,-1.968
+station_code,IB06,R2,311,5.349,11.717,-2.615
+station_code,IB06,R3,311,3.889,8.730,-0.447
+station_code,IB06,R4,311,3.877,8.666,-0.548
+station_code,IB06,R5,200,3.861,8.988,-0.284
+station_code,IB06,R6,191,5.224,10.274,-3.528
+station_code,IB06,R6a,191,3.538,7.007,-1.404
+station_code,IB06,R7,311,7.997,14.640,1.392
+station_code,IB08,R0,296,6.219,10.952,-2.033
+station_code,IB08,R1,296,7.943,16.102,0.754
+station_code,IB08,R2,296,6.871,12.634,-1.923
+station_code,IB08,R3,296,4.370,8.557,-1.520
+station_code,IB08,R4,296,4.394,8.563,-1.540
+station_code,IB08,R5,160,3.408,6.952,-0.819
+station_code,IB08,R6,128,6.931,12.788,-5.954
+station_code,IB08,R6a,128,3.779,6.650,-1.258
+station_code,IB08,R7,296,30.968,37.217,30.515
+station_code,IB10,R0,293,5.090,9.422,0.520
+station_code,IB10,R1,293,4.141,9.504,-0.387
+station_code,IB10,R2,293,4.387,8.838,0.769
+station_code,IB10,R3,293,3.844,7.812,1.069
+station_code,IB10,R4,293,3.771,7.618,1.029
+station_code,IB10,R5,196,2.232,4.117,1.066
+station_code,IB10,R6,190,3.269,6.504,-1.642
+station_code,IB10,R6a,190,3.259,7.684,0.063
+station_code,IB10,R7,293,13.409,22.645,11.813
+station_code,IB11,R0,310,4.538,10.346,-0.227
+station_code,IB11,R1,310,4.516,11.390,2.494
+station_code,IB11,R2,310,4.318,10.205,2.429
+station_code,IB11,R3,310,2.417,4.914,-0.067
+station_code,IB11,R4,310,2.394,4.828,0.039
+station_code,IB11,R5,199,3.507,6.408,0.816
+station_code,IB11,R6,194,4.374,8.324,-2.079
+station_code,IB11,R6a,194,2.515,5.689,-0.107
+station_code,IB11,R7,310,7.360,13.861,4.586
+isla,Formentera,R0,310,4.538,10.346,-0.227
+isla,Formentera,R1,310,4.516,11.390,2.494
+isla,Formentera,R2,310,4.318,10.205,2.429
+isla,Formentera,R3,310,2.417,4.914,-0.067
+isla,Formentera,R4,310,2.394,4.828,0.039
+isla,Formentera,R5,199,3.507,6.408,0.816
+isla,Formentera,R6,194,4.374,8.324,-2.079
+isla,Formentera,R6a,194,2.515,5.689,-0.107
+isla,Formentera,R7,310,7.360,13.861,4.586
+isla,Ibiza,R0,313,5.702,15.326,-0.870
+isla,Ibiza,R1,313,4.503,11.346,-2.495
+isla,Ibiza,R2,313,4.485,11.239,-1.979
+isla,Ibiza,R3,313,3.398,8.083,-0.433
+isla,Ibiza,R4,313,3.365,8.046,-0.476
+isla,Ibiza,R5,198,4.039,10.216,-0.987
+isla,Ibiza,R6,173,5.684,14.731,-3.836
+isla,Ibiza,R6a,173,2.907,9.179,-1.120
+isla,Ibiza,R7,313,22.325,29.577,20.356
+isla,Mallorca,R0,1808,6.038,11.119,0.902
+isla,Mallorca,R1,1808,4.553,10.805,0.079
+isla,Mallorca,R2,1808,4.113,9.422,0.052
+isla,Mallorca,R3,1808,3.861,8.897,0.493
+isla,Mallorca,R4,1808,3.749,8.512,0.470
+isla,Mallorca,R5,1178,2.993,6.512,0.545
+isla,Mallorca,R6,1091,4.155,8.672,-2.725
+isla,Mallorca,R6a,1091,3.185,6.986,-0.637
+isla,Mallorca,R7,1808,9.373,16.831,5.281
+isla,Menorca,R0,296,6.219,10.952,-2.033
+isla,Menorca,R1,296,7.943,16.102,0.754
+isla,Menorca,R2,296,6.871,12.634,-1.923
+isla,Menorca,R3,296,4.370,8.557,-1.520
+isla,Menorca,R4,296,4.394,8.563,-1.540
+isla,Menorca,R5,160,3.408,6.952,-0.819
+isla,Menorca,R6,128,6.931,12.788,-5.954
+isla,Menorca,R6a,128,3.779,6.650,-1.258
+isla,Menorca,R7,296,30.968,37.217,30.515
+estacion_anio,invierno,R0,684,4.590,9.036,-0.726
+estacion_anio,invierno,R1,684,4.502,10.750,0.130
+estacion_anio,invierno,R2,684,3.936,8.579,-0.171
+estacion_anio,invierno,R3,684,3.474,7.680,-0.169
+estacion_anio,invierno,R4,684,3.378,7.469,-0.166
+estacion_anio,invierno,R5,422,2.865,6.836,-0.835
+estacion_anio,invierno,R6,444,5.358,10.719,-4.425
+estacion_anio,invierno,R6a,444,3.302,6.487,-0.996
+estacion_anio,invierno,R7,684,13.260,20.890,9.248
+estacion_anio,otono,R0,680,9.086,16.662,-0.928
+estacion_anio,otono,R1,680,7.946,15.729,0.351
+estacion_anio,otono,R2,680,7.468,14.218,-0.431
+estacion_anio,otono,R3,680,5.820,11.782,0.584
+estacion_anio,otono,R4,680,5.695,11.225,0.533
+estacion_anio,otono,R5,410,4.616,9.558,-0.035
+estacion_anio,otono,R6,369,6.768,13.468,-5.229
+estacion_anio,otono,R6a,369,5.126,10.919,-1.187
+estacion_anio,otono,R7,680,16.548,26.043,12.432
+estacion_anio,primavera,R0,680,6.175,9.531,2.235
+estacion_anio,primavera,R1,680,4.573,9.117,0.047
+estacion_anio,primavera,R2,680,4.036,7.633,-0.029
+estacion_anio,primavera,R3,680,3.541,6.276,-0.300
+estacion_anio,primavera,R4,680,3.458,6.122,-0.290
+estacion_anio,primavera,R5,448,3.433,6.480,0.774
+estacion_anio,primavera,R6,349,4.765,9.237,-3.360
+estacion_anio,primavera,R6a,349,3.274,5.985,-0.709
+estacion_anio,primavera,R7,680,14.259,21.572,11.948
+estacion_anio,verano,R0,683,3.561,9.320,0.430
+estacion_anio,verano,R1,683,2.636,9.721,-0.003
+estacion_anio,verano,R2,683,2.484,8.737,0.129
+estacion_anio,verano,R3,683,1.968,6.759,0.304
+estacion_anio,verano,R4,683,1.962,6.722,0.301
+estacion_anio,verano,R5,455,2.040,4.811,1.094
+estacion_anio,verano,R6,424,1.683,3.838,0.626
+estacion_anio,verano,R6a,424,1.059,3.286,0.134
+estacion_anio,verano,R7,683,7.852,16.209,5.080
+intensidad,1-10 mm,R0,813,5.257,8.102,3.976
+intensidad,1-10 mm,R1,813,3.464,7.064,1.556
+intensidad,1-10 mm,R2,813,3.388,6.451,2.005
+intensidad,1-10 mm,R3,813,2.905,5.119,1.449
+intensidad,1-10 mm,R4,813,2.857,5.023,1.466
+intensidad,1-10 mm,R5,513,2.416,3.905,1.181
+intensidad,1-10 mm,R6,444,2.606,3.700,-0.516
+intensidad,1-10 mm,R6a,444,2.365,3.890,0.106
+intensidad,1-10 mm,R7,813,13.213,20.204,12.387
+intensidad,10-30 mm,R0,515,8.336,10.819,-0.672
+intensidad,10-30 mm,R1,515,8.710,13.811,0.846
+intensidad,10-30 mm,R2,515,7.091,10.662,0.099
+intensidad,10-30 mm,R3,515,6.026,8.617,0.438
+intensidad,10-30 mm,R4,515,5.882,8.261,0.406
+intensidad,10-30 mm,R5,315,5.111,7.182,0.270
+intensidad,10-30 mm,R6,304,8.027,9.740,-6.802
+intensidad,10-30 mm,R6a,304,6.026,8.619,-1.269
+intensidad,10-30 mm,R7,515,19.048,26.903,14.212
+intensidad,<=1 mm,R0,1160,1.696,3.951,1.472
+intensidad,<=1 mm,R1,1160,0.780,3.121,0.631
+intensidad,<=1 mm,R2,1160,0.930,2.911,0.844
+intensidad,<=1 mm,R3,1160,0.718,2.251,0.435
+intensidad,<=1 mm,R4,1160,0.715,2.223,0.456
+intensidad,<=1 mm,R5,758,0.941,2.324,0.695
+intensidad,<=1 mm,R6,725,0.842,1.709,0.611
+intensidad,<=1 mm,R6a,725,0.500,1.451,0.189
+intensidad,<=1 mm,R7,1160,6.344,11.866,6.266
+intensidad,>30 mm,R0,239,22.658,31.289,-16.350
+intensidad,>30 mm,R1,239,21.700,30.219,-8.680
+intensidad,>30 mm,R2,239,19.773,27.240,-12.562
+intensidad,>30 mm,R3,239,15.850,23.080,-6.791
+intensidad,>30 mm,R4,239,15.448,22.296,-6.998
+intensidad,>30 mm,R5,149,13.460,19.789,-4.966
+intensidad,>30 mm,R6,113,26.944,32.168,-26.081
+intensidad,>30 mm,R6a,113,15.086,20.809,-7.689
+intensidad,>30 mm,R7,239,31.257,40.270,7.173

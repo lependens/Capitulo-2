@@ -1,6 +1,8 @@
 # Estudio 05.2: la lluvia de una finca sin pluviómetro (Baleares)
 
-Estado: **FASE 0 HECHA (2026-12-03); en espera de decisiones de Josep antes de las descargas de radar y satélite** (ver «Fase 0»). Los criterios se congelan al fusionar el PR que crea [`config/thresholds_v5_2.json`](../../config/thresholds_v5_2.json). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EJECUTADO (2026-12-23), salvo H52.3, que no es evaluable con las reglas fijadas y espera una decisión de Josep** (ver «Resultados»). Criterios congelados en [`config/thresholds_v5_2.json`](../../config/thresholds_v5_2.json) y su adenda [`thresholds_v5_2_1.json`](../../config/thresholds_v5_2_1.json). Prompt de ejecución en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+
+**En una frase:** sumar los pluviómetros de AEMET a los de SIAR baja el error semanal de la lluvia de 4,5 a 3,6 mm (Open-Meteo: 5,8), pero no llega al umbral de 1 mm (H52.1 no); el radar ajustado no mejora de forma demostrable a esos pluviómetros (H52.2 no), y el efecto en el riego de la fuente elegida, el radar ajustado, no se puede evaluar porque le faltan demasiados días.
 
 ## Por qué
 
@@ -97,3 +99,89 @@ Código: `run.py` (importa el balance y el bootstrap del 05 y la IDW del 05.1); 
 ## Adenda 1 (2026-12-07, congelada antes de comparar fuentes)
 
 [`config/thresholds_v5_2_1.json`](../../config/thresholds_v5_2_1.json) corrige los 5 errores de la fase 0: suelo `franco_arenoso`; verdad y R0 de 2026; cada fuente en sus semanas y comparaciones pareadas solo en semanas comunes; red AEMET de 44 automáticas; EURADCLIM e IMERG solo si hay credenciales.
+
+---
+
+# Resultados (ejecución del 2026-12-23)
+
+```
+python studies/05_2_lluvia_sin_estacion/run.py   # ~1 min en local; todo en results/
+```
+
+**Datos.** Todas las descargas tienen manifiesto con SHA256 y ningún error de lectura: OPERA 59.290 ficheros, EURADCLIM 48 (2020–2023), IMERG 2.496 (2020-01-01 a 2026-10-31), AEMET 44 estaciones. La primera comparación con la lluvia SIAR se hizo con todas ya en `main`. OPERA empieza a servir el producto nuevo (`ACRR`) el 2024-07-05 y el antiguo (`ACRR_QIND`) termina el 2024-12-09.
+
+**Control.** Una segunda cuenta desde los crudos, sin usar este código, da R4 − R2 = −0,861 mm/semana, frente a −0,857.
+
+## Error de la lluvia semanal, 2020–2025
+
+| Fuente | Semanas | MAE (mm) | RMSE (mm) | Sesgo | Diferencia de MAE con R2 [IC 95 %], semanas comunes |
+|---|---|---|---|---|---|
+| R0 Open-Meteo | 2.727 | 5,85 | 11,58 | +3 % | +1,37 [+0,99; +1,73] |
+| R1 SIAR vecina | 2.727 | 4,91 | 11,62 | +1 % | +0,43 [+0,19; +0,68] |
+| R2 IDW SIAR | 2.727 | 4,48 | 10,12 | −1 % | — |
+| R3 IDW AEMET | 2.727 | 3,70 | 8,41 | +1 % | −0,78 [−1,15; −0,40] |
+| **R4 IDW SIAR + AEMET** | 2.727 | **3,62** | 8,13 | +1 % | **−0,86 [−1,20; −0,51]** |
+| R5 EURADCLIM (2020–2023, no operativo) | 1.735 | 3,21 | 7,06 | +3 % | −1,12 [−1,45; −0,77] |
+| R6 OPERA crudo | 1.586 | 4,57 | 9,85 | −37 % | +0,61 [+0,24; +1,02] |
+| R6a OPERA ajustado | 1.586 | 3,12 | 7,09 | −8 % | −0,84 [−1,20; −0,47] |
+| R7 IMERG Late | 2.727 | 12,97 | 21,46 | +102 % | +8,50 [+6,65; +10,54] |
+
+**Los MAE de R5, R6 y R6a no se comparan directamente con los demás:** salen de otras semanas (R6a solo tiene el 58 %). La última columna sí es pareada.
+
+En 2026 (353 semanas, descriptivo) R4 da 3,31 mm frente a 4,46 de R2 (−1,15 [−1,79; −0,58]) y 5,96 de Open-Meteo.
+
+## Hipótesis
+
+| Hipótesis | Resultado | Veredicto |
+|---|---|---|
+| **H52.1** red densa: R4 − R2 < 0, IC < 0 y mejora ≥ 1 mm | −0,86 [−1,20; −0,51] mm/semana | **No se cumple.** La mejora es clara, pero queda 0,14 mm por debajo del umbral práctico |
+| **H52.2** el radar aporta: R6a − R4 < 0, IC < 0 | −0,16 [−0,38; +0,07], 1.586 semanas comunes. En 2026, +0,60 [−0,35; +1,62] | **No se cumple** |
+| **H52.3** riego: R8 mejora a R0 ≥ 2 puntos en ≥ 4 de 6 cultivos | R8 = R6a, con 0 unidades válidas en 2023–2025 | **No evaluable** (ni sí ni no) |
+
+**R8.** Con 2020–2022 (867 semanas comunes) gana R6a: 3,50 mm, frente a 3,65 de R4, 3,74 de R3, 5,02 de R6 y 12,27 de IMERG. En 2023–2025 mejora a Open-Meteo en 1,88 mm/semana [1,47; 2,31] (719 semanas).
+
+**Por qué H52.3 no es evaluable.** La regla escrita antes de los resultados descarta el año-estación con más de 18 días sin dato de la fuente. OPERA, con la exigencia de 24 de 24 horas, tiene entre 26 y 199 días sin dato en todos los de 2023–2025. Es un fallo de diseño del cálculo: se vio la cobertura de OPERA el 8 de diciembre y no se advirtió esta consecuencia. No se ha cambiado la regla.
+
+## Lo que se sabe del riego (informativo, no decide H52.3)
+
+Error absoluto medio del riego anual en 2023–2025, suelo franco arenoso, 23 año-estaciones:
+
+| Cultivo | R0 Open-Meteo | R4 SIAR + AEMET | Mejora en puntos [IC 95 %] |
+|---|---|---|---|
+| Almendro | 12,8 % | 9,5 % | 3,3 [−0,5; 7,0] |
+| Césped | 9,7 % | 7,8 % | 1,9 [−1,2; 5,1] |
+| Cítricos | 18,1 % | 12,9 % | 5,3 [−0,1; 10,8] |
+| Olivo | 17,2 % | 12,3 % | 4,8 [−1,2; 10,5] |
+| Tomate de verano | 7,7 % | 5,7 % | 2,0 [−0,4; 4,6] |
+| Viña | 16,2 % | 8,4 % | 7,7 [3,6; 11,8] |
+
+R4 mejora ≥ 2 puntos en 5 de 6 cultivos (el tomate, justo en el límite), pero solo en la viña el IC excluye el 0. En 2020–2025 (48 año-estaciones) la mejora baja a 0,9–3,6 puntos, con ≥ 2 en 3 de 6. En 2026 (8 unidades) mejora en 4 y empeora en olivo y viña.
+
+## Regla aplicada
+
+1. **H52.3 no evaluable:** la regla no se puede aplicar. **Mientras tanto el servicio sigue con la lluvia de Open-Meteo con aviso.**
+2. **H52.1 no:** según la regla, basta la red SIAR; no se justifica incorporar AEMET solo por el error de lluvia.
+3. **H52.2 no:** el radar no entra en el servicio.
+4. «Ninguna fuente supera a la IDW de SIAR en más de 1 mm/semana»: es cierto para todas las que el servicio puede usar (la mejor, R4, 0,86). Solo lo supera EURADCLIM (1,12), que acaba en 2023.
+
+**Dos tensiones de la propia regla, para decidir:** el punto 3 deja fuera el radar, pero R8, la fuente que tendría que entrar por el punto 1, es radar. Y el punto 1 mantiene Open-Meteo aunque la IDW de SIAR sola ya la mejora en 1,37 mm/semana.
+
+## Otras lecturas (informativas)
+
+- **Dónde gana la red densa.** Sobre todo donde SIAR tiene una sola estación: Formentera (4,32 → 2,39 mm), Menorca (6,87 → 4,39) e Ibiza (4,49 → 3,36). En Mallorca apenas (4,11 → 3,75). Son 1, 1, 1 y 6 estaciones.
+- **Semanas de más de 30 mm:** todas las fuentes se quedan cortas; R4 en 7 mm y Open-Meteo en 16.
+- **Días de lluvia (≥ 1 mm):** de cada 100 que anuncia Open-Meteo, 46 no lo son; con la IDW de SIAR, 30; con el radar ajustado, 21.
+- **IMERG** da el doble de lluvia que SIAR. El exceso va de 1,1 veces en IB06 a 3,4 en Menorca, así que no es un error de unidades. La causa no se ha estudiado; no sirve aquí tal cual.
+- **OPERA crudo** se queda un 37 % corto.
+
+## Salvedades
+
+- Nueve estaciones: el IC es por bloques estación-año, no por estación.
+- La red AEMET son 44 estaciones automáticas, sin colaboradores, y su día va de 07 a 07 h.
+- R6a solo se evalúa en semanas con el radar completo; no se sabe cómo le iría en las demás. Los huecos de Ibiza y Formentera en 2026 lo hacen poco fiable como fuente única.
+- EURADCLIM puede incluir pluviómetros de AEMET cercanos a las estaciones evaluadas.
+- **Por comprobar:** con cuántos días de retraso publica AEMET los valores diarios. Si es de varios días, R4 no serviría para la semana recién terminada.
+
+## Propuesta: adenda 2 (pendiente de Josep)
+
+Definir la fuente operativa como la usaría un servicio: **radar ajustado (R6a) los días que lo hay y R4 los demás**, sin límite de días rellenos y con la misma hipótesis (≥ 2 puntos en ≥ 4 de 6 cultivos, 2023–2025). **Esa combinación no se ha calculado**, para poder fijarla antes. Sería una prueba posterior a los resultados y habría que decirlo: ya se conoce el riego con R4. La alternativa es evaluar H52.3 con R4, la segunda en 2020–2022 y coherente con dejar fuera el radar, pero su resultado ya está a la vista en la tabla de arriba.
