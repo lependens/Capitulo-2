@@ -1,11 +1,22 @@
-  IMERG 2026-01-01 V07B: HTTP 401 en 0 s; b'<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>401 Unauthorized</title>\n</head><body>\n<h1>Unauth'
-  IMERG 2026-02-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2026-03-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2026-04-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2026-05-01 V07B: HTTP 401 en 0 s; b'<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>401 Unauthorized</title>\n</head><body>\n<h1>Unauth'
-  IMERG 2026-06-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2026-07-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2026-08-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2026-09-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2026-10-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-IMERG: 0 punto-dias; dias sin fichero 304
+  IMERG 2026-01-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260101-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-01-01: 3B-DAY-L.MS.MRG.3IMERG.20260101-S000000-E235959.V07B.nc4 ok
+  IMERG 2026-02-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260201-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-03-01 V07B: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260301-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-04-01 V07B: HTTP 404 en 1 s; b'\n\n\n\n\n\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transition'
+  IMERG 2026-04-01 V07C: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260401-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-04-11: 3B-DAY-L.MS.MRG.3IMERG.20260411-S000000-E235959.V07C.nc4 ok
+  IMERG 2026-05-01 V07B: HTTP 404 en 2 s; b'\n\n\n\n\n\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transition'
+  IMERG 2026-05-01 V07C: HTTP 200 en 4 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260501-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-06-01 V07B: HTTP 404 en 1 s; b'\n\n\n\n\n\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transition'
+  IMERG 2026-06-01 V07C: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260601-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-07-01 V07B: HTTP 404 en 2 s; b'\n\n\n\n\n\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transition'
+  IMERG 2026-07-01 V07C: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260701-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-07-20: 3B-DAY-L.MS.MRG.3IMERG.20260720-S000000-E235959.V07C.nc4 ok
+  IMERG 2026-08-01 V07B: HTTP 404 en 1 s; b'\n\n\n\n\n\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transition'
+  IMERG 2026-08-01 V07C: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260801-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-09-01 V07B: HTTP 404 en 1 s; b'\n\n\n\n\n\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transition'
+  IMERG 2026-09-01 V07C: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20260901-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-10-01 V07B: HTTP 404 en 1 s; b'\n\n\n\n\n\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transition'
+  IMERG 2026-10-01 V07C: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20261001-S000000-E235959.V07C.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2026-10-28: 3B-DAY-L.MS.MRG.3IMERG.20261028-S000000-E235959.V07C.nc4 ok
+IMERG 2026: 2736/2736 punto-dias con dato; dias sin fichero 0: []

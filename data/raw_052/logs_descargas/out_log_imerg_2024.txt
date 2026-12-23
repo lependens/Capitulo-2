@@ -1,13 +1,19 @@
-  IMERG 2024-01-01 V07B: HTTP 401 en 0 s; b'<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>401 Unauthorized</title>\n</head><body>\n<h1>Unauth'
-  IMERG 2024-02-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-03-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-04-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-05-01 V07B: HTTP 0 en 320 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-06-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-07-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-08-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-09-01 V07B: HTTP 0 en 330 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-10-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-11-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-  IMERG 2024-12-01 V07B: HTTP 0 en 410 s; b'<urlopen error [Errno 101] Network is unreachable>'
-IMERG: 0 punto-dias; dias sin fichero 366
+  IMERG 2024-01-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240101-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-01-01: 3B-DAY-L.MS.MRG.3IMERG.20240101-S000000-E235959.V07B.nc4 ok
+  IMERG 2024-02-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240201-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-03-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240301-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-04-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240401-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-04-10: 3B-DAY-L.MS.MRG.3IMERG.20240410-S000000-E235959.V07B.nc4 ok
+  IMERG 2024-05-01 V07B: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240501-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-06-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240601-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-07-01 V07B: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240701-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-07-19: 3B-DAY-L.MS.MRG.3IMERG.20240719-S000000-E235959.V07B.nc4 ok
+  IMERG 2024-08-01 V07B: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240801-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-09-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20240901-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-10-01 V07B: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20241001-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-10-27: 3B-DAY-L.MS.MRG.3IMERG.20241027-S000000-E235959.V07B.nc4 ok
+  IMERG 2024-11-01 V07B: HTTP 200 en 2 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20241101-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+  IMERG 2024-12-01 V07B: HTTP 200 en 1 s; b'Dataset: 3B-DAY-L.MS.MRG.3IMERG.20241201-S000000-E235959.V07B.nc4\nprecipitation.lat, 38.45, 38.55, 38.65, 38.75, 38.85, '
+IMERG: repesca 1, 1 dias
+  IMERG 2024-04-18: 3B-DAY-L.MS.MRG.3IMERG.20240418-S000000-E235959.V07B.nc4 ok
+IMERG 2024: 3294/3294 punto-dias con dato; dias sin fichero 0: []
