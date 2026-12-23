@@ -276,6 +276,23 @@ def error_tables(d, w, periods):
     return pd.DataFrame(rows)
 
 
+def desgloses(w):
+    """MAE y sesgo semanales 2020-2025 por estacion, isla, estacion del anio e intensidad (informativo)."""
+    x = w[(w.year >= 2020) & (w.year <= 2025)].copy()
+    x["isla"] = x.station_code.map({"IB01": "Ibiza", "IB11": "Formentera", "IB08": "Menorca"}).fillna("Mallorca")
+    x["estacion_anio"] = x.semana.str[5:7].astype(int).map(
+        lambda m: {0: "invierno", 1: "primavera", 2: "verano", 3: "otono"}[m % 12 // 3])
+    x["intensidad"] = pd.cut(x.verdad, [-1, 1, 10, 30, 1e9], labels=["<=1 mm", "1-10 mm", "10-30 mm", ">30 mm"]).astype(str)
+    rows = []
+    for by in ("station_code", "isla", "estacion_anio", "intensidad"):
+        for k, g in x.groupby(by):
+            for s in SOURCES:
+                q = g.dropna(subset=[s])
+                if len(q):
+                    rows.append({"por": by, "grupo": k, "fuente": s, **basic((q[s] - q.verdad).to_numpy())})
+    return pd.DataFrame(rows)
+
+
 def coverage(d, w):
     rows = []
     for st, g in w.groupby("station_code"):
@@ -425,7 +442,7 @@ def run():
     h["pares_informativos"] = [paired(w, a, b, y0, y1) for a, b, (y0, y1) in (
         ("R8", "R0", (2023, 2025)), ("R8", "R2", (2023, 2025)), ("R4", "R2", (2026, 2026)),
         ("R6a", "R4", (2026, 2026)), ("R8", "R0", (2026, 2026)), ("R6a", "R6", (2020, 2025)),
-        ("R5", "R4", (2020, 2023)))
+        ("R5", "R4", (2020, 2023)), ("R4", "R0", (2020, 2025)), ("R4", "R0", (2026, 2026)))
         if w[a].notna().any() and w[b].notna().any()]
 
     _, crops, soils = B.load_config()
@@ -447,7 +464,12 @@ def run():
     n_ok = sum(v >= 2.0 for v in mejora.values())
     h["H52_3"] = {"R8": r8, "periodo": "2023-2025", "suelo": SOIL,
                   "n_unidades": int(h52.n.min()) if len(h52) else 0, "mejora_puntos_por_cultivo": mejora,
-                  "cultivos_con_mejora_>=2": n_ok, "cumple": bool(n_ok >= 4)}
+                  "cultivos_con_mejora_>=2": n_ok,
+                  "evaluable": bool(len(h52)), "cumple": bool(n_ok >= 4) if len(h52) else None}
+    if not len(h52):
+        h["H52_3"]["motivo"] = (f"{r8} tiene mas de {MAX_FILLED} dias sin dato en todas las unidades estacion-anio de "
+                                "2023-2025: ninguna es valida con la regla fijada antes de los resultados")
+    desgloses(w).to_csv(RESULTS / "error_desglose_2020_2025.csv", index=False, float_format="%.3f")
     h["excluidos_AEMET_<2km"] = excl
     h["segundos"] = round(time.time() - t0, 1)
     (RESULTS / "hipotesis.json").write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
