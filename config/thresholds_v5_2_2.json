@@ -1,0 +1,22 @@
+{
+  "_comment": "Adenda 2 a thresholds_v5_2.json (estudio 05.2), aprobada por Josep el 2026-12-23 (opcion A). POST HOC: se escribe despues de ver los resultados del 05.2 (H52_1, H52_2, y el riego de R4), pero ANTES de calcular la fuente combinada R8b. Motivo: R8 = R6a deja H52_3 sin unidades evaluables por los huecos de OPERA.",
+  "version": "5.2.2",
+  "status": "CONGELADO",
+  "amends": "config/thresholds_v5_2.json",
+  "post_hoc": true,
+  "source": {
+    "R8b_combinada": "cada dia: R6a (OPERA ajustado) si tiene dato ese dia; si no, R4 (IDW de SIAR + AEMET). Sin parametros. R6a y R4 son los ya calculados, sin cambios"
+  },
+  "validity": "Sin limite de dias rellenos (R4 siempre tiene dato). Se mantiene el resto: <= 36 dias fuera de la cohorte y unidades comunes con R0",
+  "hypothesis": {
+    "H52_3b": "R8b frente a R0 (Open-Meteo) en el error absoluto medio del riego neto anual: mejora >= 2 puntos en al menos 4 de 6 cultivos, suelo franco_arenoso, 2023-2025, balance del 05 con ET0 HGB-S0. Mismo criterio que H52_3: decide la estimacion puntual y se informa el IC 95 % (bootstrap estacion-anio, 2000 replicas, semilla 20261126)"
+  },
+  "rule": "La regla 1 de thresholds_v5_2.json se aplica tal cual con R8b en el lugar de R8. Las reglas 2 a 4 y los veredictos de H52_1 y H52_2 no cambian. H52_3 original queda como no evaluable",
+  "informative": [
+    "R8b - R4 en error de riego y en MAE semanal: si la parte de radar anade algo a la combinacion",
+    "MAE semanal de R8b frente a R0, R2 y R4",
+    "2020-2025, 2026 y suelo franco_arcilloso",
+    "fraccion de dias de R8b que vienen del radar, por estacion y anio"
+  ],
+  "disclosure": "El informe dice que es una prueba posterior a los resultados y que el riego con R4 (>= 2 puntos en 5 de 6 cultivos en 2023-2025) ya se conocia"
+}

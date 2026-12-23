@@ -182,6 +182,6 @@ R4 mejora ≥ 2 puntos en 5 de 6 cultivos (el tomate, justo en el límite), pero
 - EURADCLIM puede incluir pluviómetros de AEMET cercanos a las estaciones evaluadas.
 - **Por comprobar:** con cuántos días de retraso publica AEMET los valores diarios. Si es de varios días, R4 no serviría para la semana recién terminada.
 
-## Propuesta: adenda 2 (pendiente de Josep)
+## Adenda 2 (2026-12-23, congelada antes de calcular la combinación)
 
-Definir la fuente operativa como la usaría un servicio: **radar ajustado (R6a) los días que lo hay y R4 los demás**, sin límite de días rellenos y con la misma hipótesis (≥ 2 puntos en ≥ 4 de 6 cultivos, 2023–2025). **Esa combinación no se ha calculado**, para poder fijarla antes. Sería una prueba posterior a los resultados y habría que decirlo: ya se conoce el riego con R4. La alternativa es evaluar H52.3 con R4, la segunda en 2020–2022 y coherente con dejar fuera el radar, pero su resultado ya está a la vista en la tabla de arriba.
+Josep elige la opción A. [`config/thresholds_v5_2_2.json`](../../config/thresholds_v5_2_2.json) define **R8b: radar ajustado (R6a) los días que lo hay y SIAR + AEMET (R4) los demás**, sin límite de días rellenos y con el criterio de H52.3 (≥ 2 puntos en ≥ 4 de 6 cultivos, 2023–2025, franco arenoso). **Es una prueba posterior a los resultados:** el riego con R4 ya se conocía; el de R8b, no. H52.3 original queda como no evaluable.
