@@ -80,6 +80,20 @@ class TestDescargador052(unittest.TestCase):
         lat, lon = p["B278"]
         self.assertTrue(39.4 < lat < 39.7 and 2.6 < lon < 2.9)
 
+    def test_imerg_parse(self):
+        D = self.D
+        lats = [38.45 + 0.1 * k for k in range(20)]
+        head = "Dataset: x.nc4\nprecipitation.lat, " + ", ".join(f"{x:.2f}" for x in lats) + "\n"
+        body = "".join(f"precipitation.precipitation[precipitation.time=1][precipitation.lon={1.05 + 0.1 * i:.2f}], "
+                       + ", ".join(str(i * 100 + j) for j in range(20)) + "\n" for i in range(36))
+        g = D.imerg_parse(head + body)
+        self.assertEqual(D.imerg_cell(39.5622, 2.7258), (2.75, 39.55))
+        self.assertEqual(g[(2.75, 39.55)], 17 * 100 + 11)
+        for lat, lon in D.points(siar_only=True).values():
+            self.assertIn(D.imerg_cell(lat, lon), g)
+        with self.assertRaises(ValueError):
+            D.imerg_parse("precipitation[0][5], 1, 2, 3")
+
     def test_dms(self):
         self.assertAlmostEqual(self.D.dms("394924N"), 39 + 49 / 60 + 24 / 3600)
         self.assertAlmostEqual(self.D.dms("012623W"), -(1 + 26 / 60 + 23 / 3600))
