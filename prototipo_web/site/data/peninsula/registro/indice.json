@@ -12,5 +12,12 @@
   "puntos": 1454,
   "estaciones": [],
   "sha256": "9fa410734de4c22b20b8373b0dbeb819318e05a8c6202ff71d6e349ab2449d2d"
+ },
+ {
+  "emision": "2026-12-24",
+  "fichero": "2026-12-24.json",
+  "puntos": 1454,
+  "estaciones": [],
+  "sha256": "c3c3762027e6451df60574b06fbfc59422cf2a3256ae51080a1a6d787e906b2e"
  }
 ]
