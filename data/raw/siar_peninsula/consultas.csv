@@ -112,3 +112,18 @@ run_id,hora_utc,intento,consulta,provincia,desde,hasta,http,registros,filas,deta
 20261226T020504Z,2026-12-26T02:24:02Z,1,barrido,GR,2026-12-11,2026-12-15,200,60,50,
 20261226T020504Z,2026-12-26T02:25:02Z,1,barrido,GR,2026-12-16,2026-12-20,200,59,50,
 20261226T020504Z,2026-12-26T02:26:02Z,1,barrido,GR,2026-12-21,2026-12-22,200,23,20,
+20261227T020504Z,2026-12-27T02:05:06Z,1,diaria,AL,2026-12-24,2026-12-26,200,30,30,
+20261227T020504Z,2026-12-27T02:06:02Z,1,diaria,BA,2026-12-24,2026-12-26,200,18,18,
+20261227T020504Z,2026-12-27T02:07:02Z,1,diaria,CA,2026-12-24,2026-12-26,200,26,20,
+20261227T020504Z,2026-12-27T02:08:02Z,1,diaria,CC,2026-12-24,2026-12-26,200,36,36,
+20261227T020504Z,2026-12-27T02:09:02Z,1,diaria,CO,2026-12-24,2026-12-26,200,28,28,
+20261227T020504Z,2026-12-27T02:10:02Z,1,diaria,GR,2026-12-24,2026-12-26,200,32,27,
+20261227T020504Z,2026-12-27T02:11:02Z,1,diaria,H,2026-12-24,2026-12-26,200,38,26,
+20261227T020504Z,2026-12-27T02:12:02Z,1,diaria,J,2026-12-24,2026-12-26,200,47,44,
+20261227T020504Z,2026-12-27T02:13:02Z,1,diaria,MA,2026-12-24,2026-12-26,200,29,26,
+20261227T020504Z,2026-12-27T02:14:02Z,1,diaria,SE,2026-12-24,2026-12-26,200,56,56,
+20261227T020504Z,2026-12-27T02:15:02Z,1,barrido,H,2026-11-22,2026-11-27,403,,0,"{""MensajeRespuesta"":""La presente consulta rebasaría el número máximo de datos permitidos en un minuto""}"
+20261227T020504Z,2026-12-27T02:16:02Z,1,barrido,H,2026-11-28,2026-12-03,403,,0,"{""MensajeRespuesta"":""La presente consulta rebasaría el número máximo de datos permitidos en un minuto""}"
+20261227T020504Z,2026-12-27T02:17:02Z,1,barrido,H,2026-12-04,2026-12-09,403,,0,"{""MensajeRespuesta"":""La presente consulta rebasaría el número máximo de datos permitidos en un minuto""}"
+20261227T020504Z,2026-12-27T02:18:02Z,1,barrido,H,2026-12-10,2026-12-15,403,,0,"{""MensajeRespuesta"":""La presente consulta rebasaría el número máximo de datos permitidos en un minuto""}"
+20261227T020504Z,2026-12-27T02:19:02Z,1,barrido,H,2026-12-16,2026-12-21,403,,0,"{""MensajeRespuesta"":""La presente consulta rebasaría el número máximo de datos permitidos en un minuto""}"
