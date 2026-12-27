@@ -1025,3 +1025,21 @@ captured_at_utc,run_tag,source,station_code,status,detail
 2026-12-27T13:37:43Z,2026-12-27_1437,aemet,IB10,ok,"07011 elaborado 2026-12-27T13:01:11, 7 dias"
 2026-12-27T13:37:43Z,2026-12-27_1437,siar,IB11,error,GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricas/inicio: URLError: <urlopen error timed out>
 2026-12-27T13:37:43Z,2026-12-27_1437,aemet,IB11,ok,"07024 elaborado 2026-12-27T13:01:11, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB01,error,GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricas/inicio: HTTP 503
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB01,ok,"07054 elaborado 2026-12-27T16:55:09, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB02,error,GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricas/inicio: HTTP 503
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB02,ok,"07017 elaborado 2026-12-27T16:55:09, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB03,error,GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricas/inicio: HTTP 503
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB03,ok,"07033 elaborado 2026-12-27T16:55:09, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB04,error,GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricas/inicio: HTTP 503
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB04,ok,"07040 elaborado 2026-12-27T16:55:09, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB05,ok,7 dias
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB05,ok,"07022 elaborado 2026-12-27T16:55:09, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB06,error,POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricas/calculo: TimeoutError: The read operation timed out
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB06,ok,"07044 elaborado 2026-12-27T16:55:09, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB08,no_disponible,SIAR no tiene cultivos (ni Kc) para esta comarca: no calcula prevision
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB08,ok,"07037 elaborado 2026-12-27T16:55:09, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB10,error,GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricas/inicio: TimeoutError: The read operation timed out
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB10,ok,"07011 elaborado 2026-12-27T16:55:09, 7 dias"
+2026-12-27T18:56:44Z,2026-12-27_1956,siar,IB11,ok,7 dias
+2026-12-27T18:56:44Z,2026-12-27_1956,aemet,IB11,ok,"07024 elaborado 2026-12-27T16:55:09, 7 dias"
