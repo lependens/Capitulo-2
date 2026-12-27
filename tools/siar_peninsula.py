@@ -183,7 +183,7 @@ def capturar(worker, raw, now=probe.utc_now, ests=None, sleep=time.sleep):
               max_registros_dia="", consultas_ok=0, filas=0)
 
     def fin(estado, detalle=""):
-        st.update(estado=estado, detalle=detalle[:300], fin_utc=probe.iso(now()))
+        st.update(estado=estado, detalle=probe.limpiar(detalle)[:300], fin_utc=probe.iso(now()))
         probe.append_csv(raw / "estado.csv", ESTADO_COLS, [st])
         return estado
 
@@ -193,6 +193,9 @@ def capturar(worker, raw, now=probe.utc_now, ests=None, sleep=time.sleep):
         token, info = probe.authenticate(worker)
     except probe.QuotaMessage as exc:
         return fin("cuota_agotada", str(exc))
+    except Exception as exc:  # noqa: BLE001
+        fin("error", str(exc))
+        raise RuntimeError(probe.limpiar(exc)) from None
     st.update(peticiones_dia=info.get("NumAccesosDiaActual", ""), max_peticiones_dia=info.get("MaxAccesosDia", ""),
               registros_dia=info.get("RegistrosAcumuladosDia", ""), max_registros_dia=info.get("MaxRegistrosDia", ""))
     pet, notas = peticiones(raw, hoy, ests), []

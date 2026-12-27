@@ -13,6 +13,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import statistics
 import sys
 from datetime import date, datetime, time, timedelta, timezone
@@ -80,9 +81,18 @@ def read_csv(path):
         return list(csv.DictReader(fh))
 
 
+PARAMETROS_URL = re.compile(r"(?i)\b(cadena|usuario|password|token|claveapi)=[^&\s\"',)]*")
+
+
+def limpiar(texto):
+    """Quita de un mensaje los valores de los parametros de la URL de SIAR. Todo lo que se escribe o se eleva pasa por aqui."""
+    return PARAMETROS_URL.sub(lambda m: m.group(1) + "=***", str(texto))
+
+
 def append_csv(path, cols, rows):
     if not rows:
         return
+    rows = [{k: limpiar(v) if isinstance(v, str) and "=" in v else v for k, v in r.items()} for r in rows]
     path.parent.mkdir(parents=True, exist_ok=True)
     new = not path.exists()
     with open(path, "a", newline="", encoding="utf-8") as fh:
@@ -235,7 +245,7 @@ def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
     station_rows, data_rows = [], []
 
     def finish(estado, detalle=""):
-        state.update(estado=estado, detalle=detalle[:300], fin_utc=iso(now()))
+        state.update(estado=estado, detalle=limpiar(detalle)[:300], fin_utc=iso(now()))
         append_csv(raw / "estado_estaciones.csv", STATION_COLS, station_rows)
         if data_rows:
             append_csv(raw / "capturas" / f"{start.strftime('%Y-%m-%d')}.csv", capture_cols(worker), data_rows)
@@ -252,7 +262,7 @@ def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
         return finish("cuota_agotada", str(exc))
     except Exception as exc:
         finish("error", str(exc))
-        raise
+        raise RuntimeError(limpiar(exc)) from None   # sin el original: su texto lleva la URL completa
     state.update(peticiones_dia=info.get("NumAccesosDiaActual", ""),
                  max_peticiones_dia=info.get("MaxAccesosDia", ""),
                  registros_dia=info.get("RegistrosAcumuladosDia", ""),
@@ -297,7 +307,7 @@ def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
                     # SIAR puede rechazar una ventana que incluye hoy: se repite hasta ayer y se anota.
                     ayer = fin - timedelta(days=1)
                     row["fecha_fin"] = ayer.isoformat()
-                    row["detalle"] = f"ventana con hoy rechazada: {str(datos)[:150]}"
+                    row["detalle"] = f"ventana con hoy rechazada: {limpiar(datos)[:150]}"
                     datos = worker.fetch_data_rango(est, ini.isoformat(), ayer.isoformat(), token)
             except worker.SiarDailyLimitError as exc:
                 row.update(resultado="error", detalle=f"cuota: {exc}"[:300])
@@ -305,7 +315,7 @@ def capture(worker, raw=RAW, now=utc_now, stations=STATIONS):
                 return finish("cuota_agotada", str(exc))
             if isinstance(datos, dict):
                 failures += 1
-                row.update(resultado="error", detalle=(row["detalle"] + " | " + str(datos))[:300])
+                row.update(resultado="error", detalle=limpiar(row["detalle"] + " | " + str(datos))[:300])
             else:
                 row.update(resultado="ok", n_filas=len(datos))
                 data_rows.extend(capture_rows(worker, run_id, ts, est, consulta, datos))
