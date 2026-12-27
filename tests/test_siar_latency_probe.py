@@ -204,6 +204,22 @@ class TestAuthentication(unittest.TestCase):
         self.assertNotIn("secreto", msg)
         self.assertEqual(probe.read_csv(self.raw / "estado.csv")[0]["estado"], "error")
 
+    def test_url_parameters_never_reach_files_or_exceptions(self):
+        w = fake_worker(pub_after(6))
+        for url in ("cifrarCadena?cadena=12345678Z", "cifrarCadena?cadena=se%creto",
+                    "obtenerToken?Usuario=AbC%2B1&Password=xYz%3D"):
+            def falla(n, p, url=url):
+                raise RuntimeError(f"Error obteniendo token: 503 Server Error for url: https://x/{url}")
+            w.obtener_token_siar = falla
+            with self.assertRaises(RuntimeError) as cm:
+                probe.capture(w, raw=self.raw, now=lambda: w.clock[0])
+            self.assertIsNone(cm.exception.__cause__)
+            self.assertTrue(cm.exception.__suppress_context__)
+            textos = str(cm.exception) + (self.raw / "estado.csv").read_text(encoding="utf-8")
+            for malo in ("12345678Z", "creto", "AbC", "xYz"):
+                self.assertNotIn(malo, textos)
+            self.assertIn("503", textos)
+
     def test_quota_message_instead_of_token_stops_cleanly(self):
         w = fake_worker(pub_after(6))
         w.obtener_token_siar = lambda n, p: "Se ha superado el numero de accesos diarios"
