@@ -1,6 +1,6 @@
 # Estudio 05.3: la lluvia de una finca sin pluviómetro (Andalucía y Extremadura)
 
-Estado: **PLAN (2026-12-28).** Criterios en [`config/thresholds_v5_3.json`](../../config/thresholds_v5_3.json), que se congelan al fusionar el PR que los crea, **antes de comparar ninguna fuente**. Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN MARCHA (2026-12-28).** Hechos el inventario, la descarga de AEMET y la lluvia SIAR con su limpieza ([abajo](#fase-0-y-datos-2026-12-28)); falta Open-Meteo, que espera al 06.4. Todavía no se ha calculado ningún error. Criterios en [`config/thresholds_v5_3.json`](../../config/thresholds_v5_3.json), congelados el 2026-12-28 (PR #289), **antes de comparar ninguna fuente**. Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -42,12 +42,59 @@ La verdad es el pluviómetro SIAR de cada estación, que no entra en su propia e
 ## Lo que ya se sabe
 
 - **Comprobado (2026-12-28), solo recuento de días:** los 126 ficheros SIAR existen; 124 tienen lluvia en al menos el 90 % de los días de 2020–2025, y 122 en enero–octubre de 2026. No se ha mirado ningún error.
-- **Por comprobar en la fase 0:** cuántos pluviómetros AEMET hay y con qué huecos, y el límite de días por petición.
 - **Expectativa, no resultado:** SIAR + AEMET debería ganar a Open-Meteo, con menos ventaja lejos de los pluviómetros.
+
+## Fase 0 y datos (2026-12-28)
+
+Solo recuentos y distancias: **no se ha comparado ninguna fuente con la lluvia SIAR**. Cifras en [`results/fase0.json`](results/fase0.json).
+
+**Pluviómetros AEMET**
+
+| | |
+|---|---|
+| En el inventario de las 16 provincias (10 de las dos comunidades y 6 limítrofes) | 296 |
+| Con algún dato de lluvia en 2020-01-01 a 2026-10-31 | 275 |
+| De ellos, a 50 km o menos de alguna de las 126 estaciones | **203** |
+| De esos 203, con dato en al menos el 90 % de los días | 173 |
+| De esos 203, con dato en menos de la mitad de los días | 9 |
+
+- Cada estación evaluada tiene entre 3 y 18 pluviómetros AEMET a 50 km o menos (mediana, 9), y ningún día se queda sin AEMET.
+- **Límites de AEMET OpenData, comprobados:** 25 pluviómetros y 6 meses por petición; con «todas las estaciones», 16 días funcionaron y 31 no (el mensaje de la API habla de 15).
+- **Descarga completa:** 168 peticiones de 25 pluviómetros y 180 días, ninguna sin completar. Ningún pluviómetro tiene un bloque vacío entre dos llenos, que sería la señal de un corte silencioso. Los días con menos datos son del 9 al 12 de enero de 2021 y el 28 de abril de 2025.
+- Datos en [`data/raw_053/aemet/`](../../data/raw_053/aemet/), con el SHA256 de cada respuesta (`peticiones.csv`) y de cada fichero (`manifest.json`).
+
+**Distancia al pluviómetro permitido más cercano** (sin la propia estación ni los que están a menos de 2 km)
+
+| Red | Mediana | Máxima | < 10 km | 10–20 km | > 20 km |
+|---|---|---|---|---|---|
+| SIAR | 15,6 km | 40,3 km | 32 | 55 | 39 |
+| AEMET | 12,4 km | 31,0 km | 46 | 62 | 18 |
+| SIAR + AEMET | 9,9 km | 27,4 km | 64 | 57 | **5** |
+
+- Con las dos redes juntas solo 5 estaciones quedan a más de 20 km: el desglose por distancia dirá poco de las fincas aisladas.
+- Se excluyen por estar a menos de 2 km: un pluviómetro AEMET en 6 estaciones y uno SIAR en 1 (`results/inventario_estaciones.csv`).
+- MA04 es la única estación con días sin SIAR (20): solo tiene un pluviómetro SIAR permitido a 50 km.
+
+**Lluvia SIAR**
+
+- 215 estaciones con lluvia en las 16 provincias, 508.078 días, de Capitulo-1 (`datos_siar_v3`, commit `e1e0c92`): [`data/siar_lluvia.csv.gz`](data/siar_lluvia.csv.gz) y su manifiesto con SHA256. Va sin limpiar; la limpieza se aplica al leerla.
+- **Limpieza (regla del JSON): 8 meses quitados**, uno por estación. Tres son de estaciones evaluadas (CC07, marzo de 2026; CO01, mayo de 2023; J11, septiembre de 2025). Lista con sus vecinas en [`results/meses_quitados.csv`](results/meses_quitados.csv). No hay días negativos ni de más de 400 mm.
+- CR11 (febrero de 2026) también suma 0 con vecinas muy mojadas, pero solo tiene dos vecinas válidas a 50 km y la regla pide tres: se queda ([`results/meses_no_juzgables.csv`](results/meses_no_juzgables.csv)). No es una de las evaluadas.
+
+**Detalles que el JSON no fijaba, decididos antes de comparar nada**
+
+- **Fuera las seis estaciones «bajo plástico»** (H102–H107), como en el 06: su pluviómetro está dentro de un invernadero. Entre todas solo tienen 62 días con dato.
+- **J01 cuenta como fuente**, aunque no se evalúa: salió del 06.1 por su viento, no por la lluvia.
+- **Un mes «suma 0»** si tiene algún día con dato y todos son 0. Una vecina tiene «el mes completo» si no le falta ningún día.
+- **El tope de 400 mm es para SIAR.** AEMET da 440,9 mm en Grazalema el 4 de febrero de 2026, con lluvia fuerte también en las estaciones de alrededor: se mantiene.
+
+**Lo que no se ha podido hacer tal cual**
+
+- Capitulo-1 no tiene ninguna estación SIAR de Ávila ni de Salamanca. Solo dos quedan a 50 km o menos de una evaluada: AV102 (Losar del Barco, a 32 km de CC11) y SA01 (Ciudad Rodrigo, a 38 km de CC101). **Propuesta: seguir sin ellas**, salvo que se descarguen antes del cálculo. AEMET sí cubre esa zona.
 
 ## Coste
 
-- AEMET: gratis, con el secreto `AEMET_API_KEY`. **La clave caduca hacia el 12 de enero.**
+- AEMET: gratis, ya descargado; la clave (caduca hacia el 12 de enero) no hace falta para el resto del estudio.
 - Open-Meteo: la lluvia de 126 puntos, **unas 22.500 llamadas ponderadas** (3–4 días con un tope de 7.000 diarias). Empieza cuando acabe la descarga del 06.4 (hacia el 31-12) y respeta el tope de 9.000 diarias entre todos.
 - Cálculo: local, sin Kaggle.
 
