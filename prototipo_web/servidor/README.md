@@ -71,7 +71,7 @@ crontab -l
 Si un lunes GitHub falla, la página se puede publicar a mano con lo de `salida/<fecha>/site` (copiando
 `site/data/` en una rama y abriendo un PR), o relanzando el workflow (Actions → prototipo-web → Run workflow).
 
-## Verdad del marcador cuando acabe O1 (~29 de diciembre)
+## Verdad del marcador cuando acabe O1 (no antes del 31-12-2026)
 
 El marcador («¿Cómo acertamos?») y los datos SIAR de las estaciones en la página leen la `EtPMon` de la sonda O1
 (`data/raw/siar_latencia/capturas/`), que ahora lanza cada hora en el minuto 41 el cron del servidor
@@ -80,7 +80,7 @@ al día**. Es el mismo script, sin tocar nada, solo con otra frecuencia: cada ej
 estaciones (9 consultas) y, la primera del día, el barrido `hoy−35..hoy−3` (unos 300 registros), que recoge las
 revisiones de SIAR. SIAR Sync no se modifica.
 
-Comandos preparados (director, 16-12; se ponen hacia el **29-12**, cuando O1 cumpla sus 28 días). El servidor guarda
+Comandos preparados (director, 16-12). **No ponerlos hasta que O1 tenga 28 días válidos:** el 31-12 a partir de las 12:00 como pronto, y más tarde si SIAR sigue caído (fila 4 de `ESTADO.md`). El servidor guarda
 el repo en `/home/josep/capitulo-2-sonda` y la línea horaria de O1 lleva la marca `# O1_SONDA`. Lo único que cambia es
 la frecuencia: el mismo script, el mismo bloqueo `flock` y las mismas credenciales.
 

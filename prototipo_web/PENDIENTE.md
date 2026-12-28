@@ -27,7 +27,7 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 
 ## Servidor (Josep)
 
-- [ ] **Hacia el 29-12, cuando O1 cumpla sus 28 días:** cambiar el cron horario de O1 por el diario de las 08:41 UTC (09:41 en Madrid). Los comandos están en `servidor/README.md`, en la sección «Verdad del marcador cuando acabe O1».
+- [ ] **Cuando O1 cumpla sus 28 días válidos (31-12 a partir de las 12:00, como pronto; el 28-12 llevaba 24 y SIAR estaba caído):** cambiar el cron horario de O1 por el diario de las 08:41 UTC (09:41 en Madrid). Los comandos están en `servidor/README.md`, en la sección «Verdad del marcador cuando acabe O1».
   - El cron del servidor va en UTC (visto el 22-12); los comandos ya lo tienen en cuenta.
   - Al día siguiente, comprobar que hay captura del día en `data/raw/siar_latencia/capturas/` y que el marcador la lee.
 - [x] **Capturas SIAR de la península incompletas del 15 al 21-12** (lo detectó el chat de revisión de capturas). Causa probable: más de 100 registros por minuto, porque SIAR devuelve todas las estaciones de la provincia y su contador por minuto está congelado desde el 14-12. Corregido el 21-12 (PR #275): una consulta por minuto, tramos de 70 registros como máximo, código HTTP en `consultas.csv`, repesca de huecos y barrido repartido entre los siete días. Comprobado el 22-12: 31 de 31 consultas con HTTP 200 en 30 minutos; repescados el 14, el 17 y el 18-12.
