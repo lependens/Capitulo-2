@@ -80,6 +80,26 @@ class EstadisticaTests(unittest.TestCase):
             r = E.regla(h(*a))
             self.assertEqual((r["parte"], r["sirve"], len(r["avisos"])), (parte, sirve, avisos), a)
 
+    def test_regla_de_servicio_adenda_1(self):
+        def h(s1, s2, delta, red_hi=-.1):
+            c = {"delta_pts": delta, **{e: {"ic95": [delta - 1, -.1], "ic90": [delta - 1, -.1]} for e in E.ESQUEMAS}}
+            c["semana_red"] = {"ic95": [delta - 1, red_hi], "ic90": [delta - 1, red_hi]}
+            return {"H64_1": {"solida": s1}, "H64_2": {"solida": s2}, "H64_3": {"cumple": True, "comparacion": c}}
+        casos = [((True, True, -1.5), 1, "HGB_PL", 1.5),            # el umbral justo cuenta
+                 ((True, True, -1.49), 2, "RAW_AHC", -1.49),        # gana, pero por poco
+                 ((True, True, -4.0, .1), 2, "RAW_AHC", -4.0),      # diferencia grande sin solidez
+                 ((True, True, 2.0, 3.0), 2, "RAW_AHC", 2.0),
+                 ((True, False, -1.0), 3, "HGB_PL", 1.0),           # la sencilla no gana a la climatologia
+                 ((False, True, -4.0), 3, "RAW_AHC", -4.0),
+                 ((False, False, -4.0), 4, "CLIMA", None)]
+        for a, punto, sirve, gana in casos:
+            r = E.regla_servicio(h(*a))
+            self.assertEqual((r["punto"], r["sirve"], r.get("puntos_ganados_frente_al_otro")), (punto, sirve, gana), a)
+        self.assertEqual(E.regla_servicio(h(True, True, -4.0))["texto"],
+                         "Se sirve HGB_PL con su error medido; gana 4,0 puntos de error frente a RAW_AHC.")
+        self.assertEqual(E.regla(h(True, True, -4.0))["sirve"], "RAW_AHC")   # la original habria dicho lo contrario
+        self.assertEqual(A.ADENDA1["umbral_practico_puntos"], 1.5)
+
     def test_solida_exige_los_tres_esquemas(self):
         c = {e: {"ic95": [-2, -1], "ic90": [-2, -1]} for e in E.ESQUEMAS}
         self.assertTrue(E.mejor(c)["solida"])
@@ -110,10 +130,11 @@ class CadenaTests(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_recupera_la_verdad_de_cada_caso(self):
-        self.assertEqual(self.res["bueno"]["regla"]["sirve"], "RAW_AHC")
-        self.assertEqual(self.res["inutil"]["regla"]["sirve"], "CLIMA")
-        self.assertFalse(self.res["inutil"]["regla"]["quitar_sin_error_conocido"])
-        self.assertEqual(self.res["no_lineal"]["regla"]["sirve"], "HGB_PL")
+        for regla in ("regla_servicio", "regla_original"):
+            self.assertEqual(self.res["bueno"][regla]["sirve"], "RAW_AHC")
+            self.assertEqual(self.res["inutil"][regla]["sirve"], "CLIMA")
+            self.assertFalse(self.res["inutil"][regla]["quitar_sin_error_conocido"])
+            self.assertEqual(self.res["no_lineal"][regla]["sirve"], "HGB_PL")
         self.assertFalse(self.res["no_lineal"]["hipotesis"]["H64_3"]["cumple"])
 
     def test_cohorte_solo_test_y_misma_para_todos(self):

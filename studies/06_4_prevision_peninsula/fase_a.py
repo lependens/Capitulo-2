@@ -53,6 +53,8 @@ est = _load("estudio064_estadistica", HERE / "estadistica064.py")
 lc, lm, nw = R.lc, R.lm, R.r06.nw
 
 THR = json.loads((ROOT / "config/thresholds_estudio_06_4.json").read_text(encoding="utf-8"))
+ADENDA1 = json.loads((ROOT / "config/thresholds_estudio_06_4_adenda1.json").read_text(encoding="utf-8"))
+assert ADENDA1["umbral_practico_puntos"] == est.UMBRAL_SERVICIO_PTS, "umbral distinto del de la adenda 1"
 WEB = ROOT / "prototipo_web/modelo_peninsula"
 MSTAR = ROOT / "studies/06_1_limpieza_hgb/modelo"
 MODELO = "B6_SIN_ALT_2017"                       # columnas S0 sin altitud, las mismas de M*
@@ -231,7 +233,7 @@ def analizar(te, ifs, cuentas, reps=est.REPS):
                         right=False).astype(str)
     w["region"] = w.station_code.map(st.region)
     h = est.hipotesis(w, reps=reps)
-    reg = est.regla(h)
+    reg, serv = est.regla(h), est.regla_servicio(h)
     wi = est.semanas(ifs, ["HGB_PL_IFS", "HGB_PL"])
     tab = [est.tabla_semanal(w, todos)]
     for c in ("estacion_anio", "banda", "region"):
@@ -245,8 +247,9 @@ def analizar(te, ifs, cuentas, reps=est.REPS):
     inf["baleares_04_fase_A_mae_pct"] = {m: float(b.loc[m, "rel_mae_pct"]) for m in METODOS if m in b.index}
     est_t = pd.concat([est.tabla_semanal(x, METODOS, s) for s, x in w.groupby("station_code")]).rename(
         columns={"ambito": "station_code"}).drop(columns="estaciones")
-    res = {"estudio": "06.4 fase A", "criterios": "config/thresholds_estudio_06_4.json", "cuentas": cuentas,
-           "semanas": int(len(w)), "hipotesis": h, "regla": reg, "informativos": inf,
+    res = {"estudio": "06.4 fase A", "criterios": ["config/thresholds_estudio_06_4.json",
+           "config/thresholds_estudio_06_4_adenda1.json"], "cuentas": cuentas,
+           "semanas": int(len(w)), "hipotesis": h, "regla_servicio": serv, "regla_original": reg, "informativos": inf,
            "error_para_la_web": {m: est.error_para_la_web(w, m, reps=reps) for m in ("RAW_AHC", "HGB_PL", "CLIMA")}}
     return res, {"semanal": pd.concat(tab, ignore_index=True), "horizonte": est.tabla_horizonte(te, todos),
                  "por_estacion": est_t}
@@ -262,7 +265,7 @@ def _ic(v):
 
 def markdown(res, tab):
     """Tablas del informe. La lectura se escribe a mano despues."""
-    h, r = res["hipotesis"], res["regla"]
+    h, r, v = res["hipotesis"], res["regla_original"], res["regla_servicio"]
     L = ["| | a − b (puntos de %) | IC95 estación-mes | IC95 semana de red | IC95 jerárquico | Se cumple | Sólida |",
          "|---|---|---|---|---|---|---|"]
     for k, x in h.items():
@@ -270,7 +273,8 @@ def markdown(res, tab):
         L.append(f"| {k.replace('_', '.')} {c['a']} − {c['b']}{' (IC90, margen ±5)' if q == 'ic90' else ''} | {_f(c['delta_pts'])} | "
                  + " | ".join(_ic(c[e][q]) for e in est.ESQUEMAS)
                  + f" | {'sí' if x['cumple'] else 'no'} | {'sí' if x['solida'] else 'no'} |")
-    L += ["", f"**Regla (parte {r['parte']}):** {r['texto']}"] + [f"- Aviso: {a}" for a in r["avisos"]]
+    L += ["", f"**Qué se sirve (adenda 1, punto {v['punto']}): {v['sirve']}.** {v['texto']}", "",
+          f"Con la regla original (parte {r['parte']}) habría salido {r['sirve']}."] + [f"- Aviso: {a}" for a in r["avisos"]]
     s = tab["semanal"]
     bal = res["informativos"]["baleares_04_fase_A_mae_pct"]
     L += ["", "| Método | MAE semanal (mm) | MAE semanal (%) | Sesgo (%) | Baleares 04 (%) |", "|---|---|---|---|---|"]
@@ -485,7 +489,7 @@ def main(argv=None):
     elif a.cmd == "simular":
         simular(a.datos, a.caso)
     else:
-        print(cmd_calcular(a.datos, a.salida)["regla"]["texto"])
+        print(cmd_calcular(a.datos, a.salida)["regla_servicio"]["texto"])
 
 
 if __name__ == "__main__":
