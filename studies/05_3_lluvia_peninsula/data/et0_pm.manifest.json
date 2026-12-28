@@ -1,0 +1,12 @@
+{
+ "fuente": "PM_FAO56_V1 calculada con SiAR (MAPA) en el 06; dias validos (PASS/WARN y >= 0)",
+ "origen": "release datos-06, reference_ae.csv.gz",
+ "sha256_reference_ae.csv": "7323eb39af9938abb5afef61dba0671e6ddb7bde0dac0f1ad3430fe4b4af7505",
+ "period": [
+  "2020-01-01",
+  "2026-10-31"
+ ],
+ "stations": 126,
+ "rows": 310884,
+ "output_sha256": "c1b2eeaac623e3dd6d1f565202e727af0ecdcf6ef360a54a9ef21782c0d8e187"
+}
