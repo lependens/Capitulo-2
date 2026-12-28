@@ -95,7 +95,7 @@ Solo recuentos y distancias: **no se ha comparado ninguna fuente con la lluvia S
 ## Coste
 
 - AEMET: gratis, ya descargado; la clave (caduca hacia el 12 de enero) no hace falta para el resto del estudio.
-- Open-Meteo: la lluvia de 126 puntos, **unas 22.500 llamadas ponderadas** (3–4 días con un tope de 7.000 diarias). Empieza cuando acabe la descarga del 06.4 (hacia el 31-12) y respeta el tope de 9.000 diarias entre todos.
+- Open-Meteo: la lluvia de 126 puntos, **unas 22.500 llamadas ponderadas** (3–4 días con un tope de 7.000 diarias). **Orden cambiado el 2026-12-28 (Josep):** empieza ya, porque lo que falta del 06.4 es solo informativo. Respeta el tope de 9.000 diarias entre todos.
 - Cálculo: local, sin Kaggle.
 
 ## Riesgos

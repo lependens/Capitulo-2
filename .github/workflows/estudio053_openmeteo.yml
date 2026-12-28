@@ -1,7 +1,7 @@
 name: estudio053-openmeteo
 
 # Estudio 05.3: lluvia diaria de Open-Meteo (archive_lluvia, 2020-01-01 a 2026-10-31) en las 126 estaciones.
-#   - No pide nada mientras al 06.4 le quede algun trozo de previous runs: el cupo es suyo.
+#   - Va primero (Josep, 2026-12-28): solo espera a best_match del 06.4, ya completo. ecmwf_ifs025 va despues.
 #   - Tope de 7.000 llamadas ponderadas por dia UTC (3.000 por hora), contando lo que el 06.4 haya gastado ese dia:
 #     con la web (~1.660/dia) ningun dia pasa de 9.000.
 #   - ~22.500 llamadas ponderadas en total: 3-4 dias. Crudos pequenos: van a git con su manifiesto y SHA256.

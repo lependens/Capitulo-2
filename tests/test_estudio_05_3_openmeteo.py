@@ -33,10 +33,9 @@ class OpenMeteo053(unittest.TestCase):
             r4, r = Path(d) / "r4", Path(d) / "r"
             r4.mkdir()
             r.mkdir()
-            llenar(r4, "previous_runs")
-            llenar(r4, "previous_runs_ifs025", None, -1)
+            llenar(r4, "previous_runs", None, -1)
             self.assertFalse(O.turno(r, r4)[0])
-            llenar(r4, "previous_runs_ifs025", -1)
+            llenar(r4, "previous_runs", -1)             # ecmwf_ifs025 va despues: no hace falta
             si, n4, n = O.turno(r, r4)
             self.assertEqual((si, n4, n), (True, 0, len(O.D4.trozos(O.PRODUCTO))))
 

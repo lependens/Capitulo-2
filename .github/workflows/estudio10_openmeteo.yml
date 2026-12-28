@@ -2,7 +2,7 @@ name: estudio10-openmeteo
 
 # Estudio 10: Open-Meteo archive (partes A y B, 56 estaciones, 2020-01-01..2026-10-31, ~10.000 llamadas ponderadas) y
 # previous runs (parte C, 118 estaciones, 2024-01-20..2026-10-31, ~41.000). Mismo comando backfill que el 07 y el 06.4.
-#   - No pide nada mientras al 06.4 o al 05.3 les quede algun trozo: el cupo es suyo.
+#   - Orden (Josep, 2026-12-28): lluvia del 05.3, partes A y B, ecmwf_ifs025 del 06.4 y parte C.
 #   - La parte C espera ademas a data/parte_C_autorizada.json (fase A del 06.4 cerrada y metodo elegido).
 #   - Tope de 6.500 llamadas ponderadas por dia UTC (3.000 por hora), descontando lo que hoy hayan gastado el 06.4 y el
 #     05.3: con la web (~1.660) y las capturas ningun dia pasa de 9.000.

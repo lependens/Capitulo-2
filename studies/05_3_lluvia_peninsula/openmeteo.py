@@ -1,6 +1,6 @@
 """Lluvia de Open-Meteo (R0) del estudio 05.3: que falta y cuanto se puede pedir hoy. Reutiliza datos064.py del 06.4.
 
-    python studies/05_3_lluvia_peninsula/openmeteo.py turno          # «si» solo cuando al 06.4 no le queda nada y aqui si
+    python studies/05_3_lluvia_peninsula/openmeteo.py turno          # «si» si best_match del 06.4 esta completo y aqui falta algo
     python studies/05_3_lluvia_peninsula/openmeteo.py presupuesto --tope 7000 --por-hora 3000
     python studies/05_3_lluvia_peninsula/openmeteo.py verificar      # SHA256 de cada crudo contra el manifiesto; que falta
 
@@ -21,7 +21,9 @@ _spec = importlib.util.spec_from_file_location("datos064_para_053", ROOT / "stud
 D4 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(D4)
 sys.path.insert(0, str(ROOT / "src"))
-DEL_064 = tuple(D4.PERIODOS)
+# Orden del 2026-12-28 (Josep): best_match del 06.4, lluvia del 05.3, archive del 10, ecmwf_ifs025 del 06.4 (solo
+# informativo) y parte C del 10. Aqui solo se espera a best_match.
+DEL_064 = ("previous_runs",)
 D4.PERIODOS[PRODUCTO] = ("2020-01-01", "2026-10-31")   # solo en esta copia del modulo
 
 

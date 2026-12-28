@@ -109,6 +109,10 @@ Capturar también la previsión de AEMET (OpenData, predicción por municipio) y
 
 ## Cupo de Open-Meteo (orden)
 
+**Cambio de orden (Josep, 2026-12-28, antes de calcular ningún error):** `best_match` está completo y es lo único que necesitan H64.1–H64.3 y la regla de servicio. `ecmwf_ifs025` (202 trozos, ~22.400 llamadas) solo alimenta el informativo HGB_PL_IFS, así que pasa detrás de la lluvia del 05.3 y de las partes A y B del estudio 10. **La fase A se puede calcular ya con `best_match`; HGB_PL_IFS se añade después** y no cambia ningún veredicto. No se toca ningún criterio congelado.
+
+Orden original:
+
 1. Descarga del 07 (en marcha, ~1 día).
 2. *Previous runs* de este estudio: unas 60.000 llamadas ponderadas (~14 veces lo del 04), repartidas en varios días para dejar sitio a la web.
 3. Web de la península, al día.

@@ -52,7 +52,13 @@ class Descarga10(unittest.TestCase):
             self.assertEqual(O.turno(r, r4, r53, si)[0], "")                      # al 05.3 le falta un trozo
             llenar(r53, otros.PRODUCTO, D4.trozos(otros.PRODUCTO)[-1:])
             self.assertEqual(O.turno(r, r4, r53, si)[0], "archive")
+            self.assertGreater(O.delante_del_ifs(r, r4, r53), 0)
             llenar(r, "archive", O.D4.trozos("archive", O.CATALOGOS["archive"]))
+            self.assertEqual(O.delante_del_ifs(r, r4, r53), 0)                    # ahora, ecmwf_ifs025 del 06.4
+            si.write_text("{}")
+            self.assertEqual(O.turno(r, r4, r53, si)[0], "")                      # C autorizada, pero falta el ifs025
+            si.unlink()
+            llenar(r4, O.IFS, D4.trozos(O.IFS))
             self.assertEqual(O.turno(r, r4, r53, si)[0], "")                      # C sin autorizar
             si.write_text("{}")
             self.assertEqual(O.turno(r, r4, r53, si)[0], "previous_runs")
