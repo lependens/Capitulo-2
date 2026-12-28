@@ -9,7 +9,7 @@ No es un estudio prerregistrado: es un **producto de prueba** que usa lo que ya 
 Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica y sin guardar datos personales**. El usuario pincha en el mapa o escribe sus coordenadas, elige cultivo y sistema de riego, y ve:
 
 1. **ET0 de la semana pasada** en su punto, corregida con HGB-S0, con su error publicado (MAE de la suma semanal de la media HGB-S0 + IDW: 7,4 % en 2020–2025 y 6,1 % en 2026, 05.1).
-2. **Lluvia de la semana pasada** (Open-Meteo, con el aviso de que reparte la lluvia en más días, 05.1). Se sustituirá por lo que decida el 05.2.
+2. **Lluvia de la semana pasada y de los días ya pasados de esta** con los pluviómetros SIAR + AEMET en Baleares (05.2; sección «Lluvia SIAR + AEMET»). La península sigue con Open-Meteo.
 3. **ET0 prevista para la semana que viene**, de dos formas:
    - la previsión de Open-Meteo pasada por HGB-S0, marcada como **experimental** hasta que el 04 la valide;
    - una referencia: el promedio de la semana pasada con la climatología (~14 % de error, prueba exploratoria del 2026-12-03).
@@ -155,3 +155,27 @@ El 07 confirma M\* a ciegas (MAE semanal: 9,7 % en Castilla-La Mancha y 8,6 % en
 - **Activación**: los pasos de descarga y cálculo solo se ejecutan con la variable del repo `PENINSULA_ACTIVA = si`. Hay que crearla cuando el chat del 06.4 confirme su reparto de la cuota.
 
 Cuota de Open-Meteo (todos los manifiestos del repo, peso ponderado por día UTC): varios días ya han pasado de 9.000. El 1, 2 y 3-12 pasaron de 10.000 (06 y datos/raw), y el 16-12 llegó a ~18.570 al solaparse el 07 (~11.600) con el arranque del 06.4 (~6.500). Con el 06.4 a ~6.500 al día, Baleares (~210) y la península (~1.454) sumarían ~8.200.
+
+## Lluvia SIAR + AEMET en Baleares (Josep, 28-12)
+
+La web de Baleares usa la fuente R4 del [05.2](../studies/05_2_lluvia_sin_estacion/README.md). Código: [`lluvia.py`](lluvia.py). La península sigue con Open-Meteo, porque allí no se ha probado.
+
+**Cálculo**, por punto y día ya pasado:
+1. IDW de potencia 2 de los pluviómetros SIAR y AEMET con dato ese día, con las reglas del 05.2 («Ip» = 0, «Acum» = sin dato, día 07–07 asignado al día en que empieza).
+2. Hasta que llega AEMET (3–4 días), solo SIAR. Cada ejecución recalcula la semana pasada y la actual.
+3. Sin dato de SIAR ni de AEMET, Open-Meteo (la que guarda el registro, que no cambia).
+4. En Menorca, los días sin ningún pluviómetro AEMET **de Menorca** y sin IB08, Open-Meteo.
+
+**Datos**
+- **SIAR:** las capturas de la sonda, sin peticiones nuevas. Un día vale si el registro es válido (con `EtPMon`), la misma regla que el resto de la web. Por eso no se usa la lluvia suelta de IB08 del 17-12 (2,98 mm), que viene en un registro roto con la radiación a 0.
+- **AEMET:** OpenData, climatología diaria, 44 estaciones en dos peticiones al día (la API admite 25 estaciones por petición) de los últimos 14 días. Crudo, `manifest.csv` y SHA256 en `datos/aemet/`, unos 44 KB al día.
+- **Clave:** solo en la cabecera `api_key` de la primera petición. No se siguen redirecciones, y los errores dan el código HTTP o el tipo de fallo, sin texto de la respuesta. Hay tests que buscan la clave en ficheros, manifiesto y mensajes.
+- **Si algo falla,** la web se publica igual: usa la última descarga guardada de AEMET, o solo SIAR, o Open-Meteo.
+
+**En pantalla y en el boletín:** qué fuente se ha usado cada día («SiAR + AEMET: 4 días · solo SiAR: 2 días»), «provisional» si algún día no tiene AEMET, y los errores semanales: 3,6 mm con SIAR + AEMET, 4,5 mm solo con SIAR y 5,8 mm con Open-Meteo.
+
+**Comprobaciones** (`comprobar_lluvia.py`, también en los tests)
+- Reproduce R4 en las 9 estaciones sin la propia ni los AEMET a menos de 2 km: MAE semanal de 3,621 mm en 2.727 semanas (publicado: 3,62). La diferencia diaria máxima es de 0,0005 mm, el redondeo de la tabla.
+- Regla de Menorca: en IB08, sin AEMET ni su propia estación, Open-Meteo da 6,22 mm y la red SIAR sola 6,87.
+- Informativo: con AEMET solo de lunes a jueves y SIAR el resto, lo que se ve un lunes, el error sería de unos 4,0 mm.
+- Riego antes y después, con el cálculo del 27-12 (semana del 21-12, franco arenoso, goteo, 200 puntos). En la semana pasada la lluvia media de la rejilla pasa de 7,1 a 8,8 mm, y en los días pasados de la actual, de 7,4 a 12,8. El riego medio del césped baja de 0,40 a 0,08 mm y el de los cítricos, de 0,11 a 0,05. Por puntos, el cambio va de −4,7 a +1,5 mm. En almendro, viña y tomate no cambia: ya era 0. Es una semana de diciembre con poca demanda, así que dice poco del efecto en temporada; el del año entero está en el 05.2.

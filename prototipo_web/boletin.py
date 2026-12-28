@@ -96,6 +96,20 @@ def calcular(datos: dict, parcelas: list, node="node"):
     return json.loads(r.stdout)
 
 
+FUENTES_LLUVIA = (("A", "SiAR + AEMET"), ("E", "AEMET"), ("S", "solo SiAR"), ("O", "Open-Meteo"))
+
+
+def fuente_lluvia(fuentes) -> str:
+    """«SiAR + AEMET 4 días, solo SiAR 3 días; provisional»: de donde sale la lluvia de la semana (lluvia.py)."""
+    if not fuentes:
+        return "Open-Meteo"
+    n = {c: fuentes.count(c) for c, _ in FUENTES_LLUVIA}
+    partes = [t if n[c] == 7 else f"{t} {n[c]} día{'s' if n[c] > 1 else ''}" for c, t in FUENTES_LLUVIA if n[c]]
+    if not partes:
+        return "sin datos"
+    return ", ".join(partes) + ("; provisional" if n["S"] or n["O"] else "")
+
+
 def textos(pc: dict, c: dict | None) -> dict:
     """Atributos B{n}_* (texto ya formateado) de una parcela para la plantilla."""
     if c is None:
@@ -133,7 +147,7 @@ def textos(pc: dict, c: dict | None) -> dict:
         "CULTIVO_TXT": f"{CULTIVOS[pc['cultivo']]}, {RIEGOS[pc['riego']]}",
         "ET0P": f"{fmt(c['et0_pasada'])} mm" + (" (error absoluto medio semanal: 7,4\u00a0% en 2020–2025 y 6,1\u00a0% en 2026, estudio 05.1)" if dentro else ""),
         "OM": om, "SIAR": siar, "HORAS": horas,
-        "LLUVIA": f"{fmt(c['lluvia_pasada'])} mm (Open-Meteo)",
+        "LLUVIA": f"{fmt(c['lluvia_pasada'])} mm ({fuente_lluvia(c.get('lluvia_fuente'))})",
         "DEMAS": ("—" if demas is None else f"{fmt(demas)} mm{litros(c['de_mas_l'])}"),
         "ET0S": f"{fmt(c['et0_semana'])} mm" + (" (previsión experimental; error absoluto medio semanal: 8,6\u00a0% en la prueba exploratoria del estudio 04, fase A)" if dentro else ""),
         "RIEGO_TXT": riego,
@@ -179,8 +193,9 @@ def plantilla() -> str:
 <p style="color:#5b6b63;margin:0 0 10px">Semana del {{{{ contact.BOL_SEMANA }}}} · Baleares</p>
 {''.join(bloques)}
 <p style="font-size:13px;color:#5b6b63">«Cuánto regar» parte del agua que necesita el cultivo esta semana (ET0 prevista × coeficiente de cultivo Kc de la FAO-56): es la necesidad neta. La cifra que te damos es el agua que debes aplicar, que tiene en cuenta la eficiencia de tu sistema de riego (suelo franco arenoso). Se descuenta la lluvia de la semana pasada que queda en el suelo; la lluvia prevista no. La previsión es experimental: la fase B del estudio 04 todavía está en curso. Es una orientación: sigue el asesoramiento técnico de la finca.</p>
+<p style="font-size:13px;color:#5b6b63">La lluvia sale de los pluviómetros del SiAR y de AEMET en Baleares; los días sin sus datos, de Open-Meteo. Es provisional mientras faltan los de AEMET, que los publica con 3 o 4 días de retraso: cuando lleguen, la web se actualiza. Error absoluto medio de la lluvia semanal: 3,6 mm con SiAR + AEMET y 4,5 mm solo con SiAR (Open-Meteo: 5,8 mm; estudio 05.2).</p>
 <p><a href="{WEB}" style="color:#1f5f8b">Ver tus parcelas en el mapa</a> · <a href="{WEB}#marcador" style="color:#1f5f8b">¿Cómo acertamos?</a> · <a href="{WEB}privacidad.html" style="color:#1f5f8b">Privacidad</a></p>
-<p style="font-size:12px;color:#5b6b63">Datos: SiAR (MAPA), Open-Meteo.com (CC BY 4.0), Copernicus DEM. Proyecto personal sin ánimo de lucro.<br>
+<p style="font-size:12px;color:#5b6b63">Datos: SiAR (MAPA), © AEMET (elaboración propia), Open-Meteo.com (CC BY 4.0), Copernicus DEM. Proyecto personal sin ánimo de lucro.<br>
 ¿No quieres recibirlo más? <a href="{{{{ unsubscribe }}}}">Darte de baja con un clic</a>.</p>
 </body></html>"""
 
