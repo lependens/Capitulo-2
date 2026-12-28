@@ -1,0 +1,75 @@
+{
+ "pasa": true,
+ "criterios": {
+  "reproduce_el_06": true,
+  "igual_que_capitulo1": true,
+  "etpmon_como_siempre": true
+ },
+ "octubre_2026_frente_al_06": {
+  "dias": 3865,
+  "dif_max_mm": 0.0,
+  "nan_distintos": 0
+ },
+ "noviembre_2026_capturas_frente_a_capitulo1": {
+  "dias": 2475,
+  "dias_con_entradas_iguales_salvo_redondeo": 2474,
+  "entradas_distintas": {
+   "TempMax": 0,
+   "TempMin": 1,
+   "HumedadMax": 0,
+   "HumedadMin": 0,
+   "VelViento": 0,
+   "Radiacion": 0
+  },
+  "detalle_distintas": [
+   {
+    "station_code": "CC11",
+    "date": "2026-11-10",
+    "TempMax": 16.98,
+    "TempMax_v3e": 16.98,
+    "TempMin": 14.465,
+    "TempMin_v3e": 14.28,
+    "HumedadMax": 100.0,
+    "HumedadMax_v3e": 100.0,
+    "HumedadMin": 84.3,
+    "HumedadMin_v3e": 84.3,
+    "VelViento": 1.332,
+    "VelViento_v3e": 1.33,
+    "Radiacion": 0.929,
+    "Radiacion_v3e": 0.93
+   }
+  ],
+  "pm_dif_media_mm": 0.00091241608263356,
+  "pm_dif_max_mm": 0.007219994523235185,
+  "pm_dif_max_con_entradas_iguales_mm": 0.007219994523235185,
+  "nan_distintos": 0
+ },
+ "pm_menos_etpmon_capturas_8nov_en_adelante": {
+  "dias": 5401,
+  "sesgo_mm": -0.002211509608798144,
+  "mae_mm": 0.008875129756451045,
+  "p50_abs_mm": 0.004514725687641219,
+  "p95_abs_mm": 0.03079027119410238,
+  "max_abs_mm": 0.24540536719534123,
+  "correlacion": 0.9994944511710155,
+  "estaciones_sesgo_mayor_0_1": []
+ },
+ "pm_menos_etpmon_2020_2025_mismas_fechas": {
+  "dias": 40177,
+  "sesgo_mm": 0.011105838031776031,
+  "mae_mm": 0.017931525788280462,
+  "p50_abs_mm": 0.007638135450998895,
+  "p95_abs_mm": 0.038454204615268474,
+  "max_abs_mm": 2.239447194624632,
+  "correlacion": 0.9879984039091165,
+  "estaciones_sesgo_mayor_0_1": []
+ },
+ "ultimo_dia": "2026-12-26",
+ "dias_con_pm": 5407,
+ "dias_sin_pm": 21,
+ "dias_con_pm_sin_etpmon": 6,
+ "sin_qa_pass": {},
+ "capitulo1_git_sha": "61b1ec7445be1a37ed25a8101b8bbfaf199bacd4",
+ "codigo_sha256": "131f06f19daaf45e54f916f90e816084276fd0d0064f5eacb6e4341bc60af913",
+ "fuente": "SiAR (MAPA)"
+}
