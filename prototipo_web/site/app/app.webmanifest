@@ -1,0 +1,9 @@
+{
+  "name": "Mi riego (prototipo)", "short_name": "Mi riego", "lang": "es", "id": "./", "start_url": "./", "scope": "./",
+  "display": "standalone", "background_color": "#eaf1f3", "theme_color": "#0b5c8a",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
