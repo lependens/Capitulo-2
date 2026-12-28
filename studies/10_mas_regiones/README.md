@@ -82,16 +82,29 @@ Lista: [`data/estaciones_incluidas.csv`](data/estaciones_incluidas.csv), SHA256 
 - **Lo que el JSON no fija** está escrito en el docstring de `run.py` (G1–G11), antes de ver ninguna ET0. Lo principal: las hipótesis se deciden con el MAE semanal en % (la métrica principal), no con el RMSE del 07; en la parte B se apartan 16 de 73 estaciones y la lectura se aplica a la media.
 - **Descarga** ([`openmeteo.py`](openmeteo.py), workflow `estudio10-openmeteo`, 02:47 UTC): 9.984 llamadas para A y B y 41.000 para C. Orden desde el 28-12 (Josep): lluvia del 05.3, partes A y B, parte C y, al final, `ecmwf_ifs025` del 06.4. La parte C necesita `data/parte_C_autorizada.json`. Tope de 6.500 al día; con la web (~1.660), unas 8.200. Son ~2 días para A y B y ~7 para C.
 
-**La cifra de la UPV, en el original.** Está en la comunicación de Carricondo-Antón, García-Prats y otros, XXXIX Congreso Nacional de Riegos, B-05-2023 ([hdl.handle.net/10953/3003](https://hdl.handle.net/10953/3003)), en el texto; ninguna tabla la recoge:
+**La cifra de la UPV, en el original.** Josep pasó el PDF del artículo (García-Prats et al., 2023) el 28-12, y la **figura 5 (p. 7)** la aclara:
 
-| Dato | Dónde | Qué dice |
+| Dato | Dónde | Qué mide |
 |---|---|---|
-| MAE 0,3 mm/día | Resumen | entre la ET0 de las estaciones y la del método |
-| MAE 0,24 mm/día | Apartado 3.2 | «anual»; el texto no explica por qué difiere del 0,3 |
-| ET0 media 3,37 mm/día | Resumen y apartado 3.2 | media de las estaciones en 2022 |
-| R² y NSE 0,95 | Artículo de 2023, apartado 3.1 | en las **14 estaciones apartadas**, 365 × 14 = 5.110 días |
+| **MAE 0,30 mm/día**, RMSE 0,42, sesgo −0,09, R² y NSE 0,95 | Artículo, figura 5 (p. 7); R² y NSE también en el texto (p. 10) | su método (DRI) en las **14 estaciones apartadas**, 2022, 365 × 14 = 5.110 días |
+| MAE 0,3 mm/día | Comunicación B-05-2023 del XXXIX Congreso Nacional de Riegos ([hdl.handle.net/10953/3003](https://hdl.handle.net/10953/3003)), resumen | coincide con el del artículo |
+| MAE 0,24 mm/día («anual») | La misma comunicación, apartado 3.2 | el texto no dice en qué estaciones: **no se puede tomar como error de validación** |
+| ET0 media 3,37 mm/día | La misma comunicación, resumen y apartado 3.2 | media de las estaciones en 2022 |
 
-**Aviso, antes de comparar:** la comunicación no dice si su MAE sale solo de las 13–14 estaciones apartadas o de las 63. Su método corrige el mapa con los residuos de las estaciones, así que con las 63 el error saldría optimista. La comparación limpia es la de R² y NSE. La del MAE se hará como manda el JSON y se publicará con este aviso. El artículo da su MAE de validación en la leyenda de la figura 5, que no se ha podido leer (RiuNet bloquea el acceso desde aquí): si Josep pasa el PDF, que es de acceso abierto, se aclara.
+La cifra comparable es **0,30**. La lectura de la regla se hace con el rango congelado (0,24–0,30) y, al lado, con el 0,30. El «9,14 %» del artículo (p. 16) no es un error: es la diferencia entre la estación más cercana y su mapa.
+
+### Fase 3: código de la parte C (2026-12-28, antes de descargar ninguna previsión)
+
+Criterios: `thresholds_v10.json` y su [adenda 1](../../config/thresholds_v10_adenda1.json) (PR #327). Código: [`parte_c.py`](parte_c.py), que importa el de la fase A del 06.4; decisiones K1–K9 en su docstring.
+
+- **Reproduce el 06.4** con sus predicciones publicadas (`results/c_control_06_4.json`): frente a la climatología interpolada, −2,67 puntos el modelo y −1,85 la corrección sencilla, con los mismos IC. El coeficiente mensual es el de la web.
+- **Probado con datos inventados** en 244 estaciones y tres casos: si la previsión acierta, las tres regiones pasan a D1; si no sabe nada, se quedan en D2; si su fallo depende del viento, D4 elige el modelo. [`verificar_c.py`](verificar_c.py), la segunda cuenta independiente, coincide.
+- **Lo que decide el código y los JSON no fijan:** D4 (qué método se sirve) se mira con las tres regiones juntas, como H10.8. Manda la adenda; C1–C3 se informan.
+- **Hueco de la adenda, visto con datos inventados:** D1 y D2 miran siempre a RAW_AHC, aunque D4 sirva otro método.
+  - Si la previsión fuera muy mala, D4 podría servir la mezcla aunque fallara más que la media de las estaciones de alrededor (H10.8 solo la compara con RAW_AHC).
+  - Si se sirviera HGB_PL y RAW_AHC no ganara, la región quedaría «experimental» aunque HGB_PL sí ganara.
+  - El código aplica la regla literal y añade un aviso (`aviso_servido_no_gana_a_CLIMA_IDW`). **Propuesta, para una adenda 2 antes de ver los datos:** que D1 y D2 miren al método servido, y que la mezcla solo se sirva si también gana a CLIMA_IDW. Si sale RAW_AHC, como hoy, no cambia nada.
+- **A1020** (bajo malla) sigue dentro, confirmado por Josep el 28-12. También aquí se da el resultado sin ella: está a 20 m de A102 y le regala la climatología.
 
 ## Lo que no hace
 
