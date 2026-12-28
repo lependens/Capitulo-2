@@ -5,6 +5,7 @@ Aqui NO se compara ninguna fuente con otra ni se calcula ningun error.
     python studies/05_3_lluvia_peninsula/datos.py siar --capitulo1 <Capitulo-1>   # data/siar_lluvia.csv.gz + manifiesto
     python studies/05_3_lluvia_peninsula/datos.py limpieza                        # results/meses_quitados.csv
     python studies/05_3_lluvia_peninsula/datos.py inventario                      # results/inventario_*.csv, fase0.json
+    python studies/05_3_lluvia_peninsula/datos.py et0 --referencia reference_ae.csv.gz   # data/et0_pm.csv.gz (la PM del 06)
 
 Detalles que el JSON no fija, decididos el 2026-12-28 antes de comparar nada:
 - Red SIAR: todas las estaciones de las 16 provincias con lluvia en datos_siar_v3, menos las «bajo plastico» (adenda 4
@@ -17,6 +18,7 @@ Detalles que el JSON no fija, decididos el 2026-12-28 antes de comparar nada:
 import argparse
 import calendar
 import gzip
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -37,6 +39,8 @@ EVALUADAS = ROOT / "studies/06_4_prevision_peninsula/data/estaciones_064.csv"
 CATALOGO = ROOT / "studies/06_andalucia_extremadura/data/catalogo_siar_estaciones.json.gz"
 AEMET = ROOT / "data/raw_053/aemet"
 SIAR_CSV = DATA / "siar_lluvia.csv.gz"
+ET0_CSV = DATA / "et0_pm.csv.gz"
+OM_RAW = DATA / "raw_om"
 
 
 def _load(name, path):
@@ -53,8 +57,8 @@ D053 = _load("download_053", ROOT / "tools/download_053.py")                    
 
 
 # ------------------------------------------------------------------------------------------ posiciones
-def evaluadas():
-    d = pd.read_csv(EVALUADAS)
+def evaluadas(path=EVALUADAS):
+    d = pd.read_csv(path)
     return {r.station_code: (r.latitude_deg, r.longitude_deg_derived) for r in d.itertuples()}
 
 
@@ -66,8 +70,8 @@ def catalogo_siar():
     return {r["Codigo"]: (C06.dms(r["Latitud"]), C06.dms(r["Longitud"])) for r in recs if r["Codigo"] not in fuera}, fuera
 
 
-def inventario_aemet():
-    inv = json.loads((AEMET / "inventario.json").read_text(encoding="utf-8"))
+def inventario_aemet(carpeta=AEMET):
+    inv = json.loads((carpeta / "inventario.json").read_text(encoding="utf-8"))
     return inv, {e["indicativo"]: (D053.W._grados(e["latitud"]), D053.W._grados(e["longitud"])) for e in inv}
 
 
@@ -108,8 +112,8 @@ def cmd_siar(capitulo1):
     print(f"{len(fuentes)} estaciones, {len(rows)} dias con dato; sin fichero {sin_fichero}")
 
 
-def leer_siar():
-    d = pd.read_csv(SIAR_CSV)
+def leer_siar(path=SIAR_CSV):
+    d = pd.read_csv(path)
     return d.pivot(index="date", columns="station_code", values="precip_mm").reindex(calendario())
 
 
@@ -163,8 +167,8 @@ def cmd_limpieza():
 
 
 # ------------------------------------------------------------------------------------------ inventario
-def leer_aemet():
-    fr = pd.concat(pd.read_csv(p, dtype=str, keep_default_na=False) for p in sorted(AEMET.glob("prec_*.csv.gz")))
+def leer_aemet(carpeta=AEMET):
+    fr = pd.concat(pd.read_csv(p, dtype=str, keep_default_na=False) for p in sorted(carpeta.glob("prec_*.csv.gz")))
     v = {x: D053.W.valor_aemet(x) for x in fr.prec.unique()}
     fr["mm"] = fr.prec.map(v).astype(float)
     return fr.pivot(index="fecha", columns="indicativo", values="mm").reindex(calendario())
@@ -218,15 +222,51 @@ def cmd_inventario():
     print(json.dumps(res, ensure_ascii=False, indent=1))
 
 
+# ------------------------------------------------------------------------------- ET0 y Open-Meteo
+def cmd_et0(referencia):
+    """PM_FAO56_V1 de las 126, de reference_ae.csv.gz (release datos-06): se comprueba que es la publicada en el 06."""
+    with gzip.open(referencia, "rb") as f:
+        h = hashlib.sha256(f.read()).hexdigest()
+    pub = json.loads((ROOT / "studies/06_andalucia_extremadura/data/lista.manifest.json").read_text(encoding="utf-8"))
+    if h != pub["pm_fuera_del_repo"]["reference_ae.csv"]:
+        raise SystemExit("la referencia no es la publicada en el 06")
+    d = pd.read_csv(referencia, usecols=["station_code", "date", "ET0_PM_FAO56_V1", "quality_status"])
+    d = d[d.station_code.isin(evaluadas()) & d.date.between(START, END) & (d.ET0_PM_FAO56_V1 >= 0)
+          & d.quality_status.isin(["PASS", "WARN"])].sort_values(["station_code", "date"])
+    d = d.rename(columns={"ET0_PM_FAO56_V1": "et0_pm"})[["station_code", "date", "et0_pm"]]
+    ET0_CSV.write_bytes(gzip.compress(d.to_csv(index=False, float_format="%.4f", lineterminator="\n").encode(), mtime=0))
+    man = {"fuente": "PM_FAO56_V1 calculada con SiAR (MAPA) en el 06; dias validos (PASS/WARN y >= 0)",
+           "origen": "release datos-06, reference_ae.csv.gz", "sha256_reference_ae.csv": h, "period": [START, END],
+           "stations": int(d.station_code.nunique()), "rows": len(d), "output_sha256": X05.sha256(ET0_CSV)}
+    (DATA / "et0_pm.manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(man)
+
+
+def leer_et0(path=ET0_CSV):
+    return pd.read_csv(path).pivot(index="date", columns="station_code", values="et0_pm").reindex(calendario())
+
+
+def leer_om(raw=OM_RAW):
+    """Lluvia diaria de Open-Meteo desde los crudos, con el lector del repo (gana la consulta mas reciente)."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from openmeteo_et0 import normalize
+    d = pd.DataFrame(normalize.build_archive_like("archive_lluvia", raw))[["station_code", "date", "precip_mm"]]
+    d["precip_mm"] = pd.to_numeric(d.precip_mm)
+    return d.pivot(index="date", columns="station_code", values="precip_mm").reindex(calendario())
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="que", required=True)
     sub.add_parser("siar").add_argument("--capitulo1", required=True)
+    sub.add_parser("et0").add_argument("--referencia", required=True)
     sub.add_parser("limpieza")
     sub.add_parser("inventario")
     a = ap.parse_args(argv)
     if a.que == "siar":
         cmd_siar(a.capitulo1)
+    elif a.que == "et0":
+        cmd_et0(a.referencia)
     else:
         {"limpieza": cmd_limpieza, "inventario": cmd_inventario}[a.que]()
 
