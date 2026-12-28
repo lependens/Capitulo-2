@@ -79,7 +79,7 @@ def publish(repo, raw_rel="data/raw/siar_latencia", stamp=None, attempts=3):
         return True
     git(repo, "commit", "-q", "-m", f"data: latencia SIAR {stamp or probe.utc_now().strftime('%Y-%m-%d-%H%M')} (servidor)")
     for _ in range(attempts):
-        if git(repo, "pull", "--rebase", "-q", check=False).returncode == 0 \
+        if git(repo, "pull", "--rebase", "--autostash", "-q", check=False).returncode == 0 \
                 and git(repo, "push", "-q", check=False).returncode == 0:
             return True
         git(repo, "rebase", "--abort", check=False)
@@ -97,7 +97,8 @@ def main(argv=None):
     check_worker(a.capitulo1)
     os.environ.update(load_credentials(a.env_file))
     if not a.no_push:
-        git(a.repo, "pull", "--rebase", "-q")   # parte del estado del remoto (p. ej. un backup de Actions)
+        # --autostash: un fichero a medio guardar por el otro captador no puede parar esta sonda (28-12-2026)
+        git(a.repo, "pull", "--rebase", "--autostash", "-q")
     status, error = None, None
     try:
         status = probe.capture(probe.load_worker(a.capitulo1), raw=Path(a.repo) / "data" / "raw" / "siar_latencia")

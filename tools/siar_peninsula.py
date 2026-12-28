@@ -261,10 +261,15 @@ def main(argv=None):
     server.check_worker(a.capitulo1)
     os.environ.update(server.load_credentials(a.env_file))
     if not a.no_push:
-        server.git(a.repo, "pull", "--rebase", "-q")
-    estado = capturar(probe.load_worker(a.capitulo1), Path(a.repo) / RAW_REL)
-    print(estado)
+        server.git(a.repo, "pull", "--rebase", "--autostash", "-q")
+    error = None
+    try:
+        print(capturar(probe.load_worker(a.capitulo1), Path(a.repo) / RAW_REL))
+    except Exception as exc:  # noqa: BLE001  (ya anotado en estado.csv: se publica antes de fallar)
+        error = exc
     ok = True if a.no_push else server.publish(a.repo, raw_rel=RAW_REL, stamp=probe.utc_now().strftime("%Y-%m-%d-%H%M") + " peninsula")
+    if error is not None:
+        raise error
     return 0 if ok else 1
 
 
