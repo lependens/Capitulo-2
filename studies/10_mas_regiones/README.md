@@ -28,6 +28,8 @@ Los porcentajes son el error absoluto medio de la suma semanal, con 0,5 × model
 
 **Adenda 1 de la parte C (2026-12-28):** [`thresholds_v10_adenda1.json`](../../config/thresholds_v10_adenda1.json). El 06.4 no ganó con solidez a la climatología de la propia estación, y la regla C4 habría cancelado esta parte. Una finca sin estación no tiene esa climatología, así que se compara también con la **interpolada de las estaciones de alrededor**. Se decide con regiones en las que nadie ha mirado una previsión.
 
+**Adenda 2 (2026-12-29, sin ninguna previsión descargada):** [`thresholds_v10_adenda2.json`](../../config/thresholds_v10_adenda2.json). **Se juzga lo que se sirve:** primero se elige un método para las tres regiones y después se mira, en cada una, si ese método gana a la media de las estaciones de alrededor. La mezcla solo se sirve si también le gana. Sustituye D1–D4 de la adenda 1.
+
 ## Cómo se decide
 
 | Si… | Entonces |
