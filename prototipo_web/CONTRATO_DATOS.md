@@ -19,7 +19,7 @@ Se rehacen en cada despliegue (cada día) con [`publicar_v1.py`](publicar_v1.py)
 3. Comprobar el contrato en los tests y, tras cada despliegue, sobre lo publicado. Una región que no cumple no se sirve: `disponible: false`.
 
 **La app debe:**
-1. Tomar del índice las regiones, los límites y los textos de error, **sin copiarlos en su código**. Así una región o una cifra nueva aparece sola.
+1. Tomar del índice las regiones, los límites y los textos de error, **sin copiarlos en su código**. Así una región o una cifra nueva aparece sola. Enseñar **todos** los textos de `errores`: algunos valen solo para una parte de la región (por ejemplo, por encima de 800 m).
 2. Ignorar los campos que no conozca y aceptar valores nuevos en las listas de abajo.
 3. No dar dosis si `disponible` es `false`, si falta un día necesario (`null`) o si la semana ya no es la actual.
 4. Enseñar `atribucion` y los `avisos`.
@@ -44,7 +44,7 @@ Cada región:
 | `estado` | `comprobada` o `experimental` |
 | `disponible` | Si hay fichero válido hoy |
 | `fecha_calculo`, `lunes` | Día del último cálculo y lunes de su semana (`null` si no hay) |
-| `bbox` (`oeste`, `sur`, `este`, `norte`) | Grados WGS84. Si dos cajas se solapan, gana la primera |
+| `bbox` (`oeste`, `sur`, `este`, `norte`) | Grados WGS84. **Sirve para descartar, no para elegir:** si un sitio cae en varias cajas, se mira el punto más cercano de **todas** ellas y gana la región de ese punto, si está a menos de su `max_km`. Precisado el 2026-12-28, antes de publicar ninguna región con cajas solapadas: no cambia ningún resultado anterior |
 | `max_km` | Distancia máxima al punto más cercano; más lejos, fuera de zona |
 | `dominios_con_error` | Valores de `dominio` en los que valen los errores publicados |
 | `lluvia_pasada` (`es`, `ca`) | De dónde sale la lluvia |
