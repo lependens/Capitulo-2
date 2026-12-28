@@ -1,0 +1,42 @@
+{
+ "declaracion": "POST HOC, exploratorio; no cambia ningun veredicto",
+ "semanas": 80042,
+ "km_a_la_vecina_mediana": 17.4,
+ "mae_semanal_pct": {
+  "CLIMA": 10.41,
+  "CLIMA_IDW": 12.36,
+  "CLIMA_VECINA": 13.52,
+  "RAW_AHC": 10.54,
+  "HGB_PL": 9.72
+ },
+ "comparaciones": {
+  "RAW_AHC - CLIMA_IDW": {
+   "delta_pts": -1.82,
+   "ic95_estaciones": [
+    -2.39,
+    -1.24
+   ]
+  },
+  "RAW_AHC - CLIMA_VECINA": {
+   "delta_pts": -2.98,
+   "ic95_estaciones": [
+    -3.74,
+    -2.15
+   ]
+  },
+  "HGB_PL - CLIMA_IDW": {
+   "delta_pts": -2.64,
+   "ic95_estaciones": [
+    -3.12,
+    -2.16
+   ]
+  },
+  "HGB_PL - CLIMA_VECINA": {
+   "delta_pts": -3.8,
+   "ic95_estaciones": [
+    -4.52,
+    -3.04
+   ]
+  }
+ }
+}
