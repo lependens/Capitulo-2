@@ -87,7 +87,7 @@ Dar la **ET0 de una ubicación sin estación** con un error conocido frente a la
 - **Estudio nuevo:** tú preparas README, JSON y prompt en una rama → Josep fusiona → abre un chat del proyecto → te trae el informe → lo revisas con lupa.
 - **ChatGPT (suscripción de Josep hasta el 3-1-2027):** `Capitulo-1/cierre_chatgpt/` con 10 encargos y `resultados/`. **Los 10 hechos (17-12)**, más la segunda ronda de la revisión del artículo (revisión externa 5). 07: réplica del 06.1 exacta. 08: auditoría estadística (sección 4). 09: el mínimo de viento de 0,5 m/s sube la PM +0,03 mm/semana de media en Andalucía y Extremadura (máx. +4 mm en una semana). 10: auditoría de la web, lo prioritario ya aplicado. Usa a ChatGPT como **segunda opinión independiente**: solo lee Capitulo-2; en Capitulo-1, rama y PR. La revisión del artículo, **fuera de su proyecto**, para que sea ciega.
 
-**Chats que hay ahora:** 04 (fase B), 05.2, 06.4, prototipo web, artículo, capturas, revisor externo (fuera del proyecto) y los que se abran (03.6). Cerrados: 06, 06.1, 06.2, 07, 08.2, 08.3, 09.
+**Chats que hay ahora:** 04 (fase B), 05.3, 06.4, prototipo web, artículo, capturas, revisor externo (fuera del proyecto), Mi riego (proyecto propio) y los que se abran (03.6). Cerrados: 05.2, 06, 06.1, 06.2, 07, 08.2, 08.3, 08.4, 09.
 
 ---
 
@@ -136,7 +136,7 @@ Open-Meteo: datos CC BY 4.0, API gratuita no comercial. ERA5, AgERA5 y ECMWF ope
 ## 9. Próximos pasos (en orden)
 
 1. **Hecho el 17-12:** M\* en Baleares no se traslada (13,6 %; M\*-B 9,2 %, peor que HGB-S0): **la web de Baleares sigue con HGB-S0 + IDW**. 07.1: M\* transferido = M\* local en CLM y Murcia; Galicia y Baleares necesitan su propio modelo. **Regla del director: ninguna región nueva se sirve sin comprobar el modelo con sus propias estaciones.** No citar el «techo local» del 07 como techo (llevaba altitud).
-2. **Web de la península:** activada el 20-12; comprobar el 21-12 registro, página y cupo.
+2. **Web de la península:** activa desde el 22-12, experimental, con un registro diario.
 3. **08.4** (E33–E34, post hoc): Josep congela, chat de ejecución, revisión y aviso al artículo. Después, **una sola release de Zenodo** (enero).
 4. **31-12 / 2-1:** O1 cumple 28 días → 03.6 (programado el 2-1); cron diario de la web en el servidor.
 4b. **SIAR Sync de Baleares:** los CSV de Capitulo-1 acaban el 1-12; que Josep lo compruebe (lo necesitan el 04 fase B y el 03.5.1).
