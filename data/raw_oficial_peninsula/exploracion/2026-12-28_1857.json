@@ -1,0 +1,2498 @@
+{
+ "preparado_utc": "2026-12-28T17:57:28Z",
+ "siar": {
+  "js_llamadas": [
+   "\"idComarca\": Number($('#idComarcaEstacion').val())",
+   "\"idComarca\": Number(identificadorComarca)",
+   "$(\"#checkboxComarca\").click(checkComarca)",
+   "$(\"#checkboxComarca\").prop('checked', false)",
+   "$(\"#checkboxComarca\").prop('checked', true)",
+   "$(\"#chkComarca\").val('0')",
+   "$(\"#chkComarca\").val('1')",
+   "$(\"#comarca\").attr('readonly', 'readonly')",
+   "$(\"#comarca\").change(cargarCultivosXComarca)",
+   "$(\"#comarca\").find('option:not(:first)').remove()",
+   "$(\"#comarca\").removeAttr('readonly')",
+   "$(\"#comarcaEstacion\").val(\"\")",
+   "$(\"#comarcaEstacion\").val(data.comarca)",
+   "$(\"#comarcaEstacionDiv\").hide()",
+   "$(\"#comarcaEstacionDiv\").show()",
+   "$(\"#idComarcaEstacion\").val(\"\")",
+   "$(\"#idComarcaEstacion\").val(data.idComarca)",
+   "$('#comarca').append($('<option>', {",
+   "$('#comarca').find('option:not(:first)').remove()",
+   "$('#comarca').val(\"-1\")",
+   "// Inicializa el check y combo de comarcas cada vez que se cambia de estación",
+   "function cargarCultivosXComarca() {",
+   "function checkComarca() {",
+   "function mostrarDatoComarca() {",
+   "identificadorComarca = $(\"#comarca option:selected\").val()",
+   "if ($(\"#checkboxComarca\").is(':checked')) {",
+   "if ($(\"#chkComarca\").val() == '0') {",
+   "if ($(\"#chkComarca\").val() == '1') {",
+   "if ($('#chkComarca').val() == '1') {",
+   "if ($('#comarca').val() != \"-1\") {",
+   "if (auxComarca != '-1') {",
+   "if (comarca != '-1') {",
+   "if (identificadorComarca != '-1') {",
+   "label: data[indice].nombreComarca",
+   "let auxComarca = $(\"#comarca option:selected\").val()",
+   "let comarca = $(\"#comarca option:selected\").val()",
+   "let identificadorComarca = $('#idComarcaEstacion').val()",
+   "let urlComarcas = contextRoot+'necesidadesHidricasRest/obtenerDatosEstacion'",
+   "mostrarDatoComarca()",
+   "mostrarDatoSeleccionado(\"comarca\", $( \"#comarcaEstacion\" ).val())",
+   "mostrarDatoSeleccionado(\"comarca\", $(\"#comarca option:selected\").text())",
+   "mostrarDatoSeleccionado(\"comarca\", data.comarca)",
+   "mostrarDatoSeleccionado(\"comarca\", null)",
+   "politeInfo('polite-live-region', $(\"#checkboxComarca\").attr(\"data-info\"))",
+   "text: data[indice].nombreComarca,",
+   "url: contextRoot+'necesidadesHidricasRest/obtenerCultivosXComarca',",
+   "url: contextRoot+'necesidadesHidricasRest/validarForm',",
+   "url: urlComarcas,",
+   "urlComarcas = contextRoot+'necesidadesHidricas/cargarComarcasXProvincia'",
+   "value: data[indice].idComarca,"
+  ],
+  "comarcas": {
+   "4": {
+    "401": {
+     "cultivos": 30,
+     "cultivo_6": false
+    },
+    "402": {
+     "cultivos": 56,
+     "cultivo_6": false
+    },
+    "403": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "404": {
+     "cultivos": 41,
+     "cultivo_6": false
+    },
+    "405": {
+     "cultivos": 41,
+     "cultivo_6": false
+    },
+    "406": {
+     "cultivos": 39,
+     "cultivo_6": false
+    },
+    "407": {
+     "cultivos": 43,
+     "cultivo_6": true
+    },
+    "408": {
+     "cultivos": 45,
+     "cultivo_6": false
+    },
+    "409": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "410": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "411": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "412": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "413": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "414": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "415": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "416": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "417": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "418": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "419": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "420": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "6": {
+    "601": {
+     "cultivos": 50,
+     "cultivo_6": false
+    },
+    "602": {
+     "cultivos": 73,
+     "cultivo_6": false
+    },
+    "603": {
+     "cultivos": 75,
+     "cultivo_6": false
+    },
+    "604": {
+     "cultivos": 40,
+     "cultivo_6": false
+    },
+    "605": {
+     "cultivos": 40,
+     "cultivo_6": false
+    },
+    "606": {
+     "cultivos": 56,
+     "cultivo_6": false
+    },
+    "607": {
+     "cultivos": 68,
+     "cultivo_6": false
+    },
+    "608": {
+     "cultivos": 57,
+     "cultivo_6": false
+    },
+    "609": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "610": {
+     "cultivos": 62,
+     "cultivo_6": false
+    },
+    "611": {
+     "cultivos": 51,
+     "cultivo_6": false
+    },
+    "612": {
+     "cultivos": 44,
+     "cultivo_6": false
+    },
+    "613": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "614": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "615": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "616": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "617": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "618": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "619": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "620": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "10": {
+    "1001": {
+     "cultivos": 62,
+     "cultivo_6": false
+    },
+    "1002": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "1003": {
+     "cultivos": 33,
+     "cultivo_6": false
+    },
+    "1004": {
+     "cultivos": 37,
+     "cultivo_6": false
+    },
+    "1005": {
+     "cultivos": 59,
+     "cultivo_6": false
+    },
+    "1006": {
+     "cultivos": 58,
+     "cultivo_6": false
+    },
+    "1007": {
+     "cultivos": 71,
+     "cultivo_6": false
+    },
+    "1008": {
+     "cultivos": 76,
+     "cultivo_6": false
+    },
+    "1009": {
+     "cultivos": 61,
+     "cultivo_6": false
+    },
+    "1010": {
+     "cultivos": 61,
+     "cultivo_6": false
+    },
+    "1011": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1012": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1013": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1014": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1015": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1016": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1017": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1018": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1019": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1020": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "11": {
+    "1101": {
+     "cultivos": 55,
+     "cultivo_6": false
+    },
+    "1102": {
+     "cultivos": 48,
+     "cultivo_6": false
+    },
+    "1103": {
+     "cultivos": 53,
+     "cultivo_6": false
+    },
+    "1104": {
+     "cultivos": 42,
+     "cultivo_6": false
+    },
+    "1105": {
+     "cultivos": 51,
+     "cultivo_6": true
+    },
+    "1106": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1107": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1108": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1109": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1110": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1111": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1112": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1113": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1114": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1115": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1116": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1117": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1118": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1119": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1120": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "14": {
+    "1401": {
+     "cultivos": 45,
+     "cultivo_6": false
+    },
+    "1402": {
+     "cultivos": 50,
+     "cultivo_6": false
+    },
+    "1403": {
+     "cultivos": 51,
+     "cultivo_6": false
+    },
+    "1404": {
+     "cultivos": 40,
+     "cultivo_6": false
+    },
+    "1405": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "1406": {
+     "cultivos": 45,
+     "cultivo_6": false
+    },
+    "1407": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1408": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1409": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1410": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1411": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1412": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1413": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1414": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1415": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1416": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1417": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1418": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1419": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1420": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "18": {
+    "1801": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "1802": {
+     "cultivos": 51,
+     "cultivo_6": false
+    },
+    "1803": {
+     "cultivos": 37,
+     "cultivo_6": false
+    },
+    "1804": {
+     "cultivos": 37,
+     "cultivo_6": false
+    },
+    "1805": {
+     "cultivos": 38,
+     "cultivo_6": false
+    },
+    "1806": {
+     "cultivos": 30,
+     "cultivo_6": false
+    },
+    "1807": {
+     "cultivos": 36,
+     "cultivo_6": false
+    },
+    "1808": {
+     "cultivos": 54,
+     "cultivo_6": true
+    },
+    "1809": {
+     "cultivos": 64,
+     "cultivo_6": true
+    },
+    "1810": {
+     "cultivos": 36,
+     "cultivo_6": false
+    },
+    "1811": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1812": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1813": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1814": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1815": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1816": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1817": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1818": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1819": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1820": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "21": {
+    "2101": {
+     "cultivos": 41,
+     "cultivo_6": false
+    },
+    "2102": {
+     "cultivos": 44,
+     "cultivo_6": true
+    },
+    "2103": {
+     "cultivos": 34,
+     "cultivo_6": true
+    },
+    "2104": {
+     "cultivos": 53,
+     "cultivo_6": true
+    },
+    "2105": {
+     "cultivos": 50,
+     "cultivo_6": true
+    },
+    "2106": {
+     "cultivos": 42,
+     "cultivo_6": false
+    },
+    "2107": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2108": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2109": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2110": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2111": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2112": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2113": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2114": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2115": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2116": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2117": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2118": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2119": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2120": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "23": {
+    "2301": {
+     "cultivos": 44,
+     "cultivo_6": false
+    },
+    "2302": {
+     "cultivos": 36,
+     "cultivo_6": false
+    },
+    "2303": {
+     "cultivos": 50,
+     "cultivo_6": false
+    },
+    "2304": {
+     "cultivos": 41,
+     "cultivo_6": false
+    },
+    "2305": {
+     "cultivos": 40,
+     "cultivo_6": false
+    },
+    "2306": {
+     "cultivos": 47,
+     "cultivo_6": false
+    },
+    "2307": {
+     "cultivos": 38,
+     "cultivo_6": false
+    },
+    "2308": {
+     "cultivos": 39,
+     "cultivo_6": false
+    },
+    "2309": {
+     "cultivos": 42,
+     "cultivo_6": false
+    },
+    "2310": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2311": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2312": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2313": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2314": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2315": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2316": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2317": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2318": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2319": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2320": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "29": {
+    "2901": {
+     "cultivos": 39,
+     "cultivo_6": true
+    },
+    "2902": {
+     "cultivos": 30,
+     "cultivo_6": true
+    },
+    "2903": {
+     "cultivos": 44,
+     "cultivo_6": true
+    },
+    "2904": {
+     "cultivos": 36,
+     "cultivo_6": true
+    },
+    "2905": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2906": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2907": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2908": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2909": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2910": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2911": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2912": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2913": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2914": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2915": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2916": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2917": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2918": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2919": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2920": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "41": {
+    "4101": {
+     "cultivos": 34,
+     "cultivo_6": false
+    },
+    "4102": {
+     "cultivos": 42,
+     "cultivo_6": false
+    },
+    "4103": {
+     "cultivos": 44,
+     "cultivo_6": true
+    },
+    "4104": {
+     "cultivos": 25,
+     "cultivo_6": false
+    },
+    "4105": {
+     "cultivos": 36,
+     "cultivo_6": false
+    },
+    "4106": {
+     "cultivos": 19,
+     "cultivo_6": false
+    },
+    "4107": {
+     "cultivos": 13,
+     "cultivo_6": false
+    },
+    "4108": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4109": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4110": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4111": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4112": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4113": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4114": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4115": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4116": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4117": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4118": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4119": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4120": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   }
+  },
+  "ib04_et0_por_comarca": {
+   "702": [
+    [
+     "2026-12-28",
+     0.74
+    ],
+    [
+     "2026-12-29",
+     0.63
+    ],
+    [
+     "2026-12-30",
+     0.85
+    ],
+    [
+     "2026-12-31",
+     1.92
+    ],
+    [
+     "2027-01-01",
+     2.03
+    ]
+   ],
+   "701": [
+    [
+     "2026-12-28",
+     0.74
+    ],
+    [
+     "2026-12-29",
+     0.63
+    ],
+    [
+     "2026-12-30",
+     0.85
+    ],
+    [
+     "2026-12-31",
+     1.92
+    ],
+    [
+     "2027-01-01",
+     2.03
+    ]
+   ]
+  },
+  "et0_no_depende_de_comarca": true,
+  "estaciones": {
+   "AL01": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "1",
+     "idProvincia": "4"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 4,
+     "descProvincia": null,
+     "idEstacion": "1",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 36.787317678428884,
+      "lng": -2.7043824266355485
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Almería",
+     "municipio": "Mojonera, La",
+     "fechaInstalacion": "30/11/1999",
+     "fechaUltMod": "18/04/2022",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 137,
+     "centroZonal": "Andalucía",
+     "comarca": "Dalias",
+     "idComarca": 407,
+     "activa": true,
+     "idCuenca": 61,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "4_1",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "AL01",
+     "sestacion": "La Mojonera",
+     "yutm": 4071320,
+     "xutm": 526376,
+     "sestacionCortoProv": "AL",
+     "sestacionCortoId": 1
+    },
+    "metodo": "GET",
+    "idComarca": "407",
+    "nombreComarca": "Dalias",
+    "n_cultivos": 43,
+    "cultivo": [
+     "6",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 6,
+      "cultivo": "Aguacate",
+      "idComarca": 407,
+      "minMes": 1,
+      "maxMes": 11
+     },
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 407,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "AL04": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "4",
+     "idProvincia": "4"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 4,
+     "descProvincia": null,
+     "idEstacion": "4",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.091315421883365,
+      "lng": -2.3023754878414833
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Almería",
+     "municipio": "Tabernas",
+     "fechaInstalacion": "01/12/1999",
+     "fechaUltMod": "18/04/2022",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 502,
+     "centroZonal": "Andalucía",
+     "comarca": "Campo Tabernas",
+     "idComarca": 405,
+     "activa": true,
+     "idCuenca": 61,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "4_4",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "AL04",
+     "sestacion": "Tabernas",
+     "xutm": 561998,
+     "yutm": 4105230,
+     "sestacionCortoProv": "AL",
+     "sestacionCortoId": 4
+    },
+    "metodo": "GET",
+    "idComarca": "405",
+    "nombreComarca": "Campo Tabernas",
+    "n_cultivos": 41,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 405,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 11,
+      "cultivo": "Alfalfa",
+      "idComarca": 405,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "BA103": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "103",
+     "idProvincia": "6"
+    },
+    "respuesta": {
+     "idCCAA": "EXT",
+     "descCA": null,
+     "idProvincia": 6,
+     "descProvincia": null,
+     "idEstacion": "103",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 39.07464310488033,
+      "lng": -5.095585467408424
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 2,
+     "redEstacion": null,
+     "provincia": "Badajoz",
+     "municipio": "Puebla de Alcocer",
+     "fechaInstalacion": "21/12/2006",
+     "fechaUltMod": "15/06/2017",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 506,
+     "centroZonal": "Extremadura",
+     "comarca": "Puebla de Alcocer",
+     "idComarca": 604,
+     "activa": true,
+     "idCuenca": 5,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "6_103",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "BA103",
+     "sestacion": "Puebla de Alcocer",
+     "xutm": 318722,
+     "yutm": 4327150,
+     "sestacionCortoProv": "BA",
+     "sestacionCortoId": 103
+    },
+    "metodo": "GET",
+    "idComarca": "604",
+    "nombreComarca": "Puebla de Alcocer",
+    "n_cultivos": 40,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 604,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 8,
+      "cultivo": "Albaricoquero",
+      "idComarca": 604,
+      "minMes": 4,
+      "maxMes": 8
+     }
+    ]
+   },
+   "BA205": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "205",
+     "idProvincia": "6"
+    },
+    "respuesta": {
+     "idCCAA": "EXT",
+     "descCA": null,
+     "idProvincia": 6,
+     "descProvincia": null,
+     "idEstacion": "205",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 38.86018496101913,
+      "lng": -6.665553476761261
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 2,
+     "redEstacion": null,
+     "provincia": "Badajoz",
+     "municipio": "Lobón",
+     "fechaInstalacion": "16/01/1997",
+     "fechaUltMod": "31/05/2023",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 185,
+     "centroZonal": "Extremadura",
+     "comarca": "Merida",
+     "idComarca": 602,
+     "activa": true,
+     "idCuenca": 5,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "6_205",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "BA205",
+     "sestacion": "La Orden",
+     "xutm": 181923,
+     "yutm": 4307650,
+     "sestacionCortoProv": "BA",
+     "sestacionCortoId": 205
+    },
+    "metodo": "GET",
+    "idComarca": "602",
+    "nombreComarca": "Merida",
+    "n_cultivos": 73,
+    "cultivo": [
+     "4",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 4,
+      "cultivo": "Achicoria verde, endivia, borraja y otras",
+      "idComarca": 602,
+      "minMes": 3,
+      "maxMes": 9
+     },
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 602,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "CC14": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "14",
+     "idProvincia": "10"
+    },
+    "respuesta": {
+     "idCCAA": "EXT",
+     "descCA": null,
+     "idProvincia": 10,
+     "descProvincia": null,
+     "idEstacion": "14",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 39.96426223531768,
+      "lng": -6.455467545323034
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Cáceres",
+     "municipio": "Coria",
+     "fechaInstalacion": "11/06/2001",
+     "fechaUltMod": "21/05/2015",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 238,
+     "centroZonal": "Extremadura",
+     "comarca": "Coria",
+     "idComarca": 1010,
+     "activa": true,
+     "idCuenca": 4,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "10_14",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "CC14",
+     "sestacion": "Coria-Puebla de Argeme",
+     "xutm": 204857,
+     "yutm": 4429511,
+     "sestacionCortoProv": "CC",
+     "sestacionCortoId": 14
+    },
+    "metodo": "GET",
+    "idComarca": "1010",
+    "nombreComarca": "Coria",
+    "n_cultivos": 61,
+    "cultivo": [
+     "11",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 11,
+      "cultivo": "Alfalfa",
+      "idComarca": 1010,
+      "minMes": 3,
+      "maxMes": 10
+     },
+     {
+      "idCultivo": 14,
+      "cultivo": "Algodón",
+      "idComarca": 1010,
+      "minMes": 4,
+      "maxMes": 9
+     }
+    ]
+   },
+   "CC09": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "9",
+     "idProvincia": "10"
+    },
+    "respuesta": {
+     "idCCAA": "EXT",
+     "descCA": null,
+     "idProvincia": 10,
+     "descProvincia": null,
+     "idEstacion": "9",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 39.861132465500894,
+      "lng": -5.463959481751573
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Cáceres",
+     "municipio": "Peraleda de la Mata",
+     "fechaInstalacion": "30/08/1999",
+     "fechaUltMod": "19/05/2005",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 322,
+     "centroZonal": "Extremadura",
+     "comarca": "Navalmoral de la Mata",
+     "idComarca": 1006,
+     "activa": true,
+     "idCuenca": 4,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "10_9",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "CC09",
+     "sestacion": "Peraleda de la Mata",
+     "xutm": 289240,
+     "yutm": 4415250,
+     "sestacionCortoProv": "CC",
+     "sestacionCortoId": 9
+    },
+    "metodo": "GET",
+    "idComarca": "1006",
+    "nombreComarca": "Navalmoral de la Mata",
+    "n_cultivos": 58,
+    "cultivo": [
+     "11",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 11,
+      "cultivo": "Alfalfa",
+      "idComarca": 1006,
+      "minMes": 3,
+      "maxMes": 10
+     },
+     {
+      "idCultivo": 22,
+      "cultivo": "Arroz",
+      "idComarca": 1006,
+      "minMes": 5,
+      "maxMes": 10
+     }
+    ]
+   },
+   "CA05": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "5",
+     "idProvincia": "11"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 11,
+     "descProvincia": null,
+     "idEstacion": "5",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 36.33289804454255,
+      "lng": -6.132739017063671
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Cádiz",
+     "municipio": "Conil de la Frontera",
+     "fechaInstalacion": "14/09/2000",
+     "fechaUltMod": "29/01/2002",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 22,
+     "centroZonal": "Andalucía",
+     "comarca": "Costa Noreste de Cadiz",
+     "idComarca": 1102,
+     "activa": true,
+     "idCuenca": 63,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "11_5",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "CA05",
+     "sestacion": "Conil de la Frontera",
+     "xutm": 218803,
+     "yutm": 4025430,
+     "sestacionCortoProv": "CA",
+     "sestacionCortoId": 5
+    },
+    "metodo": "GET",
+    "idComarca": "1102",
+    "nombreComarca": "Costa Noreste de Cadiz",
+    "n_cultivos": 48,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 1102,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 9,
+      "cultivo": "Alcachofa",
+      "idComarca": 1102,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "CA01": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "1",
+     "idProvincia": "11"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 11,
+     "descProvincia": null,
+     "idEstacion": "1",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 36.757067749692986,
+      "lng": -6.017246296201411
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Cádiz",
+     "municipio": "Jerez de la Frontera",
+     "fechaInstalacion": "11/09/2000",
+     "fechaUltMod": "29/01/2002",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 39,
+     "centroZonal": "Andalucía",
+     "comarca": "Campina de Cadiz",
+     "idComarca": 1101,
+     "activa": true,
+     "idCuenca": 63,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "11_1",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "CA01",
+     "sestacion": "Basurta-Jerez de la Frontera",
+     "xutm": 230650,
+     "yutm": 4072170,
+     "sestacionCortoProv": "CA",
+     "sestacionCortoId": 1
+    },
+    "metodo": "GET",
+    "idComarca": "1101",
+    "nombreComarca": "Campina de Cadiz",
+    "n_cultivos": 55,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 1101,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 8,
+      "cultivo": "Albaricoquero",
+      "idComarca": 1101,
+      "minMes": 4,
+      "maxMes": 8
+     }
+    ]
+   },
+   "CO102": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "102",
+     "idProvincia": "14"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 14,
+     "descProvincia": null,
+     "idEstacion": "102",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 38.49627003167035,
+      "lng": -5.115452454134007
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 6,
+     "redEstacion": null,
+     "provincia": "Córdoba",
+     "municipio": "Hinojosa del Duque",
+     "fechaInstalacion": "04/08/2006",
+     "fechaUltMod": "27/09/2019",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 543,
+     "centroZonal": "Andalucía",
+     "comarca": "Pedroches",
+     "idComarca": 1401,
+     "activa": true,
+     "idCuenca": 5,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "14_102",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "CO102",
+     "sestacion": "IFAPA Centro de Hinojosa del Duque",
+     "yutm": 4263000,
+     "xutm": 315518,
+     "sestacionCortoProv": "CO",
+     "sestacionCortoId": 102
+    },
+    "metodo": "GET",
+    "idComarca": "1401",
+    "nombreComarca": "Pedroches",
+    "n_cultivos": 45,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 1401,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 9,
+      "cultivo": "Alcachofa",
+      "idComarca": 1401,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "CO02": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "2",
+     "idProvincia": "14"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 14,
+     "descProvincia": null,
+     "idEstacion": "2",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.99756215416459,
+      "lng": -4.445300345435753
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Córdoba",
+     "municipio": "Adamuz",
+     "fechaInstalacion": "02/12/1999",
+     "fechaUltMod": "15/04/2026",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 145,
+     "centroZonal": "Andalucía",
+     "comarca": "La Sierra",
+     "idComarca": 1402,
+     "activa": true,
+     "idCuenca": 6,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "14_2",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "CO02",
+     "sestacion": "Adamuz",
+     "xutm": 373099,
+     "yutm": 4206530,
+     "sestacionCortoProv": "CO",
+     "sestacionCortoId": 2
+    },
+    "metodo": "GET",
+    "idComarca": "1402",
+    "nombreComarca": "La Sierra",
+    "n_cultivos": 50,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 1402,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 9,
+      "cultivo": "Alcachofa",
+      "idComarca": 1402,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "GR11": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "11",
+     "idProvincia": "18"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 18,
+     "descProvincia": null,
+     "idEstacion": "11",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 36.75194198281701,
+      "lng": -3.6790577507470936
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Granada",
+     "municipio": "Almuñécar",
+     "fechaInstalacion": "30/07/2007",
+     "fechaUltMod": "30/07/2007",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 29,
+     "centroZonal": "Andalucía",
+     "comarca": "La Costa",
+     "idComarca": 1808,
+     "activa": true,
+     "idCuenca": 61,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "18_11",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "GR11",
+     "sestacion": "Almuñecar",
+     "xutm": 439384,
+     "yutm": 4067570,
+     "sestacionCortoProv": "GR",
+     "sestacionCortoId": 11
+    },
+    "metodo": "GET",
+    "idComarca": "1808",
+    "nombreComarca": "La Costa",
+    "n_cultivos": 54,
+    "cultivo": [
+     "6",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 6,
+      "cultivo": "Aguacate",
+      "idComarca": 1808,
+      "minMes": 1,
+      "maxMes": 11
+     },
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 1808,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "GR01": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "1",
+     "idProvincia": "18"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 18,
+     "descProvincia": null,
+     "idEstacion": "1",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.56447717267734,
+      "lng": -2.7677154028653757
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Granada",
+     "municipio": "Baza",
+     "fechaInstalacion": "07/08/2000",
+     "fechaUltMod": "29/01/2002",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 718,
+     "centroZonal": "Andalucía",
+     "comarca": "Baza",
+     "idComarca": 1803,
+     "activa": true,
+     "idCuenca": 6,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "18_1",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "GR01",
+     "sestacion": "Baza",
+     "xutm": 520514,
+     "yutm": 4157520,
+     "sestacionCortoProv": "GR",
+     "sestacionCortoId": 1
+    },
+    "metodo": "GET",
+    "idComarca": "1803",
+    "nombreComarca": "Baza",
+    "n_cultivos": 37,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 1803,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 11,
+      "cultivo": "Alfalfa",
+      "idComarca": 1803,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "H07": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "7",
+     "idProvincia": "21"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 21,
+     "descProvincia": null,
+     "idEstacion": "7",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.552176328428594,
+      "lng": -7.248365481729759
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Huelva",
+     "municipio": "Puebla de Guzmán",
+     "fechaInstalacion": "14/11/2000",
+     "fechaUltMod": "30/01/2002",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 248,
+     "centroZonal": "Andalucía",
+     "comarca": "Andevalo Occidental",
+     "idComarca": 2102,
+     "activa": true,
+     "idCuenca": 5,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "21_7",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "H07",
+     "sestacion": "La Puebla de Guzmán",
+     "xutm": 124659,
+     "yutm": 4164620,
+     "sestacionCortoProv": "H",
+     "sestacionCortoId": 7
+    },
+    "metodo": "GET",
+    "idComarca": "2102",
+    "nombreComarca": "Andevalo Occidental",
+    "n_cultivos": 44,
+    "cultivo": [
+     "6",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 6,
+      "cultivo": "Aguacate",
+      "idComarca": 2102,
+      "minMes": 1,
+      "maxMes": 11
+     },
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 2102,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "H05": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "5",
+     "idProvincia": "21"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 21,
+     "descProvincia": null,
+     "idEstacion": "5",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.34712492495756,
+      "lng": -6.735347840918378
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Huelva",
+     "municipio": "Niebla",
+     "fechaInstalacion": "25/10/2000",
+     "fechaUltMod": "30/01/2002",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 28,
+     "centroZonal": "Andalucía",
+     "comarca": "Condado Campina",
+     "idComarca": 2105,
+     "activa": true,
+     "idCuenca": 64,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "21_5",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "H05",
+     "sestacion": "Niebla",
+     "xutm": 169098,
+     "yutm": 4139930,
+     "sestacionCortoProv": "H",
+     "sestacionCortoId": 5
+    },
+    "metodo": "GET",
+    "idComarca": "2105",
+    "nombreComarca": "Condado Campina",
+    "n_cultivos": 50,
+    "cultivo": [
+     "6",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 6,
+      "cultivo": "Aguacate",
+      "idComarca": 2105,
+      "minMes": 1,
+      "maxMes": 11
+     },
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 2105,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "J103": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "103",
+     "idProvincia": "23"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 23,
+     "descProvincia": null,
+     "idEstacion": "103",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.87861602146606,
+      "lng": -3.334254508430932
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 6,
+     "redEstacion": null,
+     "provincia": "Jaén",
+     "municipio": "Jódar",
+     "fechaInstalacion": "05/04/2006",
+     "fechaUltMod": "03/10/2019",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 486,
+     "centroZonal": "Andalucía",
+     "comarca": "Magina",
+     "idComarca": 2307,
+     "activa": true,
+     "idCuenca": 6,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "23_103",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "J103",
+     "sestacion": "Jódar",
+     "yutm": 4192400,
+     "xutm": 470605,
+     "sestacionCortoProv": "J",
+     "sestacionCortoId": 103
+    },
+    "metodo": "GET",
+    "idComarca": "2307",
+    "nombreComarca": "Magina",
+    "n_cultivos": 38,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 2307,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 9,
+      "cultivo": "Alcachofa",
+      "idComarca": 2307,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "J12": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "12",
+     "idProvincia": "23"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 23,
+     "descProvincia": null,
+     "idEstacion": "12",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.94877183828148,
+      "lng": -4.007711368416186
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Jaén",
+     "municipio": "Lahiguera",
+     "fechaInstalacion": "16/01/2001",
+     "fechaUltMod": "30/01/2002",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 257,
+     "centroZonal": "Andalucía",
+     "comarca": "Campina del Norte",
+     "idComarca": 2304,
+     "activa": true,
+     "idCuenca": 6,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "23_12",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "J12",
+     "sestacion": "La Higuera de Arjona",
+     "xutm": 411463,
+     "yutm": 4200610,
+     "sestacionCortoProv": "J",
+     "sestacionCortoId": 12
+    },
+    "metodo": "GET",
+    "idComarca": "2304",
+    "nombreComarca": "Campina del Norte",
+    "n_cultivos": 41,
+    "cultivo": [
+     "7",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 7,
+      "cultivo": "Ajo",
+      "idComarca": 2304,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 9,
+      "cultivo": "Alcachofa",
+      "idComarca": 2304,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "MA08": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "8",
+     "idProvincia": "29"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 29,
+     "descProvincia": null,
+     "idEstacion": "8",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 36.76666516131542,
+      "lng": -4.715184816153664
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Málaga",
+     "municipio": "Pizarra",
+     "fechaInstalacion": "24/01/2001",
+     "fechaUltMod": "30/01/2002",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 71,
+     "centroZonal": "Andalucía",
+     "comarca": "Centro-Sur Guadalhorce",
+     "idComarca": 2903,
+     "activa": true,
+     "idCuenca": 61,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "29_8",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "MA08",
+     "sestacion": "Pizarra",
+     "xutm": 346918,
+     "yutm": 4070360,
+     "sestacionCortoProv": "MA",
+     "sestacionCortoId": 8
+    },
+    "metodo": "GET",
+    "idComarca": "2903",
+    "nombreComarca": "Centro-Sur Guadalhorce",
+    "n_cultivos": 44,
+    "cultivo": [
+     "6",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 6,
+      "cultivo": "Aguacate",
+      "idComarca": 2903,
+      "minMes": 1,
+      "maxMes": 11
+     },
+     {
+      "idCultivo": 9,
+      "cultivo": "Alcachofa",
+      "idComarca": 2903,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "MA101": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "101",
+     "idProvincia": "29"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 29,
+     "descProvincia": null,
+     "idEstacion": "101",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 36.729130095600425,
+      "lng": -4.560812775210169
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 6,
+     "redEstacion": null,
+     "provincia": "Málaga",
+     "municipio": "Málaga",
+     "fechaInstalacion": "20/09/2007",
+     "fechaUltMod": "18/09/2019",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 63,
+     "centroZonal": "Andalucía",
+     "comarca": "Centro-Sur Guadalhorce",
+     "idComarca": 2903,
+     "activa": true,
+     "idCuenca": 61,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "29_101",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "MA101",
+     "sestacion": "IFAPA Centro de Campanillas",
+     "xutm": 360629,
+     "yutm": 4065960,
+     "sestacionCortoProv": "MA",
+     "sestacionCortoId": 101
+    },
+    "metodo": "GET",
+    "idComarca": "2903",
+    "nombreComarca": "Centro-Sur Guadalhorce",
+    "n_cultivos": 44,
+    "cultivo": [
+     "6",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 6,
+      "cultivo": "Aguacate",
+      "idComarca": 2903,
+      "minMes": 1,
+      "maxMes": 11
+     },
+     {
+      "idCultivo": 9,
+      "cultivo": "Alcachofa",
+      "idComarca": 2903,
+      "minMes": 1,
+      "maxMes": 12
+     }
+    ]
+   },
+   "SE20": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "20",
+     "idProvincia": "41"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 41,
+     "descProvincia": null,
+     "idEstacion": "20",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.11364051627858,
+      "lng": -6.121325188852067
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Sevilla",
+     "municipio": "Puebla del Río, La",
+     "fechaInstalacion": "09/08/2004",
+     "fechaUltMod": "13/08/2004",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 2,
+     "centroZonal": "Andalucía",
+     "comarca": "Las Marismas",
+     "idComarca": 4104,
+     "activa": true,
+     "idCuenca": 6,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "41_20",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "SE20",
+     "sestacion": "Isla Mayor",
+     "xutm": 222653,
+     "yutm": 4112040,
+     "sestacionCortoProv": "SE",
+     "sestacionCortoId": 20
+    },
+    "metodo": "GET",
+    "idComarca": "4104",
+    "nombreComarca": "Las Marismas",
+    "n_cultivos": 25,
+    "cultivo": [
+     "11",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 11,
+      "cultivo": "Alfalfa",
+      "idComarca": 4104,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 14,
+      "cultivo": "Algodón",
+      "idComarca": 4104,
+      "minMes": 4,
+      "maxMes": 9
+     }
+    ]
+   },
+   "SE18": {
+    "errores": [
+     "GET: GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP 400; POST: POST https://servicio.mapa.gob.es/siarweb/necesidadesHidricasRest/obtenerDatosEstacion: HTTP"
+    ],
+    "parametros": {
+     "idEstacion": "18",
+     "idProvincia": "41"
+    },
+    "respuesta": {
+     "idCCAA": "AND",
+     "descCA": null,
+     "idProvincia": 41,
+     "descProvincia": null,
+     "idEstacion": "18",
+     "latitud": null,
+     "coordenadas": {
+      "lat": 37.21813079420696,
+      "lng": -5.350915247373862
+     },
+     "fechaBaja": null,
+     "fechaBajaStr": null,
+     "idRedEstacion": 1,
+     "redEstacion": null,
+     "provincia": "Sevilla",
+     "municipio": "Puebla de Cazalla, La",
+     "fechaInstalacion": "04/04/2001",
+     "fechaUltMod": "30/01/2002",
+     "fechaUltimoDato": null,
+     "fotoMiniatura": null,
+     "idComunidadRegantes": null,
+     "idEstado": 1,
+     "descEstado": null,
+     "altitud": 193,
+     "centroZonal": "Andalucía",
+     "comarca": "La Campina",
+     "idComarca": 4105,
+     "activa": true,
+     "idCuenca": 6,
+     "huso": 30,
+     "atributos": null,
+     "idEstacionCombos": "41_18",
+     "editable": false,
+     "tieneSensorTemp1": true,
+     "tieneSensorTemp3": true,
+     "sestacionCorto": "SE18",
+     "sestacion": "Puebla Cazalla",
+     "xutm": 291408,
+     "yutm": 4121660,
+     "sestacionCortoProv": "SE",
+     "sestacionCortoId": 18
+    },
+    "metodo": "GET",
+    "idComarca": "4105",
+    "nombreComarca": "La Campina",
+    "n_cultivos": 36,
+    "cultivo": [
+     "11",
+     ""
+    ],
+    "muestra_cultivos": [
+     {
+      "idCultivo": 11,
+      "cultivo": "Alfalfa",
+      "idComarca": 4105,
+      "minMes": 1,
+      "maxMes": 12
+     },
+     {
+      "idCultivo": 14,
+      "cultivo": "Algodón",
+      "idComarca": 4105,
+      "minMes": 4,
+      "maxMes": 9
+     }
+    ]
+   }
+  },
+  "et0_por_cultivo": {
+   "estacion": "AL01",
+   "et0": {
+    "6": [
+     [
+      "2026-12-28",
+      1.69
+     ],
+     [
+      "2026-12-29",
+      1.07
+     ],
+     [
+      "2026-12-30",
+      1.52
+     ],
+     [
+      "2026-12-31",
+      1.04
+     ],
+     [
+      "2027-01-01",
+      1.07
+     ]
+    ],
+    "7": [
+     [
+      "2026-12-28",
+      1.69
+     ],
+     [
+      "2026-12-29",
+      1.07
+     ],
+     [
+      "2026-12-30",
+      1.52
+     ],
+     [
+      "2026-12-31",
+      1.04
+     ],
+     [
+      "2027-01-01",
+      1.07
+     ]
+    ]
+   },
+   "igual": true
+  }
+ }
+}
