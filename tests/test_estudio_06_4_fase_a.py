@@ -138,12 +138,11 @@ class CadenaTests(unittest.TestCase):
         self.assertFalse(self.res["no_lineal"]["hipotesis"]["H64_3"]["cumple"])
 
     def test_cohorte_solo_test_y_misma_para_todos(self):
-        te, ifs, _ = self.pred["bueno"]
+        te, _ = self.pred["bueno"]
         self.assertGreaterEqual(te.date.min(), "2025-01-01")
         self.assertLessEqual(te.date.max(), "2026-10-31")
         self.assertFalse(te[A.METODOS + ["pm"]].isna().any().any())
         self.assertFalse(te.duplicated(["station_code", "date", "lead_days"]).any())
-        self.assertLessEqual(len(ifs), len(te))
 
     def _con_pm_cambiada(self, cambia):
         """Repite el caso `bueno` con la PM multiplicada por 3 donde diga `cambia`."""
@@ -189,8 +188,37 @@ class CadenaTests(unittest.TestCase):
 
     def test_no_calcula_con_datos_reales_si_falta_descarga(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(A.dat, "pendientes", return_value=[1]):
-            with self.assertRaisesRegex(SystemExit, "descarga incompleta"):
+            with self.assertRaisesRegex(SystemExit, "best_match: 1"):
                 A.cmd_calcular(d, Path(d) / "out")
+
+    def test_con_best_match_completo_no_espera_a_ifs(self):
+        class Pasa(Exception):
+            pass
+        falta = {"previous_runs": [], "previous_runs_ifs025": [1]}
+        limpio = mock.Mock(stdout="")
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(A.dat, "pendientes", side_effect=falta.get), \
+                mock.patch.object(A.subprocess, "run", return_value=limpio), \
+                mock.patch.object(A, "control", side_effect=Pasa):
+            with self.assertRaises(Pasa):                      # pasa el bloqueo y llega al control de datos
+                A.cmd_calcular(d, Path(d) / "out")
+
+    def test_ifs_llega_despues_y_no_cambia_nada_mas(self):
+        d, out = self.t / "sin_ifs", self.t / "out_ifs"
+        d.mkdir()
+        for f in (self.t / "bueno").iterdir():
+            if "ifs025" not in f.name:
+                (d / f.name).write_bytes(f.read_bytes())
+        antes = A.cmd_calcular(d, out, reps=50)                # se calcula sin que exista la tabla de IFS
+        self.assertEqual(antes["informativos"]["HGB_PL_IFS_vs_HGB_PL"], A.PENDIENTE_IFS)
+        nombre = "openmeteo_previous_runs_ifs025.csv.gz"
+        (d / nombre).write_bytes((self.t / "bueno" / nombre).read_bytes())
+        A.cmd_anadir_ifs(d, out, reps=50)
+        despues = json.loads((out / "interpretation.json").read_text(encoding="utf-8"))
+        self.assertEqual(despues["informativos"].pop("HGB_PL_IFS_vs_HGB_PL")["b"], "HGB_PL")
+        despues["procedencia"].pop("ifs")
+        antes["informativos"].pop("HGB_PL_IFS_vs_HGB_PL")
+        self.assertEqual(json.loads(json.dumps(antes)), despues)
+        self.assertIn("HGB_PL_IFS", (out / "tablas.md").read_text(encoding="utf-8"))
 
     def test_de_crudo_a_tabla_y_gana_la_consulta_mas_reciente(self):
         from datetime import datetime
