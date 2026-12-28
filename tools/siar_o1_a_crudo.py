@@ -9,7 +9,9 @@ capturas_usadas.csv (estacion, fecha, run_id, captura_utc, consulta) para el man
 Comprobado el 2026-12-21 en el solape con datos_siar_v3 (28-10 a 01-12-2026, 314 estacion-dia): las 21 variables
 numericas coinciden exactamente, y la PM de noviembre construida desde las dos fuentes es identica.
 
-Uso: python tools/siar_o1_a_crudo.py data/raw/siar_latencia/capturas CARPETA_SALIDA
+Uso: python tools/siar_o1_a_crudo.py data/raw/siar_latencia/capturas CARPETA_SALIDA [CSV_ESTACIONES]
+Con CSV_ESTACIONES (columna station_code; 06.4, fase B: capturas de la peninsula) se usan esas estaciones y no se exige
+la EtPMon, que no entra en la PM (el 06 tampoco la exige). Sin el, las 9 de Baleares, como siempre.
 """
 import csv, glob, sys
 from pathlib import Path
@@ -19,6 +21,9 @@ COLS = ["Fecha","TempMedia","TempMax","HorMinTempMax","TempMin","HorMinTempMin",
         "Precipitacion","TempSuelo1","TempSuelo2","EtPMon","PePMon","Estacion"]
 COMPLETE = ["TempMax","TempMin","TempMedia","HumedadMedia","HumedadMax","HumedadMin","VelViento","Radiacion","EtPMon"]
 ST = "IB01 IB02 IB03 IB04 IB05 IB06 IB08 IB10 IB11".split()
+if len(sys.argv) > 3:
+    ST = [r["station_code"] for r in csv.DictReader(open(sys.argv[3], newline="", encoding="utf-8"))]
+    COMPLETE.remove("EtPMon")
 best = {}
 for f in sorted(glob.glob(str(SRC / "????-??-??.csv"))):
     for r in csv.DictReader(open(f, newline="", encoding="utf-8")):
