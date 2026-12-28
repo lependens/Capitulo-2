@@ -27,6 +27,10 @@
 6. Si alguien te dijera «la semana que viene tu cultivo necesitará X mm, ± Y», ¿qué harías con ese dato? ¿Cambiaría algo?
 7. ¿Por dónde prefieres recibir información: web, app, correo, WhatsApp, el técnico, la comunidad?
 8. ¿Has pagado alguna vez por un servicio o un aparato para regar mejor? ¿Cuánto? ¿Mereció la pena?
+9. ¿Se te ha pasado alguna ayuda agraria en los últimos dos años? ¿Cuál, y por qué?
+10. ¿Quién te avisa hoy de las ayudas (cooperativa, gestoría, organización agraria, una app, nadie)?
+
+Las preguntas 9 y 10 son para agricultores, técnicos, cooperativas y comunidades. A técnicos y cooperativas, preguntarles por sus socios.
 
 ## Preguntas por perfil
 **Técnico o asesor:** cuántas fincas llevas; cómo haces las recomendaciones; qué datos te faltan; qué fincas te dan más problemas (¿lejos de una estación?); usas la previsión de SiAR.
@@ -47,4 +51,4 @@
 - ¿Te puedo volver a llamar si hacemos una prueba la próxima campaña?
 
 ## Después de cada entrevista
-Nota en `entrevistas/AAAA-MM-DD_perfil_region.md` con: perfil; cómo decide hoy; qué información usa y su origen; problemas; qué le haría cambiar una decisión; canal preferido; disposición a pagar (sí, no, quién); frases literales útiles (sin datos personales). Al llegar a 6–8, el chat director hace un resumen y se decide la fase 2 (piloto).
+Nota en `entrevistas/AAAA-MM-DD_perfil_region.md` con: perfil; cómo decide hoy; qué información usa y su origen; problemas; qué le haría cambiar una decisión; canal preferido; disposición a pagar (sí, no, quién); ayudas que se le pasaron y quién le avisa; frases literales útiles (sin datos personales). Al llegar a 6–8, el chat director hace un resumen y se decide la fase 2 (piloto).
