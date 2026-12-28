@@ -148,16 +148,16 @@
     {
      "id": "prevision",
      "magnitud": "et0_prevista",
-     "estado": "sin_medir",
-     "valor": null,
+     "estado": "exploratorio",
+     "valor": 10.5,
      "unidad": "%",
      "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
-     "periodo": null,
-     "estudio": "06.4 (en curso)",
-     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/06_4_prevision_peninsula/README.md",
+     "periodo": "2025-01 a 2026-10",
+     "estudio": "06.4 fase A",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/06_4_prevision_peninsula/INFORME_FASE_A.md",
      "texto": {
-      "es": "La previsión de los días que faltan todavía no tiene un error conocido.",
-      "ca": "La previsió dels dies que falten encara no té un error conegut."
+      "es": "Previsión experimental: en las pruebas falló un 10,5 % de media por semana, parecido a la media histórica de una estación en el mismo sitio.",
+      "ca": "Previsió experimental: en les proves va fallar un 10,5 % de mitjana per setmana, semblant a la mitjana històrica d'una estació al mateix lloc."
      }
     },
     {
