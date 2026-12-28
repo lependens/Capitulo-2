@@ -1,0 +1,61 @@
+name: estudio053-openmeteo
+
+# Estudio 05.3: lluvia diaria de Open-Meteo (archive_lluvia, 2020-01-01 a 2026-10-31) en las 126 estaciones.
+#   - No pide nada mientras al 06.4 le quede algun trozo de previous runs: el cupo es suyo.
+#   - Tope de 7.000 llamadas ponderadas por dia UTC (3.000 por hora), contando lo que el 06.4 haya gastado ese dia:
+#     con la web (~1.660/dia) ningun dia pasa de 9.000.
+#   - ~22.500 llamadas ponderadas en total: 3-4 dias. Crudos pequenos: van a git con su manifiesto y SHA256.
+# No compara nada con SIAR. Al cerrar el estudio se quita el cron.
+on:
+  schedule:
+    - cron: "37 17 * * *"   # despues del 06.4 (13:23)
+  workflow_dispatch:
+  repository_dispatch:
+    types: [estudio053-openmeteo]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio06-descarga   # nunca a la vez que las descargas del 06.4
+  cancel-in-progress: false
+
+env:
+  D: studies/05_3_lluvia_peninsula
+  PYTHONPATH: src
+
+jobs:
+  openmeteo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # si ha esperado en la cola, con lo ultimo del 06.4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Turno
+        id: t
+        run: echo "toca=$(python $D/openmeteo.py turno)" >> "$GITHUB_OUTPUT"
+      - name: Descargar (presupuesto diario)
+        if: steps.t.outputs.toca == 'si'
+        run: |
+          P=$(python $D/openmeteo.py presupuesto --tope 7000 --por-hora 3000)
+          echo "presupuesto de hoy: $P"
+          if [ "$P" -lt 300 ]; then echo "poco margen hoy: se deja para manana"; exit 0; fi
+          mkdir -p "$D/data/raw_om"
+          python -m openmeteo_et0 backfill --product archive_lluvia --start 2020-01-01 --end 2026-10-31 \
+            --stations-csv studies/06_4_prevision_peninsula/data/estaciones_064.csv --raw-dir "$D/data/raw_om" \
+            --max-weight "$P" --hourly-weight 3000 --pause 2 || echo "hubo descargas fallidas: se reintentan manana"
+          python $D/openmeteo.py verificar
+      - name: Guardar
+        if: always() && steps.t.outputs.toca == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/data"
+          if git diff --cached --quiet; then echo "nada nuevo"; exit 0; fi
+          git commit -m "data: lluvia de Open-Meteo del 05.3 (CC BY 4.0)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          echo "no se ha podido publicar"; exit 1
