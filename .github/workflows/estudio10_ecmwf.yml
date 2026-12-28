@@ -1,0 +1,61 @@
+name: estudio10-ecmwf
+
+# Estudio 10: prevision de ECMWF (datos abiertos, IFS 0,25 grados, CC BY 4.0) en las estaciones SIAR de Espana que no
+# cubren estudio064_ecmwf ni ecmwf_forecast. Solo guarda: no se compara con nada. No gasta cupo de Open-Meteo.
+# Crudos como .tar en la release datos-10; en git, una linea de manifiesto por emision y data/assets.csv.
+# Seis intentos al dia, como el 06.4: cada uno pide solo lo que falta y salio hace 24 h o menos.
+
+on:
+  schedule:
+    - cron: "20 2,6,10,14,18,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio10-ecmwf
+  cancel-in-progress: false
+
+env:
+  D: studies/10_mas_regiones
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ecmwf-opendata eccodes
+      - name: Capturar las emisiones que falten
+        run: |
+          python $D/captura_espana.py lista > _antes.txt
+          python $D/captura_espana.py capturar --max-edad-h 24 --reintentos 3
+      - name: Subir crudos a la release y guardar el manifiesto
+        if: always()
+        run: |
+          gh release view datos-10 >/dev/null 2>&1 || gh release create datos-10 --prerelease \
+            --title "Estudio 10: crudos de más regiones" \
+            --notes "Crudos fuera de git. Manifiestos y SHA256 en studies/10_mas_regiones/data/. ECMWF, datos abiertos (CC BY 4.0)."
+          ASSET="ecmwf_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/captura_espana.py empaquetar --antes _antes.txt --tar "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" = "0" ]; then exit 0; fi
+          gh release upload datos-10 "$ASSET"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/data"
+          git commit -m "data: estudio 10 captura ECMWF ($N emisiones)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "::error::no se ha podido subir el manifiesto; el asset $ASSET queda huérfano en la release datos-10"
+          exit 1
