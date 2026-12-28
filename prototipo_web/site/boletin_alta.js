@@ -94,6 +94,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     pintar();
+    if (location.hash === "#boletin" && ACCION) $("boletin").scrollIntoView();
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(pintar, 0); }); });
     if (!ACCION) return;
     fetch("data/ultimo.json", { credentials: "omit" }).then(function (r) { return r.json(); })

@@ -1,4 +1,4 @@
-/* Prototipo web Baleares: interfaz. Sin cookies, sin almacenamiento y sin enviar datos: todo se calcula aqui. */
+/* Prototipo web: pagina con todos los datos (detalle.html). Sin cookies, sin almacenamiento y sin enviar datos: todo se calcula aqui. */
 (function () {
   "use strict";
 
@@ -70,7 +70,7 @@
       f_ef: "Eficiencias orientativas: FAO, Irrigation Water Management, Training manual 4 (1989).",
       f_proy: "Proyecto ET0 (TFG/TFM de Josep):",
       privacidad: "La consulta y el cálculo del riego se hacen en tu navegador; la página no usa cookies ni analítica. Si te das de alta en el boletín, el formulario envía a Brevo tu correo y los datos que indiques. El mapa descarga teselas de OpenStreetMap y la biblioteca Leaflet de unpkg.com.",
-      priv_enlace: "Privacidad del boletín",
+      priv_enlace: "Privacidad del boletín", volver_parcelas: "‹ Mis parcelas",
       cultivos: { cesped: "Césped de especies de clima cálido", almendro: "Almendro", olivo: "Olivo", vina: "Viña (uva para vino)",
                   citricos: "Cítricos", tomate_verano: "Tomate de verano" },
       fases: { inicial: "inicial", desarrollo: "desarrollo", media: "pleno desarrollo", final: "final", fuera: "fuera de temporada",
@@ -186,7 +186,7 @@
       f_ef: "Eficiències orientatives: FAO, Irrigation Water Management, Training manual 4 (1989).",
       f_proy: "Projecte ET0 (TFG/TFM d'en Josep):",
       privacidad: "La consulta i el càlcul de reg es fan al navegador; la pàgina no fa servir galetes ni analítica. Si et dones d'alta al butlletí, el formulari envia a Brevo el correu electrònic i les dades que hi indiques. El mapa descarrega tessel·les d'OpenStreetMap i la biblioteca Leaflet d'unpkg.com.",
-      priv_enlace: "Privadesa del butlletí",
+      priv_enlace: "Privadesa del butlletí", volver_parcelas: "‹ Les meves parcel·les",
       cultivos: { cesped: "Gespa d'espècies de clima càlid", almendro: "Ametller", olivo: "Olivera", vina: "Vinya (raïm per fer vi)",
                   citricos: "Cítrics", tomate_verano: "Tomàtiga d'estiu" },
       fases: { inicial: "inicial", desarrollo: "desenvolupament", media: "ple desenvolupament", final: "final", fuera: "fora de temporada",
@@ -611,6 +611,17 @@
     });
   }
 
+  // «Mis parcelas» enlaza aqui con #punto=lat,lon,cultivo (en el fragmento: no llega al servidor)
+  function puntoDelEnlace() {
+    var m = /^#punto=(-?[\d.]+),(-?[\d.]+),(\w+)$/.exec(location.hash);
+    if (!m || seleccion) return false;
+    if (datos.cultivos[m[3]]) { $("cultivo").value = m[3]; $("cultivo").dispatchEvent(new Event("change")); }
+    $("lat").value = m[1]; $("lon").value = m[2];
+    seleccionar(+m[1], +m[2]);
+    if (mapa) mapa.setView([+m[1], +m[2]], 11);
+    return true;
+  }
+
   function cambiarRegion(r) {
     region = REGIONES[r] ? r : "baleares";
     datos = null; marc = null; seleccion = null;
@@ -621,7 +632,7 @@
     var opts = { credentials: "omit", cache: "no-cache" }, dir = REGIONES[region].dir, pedida = region;
     fetch(dir + "ultimo.json", opts)
       .then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); })
-      .then(function (d) { if (pedida !== region) return; datos = d; pintarCapas(); traducir(); pintar(); })
+      .then(function (d) { if (pedida !== region) return; datos = d; pintarCapas(); traducir(); if (!puntoDelEnlace()) pintar(); })
       .catch(function () {
         if (pedida !== region) return;
         $("resultado").innerHTML = "<p class='aviso'>" + t(region === "peninsula" ? "pen_no_disp" : "error_carga") + "</p>";

@@ -50,7 +50,7 @@ class AhcSinEstacion(unittest.TestCase):
 class Textos(unittest.TestCase):
     def setUp(self):
         self.app = (WEB / "site" / "app.js").read_text(encoding="utf-8")
-        self.idx = (WEB / "site" / "index.html").read_text(encoding="utf-8")
+        self.idx = (WEB / "site" / "detalle.html").read_text(encoding="utf-8")
 
     def test_cifras_exactas_y_sin_7_8(self):
         for txt in (self.app, self.idx, (WEB / "boletin.py").read_text(encoding="utf-8")):
@@ -106,7 +106,7 @@ class Auditoria10(unittest.TestCase):
         pol = (WEB / "site" / "privacidad.html").read_text(encoding="utf-8")
         for txt in ("resultados semanales", "resultats setmanals", "Al darte de baja", "En donar-te de baixa"):
             self.assertIn(txt, pol)
-        idx = (WEB / "site" / "index.html").read_text(encoding="utf-8")
+        idx = (WEB / "site" / "detalle.html").read_text(encoding="utf-8")
         self.assertIn('aria-controls="marcador"', idx)
         self.assertIn('data-t="dist_plantas"', idx)
         self.assertNotIn("> m</label>", idx)

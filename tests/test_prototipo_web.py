@@ -304,7 +304,7 @@ class BalancePagina(unittest.TestCase):
         self.assertAlmostEqual(self._run("B.suma([2,2,2,2,2,2,2])"), 14.0)
 
     def test_pagina_sin_cookies_ni_envios(self):
-        txt = "".join((PW / "site" / f).read_text(encoding="utf-8") for f in ("index.html", "app.js", "balance.js"))
+        txt = "".join((PW / "site" / f).read_text(encoding="utf-8") for f in ("detalle.html", "app.js", "balance.js"))
         for prohibido in ("document.cookie", "localStorage", "sessionStorage", "method=\"post\"", "XMLHttpRequest",
                           "googletagmanager", "analytics", "sendBeacon"):
             self.assertNotIn(prohibido, txt)

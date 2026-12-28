@@ -70,6 +70,12 @@ Pendiente de decidir o de hacer (no prioritario según el director):
 - [x] **Decisión (Josep, 20-12):** al darse de baja se borra el contacto de Brevo con sus parcelas y resultados. `boletin.py` lo hace al empezar cada envío y solo registra cuántos borra. Política versión 1.3 (2026-12-21).
 - [ ] C3 (descripción del balance como orientación con arrastre simplificado), C4 (validar la eficiencia y el área), C5 (precisión del registro), C6 (fin de ciclo y cambio de fase), C7 (nombres de las ventanas).
 - [ ] M1 (procedencia por estación y emisión en el marcador), M2 (hiperparámetros compartidos: decirlo), M4 (SiAR medio por método y gráfico con huecos), M5 (horizonte del 8,6 %).
-- [ ] P2: en la política, una sección sobre la consulta del mapa (GitHub Pages, OpenStreetMap, unpkg).
+- [ ] P2: en la política, una sección sobre la consulta del mapa (GitHub Pages, OpenStreetMap, unpkg). En parte: la versión 1.4 ya habla de OpenStreetMap, IGN y SIGPAC.
 - [ ] A4 (contraste de los bordes y de los colores del mapa), A5 (tamaño de los iconos de las estaciones), A6 (trazos en el gráfico y `role=status` en el boletín).
-- [ ] R2 (avisar si los datos son de una semana pasada), R3 (validar la descarga antes de darla por buena), R4 (validar los JSON en la web y la carrera al cambiar de zona), R5 (escritura atómica del registro), R6 (recálculo histórico solo con emisiones hasta la fecha).
+- [ ] R2 (avisar si los datos son de una semana pasada: hecho en «Mis parcelas», falta en `detalle.html`), R3 (validar la descarga antes de darla por buena), R4 (validar los JSON en la web y la carrera al cambiar de zona), R5 (escritura atómica del registro), R6 (recálculo histórico solo con emisiones hasta la fecha).
+
+## «Mis parcelas» (Josep, 28-12)
+
+- [ ] Sesión para ver las parcelas en varios dispositivos: decidir el servicio y ampliar la política de privacidad.
+- [ ] Apuntar el riego hecho y descontarlo del que falta.
+- [ ] Usar la superficie de SIGPAC para dar los m³ de toda la parcela.
