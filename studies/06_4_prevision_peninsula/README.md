@@ -70,7 +70,7 @@ Dos ejecuciones subieron su `.tar` a la release pero no su manifiesto, por un co
 
 [`fase_a.py`](fase_a.py) (datos, métodos e informe) y [`estadistica064.py`](estadistica064.py) (suma semanal, bootstrap, hipótesis y regla). Importa sin copiar las piezas del 04, 03.1.2, 03.2, 06 y 06.1. Probado solo con **datos inventados**. Con datos reales se ha hecho únicamente lo que no enseña ningún error de la previsión: cobertura de `best_match` (126 estaciones, ningún día vacío) y control con 2017–2019 (la PM es la del 06, los 10 grupos son los de la web y el AHC da sus mismos valores).
 
-`calcular` se niega a usar datos reales mientras quede algún trozo por descargar o haya código sin confirmar en git.
+`calcular` se niega a usar datos reales mientras quede algún trozo de `best_match` por descargar o haya código sin confirmar en git. **Cambio del 2026-12-28, antes de calcular (Josep, PR #324):** ya no espera a `ecmwf_ifs025`, que solo alimenta el informativo HGB_PL_IFS; ese queda «pendiente» y lo añade después `anadir-ifs`, que copia tal cual hipótesis, reglas y demás informativos (con test).
 
 Decisiones de implementación (lo que el JSON no concreta):
 

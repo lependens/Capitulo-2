@@ -5,11 +5,12 @@
     python fase_a.py cobertura  --datos DIR               solo cuenta dias; no usa la PM
     python fase_a.py control    --datos DIR               grupos y AHC 2017-2019 iguales que los de la web
     python fase_a.py calcular   --datos DIR [--salida DIR]  metodos, hipotesis, regla e informe
+    python fase_a.py anadir-ifs --datos DIR [--salida DIR]  informativo HGB_PL_IFS cuando llegue; no toca los veredictos
     python fase_a.py simular    --datos DIR [--caso bueno|inutil|no_lineal]   datos inventados con el mismo formato
 
 DIR de datos: reference_ae.csv.gz (release datos-06), openmeteo_archive.csv.gz (06), openmeteo_previous_runs.csv.gz y
 openmeteo_previous_runs_ifs025.csv.gz (preparar). `calcular` se niega a usar datos reales mientras quede algun trozo
-por descargar, y a escribir en results/ datos simulados. Decisiones A1-A9 en el README.
+de best_match por descargar (ecmwf_ifs025, solo informativo, puede llegar despues), y a escribir en results/ datos simulados. Decisiones A1-A9 en el README.
 
 Fuentes: SiAR (MAPA); Open-Meteo y ECMWF (CC BY 4.0).
 """
@@ -188,7 +189,7 @@ def mstar(te, completo=False):
 
 
 def predicciones(datos, log=print):
-    """Test de best_match con todos los metodos, mas las predicciones con IFS. Devuelve (pred, ifs, cuentas)."""
+    """Test de best_match con todos los metodos. Devuelve (predicciones de la cohorte, cuentas)."""
     st, pmw = estaciones(), cargar_pm(datos)
     d = cargar_prevision(datos, "previous_runs", pmw)
     te = d[d.date.between(*TEST)].copy()
@@ -215,17 +216,28 @@ def predicciones(datos, log=print):
                "estaciones": int(te[ok].station_code.nunique()),
                "filas_entrenamiento_L1": int(((d.lead_days == 1) & (d.date <= TRAIN_END) & d.pm.notna() & d.entradas_ok).sum())}
     cols = ["station_code", "issue_date", "date", "lead_days", "pm"]
-    # IFS (informativo): su propia cohorte, comun con best_match
-    di = cargar_prevision(datos, "previous_runs_ifs025", pmw)
+    return te[ok][cols + METODOS + ["MSTAR_COMPLETO"]].reset_index(drop=True), cuentas
+
+
+def predicciones_ifs(datos, te):
+    """HGB_PL_IFS (informativo) en las filas de la cohorte principal que tambien tienen IFS."""
+    di = cargar_prevision(datos, "previous_runs_ifs025", cargar_pm(datos))
     ti = di[di.date.between(*TEST)].copy()
     ti["HGB_PL_IFS"] = hgb_por_horizonte(di, ti)
-    ti = ti[ti.HGB_PL_IFS.notna()][cols[:4] + ["HGB_PL_IFS"]]
-    te = te[ok][cols + METODOS + ["MSTAR_COMPLETO"]].reset_index(drop=True)
-    return te, te.merge(ti, on=cols[:4], how="inner", validate="one_to_one"), cuentas
+    k = ["station_code", "issue_date", "date", "lead_days"]
+    return te.merge(ti[ti.HGB_PL_IFS.notna()][k + ["HGB_PL_IFS"]], on=k, how="inner", validate="one_to_one")
 
 
 # ---------------------------------------------------------------- informe
-def analizar(te, ifs, cuentas, reps=est.REPS):
+PENDIENTE_IFS = "pendiente: ecmwf_ifs025 sin descargar"
+
+
+def informativo_ifs(ifs, reps=est.REPS):
+    w = est.semanas(ifs, ["HGB_PL_IFS", "HGB_PL"])
+    return est.comparar(w, "HGB_PL_IFS", "HGB_PL", reps=reps), est.tabla_semanal(w, ["HGB_PL_IFS", "HGB_PL"], "comun con IFS")
+
+
+def analizar(te, cuentas, reps=est.REPS):
     st = estaciones()
     todos = METODOS + ["MSTAR_COMPLETO"]
     w = est.semanas(te, todos)
@@ -234,15 +246,13 @@ def analizar(te, ifs, cuentas, reps=est.REPS):
     w["region"] = w.station_code.map(st.region)
     h = est.hipotesis(w, reps=reps)
     reg, serv = est.regla(h), est.regla_servicio(h)
-    wi = est.semanas(ifs, ["HGB_PL_IFS", "HGB_PL"])
     tab = [est.tabla_semanal(w, todos)]
     for c in ("estacion_anio", "banda", "region"):
         tab += [est.tabla_semanal(x, todos, f"{c}: {k}") for k, x in w.groupby(c)]
-    tab.append(est.tabla_semanal(wi, ["HGB_PL_IFS", "HGB_PL"], "comun con IFS"))
     inf = {"HGB_PL_vs_PERS_Dm1": est.comparar(w, "HGB_PL", "PERS_Dm1", reps=reps),
            "RAW_AHC_vs_PERS_Dm1": est.comparar(w, "RAW_AHC", "PERS_Dm1", reps=reps),
            "MSTAR_PREV_vs_HGB_PL": est.comparar(w, "MSTAR_PREV", "HGB_PL", reps=reps),
-           "HGB_PL_IFS_vs_HGB_PL": est.comparar(wi, "HGB_PL_IFS", "HGB_PL", reps=reps)}
+           "HGB_PL_IFS_vs_HGB_PL": PENDIENTE_IFS}
     b = pd.read_csv(ROOT / "studies/04_prevision_et0/results/previous_runs/metrics_weekly.csv").set_index("method")
     inf["baleares_04_fase_A_mae_pct"] = {m: float(b.loc[m, "rel_mae_pct"]) for m in METODOS if m in b.index}
     est_t = pd.concat([est.tabla_semanal(x, METODOS, s) for s, x in w.groupby("station_code")]).rename(
@@ -297,25 +307,54 @@ def cmd_calcular(datos, salida, reps=est.REPS):
     if sim and salida.resolve().is_relative_to(HERE.resolve()):
         raise SystemExit("datos simulados: la salida no puede estar dentro del estudio")
     if not sim:
-        falta = {p: len(dat.pendientes(p)) for p in PRODUCTOS}
-        if any(falta.values()):
-            raise SystemExit(f"descarga incompleta {falta}: no se calcula nada con datos reales")
+        falta = len(dat.pendientes("previous_runs"))
+        if falta:
+            raise SystemExit(f"descarga incompleta (best_match: {falta} trozos): no se calcula nada con datos reales")
         if subprocess.run(["git", "status", "--porcelain", "--", "*.py", "config"], cwd=ROOT, capture_output=True,
                           text=True).stdout.strip():
             raise SystemExit("hay codigo o criterios sin confirmar en git: se para")
         control(datos)
-    te, ifs, cuentas = predicciones(datos)
-    res, tab = analizar(te, ifs, cuentas, reps)
+    te, cuentas = predicciones(datos)
+    res, tab = analizar(te, cuentas, reps)
     git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     res["procedencia"] = {"simulado": sim, "git": git, "env": R.r32.env_info(),
                           "entradas_sha256": {p.name: sha(p) for p in sorted(datos.glob("*.csv.gz"))}}
     salida.mkdir(parents=True, exist_ok=True)
     te.to_csv(salida / "predictions.csv.gz", index=False, float_format="%.4f")
+    res["procedencia"]["predictions_sha256"] = sha(salida / "predictions.csv.gz")
     for k, t in tab.items():
         t.to_csv(salida / f"{k}.csv", index=False, float_format="%.4f")
+    _escribir(res, tab, salida)
+    return res
+
+
+def _escribir(res, tab, salida):
     (salida / "interpretation.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    md = ("> **DATOS SIMULADOS: no son resultados.**\n\n" if sim else "") + markdown(res, tab)
+    md = ("> **DATOS SIMULADOS: no son resultados.**\n\n" if res["procedencia"]["simulado"] else "") + markdown(res, tab)
     (salida / "tablas.md").write_text(md, encoding="utf-8")
+
+
+def cmd_anadir_ifs(datos, salida, reps=est.REPS):
+    """Anade HGB_PL_IFS a un calculo ya hecho. Hipotesis, reglas y demas informativos se copian tal cual."""
+    datos, salida = Path(datos), Path(salida)
+    sim = (datos / MARCA).exists()
+    res = json.loads((salida / "interpretation.json").read_text(encoding="utf-8"))
+    if sim != res["procedencia"]["simulado"]:
+        raise SystemExit("datos y resultados no son del mismo tipo (reales o simulados)")
+    if not sim and dat.pendientes("previous_runs_ifs025"):
+        raise SystemExit("descarga incompleta de ecmwf_ifs025")
+    p = salida / "predictions.csv.gz"
+    if sha(p) != res["procedencia"]["predictions_sha256"]:
+        raise SystemExit("predictions.csv.gz no es el del calculo")
+    ifs = predicciones_ifs(datos, pd.read_csv(p))
+    c, t = informativo_ifs(ifs, reps)
+    res["informativos"]["HGB_PL_IFS_vs_HGB_PL"] = c
+    res["procedencia"]["ifs"] = {"sha256": sha(datos / "openmeteo_previous_runs_ifs025.csv.gz"), "filas_comunes": len(ifs)}
+    tab = {"semanal": pd.read_csv(salida / "semanal.csv"), "horizonte": pd.read_csv(salida / "horizonte.csv")}
+    s = tab["semanal"]
+    tab["semanal"] = pd.concat([s[s.ambito != "comun con IFS"], t], ignore_index=True)
+    tab["semanal"].to_csv(salida / "semanal.csv", index=False, float_format="%.4f")
+    _escribir(res, tab, salida)
     return res
 
 
@@ -465,13 +504,13 @@ def simular(datos, caso="bueno", codigos=None, semilla=1, desde_clima="2004-01-0
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("bajar", "preparar", "cobertura", "control", "calcular", "simular"):
+    for c in ("bajar", "preparar", "cobertura", "control", "calcular", "anadir-ifs", "simular"):
         q = sub.add_parser(c)
         if c in ("bajar", "preparar"):
             q.add_argument("--tars", required=True)
         if c != "bajar":
             q.add_argument("--datos", required=True)
-        if c == "calcular":
+        if c in ("calcular", "anadir-ifs"):
             q.add_argument("--salida", default=str(HERE / "results/fase_a"))
         if c == "preparar":
             q.add_argument("--productos", nargs="+", default=PRODUCTOS, choices=PRODUCTOS)
@@ -488,6 +527,8 @@ def main(argv=None):
         control(a.datos)
     elif a.cmd == "simular":
         simular(a.datos, a.caso)
+    elif a.cmd == "anadir-ifs":
+        print(json.dumps(cmd_anadir_ifs(a.datos, a.salida)["informativos"]["HGB_PL_IFS_vs_HGB_PL"], indent=1))
     else:
         print(cmd_calcular(a.datos, a.salida)["regla_servicio"]["texto"])
 
