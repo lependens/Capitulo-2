@@ -246,5 +246,6 @@ Segunda cuenta sin el código del estudio: coinciden la PM, la climatología, la
 - **Cifras recalculadas** desde `predictions.csv.gz` con código propio: coinciden (HGB_PL 9,72 %, climatología 10,41 %, corrección sencilla 10,54 %; 85 de 126 estaciones).
 - **El veredicto se mantiene.** Quitar las seis peores estaciones baja el modelo a 9,2 % y la climatología a 10,3 %: no depende de unas pocas.
 - **Post hoc, con un rival más duro:** si la climatología se interpola también con las vecinas (125 estaciones, la más cercana a 17 km de mediana), sigue en 12,4 %. El modelo le gana por 2,6 puntos [−3,1; −2,1] y la corrección sencilla por 1,8 [−2,4; −1,3] (IC por estaciones). La salvedad de las vecinas lejanas no cambia la lectura.
+- **La «Media histórica» de la web** es la de la estación más cercana. Medida así (sin la propia, con la vecina a 17 km de mediana) da **13,5 %**, exploratorio. Cuenta en [`revision_director.py`](revision_director.py) y [`revision_director.json`](results/fase_a/revision_director.json).
 - **Post hoc, idea nueva:** la media de la corrección sencilla y la climatología interpolada da 9,7 %, lo mismo que el modelo, sin aprendizaje automático. Hay que confirmarla con otros datos.
 - **Siguiente:** adenda 1 del estudio 10 (otras regiones, enero) y [adenda 2](../../config/thresholds_estudio_06_4_adenda2.json) de este (fase B).
