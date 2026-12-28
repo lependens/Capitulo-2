@@ -25,7 +25,7 @@ class OpenMeteo053(unittest.TestCase):
     def test_trozos_y_peso(self):
         t = O.D4.trozos(O.PRODUCTO)
         self.assertEqual(len({s.code for s, _a, _b in t}), 126)
-        self.assertEqual(len(t), 126 * 7 - 1)       # J17 se dio de baja en 2025: no se pide 2026
+        self.assertEqual(len(t), 126 * 7 - 1)       # CC106 se dio de baja en enero de 2025: no se pide 2026
         self.assertAlmostEqual(O.D4.peso(t, O.PRODUCTO), (126 * 2496 - 304) / 14, delta=1)
 
     def test_espera_al_064(self):
