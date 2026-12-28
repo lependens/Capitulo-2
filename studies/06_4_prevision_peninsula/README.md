@@ -73,6 +73,10 @@ Dos ejecuciones subieron su `.tar` a la release pero no su manifiesto, por un co
 - **Sensibilidad:** se repite el análisis incluyéndolas y se informa de la diferencia (debería ser nula: la emisión es la misma).
 - Vale igual para el seguimiento semanal del 04.
 
+### Captura de Open-Meteo de las 126 (desde la emisión del 2026-12-22)
+
+Sale de la descarga diaria de la web (`fase_B.captura` del JSON: «la toma del registro de la web si ya la cubre»). El registro solo guarda la ET0, y HGB_PL necesita también temperatura, humedad, viento y radiación, así que `tools/guardar_prevision_126.py` conserva la respuesta cruda de los lotes de estaciones en `data/raw_om_diario/`, con manifiesto y SHA-256. No gasta cupo adicional. Las emisiones del 22 al 27-12 se rescatan de los artefactos de la web (detectado por el director el 28-12). Cambio de archivo, no de criterios.
+
 ### Idea (no congelada): previsión oficial de AEMET y SiAR
 
 Capturar también la previsión de AEMET (OpenData, predicción por municipio) y la que publique SiAR (MAPA), si la hay, en los puntos de las 126 estaciones, para comparar la ET0 del método congelado con la previsión oficial. Antes hay que ver: qué variables dan (AEMET por municipio no da radiación ni ET0), horizonte, licencia y clave de API, y cómo pasar de municipio a estación. Si sale adelante será un estudio o anexo aparte, con sus propios criterios fijados antes de mirar resultados; no cambia nada de lo congelado del 06.4.
