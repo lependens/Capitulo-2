@@ -113,6 +113,8 @@ Decisiones de implementación (lo que el JSON no concreta):
 
 Sale de la descarga diaria de la web (`fase_B.captura` del JSON: «la toma del registro de la web si ya la cubre»). El registro solo guarda la ET0, y HGB_PL necesita también temperatura, humedad, viento y radiación, así que `tools/guardar_prevision_126.py` conserva la respuesta cruda de los lotes de estaciones en `data/raw_om_diario/`, con manifiesto y SHA-256. No gasta cupo adicional. Las emisiones del 22 al 27-12 se rescatan de los artefactos de la web (detectado por el director el 28-12). Cambio de archivo, no de criterios.
 
+**D+7 (2026-12-28, antes del inicio del periodo de la adenda 2):** la descarga de la web pedía de hoy a D+6, así que ninguna emisión anterior permite la suma D+1..D+7. Desde este cambio los lotes de las 126 estaciones piden un día más (`forecast_days=8`, ~9 llamadas ponderadas al día); la web lo descarta y su registro no cambia. Las emisiones guardadas antes no dan ninguna semana evaluable.
+
 ### Idea (no congelada): previsión oficial de AEMET y SiAR
 
 Capturar también la previsión de AEMET (OpenData, predicción por municipio) y la que publique SiAR (MAPA), si la hay, en los puntos de las 126 estaciones, para comparar la ET0 del método congelado con la previsión oficial. Antes hay que ver: qué variables dan (AEMET por municipio no da radiación ni ET0), horizonte, licencia y clave de API, y cómo pasar de municipio a estación. Si sale adelante será un estudio o anexo aparte, con sus propios criterios fijados antes de mirar resultados; no cambia nada de lo congelado del 06.4.
