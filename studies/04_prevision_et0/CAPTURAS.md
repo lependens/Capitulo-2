@@ -43,3 +43,15 @@ Comparación con el servidor (2026-12-16): SIAR idéntico byte a byte el 14 y el
 - **Varios intentos al día** en `daily_forecast` (6), `ecmwf_forecast` (6) y `ecmwf_forecast_0p1` (6), porque GitHub retrasa el cron horas o se lo salta. Cada intento pide solo lo que falta. El 04 usa la primera captura válida (`config/thresholds_v4_2.json`).
 - **Emisiones recuperadas:** `ecmwf_recuperar` (a mano) descarga de una réplica las pasadas 00z perdidas. Antes compara la réplica, valor a valor, con pasadas que ya teníamos del servidor de ECMWF; si algo difiere, no guarda nada. El resultado queda en `replica_ecmwf.json`. Van al manifiesto común con `source=<réplica>`. **Comprobado el 2026-12-17 con la réplica de Google:** las pasadas 00z del 1 y del 14-12 coinciden en las 9 estaciones (28.080 valores, 0 diferencias). La de AWS limita las peticiones (HTTP 503) y no acabó una pasada en 2 h.
 - Las capturas de Open-Meteo perdidas (2 y 15-12) no se recuperan.
+
+## Andalucía y Extremadura: captura oficial informativa (desde el 2026-12-28)
+
+**No entra en los criterios del 04 ni del 06.4.** Sirve para saber cómo se comportan las previsiones oficiales (ET0 de SIAR, suministrada por AEMET, y previsión municipal de AEMET) fuera de Baleares.
+
+- **Muestra fija de 20 de las 126 del 06.4**, elegida el 28-12-2026 solo con geografía, antes de mirar ningún error. Dos por provincia (las 10), repartidas en costa (6), valle (8) e interior (6). Regla, semilla y reservas en `tools/muestra_oficial_peninsula.py`; resultado en `config/forecast_oficial_peninsula_muestra.csv`. Una estación solo se sustituye si SIAR o AEMET no dan previsión para ella, nunca por su error.
+- **Una captura al día** (workflow `oficial_forecast_peninsula`, minuto 47, dos intentos), con 5 s entre estaciones en SIAR y 6 s en AEMET.
+- **Aparte de Baleares:** configuración `config/forecast_oficial_peninsula.csv`, crudos y manifiesto propios en `data/raw_oficial_peninsula/`, extracto y estados en `data/forecast_oficial_peninsula/`. Baleares no cambia.
+- **Comarca SIAR:** el desplegable de SIAR da el formulario de cada estación, pero no su comarca. `--mode preparar` la investiga cuando SIAR responde (llamadas de la página, comarcas por provincia y si la comarca cambia la ET0 de IB04). Hasta entonces SIAR queda como `pendiente_config` sin fallar.
+- **Municipio AEMET:** el del término municipal de la estación (catálogo del 06.4); si el nombre no casa, el más cercano a 15 km o menos.
+- Zonas: «costa» es estar a 20 km o menos del agua según la máscara GLOBE, que cuenta los estuarios (por eso Niebla e Isla Mayor salen como costa).
+

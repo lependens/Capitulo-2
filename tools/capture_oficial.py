@@ -21,6 +21,12 @@ Modos:
     PYTHONPATH=src python tools/capture_oficial.py --mode prueba     # IB04 + Palma, mas exploracion
     PYTHONPATH=src python tools/capture_oficial.py --mode completo   # todas las de config/forecast_oficial.csv
 
+Region peninsula (captura informativa de 20 estaciones de Andalucia y Extremadura, desde el 28-12-2026; muestra y
+regla en tools/muestra_oficial_peninsula.py). Todo va aparte de Baleares: configuracion, crudos y manifiesto, extracto
+y estados en config/forecast_oficial_peninsula.csv, data/raw_oficial_peninsula/ y data/forecast_oficial_peninsula/.
+    PYTHONPATH=src python tools/capture_oficial.py --region peninsula --mode preparar    # municipios AEMET y comarcas SIAR
+    PYTHONPATH=src python tools/capture_oficial.py --region peninsula --una-al-dia       # una captura al dia
+
 Sale con codigo 1 si falta alguna captura esperada (el workflow falla y GitHub avisa por correo).
 Solo usa la biblioteca estandar.
 """
@@ -53,6 +59,35 @@ OUT_DIR = REPO_ROOT / "data" / "forecast_oficial"
 USER_AGENT = "Capitulo-2 forecast capture (research; github.com/lependens/Capitulo-2)"
 TIMEOUT = 30
 MAX_ZIP_BYTES = 5_000_000
+
+RAW_DIR = store.RAW_DIR
+STATIONS_CSV = None  # None: catalogo de Baleares de load_stations()
+SIAR_PAUSE = 1  # segundos entre estaciones de SIAR
+
+# Cada region usa su propia configuracion y sus propios ficheros de salida: la peninsula no toca nada de Baleares.
+REGIONES = {
+    "baleares": {"CONFIG": CONFIG, "OUT_DIR": OUT_DIR, "RAW_DIR": store.RAW_DIR, "STATIONS_CSV": None,
+                 "SIAR_PAUSE": 1},
+    "peninsula": {"CONFIG": REPO_ROOT / "config" / "forecast_oficial_peninsula.csv",
+                  "OUT_DIR": REPO_ROOT / "data" / "forecast_oficial_peninsula",
+                  "RAW_DIR": REPO_ROOT / "data" / "raw_oficial_peninsula",
+                  "STATIONS_CSV": REPO_ROOT / "studies" / "06_4_prevision_peninsula" / "data" / "estaciones_064.csv",
+                  "SIAR_PAUSE": 5},
+}
+
+
+def use_region(name):
+    global CONFIG, OUT_DIR, RAW_DIR, STATIONS_CSV, SIAR_PAUSE, STATUS_FILE
+    reg = REGIONES[name]
+    CONFIG, OUT_DIR, RAW_DIR = reg["CONFIG"], reg["OUT_DIR"], reg["RAW_DIR"]
+    STATIONS_CSV, SIAR_PAUSE = reg["STATIONS_CSV"], reg["SIAR_PAUSE"]
+    STATUS_FILE = OUT_DIR / "estado.csv"
+
+
+def station_names():
+    sts = load_stations(STATIONS_CSV) if STATIONS_CSV else load_stations()
+    return {s.code: s.name for s in sts}
+
 
 SIAR_BASE = "https://servicio.mapa.gob.es/siarweb"
 SIAR_PRODUCT = "siar_prevision"
@@ -173,8 +208,11 @@ def siar_start(http):
 
 
 def siar_form(row, station_name):
+    prov = row["siar_station_form_id"].split("_")[-1]  # "4_7": estacion 4 de la provincia 7 (Baleares)
     return {
         **SIAR_FORM_BASE,
+        "provinciaEstHidden": prov,
+        "idProvinciaEstacion": prov,
         "idEstacion": row["siar_station_form_id"],
         "idComarca": row["siar_id_comarca"],
         "comarcaEstacion": row["siar_comarca_nombre"],
@@ -356,14 +394,14 @@ def parse_aemet_diaria(payload, charset=None):
     return issued, out
 
 
-def aemet_municipios(http, key):
-    """Maestro de municipios de Baleares (para proponer el municipio de cada estacion)."""
+def aemet_municipios(http, key, provincias=("07",)):
+    """Maestro de municipios de las provincias dadas (INE, 2 cifras) para proponer el municipio de cada estacion."""
     _s, _h, body, _u = http.call("GET", f"{AEMET_BASE}/maestro/municipios", headers={"api_key": key, "Accept": "application/json"})
     data = json.loads(_decode(body))
     if isinstance(data, dict) and data.get("datos"):
         _s, h, body, _u = http.call("GET", data["datos"])
         data = json.loads(_decode(body))
-    return [m for m in data if str(m.get("id", "")).startswith("id07")]
+    return [m for m in data if str(m.get("id", ""))[2:4] in provincias]
 
 
 def nearest_municipio(lat, lon, municipios):
@@ -409,11 +447,11 @@ def to_rows(source, station, loc, issued, values, now_utc, raw_rel, sha):
 
 
 def _last_manifest_row():
-    return store.read_manifest()[-1]
+    return store.read_manifest(RAW_DIR)[-1]
 
 
 def save(product, station, tag, url, body, ext, now):
-    store.save_raw(product, station, tag, url, body, now=now, ext=ext)
+    store.save_raw(product, station, tag, url, body, raw_dir=RAW_DIR, now=now, ext=ext)
     r = _last_manifest_row()
     return r["file"], r["sha256_response"]
 
@@ -461,7 +499,7 @@ def run(mode, only=None):
     now = datetime.now(timezone.utc)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     tag = now.astimezone(TZ).strftime("%Y-%m-%d_%H%M")
-    names = {s.code: s.name for s in load_stations()}
+    names = station_names()
     key = os.environ.get("AEMET_API_KEY", "").strip()
     cfg = load_config()
     if mode == "prueba":
@@ -530,7 +568,7 @@ def run(mode, only=None):
                     note("siar", code, "error", f"crudo guardado pero no se pudo leer: {e}")
             except Exception as e:  # noqa: BLE001 - cada estacion es independiente
                 note("siar", code, "error", str(e))
-            time.sleep(1)
+            time.sleep(SIAR_PAUSE)
 
         muni = r["aemet_municipio_id"]
         if not key:
@@ -625,12 +663,140 @@ def slot_done(now_utc, n_aemet):
     return any(n >= n_aemet for n in ok.values())
 
 
+def day_done(now_utc, n_aemet):
+    """True si hoy (hora peninsular) ya hay una ejecucion con AEMET ok en todas las estaciones configuradas."""
+    today = now_utc.astimezone(TZ).date()
+    if not STATUS_FILE.exists():
+        return False
+    ok = {}
+    with open(STATUS_FILE, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            t = datetime.strptime(r["captured_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            if t.astimezone(TZ).date() == today and r["source"] == "aemet" and r["status"] == "ok":
+                ok[r["run_tag"]] = ok.get(r["run_tag"], 0) + 1
+    return any(n >= n_aemet for n in ok.values())
+
+
+# ---------------------------------------------------------------- preparar la configuracion de una region
+
+def _norm(nombre):
+    """Nombre de municipio comparable: sin tildes ni articulos ('Mojonera, La' = 'La Mojonera')."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", nombre or "").encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"\(.*?\)|[,/'-]", " ", t)
+    return " ".join(w for w in t.split() if w not in {"la", "el", "los", "las", "l", "de", "del"})
+
+
+def propose_municipio(termino, lat, lon, municipios, max_km=15.0):
+    """Municipio AEMET del termino municipal de la estacion; si el nombre no casa, el mas cercano (<= max_km)."""
+    by_name = [m for m in municipios if _norm(m.get("nombre")) == _norm(termino)]
+    if len(by_name) == 1:
+        return {"id": by_name[0]["id"][2:], "nombre": by_name[0].get("nombre"), "metodo": "nombre"}
+    near = nearest_municipio(lat, lon, municipios)
+    if near["km"] <= max_km:
+        return {"id": near["id"], "nombre": near["nombre"], "metodo": f"cercano {near['km']} km"}
+    return {"id": "", "nombre": "", "metodo": f"sin propuesta (mas cercano a {near['km']} km)"}
+
+
+def siar_discover(http, cfg, probe_max=20):
+    """Con SIAR en linea: llamadas REST de la pagina, comarcas existentes por provincia y si la comarca cambia la ET0.
+
+    La comarca solo decide la lista de cultivos (Kc); la ET0 sale de la estacion. Se comprueba con IB04 (comarcas
+    702 y 701): si la ET0 coincide, cualquier comarca de la provincia con el cultivo 6 sirve para capturar la ET0.
+    """
+    rep = {}
+    page, start_url = siar_start(http)
+    snippets = []
+    for src in [s for s in page.scripts if "necesidades" in s.lower()]:
+        _s, _h, js, _u = http.call("GET", parse.urljoin(start_url, src))
+        text = _decode(js)
+        for m in re.finditer(r"[^;\n]{0,120}(?:Rest/|omarca)[^;\n]{0,160}", text):
+            snippets.append(m.group(0).strip())
+    rep["js_llamadas"] = sorted(set(snippets))[:200]
+    comarcas = {}
+    for prov in sorted({r["siar_station_form_id"].split("_")[-1] for r in cfg}, key=int):
+        found = {}
+        for k in range(1, probe_max + 1):
+            cid = str(int(prov) * 100 + k)
+            try:
+                _s, _h, body, _u = http.call("GET", f"{SIAR_BASE}/necesidadesHidricasRest/obtenerCultivosXComarca?idComarca={cid}",
+                                             headers={"Accept": "application/json", "X-Requested-With": "XMLHttpRequest"}, attempts=1)
+                data = json.loads(_decode(body))
+                ids = {str(c.get("id") or c.get("idCultivo") or c.get("value")) for c in data} if isinstance(data, list) else set()
+                found[cid] = {"cultivos": len(ids), "cultivo_6": "6" in ids}
+            except Exception as e:  # noqa: BLE001
+                found[cid] = {"error": str(e)[:120]}
+            time.sleep(1)
+        comarcas[prov] = found
+    rep["comarcas"] = comarcas
+    et0 = {}
+    for cid, nombre in (("702", "Mallorca"), ("701", "Ibiza")):
+        row = {"station_code": "IB04", "siar_station_form_id": "4_7", "siar_id_comarca": cid, "siar_comarca_nombre": nombre}
+        try:
+            _zb, cb, _n, _t = siar_capture(http, row, "Palma de Mallorca")
+            et0[cid] = [(d.isoformat(), v) for d, var, v in parse_siar_csv(cb) if var == "et0"]
+        except Exception as e:  # noqa: BLE001
+            et0[cid] = str(e)[:200]
+        time.sleep(SIAR_PAUSE)
+    rep["ib04_et0_por_comarca"] = et0
+    rep["et0_no_depende_de_comarca"] = isinstance(et0.get("702"), list) and bool(et0["702"]) and et0["702"] == et0.get("701")
+    return rep
+
+
+def prepare(key):
+    """Completa la configuracion de la region: municipio AEMET y, si SIAR responde, datos para fijar la comarca."""
+    http = Http()
+    cfg = load_config()
+    now = datetime.now(timezone.utc)
+    rep = {"preparado_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if key:
+        provs = tuple(sorted({f"{int(r['provincia_ine']):02d}" for r in cfg}))
+        try:
+            munis = aemet_municipios(http, key, provs)
+            for r in cfg:
+                if not r["aemet_municipio_id"]:
+                    p = propose_municipio(r["termino"], float(r["latitude"]), float(r["longitude"]), munis)
+                    r["aemet_municipio_id"], r["aemet_municipio_nombre"] = p["id"], p["nombre"]
+                    rep.setdefault("aemet", {})[r["station_code"]] = p
+        except Exception as e:  # noqa: BLE001
+            rep["aemet_error"] = str(e)[:300]
+    else:
+        rep["aemet_error"] = "falta AEMET_API_KEY"
+    try:
+        rep["siar"] = siar_discover(http, cfg)
+    except Exception as e:  # noqa: BLE001 - SIAR caido: se repite cuando vuelva
+        rep["siar_error"] = str(e)[:300]
+    with open(CONFIG, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(cfg[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(cfg)
+    path = RAW_DIR / "exploracion" / f"{now.astimezone(TZ):%Y-%m-%d_%H%M}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({k: v for k, v in rep.items() if k != "siar"}, ensure_ascii=False, indent=1)[:4000])
+    if "siar" in rep:
+        print("SIAR: et0_no_depende_de_comarca =", rep["siar"]["et0_no_depende_de_comarca"])
+    print(f"= exploracion: {path.relative_to(REPO_ROOT)}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["prueba", "completo"], default="completo")
+    ap.add_argument("--region", choices=sorted(REGIONES), default="baleares")
+    ap.add_argument("--mode", choices=["prueba", "completo", "preparar"], default="completo")
     ap.add_argument("--stations", nargs="*", default=None)
     ap.add_argument("--franjas", action="store_true", help="capturar solo si la franja actual aun no tiene captura buena")
+    ap.add_argument("--una-al-dia", action="store_true", help="capturar solo si hoy aun no hay captura buena")
     a = ap.parse_args(argv)
+    use_region(a.region)
+    if a.mode == "preparar":
+        return prepare(os.environ.get("AEMET_API_KEY", "").strip())
+    if a.una_al_dia:
+        now = datetime.now(timezone.utc)
+        n = sum(1 for r in load_config() if r["aemet_municipio_id"])
+        if n and day_done(now, n):
+            print(f"= {now.astimezone(TZ):%Y-%m-%d}: ya hay captura buena hoy, no se captura")
+            return 0
     if a.franjas:
         now = datetime.now(timezone.utc)
         if slot_of(now.astimezone(TZ)) is None:
