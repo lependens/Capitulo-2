@@ -1,0 +1,430 @@
+{
+ "estudio": "06.4 fase A",
+ "criterios": [
+  "config/thresholds_estudio_06_4.json",
+  "config/thresholds_estudio_06_4_adenda1.json"
+ ],
+ "cuentas": {
+  "filas_test": 587930,
+  "sin_pm": 11501,
+  "entradas_incompletas": 0,
+  "sin_algun_metodo_con_pm": 0,
+  "cohorte": 576429,
+  "estaciones": 126,
+  "filas_entrenamiento_L1": 43234
+ },
+ "semanas": 80042,
+ "hipotesis": {
+  "H64_1": {
+   "cumple": true,
+   "solida": false,
+   "por_esquema": {
+    "estacion_mes": true,
+    "semana_red": false,
+    "jerarquico": false
+   },
+   "comparacion": {
+    "a": "HGB_PL",
+    "b": "CLIMA",
+    "n": 80042,
+    "estaciones": 126,
+    "mae_pct_a": 9.717983224947627,
+    "mae_pct_b": 10.408802149500023,
+    "delta_pts": -0.6908189245523938,
+    "delta_mm": -0.18065672556641257,
+    "estacion_mes": {
+     "ic95": [
+      -0.9340341093551092,
+      -0.433883626560985
+     ],
+     "ic90": [
+      -0.9050050409090353,
+      -0.4781584135433493
+     ]
+    },
+    "semana_red": {
+     "ic95": [
+      -1.542104055305375,
+      0.08995009829981505
+     ],
+     "ic90": [
+      -1.37139376064076,
+      -0.021202816668174144
+     ]
+    },
+    "jerarquico": {
+     "ic95": [
+      -1.3620818018831542,
+      0.009833688706452477
+     ],
+     "ic90": [
+      -1.273033098574114,
+      -0.11582640511234217
+     ]
+    }
+   }
+  },
+  "H64_2": {
+   "cumple": false,
+   "solida": false,
+   "por_esquema": {
+    "estacion_mes": false,
+    "semana_red": false,
+    "jerarquico": false
+   },
+   "comparacion": {
+    "a": "RAW_AHC",
+    "b": "CLIMA",
+    "n": 80042,
+    "estaciones": 126,
+    "mae_pct_a": 10.53641627155769,
+    "mae_pct_b": 10.408802149500023,
+    "delta_pts": 0.12761412205766862,
+    "delta_mm": 0.03337249257018928,
+    "estacion_mes": {
+     "ic95": [
+      -0.15508094256085841,
+      0.4209469086415936
+     ],
+     "ic90": [
+      -0.1046143363738871,
+      0.3666740831928313
+     ]
+    },
+    "semana_red": {
+     "ic95": [
+      -0.8236490582028124,
+      1.0109397197717438
+     ],
+     "ic90": [
+      -0.6423143697946004,
+      0.8792368595631399
+     ]
+    },
+    "jerarquico": {
+     "ic95": [
+      -0.5517121544377792,
+      0.8337066700211461
+     ],
+     "ic90": [
+      -0.46398198932013024,
+      0.7163882089163135
+     ]
+    }
+   }
+  },
+  "H64_3": {
+   "cumple": true,
+   "solida": true,
+   "por_esquema": {
+    "estacion_mes": true,
+    "semana_red": true,
+    "jerarquico": true
+   },
+   "margen_pts": 5.0,
+   "comparacion": {
+    "a": "HGB_PL",
+    "b": "RAW_AHC",
+    "n": 80042,
+    "estaciones": 126,
+    "mae_pct_a": 9.717983224947627,
+    "mae_pct_b": 10.53641627155769,
+    "delta_pts": -0.8184330466100626,
+    "delta_mm": -0.21402921813660183,
+    "estacion_mes": {
+     "ic95": [
+      -0.944457391240054,
+      -0.6978155653984792
+     ],
+     "ic90": [
+      -0.924582781436293,
+      -0.7178138820366253
+     ]
+    },
+    "semana_red": {
+     "ic95": [
+      -1.1798469846894113,
+      -0.4757187215456691
+     ],
+     "ic90": [
+      -1.1194241985113114,
+      -0.5190418850282292
+     ]
+    },
+    "jerarquico": {
+     "ic95": [
+      -1.078928969287397,
+      -0.5875744543011535
+     ],
+     "ic90": [
+      -1.0240312358727255,
+      -0.627219203577925
+     ]
+    }
+   }
+  }
+ },
+ "regla_servicio": {
+  "punto": 4,
+  "sirve": "CLIMA",
+  "umbral_pts": 1.5,
+  "HGB_PL_menos_RAW_AHC_pts": -0.8184330466100626,
+  "condiciones_HGB_PL": {
+   "diferencia_suficiente": false,
+   "gana_con_solidez": true
+  },
+  "quitar_sin_error_conocido": false,
+  "texto": "Ninguno gana a la climatologia con solidez: climatologia como referencia y prevision «experimental»."
+ },
+ "regla_original": {
+  "parte": 3,
+  "sirve": "CLIMA",
+  "quitar_sin_error_conocido": false,
+  "avisos": [],
+  "texto": "Ninguno gana a la climatologia con solidez: la web muestra la climatologia como referencia y la prevision sigue «experimental»."
+ },
+ "informativos": {
+  "HGB_PL_vs_PERS_Dm1": {
+   "a": "HGB_PL",
+   "b": "PERS_Dm1",
+   "n": 80042,
+   "estaciones": 126,
+   "mae_pct_a": 9.717983224947627,
+   "mae_pct_b": 15.831767615259055,
+   "delta_pts": -6.113784390311428,
+   "delta_mm": -1.5988216731155,
+   "estacion_mes": {
+    "ic95": [
+     -6.354183276089414,
+     -5.878293940601816
+    ],
+    "ic90": [
+     -6.3125120819924785,
+     -5.9194922808701005
+    ]
+   },
+   "semana_red": {
+    "ic95": [
+     -7.138604586342988,
+     -5.2381496575943975
+    ],
+    "ic90": [
+     -6.960421798209392,
+     -5.389753337287851
+    ]
+   },
+   "jerarquico": {
+    "ic95": [
+     -6.606496333834225,
+     -5.607053599517809
+    ],
+    "ic90": [
+     -6.522442000279611,
+     -5.7045631882308
+    ]
+   }
+  },
+  "RAW_AHC_vs_PERS_Dm1": {
+   "a": "RAW_AHC",
+   "b": "PERS_Dm1",
+   "n": 80042,
+   "estaciones": 126,
+   "mae_pct_a": 10.53641627155769,
+   "mae_pct_b": 15.831767615259055,
+   "delta_pts": -5.295351343701366,
+   "delta_mm": -1.3847924549788981,
+   "estacion_mes": {
+    "ic95": [
+     -5.567163235971455,
+     -5.031445142299348
+    ],
+    "ic90": [
+     -5.522132889310818,
+     -5.080099339987053
+    ]
+   },
+   "semana_red": {
+    "ic95": [
+     -6.369762958108438,
+     -4.341859891238709
+    ],
+    "ic90": [
+     -6.218223846795607,
+     -4.505449848997882
+    ]
+   },
+   "jerarquico": {
+    "ic95": [
+     -5.854703766700828,
+     -4.716316619765215
+    ],
+    "ic90": [
+     -5.758289505199216,
+     -4.805680208470677
+    ]
+   }
+  },
+  "MSTAR_PREV_vs_HGB_PL": {
+   "a": "MSTAR_PREV",
+   "b": "HGB_PL",
+   "n": 80042,
+   "estaciones": 126,
+   "mae_pct_a": 9.496030581787851,
+   "mae_pct_b": 9.717983224947627,
+   "delta_pts": -0.22195264315977767,
+   "delta_mm": -0.05804305052881444,
+   "estacion_mes": {
+    "ic95": [
+     -0.29597769144912023,
+     -0.14664542822189588
+    ],
+    "ic90": [
+     -0.2813235915297496,
+     -0.16015924983859045
+    ]
+   },
+   "semana_red": {
+    "ic95": [
+     -0.4405527572536672,
+     -0.018856728300510977
+    ],
+    "ic90": [
+     -0.40644785168309455,
+     -0.046640023360735416
+    ]
+   },
+   "jerarquico": {
+    "ic95": [
+     -0.35596744533640157,
+     -0.0819771813670469
+    ],
+    "ic90": [
+     -0.33527567493806704,
+     -0.10988915561234332
+    ]
+   }
+  },
+  "HGB_PL_IFS_vs_HGB_PL": "pendiente: ecmwf_ifs025 sin descargar",
+  "baleares_04_fase_A_mae_pct": {
+   "CLIMA": 12.5137,
+   "PERS_Dm1": 17.748,
+   "RAW": 17.6311,
+   "RAW_AHC": 8.6026,
+   "HGB_PL": 8.1243
+  }
+ },
+ "error_para_la_web": {
+  "RAW_AHC": {
+   "metodo": "RAW_AHC",
+   "mae_mm": 2.7553884168092386,
+   "mae_pct": 10.53641627155769,
+   "mae_pct_ic95": [
+    10.265957002759233,
+    10.797025724055478
+   ],
+   "por_epoca_pct": {
+    "invierno": 17.52102499760669,
+    "otono": 12.682409105352365,
+    "primavera": 9.3394445703131,
+    "verano": 9.242873298615883
+   },
+   "semanas_con_error_menor_que_pct": {
+    "10": 51.36928112740811,
+    "15": 69.11871267584519,
+    "20": 81.03495664775993,
+    "25": 88.6172259563729
+   },
+   "error_absoluto_mm_p50_p80_p90": [
+    2.0533328000652733,
+    4.406340655432472,
+    6.105642075940303
+   ],
+   "mae_pct_por_estacion_p10_p50_p90": [
+    6.856614880160185,
+    9.580392095604754,
+    15.578777303142282
+   ]
+  },
+  "HGB_PL": {
+   "metodo": "HGB_PL",
+   "mae_mm": 2.541359198672637,
+   "mae_pct": 9.717983224947627,
+   "mae_pct_ic95": [
+    9.481219179906425,
+    9.950209314674492
+   ],
+   "por_epoca_pct": {
+    "invierno": 14.356902677817919,
+    "otono": 11.178483507533619,
+    "primavera": 9.319064568356024,
+    "verano": 8.595980800944947
+   },
+   "semanas_con_error_menor_que_pct": {
+    "10": 55.48212188600985,
+    "15": 73.36023587616502,
+    "20": 84.77049548986781,
+    "25": 91.15214512381
+   },
+   "error_absoluto_mm_p50_p80_p90": [
+    1.8415740659878743,
+    4.103787676280189,
+    5.748716686523253
+   ],
+   "mae_pct_por_estacion_p10_p50_p90": [
+    6.069723871442338,
+    8.507996108812517,
+    14.607222703680382
+   ]
+  },
+  "CLIMA": {
+   "metodo": "CLIMA",
+   "mae_mm": 2.7220159242390496,
+   "mae_pct": 10.408802149500023,
+   "mae_pct_ic95": [
+    10.186433075581425,
+    10.63913082074212
+   ],
+   "por_epoca_pct": {
+    "invierno": 16.046734615188313,
+    "otono": 9.904495213150692,
+    "primavera": 13.710715356104904,
+    "verano": 7.541653612546945
+   },
+   "semanas_con_error_menor_que_pct": {
+    "10": 53.61810049723895,
+    "15": 70.25686514579846,
+    "20": 80.68139226905875,
+    "25": 87.17798155968117
+   },
+   "error_absoluto_mm_p50_p80_p90": [
+    2.0135984882295226,
+    4.3942239775386165,
+    6.038493904031765
+   ],
+   "mae_pct_por_estacion_p10_p50_p90": [
+    7.854244306906862,
+    9.682112595940318,
+    13.539300903714626
+   ]
+  }
+ },
+ "procedencia": {
+  "simulado": false,
+  "git": "3f00bc884084be9dc0d378335863d1edc2396880",
+  "env": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "pandas": "3.0.5",
+   "scikit-learn": "1.9.1",
+   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+   "cpu": "x86_64",
+   "cpus": 2
+  },
+  "entradas_sha256": {
+   "openmeteo_archive.csv.gz": "caadede62c0a440968ec097e59ed044952dbff5c3bc6ef983e1fc2299fcd7b5a",
+   "openmeteo_previous_runs.csv.gz": "be7ce64d8ce1611e23ecb767fa997b4140c06494b00ba4a2a544e6113e24cbb0",
+   "reference_ae.csv.gz": "1a4d4272803203b34efa4754f4be8ccd527fd000889c7bf8ea4a385642f33870"
+  },
+  "predictions_sha256": "d028cbc8c2ef57cea18212ad1cb77d995aa9ec1cedb25a080160ef632cfc233a"
+ }
+}

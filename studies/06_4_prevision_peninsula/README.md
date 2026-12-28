@@ -1,6 +1,16 @@
 # Estudio 06.4: previsión de la ET0 de la semana que viene (Andalucía y Extremadura)
 
-Estado: **EN EJECUCIÓN** (fase B: captura ECMWF de las 126 desde el 2026-12-12; fase A: espera a que acabe la descarga del 07). Criterios en [`config/thresholds_estudio_06_4.json`](../../config/thresholds_estudio_06_4.json), congelados al fusionar el PR que los crea (2026-12-11). Prompt en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **FASE A CALCULADA (2026-12-28); FASE B EN CURSO** (captura ECMWF desde el 2026-12-12 y Open-Meteo desde el 2026-12-22; veredicto el 2027-11-30). Criterios en [`config/thresholds_estudio_06_4.json`](../../config/thresholds_estudio_06_4.json), congelados al fusionar el PR que los crea (2026-12-11). Prompt en [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+
+## Resultado de la fase A (2026-12-28)
+
+**Ninguno gana a la climatología con solidez: la previsión sigue «experimental» y la web enseña la climatología como referencia** (adenda 1, punto 4; con la regla original sale lo mismo). Error de la suma semanal: modelo 9,7 %, corrección sencilla 10,5 %, climatología de la propia estación 10,4 %.
+
+- **H64.1:** se cumple con el IC principal (−0,7 puntos), no es sólida. **H64.2:** no. **H64.3:** equivalentes con ±5 puntos; el modelo falla 0,8 puntos menos, por debajo de los 1,5 de la adenda.
+- **Post hoc, exploratorio:** frente a la climatología interpolada de otras estaciones (lo que habría en una finca sin estación, 12,4 %), el modelo gana por 2,7 puntos y la corrección sencilla por 1,9.
+- Falta el informativo HGB_PL_IFS (hacia el 4–7 de enero), que no cambia nada.
+
+**Informe completo, con las 126 estaciones: [INFORME_FASE_A.md](INFORME_FASE_A.md).**
 
 ## Por qué
 
