@@ -1,0 +1,41 @@
+captured_at_utc,run_tag,source,station_code,status,detail
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,AL01,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,AL01,ok,"04903 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,AL04,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,AL04,ok,"04088 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,BA103,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,BA103,ok,"06102 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,BA205,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,BA205,ok,"06072 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,CC14,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,CC14,ok,"10067 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,CC09,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,CC09,ok,"10140 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,CA05,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,CA05,ok,"11014 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,CA01,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,CA01,ok,"11020 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,CO102,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,CO102,ok,"14035 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,CO02,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,CO02,ok,"14001 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,GR11,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,GR11,ok,"18017 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,GR01,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,GR01,ok,"18023 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,H07,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,H07,ok,"21058 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,H05,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,H05,ok,"21053 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,J103,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,J103,ok,"23053 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,J12,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,J12,ok,"23040 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,MA08,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,MA08,ok,"29080 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,MA101,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,MA101,ok,"29067 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,SE20,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,SE20,ok,"41079 elaborado 2026-12-28T19:03:10, 7 dias"
+2026-12-28T20:23:24Z,2026-12-28_2123,siar,SE18,pendiente_config,falta formulario o comarca en config/forecast_oficial.csv
+2026-12-28T20:23:24Z,2026-12-28_2123,aemet,SE18,ok,"41077 elaborado 2026-12-28T19:03:10, 7 dias"
