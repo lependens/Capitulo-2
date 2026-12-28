@@ -1,0 +1,49 @@
+{
+ "_comment": "Criterios del estudio 05.3 (lluvia de una finca sin pluviometro en Andalucia y Extremadura). Pedido por Josep el 2026-12-28. Se congelan al fusionar el PR que los crea, ANTES de comparar ninguna fuente con la lluvia SIAR de la peninsula. Lo conocido: los resultados de Baleares (05.2) y la cobertura de la lluvia SIAR de estas estaciones (solo recuento de dias con dato). No se ha mirado ningun error de lluvia en la peninsula.",
+ "version": "5.3",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "question": "En una finca de Andalucia o Extremadura sin pluviometro, que lluvia semanal debe usar la web: la de Open-Meteo (la de hoy), la de la red SIAR o la de SIAR + AEMET?",
+ "stations": "Las 126 de studies/06_4_prevision_peninsula/data/estaciones_064.csv (sin J01). Leave-one-station-out: la estacion evaluada nunca entra en ninguna fuente de pluviometros; tampoco los pluviometros SIAR o AEMET a menos de 2 km (se informa cuantos)",
+ "truth": {
+  "que": "Precipitacion diaria del pluviometro SIAR de la estacion evaluada (datos_siar_v3 de Capitulo-1, exportada con commit y SHA256)",
+  "limpieza_antes_de_comparar": "Regla fija, solo con pluviometros SIAR: se marca como sospechoso todo mes en que la estacion suma 0 mm y la mediana de sus 3 vecinas SIAR mas cercanas con el mes completo (a <= 50 km) es >= 20 mm. Esos meses no entran ni como verdad ni como fuente. Tambien se quitan los dias negativos o de mas de 400 mm. Se publica la lista antes de calcular errores y se repite todo sin limpiar como sensibilidad"
+ },
+ "periods": {"test": ["2020-01-01", "2025-12-31"], "confirmation_2026": ["2026-01-01", "2026-10-31"], "note": "2026 es descriptivo"},
+ "sources": {
+  "R0": "precipitation_sum de Open-Meteo archive en el punto (la de la web hoy)",
+  "R2": "IDW potencia 2 de los pluviometros SIAR con dato ese dia",
+  "R4": "IDW potencia 2 de los pluviometros SIAR y AEMET con dato ese dia (CANDIDATA). Reglas del 05.2: Ip = 0, Acum = sin dato, dia 07-07 asignado al dia en que empieza",
+  "R4_lunes": "Informativa: lo que se veria el lunes por la manana, con ~3 dias de retraso de AEMET. R4 de lunes a jueves y R2 de viernes a domingo",
+  "red": "Pluviometros de las provincias de las dos comunidades y de las limitrofes, hasta 50 km de cada estacion; si no hay ninguno con dato a <= 50 km, la fuente no tiene valor ese dia y se cuenta",
+  "fuera": "Radar e IMERG: en el 05.2 no aportaron sobre los pluviometros"
+ },
+ "metrics": {
+  "primary": "MAE de la lluvia SEMANAL (lunes-domingo, 7 dias con verdad y con las tres fuentes) en mm/semana, con el mismo peso por estacion",
+  "secondary": "RMSE, sesgo, semanas de mas de 30 mm, acierto de dias >= 1 mm, por comunidad, por anio y por distancia al pluviometro permitido mas cercano (<10, 10-20, >20 km)",
+  "riego": "Balance del 05 (Kc simple, 6 cultivos, franco_arenoso) con la misma ET0 (PM_FAO56_V1 de la estacion) en los dos lados y cambiando solo la lluvia: error absoluto medio del riego neto anual frente al balance con la lluvia SIAR de la estacion"
+ },
+ "statistics": {
+  "principal": "Bootstrap de estaciones enteras, pareado, 2.000 replicas, semilla 20261126, IC 95 % (leccion de la auditoria estadistica, encargo 8)",
+  "comprobacion": "Bootstrap jerarquico (estaciones y, dentro, anios). Solo es solido si los dos IC quedan del mismo lado de 0",
+  "por_anio": "Se informa en cuantos de los 6 anios se mantiene el signo, porque un anio comun afecta a todas las estaciones a la vez"
+ },
+ "hypotheses": {
+  "H53_1": "R4 - R0 en MAE semanal: IC 95 % < 0 en los dos bootstrap y mejora >= 1 mm/semana",
+  "H53_2": "R4 - R2 en MAE semanal: IC 95 % < 0 en los dos bootstrap (AEMET aporta sobre SIAR)",
+  "H53_2b": "R2 - R0 en MAE semanal: IC 95 % < 0 en los dos bootstrap y mejora >= 1 mm/semana",
+  "H53_3": "Riego: R4 mejora a R0 en >= 2 puntos en al menos 4 de 6 cultivos, 2020-2025. Decide la estimacion puntual y se informa el IC"
+ },
+ "interpretation_rule": [
+  "1. H53_1 y H53_2 se cumplen: la web de la peninsula usa R4, con R2 los dias sin AEMET y Open-Meteo cuando no haya pluviometros, y publica su error semanal.",
+  "2. H53_2 no se cumple y H53_2b si: la web usa R2; no se justifica depender de AEMET.",
+  "3. H53_2 se cumple pero H53_1 no, o no se cumple ninguna: la web sigue con Open-Meteo y su aviso.",
+  "4. La decision se aplica por comunidad: si en una la estimacion de la fuente elegida no mejora a Open-Meteo, alli sigue Open-Meteo.",
+  "5. H53_3 no cambia la eleccion: dice si el cambio se nota en el riego y como se comunica.",
+  "6. Vale solo para Andalucia y Extremadura. Cada region nueva se comprueba con sus estaciones."
+ ],
+ "caveats": [
+  "El pluviometro SIAR no es perfecto: es la verdad y tambien una fuente, asi que R2 y R4 comparten con ella el tipo de aparato, el mantenimiento y el dia civil. Eso puede favorecerlas frente a Open-Meteo.",
+  "AEMET mide de 07 a 07 h; por eso la comparacion principal es semanal.",
+  "Las estaciones SIAR estan en zonas regables y llanas: nada se sabe de la montania."
+ ]
+}
