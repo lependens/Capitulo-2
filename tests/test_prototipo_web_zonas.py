@@ -169,6 +169,12 @@ class SinActivar(unittest.TestCase):
         for z in ("murcia", "castilla_la_mancha"):
             self.assertRegex(idx, rf'data-region="{z}"[^>]* hidden>')
 
+    def test_aviso_de_cada_zona(self):
+        self.assertIn('data-t="banner"', (WEB / "site/index.html").read_text(encoding="utf-8"))   # t() elige _pen o _zona
+        app = (WEB / "site/app.js").read_text(encoding="utf-8")
+        for k in ("banner:", "banner_pen:", "banner_zona:"):
+            self.assertEqual(app.count(" " + k), 2, k)
+
     def test_cifras_de_la_pagina(self):
         app = (WEB / "site/app.js").read_text(encoding="utf-8")
         self.assertRegex(app, r'zona: \{ n: 29, e: "8,2"')

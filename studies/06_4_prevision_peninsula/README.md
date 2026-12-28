@@ -8,7 +8,7 @@ Estado: **FASE A CALCULADA (2026-12-28); FASE B EN CURSO** (captura ECMWF desde 
 
 - **H64.1:** se cumple con el IC principal (−0,7 puntos), no es sólida. **H64.2:** no. **H64.3:** equivalentes con ±5 puntos; el modelo falla 0,8 puntos menos, por debajo de los 1,5 de la adenda.
 - **Post hoc, exploratorio:** frente a la climatología interpolada de otras estaciones (lo que habría en una finca sin estación, 12,4 %), el modelo gana por 2,7 puntos y la corrección sencilla por 1,9.
-- Falta el informativo HGB_PL_IFS (hacia el 4–7 de enero), que no cambia nada.
+- Falta el informativo HGB_PL_IFS (segunda mitad de enero), que no cambia nada.
 
 **Informe completo, con las 126 estaciones: [INFORME_FASE_A.md](INFORME_FASE_A.md).**
 
@@ -55,6 +55,27 @@ Para decidir el riego hay que saber la ET0 de **la semana que viene**. En Balear
 Las previsiones que no se guardan el día que salen ya no se pueden recuperar. Por eso, desde ya:
 - Captura de **ECMWF** abierto en las 126 estaciones: no gasta cupo de Open-Meteo.
 - Captura de **Open-Meteo** cuando acabe la descarga del 07, o desde el registro de la web si ya cubre esos puntos.
+
+### Modelos congelados y seguimiento (2026-12-28, antes del 4 de enero)
+
+Criterios: el JSON original y la [adenda 2](../../config/thresholds_estudio_06_4_adenda2.json). Código: [`fase_b.py`](fase_b.py).
+
+**Congelado** en [`modelos_fase_b/`](modelos_fase_b/), con SHA256, entorno y datos de origen en `manifest.json`: los 70 HGB_PL de la fase A (10 grupos × 7 horizontes; reproducen sus predicciones hasta el redondeo), los coeficientes mensuales, y las climatologías diarias propia e interpolada. Cargar solo con scikit-learn 1.9.1.
+
+| | Decisión (antes de usar ninguna emisión del periodo) |
+|---|---|
+| B1 | Cuentan las emisiones desde el **2027-01-04** en todas las hipótesis: para H64.4–H64.6 lo fija la adenda; para H64.1–H64.3 es la primera semana completa con captura hasta D+7 |
+| B2 | Emisión = primera descarga de la web de cada día, hecha ese mismo día (hora de Madrid). L = fecha prevista − fecha de emisión, de 1 a 7 |
+| B3 | H64.4 y H64.6 usan RAW_AHC sin la estación evaluada (adenda 2). H64.1–H64.3 usan el de la fase A, sin su grupo. Se informan los dos |
+| B4 | CLIMA_IDW: IDW (potencia 2) de las climatologías de las otras 125, ±7 días como CLIMA |
+| B5 | Verdad: PM_FAO56_V1 (`data/referencia_fase_b/*.csv`) si está; si no, la EtPMon de SIAR, marcada. El 2027-11-30 solo es veredicto si toda la verdad es PM; si no, sale «provisional» |
+| B6 | Seguimiento semanal descriptivo: semana de lunes a domingo con la emisión del domingo anterior (D+1..D+7), solo HGB_PL, RAW_AHC y Open-Meteo crudo, sin intervalos ni comparación con la climatología |
+| B7 | Lecturas con corte en 31-3, 30-6, 30-9 y 30-11 de 2027; el código se niega a calcular hipótesis antes. Solo entran semanas acabadas dentro del corte |
+
+- **Seguimiento:** workflow [`estudio064_seguimiento.yml`](../../.github/workflows/estudio064_seguimiento.yml), los jueves a las 10:37 UTC. Salida en `results/fase_b/`. Primera semana: 4–10 de enero.
+- **Lecturas:** `fase_b.py lectura --corte 2027-03-31`, a mano, pasado el corte.
+- **Pendiente:** la PM_FAO56_V1 de las 126 desde noviembre de 2026 (hace falta para el veredicto) y la vía con la captura propia de ECMWF, que se está guardando y es informativa.
+- **Tests:** `tests/test_estudio_06_4_fase_b.py`, con emisiones inventadas (en Actions se saltan: no instala numpy).
 
 ### Captura ECMWF de las 126 (2026-12-12)
 
@@ -112,6 +133,8 @@ Decisiones de implementación (lo que el JSON no concreta):
 ### Captura de Open-Meteo de las 126 (desde la emisión del 2026-12-22)
 
 Sale de la descarga diaria de la web (`fase_B.captura` del JSON: «la toma del registro de la web si ya la cubre»). El registro solo guarda la ET0, y HGB_PL necesita también temperatura, humedad, viento y radiación, así que `tools/guardar_prevision_126.py` conserva la respuesta cruda de los lotes de estaciones en `data/raw_om_diario/`, con manifiesto y SHA-256. No gasta cupo adicional. Las emisiones del 22 al 27-12 se rescatan de los artefactos de la web (detectado por el director el 28-12). Cambio de archivo, no de criterios.
+
+**D+7 (2026-12-28, antes del inicio del periodo de la adenda 2):** la descarga de la web pedía de hoy a D+6, así que ninguna emisión anterior permite la suma D+1..D+7. Desde este cambio los lotes de las 126 estaciones piden un día más (`forecast_days=8`, ~9 llamadas ponderadas al día); la web lo descarta y su registro no cambia. Las emisiones guardadas antes no dan ninguna semana evaluable.
 
 ### Idea (no congelada): previsión oficial de AEMET y SiAR
 

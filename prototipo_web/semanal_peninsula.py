@@ -4,7 +4,7 @@ Decisiones del director (2026-12-11, 12 y 17; README, «Peninsula»):
 - Modelo: M* del 06.1 (B6_SIN_ALT_2017), confirmado a ciegas por el 07. Dias pasados: 0,5 x M* + 0,5 x IDW de la
   EtPMon SIAR del dia (potencia 2, todas las estaciones con dato salvo J01); sin dato SIAR ese dia, M* solo.
 - Error publicado: el del 06.1 (MAE semanal ~9 %, tambien lejos de las estaciones). Por encima de 800 m, nota de las
-  7 estaciones. Prevision: Open-Meteo x AHC mensual de la peninsula, «experimental, sin error conocido» (06.4 abierto).
+  7 estaciones. Prevision: Open-Meteo x AHC mensual de la peninsula, experimental, 10,5 % de error semanal (06.4, fase A).
 - Marcador: en cada estacion, el modelo entrenado sin su grupo KMeans (10 grupos, semilla 20261201) y la IDW sin la
   estacion. La prevision, la cruda x el AHC de las otras 125 (como en Baleares; auditoria 10, director 17-12).
 
@@ -65,6 +65,7 @@ CAPTURAS = ROOT / "data" / "raw" / "siar_peninsula" / "capturas"
 FUENTE_CAP = "SIAR (MAPA), API; captura diaria del servidor (data/raw/siar_peninsula/capturas)"
 PRODUCT = "forecast_rejilla_peninsula"
 LOTE_EST = "estaciones"
+DIAS_PREV_EST = 8          # 06.4, fase B: en las 126 estaciones, hoy y D+1..D+7 (la web usa hasta D+6 y descarta el resto)
 EXCLUIR_IDW = {"J01"}
 MAX_PESO = 1700            # ~1.454 localizaciones de peso 1; tope por ejecucion (el 06.4 comparte la cuota diaria)
 TIMEOUT_S = 20             # espera por peticion
@@ -78,7 +79,7 @@ CAMPO_E = "ET0 estimada: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR del dia (sin J01
 CAMPO_EL = "estaciones: modelo sin el grupo KMeans de la estacion + IDW sin la estacion (marcador)"
 ERRORES = {"estimacion": "06.1: error medio de la ET0 semanal ~9 %, tambien lejos de las "
                          "estaciones; confirmado a ciegas en otras regiones (07)",
-           "prevision": "experimental, sin error conocido (06.4 abierto)"}
+           "prevision": "experimental: 10,5 % de error medio semanal (06.4, fase A, 2025-01 a 2026-10)"}
 MARCADOR_TXT = {"aviso": "Descriptivo y experimental; el error publicado de la estimacion es el del 06.1.",
                 "que": "ET0 que publica SIAR (EtPMon) en las 126 estaciones de M*",
                 "estimacion_sin": "modelo sin el grupo KMeans de la estacion + IDW sin la estacion",
@@ -106,6 +107,14 @@ def grupos(puntos_rejilla, f=None):
 
 # ---------------------------------------------------------------- descarga
 
+def params(code, lote):
+    """Los de la web; en las estaciones de la peninsula, un dia mas de prevision (~9 llamadas ponderadas al dia)."""
+    p = S.params_lote(lote)
+    if REGION == "peninsula" and code.startswith(LOTE_EST):
+        p["forecast_days"] = str(DIAS_PREV_EST)
+    return p
+
+
 def pedir(url):
     """client.fetch con espera corta: alguna peticion se queda sin respuesta y agota la espera (22-12: 6 x 95 s);
     las que contestan tardan menos de 1 s."""
@@ -131,7 +140,7 @@ def cmd_descargar(f: date, fetcher=pedir, sleep=time.sleep, raw_dir=RAW_DIR, rej
         if store.already_fetched(PRODUCT, code, tag, raw_dir):
             print(f"= {code} {tag}: ya descargado")
             continue
-        p = S.params_lote(lote)
+        p = params(code, lote)
         w = S.peso_lote(p)
         if usados + w > MAX_PESO:
             raise SystemExit(f"tope de cuota alcanzado ({usados:.0f} + {w:.0f} > {MAX_PESO})")
