@@ -1,0 +1,21 @@
+{
+ "que": "codigo de la parte C sobre las predicciones publicadas de la fase A del 06.4, frente a post_hoc.json",
+ "comparaciones": [
+  {
+   "a": "HGB_PL",
+   "b": "CLIMA_IDW",
+   "delta_pts": -2.667729601275514,
+   "delta_pts_06_4": -2.667729601275514,
+   "dif_max_delta_e_ic95": 1.2878587085651816e-14
+  },
+  {
+   "a": "RAW_AHC",
+   "b": "CLIMA_IDW",
+   "delta_pts": -1.8492950609636343,
+   "delta_pts_06_4": -1.8492950609636343,
+   "dif_max_delta_e_ic95": 7.105427357601002e-15
+  }
+ ],
+ "dif_AHC_con_la_web": 4.905431538082539e-06,
+ "pasa": true
+}

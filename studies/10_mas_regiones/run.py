@@ -34,6 +34,7 @@ Decisiones de implementacion (el JSON no las fija; escritas el 2026-12-28, sin h
      parte B; metricas sobre todos los dias-estacion apartados juntos, con las mismas filas para todos los metodos.
      R2 = correlacion al cuadrado; NSE = 1 - SSE/SST. REG_DIA: minimos cuadrados de cada dia, recortada a >= 0.
      La lectura de la regla se aplica a MEDIA (lo que se serviria); la de los demas metodos se da como informacion.
+     Con el rango del JSON (0,24-0,30) y, aparte, con el 0,30 de la figura 5 del articulo, que es el de validacion.
 """
 from __future__ import annotations
 
@@ -61,7 +62,8 @@ UMBRAL_H2, UMBRAL_A2 = 11.0, 15.0
 METHODS = ["OM", "MSTAR", "IDW", "MEDIA", "OM_AHC", "PM_vecina", "MSTAR_AMPLIO"]
 ALT_BINS, ALT_LABELS = [-1, 200, 500, float("inf")], ["0-200 m", "200-500 m", ">= 500 m"]
 D_BINS, D_LABELS = [0, 5, 10, 20, float("inf")], ["< 5 km", "5-10 km", "10-20 km", ">= 20 km"]
-UPV = {"mae": (0.24, 0.30), "r2": 0.95, "nse": 0.95}
+UPV = {"mae": (0.24, 0.30), "r2": 0.95, "nse": 0.95,      # el rango del JSON
+       "figura_5": {"mae": 0.30, "rmse": 0.42, "mbe": -0.09, "r2": 0.95, "nse": 0.95}}   # DRI, 14 apartadas, p. 7
 
 
 def _load(key, path):
@@ -398,7 +400,7 @@ def reg_dia(pm, X, dentro, fuera):
 
 def metricas_b(y, x):
     e = x - y
-    return {"mae": float(np.abs(e).mean()), "r2": float(np.corrcoef(x, y)[0, 1] ** 2),
+    return {"mae": float(np.abs(e).mean()), "rmse": float(np.sqrt((e ** 2).mean())), "r2": float(np.corrcoef(x, y)[0, 1] ** 2),
             "nse": float(1 - (e ** 2).sum() / ((y - y.mean()) ** 2).sum()), "sesgo": float(e.mean())}
 
 
@@ -454,9 +456,11 @@ def cmd_b(work, res=RES, n_part=500):
            "particiones": n_part, "et0_media_mm_dia": float(np.nanmean(pm.to_numpy(float))), "publicado_UPV": UPV,
            "metodos": {}}
     for m, g in e.groupby("metodo"):
-        q = {k: [float(g[k].quantile(x)) for x in (0.5, 0.05, 0.95)] for k in ("mae", "r2", "nse", "sesgo")}
+        q = {k: [float(g[k].quantile(x)) for x in (0.5, 0.05, 0.95)] for k in ("mae", "rmse", "r2", "nse", "sesgo")}
         out["metodos"][m] = {**{k: dict(zip(("mediana", "p5", "p95"), v)) for k, v in q.items()},
-                             "lectura_mae": lectura_b(q["mae"][1], q["mae"][2], UPV["mae"])}
+                             "lectura_mae": lectura_b(q["mae"][1], q["mae"][2], UPV["mae"]),
+                             "lectura_mae_figura_5": lectura_b(q["mae"][1], q["mae"][2],
+                                                               (UPV["figura_5"]["mae"],) * 2)}
     out["lectura"] = out["metodos"]["MEDIA"]["lectura_mae"]
     res = Path(res)
     res.mkdir(parents=True, exist_ok=True)
