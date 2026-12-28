@@ -33,7 +33,7 @@ concurrency:
 jobs:
   semanal:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -125,6 +125,47 @@ jobs:
           git add studies/06_4_prevision_peninsula/data/raw_om_diario 2>/dev/null || true
           git add prototipo_web/site/data/peninsula 2>/dev/null || true
           git commit -m "data: registro de la peninsula $(date -u +%F)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done
+      # Murcia y Castilla-La Mancha: preparadas, SIN activar (Josep, 28-12). La descarga solo con MURCIA_CLM_ACTIVA = si,
+      # cuando acaben las descargas del 06.4, el 05.3 y el 10 (~1.014 llamadas al dia). Sin registro no hay pagina.
+      - name: Zonas nuevas - descargar y calcular
+        if: ${{ !inputs.solo_desplegar && vars.MURCIA_CLM_ACTIVA == 'si' }}
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          PYTHONPATH: src
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python prototipo_web/semanal_zonas.py descargar || true
+          python prototipo_web/semanal_zonas.py calcular
+      - name: Zonas nuevas - pagina y marcador (desde el registro)
+        continue-on-error: true
+        env:
+          PYTHONPATH: src
+        run: |
+          python prototipo_web/semanal_zonas.py pagina
+          python prototipo_web/semanal_zonas.py marcador
+          python prototipo_web/semanal_zonas.py activas
+      - name: Zonas nuevas - descarga cruda como artefacto (7 dias)
+        if: ${{ !inputs.solo_desplegar && vars.MURCIA_CLM_ACTIVA == 'si' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonas-cruda-${{ github.run_id }}
+          path: prototipo_web/datos/semanas_zonas
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Guardar el registro de las zonas nuevas
+        if: ${{ !inputs.solo_desplegar && vars.MURCIA_CLM_ACTIVA == 'si' }}
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for z in murcia castilla_la_mancha; do git add "prototipo_web/site/data/$z" 2>/dev/null || true; done
+          git commit -m "data: registro de Murcia y Castilla-La Mancha $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 10

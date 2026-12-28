@@ -5,8 +5,14 @@
   // Regiones: Baleares (rejilla 0,05°) y peninsula (Andalucia y Extremadura, rejilla 0,1°, experimental)
   var REGIONES = {
     baleares: { bbox: { oeste: 1.1, sur: 38.6, este: 4.4, norte: 40.15 }, maxKm: 4.5, centro: [39.5, 2.9], zoom: 8, dir: "data/", dom: [4, 120] },
-    peninsula: { bbox: { oeste: -7.7, sur: 35.8, este: -1.4, norte: 40.6 }, maxKm: 8.0, centro: [38.3, -5.0], zoom: 7, dir: "data/peninsula/", dom: [1, 1201] }
+    peninsula: { bbox: { oeste: -7.7, sur: 35.8, este: -1.4, norte: 40.6 }, maxKm: 8.0, centro: [38.3, -5.0], zoom: 7, dir: "data/peninsula/", dom: [1, 1201] },
+    // Preparadas y sin activar: la pagina las ensena cuando data/zonas.json dice que tienen datos (semanal_zonas.py)
+    murcia: { bbox: { oeste: -2.4, sur: 37.3, este: -0.6, norte: 38.8 }, maxKm: 8.0, centro: [38.0, -1.5], zoom: 9, dir: "data/murcia/", dom: [6, 693],
+      zona: { n: 29, e: "8,2", es: ["Murcia", "de Murcia"], ca: ["Regió de Múrcia", "de la Regió de Múrcia"] } },
+    castilla_la_mancha: { bbox: { oeste: -5.5, sur: 37.9, este: -0.8, norte: 41.4 }, maxKm: 8.0, centro: [39.6, -3.0], zoom: 7, dir: "data/castilla_la_mancha/", dom: [365, 1109],
+      zona: { n: 39, e: "9,0", e8: "13,7", n8: 5, es: ["Castilla-La Mancha", "de Castilla-La Mancha"], ca: ["Castella-la Manxa", "de Castella-la Manxa"] } }
   };
+  var zonasActivas = [];
   var region = "baleares";
   var KM_ESTACION = 1.0;       // a menos de esto, el punto es la estacion SIAR
   var ARBOLES = { almendro: 1, olivo: 1, vina: 1, citricos: 1 };
@@ -18,6 +24,27 @@
 
   var T = {
     es: {
+      // Murcia y Castilla-La Mancha (_zona): {z} nombre, {dz} «de ...», {e} error del 07, {n} estaciones del marcador
+      region_murcia: "Murcia (experimental)", region_castilla_la_mancha: "Castilla-La Mancha (experimental)",
+      banner_zona: "{z}: servicio experimental. El error de la estimación está medido (estudio 07); el de la previsión y el de la lluvia, todavía no.",
+      pen_no_disp_zona: "Los datos {dz} todavía no están disponibles. Vuelve en unos días.",
+      mapa_label_zona: "Mapa {dz}", titulo_pestana_zona: "Cuánto regar esta semana · {z} (experimental)",
+      ayuda_mapa_zona: "Elige un punto en el mapa o escribe sus coordenadas. Verde: entre {min} y {max} m de altitud, donde hemos comprobado el error. Amarillo: más alto. Naranja: por debajo de {min} m. En los puntos amarillos y naranjas no conocemos el error del modelo. Los triángulos son estaciones del SiAR.",
+      no_disponible_zona: "Este punto queda fuera {dz}. Elige un punto dentro de la zona o cambia de zona.",
+      h1_zona: "{z} (experimental): el error absoluto medio de la ET0 semanal es del {e} % (2020–2025, estudio 07){alto}. La estimación es la media del modelo M*, hecho con datos de Andalucía y Extremadura, y la interpolación de las estaciones del SiAR. La lluvia y el coeficiente de cultivo (Kc) también influyen mucho en el cálculo del riego.",
+      h1_alto: "; por encima de 800 m fue del {e8} %, con solo {n8} estaciones",
+      h2_zona: "La previsión de la ET0 es experimental y todavía no tiene un error conocido. Partimos de los datos de Open-Meteo y les aplicamos un coeficiente de corrección mensual calculado en Andalucía y Extremadura. Cada día actualizamos el total semanal: para los días que ya han pasado, cambiamos la previsión por una estimación.",
+      h5_zonas: "De momento, el servicio está disponible en las Illes Balears y, en pruebas, en Andalucía, Extremadura, Murcia y Castilla-La Mancha.",
+      error_semana_zona: "experimental · error absoluto medio semanal: {e} % (2020–2025, estudio 07)",
+      error_semana_800_zona: "experimental · error absoluto medio semanal por encima de 800 m: {e8} %, con solo {n8} estaciones (2020–2025, estudio 07.1)",
+      fuera_alto_zona: "Este punto está a {a} m, por encima de la estación más alta con la que comprobamos el error {dz} ({max} m). El resultado es orientativo: aquí no conocemos su error.",
+      fuera_bajo_zona: "Este punto está a {a} m, por debajo del límite comprobado {dz} ({min} m). El resultado es orientativo: aquí no conocemos su error.",
+      nota_800_zona: "Este punto está a {a} m. Por encima de 800 m, el error está comprobado con solo {n8} estaciones y es mayor.",
+      m_aviso_zona: "{z}: seguimiento experimental y provisional, con pocas semanas.",
+      m_verdad_zona: "Comparamos los resultados con la ET0 que publica el SiAR (EtPMon) para {n} estaciones {dz}. Para cada día usamos el último dato recogido. Solo contamos una semana si la estación tiene datos de los siete días.",
+      m_loso_zona: "Desde el {d}, en la parte estimada excluimos los datos de la estación evaluada: el modelo no se ha entrenado con estaciones de esta zona y la interpolación usa solo las demás.",
+      m_prev_sin_zona: "En los días de previsión, el coeficiente de corrección mensual sale de Andalucía y Extremadura: no incluye ninguna estación de esta zona.",
+      aviso_lluvia_zona: "La lluvia es una estimación de Open-Meteo y no sabemos cuánto se equivoca. Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
       region_bal: "Illes Balears", region_pen: "Andalucía y Extremadura (experimental)", region_label: "Zona",
       banner_pen: "Andalucía y Extremadura: servicio experimental. El error de la estimación está medido (estudio 06.1 y confirmación a ciegas en el 07); el de la previsión todavía no.",
       pen_no_disp: "Los datos de Andalucía y Extremadura todavía no están disponibles. Vuelve en unos días.",
@@ -134,6 +161,26 @@
       m_prev_con: "En los días de previsión, el coeficiente de corrección mensual incluye la estación evaluada y el error puede salir demasiado bajo."
     },
     ca: {
+      region_murcia: "Regió de Múrcia (experimental)", region_castilla_la_mancha: "Castella-la Manxa (experimental)",
+      banner_zona: "{z}: servei experimental. L'error de l'estimació està mesurat (estudi 07); el de la previsió i el de la pluja, encara no.",
+      pen_no_disp_zona: "Les dades {dz} encara no estan disponibles. Torna d'aquí a uns dies.",
+      mapa_label_zona: "Mapa {dz}", titulo_pestana_zona: "Quant regar aquesta setmana · {z} (experimental)",
+      ayuda_mapa_zona: "Tria un punt al mapa o escriu-ne les coordenades. Verd: entre {min} i {max} m d'altitud, on hem comprovat l'error. Groc: més amunt. Taronja: per davall de {min} m. Als punts grocs i taronja no coneixem l'error del model. Els triangles són estacions del SiAR.",
+      no_disponible_zona: "Aquest punt queda fora {dz}. Tria un punt dins la zona o canvia de zona.",
+      h1_zona: "{z} (experimental): l'error absolut mitjà de l'ET0 setmanal és del {e} % (2020–2025, estudi 07){alto}. L'estimació és la mitjana del model M*, fet amb dades d'Andalusia i Extremadura, i la interpolació de les estacions del SiAR. La pluja i el coeficient de cultiu (Kc) també influeixen molt en el càlcul del reg.",
+      h1_alto: "; per damunt de 800 m va ser del {e8} %, amb només {n8} estacions",
+      h2_zona: "La previsió de l'ET0 és experimental i encara no té un error conegut. Partim de les dades d'Open-Meteo i hi aplicam un coeficient de correcció mensual calculat a Andalusia i Extremadura. Cada dia actualitzam el total setmanal: per als dies que ja han passat, canviam la previsió per una estimació.",
+      h5_zonas: "De moment, el servei està disponible a les Illes Balears i, en proves, a Andalusia, Extremadura, Múrcia i Castella-la Manxa.",
+      error_semana_zona: "experimental · error absolut mitjà setmanal: {e} % (2020–2025, estudi 07)",
+      error_semana_800_zona: "experimental · error absolut mitjà setmanal per damunt de 800 m: {e8} %, amb només {n8} estacions (2020–2025, estudi 07.1)",
+      fuera_alto_zona: "Aquest punt és a {a} m, per damunt de l'estació més alta amb què vam comprovar l'error {dz} ({max} m). El resultat és orientatiu: aquí no en coneixem l'error.",
+      fuera_bajo_zona: "Aquest punt és a {a} m, per davall del límit comprovat {dz} ({min} m). El resultat és orientatiu: aquí no en coneixem l'error.",
+      nota_800_zona: "Aquest punt és a {a} m. Per damunt de 800 m, l'error està comprovat amb només {n8} estacions i és més gran.",
+      m_aviso_zona: "{z}: seguiment experimental i provisional, amb poques setmanes.",
+      m_verdad_zona: "Comparam els resultats amb l'ET0 que publica el SiAR (EtPMon) per a {n} estacions {dz}. Per a cada dia empram la darrera dada recollida. Només comptam una setmana si l'estació té dades dels set dies.",
+      m_loso_zona: "Des del {d}, a la part estimada excloem les dades de l'estació avaluada: el model no s'ha entrenat amb estacions d'aquesta zona i la interpolació fa servir només les altres.",
+      m_prev_sin_zona: "Als dies de previsió, el coeficient de correcció mensual surt d'Andalusia i Extremadura: no inclou cap estació d'aquesta zona.",
+      aviso_lluvia_zona: "La pluja és una estimació d'Open-Meteo i no sabem quant s'equivoca. Si tens un pluviòmetre a la finca, pren-ne les lectures com a referència.",
       region_bal: "Illes Balears", region_pen: "Andalusia i Extremadura (experimental)", region_label: "Zona",
       banner_pen: "Andalusia i Extremadura: servei experimental. L'error de l'estimació està mesurat (estudi 06.1 i confirmació a cegues a l'estudi 07); el de la previsió encara no.",
       pen_no_disp: "Les dades d'Andalusia i Extremadura encara no estan disponibles. Torna d'aquí a uns dies.",
@@ -254,7 +301,14 @@
   var lang = "es", datos = null, marc = null, mapa = null, marcador = null, seleccion = null, capa = null;
 
   function t(k, v) {
-    if (region === "peninsula" && T[lang][k + "_pen"] !== undefined) k = k + "_pen";
+    var z = REGIONES[region].zona;
+    if (k === "h5" && zonasActivas.length > 1) k = "h5_zonas";
+    else if (z && T[lang][k + "_zona"] !== undefined) {
+      var w = { z: z[lang][0], dz: z[lang][1], e: z.e, e8: z.e8, n: z.n, n8: z.n8 };
+      if (k === "h1") w.alto = z.e8 ? t("h1_alto", w) : "";
+      v = Object.assign(w, v); k = k + "_zona";
+    }
+    else if (region !== "baleares" && T[lang][k + "_pen"] !== undefined) k = k + "_pen";
     var s = T[lang][k];
     if (s === undefined) s = T.es[k];
     if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); });
@@ -284,8 +338,8 @@
     document.title = t("titulo_pestana");
     document.querySelectorAll(".honestidad li[data-t]").forEach(function (li) { li.hidden = !li.textContent; });
     document.querySelectorAll("[data-region]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-region") === region)); });
-    $("aviso_region").hidden = region !== "peninsula";
-    var bol = $("boletin"); if (bol) bol.style.display = region === "peninsula" ? "none" : "";
+    $("aviso_region").hidden = region === "baleares";
+    var bol = $("boletin"); if (bol) bol.style.display = region !== "baleares" ? "none" : "";
     $("mapa").setAttribute("aria-label", t("mapa_label"));
     var priv = $("enlace_priv"); if (priv) priv.setAttribute("href", "privacidad.html?lang=" + lang);
     var dm = datos ? datos.modelo.dominio_altitud_m : REGIONES[region].dom;
@@ -412,7 +466,7 @@
       h.push(fila(t("et0_siar"), fmt(ePas, 1) + " mm", t("medido")));
       h.push(fila(t("lluvia_siar"), fmt(lPas, 1) + " mm", nFaltaLl ? t("lluvia_falta", { n: nFaltaLl }) : t("lluvia_ef") + " " + fmt(pe, 1) + " mm"));
     } else {
-      h.push(fila(t("et0_corr"), fmt(ePas, 1) + " mm", err(t("error_semana"))));
+      h.push(fila(t("et0_corr"), fmt(ePas, 1) + " mm", err(t(p.dominio === "sobre_800" && REGIONES[region].zona ? "error_semana_800" : "error_semana"))));
       h.push(fila(t("et0_om"), fmt(oPas, 1) + " mm", ""));
       var fuPas = fuentesLluvia(p.lluvia_pasada_fuente, true);
       h.push(fila(t("lluvia") + (fuPas.provisional ? " (" + t("ll_provisional") + ")" : ""), fmt(lPas, 1) + " mm",
@@ -596,7 +650,7 @@
     if (!mapa || !datos) return;
     if (capa) capa.clearLayers(); else capa = L.layerGroup().addTo(mapa);
     marcasEst = [];
-    var radio = region === "peninsula" ? 2 : 3;
+    var radio = region !== "baleares" ? 2 : 3;
     datos.puntos.forEach(function (p) {
       if (esEstacion(p)) return;
       L.circleMarker([p.lat, p.lon], { radius: radio, weight: 0, fillOpacity: 0.85,
@@ -635,7 +689,7 @@
       .then(function (d) { if (pedida !== region) return; datos = d; pintarCapas(); traducir(); if (!puntoDelEnlace()) pintar(); })
       .catch(function () {
         if (pedida !== region) return;
-        $("resultado").innerHTML = "<p class='aviso'>" + t(region === "peninsula" ? "pen_no_disp" : "error_carga") + "</p>";
+        $("resultado").innerHTML = "<p class='aviso'>" + t(region !== "baleares" ? "pen_no_disp" : "error_carga") + "</p>";
       });
     fetch(dir + "marcador.json", opts)
       .then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); })
@@ -684,7 +738,18 @@
     document.querySelectorAll("[data-region]").forEach(function (b) {
       b.addEventListener("click", function () { cambiarRegion(b.getAttribute("data-region")); });
     });
-    cambiarRegion(/[?&]region=peninsula(&|$)/.test(location.search) ? "peninsula" : "baleares");
+    var pedida = (/[?&]region=(\w+)(&|$)/.exec(location.search) || [])[1];
+    if (pedida === "peninsula" || !REGIONES[pedida]) cambiarRegion(pedida === "peninsula" ? pedida : "baleares");
+    fetch("data/zonas.json", { credentials: "omit", cache: "no-cache" })
+      .then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); })
+      .then(function (d) { zonasActivas = (d.activas || []).filter(function (z) { return REGIONES[z] && REGIONES[z].zona; }); })
+      .catch(function () { zonasActivas = []; })
+      .then(function () {
+        zonasActivas.forEach(function (z) { document.querySelector("[data-region=" + z + "]").hidden = false; });
+        if (zonasActivas.indexOf(pedida) >= 0) cambiarRegion(pedida);
+        else if (REGIONES[pedida] && REGIONES[pedida].zona) cambiarRegion("baleares");
+        else if (zonasActivas.length) traducir();
+      });
   }
 
   document.addEventListener("DOMContentLoaded", iniciar);

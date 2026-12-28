@@ -218,3 +218,43 @@ La app de riego es un proyecto aparte, [lependens/mi-riego](https://github.com/l
 - **Todo lo demás se puede cambiar libremente:** `ultimo.json`, `balance.js`, la página y el boletín. La app lleva su propio cálculo.
 - **Regiones y cifras de error:** en `contrato_v1/regiones.json`. La app las lee sola.
 - **`site/app/` solo redirige** a https://lependens.github.io/mi-riego/ (PR #307, 28-12). No se borra: hay móviles con la app antigua instalada.
+
+## Murcia y Castilla-La Mancha (preparadas el 28-12, SIN activar)
+
+Encargo de Josep. Mismo modelo que Andalucía y Extremadura, sin reentrenar: **0,5 × M\* + 0,5 × IDW** (07 y 07.1). Código: `zonas/zonas.py` (ficha, rejilla, media histórica) y `semanal_zonas.py`, que usa el de `semanal_peninsula.py`. La salida de Andalucía y Extremadura es idéntica a la de antes.
+
+| | Murcia | Castilla-La Mancha |
+|---|---|---|
+| Error de la ET0 semanal (MAE, 2020–2025, 07) | **8,2 %** | **9,0 %** |
+| Rejilla de 0,1° | 117 puntos | 829 puntos |
+| Estaciones SIAR activas | 29 | 39 (AB01, de baja) |
+| Altitud comprobada | 6–693 m | 365–1.109 m |
+| Puntos con error publicado | 89 | 718 (285 por encima de 800 m) |
+| Open-Meteo, llamadas al día | 146 | 868 |
+
+**Gasto:** 1.014 llamadas al día. Con Baleares (209), Andalucía y Extremadura (1.454) y la captura diaria (11), unas **2.690**, de las 9.000 que nos permitimos.
+
+Decisiones:
+1. **La IDW usa las estaciones de las cuatro regiones.** Así se midió en el 07 (decisión E2). Con solo las de la zona, el 8,2 % y el 9,0 % no corresponderían. Diferencia: aquí no entran J01 (regla del 06.1) ni las 4 de Galicia, a más de 350 km.
+2. **Dominio:** las altitudes de las estaciones con las que se midió el error en cada zona. Por encima, `fuera_alto`, y por debajo, `fuera_bajo`, sin error conocido aunque haya una estación cerca.
+3. **Por encima de 800 m, en Castilla-La Mancha el error fue del 13,7 %** con 5 estaciones (07.1, `metrics_altitud.csv`). La página enseña esa cifra en esos puntos, no el 9,0 %.
+4. **Previsión y lluvia, sin error conocido.** La previsión es Open-Meteo × AHC mensual de Andalucía y Extremadura.
+5. **Marcador:** M\* no ha visto estas estaciones, así que «sin la estación» es el propio M\* y la IDW sin ella.
+6. **Media histórica:** PM del 07 recalculada con su `referencia.py` y Capitulo-1 `870f751`; recuentos idénticos a los publicados.
+
+**Para activarlas**, cuando acaben las descargas del 06.4, el 05.3 y el 10:
+1. Captura SIAR en el servidor (`servidor/README.md`), al menos dos noches antes.
+2. El director resuelve el solape de cajas de la v1 (abajo) y añade las entradas a `contrato_v1/regiones.json`.
+3. Variable del repo `MURCIA_CLM_ACTIVA` = `si`, mejor un **domingo por la noche**: la descarga del lunes trae los 7 días anteriores y la semana pasada sale completa desde el primer día.
+
+**Para el director, contrato v1**
+- **Solape de cajas, sin resolver.** El contrato dice que si dos cajas se solapan gana la primera. 712 de los 829 puntos de Castilla-La Mancha y 68 de los 117 de Murcia caen en la caja de `peninsula`, y 225 de esa caen en la de Castilla-La Mancha: ningún orden sirve. Hace falta que la app busque el punto más cercano entre **todas** las regiones cuya caja lo contiene. Hasta que la app lo haga, no conviene añadir las entradas.
+- Valores para las entradas:
+
+| | `murcia` | `castilla_la_mancha` |
+|---|---|---|
+| `origen` | `murcia/ultimo.json` | `castilla_la_mancha/ultimo.json` |
+| `bbox` (oeste, sur, este, norte) | −2,3; 37,3; −0,7; 38,8 | −5,4; 38,0; −0,9; 41,4 |
+| `max_km` | 8 | 8 |
+| `min_puntos` (de 146 y 868) | 140 | 850 |
+| `dominios_con_error` | `dentro` | `dentro`; `sobre_800`, a decidir (13,7 %) |
