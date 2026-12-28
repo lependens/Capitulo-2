@@ -1,0 +1,30 @@
+{
+  "regla": "thresholds_v10.json, stations y parte_B.universe, sin cambios",
+  "n_incluidas_CV": 56,
+  "papel_parte_A": "confirmatoria",
+  "n_parte_B": {
+    "CV": 56,
+    "CLM": 17
+  },
+  "n_parte_C": {
+    "CV": 49,
+    "MU": 29,
+    "CLM": 40
+  },
+  "n_descarga": 56,
+  "candidatas_no_incluidas": [
+    "V15"
+  ],
+  "aviso_bajo_malla_o_invernadero_incluidas": [
+    "A1020"
+  ],
+  "sha256": {
+    "estaciones_incluidas.csv": "4539a53c8b3bb3976628efdbf5ba5a65b451288fdb21fc399a68988e2fd974b9",
+    "estaciones_parte_B.csv": "c6f29ae71b319f48ec1b33397214d5e02cd2599fa287c25935aae8349a10e15d",
+    "estaciones_parte_C.csv": "886448828181c4c6f8913bdb277a8d90468515e2881d1b03ac81fd9ada136f62",
+    "catalogo_descarga.csv": "fdacdb6f4f9f96fed95508bfc6c4d08a1f35e8341fafdb41dec7dff0cba5bd78",
+    "catalogo_candidatas.csv": "81c85435288e24fbb9a413f957f009b140328ee8aa88374b1c6cf1a9a81b37be",
+    "conteos_pm_validos.csv": "6c9a5d2effdcedd9607fa7913ecfd17d057741d5fc64bbecd8a12576ce206425",
+    "qa_automatico.csv": "2f2f0bc78801878f8634cb54c989e57c2c9dd9d6d0f82845f3e04d09658efa1d"
+  }
+}

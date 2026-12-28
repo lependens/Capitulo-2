@@ -1,0 +1,32 @@
+{
+  "source": "studies/06_andalucia_extremadura/data/catalogo_siar_estaciones.json.gz",
+  "sha256_response": "031467e7432f1a4f14e80d51a0fcca96c107dcfcf603f1d626667ed429f1115d",
+  "regiones": {
+    "CV": [
+      "A",
+      "CS",
+      "V"
+    ],
+    "parte_B_sin_calcular_en_el_07": [
+      "AB",
+      "CU"
+    ]
+  },
+  "prefiltro_A": [
+    "2023-03-07",
+    "2022-10-27"
+  ],
+  "prefiltro_B": [
+    "2022-03-07",
+    "2022-10-27"
+  ],
+  "n": {
+    "CV": 81,
+    "CV_candidatas": 57,
+    "AB_CU_extra": 0
+  },
+  "sha256": {
+    "catalogo_estaciones.csv": "7793602084b97a3902ffc01ff0b28604e32dc0b7d878ac682b0e72a8763ff2e2",
+    "catalogo_candidatas.csv": "81c85435288e24fbb9a413f957f009b140328ee8aa88374b1c6cf1a9a81b37be"
+  }
+}
