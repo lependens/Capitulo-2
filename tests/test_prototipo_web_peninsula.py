@@ -45,6 +45,43 @@ class Peninsula(unittest.TestCase):
         self.assertLessEqual(peso, P.MAX_PESO)
         self.assertNotIn("J01", P.ficha()["estaciones"])
 
+    def test_estaciones_piden_hasta_D7_y_la_web_no_cambia(self):
+        """06.4, fase B: sin D+7 no hay suma D+1..D+7. El dia de mas se guarda y no llega a la pagina."""
+        rej = S.leer_rejilla(P.REJILLA)
+        g = P.grupos(rej)
+        dias = {c: P.params(c, l)["forecast_days"] for c, l in g}
+        self.assertEqual({v for c, v in dias.items() if c.startswith("estaciones")}, {"8"})
+        self.assertEqual({v for c, v in dias.items() if c.startswith("lote")}, {"7"})
+        peso = sum(S.peso_lote(P.params(c, l)) for c, l in g)
+        self.assertLess(peso - len(rej) - 126, 10)
+        self.assertLessEqual(peso, P.MAX_PESO)
+        tpl = plantilla()
+        if tpl is None:
+            self.skipTest("sin plantilla")
+        larga = json.loads(json.dumps(tpl))                       # la misma respuesta con un dia mas al final
+        d = larga["daily"]
+        for k in d:
+            d[k].append("2026-12-24" if k == "time" else d[k][-1])
+        for k, v in larga["hourly"].items():
+            v += [f"2026-12-24T{h:02d}:00" for h in range(24)] if k == "time" else v[-24:]
+        salidas = []
+        for respuesta in (tpl, larga):
+            with tempfile.TemporaryDirectory() as t:
+                t = Path(t)
+                rj = t / "rejilla.csv"
+                with open(rj, "w", newline="", encoding="utf-8") as fh:
+                    w = csv.DictWriter(fh, fieldnames=list(rej[0]))
+                    w.writeheader()
+                    w.writerows(rej[:3])
+
+                def fetcher(url, r=respuesta):
+                    n = len(url.split("latitude=")[1].split("&")[0].split(","))
+                    return json.dumps([r if "forecast_days=8" in url else tpl] * n).encode()
+                P.cmd_descargar(F, fetcher=fetcher, sleep=lambda s: None, raw_dir=t / "raw", rejilla=rj, reg_dir=t / "reg")
+                P.cmd_calcular(F, raw_dir=t / "raw", rejilla=rj, reg_dir=t / "reg")
+                salidas.append(json.loads((t / "reg" / "2026-12-17.json").read_text())["puntos"])
+        self.assertEqual(salidas[0], salidas[1])
+
     def test_no_dos_dias_en_la_misma_cuota_utc(self):
         from datetime import datetime, timezone
         self.assertTrue(P.fuera_de_hora(datetime(2026, 12, 21, 23, 35, tzinfo=timezone.utc)))

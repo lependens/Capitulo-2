@@ -65,6 +65,7 @@ CAPTURAS = ROOT / "data" / "raw" / "siar_peninsula" / "capturas"
 FUENTE_CAP = "SIAR (MAPA), API; captura diaria del servidor (data/raw/siar_peninsula/capturas)"
 PRODUCT = "forecast_rejilla_peninsula"
 LOTE_EST = "estaciones"
+DIAS_PREV_EST = 8          # 06.4, fase B: en las 126 estaciones, hoy y D+1..D+7 (la web usa hasta D+6 y descarta el resto)
 EXCLUIR_IDW = {"J01"}
 MAX_PESO = 1700            # ~1.454 localizaciones de peso 1; tope por ejecucion (el 06.4 comparte la cuota diaria)
 TIMEOUT_S = 20             # espera por peticion
@@ -106,6 +107,14 @@ def grupos(puntos_rejilla, f=None):
 
 # ---------------------------------------------------------------- descarga
 
+def params(code, lote):
+    """Los de la web; en las estaciones de la peninsula, un dia mas de prevision (~9 llamadas ponderadas al dia)."""
+    p = S.params_lote(lote)
+    if REGION == "peninsula" and code.startswith(LOTE_EST):
+        p["forecast_days"] = str(DIAS_PREV_EST)
+    return p
+
+
 def pedir(url):
     """client.fetch con espera corta: alguna peticion se queda sin respuesta y agota la espera (22-12: 6 x 95 s);
     las que contestan tardan menos de 1 s."""
@@ -131,7 +140,7 @@ def cmd_descargar(f: date, fetcher=pedir, sleep=time.sleep, raw_dir=RAW_DIR, rej
         if store.already_fetched(PRODUCT, code, tag, raw_dir):
             print(f"= {code} {tag}: ya descargado")
             continue
-        p = S.params_lote(lote)
+        p = params(code, lote)
         w = S.peso_lote(p)
         if usados + w > MAX_PESO:
             raise SystemExit(f"tope de cuota alcanzado ({usados:.0f} + {w:.0f} > {MAX_PESO})")
