@@ -10,6 +10,7 @@ origin/main o si la lista de meses quitados no es la publicada.
 """
 
 import argparse
+import importlib.util
 import json
 import platform
 import subprocess
@@ -22,10 +23,18 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import calculo as C  # noqa: E402
-import datos as D  # noqa: E402
 
+def _load(nombre):
+    """Modulo de esta carpeta con nombre propio: otros estudios tambien tienen un datos.py."""
+    clave = f"{nombre}_del_053"
+    if clave not in sys.modules:
+        spec = importlib.util.spec_from_file_location(clave, HERE / f"{nombre}.py")
+        sys.modules[clave] = mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    return sys.modules[clave]
+
+
+C, D = _load("calculo"), _load("datos")
 ROOT = D.ROOT
 BALEARES = {"semanas": 2727, "mae_R4": 3.621007777417539}     # studies/05_2_.../results/hipotesis.json, H52_1
 
@@ -49,8 +58,7 @@ class Rutas:
 # ----------------------------------------------------------------------------------------- permiso
 def motivos_para_no_calcular():
     """Lista vacia = se puede comparar con la lluvia real."""
-    import openmeteo as O
-    m = []
+    O, m = _load("openmeteo"), []
     faltan = len(O.pendientes())
     if faltan:
         m.append(f"faltan {faltan} trozos de la lluvia de Open-Meteo")
@@ -183,7 +191,7 @@ def resumen(out, tab, cr):
     for t in cr.itertuples():
         li.append(f"| {t.crop} | {num(t.error_pct_b, 1)} % | {num(t.error_pct_a, 1)} % | {num(t.mejora_puntos, 2, True)} | {ic([t.ic_lo, t.ic_hi])} |")
     li += ["", f"H53.3: {h['H53_3']['cultivos_con_mejora_de_2_puntos']} de {len(cr)} cultivos con 2 puntos o más; se cumple: {si(h['H53_3']['cumple'])}.",
-           "", f"**Regla, punto {r['punto']}:** {r['texto']}", ""]
+           "", f"**Regla, punto {r['texto']}**", ""]
     li += [f"- {c}: {NOMBRES[f]}" for c, f in sorted(r["por_comunidad"].items())] + [f"- Aviso: {a}" for a in r["avisos"]]
     li += ["", f"Sin limpiar la lluvia SIAR, la regla {'cambia' if out['sin_limpiar']['cambia_la_regla'] else 'no cambia'}."]
     for por, titulo in (("comunidad", "Comunidad"), ("anio", "Año"), ("distancia", "Pluviómetro más cercano"), ("semanas", "Lluvia de la semana")):
@@ -248,10 +256,9 @@ def main(argv=None):
         print(json.dumps(out, ensure_ascii=False, indent=1))
         return 0 if out["reproduce"] else 1
     if a.que == "inventado":
-        import inventado
         if a.dir is None or ROOT in [a.dir.resolve(), *a.dir.resolve().parents]:
             raise SystemExit("--dir debe estar fuera del repo")
-        inventado.escribir(a.dir, a.escenario)
+        _load("inventado").escribir(a.dir, a.escenario)
         ejecutar(Rutas.en(a.dir), f"inventado: {a.escenario}")
         print((a.dir / "results/resumen.md").read_text(encoding="utf-8"))
         return 0

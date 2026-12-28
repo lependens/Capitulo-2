@@ -1,6 +1,6 @@
 # Estudio 05.3: la lluvia de una finca sin pluviómetro (Andalucía y Extremadura)
 
-Estado: **EN MARCHA (2026-12-28).** Hechos el inventario, la descarga de AEMET y la lluvia SIAR con su limpieza ([abajo](#fase-0-y-datos-2026-12-28)); falta Open-Meteo, que espera al 06.4. Todavía no se ha calculado ningún error. Criterios en [`config/thresholds_v5_3.json`](../../config/thresholds_v5_3.json), congelados el 2026-12-28 (PR #289), **antes de comparar ninguna fuente**. Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN MARCHA (2026-12-28).** Hechos el inventario, la descarga de AEMET y la lluvia SIAR con su limpieza ([abajo](#fase-0-y-datos-2026-12-28)); el [código del cálculo](#cálculo-escrito-antes-de-tener-los-datos-2026-12-28) está escrito y probado con datos inventados; falta que acabe la descarga de Open-Meteo. Todavía no se ha calculado ningún error. Criterios en [`config/thresholds_v5_3.json`](../../config/thresholds_v5_3.json), congelados el 2026-12-28 (PR #289), **antes de comparar ninguna fuente**. Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -91,6 +91,43 @@ Solo recuentos y distancias: **no se ha comparado ninguna fuente con la lluvia S
 **Lo que no se ha podido hacer tal cual**
 
 - Capitulo-1 no tiene ninguna estación SIAR de Ávila ni de Salamanca. Solo dos quedan a 50 km o menos de una evaluada: AV102 (Losar del Barco, a 32 km de CC11) y SA01 (Ciudad Rodrigo, a 38 km de CC101). **Se sigue sin ellas** (decisión de Josep, 2026-12-28, antes de calcular nada): la red SIAR (R2) y la mezcla SIAR + AEMET (R4) no las incluyen. AEMET sí cubre esa zona.
+
+## Cálculo, escrito antes de tener los datos (2026-12-28)
+
+El código está terminado y probado con **datos inventados**. No se ha comparado ninguna fuente con la lluvia real de la península.
+
+| Fichero | Qué hace |
+|---|---|
+| [`calculo.py`](calculo.py) | Fuentes, semanas, *bootstrap*, riego y regla. Importa la IDW del 05.1, la suma semanal del 05.2 y el balance del 05 |
+| [`run.py`](run.py) | `listo`, `real`, `baleares` e `inventado`. Escribe tablas, `interpretation.json` y manifiesto |
+| [`verificar.py`](verificar.py) | Segunda cuenta de la cifra principal, sin compartir código con el estudio |
+| [`inventado.py`](inventado.py) | Fabrica datos inventados con la misma forma que los reales |
+
+El día que acabe la descarga: `run.py listo`, `run.py real` y `verificar.py`. **`run.py real` se niega a empezar** si falta algún trozo, si algún SHA256 no cuadra, si las entradas no son las de `main` o si el control de Baleares falla.
+
+**Comprobado**
+
+- **Reproduce Baleares:** R4 da **3,62 mm/semana** (3,6210 en 2.727 semanas, igual que lo publicado en el 05.2) y las series diarias coinciden salvo el redondeo del fichero. Se hace sin el límite de 50 km, que en el 05.2 no existía.
+- **Reproduce el riego del 05** en las 3 estaciones de Baleares sin días sin lluvia SIAR (108 casos; diferencia máxima, 0,0002 mm).
+- **Cuatro mundos inventados** en los que se sabe qué debe salir: gana SIAR + AEMET, gana SIAR sola, gana Open-Meteo, y gana una fuente distinta en cada comunidad. La decisión sale bien en los cuatro.
+- **La segunda cuenta coincide** con la principal en los cuatro.
+- **La estación evaluada no se ve a sí misma:** cambiar su lluvia no cambia sus estimaciones.
+
+**Detalles que el JSON no fijaba, decididos sin ver ningún error**
+
+| | Decisión |
+|---|---|
+| C1 | La semana pertenece al año de su lunes, como en el 05.2 |
+| C2 | «Mismo peso por estación»: se calcula el error medio de cada estación y luego la media de las 126 |
+| C3 | El *bootstrap* de estaciones remuestrea esas 126 diferencias. El jerárquico, además, los años dentro de cada estación |
+| C4 | Mejora «≥ 1 mm/semana»: se mira la estimación, y los dos intervalos deben quedar por debajo de 0 |
+| C5 | Distancia: la del pluviómetro permitido más cercano, sea SIAR o AEMET. 20 km justos cuentan en la banda 10–20 |
+| C6 | Días de lluvia (≥ 1 mm): para R4 es orientativo, porque mezcla días de 00 a 24 h con días de 07 a 07 h |
+| C7 | Riego: los días sin lluvia SIAR en la estación, todas las fuentes llevan la misma lluvia (la del pluviómetro SIAR más cercano), para que ese hueco no cuente contra ninguna. Un año no vale con más de 36 días así o sin ET0, como en el 05 |
+| C8 | Riego: los huecos de R4 se rellenan con R2 y después con Open-Meteo; los de R2, con Open-Meteo. Un año no vale con más de 18 días rellenos, como en el 05.2. El error es la media de los casos estación-año y su intervalo remuestrea estaciones enteras |
+| C9 | Si se cumpliera H53.1 pero no H53.2 ni H53.2b, caso que el JSON no contempla, se aplica el «en otro caso» de este README: sigue Open-Meteo, con un aviso |
+
+La ET0 del riego es la PM_FAO56_V1 del 06 (release `datos-06`, SHA256 comprobado): [`data/et0_pm.csv.gz`](data/et0_pm.csv.gz).
 
 ## Coste
 

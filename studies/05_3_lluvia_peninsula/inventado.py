@@ -4,7 +4,7 @@ Lo unico real son los codigos y las posiciones de estaciones y pluviometros. La 
 cada pluviometro ve la lluvia verdadera de su sitio con su propio error, y Open-Meteo, con el suyo.
 """
 
-import gzip
+import importlib.util
 import json
 import shutil
 import sys
@@ -14,8 +14,19 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import datos as D
+HERE = Path(__file__).resolve().parent
 
+def _load(nombre):
+    """Modulo de esta carpeta con nombre propio: otros estudios tambien tienen un datos.py."""
+    clave = f"{nombre}_del_053"
+    if clave not in sys.modules:
+        spec = importlib.util.spec_from_file_location(clave, HERE / f"{nombre}.py")
+        sys.modules[clave] = mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    return sys.modules[clave]
+
+
+D = _load("datos")
 sys.path.insert(0, str(D.ROOT / "src"))
 from openmeteo_et0 import store  # noqa: E402
 

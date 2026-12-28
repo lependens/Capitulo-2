@@ -15,15 +15,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "studies/05_3_lluvia_peninsula"))
-import calculo as C  # noqa: E402
-import datos as D  # noqa: E402
-import inventado  # noqa: E402
-sys.path.pop(0)
 
 
 def _load(name):
-    spec = importlib.util.spec_from_file_location(name + "_053", ROOT / f"studies/05_3_lluvia_peninsula/{name}.py")
+    spec = importlib.util.spec_from_file_location(name + "_prueba_053", ROOT / f"studies/05_3_lluvia_peninsula/{name}.py")
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
@@ -31,6 +26,7 @@ def _load(name):
 
 
 RUN, VER = _load("run"), _load("verificar")
+C, D, inventado = RUN.C, RUN.D, RUN._load("inventado")
 G = 6371.0 * np.pi / 180          # km por grado de latitud
 
 
