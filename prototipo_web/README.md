@@ -179,3 +179,14 @@ La web de Baleares usa la fuente R4 del [05.2](../studies/05_2_lluvia_sin_estaci
 - Regla de Menorca: en IB08, sin AEMET ni su propia estación, Open-Meteo da 6,22 mm y la red SIAR sola 6,87.
 - Informativo: con AEMET solo de lunes a jueves y SIAR el resto, lo que se ve un lunes, el error sería de unos 4,0 mm.
 - Riego antes y después, con el cálculo del 27-12 (semana del 21-12, franco arenoso, goteo, 200 puntos). En la semana pasada la lluvia media de la rejilla pasa de 7,1 a 8,8 mm, y en los días pasados de la actual, de 7,4 a 12,8. El riego medio del césped baja de 0,40 a 0,08 mm y el de los cítricos, de 0,11 a 0,05. Por puntos, el cambio va de −4,7 a +1,5 mm. En almendro, viña y tomate no cambia: ya era 0. Es una semana de diciembre con poca demanda, así que dice poco del efecto en temporada; el del año entero está en el 05.2.
+
+## «Mis parcelas» (Josep, 28-12)
+
+La página de inicio (`index.html`) responde solo a «cuántos riegos y de cuántas horas» en cada parcela y sector. La página anterior, con el mapa, las tablas, el marcador y el alta del boletín, es ahora `detalle.html`. Los enlaces antiguos (`#marcador`, `?region=`, `?boletin=`) redirigen a ella.
+
+- `sectores.js`: del balance de `balance.js` (sin cambios) a horas. Litros = mm a aplicar × marco (o superficie); horas = litros ÷ caudal ÷ número de riegos, redondeadas a 5 minutos. Con menos de 1 mm a aplicar en toda la semana dice «No hace falta regar». La lluvia que falta no se cuenta como cero.
+- `parcelas.js` y `textos_parcelas.js`: pantallas y textos (ES y CA). `parcelas.css` y `fuentes/`: estilo y tipografía Archivo (SIL OFL 1.1), servida desde la propia web.
+- **Guardado:** `localStorage` del navegador (`et0_parcelas_v1`). Sin cuentas: no se sincroniza entre dispositivos.
+- **SIGPAC:** servicio público de consultas del FEGA (`sigpac-hubcloud.es/servicioconsultassigpac`), sin clave y con CORS abierto (comprobado el 28-12). `recinfobypoint` por punto y `recinfo` por código. Solo se llama si el usuario pulsa buscar. No está documentado como servicio con garantía: si falla, la parcela se sitúa en el mapa.
+- **Foto aérea:** PNOA del IGN (CC BY 4.0).
+- Marcos, goteros y caudales de partida: solo rellenan el formulario, no salen de ningún estudio.

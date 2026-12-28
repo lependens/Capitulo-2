@@ -37,11 +37,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        if: ${{ !inputs.solo_desplegar }}
         with:
           python-version: "3.13"
       - name: Dependencias (versiones del modelo, ver prototipo_web/modelo/ficha.json)
-        if: ${{ !inputs.solo_desplegar }}
         run: pip install --quiet scikit-learn==1.9.1 numpy==2.5.3 pandas==3.0.5 joblib==1.6.0
       - name: Descargar Open-Meteo
         if: ${{ !inputs.solo_desplegar }}
@@ -99,8 +97,8 @@ jobs:
         run: |
           python prototipo_web/semanal_peninsula.py descargar
           python prototipo_web/semanal_peninsula.py calcular
+      # Tambien con solo_desplegar: estos JSON no estan en el repo y sin ellos la zona se quedaria sin datos
       - name: Peninsula - pagina y marcador (desde el registro)
-        if: ${{ !inputs.solo_desplegar }}
         continue-on-error: true
         env:
           PYTHONPATH: src

@@ -178,7 +178,7 @@ class Reproduce052(unittest.TestCase):
 class Textos(unittest.TestCase):
     def test_web_y_boletin(self):
         app = (PW / "site" / "app.js").read_text(encoding="utf-8")
-        idx = (PW / "site" / "index.html").read_text(encoding="utf-8")
+        idx = (PW / "site" / "detalle.html").read_text(encoding="utf-8")
         bol = (PW / "boletin.py").read_text(encoding="utf-8")
         for t in (app, bol):
             for x in ("3,6 mm", "4,5 mm", "5,8 mm", "AEMET", "rovisional"):
