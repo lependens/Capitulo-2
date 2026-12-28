@@ -79,6 +79,15 @@ class Textos(unittest.TestCase):
         self.assertIn('error_prev_zona: "previsió experimental, sense error conegut"', self.app)
         self.assertEqual(self.app.count("error_hoy_zona:"), 2)
 
+    def test_media_historica_de_la_peninsula(self):
+        inf = (ROOT / "studies/06_4_prevision_peninsula/INFORME_FASE_A.md").read_text(encoding="utf-8")
+        self.assertRegex(inf, r"«Media histórica» de la web.*\*\*13,5 %\*\*")
+        self.assertIn("| Climatología de la propia estación (la prerregistrada) | 10,4 % |", inf)
+        for txt in ("% de error medio semanal en una primera prueba", "% d'error mitjà setmanal en una primera prova"):
+            self.assertIn(f'error_ref_pen: "13,5 {txt}"', self.app)
+            self.assertIn(f'error_ref_est_pen: "10,4 {txt}"', self.app)
+        self.assertEqual(self.app.count("error_ref_zona:"), 2)      # Murcia y Castilla-La Mancha: sin error medido
+
     def test_index_en_es_coincide_con_app(self):
         # la leyenda y los avisos estaticos del HTML son los de la version ES actual (con amarillo)
         self.assertIn("Amarillo: por encima de", self.idx)
