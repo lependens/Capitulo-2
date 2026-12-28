@@ -2,25 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0b5c8a">
-<title>Mi riego</title>
-<link rel="manifest" href="app.webmanifest">
-<link rel="icon" href="icono-192.png">
-<link rel="apple-touch-icon" href="icono-192.png">
-<link rel="stylesheet" href="app.css?v=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi riego se ha mudado</title>
+<link rel="canonical" href="https://lependens.github.io/mi-riego/">
 </head>
 <body>
-<main id="app"><p class="cargando">Cargando…</p></main>
-<footer id="pie"></footer>
-<nav id="barra"></nav>
-<noscript><p>La app necesita JavaScript para calcular el riego.</p></noscript>
-<script src="../balance.js?v=4"></script>
-<script src="cultivos.js?v=2"></script>
-<script src="sectores.js?v=3"></script>
-<script src="cuaderno.js?v=1"></script>
-<script src="textos.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<p>La app de riego está ahora en <a href="https://lependens.github.io/mi-riego/">lependens.github.io/mi-riego/</a>. / L'app de reg és ara en aquest enllaç.</p>
+<script>
+/* La nueva direccion es del mismo sitio (lependens.github.io): las parcelas y el cuaderno guardados en el navegador no se tocan aqui. */
+(function () {
+  function ir() { location.replace("https://lependens.github.io/mi-riego/" + location.search + location.hash); }
+  if (!("serviceWorker" in navigator)) return ir();
+  setTimeout(ir, 1500);
+  // Da de baja el sw.js antiguo y borra solo sus copias (riego-v...), no las de la app nueva (mi-riego-...)
+  navigator.serviceWorker.getRegistration("./").then(function (r) { return r && r.unregister(); })
+    .then(function () { return caches.keys(); })
+    .then(function (l) { return Promise.all(l.filter(function (k) { return /^riego-v\d+$/.test(k); }).map(function (k) { return caches.delete(k); })); })
+    .then(ir, ir);
+})();
+</script>
 </body>
 </html>

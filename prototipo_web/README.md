@@ -182,6 +182,8 @@ La web de Baleares usa la fuente R4 del [05.2](../studies/05_2_lluvia_sin_estaci
 
 ## App de riego separada de la página informativa (Josep, 28-12)
 
+> La app ya no está en este repo: se lleva en [lependens/mi-riego](https://github.com/lependens/mi-riego). Lo que sigue describe cómo era al trasladarla.
+
 - **Página informativa** (`site/index.html`, `app.js`): mapa, tablas, marcador y alta del boletín. Es la portada. `detalle.html` solo redirige.
 - **App** (`site/app/`): responde a «cuántos riegos y de cuántas horas» en cada parcela y sector, y lleva el cuaderno. Mismos datos semanales que la página.
 
@@ -215,4 +217,4 @@ La app de riego es un proyecto aparte, [lependens/mi-riego](https://github.com/l
 - **Lo único que los une son los datos estables de `data/v1/`:** [`CONTRATO_DATOS.md`](CONTRATO_DATOS.md). Ese formato no cambia; solo se añade.
 - **Todo lo demás se puede cambiar libremente:** `ultimo.json`, `balance.js`, la página y el boletín. La app lleva su propio cálculo.
 - **Regiones y cifras de error:** en `contrato_v1/regiones.json`. La app las lee sola.
-- **`site/app/` no se toca.** Es la app antigua, publicada hasta que Josep dé por buena la nueva; entonces se fusiona el PR, ya preparado, que la convierte en una redirección.
+- **`site/app/` solo redirige** a https://lependens.github.io/mi-riego/ (PR #307, 28-12). No se borra: hay móviles con la app antigua instalada.
