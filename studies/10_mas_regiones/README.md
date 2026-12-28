@@ -1,6 +1,6 @@
 # Estudio 10: más regiones (Comunitat Valenciana) y previsión fuera de Andalucía y Extremadura
 
-Estado: **PREPARADO (2026-12-28)**. Criterios en [`config/thresholds_v10.json`](../../config/thresholds_v10.json), que se congelan cuando Josep fusiona el PR que los crea. Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN EJECUCIÓN** (criterios congelados el 2026-12-28, PR #310; lista de estaciones publicada). Criterios en [`config/thresholds_v10.json`](../../config/thresholds_v10.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -49,6 +49,28 @@ Los resultados que se puedan publicar van a [`prototipo_web/contrato_v1/regiones
 Las cifras de este estudio son una estimación con `client.call_weight`. Con la web y las capturas, ningún día debe pasar de 9.000 llamadas.
 
 **Captura de ECMWF, en marcha desde el 28-12:** [`captura_espana.py`](captura_espana.py) y el workflow `estudio10_ecmwf` guardan dos veces al día la previsión abierta de ECMWF en 383 estaciones SIAR activas del resto de España. No gasta cupo de Open-Meteo. Solo guarda: no se compara con nada. Servirá para comprobar la previsión de cualquier región cuando lleguen sus datos SIAR. Fuente: ECMWF, CC BY 4.0.
+
+## Ejecución
+
+### Fase 1: lista de estaciones (2026-12-28, antes de mirar ninguna ET0 de la Comunitat Valenciana)
+
+Código: [`datos.py`](datos.py) (catálogo), [`referencia.py`](referencia.py) (el del 07, con otra lista) y [`lista.py`](lista.py) (solo lee recuentos de días y QA).
+
+| | Comprobado |
+|---|---|
+| Datos SIAR | Capitulo-1 `e1e0c92`, `datos_siar_v3`. SHA256 de cada fichero en `data/qa_automatico.csv` |
+| Control de Baleares | **Superado**: 19.272 filas de 2020–2025 iguales; diferencia máxima 3·10⁻⁸ mm/día (`results/control_baleares.json`) |
+| Catálogo | 81 estaciones de A, CS y V; 57 con fechas compatibles con la regla; QA: 57 PASS, 0 FAIL |
+| **Parte A** | **56 incluidas** (≥ 20: confirmatoria). La única candidata que no entra es V15, sin datos en 2020–2025. 37 están por debajo de 200 m, 15 entre 200 y 500 m y 4 a 500 m o más |
+| Parte B | 73 con ≥ 300 días en 2022: 56 de la C. Valenciana y 17 de Albacete y Cuenca. La UPV usó 63 |
+| Parte C | 118 con climatología: 49 de la C. Valenciana, 29 de Murcia y 40 de Castilla-La Mancha |
+
+Lista: [`data/estaciones_incluidas.csv`](data/estaciones_incluidas.csv), SHA256 `4539a53c8b3bb3976628efdbf5ba5a65b451288fdb21fc399a68988e2fd974b9`. Los demás SHA256, en `data/lista.manifest.json`. La PM se calculó **fuera del repo**; nadie la ha abierto. El inventario de ChatGPT (`15_inventario_valencia.md`) no existe todavía en Capitulo-1: no hay con qué contrastar.
+
+**Avisos vistos en el catálogo y sensibilidades, declaradas antes de calcular ningún error (no cambian la regla ni la lista):**
+
+- **A1020 (Callosa d'en Sarrià, «malla»)** es, por su nombre, una estación bajo malla. La regla congelada solo quita las «bajo plástico», así que **entra**. Está a 0,02 km de A102, que lleva el mismo nombre sin «malla». Se repetirá todo sin A1020, ni evaluada ni en la red (`sin_A1020`).
+- **Parejas casi en el mismo sitio:** A102–A1020 y V101–V108 (0,3 km). Ahí la red del día acierta por fuerza. Se repetirá IDW, MEDIA y PM_vecina escondiendo a cada estación las que tenga a menos de 1 km (`sin_red_a_menos_de_1_km`).
 
 ## Lo que no hace
 
