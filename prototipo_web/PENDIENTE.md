@@ -74,8 +74,25 @@ Pendiente de decidir o de hacer (no prioritario según el director):
 - [ ] A4 (contraste de los bordes y de los colores del mapa), A5 (tamaño de los iconos de las estaciones), A6 (trazos en el gráfico y `role=status` en el boletín).
 - [ ] R2 (avisar si los datos son de una semana pasada: hecho en «Mis parcelas», falta en `detalle.html`), R3 (validar la descarga antes de darla por buena), R4 (validar los JSON en la web y la carrera al cambiar de zona), R5 (escritura atómica del registro), R6 (recálculo histórico solo con emisiones hasta la fecha).
 
-## «Mis parcelas» (Josep, 28-12)
+## App de riego (`site/app/`; Josep, 28-12)
 
+Hecho en el PR de la app separada:
+- [x] App separada de la página informativa, que vuelve a ser la portada.
+- [x] Copa del árbol, con aviso si no se indica.
+- [x] Apuntar el riego hecho y descontarlo de lo que falta.
+- [x] Doce cultivos más (FAO-56), con fecha de siembra en los anuales. Sin estudiar en el proyecto.
+- [x] Cuaderno: riegos, abonados y notas; descarga para Excel e impresión. No es el cuaderno oficial.
+- [x] Copia de seguridad, instalable y apertura sin cobertura.
+- [x] Eficiencia del riego editable.
+
+Pendiente, por prioridad:
+- [ ] Probar en un iPhone y un Android reales: instalar, sin cobertura, descargas y mapa.
+- [ ] Revisión de un agrónomo antes del piloto: copa, cultivos nuevos, marcos de partida.
+- [ ] Lluvia de Andalucía y Extremadura: esperar al 05.3 (hoy, Open-Meteo sin corregir).
+- [ ] Margen de la recomendación («entre 4 y 6 h»): necesita un estudio que junte ET0, lluvia y Kc.
 - [ ] Sesión para ver las parcelas en varios dispositivos: decidir el servicio y ampliar la política de privacidad.
-- [ ] Apuntar el riego hecho y descontarlo del que falta.
+- [ ] Agua regenerada y sales (fracción de lavado), con un agrónomo.
+- [ ] Contador o prueba de caudal de los goteros.
 - [ ] Usar la superficie de SIGPAC para dar los m³ de toda la parcela.
+- [ ] Fitosanitarios y SIEX: no empezar sin confirmar los requisitos con un técnico.
+- [ ] Más regiones: Castilla-La Mancha y Murcia son las primeras candidatas (07 y 07.1). Galicia necesita modelo propio. Ninguna se sirve sin comprobarla con sus estaciones.

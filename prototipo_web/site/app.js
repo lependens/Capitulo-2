@@ -1,4 +1,4 @@
-/* Prototipo web: pagina con todos los datos (detalle.html). Sin cookies, sin almacenamiento y sin enviar datos: todo se calcula aqui. */
+/* Prototipo web: pagina informativa con todos los datos (index.html); la app de riego es app/. Sin cookies, sin almacenamiento y sin enviar datos: todo se calcula aqui. */
 (function () {
   "use strict";
 
@@ -70,7 +70,7 @@
       f_ef: "Eficiencias orientativas: FAO, Irrigation Water Management, Training manual 4 (1989).",
       f_proy: "Proyecto ET0 (TFG/TFM de Josep):",
       privacidad: "La consulta y el cálculo del riego se hacen en tu navegador; la página no usa cookies ni analítica. Si te das de alta en el boletín, el formulario envía a Brevo tu correo y los datos que indiques. El mapa descarga teselas de OpenStreetMap y la biblioteca Leaflet de unpkg.com.",
-      priv_enlace: "Privacidad del boletín", volver_parcelas: "‹ Mis parcelas",
+      priv_enlace: "Privacidad del boletín", app_txt: "¿Quieres saber cuántas horas regar cada sector de tu finca?", app_abrir: "Abrir la app de riego",
       cultivos: { cesped: "Césped de especies de clima cálido", almendro: "Almendro", olivo: "Olivo", vina: "Viña (uva para vino)",
                   citricos: "Cítricos", tomate_verano: "Tomate de verano" },
       fases: { inicial: "inicial", desarrollo: "desarrollo", media: "pleno desarrollo", final: "final", fuera: "fuera de temporada",
@@ -186,7 +186,7 @@
       f_ef: "Eficiències orientatives: FAO, Irrigation Water Management, Training manual 4 (1989).",
       f_proy: "Projecte ET0 (TFG/TFM d'en Josep):",
       privacidad: "La consulta i el càlcul de reg es fan al navegador; la pàgina no fa servir galetes ni analítica. Si et dones d'alta al butlletí, el formulari envia a Brevo el correu electrònic i les dades que hi indiques. El mapa descarrega tessel·les d'OpenStreetMap i la biblioteca Leaflet d'unpkg.com.",
-      priv_enlace: "Privadesa del butlletí", volver_parcelas: "‹ Les meves parcel·les",
+      priv_enlace: "Privadesa del butlletí", app_txt: "Vols saber quantes hores has de regar cada sector de la teva finca?", app_abrir: "Obrir l'app de reg",
       cultivos: { cesped: "Gespa d'espècies de clima càlid", almendro: "Ametller", olivo: "Olivera", vina: "Vinya (raïm per fer vi)",
                   citricos: "Cítrics", tomate_verano: "Tomàtiga d'estiu" },
       fases: { inicial: "inicial", desarrollo: "desenvolupament", media: "ple desenvolupament", final: "final", fuera: "fora de temporada",
@@ -611,7 +611,7 @@
     });
   }
 
-  // «Mis parcelas» enlaza aqui con #punto=lat,lon,cultivo (en el fragmento: no llega al servidor)
+  // La app de riego enlaza aqui con #punto=lat,lon,cultivo (en el fragmento: no llega al servidor)
   function puntoDelEnlace() {
     var m = /^#punto=(-?[\d.]+),(-?[\d.]+),(\w+)$/.exec(location.hash);
     if (!m || seleccion) return false;

@@ -180,13 +180,26 @@ La web de Baleares usa la fuente R4 del [05.2](../studies/05_2_lluvia_sin_estaci
 - Informativo: con AEMET solo de lunes a jueves y SIAR el resto, lo que se ve un lunes, el error sería de unos 4,0 mm.
 - Riego antes y después, con el cálculo del 27-12 (semana del 21-12, franco arenoso, goteo, 200 puntos). En la semana pasada la lluvia media de la rejilla pasa de 7,1 a 8,8 mm, y en los días pasados de la actual, de 7,4 a 12,8. El riego medio del césped baja de 0,40 a 0,08 mm y el de los cítricos, de 0,11 a 0,05. Por puntos, el cambio va de −4,7 a +1,5 mm. En almendro, viña y tomate no cambia: ya era 0. Es una semana de diciembre con poca demanda, así que dice poco del efecto en temporada; el del año entero está en el 05.2.
 
-## «Mis parcelas» (Josep, 28-12)
+## App de riego separada de la página informativa (Josep, 28-12)
 
-La página de inicio (`index.html`) responde solo a «cuántos riegos y de cuántas horas» en cada parcela y sector. La página anterior, con el mapa, las tablas, el marcador y el alta del boletín, es ahora `detalle.html`. Los enlaces antiguos (`#marcador`, `?region=`, `?boletin=`) redirigen a ella.
+- **Página informativa** (`site/index.html`, `app.js`): mapa, tablas, marcador y alta del boletín. Es la portada. `detalle.html` solo redirige.
+- **App** (`site/app/`): responde a «cuántos riegos y de cuántas horas» en cada parcela y sector, y lleva el cuaderno. Mismos datos semanales que la página.
 
-- `sectores.js`: del balance de `balance.js` (sin cambios) a horas. Litros = mm a aplicar × marco (o superficie); horas = litros ÷ caudal ÷ número de riegos, redondeadas a 5 minutos. Con menos de 1 mm a aplicar en toda la semana dice «No hace falta regar». La lluvia que falta no se cuenta como cero.
-- `parcelas.js` y `textos_parcelas.js`: pantallas y textos (ES y CA). `parcelas.css` y `fuentes/`: estilo y tipografía Archivo (SIL OFL 1.1), servida desde la propia web.
-- **Guardado:** `localStorage` del navegador (`et0_parcelas_v1`). Sin cuentas: no se sincroniza entre dispositivos.
-- **SIGPAC:** servicio público de consultas del FEGA (`sigpac-hubcloud.es/servicioconsultassigpac`), sin clave y con CORS abierto (comprobado el 28-12). `recinfobypoint` por punto y `recinfo` por código. Solo se llama si el usuario pulsa buscar. No está documentado como servicio con garantía: si falla, la parcela se sitúa en el mapa.
-- **Foto aérea:** PNOA del IGN (CC BY 4.0).
+| Fichero de `site/app/` | Qué hace |
+|---|---|
+| `sectores.js` | De la necesidad semanal (`balance.js`, sin cambios) a horas. Litros = mm a aplicar × marco (o superficie); horas = litros ÷ caudal ÷ riegos, redondeadas a 5 minutos. Con menos de 1 mm dice «No hace falta regar». La lluvia que falta no se cuenta como cero |
+| `cultivos.js` | Calendario de Kc (reproduce `balance.kc_series` del 05; hay test), doce cultivos más y ajuste por copa |
+| `cuaderno.js` | Riegos, abonados y notas; CSV |
+| `app.js`, `textos.js`, `app.css` | Pantallas y textos (ES y CA) |
+| `sw.js`, `app.webmanifest` | Instalable y con apertura sin cobertura. **Al cambiar un `?v=` en `index.html`, cambiarlo también en `sw.js`** (hay test) |
+
+Decisiones de cálculo, **no validadas en campo**:
+1. **Copa.** Cítricos: Kc de la tabla 12 de FAO-56 para 20, 50 y 70 % de copa, interpolado. Almendro, olivo, frutales y aguacate: factor de la ecuación 98 relativo a la copa a la que se refiere la tabla (olivo 50 %; el resto, 70 %, supuesto), con Kc mínimo 0,15. La ecuación es para el Kc basal: usarla con el Kc único es una simplificación. La viña no se ajusta. Sin indicar la copa, se calcula como árbol adulto y se avisa. La reserva de agua del suelo no se reduce en árboles jóvenes.
+2. **Riego hecho.** Se descuentan los mm brutos apuntados esta semana (caudal × tiempo ÷ superficie) y lo que falta se reparte en los días marcados que quedan. Si no se apunta nada, el plan es el de siempre. Lo regado la semana pasada no entra.
+3. **Cultivos nuevos.** Fases, Kc, raíces (extremo inferior) y p de las tablas 11, 12 y 22. Los anuales necesitan fecha de siembra. Aguacate y alfalfa, Kc constante: FAO no da fases para el aguacate; en invierno pueden pasarse.
+4. **Cuaderno.** Registro personal, no el cuaderno oficial: sin fitosanitarios ni SIEX.
+
+- **Guardado:** `localStorage` (`et0_parcelas_v1`, la misma clave que antes, y `et0_cuaderno_v1`). Sin cuentas: copia de seguridad en un archivo.
+- **SIGPAC:** servicio público de consultas del FEGA (`sigpac-hubcloud.es/servicioconsultassigpac`), sin clave y con CORS abierto (comprobado el 28-12). Solo se llama si el usuario pulsa buscar. No está documentado como servicio con garantía: si falla, la parcela se sitúa en el mapa.
+- **Foto aérea:** PNOA del IGN (CC BY 4.0). Tipografía Archivo (SIL OFL 1.1), servida desde la propia web.
 - Marcos, goteros y caudales de partida: solo rellenan el formulario, no salen de ningún estudio.
