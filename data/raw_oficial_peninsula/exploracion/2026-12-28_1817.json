@@ -1,0 +1,926 @@
+{
+ "preparado_utc": "2026-12-28T17:17:15Z",
+ "siar": {
+  "js_llamadas": [
+   "\"idComarca\": Number($('#idComarcaEstacion').val())",
+   "\"idComarca\": Number(identificadorComarca)",
+   "$(\"#checkboxComarca\").click(checkComarca)",
+   "$(\"#checkboxComarca\").prop('checked', false)",
+   "$(\"#checkboxComarca\").prop('checked', true)",
+   "$(\"#chkComarca\").val('0')",
+   "$(\"#chkComarca\").val('1')",
+   "$(\"#comarca\").attr('readonly', 'readonly')",
+   "$(\"#comarca\").change(cargarCultivosXComarca)",
+   "$(\"#comarca\").find('option:not(:first)').remove()",
+   "$(\"#comarca\").removeAttr('readonly')",
+   "$(\"#comarcaEstacion\").val(\"\")",
+   "$(\"#comarcaEstacion\").val(data.comarca)",
+   "$(\"#comarcaEstacionDiv\").hide()",
+   "$(\"#comarcaEstacionDiv\").show()",
+   "$(\"#idComarcaEstacion\").val(\"\")",
+   "$(\"#idComarcaEstacion\").val(data.idComarca)",
+   "$('#comarca').append($('<option>', {",
+   "$('#comarca').find('option:not(:first)').remove()",
+   "$('#comarca').val(\"-1\")",
+   "// Inicializa el check y combo de comarcas cada vez que se cambia de estación",
+   "function cargarCultivosXComarca() {",
+   "function checkComarca() {",
+   "function mostrarDatoComarca() {",
+   "identificadorComarca = $(\"#comarca option:selected\").val()",
+   "if ($(\"#checkboxComarca\").is(':checked')) {",
+   "if ($(\"#chkComarca\").val() == '0') {",
+   "if ($(\"#chkComarca\").val() == '1') {",
+   "if ($('#chkComarca').val() == '1') {",
+   "if ($('#comarca').val() != \"-1\") {",
+   "if (auxComarca != '-1') {",
+   "if (comarca != '-1') {",
+   "if (identificadorComarca != '-1') {",
+   "label: data[indice].nombreComarca",
+   "let auxComarca = $(\"#comarca option:selected\").val()",
+   "let comarca = $(\"#comarca option:selected\").val()",
+   "let identificadorComarca = $('#idComarcaEstacion').val()",
+   "let urlComarcas = contextRoot+'necesidadesHidricasRest/obtenerDatosEstacion'",
+   "mostrarDatoComarca()",
+   "mostrarDatoSeleccionado(\"comarca\", $( \"#comarcaEstacion\" ).val())",
+   "mostrarDatoSeleccionado(\"comarca\", $(\"#comarca option:selected\").text())",
+   "mostrarDatoSeleccionado(\"comarca\", data.comarca)",
+   "mostrarDatoSeleccionado(\"comarca\", null)",
+   "politeInfo('polite-live-region', $(\"#checkboxComarca\").attr(\"data-info\"))",
+   "text: data[indice].nombreComarca,",
+   "url: contextRoot+'necesidadesHidricasRest/obtenerCultivosXComarca',",
+   "url: contextRoot+'necesidadesHidricasRest/validarForm',",
+   "url: urlComarcas,",
+   "urlComarcas = contextRoot+'necesidadesHidricas/cargarComarcasXProvincia'",
+   "value: data[indice].idComarca,"
+  ],
+  "comarcas": {
+   "4": {
+    "401": {
+     "cultivos": 30,
+     "cultivo_6": false
+    },
+    "402": {
+     "cultivos": 56,
+     "cultivo_6": false
+    },
+    "403": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "404": {
+     "cultivos": 41,
+     "cultivo_6": false
+    },
+    "405": {
+     "cultivos": 41,
+     "cultivo_6": false
+    },
+    "406": {
+     "cultivos": 39,
+     "cultivo_6": false
+    },
+    "407": {
+     "cultivos": 43,
+     "cultivo_6": true
+    },
+    "408": {
+     "cultivos": 45,
+     "cultivo_6": false
+    },
+    "409": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "410": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "411": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "412": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "413": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "414": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "415": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "416": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "417": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "418": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "419": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "420": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "6": {
+    "601": {
+     "cultivos": 50,
+     "cultivo_6": false
+    },
+    "602": {
+     "cultivos": 73,
+     "cultivo_6": false
+    },
+    "603": {
+     "cultivos": 75,
+     "cultivo_6": false
+    },
+    "604": {
+     "cultivos": 40,
+     "cultivo_6": false
+    },
+    "605": {
+     "cultivos": 40,
+     "cultivo_6": false
+    },
+    "606": {
+     "cultivos": 56,
+     "cultivo_6": false
+    },
+    "607": {
+     "cultivos": 68,
+     "cultivo_6": false
+    },
+    "608": {
+     "cultivos": 57,
+     "cultivo_6": false
+    },
+    "609": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "610": {
+     "cultivos": 62,
+     "cultivo_6": false
+    },
+    "611": {
+     "cultivos": 51,
+     "cultivo_6": false
+    },
+    "612": {
+     "cultivos": 44,
+     "cultivo_6": false
+    },
+    "613": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "614": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "615": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "616": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "617": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "618": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "619": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "620": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "10": {
+    "1001": {
+     "cultivos": 62,
+     "cultivo_6": false
+    },
+    "1002": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "1003": {
+     "cultivos": 33,
+     "cultivo_6": false
+    },
+    "1004": {
+     "cultivos": 37,
+     "cultivo_6": false
+    },
+    "1005": {
+     "cultivos": 59,
+     "cultivo_6": false
+    },
+    "1006": {
+     "cultivos": 58,
+     "cultivo_6": false
+    },
+    "1007": {
+     "cultivos": 71,
+     "cultivo_6": false
+    },
+    "1008": {
+     "cultivos": 76,
+     "cultivo_6": false
+    },
+    "1009": {
+     "cultivos": 61,
+     "cultivo_6": false
+    },
+    "1010": {
+     "cultivos": 61,
+     "cultivo_6": false
+    },
+    "1011": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1012": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1013": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1014": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1015": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1016": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1017": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1018": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1019": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1020": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "11": {
+    "1101": {
+     "cultivos": 55,
+     "cultivo_6": false
+    },
+    "1102": {
+     "cultivos": 48,
+     "cultivo_6": false
+    },
+    "1103": {
+     "cultivos": 53,
+     "cultivo_6": false
+    },
+    "1104": {
+     "cultivos": 42,
+     "cultivo_6": false
+    },
+    "1105": {
+     "cultivos": 51,
+     "cultivo_6": true
+    },
+    "1106": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1107": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1108": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1109": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1110": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1111": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1112": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1113": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1114": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1115": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1116": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1117": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1118": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1119": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1120": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "14": {
+    "1401": {
+     "cultivos": 45,
+     "cultivo_6": false
+    },
+    "1402": {
+     "cultivos": 50,
+     "cultivo_6": false
+    },
+    "1403": {
+     "cultivos": 51,
+     "cultivo_6": false
+    },
+    "1404": {
+     "cultivos": 40,
+     "cultivo_6": false
+    },
+    "1405": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "1406": {
+     "cultivos": 45,
+     "cultivo_6": false
+    },
+    "1407": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1408": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1409": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1410": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1411": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1412": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1413": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1414": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1415": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1416": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1417": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1418": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1419": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1420": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "18": {
+    "1801": {
+     "cultivos": 54,
+     "cultivo_6": false
+    },
+    "1802": {
+     "cultivos": 51,
+     "cultivo_6": false
+    },
+    "1803": {
+     "cultivos": 37,
+     "cultivo_6": false
+    },
+    "1804": {
+     "cultivos": 37,
+     "cultivo_6": false
+    },
+    "1805": {
+     "cultivos": 38,
+     "cultivo_6": false
+    },
+    "1806": {
+     "cultivos": 30,
+     "cultivo_6": false
+    },
+    "1807": {
+     "cultivos": 36,
+     "cultivo_6": false
+    },
+    "1808": {
+     "cultivos": 54,
+     "cultivo_6": true
+    },
+    "1809": {
+     "cultivos": 64,
+     "cultivo_6": true
+    },
+    "1810": {
+     "cultivos": 36,
+     "cultivo_6": false
+    },
+    "1811": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1812": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1813": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1814": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1815": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1816": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1817": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1818": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1819": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "1820": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "21": {
+    "2101": {
+     "cultivos": 41,
+     "cultivo_6": false
+    },
+    "2102": {
+     "cultivos": 44,
+     "cultivo_6": true
+    },
+    "2103": {
+     "cultivos": 34,
+     "cultivo_6": true
+    },
+    "2104": {
+     "cultivos": 53,
+     "cultivo_6": true
+    },
+    "2105": {
+     "cultivos": 50,
+     "cultivo_6": true
+    },
+    "2106": {
+     "cultivos": 42,
+     "cultivo_6": false
+    },
+    "2107": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2108": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2109": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2110": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2111": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2112": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2113": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2114": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2115": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2116": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2117": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2118": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2119": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2120": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "23": {
+    "2301": {
+     "cultivos": 44,
+     "cultivo_6": false
+    },
+    "2302": {
+     "cultivos": 36,
+     "cultivo_6": false
+    },
+    "2303": {
+     "cultivos": 50,
+     "cultivo_6": false
+    },
+    "2304": {
+     "cultivos": 41,
+     "cultivo_6": false
+    },
+    "2305": {
+     "cultivos": 40,
+     "cultivo_6": false
+    },
+    "2306": {
+     "cultivos": 47,
+     "cultivo_6": false
+    },
+    "2307": {
+     "cultivos": 38,
+     "cultivo_6": false
+    },
+    "2308": {
+     "cultivos": 39,
+     "cultivo_6": false
+    },
+    "2309": {
+     "cultivos": 42,
+     "cultivo_6": false
+    },
+    "2310": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2311": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2312": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2313": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2314": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2315": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2316": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2317": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2318": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2319": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2320": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "29": {
+    "2901": {
+     "cultivos": 39,
+     "cultivo_6": true
+    },
+    "2902": {
+     "cultivos": 30,
+     "cultivo_6": true
+    },
+    "2903": {
+     "cultivos": 44,
+     "cultivo_6": true
+    },
+    "2904": {
+     "cultivos": 36,
+     "cultivo_6": true
+    },
+    "2905": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2906": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2907": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2908": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2909": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2910": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2911": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2912": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2913": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2914": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2915": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2916": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2917": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2918": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2919": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "2920": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   },
+   "41": {
+    "4101": {
+     "cultivos": 34,
+     "cultivo_6": false
+    },
+    "4102": {
+     "cultivos": 42,
+     "cultivo_6": false
+    },
+    "4103": {
+     "cultivos": 44,
+     "cultivo_6": true
+    },
+    "4104": {
+     "cultivos": 25,
+     "cultivo_6": false
+    },
+    "4105": {
+     "cultivos": 36,
+     "cultivo_6": false
+    },
+    "4106": {
+     "cultivos": 19,
+     "cultivo_6": false
+    },
+    "4107": {
+     "cultivos": 13,
+     "cultivo_6": false
+    },
+    "4108": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4109": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4110": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4111": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4112": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4113": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4114": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4115": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4116": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4117": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4118": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4119": {
+     "cultivos": 0,
+     "cultivo_6": false
+    },
+    "4120": {
+     "cultivos": 0,
+     "cultivo_6": false
+    }
+   }
+  },
+  "ib04_et0_por_comarca": {
+   "702": [
+    [
+     "2026-12-28",
+     0.74
+    ],
+    [
+     "2026-12-29",
+     0.63
+    ],
+    [
+     "2026-12-30",
+     0.85
+    ],
+    [
+     "2026-12-31",
+     1.92
+    ],
+    [
+     "2027-01-01",
+     2.03
+    ]
+   ],
+   "701": [
+    [
+     "2026-12-28",
+     0.74
+    ],
+    [
+     "2026-12-29",
+     0.63
+    ],
+    [
+     "2026-12-30",
+     0.85
+    ],
+    [
+     "2026-12-31",
+     1.92
+    ],
+    [
+     "2027-01-01",
+     2.03
+    ]
+   ]
+  },
+  "et0_no_depende_de_comarca": true
+ }
+}
