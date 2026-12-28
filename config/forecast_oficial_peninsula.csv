@@ -1,0 +1,21 @@
+station_code,siar_station_form_id,siar_id_comarca,siar_comarca_nombre,aemet_municipio_id,aemet_municipio_nombre,provincia_ine,termino,zona,latitude,longitude
+AL01,1_4,,,,,4,"Mojonera, La",costa,36.7872,-2.7042
+AL04,4_4,,,,,4,Tabernas,interior,37.0911,-2.3022
+BA103,103_6,,,,,6,Puebla de Alcocer,interior,39.0744,-5.0956
+BA205,205_6,,,,,6,Lobón,valle,38.86,-6.6653
+CC14,14_10,,,,,10,Coria,valle,39.9643,-6.4555
+CC09,9_10,,,,,10,Peraleda de la Mata,interior,39.8608,-5.4639
+CA05,5_11,,,,,11,Conil de la Frontera,costa,36.3328,-6.1325
+CA01,1_11,,,,,11,Jerez de la Frontera,valle,36.7569,-6.0172
+CO102,102_14,,,,,14,Hinojosa del Duque,interior,38.4961,-5.1153
+CO02,2_14,,,,,14,Adamuz,valle,37.9975,-4.4453
+GR11,11_18,,,,,18,Almuñécar,costa,36.7517,-3.6789
+GR01,1_18,,,,,18,Baza,interior,37.5644,-2.7675
+H07,7_21,,,,,21,Puebla de Guzmán,valle,37.5519,-7.2483
+H05,5_21,,,,,21,Niebla,costa,37.3469,-6.7353
+J103,103_23,,,,,23,Jódar,interior,37.8783,-3.3342
+J12,12_23,,,,,23,Lahiguera,valle,37.9486,-4.0075
+MA08,8_29,,,,,29,Pizarra,valle,36.7667,-4.715
+MA101,101_29,,,,,29,Málaga,costa,36.7289,-4.5606
+SE20,20_41,,,,,41,"Puebla del Río, La",costa,37.1136,-6.1211
+SE18,18_41,,,,,41,"Puebla de Cazalla, La",valle,37.2181,-5.3508

@@ -1,0 +1,68 @@
+name: oficial-forecast-peninsula
+
+# Captura INFORMATIVA de las previsiones oficiales (ET0 de SIAR y prevision municipal de AEMET) en 20 estaciones de
+# Andalucia y Extremadura (muestra fija: config/forecast_oficial_peninsula_muestra.csv). No entra en los criterios
+# del 04 ni del 06.4. Una captura al dia: dos intentos por si GitHub se salta uno; el segundo no hace nada si el
+# primero salio bien. Minuto 47, lejos del minuto 23 de la captura de Baleares, y con pausas entre estaciones.
+# Todo va aparte de Baleares: config, data/raw_oficial_peninsula/ (su propio manifiesto) y data/forecast_oficial_peninsula/.
+
+on:
+  schedule:
+    - cron: "47 9,13 * * *"  # UTC: 10:47 y 14:47 en invierno
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "completo (captura) o preparar (municipios AEMET y comarcas SIAR)"
+        default: completo
+        type: choice
+        options: [completo, preparar]
+  pull_request:  # en el PR solo prepara la configuracion (no captura)
+    paths: [tools/capture_oficial.py, config/forecast_oficial_peninsula.csv, .github/workflows/oficial_forecast_peninsula.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oficial-forecast-peninsula
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}  # la punta de la rama: estado del dia al corriente
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capturar
+        env:
+          PYTHONPATH: src
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: |
+          MODE="${{ github.event_name == 'pull_request' && 'preparar' || github.event.inputs.mode || 'completo' }}"
+          if [ "$MODE" = preparar ]; then
+            python tools/capture_oficial.py --region peninsula --mode preparar
+          else
+            python tools/capture_oficial.py --region peninsula --mode completo --una-al-dia
+          fi
+      - name: Guardar datos en el repositorio
+        if: always()
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A config/forecast_oficial_peninsula.csv
+          [ -d data/raw_oficial_peninsula ] && git add -A data/raw_oficial_peninsula
+          [ -d data/forecast_oficial_peninsula ] && git add -A data/forecast_oficial_peninsula
+          if ! git diff --cached --quiet; then
+            git commit -m "data: captura oficial peninsula (informativa) $(date -u +%F-%H%M)"
+            for i in 1 2 3 4 5; do  # otra captura puede haber subido a la vez
+              git pull --rebase origin "$BRANCH" && git push origin HEAD:"$BRANCH" && exit 0
+              sleep 10
+            done
+            exit 1
+          fi
