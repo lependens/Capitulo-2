@@ -10,18 +10,18 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 - [x] **Registro y marcador de la península**, con la sección experimental (2026-12-17).
 - [x] **Página de la península**: selector de zona, textos del director y notas de 800 m (2026-12-17).
 - [x] **Descarga diaria de Open-Meteo de la península activa** desde el 22-12: 1.454 puntos, primer registro y página publicados. El atasco del 21-12 eran peticiones sin respuesta que agotaban 90 s de espera; ahora la espera es de 20 s. Se descarga una vez al día (si ya está en el registro no se repite) y nunca entre la medianoche de Madrid y la de UTC, para no sumar dos días en la misma cuota.
-- [ ] La semana pasada y el riego de la península salen incompletos hasta el lunes 28-12, porque el registro empezó el martes 22.
+- [x] La semana pasada y el riego de la península salían incompletos porque el registro empezó el martes 22. **Completos desde el 28-12** en los 1.454 puntos.
   - El chat del 06.4 tiene un tope de 7.000 por día UTC y 3.000 por hora (PR #255). Le quedan unas 79.000 llamadas; acaba hacia el 29-12.
   - Prototipo: 1.454 de la península y unas 210 de Baleares. En total, 8.664 al día como máximo, por debajo de 9.000.
   - En el peor caso por hora: 3.000 + 1.454 = 4.454.
   - Los días del 1 al 3-12 que pasaron de 10.000 no son del 06.4: su descarga empezó el 16-12.
-- [ ] Al día siguiente de activarla, comprobar el registro de la península, la página y el gasto real en el manifiesto del artefacto.
+- [x] Registro, página y gasto comprobados el 28-12: un registro diario del 22 al 28-12; descarga y cálculo, 9 min (límite, 15); peso real, 1.454. Día con más gasto del 22 al 28-12, contando todos los chats: unas 8.800 llamadas (27-12), por debajo de 9.000.
 - [ ] Al terminar lo anterior, actualizar el README, `ESTADO.md` e `IDEAS.md`.
 
 ## Lluvia de Baleares
 
 - [x] **Lluvia SIAR + AEMET** (R4 del 05.2; Josep, 28-12): `lluvia.py`, textos de la web en ES y CA y boletín. Reproduce R4 (3,62 mm). Fusionado el 28-12 con el visto bueno de Josep (PR #288).
-- [ ] Comprobar la primera ejecución (paso «Lluvia de AEMET», `datos/aemet/manifest.csv`) y la página.
+- [x] Primera ejecución comprobada el 28-12, también en la página en ES y CA: AEMET + SIAR del 21 al 24-12; SIAR solo, 25 y 26; Open-Meteo, 27. En Menorca, Open-Meteo del 25 al 27. Sin claves ni correos en el registro de la ejecución.
 - [ ] El jueves siguiente a un lunes, comprobar que la semana pasada deja de ser provisional.
 - [ ] El boletín se manda solo en castellano; la nota de la lluvia, también. Decidir si se hace una versión en catalán.
 
@@ -32,13 +32,16 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
   - Al día siguiente, comprobar que hay captura del día en `data/raw/siar_latencia/capturas/` y que el marcador la lee.
 - [x] **Capturas SIAR de la península incompletas del 15 al 21-12** (lo detectó el chat de revisión de capturas). Causa probable: más de 100 registros por minuto, porque SIAR devuelve todas las estaciones de la provincia y su contador por minuto está congelado desde el 14-12. Corregido el 21-12 (PR #275): una consulta por minuto, tramos de 70 registros como máximo, código HTTP en `consultas.csv`, repesca de huecos y barrido repartido entre los siete días. Comprobado el 22-12: 31 de 31 consultas con HTTP 200 en 30 minutos; repescados el 14, el 17 y el 18-12.
 - [ ] Desde el 15-12 SIAR no da datos de 12 estaciones de BA (BA08, BA101–106, BA203–206 y BA210) ni de 4 de CC (CC101, CC103–105), aunque la consulta de la provincia salga bien. Ver si vuelven.
+- [ ] Península: el 28-12 no hubo captura (SIAR caído) y el 27-12 falló el repaso semanal de H y MA (403, máximo por minuto). La consulta diaria cubre 3 días, así que el 27 debería entrar la noche del 28 al 29. Comprobarlo.
 - [x] Cron SIAR de la península a las 02:05, con `flock` (2026-12-12, PR #217).
 
 ## Boletín
 
 - [x] **Abrir el boletín al público** (visto bueno de Josep, 20-12; alta abierta el 2026-12-21, con el borrado de bajas ya activo).
 - [x] Primer boletín real enviado el 2026-12-21 a las 23:12 (semana del 21-12): 1 contacto, 0 bajas borradas. Salió a mano con el modo `enviar` de `boletin.yml`; los lunes siguientes sale solo.
-- [ ] Comprobar el lunes 28-12 que el boletín sale solo.
+- [x] El boletín del lunes 28-12 salió solo a las 15:13 de Madrid (campaña 7, 1 contacto). Llega tarde porque GitHub retrasa la ejecución programada.
+- [ ] Decidir si el servidor de Josep lanza la ejecución del lunes para que el boletín salga por la mañana.
+- [ ] El 28-12 el boletín salió sin la lluvia de SIAR del domingo 27: SIAR volvió a las 14:41, tras 18 horas caído.
 - [ ] Mejoras posibles, por decidir:
   - aviso de lluvia prevista;
   - riego deficitario controlado;
