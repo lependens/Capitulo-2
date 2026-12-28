@@ -66,6 +66,30 @@ Dos ejecuciones subieron su `.tar` a la release pero no su manifiesto, por un co
 - `ecmwf_20261218T213042Z.tar`: emisión 2026-12-18 12z. Se volvió a capturar el 19-12 a las 06 UTC, dentro de la ventana de 24 h, con las 126 respuestas idénticas (mismo SHA256).
 - `openmeteo_20261219T210915Z.tar`: 41 trozos de `previous_runs`, descargados de nuevo el 20-12.
 
+### Código de la fase A (2026-12-28, antes de cruzar ninguna previsión real con la PM)
+
+[`fase_a.py`](fase_a.py) (datos, métodos e informe) y [`estadistica064.py`](estadistica064.py) (suma semanal, bootstrap, hipótesis y regla). Importa sin copiar las piezas del 04, 03.1.2, 03.2, 06 y 06.1. Probado solo con **datos inventados**. Con datos reales se ha hecho únicamente lo que no enseña ningún error de la previsión: cobertura de `best_match` (126 estaciones, ningún día vacío) y control con 2017–2019 (la PM es la del 06, los 10 grupos son los de la web y el AHC da sus mismos valores).
+
+`calcular` se niega a usar datos reales mientras quede algún trozo por descargar o haya código sin confirmar en git.
+
+Decisiones de implementación (lo que el JSON no concreta):
+
+| | Decisión |
+|---|---|
+| A1 | CLIMA: media de la PM de **la propia estación** en 2004–2019 en los 15 días centrados en la fecha (±7; `climatology` del 04). Es un rival exigente: los demás métodos no ven la estación |
+| A2 | PERS_Dm1: IDW (potencia 2) de las otras 125 en D−1, repetida los 7 días |
+| A3 | RAW_AHC: coeficiente mensual medio de 2017–2019 de las estaciones **de los otros nueve grupos** (la web quita solo la propia estación) |
+| A4 | HGB_PL: las 12 columnas de M\* (S0 sin altitud), hiperparámetros del 06 sin selección, un modelo por grupo y horizonte, fechas objetivo hasta 2024-12-31. MSTAR_PREV: las versiones de M\* sin el grupo de la estación (las del marcador de la web); M\* completo se da aparte, informativo |
+| A5 | Cohorte: filas del test con PM válida (PASS/WARN) y todos los métodos de `best_match`. IFS se compara en su cohorte común, para no recortar la principal. Semana = emisión con los 7 días en la cohorte; hay una por día, así que se solapan |
+| A6 | Deltas en puntos de % de la suma real media. Bloques estación-mes y semana ISO de red según el primer día (D+1) |
+| A7 | Bootstrap jerárquico: estaciones y, dentro, meses (solo hay dos años). 2.000 réplicas, semilla 20261126 en los tres |
+| A8 | **Sólida** = IC95 por debajo de 0 en los tres esquemas. H64.3: IC90 dentro de ±5 puntos con bloques estación-mes |
+| A9 | La regla se aplica literal. Si sirve un método que no gana a la climatología con solidez y el otro sí, no elige: avisa y decide el director |
+
+**Tests** (`tests/test_estudio_06_4_fase_a.py`): tres mundos inventados en los que se sabe qué debe salir (gana la corrección sencilla, gana el modelo, no gana nadie); triplicar la PM del test o la del grupo de la estación no cambia las predicciones que no deben verla; deltas a mano y todas las ramas de la regla. En Actions se saltan (no instala numpy): se pasan en local.
+
+**Aviso para el director, antes de ver resultados:** el margen del 5 % son ±5 puntos sobre errores que en Baleares fueron del 8–9 %. Con ese margen, el modelo podría tener bastante menos error (por ejemplo, 5 % frente a 9 %) y la regla serviría igualmente RAW_AHC. No se cambia nada de lo congelado; si se quiere otro margen, hace falta una adenda antes de `calcular`.
+
 ### Criterio para emisiones recuperadas (fijado el 2026-12-16, antes de ver resultados de la fase B)
 
 - **Análisis principal:** solo emisiones capturadas en su ventana normal (lo que la web habría podido mostrar ese día). **Ventana normal** (precisado el 2026-12-17, PR #237 de capturas): `fetched_at_utc` ≤ hora base de la emisión + 24 h, sea cual sea el intento que la capturó; con eso la D+1 sigue siendo previsión de futuro. Más tarde de 24 h = recuperada. Las recuperadas después de una réplica de ECMWF no cuentan; las dos del 14-12 quedan como huecos.
