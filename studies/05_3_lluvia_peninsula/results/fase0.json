@@ -1,0 +1,107 @@
+{
+ "pluviometros_inventario": 296,
+ "con_algun_dato": 275,
+ "en_red_50km": 203,
+ "en_red_con_90pct": 173,
+ "en_red_con_menos_del_50pct": 9,
+ "por_provincia": {
+  "ALBACETE": {
+   "inventario": 12,
+   "en_red": 2
+  },
+  "ALMERIA": {
+   "inventario": 21,
+   "en_red": 17
+  },
+  "AVILA": {
+   "inventario": 12,
+   "en_red": 2
+  },
+  "BADAJOZ": {
+   "inventario": 24,
+   "en_red": 24
+  },
+  "CACERES": {
+   "inventario": 31,
+   "en_red": 29
+  },
+  "CADIZ": {
+   "inventario": 17,
+   "en_red": 17
+  },
+  "CIUDAD REAL": {
+   "inventario": 15,
+   "en_red": 4
+  },
+  "CORDOBA": {
+   "inventario": 15,
+   "en_red": 15
+  },
+  "GRANADA": {
+   "inventario": 21,
+   "en_red": 14
+  },
+  "HUELVA": {
+   "inventario": 15,
+   "en_red": 14
+  },
+  "JAEN": {
+   "inventario": 14,
+   "en_red": 12
+  },
+  "MALAGA": {
+   "inventario": 26,
+   "en_red": 24
+  },
+  "MURCIA": {
+   "inventario": 30,
+   "en_red": 6
+  },
+  "SALAMANCA": {
+   "inventario": 14,
+   "en_red": 5
+  },
+  "SEVILLA": {
+   "inventario": 17,
+   "en_red": 17
+  },
+  "TOLEDO": {
+   "inventario": 12,
+   "en_red": 1
+  }
+ },
+ "km_al_mas_cercano": {
+  "km_siar": {
+   "mediana": 15.600000000000001,
+   "maximo": 40.3,
+   "<10": 32,
+   "10-20": 55,
+   ">20": 39
+  },
+  "km_aemet": {
+   "mediana": 12.350000000000001,
+   "maximo": 31.0,
+   "<10": 46,
+   "10-20": 62,
+   ">20": 18
+  },
+  "km_cualquiera": {
+   "mediana": 9.850000000000001,
+   "maximo": 27.4,
+   "<10": 64,
+   "10-20": 57,
+   ">20": 5
+  }
+ },
+ "pluviometros_aemet_por_estacion": {
+  "minimo": 3,
+  "mediana": 9.0,
+  "maximo": 18
+ },
+ "estaciones_con_dias_sin_aemet": 0,
+ "estaciones_con_dias_sin_siar": 1,
+ "pares_excluidos_a_menos_de_2km": {
+  "aemet": 6,
+  "siar": 1
+ }
+}
