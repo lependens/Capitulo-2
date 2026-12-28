@@ -1,0 +1,88 @@
+name: estudio10-openmeteo
+
+# Estudio 10: Open-Meteo archive (partes A y B, 56 estaciones, 2020-01-01..2026-10-31, ~10.000 llamadas ponderadas) y
+# previous runs (parte C, 118 estaciones, 2024-01-20..2026-10-31, ~41.000). Mismo comando backfill que el 07 y el 06.4.
+#   - No pide nada mientras al 06.4 o al 05.3 les quede algun trozo: el cupo es suyo.
+#   - La parte C espera ademas a data/parte_C_autorizada.json (fase A del 06.4 cerrada y metodo elegido).
+#   - Tope de 6.500 llamadas ponderadas por dia UTC (3.000 por hora), descontando lo que hoy hayan gastado el 06.4 y el
+#     05.3: con la web (~1.660) y las capturas ningun dia pasa de 9.000.
+#   - Crudos como .tar en la release datos-10-om (datos-10 es de la captura de ECMWF); en git, manifiesto y SHA256.
+# No lee ninguna ET0 de SIAR. Al cerrar el estudio se quita el cron.
+
+on:
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [estudio10-openmeteo]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio06-descarga   # nunca a la vez que las descargas del 06.4 y el 05.3
+  cancel-in-progress: false
+
+env:
+  D: studies/10_mas_regiones
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
+  TOPE: "6500"
+  POR_HORA: "3000"
+
+jobs:
+  openmeteo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # si ha esperado en la cola, con lo ultimo de los demas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Turno
+        id: t
+        run: |
+          P=$(python $D/openmeteo.py turno)   # asignado aparte: si falla, falla el paso
+          echo "producto=$P" >> "$GITHUB_OUTPUT"
+      - name: Descargar (presupuesto diario)
+        if: steps.t.outputs.producto != ''
+        env:
+          P: ${{ steps.t.outputs.producto }}
+        run: |
+          mkdir -p "$D/data/raw_om"
+          python $D/openmeteo.py lista > _antes.txt
+          HOY=$(python $D/openmeteo.py presupuesto --tope "$TOPE" --por-hora "$POR_HORA")
+          echo "presupuesto de hoy: $HOY"
+          if [ "$HOY" -lt 500 ]; then echo "poco margen hoy: se deja para manana"; exit 0; fi
+          python -m openmeteo_et0 backfill $(python $D/openmeteo.py args --producto "$P") --raw-dir "$D/data/raw_om" \
+            --max-weight "$HOY" --hourly-weight "$POR_HORA" --pause 4 || echo "hubo descargas fallidas: se reintentan manana"
+          python $D/openmeteo.py verificar --antes _antes.txt
+      - name: Guardar crudos y manifiesto
+        if: always() && steps.t.outputs.producto != ''
+        env:
+          P: ${{ steps.t.outputs.producto }}
+        run: |
+          gh release view datos-10-om >/dev/null 2>&1 || gh release create datos-10-om --prerelease \
+            --title "Estudio 10: crudos de Open-Meteo" \
+            --notes "Crudos fuera de git. Manifiesto y SHA256 en studies/10_mas_regiones/data/. Open-Meteo.com (CC BY 4.0)."
+          ASSET="openmeteo_${P}_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/openmeteo.py empaquetar --antes _antes.txt --tar "$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" = "0" ]; then exit 0; fi
+          gh release upload datos-10-om "$ASSET"
+          bash $D/subir.sh "data: estudio 10 Open-Meteo $P ($N crudos nuevos, CC BY 4.0)"
+      - name: Tabla diaria (cuando archive esta completo)
+        if: steps.t.outputs.producto == 'archive'
+        run: |
+          N=$(python $D/openmeteo.py pendientes --producto archive)
+          if [ "$N" != "0" ]; then echo "faltan $N trozos: la tabla espera"; exit 0; fi
+          mkdir -p _tars
+          gh release download datos-10-om --pattern "openmeteo_archive_*.tar" --dir _tars --clobber
+          python $D/openmeteo.py comprobar --dir _tars
+          for t in _tars/*.tar; do tar -xf "$t" -C "$D/data/raw_om"; done
+          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_om"
+          python -m openmeteo_et0 build-processed --product archive --raw-dir "$D/data/raw_om" --out-dir "$D/data"
+          gzip -n -9 -f "$D/data/openmeteo_archive.csv"
+          bash $D/subir.sh "data: estudio 10, tabla diaria de Open-Meteo archive (CC BY 4.0)"
