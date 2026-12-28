@@ -48,6 +48,13 @@ jobs:
         env:
           PYTHONPATH: src
         run: python prototipo_web/semanal.py descargar
+      - name: Lluvia de AEMET (OpenData, una vez al dia; si falla, la web sigue solo con SIAR)
+        if: ${{ !inputs.solo_desplegar }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: python prototipo_web/lluvia.py descargar
       - name: Calcular
         if: ${{ !inputs.solo_desplegar }}
         env:
@@ -72,6 +79,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add prototipo_web/datos/semanas prototipo_web/site/data
           git add prototipo_web/datos/boletin_envios.json 2>/dev/null || true
+          git add prototipo_web/datos/aemet 2>/dev/null || true
           git commit -m "data: semana del prototipo web $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break

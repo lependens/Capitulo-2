@@ -4,7 +4,7 @@ on:
     branches: [lluvia-siar-aemet]
     paths: [".github/workflows/tmp_prueba_aemet.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   prueba:
     runs-on: ubuntu-latest
@@ -13,29 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
-        run: |
-          python - <<'PY'
-          import json, os, sys, time, datetime as dt
-          sys.path.insert(0, "tools")
-          import probe_052 as p
-          k = os.environ["AEMET_API_KEY"].strip()
-          inv = [e["indicativo"] for e in json.load(open("data/raw_052/aemet/inventario_baleares.json"))]
-          hoy = dt.date.today()
-          a, b = hoy - dt.timedelta(days=14), hoy - dt.timedelta(days=1)
-          for nombre, ids in (("comas", "estacion/" + ",".join(inv)), ("todas", "todasestaciones")):
-              t = time.time()
-              st, desc, data = p.aemet_call(f"/valores/climatologicos/diarios/datos/fechaini/{a}T00:00:00UTC/fechafin/{b}T23:59:59UTC/{ids}", k)
-              print(nombre, st, desc, None if data is None else len(data), round(time.time() - t, 1), "s")
-              if data:
-                  rows = [r for r in json.loads(data.decode("latin-1")) if r["indicativo"] in inv]
-                  c = {}
-                  for r in rows:
-                      c.setdefault(r["fecha"], [0, 0, []])
-                      c[r["fecha"]][0] += 1
-                      if r.get("prec") not in (None, ""):
-                          c[r["fecha"]][1] += 1
-                          if r["prec"] in ("Ip", "Acum", "Varias"): c[r["fecha"]][2].append(r["prec"])
-                  for f in sorted(c): print("  ", f, c[f])
-                  print("   faltan", sorted(set(inv) - {r["indicativo"] for r in rows}))
-              time.sleep(3)
-          PY
+        run: python prototipo_web/lluvia.py descargar
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototipo_web/datos/aemet && git commit -m "data: lluvia AEMET (primera descarga)" && git push
