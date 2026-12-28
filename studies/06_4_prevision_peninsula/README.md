@@ -68,13 +68,17 @@ Criterios: el JSON original y la [adenda 2](../../config/thresholds_estudio_06_4
 | B2 | Emisión = primera descarga de la web de cada día, hecha ese mismo día (hora de Madrid). L = fecha prevista − fecha de emisión, de 1 a 7 |
 | B3 | H64.4 y H64.6 usan RAW_AHC sin la estación evaluada (adenda 2). H64.1–H64.3 usan el de la fase A, sin su grupo. Se informan los dos |
 | B4 | CLIMA_IDW: IDW (potencia 2) de las climatologías de las otras 125, ±7 días como CLIMA |
-| B5 | Verdad: PM_FAO56_V1 (`data/referencia_fase_b/*.csv`) si está; si no, la EtPMon de SIAR, marcada. El 2027-11-30 solo es veredicto si toda la verdad es PM; si no, sale «provisional» |
+| B5 | Verdad: PM_FAO56_V1 (`data/referencia_fase_b/pm.csv`). En los días que ese fichero aún no cubre, la EtPMon de SIAR, marcada; en los que sí cubre, un día sin PM válida queda sin verdad, como en la fase A. El 2027-11-30 solo es veredicto si toda la verdad es PM; si no, sale «provisional» |
 | B6 | Seguimiento semanal descriptivo: semana de lunes a domingo con la emisión del domingo anterior (D+1..D+7), solo HGB_PL, RAW_AHC y Open-Meteo crudo, sin intervalos ni comparación con la climatología |
 | B7 | Lecturas con corte en 31-3, 30-6, 30-9 y 30-11 de 2027; el código se niega a calcular hipótesis antes. Solo entran semanas acabadas dentro del corte |
 
 - **Seguimiento:** workflow [`estudio064_seguimiento.yml`](../../.github/workflows/estudio064_seguimiento.yml), los jueves a las 10:37 UTC. Salida en `results/fase_b/`. Primera semana: 4–10 de enero.
 - **Lecturas:** `fase_b.py lectura --corte 2027-03-31`, a mano, pasado el corte.
-- **Pendiente:** la PM_FAO56_V1 de las 126 desde noviembre de 2026 (hace falta para el veredicto) y la vía con la captura propia de ECMWF, que se está guardando y es informativa.
+- **ET0 de referencia (2026-12-29):** [`referencia_b.py`](referencia_b.py) calcula la PM_FAO56_V1 de las 126 desde el 2027-01-01 con las capturas diarias de SIAR (`data/raw/siar_peninsula/capturas/`) y el mismo código del 06. No hay que esperar a SIAR Sync. El workflow del jueves la rehace entera, porque el barrido recoge las revisiones de SIAR.
+  - **Control superado** ([`control_pm.json`](results/fase_b/control_pm.json)): reproduce la PM del 06 en octubre de 2026 (3.865 días, diferencia 0). En noviembre las capturas dan lo mismo que Capitulo-1 en 2.474 de 2.475 días salvo el redondeo (Capitulo-1 guarda 2 decimales; la captura, 3); la PM difiere 0,001 mm de media y 0,007 como mucho. Frente a la EtPMon de SIAR (5.401 días, 8-11 a 26-12): error medio 0,009 mm, sesgo −0,002, correlación 0,999; en las mismas fechas de 2020–2025 el error medio era 0,018.
+  - El criterio de noviembre pedía al principio entradas idénticas y no se cumplía por el redondeo; se corrigió después de verlo a «iguales salvo redondeo».
+  - CC106 y CC13 están de baja y no tienen capturas: la fase B se evalúa como mucho en 124 estaciones.
+- **Pendiente:** la vía con la captura propia de ECMWF, que se está guardando y es informativa.
 - **Tests:** `tests/test_estudio_06_4_fase_b.py`, con emisiones inventadas (en Actions se saltan: no instala numpy).
 
 ### Captura ECMWF de las 126 (2026-12-12)

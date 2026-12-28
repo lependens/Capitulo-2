@@ -9,6 +9,10 @@ on:
   schedule:
     - cron: "37 10 * * 4"
   workflow_dispatch:
+    inputs:
+      probar_pm_desde:
+        description: "Solo probar el calculo de la PM desde esta fecha (no guarda nada)"
+        default: ""
 
 permissions:
   contents: write
@@ -34,6 +38,22 @@ jobs:
           python-version: "3.13"
       - name: Dependencias (versiones de los modelos congelados)
         run: pip install --quiet scikit-learn==1.9.1 numpy==2.5.3 pandas==3.0.5 joblib==1.6.0
+      # Codigo de la PM_FAO56_V1 (siar_science), fijado en el commit con el que se supero el control (control_pm.json)
+      - uses: actions/checkout@v4
+        with:
+          repository: lependens/Capitulo-1
+          ref: 61b1ec7445be1a37ed25a8101b8bbfaf199bacd4
+          path: _capitulo1
+          sparse-checkout: |
+            scientific_pipeline/src/siar_science
+            scientific_pipeline/results/pm-vpd-20261023T194553Z
+      - name: ET0 de referencia desde las capturas de SIAR
+        run: python $D/referencia_b.py calcular --capitulo1 _capitulo1
+      - name: Prueba del calculo de la PM (no se guarda)
+        if: ${{ inputs.probar_pm_desde != '' }}
+        env:
+          DESDE: ${{ inputs.probar_pm_desde }}
+        run: python $D/referencia_b.py calcular --capitulo1 _capitulo1 --desde "$DESDE" --out /tmp/pm && cat /tmp/pm/pm.manifest.json
       - name: Seguimiento
         run: python $D/fase_b.py seguimiento
       - name: Guardar
@@ -41,6 +61,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$D/results/fase_b"
+          if [ -d "$D/data/referencia_fase_b" ]; then git add "$D/data/referencia_fase_b"; fi
           git diff --cached --quiet && exit 0
           git commit -m "data: estudio 06.4, seguimiento semanal de la fase B"
           bash $D/subir_manifiesto.sh "${GITHUB_REF_NAME}"

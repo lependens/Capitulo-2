@@ -5,7 +5,8 @@
     python fase_b.py lectura --corte F        H64_1-H64_6 hasta el corte; se niega antes de que el trimestre acabe
 
 Emision = primera descarga diaria de la web del dia local (data/raw_om_diario), L = fecha prevista - fecha de emision.
-Verdad = PM_FAO56_V1 si esta en data/referencia_fase_b/*.csv; si no, la ET0 que publica SIAR (EtPMon), marcada.
+Verdad = PM_FAO56_V1 de data/referencia_fase_b/*.csv (referencia_b.py); en los dias que ese fichero aun no cubre, la ET0
+que publica SIAR (EtPMon), marcada.
 Decisiones B1-B7 en el README. Fuentes: SiAR (MAPA); Open-Meteo (CC BY 4.0).
 """
 from __future__ import annotations
@@ -196,12 +197,14 @@ def predecir(d):
 
 # ---------------------------------------------------------------- verdad
 def verdad(desde, referencia=REFERENCIA, capturas=CAPTURAS):
-    """DataFrame (estacion, fecha, pm, fuente)."""
+    """DataFrame (estacion, fecha, pm, fuente). Entre el primer y el ultimo dia de la PM solo vale la PM: un dia sin PM
+    valida queda sin verdad, como en la fase A, y no se rellena con la EtPMon."""
     V = _load("prototipo_verdad", ROOT / "prototipo_web/verdad.py")
     est_ = set(A.estaciones().index)
     out = {k: (v["et0"], "EtPMon SIAR") for k, v in V.leer_capturas(capturas, est_, date.fromisoformat(desde)).items()}
     for p in sorted(Path(referencia).glob("*.csv")):
         r = pd.read_csv(p)
+        out = {k: v for k, v in out.items() if v[1] != "EtPMon SIAR" or not r.date.min() <= k[1] <= r.date.max()}
         r = r[r.station_code.isin(est_) & (r.date >= desde) & r.quality_status.isin(["PASS", "WARN"])
               & (r.ET0_PM_FAO56_V1 >= 0)]
         out.update({(s, f): (float(v), "PM_FAO56_V1") for s, f, v in zip(r.station_code, r.date, r.ET0_PM_FAO56_V1)})

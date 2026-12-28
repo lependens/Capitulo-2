@@ -70,6 +70,45 @@ class CongeladosTests(unittest.TestCase):
 
 
 @unittest.skipUnless(HAY, "requiere numpy, pandas y scikit-learn 1.9.1")
+class ReferenciaBTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        s = importlib.util.spec_from_file_location("estudio064_referencia_b", B.HERE / "referencia_b.py")
+        cls.Rb = importlib.util.module_from_spec(s)
+        s.loader.exec_module(cls.Rb)
+
+    def test_control_superado(self):
+        c = json.loads((B.HERE / "results/fase_b/control_pm.json").read_text(encoding="utf-8"))
+        self.assertTrue(c["pasa"])
+        self.assertEqual(c["octubre_2026_frente_al_06"]["dif_max_mm"], 0.0)
+
+    def test_crudos_ultima_captura_completa_sin_exigir_etpmon(self):
+        col = ("run_id,captura_utc,estacion,consulta,fecha_civil,fecha_raw,TempMedia,TempMax,HorMinTempMax,TempMin,HorMinTempMin,"
+               "HumedadMedia,HumedadMax,HorMinHumMax,HumedadMin,HorMinHumMin,VelViento,DirViento,VelVientoMax,HorMinVelMax,"
+               "DirVientoVelMax,Radiacion,Precipitacion,TempSuelo1,TempSuelo2,EtPMon,PePMon,extra_json").split(",")
+
+        def fila(cap, tmax, estacion="SE15"):
+            v = dict.fromkeys(col, "1")
+            v.update(captura_utc=cap, estacion=estacion, fecha_civil="2027-01-05", TempMax=tmax, EtPMon="")
+            return ",".join(v[c] for c in col)
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / "2027-01-09.csv").write_text("\n".join([",".join(col), fila("2027-01-05T20:00:00Z", "99"),   # el mismo dia: no
+                                                          fila("2027-01-06T02:00:00Z", "10"), fila("2027-01-09T02:00:00Z", "11"),
+                                                          fila("2027-01-09T03:00:00Z", ""),                     # incompleta: no
+                                                          fila("2027-01-09T02:00:00Z", "12", "IB01")]) + "\n")
+            self.Rb.crudos(t / "o", t)
+            r = pd.read_csv(t / "o/SE15_datos_completos.csv")
+            self.assertEqual((len(r), r.TempMax[0]), (1, 11))
+            self.assertFalse((t / "o/IB01_datos_completos.csv").exists())
+
+    def test_sin_capturas_del_periodo_no_escribe(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.assertIsNone(self.Rb.cmd_calcular(Path(t), "2099-01-01", Path(t) / "o"))
+            self.assertFalse((Path(t) / "o").exists())
+
+
+@unittest.skipUnless(HAY, "requiere numpy, pandas y scikit-learn 1.9.1")
 class CadenaBTests(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
@@ -107,9 +146,11 @@ class CadenaBTests(unittest.TestCase):
         cap = self.t / "cap"
         cap.mkdir()
         (cap / "2027-01-07.csv").write_text("captura_utc,estacion,fecha_civil,EtPMon,Precipitacion\n"
-                                            "a,AL01,2027-01-05,1.0,0\na,AL01,2027-01-06,1.1,0\n")
+                                            "a,AL01,2027-01-05,1.0,0\na,AL01,2027-01-06,1.1,0\na,SE15,2027-01-06,1.2,0\n")
         pm_csv(self.t / "ref", ["AL01"], "2027-01-06", "2027-01-06", 3.0)
-        v = B.verdad("2027-01-04", referencia=self.t / "ref", capturas=cap).set_index("date")
+        v = B.verdad("2027-01-04", referencia=self.t / "ref", capturas=cap)
+        self.assertEqual(set(v.station_code), {"AL01"})        # SE15: dia ya cubierto por la PM y sin PM -> sin verdad
+        v = v.set_index("date")
         self.assertEqual(v.pm.to_dict(), {"2027-01-05": 1.0, "2027-01-06": 3.0})
         self.assertEqual(v.fuente.to_dict(), {"2027-01-05": "EtPMon SIAR", "2027-01-06": "PM_FAO56_V1"})
 
