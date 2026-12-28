@@ -1,0 +1,19 @@
+{
+ "_comment": "Adenda 2 del estudio 10, parte C (2026-12-29). Se congela al fusionar el PR que la crea, ANTES de descargar ninguna previsión de la Comunitat Valenciana, Murcia o Castilla-La Mancha. Solo se ha ejecutado el código con datos inventados. No cambia los JSON anteriores: sustituye D1-D4 de thresholds_v10_adenda1.json.",
+ "version": "10-adenda2",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "motivo": "La adenda 1 decide si una región deja de ser «experimental» mirando siempre RAW_AHC, aunque se sirva otro método. Podría servir una mezcla peor que la media de las estaciones de alrededor, o dejar como «experimental» una región donde el método servido sí gana. Lo detectó el chat del estudio 10 con datos inventados.",
+ "principio": "Se juzga lo que se sirve.",
+ "que_no_cambia": "Métodos, métrica, estadística, umbrales y H10_4 a H10_8, que se calculan e informan igual. D5 sigue vigente. Se informa también qué habría salido con D1-D4 de la adenda 1.",
+ "regla": [
+  "E1. Primero se elige UN método para las tres regiones, con sus semanas juntas. De partida, RAW_AHC. HGB_PL es candidato si HGB_PL - RAW_AHC <= -1,5 puntos y es sólida. MEZCLA es candidata si se cumple H10_8 y además MEZCLA - CLIMA_IDW < 0 es sólida. Si hay dos candidatos, el de menor error semanal.",
+  "E2. Después, por región: si el método elegido gana a CLIMA_IDW con solidez, allí la previsión deja de ser «experimental» y se anuncia con el error de ese método en esa región.",
+  "E3. Si no, esa región sigue «experimental», con el error a la vista. No se cambia de método para que una región apruebe.",
+  "E4. Si E2 se cumple en las tres regiones, Andalucía y Extremadura dejan también de ser «experimentales», con el mismo método y el error de ese método en los datos de la fase A del 06.4. Si el elegido es MEZCLA, ese error se calcula con la misma definición."
+ ],
+ "si_se_sirve_RAW_AHC": "El resultado es el mismo que con la adenda 1.",
+ "fase_B_06_4": "La vuelta a «experimental» que prevé thresholds_estudio_06_4_adenda2.json (relacion_con_el_10) se decide también con el método que se esté sirviendo frente a CLIMA_IDW: H64_4 si es RAW_AHC, H64_5 si es HGB_PL y, si es MEZCLA, MEZCLA - CLIMA_IDW con los mismos tres esquemas.",
+ "caveats": [
+  "Elegir y juzgar con los mismos datos favorece un poco al método elegido. Los umbrales de 1,5 y 0,5 puntos lo limitan, y la fase B del 06.4 lo comprueba con datos nuevos."
+ ]
+}
