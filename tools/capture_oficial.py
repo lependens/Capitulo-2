@@ -800,7 +800,7 @@ def siar_station_comarcas(http, cfg):
                 cult, _m = _siar_json(http, "necesidadesHidricasRest/obtenerCultivosXComarca", {"idComarca": cid})
                 lista = _cultivos(cult)
                 pick = next((c for c in lista if c[0] == "6"), lista[0] if lista else ("", ""))
-                one.update({"idComarca": cid, "nombreComarca": data.get("nombreComarca", ""), "n_cultivos": len(lista),
+                one.update({"idComarca": cid, "nombreComarca": data.get("nombreComarca") or data.get("comarca") or "", "n_cultivos": len(lista),
                             "cultivo": pick, "muestra_cultivos": cult[:2] if isinstance(cult, list) else str(cult)[:200]})
         except Exception as e:  # noqa: BLE001
             one["error"] = str(e)[:300]
@@ -834,9 +834,10 @@ def prepare(key):
         rep["siar"]["estaciones"] = est
         for r in cfg:
             e = est.get(r["station_code"], {})
-            if e.get("idComarca") and e.get("cultivo", ("", ""))[0] and not r["siar_id_comarca"]:
-                r["siar_id_comarca"], r["siar_comarca_nombre"] = e["idComarca"], e["nombreComarca"]
-                r["siar_id_cultivo"] = e["cultivo"][0]
+            if e.get("idComarca") and e.get("cultivo", ("", ""))[0] and r["siar_id_comarca"] in ("", e["idComarca"]):
+                r["siar_id_comarca"] = e["idComarca"]
+                r["siar_comarca_nombre"] = r["siar_comarca_nombre"] or e["nombreComarca"]
+                r["siar_id_cultivo"] = r.get("siar_id_cultivo") or e["cultivo"][0]
         # La ET0 no deberia depender del cultivo: se comprueba con la primera estacion que tenga dos cultivos
         first = next((r for r in cfg if r.get("siar_id_cultivo")), None)
         if first:
