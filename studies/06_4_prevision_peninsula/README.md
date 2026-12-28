@@ -8,7 +8,7 @@ Estado: **FASE A CALCULADA (2026-12-28); FASE B EN CURSO** (captura ECMWF desde 
 
 - **H64.1:** se cumple con el IC principal (−0,7 puntos), no es sólida. **H64.2:** no. **H64.3:** equivalentes con ±5 puntos; el modelo falla 0,8 puntos menos, por debajo de los 1,5 de la adenda.
 - **Post hoc, exploratorio:** frente a la climatología interpolada de otras estaciones (lo que habría en una finca sin estación, 12,4 %), el modelo gana por 2,7 puntos y la corrección sencilla por 1,9.
-- Falta el informativo HGB_PL_IFS (hacia el 4–7 de enero), que no cambia nada.
+- Falta el informativo HGB_PL_IFS (segunda mitad de enero), que no cambia nada.
 
 **Informe completo, con las 126 estaciones: [INFORME_FASE_A.md](INFORME_FASE_A.md).**
 

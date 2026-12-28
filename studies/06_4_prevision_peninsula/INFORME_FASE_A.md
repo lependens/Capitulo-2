@@ -61,7 +61,7 @@ Con la regla original (parte 3) habría salido CLIMA.
 | D+6 | 0,55 | 0,74 | 0,72 | 0,60 | 0,56 | 0,55 |
 | D+7 | 0,55 | 0,75 | 0,85 | 0,68 | 0,59 | 0,60 |
 
-MSTAR_PREV es M\* sin el grupo de la estación; MSTAR_COMPLETO, el de la rejilla de la web, que sí entrenó con ella (otros años). HGB_PL_IFS está pendiente de descargar `ecmwf_ifs025` (hacia el 4–7 de enero); no cambia ningún veredicto.
+MSTAR_PREV es M\* sin el grupo de la estación; MSTAR_COMPLETO, el de la rejilla de la web, que sí entrenó con ella (otros años). HGB_PL_IFS está pendiente de descargar `ecmwf_ifs025` (segunda mitad de enero); no cambia ningún veredicto.
 
 **Ojo con la columna de Baleares:** allí la climatología era la de las *otras* estaciones; aquí es la de la propia. No son comparables en esa fila.
 
