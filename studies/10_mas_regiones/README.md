@@ -72,6 +72,25 @@ Lista: [`data/estaciones_incluidas.csv`](data/estaciones_incluidas.csv), SHA256 
 - **A1020 (Callosa d'en Sarrià, «malla»)** es, por su nombre, una estación bajo malla. La regla congelada solo quita las «bajo plástico», así que **entra**. Está a 0,02 km de A102, que lleva el mismo nombre sin «malla». Se repetirá todo sin A1020, ni evaluada ni en la red (`sin_A1020`).
 - **Parejas casi en el mismo sitio:** A102–A1020 y V101–V108 (0,3 km). Ahí la red del día acierta por fuerza. Se repetirá IDW, MEDIA y PM_vecina escondiendo a cada estación las que tenga a menos de 1 km (`sin_red_a_menos_de_1_km`).
 
+### Fase 2: código de A y B, descarga y cifra de la UPV (2026-12-28, sin datos de la C. Valenciana)
+
+- **Lista en `main`** desde el PR #315 (2026-12-28, 22:31 hora local), con el SHA256 de arriba. [`run.py`](run.py) se niega a leer la PM de la C. Valenciana si la lista local no es la de `main`.
+- **La cadena reproduce el 07** (`results/reproduce_07.json`): los mismos días (62.772 y 87.362) y el mismo error semanal de M\*, **8,61 % en Murcia y 9,67 % en Castilla-La Mancha**; también la IDW, la media, la vecina y Open-Meteo crudo. La receta de M\* con las 126 estaciones devuelve M\* exacto.
+- **Probado con datos inventados** en las 56 estaciones (los de Murcia y Castilla-La Mancha con ruido): partes A y B de principio a fin, y [`verificar.py`](verificar.py), la segunda cuenta hecha sin el código de los estudios, coincide.
+- **Lo que el JSON no fija** está escrito en el docstring de `run.py` (G1–G11), antes de ver ninguna ET0. Lo principal: las hipótesis se deciden con el MAE semanal en % (la métrica principal), no con el RMSE del 07; en la parte B se apartan 16 de 73 estaciones y la lectura se aplica a la media.
+- **Descarga** ([`openmeteo.py`](openmeteo.py), workflow `estudio10-openmeteo`, 02:47 UTC): 9.984 llamadas para A y B y 41.000 para C. No pide nada mientras al 06.4 o al 05.3 les quede un trozo, y la parte C espera además a `data/parte_C_autorizada.json`. Tope de 6.500 al día; con la web (~1.660), unas 8.200. Son ~2 días para A y B y ~7 para C.
+
+**La cifra de la UPV, en el original.** Está en la comunicación de Carricondo-Antón, García-Prats y otros, XXXIX Congreso Nacional de Riegos, B-05-2023 ([hdl.handle.net/10953/3003](https://hdl.handle.net/10953/3003)), en el texto; ninguna tabla la recoge:
+
+| Dato | Dónde | Qué dice |
+|---|---|---|
+| MAE 0,3 mm/día | Resumen | entre la ET0 de las estaciones y la del método |
+| MAE 0,24 mm/día | Apartado 3.2 | «anual»; el texto no explica por qué difiere del 0,3 |
+| ET0 media 3,37 mm/día | Resumen y apartado 3.2 | media de las estaciones en 2022 |
+| R² y NSE 0,95 | Artículo de 2023, apartado 3.1 | en las **14 estaciones apartadas**, 365 × 14 = 5.110 días |
+
+**Aviso, antes de comparar:** la comunicación no dice si su MAE sale solo de las 13–14 estaciones apartadas o de las 63. Su método corrige el mapa con los residuos de las estaciones, así que con las 63 el error saldría optimista. La comparación limpia es la de R² y NSE. La del MAE se hará como manda el JSON y se publicará con este aviso. El artículo da su MAE de validación en la leyenda de la figura 5, que no se ha podido leer (RiuNet bloquea el acceso desde aquí): si Josep pasa el PDF, que es de acceso abierto, se aclara.
+
 ## Lo que no hace
 
 - No comprueba la **lluvia** en estas regiones. Hasta que se haga, sale como estimación de Open-Meteo, sin error conocido.
