@@ -1,6 +1,7 @@
 """Descargas de Open-Meteo del estudio 10: a quien le toca y cuanto se puede pedir hoy. Reutiliza datos064.py del 06.4.
 
     python studies/10_mas_regiones/openmeteo.py turno          producto que toca (archive, previous_runs) o nada
+    python studies/10_mas_regiones/openmeteo.py delante-del-ifs         trozos que van antes que ecmwf_ifs025 del 06.4
     python studies/10_mas_regiones/openmeteo.py args --producto P       opciones del backfill
     python studies/10_mas_regiones/openmeteo.py peso --producto P       llamadas ponderadas que faltan
     python studies/10_mas_regiones/openmeteo.py presupuesto --tope 6500 --por-hora 3000
@@ -9,10 +10,10 @@
     python studies/10_mas_regiones/openmeteo.py empaquetar --antes L --tar T --asset N
     python studies/10_mas_regiones/openmeteo.py comprobar --dir D       SHA256 de los .tar de la release
 
-Turno:
-  - nada mientras al 06.4 (previous runs, los dos productos) o al 05.3 (lluvia) les quede algun trozo;
+Turno (orden del 2026-12-28, Josep: lluvia del 05.3, archive de aqui, ecmwf_ifs025 del 06.4 y parte C):
+  - nada mientras al 06.4 (best_match) o al 05.3 (lluvia) les quede algun trozo;
   - primero archive (partes A y B: 2020-01-01..2026-10-31 en data/catalogo_descarga.csv);
-  - previous_runs (parte C: 2024-01-20..2026-10-31 en las 118 de data/estaciones_parte_C.csv) solo si existe
+  - previous_runs (parte C: 2024-01-20..2026-10-31 en las 118 de data/estaciones_parte_C.csv) despues del ifs025 y solo si existe
     data/parte_C_autorizada.json, que se anade a mano cuando la fase A del 06.4 este cerrada y su regla haya elegido
     metodo (regla C4).
 Presupuesto: tope de 6.500 ponderadas por dia UTC entre 06.4, 05.3 y 10. Con la web (~1.660) no se pasa de 9.000.
@@ -52,6 +53,7 @@ O53 = _load("e10_openmeteo053", ROOT / "studies/05_3_lluvia_peninsula/openmeteo.
 D4 = _load("e10_datos064", ROOT / "studies/06_4_prevision_peninsula/datos064.py")
 D4.PERIODOS = PERIODOS                                          # solo en esta copia del modulo
 d6 = D4._descarga06()
+IFS = "previous_runs_ifs025"
 
 
 def cmd_catalogo_c():
@@ -91,10 +93,18 @@ def turno(raw=RAW, raw064=None, raw053=None, autorizada=AUTORIZADA):
     n = len(pendientes("archive", raw))
     if n:
         return "archive", f"partes A y B: faltan {n} trozos"
+    ifs = len(O53.D4.pendientes(IFS, raw_dir=raw064 or O53.D4.RAWS["om"]))
+    if ifs:
+        return "", f"archive completo; antes de la parte C van {ifs} trozos de ecmwf_ifs025 del 06.4"
     if not Path(autorizada).exists():
         return "", "archive completo; la parte C espera a que cierre la fase A del 06.4"
     n = len(pendientes("previous_runs", raw))
     return ("previous_runs", f"parte C: faltan {n} trozos") if n else ("", "todo descargado")
+
+
+def delante_del_ifs(raw=RAW, raw064=None, raw053=None):
+    """Trozos que se descargan antes que ecmwf_ifs025 del 06.4: lluvia del 05.3 y archive de aqui."""
+    return sum(de_otros(raw064, raw053)) + len(pendientes("archive", raw))
 
 
 def presupuesto(tope, por_hora, now=None, raw=RAW, raw064=None, raw053=None):
@@ -108,7 +118,7 @@ def presupuesto(tope, por_hora, now=None, raw=RAW, raw064=None, raw053=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for n in ("turno", "lista", "catalogo-c"):
+    for n in ("turno", "delante-del-ifs", "lista", "catalogo-c"):
         sub.add_parser(n)
     for n in ("args", "peso", "pendientes"):
         sub.add_parser(n).add_argument("--producto", choices=list(PERIODOS), required=True)
@@ -126,6 +136,8 @@ def main(argv=None):
         prod, por_que = turno()
         print(por_que, file=sys.stderr)
         print(prod)
+    elif a.cmd == "delante-del-ifs":
+        print(delante_del_ifs())
     elif a.cmd == "args":
         s, f = PERIODOS[a.producto]
         print(f"--product {a.producto} --start {s} --end {f} "
