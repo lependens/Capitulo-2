@@ -67,6 +67,18 @@ class Textos(unittest.TestCase):
         ca = set(re.findall(r"^\s+(\w+):", bloque.split("    ca: {")[1], re.M))
         self.assertEqual(es, ca)
 
+    def test_prevision_de_la_peninsula_es_la_del_contrato(self):
+        # si falla porque el director ha cambiado regiones.json: copiar el texto nuevo en error_prev_pen y h2_pen
+        r = next(r for r in json.loads((WEB / "contrato_v1/regiones.json").read_text(encoding="utf-8"))["regiones"] if r["id"] == "peninsula")
+        t = next(e for e in r["errores"] if e["id"] == "prevision")["texto"]
+        for idioma in ("es", "ca"):
+            self.assertIn(f'error_prev_pen: "{t[idioma]}"', self.app)
+            self.assertIn(f'h2_pen: "{t[idioma].rstrip(".")} (', self.app)
+        # Murcia y Castilla-La Mancha, con texto propio: siguen sin error conocido
+        self.assertIn('error_prev_zona: "previsión experimental, sin error conocido"', self.app)
+        self.assertIn('error_prev_zona: "previsió experimental, sense error conegut"', self.app)
+        self.assertEqual(self.app.count("error_hoy_zona:"), 2)
+
     def test_index_en_es_coincide_con_app(self):
         # la leyenda y los avisos estaticos del HTML son los de la version ES actual (con amarillo)
         self.assertIn("Amarillo: por encima de", self.idx)
