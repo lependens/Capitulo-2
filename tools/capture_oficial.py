@@ -211,6 +211,7 @@ def siar_form(row, station_name):
     prov = row["siar_station_form_id"].split("_")[-1]  # "4_7": estacion 4 de la provincia 7 (Baleares)
     return {
         **SIAR_FORM_BASE,
+        "idCultivo": row.get("siar_id_cultivo") or SIAR_FORM_BASE["idCultivo"],  # 6 en Baleares
         "provinciaEstHidden": prov,
         "idProvinciaEstacion": prov,
         "idEstacion": row["siar_station_form_id"],
@@ -552,7 +553,7 @@ def run(mode, only=None):
         else:
             try:
                 zb, cb, name, calc_text = siar_capture(http, r, names[code])
-                url = f"{SIAR_BASE}/necesidadesHidricas/exportCSV idEstacion={r['siar_station_form_id']} idCultivo=6"
+                url = f"{SIAR_BASE}/necesidadesHidricas/exportCSV idEstacion={r['siar_station_form_id']} idCultivo={r.get('siar_id_cultivo') or 6}"
                 save(SIAR_PRODUCT, code, tag, url, zb, "zip", now)
                 rel, sha = save(SIAR_PRODUCT, code, tag, url + f" csv={name}", cb, "csv", now)
                 try:
@@ -743,6 +744,71 @@ def siar_discover(http, cfg, probe_max=20):
     return rep
 
 
+def _siar_json(http, path, params):
+    """GET de una llamada REST de la pagina de SIAR; si no responde con JSON, POST con los mismos campos."""
+    hdr = {"Accept": "application/json", "X-Requested-With": "XMLHttpRequest"}
+    url = f"{SIAR_BASE}/{path}"
+    errs = []
+    for method in ("GET", "POST"):
+        try:
+            if method == "GET":
+                _s, _h, body, _u = http.call("GET", url + "?" + parse.urlencode(params), headers=hdr, attempts=1)
+            else:
+                _s, _h, body, _u = http.call("POST", url, data=parse.urlencode(params).encode(),
+                                             headers=dict(hdr, **{"Content-Type": "application/x-www-form-urlencoded"}),
+                                             attempts=1)
+            return json.loads(_decode(body)), method
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{method}: {str(e)[:120]}")
+    raise RuntimeError("; ".join(errs))
+
+
+def _cultivos(data):
+    out = []
+    for c in data if isinstance(data, list) else []:
+        cid = next((c[k] for k in ("idCultivo", "id", "value") if k in c), None)
+        name = next((c[k] for k in ("nombreCultivo", "nombre", "text", "descripcion") if k in c), "")
+        if cid is not None:
+            out.append((str(cid), str(name)))
+    return out
+
+
+def siar_station_comarcas(http, cfg):
+    """Comarca de cada estacion (la misma llamada que hace la pagina: obtenerDatosEstacion) y un cultivo de ella.
+
+    La ET0 no depende de la comarca (comprobado con IB04, 28-12-2026) ni, se comprueba aqui, del cultivo: solo
+    cambia la Kc. El cultivo 6 (el de Baleares) si existe en la comarca; si no, el primero de su lista.
+    """
+    rep = {}
+    for r in cfg:
+        fid = r["siar_station_form_id"]
+        one = {}
+        try:
+            data, how = None, ""
+            for params in ({"idEstacion": fid}, {"idEstacion": fid.split("_")[0], "idProvincia": fid.split("_")[1]}):
+                try:
+                    data, how = _siar_json(http, "necesidadesHidricasRest/obtenerDatosEstacion", params)
+                    if isinstance(data, dict) and data.get("idComarca") not in (None, "", -1, "-1"):
+                        one["parametros"] = params
+                        break
+                except Exception as e:  # noqa: BLE001
+                    one.setdefault("errores", []).append(str(e)[:200])
+            one["respuesta"] = data if isinstance(data, dict) else str(data)[:300]
+            one["metodo"] = how
+            cid = str((data or {}).get("idComarca", "")) if isinstance(data, dict) else ""
+            if cid:
+                cult, _m = _siar_json(http, "necesidadesHidricasRest/obtenerCultivosXComarca", {"idComarca": cid})
+                lista = _cultivos(cult)
+                pick = next((c for c in lista if c[0] == "6"), lista[0] if lista else ("", ""))
+                one.update({"idComarca": cid, "nombreComarca": data.get("nombreComarca", ""), "n_cultivos": len(lista),
+                            "cultivo": pick, "muestra_cultivos": cult[:2] if isinstance(cult, list) else str(cult)[:200]})
+        except Exception as e:  # noqa: BLE001
+            one["error"] = str(e)[:300]
+        rep[r["station_code"]] = one
+        time.sleep(SIAR_PAUSE)
+    return rep
+
+
 def prepare(key):
     """Completa la configuracion de la region: municipio AEMET y, si SIAR responde, datos para fijar la comarca."""
     http = Http()
@@ -764,10 +830,31 @@ def prepare(key):
         rep["aemet_error"] = "falta AEMET_API_KEY"
     try:
         rep["siar"] = siar_discover(http, cfg)
+        est = siar_station_comarcas(http, cfg)
+        rep["siar"]["estaciones"] = est
+        for r in cfg:
+            e = est.get(r["station_code"], {})
+            if e.get("idComarca") and e.get("cultivo", ("", ""))[0] and not r["siar_id_comarca"]:
+                r["siar_id_comarca"], r["siar_comarca_nombre"] = e["idComarca"], e["nombreComarca"]
+                r["siar_id_cultivo"] = e["cultivo"][0]
+        # La ET0 no deberia depender del cultivo: se comprueba con la primera estacion que tenga dos cultivos
+        first = next((r for r in cfg if r.get("siar_id_cultivo")), None)
+        if first:
+            names = station_names()
+            cult, _m = _siar_json(http, "necesidadesHidricasRest/obtenerCultivosXComarca", {"idComarca": first["siar_id_comarca"]})
+            ids = [c[0] for c in _cultivos(cult)][:2]
+            et0 = {}
+            for cid in ids:
+                _zb, cb, _n, _t = siar_capture(http, dict(first, siar_id_cultivo=cid), names[first["station_code"]])
+                et0[cid] = [(d.isoformat(), v) for d, var, v in parse_siar_csv(cb) if var == "et0"]
+                time.sleep(SIAR_PAUSE)
+            rep["siar"]["et0_por_cultivo"] = {"estacion": first["station_code"], "et0": et0,
+                                              "igual": len(et0) == 2 and len(set(map(str, et0.values()))) == 1}
     except Exception as e:  # noqa: BLE001 - SIAR caido: se repite cuando vuelva
         rep["siar_error"] = str(e)[:300]
+    fields = list(cfg[0]) + [k for k in ("siar_id_cultivo",) if k not in cfg[0]]
     with open(CONFIG, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(cfg[0]), lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=fields, restval="", lineterminator="\n")
         w.writeheader()
         w.writerows(cfg)
     path = RAW_DIR / "exploracion" / f"{now.astimezone(TZ):%Y-%m-%d_%H%M}.json"
@@ -776,6 +863,10 @@ def prepare(key):
     print(json.dumps({k: v for k, v in rep.items() if k != "siar"}, ensure_ascii=False, indent=1)[:4000])
     if "siar" in rep:
         print("SIAR: et0_no_depende_de_comarca =", rep["siar"]["et0_no_depende_de_comarca"])
+        print("SIAR: et0_por_cultivo =", json.dumps(rep["siar"].get("et0_por_cultivo"), ensure_ascii=False)[:600])
+        for code, e in rep["siar"].get("estaciones", {}).items():
+            print("SIAR", code, e.get("idComarca"), e.get("nombreComarca"), e.get("cultivo"), e.get("error", ""),
+                  str(e.get("errores", ""))[:150], "" if e.get("idComarca") else str(e.get("respuesta"))[:200])
     print(f"= exploracion: {path.relative_to(REPO_ROOT)}")
     return 0
 
