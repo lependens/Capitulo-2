@@ -20,8 +20,8 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 
 ## Lluvia de Baleares
 
-- [x] **Lluvia SIAR + AEMET** (R4 del 05.2; Josep, 28-12): `lluvia.py`, textos de la web en ES y CA y boletín. Reproduce R4 (3,62 mm). En PR a la espera del visto bueno de Josep para fusionar.
-- [ ] Al fusionar: comprobar la primera ejecución (paso «Lluvia de AEMET», `datos/aemet/manifest.csv`) y la página.
+- [x] **Lluvia SIAR + AEMET** (R4 del 05.2; Josep, 28-12): `lluvia.py`, textos de la web en ES y CA y boletín. Reproduce R4 (3,62 mm). Fusionado el 28-12 con el visto bueno de Josep (PR #288).
+- [ ] Comprobar la primera ejecución (paso «Lluvia de AEMET», `datos/aemet/manifest.csv`) y la página.
 - [ ] El jueves siguiente a un lunes, comprobar que la semana pasada deja de ser provisional.
 - [ ] El boletín se manda solo en castellano; la nota de la lluvia, también. Decidir si se hace una versión en catalán.
 
