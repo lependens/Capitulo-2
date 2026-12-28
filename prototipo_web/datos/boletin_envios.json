@@ -6,5 +6,13 @@
   "bajas_borradas": 0,
   "bajas_con_error": 0,
   "enviado_utc": "2026-12-21T22:12:02Z"
+ },
+ "2026-12-28": {
+  "campana": 7,
+  "contactos": 1,
+  "con_parcelas": 1,
+  "bajas_borradas": 0,
+  "bajas_con_error": 0,
+  "enviado_utc": "2026-12-28T14:13:27Z"
  }
 }
