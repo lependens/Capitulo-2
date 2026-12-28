@@ -41,9 +41,9 @@ Los resultados que se puedan publicar van a [`prototipo_web/contrato_v1/regiones
 
 | Descarga de Open-Meteo | Llamadas | Cuándo |
 |---|---|---|
-| 06.4 (*previous runs*, lo que falta) | — | hasta el ~31-12 |
-| 05.3 (lluvia) | ~22.500 | después, 3–4 días |
+| 05.3 (lluvia) | ~22.500 | primero, desde el 29-12, 3–4 días |
 | **10, parte A** (*archive* 2020–2026, ~56 estaciones) | ~10.000 | después, ~1–2 días |
+| 06.4, `ecmwf_ifs025` (informativo) | ~22.400 | después, 3–4 días |
 | **10, parte C** (*previous runs* 2024–2026, ~120 estaciones) | ~42.000 | después, ~5–6 días |
 
 Las cifras de este estudio son una estimación con `client.call_weight`. Con la web y las capturas, ningún día debe pasar de 9.000 llamadas.
@@ -78,7 +78,7 @@ Lista: [`data/estaciones_incluidas.csv`](data/estaciones_incluidas.csv), SHA256 
 - **La cadena reproduce el 07** (`results/reproduce_07.json`): los mismos días (62.772 y 87.362) y el mismo error semanal de M\*, **8,61 % en Murcia y 9,67 % en Castilla-La Mancha**; también la IDW, la media, la vecina y Open-Meteo crudo. La receta de M\* con las 126 estaciones devuelve M\* exacto.
 - **Probado con datos inventados** en las 56 estaciones (los de Murcia y Castilla-La Mancha con ruido): partes A y B de principio a fin, y [`verificar.py`](verificar.py), la segunda cuenta hecha sin el código de los estudios, coincide.
 - **Lo que el JSON no fija** está escrito en el docstring de `run.py` (G1–G11), antes de ver ninguna ET0. Lo principal: las hipótesis se deciden con el MAE semanal en % (la métrica principal), no con el RMSE del 07; en la parte B se apartan 16 de 73 estaciones y la lectura se aplica a la media.
-- **Descarga** ([`openmeteo.py`](openmeteo.py), workflow `estudio10-openmeteo`, 02:47 UTC): 9.984 llamadas para A y B y 41.000 para C. No pide nada mientras al 06.4 o al 05.3 les quede un trozo, y la parte C espera además a `data/parte_C_autorizada.json`. Tope de 6.500 al día; con la web (~1.660), unas 8.200. Son ~2 días para A y B y ~7 para C.
+- **Descarga** ([`openmeteo.py`](openmeteo.py), workflow `estudio10-openmeteo`, 02:47 UTC): 9.984 llamadas para A y B y 41.000 para C. Orden desde el 28-12 (Josep): lluvia del 05.3, partes A y B, `ecmwf_ifs025` del 06.4 y parte C, que espera además a `data/parte_C_autorizada.json`. Tope de 6.500 al día; con la web (~1.660), unas 8.200. Son ~2 días para A y B y ~7 para C.
 
 **La cifra de la UPV, en el original.** Está en la comunicación de Carricondo-Antón, García-Prats y otros, XXXIX Congreso Nacional de Riegos, B-05-2023 ([hdl.handle.net/10953/3003](https://hdl.handle.net/10953/3003)), en el texto; ninguna tabla la recoge:
 

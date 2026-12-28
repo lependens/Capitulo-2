@@ -6,7 +6,8 @@ name: estudio064-openmeteo
 #   - NO descarga nada mientras al 07 (estudio07_openmeteo) le quede algun trozo: el cupo es suyo hasta que acabe;
 #   - tope de 7.000 llamadas ponderadas por dia UTC (3.000 por hora), descontando lo ya gastado ese dia y sin pasar
 #     de medianoche: con la web (~1.660/dia) ningun dia pasa de 9.000 (regla del director, 2026-12-17);
-#   - primero best_match y, completo, ecmwf_ifs025 (un producto por ejecucion);
+#   - primero best_match (completo el 2026-12-28); ecmwf_ifs025, que es solo informativo, espera a la lluvia del 05.3 y a
+#     las partes A y B del estudio 10 (Josep, 2026-12-28), y comparte con ellos el presupuesto del dia;
 #   - crudos como .tar en la release datos-06-4; en git solo el manifiesto y data/assets.csv (SHA256).
 # Total previsto: ~85.500 llamadas ponderadas (754 trozos estacion-anio), ~12 dias.
 
@@ -27,6 +28,7 @@ concurrency:
 env:
   D: studies/06_4_prevision_peninsula
   D7: studies/07_validacion_externa
+  D10: studies/10_mas_regiones
   GH_TOKEN: ${{ github.token }}
   PYTHONPATH: src
   TOPE: "7000"
@@ -38,6 +40,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # si ha esperado en la cola, con lo ultimo de los demas
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -51,6 +55,10 @@ jobs:
           for P in previous_runs previous_runs_ifs025; do
             N=$(python $D/datos064.py pendientes --producto $P)
             echo "$P: $N trozos pendientes ($(python $D/datos064.py peso --producto $P) llamadas ponderadas)"
+            if [ "$N" != "0" ] && [ "$P" = "previous_runs_ifs025" ]; then
+              A=$(python $D10/openmeteo.py delante-del-ifs)
+              if [ "$A" != "0" ]; then echo "antes van $A trozos del 05.3 y del 10: hoy no se descarga"; break; fi
+            fi
             if [ "$N" != "0" ]; then echo "producto=$P" >> "$GITHUB_OUTPUT"; exit 0; fi
           done
           echo "producto=" >> "$GITHUB_OUTPUT"
@@ -59,7 +67,7 @@ jobs:
         env:
           P: ${{ steps.p.outputs.producto }}
         run: |
-          PRESUPUESTO=$(python $D/datos064.py presupuesto --tope "$TOPE" --por-hora "$POR_HORA")
+          PRESUPUESTO=$(python $D10/openmeteo.py presupuesto --tope "$TOPE" --por-hora "$POR_HORA")   # comun con el 05.3 y el 10
           echo "presupuesto de hoy: $PRESUPUESTO"
           if [ "$PRESUPUESTO" -lt 500 ]; then echo "poco margen hoy: se deja para manana"; exit 0; fi
           mkdir -p "$D/data/raw_om"
