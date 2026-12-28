@@ -10,10 +10,11 @@
     python studies/10_mas_regiones/openmeteo.py empaquetar --antes L --tar T --asset N
     python studies/10_mas_regiones/openmeteo.py comprobar --dir D       SHA256 de los .tar de la release
 
-Turno (orden del 2026-12-28, Josep: lluvia del 05.3, archive de aqui, ecmwf_ifs025 del 06.4 y parte C):
+Turno (orden del 2026-12-28, Josep: lluvia del 05.3, archive de aqui, parte C si esta autorizada
+y, al final, ecmwf_ifs025 del 06.4, que es solo informativo):
   - nada mientras al 06.4 (best_match) o al 05.3 (lluvia) les quede algun trozo;
   - primero archive (partes A y B: 2020-01-01..2026-10-31 en data/catalogo_descarga.csv);
-  - previous_runs (parte C: 2024-01-20..2026-10-31 en las 118 de data/estaciones_parte_C.csv) despues del ifs025 y solo si existe
+  - previous_runs (parte C: 2024-01-20..2026-10-31 en las 118 de data/estaciones_parte_C.csv) solo si existe
     data/parte_C_autorizada.json, que se anade a mano cuando la fase A del 06.4 este cerrada y su regla haya elegido
     metodo (regla C4).
 Presupuesto: tope de 6.500 ponderadas por dia UTC entre 06.4, 05.3 y 10. Con la web (~1.660) no se pasa de 9.000.
@@ -93,18 +94,16 @@ def turno(raw=RAW, raw064=None, raw053=None, autorizada=AUTORIZADA):
     n = len(pendientes("archive", raw))
     if n:
         return "archive", f"partes A y B: faltan {n} trozos"
-    ifs = len(O53.D4.pendientes(IFS, raw_dir=raw064 or O53.D4.RAWS["om"]))
-    if ifs:
-        return "", f"archive completo; antes de la parte C van {ifs} trozos de ecmwf_ifs025 del 06.4"
     if not Path(autorizada).exists():
         return "", "archive completo; la parte C espera a que cierre la fase A del 06.4"
     n = len(pendientes("previous_runs", raw))
     return ("previous_runs", f"parte C: faltan {n} trozos") if n else ("", "todo descargado")
 
 
-def delante_del_ifs(raw=RAW, raw064=None, raw053=None):
-    """Trozos que se descargan antes que ecmwf_ifs025 del 06.4: lluvia del 05.3 y archive de aqui."""
-    return sum(de_otros(raw064, raw053)) + len(pendientes("archive", raw))
+def delante_del_ifs(raw=RAW, raw064=None, raw053=None, autorizada=AUTORIZADA):
+    """Trozos que se descargan antes que ecmwf_ifs025 del 06.4: lluvia del 05.3, archive y, autorizada, la parte C."""
+    c = len(pendientes("previous_runs", raw)) if Path(autorizada).exists() else 0
+    return sum(de_otros(raw064, raw053)) + len(pendientes("archive", raw)) + c
 
 
 def presupuesto(tope, por_hora, now=None, raw=RAW, raw064=None, raw053=None):

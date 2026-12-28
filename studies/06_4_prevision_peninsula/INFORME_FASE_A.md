@@ -240,3 +240,11 @@ De mejor a peor con el modelo, en % de la suma semanal real. El modelo gana a la
 ## Comprobaciones
 
 Segunda cuenta sin el código del estudio: coinciden la PM, la climatología, la persistencia, dos celdas del modelo reentrenadas, las sumas semanales y los intervalos de los bloques (con otra semilla). Ficheros en [`results/fase_a/`](results/fase_a/); también `predictions.csv.gz` (13 MB, como en el 04), con su SHA256 en `interpretation.json`.
+
+## Revisión del director (2026-12-28)
+
+- **Cifras recalculadas** desde `predictions.csv.gz` con código propio: coinciden (HGB_PL 9,72 %, climatología 10,41 %, corrección sencilla 10,54 %; 85 de 126 estaciones).
+- **El veredicto se mantiene.** Quitar las seis peores estaciones baja el modelo a 9,2 % y la climatología a 10,3 %: no depende de unas pocas.
+- **Post hoc, con un rival más duro:** si la climatología se interpola también con las vecinas (125 estaciones, la más cercana a 17 km de mediana), sigue en 12,4 %. El modelo le gana por 2,6 puntos [−3,1; −2,1] y la corrección sencilla por 1,8 [−2,4; −1,3] (IC por estaciones). La salvedad de las vecinas lejanas no cambia la lectura.
+- **Post hoc, idea nueva:** la media de la corrección sencilla y la climatología interpolada da 9,7 %, lo mismo que el modelo, sin aprendizaje automático. Hay que confirmarla con otros datos.
+- **Siguiente:** adenda 1 del estudio 10 (otras regiones, enero) y [adenda 2](../../config/thresholds_estudio_06_4_adenda2.json) de este (fase B).

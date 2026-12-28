@@ -7,7 +7,7 @@ name: estudio064-openmeteo
 #   - tope de 7.000 llamadas ponderadas por dia UTC (3.000 por hora), descontando lo ya gastado ese dia y sin pasar
 #     de medianoche: con la web (~1.660/dia) ningun dia pasa de 9.000 (regla del director, 2026-12-17);
 #   - primero best_match (completo el 2026-12-28); ecmwf_ifs025, que es solo informativo, espera a la lluvia del 05.3 y a
-#     las partes A y B del estudio 10 (Josep, 2026-12-28), y comparte con ellos el presupuesto del dia;
+#     las partes A, B y C del estudio 10 (Josep, 2026-12-28), y comparte con ellos el presupuesto del dia;
 #   - crudos como .tar en la release datos-06-4; en git solo el manifiesto y data/assets.csv (SHA256).
 # Total previsto: ~85.500 llamadas ponderadas (754 trozos estacion-anio), ~12 dias.
 
