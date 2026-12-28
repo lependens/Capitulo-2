@@ -61,7 +61,9 @@
       error_prev_pen: "Previsión experimental: en las pruebas falló un 10,5 % de media por semana, parecido a la media histórica de una estación en el mismo sitio.",      // el de contrato_v1/regiones.json (lo comprueba un test)
       error_prev_zona: "previsión experimental, sin error conocido",
       error_hoy_zona: "previsión experimental, sin error conocido en los días que faltan",
-      error_ref_pen: "media 2004–2019 de la estación SIAR más cercana; sin error medido",
+      error_ref_pen: "13,5 % de error medio semanal en una primera prueba",
+      error_ref_est_pen: "10,4 % de error medio semanal en una primera prueba",      // el punto es la propia estacion
+      error_ref_zona: "media 2004–2019 de la estación SIAR más cercana; sin error medido",
       fuera_alto_pen: "Este punto está a {a} m, por encima de la estación más alta del modelo ({max} m) y a más de 100 km de cualquier estación. El resultado es orientativo: aquí no conocemos su error.",
       fuera_bajo_pen: "Este punto está a {a} m, por debajo del límite comprobado en Andalucía y Extremadura ({min} m). El resultado es orientativo: aquí no conocemos su error.",
       nota_800: "Este punto está a {a} m. Por encima de 800 m, el error está comprobado con solo 7 estaciones.",
@@ -199,7 +201,9 @@
       error_prev_pen: "Previsió experimental: en les proves va fallar un 10,5 % de mitjana per setmana, semblant a la mitjana històrica d'una estació al mateix lloc.",
       error_prev_zona: "previsió experimental, sense error conegut",
       error_hoy_zona: "previsió experimental, sense error conegut als dies que falten",
-      error_ref_pen: "mitjana 2004–2019 de l'estació SIAR més propera; sense error mesurat",
+      error_ref_pen: "13,5 % d'error mitjà setmanal en una primera prova",
+      error_ref_est_pen: "10,4 % d'error mitjà setmanal en una primera prova",      // el punto es la propia estacion
+      error_ref_zona: "mitjana 2004–2019 de l'estació SIAR més propera; sense error mesurat",
       fuera_alto_pen: "Aquest punt és a {a} m, per damunt de l'estació més alta del model ({max} m) i a més de 100 km de qualsevol estació. El resultat és orientatiu: aquí no en coneixem l'error.",
       fuera_bajo_pen: "Aquest punt és a {a} m, per davall del límit comprovat a Andalusia i Extremadura ({min} m). El resultat és orientatiu: aquí no en coneixem l'error.",
       nota_800: "Aquest punt és a {a} m. Per damunt de 800 m, l'error està comprovat amb només 7 estacions.",
@@ -496,7 +500,7 @@
     h.push("<table class='res'><caption>" + t("esta_semana") + " (" + datos.dias_semana[0] + " – " + datos.dias_semana[6] + ")</caption>");
     h.push(fila(t("v_lunes"), p.semana_lunes ? fmt(sLun, 1) + " mm" : "—", p.semana_lunes ? err(t("error_prev")) : t("no_lunes")));
     h.push(fila(t("v_hoy") + "<br><span class='nota'>" + t("v_hoy_det", { e: nEst, p: nPrev }) + "</span>", fmt(sHoy, 1) + " mm", err(t("error_hoy"))));
-    h.push(fila(t("ref"), fmt(sRef, 1) + " mm", err(t("error_ref"))));
+    h.push(fila(t("ref"), fmt(sRef, 1) + " mm", err(t(esEst && region === "peninsula" ? "error_ref_est" : "error_ref"))));
     var fuSem = fuentesLluvia(p.lluvia_semana_fuente, false);
     if (fuSem.txt) {
       var lSem = (p.lluvia_semana || []).reduce(function (a, v) { return a + (typeof v === "number" ? v : 0); }, 0);
