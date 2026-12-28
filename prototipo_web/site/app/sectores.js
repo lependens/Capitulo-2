@@ -6,7 +6,8 @@
  *  - Copa: el Kc de los arboles baja si la copa cubre menos suelo que el de la tabla (cultivos.js).
  *  - Riego ya apuntado esta semana: se descuenta (en mm brutos) y lo que falta se reparte en los dias que quedan.
  *    Lo regado la semana pasada no entra: se supone que cubrio lo que tocaba, como en la pagina de datos.
- *  - Horas de cada riego = litros / caudal / numero de riegos de la semana, redondeadas a 5 minutos.
+ *  - Horas de cada riego = litros / caudal / numero de riegos de la semana, redondeadas a 5 minutos
+ *    (a 1 minuto si son menos de 30: en riegos cortos, 5 minutos de mas pueden ser el doble de agua).
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("../balance.js"), require("./cultivos.js"));
@@ -64,6 +65,10 @@
 
   function num(x) { var v = parseFloat(String(x).replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; }
 
+  // Eficiencia escrita por el usuario, en %. Fuera de 30-100 se ignora: «0,9» por «90» pediria cien veces mas agua
+  function eficiencia(x) { x = num(x); return x >= 30 && x <= 100 ? x : 0; }
+  function redondear(m) { return m < 30 ? Math.max(1, Math.round(m)) : Math.round(m / 5) * 5; }
+
   function instalacion(s) {
     if (s.sistema === "superficie") return { m2: num(s.sup), lh: num(s.q) * 1000 };
     return { m2: num(s.a) * num(s.b), lh: (s.sistema === "goteo" ? num(s.g) : 1) * num(s.q) };
@@ -96,7 +101,7 @@
     out.provisional = ((siar ? [] : p.lluvia_pasada_fuente || []).concat(p.lluvia_semana_fuente || []))
       .some(function (c) { return c === "S" || c === "O"; });
     if (!kn.some(function (k) { return k !== null; })) { out.estado = "sin_cultivo"; return out; }
-    var ef = s.ef > 0 ? s.ef / 100 : Balance.EFICIENCIAS[s.sistema], inst = instalacion(s);
+    var ef = eficiencia(s.ef) / 100 || Balance.EFICIENCIAS[s.sistema], inst = instalacion(s);
     var r = Balance.semanaEnCurso({
       et0Pasada: siar ? siar.et0 : p.et0_pasada, lluviaPasada: siar ? siar.lluvia : p.lluvia_pasada, kcPasada: kcs(datos, s, cu, datos.dias_pasada),
       raw: Balance.raw(cu, datos.suelos[s.suelo || "franco_arenoso"]),
@@ -117,7 +122,7 @@
     }
     out.litros = falta * inst.m2;
     out.minutosSemana = out.litros / inst.lh * 60;
-    out.minutos = Math.max(5, Math.round(out.minutosSemana / out.n / 5) * 5);
+    out.minutos = redondear(out.minutosSemana / out.n);
     out.estado = "riega";
     return out;
   }
@@ -161,7 +166,7 @@
           return s && propia(PARTIDA, s.cultivo) && propia(Balance.EFICIENCIAS, s.sistema) && Array.isArray(s.dias) && s.dias.length === 7;
         }).map(function (s, i) {
           return { id: /^[a-z0-9]{1,20}$/.test(s.id) ? s.id : "s" + i, copa: Cultivos.COPAS.indexOf(+s.copa) >= 0 ? +s.copa : 0,
-            ef: num(s.ef) >= 10 && num(s.ef) <= 100 ? num(s.ef) : 0, inicio: /^\d{4}-\d\d-\d\d$/.test(s.inicio) && !isNaN(Date.parse(s.inicio)) ? s.inicio : "",
+            ef: eficiencia(s.ef), inicio: /^\d{4}-\d\d-\d\d$/.test(s.inicio) && !isNaN(Date.parse(s.inicio)) ? s.inicio : "",
             cultivo: s.cultivo, sistema: s.sistema, a: num(s.a), b: num(s.b), g: num(s.g), q: num(s.q), sup: num(s.sup),
             fase: ["calendario", "inicial", "desarrollo", "media", "final", "fuera"].indexOf(s.fase) >= 0 ? s.fase : "calendario",
             suelo: s.suelo === "franco_arcilloso" ? s.suelo : "franco_arenoso", dias: s.dias.map(Boolean) };
@@ -170,5 +175,5 @@
   }
 
   return { REGIONES: REGIONES, PARTIDA: PARTIDA, plan: plan, puntoDe: puntoDe, regionDe: regionDe, instalacion: instalacion, wkt: wkt,
-           dias: dias, sectorNuevo: sectorNuevo, limpiar: limpiar, MM_MINIMO: MM_MINIMO };
+           dias: dias, eficiencia: eficiencia, sectorNuevo: sectorNuevo, limpiar: limpiar, MM_MINIMO: MM_MINIMO };
 });

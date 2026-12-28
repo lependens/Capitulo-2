@@ -31,12 +31,12 @@
   };
   var ANUALES = { tomate_verano: 1, patata: 1, cebolla: 1, lechuga: 1, pimiento: 1, melon: 1, sandia: 1, calabacin: 1, maiz: 1 };
   /* Copa. ref = suelo cubierto al que se refiere el Kc de la tabla; h = altura (T12).
-   * Citricos: T12 da Kc para 20, 50 y 70 % de copa, y se interpola. El resto: factor de la ec. 98 de FAO-56 relativo al de ref,
+   * Citricos: T12 da Kc y T22 raices (extremo inferior) para 20, 50 y 70 % de copa, y se interpola. El resto: factor de la ec. 98 de FAO-56 relativo al de ref,
    * con Kc minimo 0,15. La ec. 98 es para Kcb; usarla con el Kc unico es una simplificacion de esta app, sin validar en campo. */
   var ARBOLES = { citricos: {}, almendro: { ref: 0.7, h: 5 }, olivo: { ref: 0.5, h: 4 }, frutal_hueso: { ref: 0.7, h: 3 },
     frutal_pepita: { ref: 0.7, h: 4 }, aguacate: { ref: 0.7, h: 3 } };
   var COPAS = [20, 35, 50, 70];
-  var CIT = [[20, 0.50, 0.45, 0.55], [50, 0.65, 0.60, 0.65], [70, 0.70, 0.65, 0.70]];
+  var CIT = [[20, 0.50, 0.45, 0.55, 0.8], [50, 0.65, 0.60, 0.65, 1.1], [70, 0.70, 0.65, 0.70, 1.2]];
 
   function kd(f, h) { return Math.min(1, 2 * f, Math.pow(f, 1 / (1 + h))); }
   function conCopa(clave, cultivo, copa) {
@@ -45,7 +45,7 @@
     var o = Object.assign({}, cultivo);
     if (clave === "citricos") {
       var x = Math.max(20, Math.min(70, copa)), i = x <= 50 ? 0 : 1, w = (x - CIT[i][0]) / (CIT[i + 1][0] - CIT[i][0]);
-      ["Kc_ini", "Kc_mid", "Kc_end"].forEach(function (k, j) { o[k] = CIT[i][j + 1] + w * (CIT[i + 1][j + 1] - CIT[i][j + 1]); });
+      ["Kc_ini", "Kc_mid", "Kc_end", "Zr_m"].forEach(function (k, j) { o[k] = CIT[i][j + 1] + w * (CIT[i + 1][j + 1] - CIT[i][j + 1]); });
       return o;
     }
     var f = Math.min(1, kd(copa / 100, a.h) / kd(a.ref, a.h));

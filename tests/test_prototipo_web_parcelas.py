@@ -106,6 +106,7 @@ class Calculo(unittest.TestCase):
         cit = self.js("[0,20,35,50,70].map(x=>C.conCopa('citricos',{Kc_ini:.7,Kc_mid:.65,Kc_end:.7},x).Kc_mid)")
         for a, b in zip(cit, (.65, .45, .525, .60, .65)):       # T12: 20, 50 y 70 % de copa
             self.assertAlmostEqual(a, b)
+        self.assertEqual(self.js("[0,20,50,70].map(x=>C.conCopa('citricos',{Zr_m:1.2},x).Zr_m)"), [1.2, .8, 1.1, 1.2])   # T22
         alm = self.js("[0,20,35,50,70].map(x=>C.conCopa('almendro',{Kc_ini:.4,Kc_mid:.9,Kc_end:.65,Kc_fuera_temporada:.2},x).Kc_mid)")
         self.assertAlmostEqual(alm[0], .9)
         self.assertAlmostEqual(alm[4], .9)
@@ -138,6 +139,13 @@ class Calculo(unittest.TestCase):
 
     def test_eficiencia_propia(self):
         self.assertAlmostEqual(self.js("S.plan(d,'baleares',p,Object.assign({},s,{ef:80})).bruta"), 22.5)
+        # «0,9» en vez de 90 pedia cien veces mas agua: fuera de 30-100 se usa la habitual (90 %)
+        self.assertEqual(self.js("[.9,9,120].map(x=>S.plan(d,'baleares',p,Object.assign({},s,{ef:x})).minutos)"), [150] * 3)
+        self.assertEqual(self.js("S.limpiar({parcelas:[{id:'a',lat:39.6,lon:2.9,sectores:[Object.assign({},s,{ef:.9})]}]})[0].sectores[0].ef"), 0)
+
+    def test_riegos_cortos_al_minuto(self):
+        # 20 mm en 0,15 m2 = 3 L; con un gotero de 10 L/h son 18 min en 5 riegos: 4 min cada uno, no 5
+        self.assertEqual(self.js("S.plan(d,'baleares',p,Object.assign({},s,{a:.5,b:.3,g:1,q:10})).minutos"), 4)
 
     def test_cuaderno(self):
         a = "{id:'a',tipo:'riego',fecha:'2027-06-14',p:'p1',s:'s0',parcela:'=X;1',cultivo:'citricos',sigpac:'7:1',min:150,mm:4}"
