@@ -122,6 +122,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # la prevision cruda de las 126 estaciones se conserva (06.4, fase B); el resto de lo crudo, solo 7 dias
+          [ -f prototipo_web/datos/semanas_peninsula/manifest.csv ] && python tools/guardar_prevision_126.py prototipo_web/datos/semanas_peninsula || true
+          git add studies/06_4_prevision_peninsula/data/raw_om_diario 2>/dev/null || true
           git add prototipo_web/site/data/peninsula 2>/dev/null || true
           git commit -m "data: registro de la peninsula $(date -u +%F)" || exit 0
           for i in 1 2 3; do

@@ -1,0 +1,55 @@
+name: rescate-prevision-126
+
+# Una sola vez: pasa al repo la prevision cruda de las 126 estaciones que la web guardo como artefacto de 7 dias desde
+# el 22-12-2026 (el primero caduca el 28-12). Desde entonces la guarda cada dia prototipo_web.yml. Se lanza al fusionar.
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/rescate_prevision_126.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  rescate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Descargar los artefactos vivos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/a"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select((.name | startswith("peninsula-cruda-")) and (.expired | not)) | .id' > ids.txt
+          test -s ids.txt
+          while read -r id; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/a/$id.zip"
+            unzip -q "$RUNNER_TEMP/a/$id.zip" -d "$RUNNER_TEMP/a/$id"
+          done < ids.txt
+          rm ids.txt
+      - name: Guardar las estaciones
+        run: python tools/guardar_prevision_126.py $(find "$RUNNER_TEMP/a" -name manifest.csv -exec dirname {} \; | sort)
+      - name: Subir
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/06_4_prevision_peninsula/data/raw_om_diario
+          git diff --cached --quiet && exit 0
+          git commit -m "data: prevision Open-Meteo de las 126 (rescate de artefactos)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1

@@ -9,3 +9,4 @@ prototipo_web/datos/semanas/manifest.csv merge=union
 studies/06_4_prevision_peninsula/data/assets.csv merge=union
 studies/06_4_prevision_peninsula/data/raw_ecmwf/manifest.csv merge=union
 studies/06_4_prevision_peninsula/data/raw_om/manifest.csv merge=union
+studies/06_4_prevision_peninsula/data/raw_om_diario/manifest.csv merge=union
