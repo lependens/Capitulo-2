@@ -96,3 +96,10 @@ Pendiente, por prioridad:
 - [ ] Usar la superficie de SIGPAC para dar los m³ de toda la parcela.
 - [ ] Fitosanitarios y SIEX: no empezar sin confirmar los requisitos con un técnico.
 - [ ] Más regiones: Castilla-La Mancha y Murcia son las primeras candidatas (07 y 07.1). Galicia necesita modelo propio. Ninguna se sirve sin comprobarla con sus estaciones.
+
+Revisión del PR #300 (28-12). Decisiones de cálculo que quedan para el director o el agrónomo:
+- [ ] **Raíces de los cultivos recién sembrados.** La reserva de lluvia usa la raíz adulta desde el primer día. Después de una lluvia fuerte puede decir «no hace falta regar» a una plántula. Lechuga: 11,7 mm de reserva; con 15 cm de raíz serían 5,9. Maíz: 71,5 frente a 10,7. Propuesta: que la raíz crezca de 0,15 m a la adulta durante las fases inicial y de desarrollo.
+- [ ] **Raíces de los árboles jóvenes** que no son cítricos: siguen con la de adulto.
+- [ ] **Kc inicial con goteo** en hortalizas: el de la tabla 12 supone todo el suelo mojado; con goteo se moja una parte y puede pedir agua de más.
+- [ ] **Viña joven:** no se ajusta por copa ni se avisa.
+- [ ] **Riego de la semana pasada:** si no se cubrió lo que tocaba, el déficit no pasa a esta semana.
