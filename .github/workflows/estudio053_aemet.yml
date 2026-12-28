@@ -1,0 +1,60 @@
+name: estudio053-aemet
+
+# Estudio 05.3: pluviometros AEMET (fase 0 y climatologia diaria 2020-01-01 a 2026-10-31). No compara nada con SIAR.
+# La clave sale del secreto AEMET_API_KEY y solo viaja en la cabecera (tools/download_053.py). Repetible: solo pide lo
+# que falta. Lanzamiento:
+#   gh api repos/lependens/Capitulo-2/dispatches -f event_type=estudio053-aemet -F 'client_payload[que]=fase0'   (o diarios)
+on:
+  repository_dispatch:
+    types: [estudio053-aemet]
+  workflow_dispatch:
+    inputs:
+      que:
+        type: choice
+        options: [fase0, diarios]
+        default: fase0
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio053-aemet
+  cancel-in-progress: false
+
+jobs:
+  aemet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      QUE: ${{ github.event.client_payload.que || inputs.que || 'fase0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar
+        id: d
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: |
+          case "$QUE" in fase0|diarios) ;; *) echo "que no valido"; exit 1 ;; esac
+          python -u tools/download_053.py "$QUE" --crudos "$RUNNER_TEMP/crudos"
+      - name: Respuestas completas (artefacto, 90 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aemet-053-crudos-${{ github.run_id }}
+          path: ${{ runner.temp }}/crudos
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Guardar
+        if: always()
+        run: |
+          mkdir -p data/raw_053
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw_053
+          if git diff --cached --quiet; then echo "nada nuevo"; exit 0; fi
+          git commit -m "data: pluviometros AEMET del 05.3, $QUE ((c) AEMET)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          echo "no se ha podido publicar"; exit 1
