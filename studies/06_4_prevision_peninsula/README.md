@@ -90,6 +90,8 @@ Decisiones de implementación (lo que el JSON no concreta):
 
 **Aviso para el director, antes de ver resultados:** el margen del 5 % son ±5 puntos sobre errores que en Baleares fueron del 8–9 %. Con ese margen, el modelo podría tener bastante menos error (por ejemplo, 5 % frente a 9 %) y la regla serviría igualmente RAW_AHC. No se cambia nada de lo congelado; si se quiere otro margen, hace falta una adenda antes de `calcular`.
 
+**Adenda 1 (2026-12-28, antes de calcular):** [`thresholds_estudio_06_4_adenda1.json`](../../config/thresholds_estudio_06_4_adenda1.json). Las hipótesis se informan con sus criterios originales. Para elegir qué se sirve, el modelo tiene que ganar a la corrección sencilla por **al menos 1,5 puntos** (unos 0,05 mm/día) y con solidez; si no, se sirve la sencilla.
+
 ### Criterio para emisiones recuperadas (fijado el 2026-12-16, antes de ver resultados de la fase B)
 
 - **Análisis principal:** solo emisiones capturadas en su ventana normal (lo que la web habría podido mostrar ese día). **Ventana normal** (precisado el 2026-12-17, PR #237 de capturas): `fetched_at_utc` ≤ hora base de la emisión + 24 h, sea cual sea el intento que la capturó; con eso la D+1 sigue siendo previsión de futuro. Más tarde de 24 h = recuperada. Las recuperadas después de una réplica de ECMWF no cuentan; las dos del 14-12 quedan como huecos.
