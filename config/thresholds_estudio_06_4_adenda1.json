@@ -1,0 +1,18 @@
+{
+ "_comment": "Adenda 1 del estudio 06.4, fase A (2026-12-28). Se congela al fusionar el PR que la crea, ANTES de calcular ningún error con previsiones reales de la península: el código (PR #317) se niega a hacerlo mientras falte descarga y solo se ha probado con datos inventados. No cambia thresholds_estudio_06_4.json.",
+ "version": "06.4-adenda1",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "motivo": "El margen de H64_3 (5 % de la suma semanal, es decir ±5 puntos) es más de la mitad del error que se espera (8-9 % en Baleares, 04 fase A). Serviría la corrección sencilla aunque el modelo tuviera la mitad de error. Lo detectó el chat del 06.4 con datos inventados.",
+ "que_no_cambia": "H64_1, H64_2 y H64_3 se calculan y se informan con sus criterios originales, incluido el veredicto de H64_3 con ±5 puntos.",
+ "que_cambia": "Solo qué método se sirve en la web: sustituye al punto (2) de regla_interpretacion.",
+ "umbral_practico_puntos": 1.5,
+ "justificacion_umbral": "Equivale a unos 0,05 mm/día (0,35 mm/semana sobre una suma media de unos 23-25 mm), la diferencia mínima que el proyecto considera útil en sus comparaciones de Baleares.",
+ "regla_servicio": [
+  "1. Se sirve HGB_PL solo si cumple las dos: HGB_PL - RAW_AHC <= -1,5 puntos en la estimación, y su IC 95 % queda por debajo de 0 en los tres esquemas (estación-mes, semana de red y jerárquico).",
+  "2. En cualquier otro caso se sirve RAW_AHC, más sencillo.",
+  "3. Si el elegido no gana a la climatología con solidez y el otro sí, se sirve el otro.",
+  "4. Si ninguno gana a la climatología con solidez, vale el punto (3) de la regla original: climatología como referencia y previsión experimental."
+ ],
+ "informe": "Se dice siempre cuántos puntos de error se pierden o se ganan con el método servido, y qué habría salido con la regla original.",
+ "estudio_10": "La parte C del estudio 10 usa el método que salga de esta regla."
+}

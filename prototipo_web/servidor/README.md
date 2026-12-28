@@ -115,6 +115,23 @@ Instalado el 2026-12-12 desde Cockpit (repo del servidor: `/home/josep/capitulo-
 5 2 * * * TZ=Europe/Madrid /usr/bin/flock -n /tmp/siar-peninsula.lock /usr/bin/python3 /home/josep/capitulo-2-sonda/tools/siar_peninsula.py >> /home/josep/siar-peninsula.log 2>&1 # SIAR_PENINSULA
 ```
 
+## SIAR diario de Murcia y Castilla-La Mancha (preparado el 28-12; NO instalado)
+
+El mismo script con `--zona murcia_clm`: las 68 estaciones activas del estudio 07 (29 de Murcia y 39 de Castilla-La Mancha), en `data/raw/siar_murcia_clm/`. SIAR Sync, O1 y la captura de Andalucía y Extremadura no se tocan.
+
+- **Cuándo:** a las 03:05 UTC, una hora después de la otra y antes del minuto 41 de O1. Bloqueo `flock` propio.
+- **Cuánto:** 8 consultas diarias más el barrido, 13 o menos cada noche, y unos 770 registros como máximo. Murcia tiene 40 estaciones en SIAR: solo cabe un día por consulta y su barrido se reparte en siete noches. La primera noche recupera 12 días.
+- **Sin comprobar:** que SIAR acepte `MU`, `AB`, `CR`, `CU`, `GU` y `TO` como código de provincia, como acepta los de Andalucía y Extremadura. Lo dice la prueba.
+
+```bash
+cd /home/josep/capitulo-2-sonda && git pull --rebase --autostash -q
+/usr/bin/python3 tools/siar_peninsula.py --zona murcia_clm --no-push     # prueba, unos 30 minutos: lanzarla en el minuto 47
+tail -40 data/raw/siar_murcia_clm/consultas.csv                          # todas con http 200 y filas > 0
+crontab -l > ~/crontab.antes-murcia-clm-$(date +%F)
+( crontab -l; echo '5 3 * * * TZ=Europe/Madrid /usr/bin/flock -n /tmp/siar-murcia-clm.lock /usr/bin/python3 /home/josep/capitulo-2-sonda/tools/siar_peninsula.py --zona murcia_clm >> /home/josep/siar-murcia-clm.log 2>&1 # SIAR_MURCIA_CLM' ) | crontab -
+crontab -l
+```
+
 ## Fase 1b (todavía no)
 
 El servidor aportará los datos SIAR de la semana para mostrarlos en las estaciones y, cuando lo decidan O1 y L25, la

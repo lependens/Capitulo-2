@@ -1,3 +1,5 @@
 raw_ecmwf/*
 !raw_ecmwf/manifest.csv
 *.tar
+raw_om/*
+!raw_om/manifest.csv

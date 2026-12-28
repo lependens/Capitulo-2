@@ -17,6 +17,7 @@ Salida: data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv (columnas de la sonda O1
 
     python3 tools/siar_peninsula.py              # en el servidor (cron 02:05)
     python3 tools/siar_peninsula.py --no-push    # prueba sin subir
+    python3 tools/siar_peninsula.py --zona murcia_clm   # Murcia y Castilla-La Mancha (cron 03:05; ver configurar)
 """
 from __future__ import annotations
 
@@ -40,6 +41,7 @@ DIAS_ATRAS = (3, 1)          # hoy-3 .. hoy-1
 REPESCA = (12, 4)           # hoy-12 .. hoy-4: provincias y dias sin ninguna fila
 BARRIDO = (35, 4)           # hoy-35 .. hoy-4
 BARRIDO_DIA = {0: ("SE",), 1: ("BA",), 2: ("CC",), 3: ("J",), 4: ("AL", "CA"), 5: ("CO", "GR"), 6: ("H", "MA")}
+BARRIDO_PARTIDO = ()         # provincias tan grandes que el barrido se reparte: 1 de cada 7 tramos cada noche
 CATALOGO = ROOT / "studies/06_andalucia_extremadura/data/catalogo_estaciones.csv"
 MARGEN = 1000
 MAX_REG_PETICION = 70       # de los 100 por minuto de la cuenta
@@ -54,6 +56,21 @@ ESTADO_COLS = ["run_id", "inicio_utc", "fin_utc", "hora_local", "estado", "barri
 def estaciones():
     """Las 126 estaciones de entrenamiento de M* (06.1), que ya excluye J01."""
     return sorted(json.loads(FICHA_MSTAR.read_text(encoding="utf-8"))["entrenamiento"]["estaciones"])
+
+
+def configurar(zona):
+    """Murcia y Castilla-La Mancha: las 68 estaciones activas del 07, en su propia carpeta.
+
+    Murcia tiene 40 estaciones en SIAR: solo cabe un dia por consulta, y su barrido (32 dias) se reparte."""
+    global RAW_REL, CATALOGO, BARRIDO_DIA, BARRIDO_PARTIDO, estaciones
+    if zona != "murcia_clm":
+        raise SystemExit(f"zona desconocida: {zona}")
+    RAW_REL = "data/raw/siar_murcia_clm"
+    CATALOGO = ROOT / "studies/07_validacion_externa/data/catalogo_estaciones.csv"
+    BARRIDO_DIA = {0: ("AB",), 1: ("CR",), 2: ("CU",), 3: ("TO",), 4: ("GU",), 5: (), 6: ()}
+    BARRIDO_PARTIDO = ("MU",)
+    fichas = [ROOT / f"prototipo_web/zonas/{z}.json" for z in ("murcia", "castilla_la_mancha")]
+    estaciones = lambda: sorted(c for f in fichas for c in json.loads(f.read_text(encoding="utf-8"))["estaciones"])  # noqa: E731
 
 
 def provincias(ests):
@@ -128,6 +145,10 @@ def peticiones(raw, hoy, ests):
     for p in BARRIDO_DIA[hoy.weekday()]:
         if p in provs:
             anadir("barrido", p, hoy - timedelta(days=BARRIDO[0]), hoy - timedelta(days=BARRIDO[1]))
+    for p in BARRIDO_PARTIDO:                      # en 7 noches seguidas pasan todos los dias de la ventana
+        if p in provs:
+            ts = tramos(hoy - timedelta(days=BARRIDO[0]), hoy - timedelta(days=BARRIDO[1]), max(act.get(p, 0), len(provs[p])))
+            out += [("barrido", p, a, b, provs[p]) for i, (a, b) in enumerate(ts) if i % 7 == hoy.weekday()]
     return out
 
 
@@ -257,7 +278,10 @@ def main(argv=None):
     ap.add_argument("--env-file", default=server.ENV_FILE)
     ap.add_argument("--capitulo1", default=server.CAPITULO1)
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--zona", default="")
     a = ap.parse_args(argv)
+    if a.zona:
+        configurar(a.zona)
     server.check_worker(a.capitulo1)
     os.environ.update(server.load_credentials(a.env_file))
     if not a.no_push:
@@ -267,7 +291,7 @@ def main(argv=None):
         print(capturar(probe.load_worker(a.capitulo1), Path(a.repo) / RAW_REL))
     except Exception as exc:  # noqa: BLE001  (ya anotado en estado.csv: se publica antes de fallar)
         error = exc
-    ok = True if a.no_push else server.publish(a.repo, raw_rel=RAW_REL, stamp=probe.utc_now().strftime("%Y-%m-%d-%H%M") + " peninsula")
+    ok = True if a.no_push else server.publish(a.repo, raw_rel=RAW_REL, stamp=probe.utc_now().strftime("%Y-%m-%d-%H%M") + (f" {a.zona}" if a.zona else " peninsula"))
     if error is not None:
         raise error
     return 0 if ok else 1

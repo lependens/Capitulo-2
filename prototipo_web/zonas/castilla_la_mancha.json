@@ -1,0 +1,391 @@
+{
+ "que": "Castilla-La Mancha: M* del 06.1 sin reentrenar + IDW; estaciones y error del estudio 07",
+ "zona": "castilla_la_mancha",
+ "nombre": "Castilla-La Mancha",
+ "m_estrella": {
+  "fichero": "studies/06_1_limpieza_hgb/modelo/m_estrella.joblib",
+  "sha256": "16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154",
+  "modelo": "B6_SIN_ALT_2017",
+  "entradas": [
+   "et0_om_mm",
+   "tmax_c",
+   "tmin_c",
+   "shortwave_sum_mj_m2",
+   "wind10_mean_ms",
+   "wind10_max_ms",
+   "rh_mean_pct",
+   "rh_max_pct",
+   "rh_min_pct",
+   "doy_sin",
+   "doy_cos",
+   "Ra"
+  ],
+  "reproducido": "predicciones identicas (dif 0,0)"
+ },
+ "entorno": {
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3"
+ },
+ "ahc_mensual": {
+  "valores": {
+   "1": 0.7655,
+   "2": 0.8249,
+   "3": 0.90927,
+   "4": 0.92484,
+   "5": 0.93908,
+   "6": 0.9368,
+   "7": 0.9209,
+   "8": 0.91259,
+   "9": 0.8962,
+   "10": 0.83471,
+   "11": 0.78809,
+   "12": 0.73542
+  },
+  "como": "media entre estaciones del coeficiente mensual sum(x*y)/sum(x^2) (lc.ahc_by_station + mean_coefs) con el pool limpio, 2017-2019",
+  "nota": "de Andalucia y Extremadura, transferido: no ha visto estas estaciones"
+ },
+ "error_et0": {
+  "valor_pct": 9.0,
+  "metrica": "MAE de la suma semanal, % de la ET0 semanal media",
+  "metodo": "media_M_estrella",
+  "periodo": "2020-2025",
+  "estudio": "07",
+  "estaciones": 40,
+  "mae_sem_pct": 8.991508
+ },
+ "dominio": {
+  "altitud_min_m": 365.0,
+  "altitud_max_m": 1109.0,
+  "radio_comprobado_km": 0,
+  "estaciones_sobre_800_m": [
+   "AB07",
+   "CR11",
+   "CU05",
+   "CU09",
+   "GU05"
+  ],
+  "regla": "altitudes de las estaciones con las que se midio el error en la zona; fuera, sin error conocido"
+ },
+ "grupos": {
+  "metodo": "ninguno: M* no ha visto estas estaciones",
+  "por_estacion": {
+   "AB02": 0,
+   "AB03": 0,
+   "AB05": 0,
+   "AB06": 0,
+   "AB07": 0,
+   "AB08": 0,
+   "AB09": 0,
+   "AB10": 0,
+   "CR01": 0,
+   "CR03": 0,
+   "CR04": 0,
+   "CR05": 0,
+   "CR07": 0,
+   "CR08": 0,
+   "CR09": 0,
+   "CR10": 0,
+   "CR11": 0,
+   "CU01": 0,
+   "CU02": 0,
+   "CU03": 0,
+   "CU04": 0,
+   "CU05": 0,
+   "CU07": 0,
+   "CU08": 0,
+   "CU09": 0,
+   "GU02": 0,
+   "GU03": 0,
+   "GU05": 0,
+   "GU06": 0,
+   "GU09": 0,
+   "TO01": 0,
+   "TO04": 0,
+   "TO05": 0,
+   "TO07": 0,
+   "TO08": 0,
+   "TO09": 0,
+   "TO10": 0,
+   "TO11": 0,
+   "TO12": 0
+  }
+ },
+ "estaciones_de_baja": {
+  "AB01": "2025-06-17"
+ },
+ "estaciones": {
+  "AB02": {
+   "lat": 39.2661,
+   "lon": -2.6569,
+   "alt": 705.0,
+   "nombre": "Juanaco",
+   "grupo": 0
+  },
+  "AB03": {
+   "lat": 38.9031,
+   "lon": -1.1075,
+   "alt": 679.0,
+   "nombre": "Almansa",
+   "grupo": 0
+  },
+  "AB05": {
+   "lat": 38.9492,
+   "lon": -1.9017,
+   "alt": 689.0,
+   "nombre": "Albacete",
+   "grupo": 0
+  },
+  "AB06": {
+   "lat": 38.6228,
+   "lon": -1.4956,
+   "alt": 659.0,
+   "nombre": "Ontur",
+   "grupo": 0
+  },
+  "AB07": {
+   "lat": 38.7992,
+   "lon": -1.7542,
+   "alt": 829.0,
+   "nombre": "Pozo Cañada",
+   "grupo": 0
+  },
+  "AB08": {
+   "lat": 39.0997,
+   "lon": -2.0142,
+   "alt": 696.0,
+   "nombre": "La Gineta",
+   "grupo": 0
+  },
+  "AB09": {
+   "lat": 39.1644,
+   "lon": -1.7697,
+   "alt": 680.0,
+   "nombre": "Motilleja",
+   "grupo": 0
+  },
+  "AB10": {
+   "lat": 38.7344,
+   "lon": -0.9797,
+   "alt": 563.0,
+   "nombre": "Caudete",
+   "grupo": 0
+  },
+  "CR01": {
+   "lat": 39.21,
+   "lon": -3.2,
+   "alt": 652.0,
+   "nombre": "Alcázar de San Juan",
+   "grupo": 0
+  },
+  "CR03": {
+   "lat": 39.2342,
+   "lon": -4.2306,
+   "alt": 610.0,
+   "nombre": "Porzuna",
+   "grupo": 0
+  },
+  "CR04": {
+   "lat": 39.0422,
+   "lon": -3.9894,
+   "alt": 619.0,
+   "nombre": "Ciudad Real",
+   "grupo": 0
+  },
+  "CR05": {
+   "lat": 38.9492,
+   "lon": -3.6214,
+   "alt": 641.0,
+   "nombre": "Bolaños",
+   "grupo": 0
+  },
+  "CR07": {
+   "lat": 39.0761,
+   "lon": -3.0575,
+   "alt": 702.0,
+   "nombre": "Argamasilla de Alba",
+   "grupo": 0
+  },
+  "CR08": {
+   "lat": 39.3789,
+   "lon": -3.3303,
+   "alt": 641.0,
+   "nombre": "Herencia",
+   "grupo": 0
+  },
+  "CR09": {
+   "lat": 39.0083,
+   "lon": -3.6928,
+   "alt": 631.0,
+   "nombre": "Daimiel",
+   "grupo": 0
+  },
+  "CR10": {
+   "lat": 39.1228,
+   "lon": -3.3536,
+   "alt": 646.0,
+   "nombre": "Manzanares",
+   "grupo": 0
+  },
+  "CR11": {
+   "lat": 38.6969,
+   "lon": -2.8814,
+   "alt": 883.0,
+   "nombre": "Montiel",
+   "grupo": 0
+  },
+  "CU01": {
+   "lat": 39.3639,
+   "lon": -2.2956,
+   "alt": 717.0,
+   "nombre": "El Sanchón",
+   "grupo": 0
+  },
+  "CU02": {
+   "lat": 39.4731,
+   "lon": -2.7589,
+   "alt": 700.0,
+   "nombre": "Pedernoso",
+   "grupo": 0
+  },
+  "CU03": {
+   "lat": 39.4547,
+   "lon": -2.0914,
+   "alt": 703.0,
+   "nombre": "El Picazo",
+   "grupo": 0
+  },
+  "CU04": {
+   "lat": 40.1158,
+   "lon": -2.9362,
+   "alt": 690.0,
+   "nombre": "Barajas de Melo",
+   "grupo": 0
+  },
+  "CU05": {
+   "lat": 40.0283,
+   "lon": -1.65,
+   "alt": 1035.0,
+   "nombre": "Cañete",
+   "grupo": 0
+  },
+  "CU07": {
+   "lat": 40.4133,
+   "lon": -2.3247,
+   "alt": 795.0,
+   "nombre": "Villaconejos de Trabaque",
+   "grupo": 0
+  },
+  "CU08": {
+   "lat": 39.4044,
+   "lon": -1.8469,
+   "alt": 776.0,
+   "nombre": "Villanueva de la Jara",
+   "grupo": 0
+  },
+  "CU09": {
+   "lat": 40.1525,
+   "lon": -2.1414,
+   "alt": 939.0,
+   "nombre": "Mariana",
+   "grupo": 0
+  },
+  "GU02": {
+   "lat": 40.9269,
+   "lon": -2.9464,
+   "alt": 783.0,
+   "nombre": "Jadraque",
+   "grupo": 0
+  },
+  "GU03": {
+   "lat": 40.5303,
+   "lon": -3.0139,
+   "alt": 738.0,
+   "nombre": "Armuña de Tajuña",
+   "grupo": 0
+  },
+  "GU05": {
+   "lat": 40.7958,
+   "lon": -1.7983,
+   "alt": 1109.0,
+   "nombre": "Prados Redondos",
+   "grupo": 0
+  },
+  "GU06": {
+   "lat": 40.2089,
+   "lon": -2.9861,
+   "alt": 582.0,
+   "nombre": "Illana",
+   "grupo": 0
+  },
+  "GU09": {
+   "lat": 40.6806,
+   "lon": -3.2097,
+   "alt": 692.0,
+   "nombre": "Marchamalo",
+   "grupo": 0
+  },
+  "TO01": {
+   "lat": 39.9558,
+   "lon": -4.6997,
+   "alt": 388.0,
+   "nombre": "Vegas de San Antonio",
+   "grupo": 0
+  },
+  "TO04": {
+   "lat": 39.7225,
+   "lon": -4.6569,
+   "alt": 717.0,
+   "nombre": "Los Navalmorales",
+   "grupo": 0
+  },
+  "TO05": {
+   "lat": 39.8144,
+   "lon": -5.1408,
+   "alt": 365.0,
+   "nombre": "Alcolea de Tajo",
+   "grupo": 0
+  },
+  "TO07": {
+   "lat": 40.0561,
+   "lon": -3.9781,
+   "alt": 589.0,
+   "nombre": "Recas",
+   "grupo": 0
+  },
+  "TO08": {
+   "lat": 40.0347,
+   "lon": -3.3342,
+   "alt": 546.0,
+   "nombre": "Villarrubia de Santiago",
+   "grupo": 0
+  },
+  "TO09": {
+   "lat": 39.8319,
+   "lon": -4.4036,
+   "alt": 411.0,
+   "nombre": "La Rinconada",
+   "grupo": 0
+  },
+  "TO10": {
+   "lat": 39.6089,
+   "lon": -3.1358,
+   "alt": 680.0,
+   "nombre": "La Puebla de Almoradiel",
+   "grupo": 0
+  },
+  "TO11": {
+   "lat": 39.935,
+   "lon": -3.9422,
+   "alt": 504.0,
+   "nombre": "Magán",
+   "grupo": 0
+  },
+  "TO12": {
+   "lat": 39.6644,
+   "lon": -3.7725,
+   "alt": 734.0,
+   "nombre": "Mora",
+   "grupo": 0
+  }
+ }
+}

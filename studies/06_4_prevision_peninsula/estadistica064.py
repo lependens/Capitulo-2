@@ -1,4 +1,5 @@
-"""Estudio 06.4, fase A: suma semanal, bootstrap, hipotesis y regla literal (config/thresholds_estudio_06_4.json).
+"""Estudio 06.4, fase A: suma semanal, bootstrap, hipotesis, regla literal (config/thresholds_estudio_06_4.json) y
+regla de servicio de la adenda 1 (config/thresholds_estudio_06_4_adenda1.json).
 
 Decisiones A5-A9 del README, fijadas antes de cruzar ninguna prevision real con la PM. No lee ficheros.
 Deltas en puntos de % de la suma semanal real media: 100 x (suma |error a| - suma |error b|) / suma PM.
@@ -10,6 +11,7 @@ import pandas as pd
 
 SEED, REPS = 20261126, 2000
 MARGEN_PTS = 5.0
+UMBRAL_SERVICIO_PTS = 1.5  # adenda 1; fase_a.py comprueba que coincide con el JSON
 ESQUEMAS = ("estacion_mes", "semana_red", "jerarquico")
 ESTACIONES_ANIO = {12: "invierno", 1: "invierno", 2: "invierno", 3: "primavera", 4: "primavera", 5: "primavera",
                    6: "verano", 7: "verano", 8: "verano", 9: "otono", 10: "otono", 11: "otono"}
@@ -98,7 +100,7 @@ def hipotesis(w, **k):
 
 
 def regla(h):
-    """regla_interpretacion, literal. Si dos partes de la regla se contradicen no elige: lo dice (A9)."""
+    """regla_interpretacion original, literal (con la adenda 1, solo se informa). Si dos partes de la regla se contradicen no elige: lo dice (A9)."""
     s1, s2, eq = h["H64_1"]["solida"], h["H64_2"]["solida"], h["H64_3"]["cumple"]
     c3 = h["H64_3"]["comparacion"]
     menor = "HGB_PL" if c3["delta_pts"] < 0 else "RAW_AHC"
@@ -118,6 +120,34 @@ def regla(h):
         avisos.append(f"la regla sirve {sirve}, pero solo el otro gana a la climatologia con solidez: decide el director")
     return {"parte": parte, "sirve": sirve, "quitar_sin_error_conocido": True, "avisos": avisos,
             "texto": f"La web puede ofrecer la prevision de la semana con su error medido; se sirve {sirve}."}
+
+
+def regla_servicio(h, umbral=UMBRAL_SERVICIO_PTS):
+    """Adenda 1: que metodo se sirve. Sustituye al punto (2) de la regla original; H64_1-H64_3 no cambian."""
+    solida = {"HGB_PL": h["H64_1"]["solida"], "RAW_AHC": h["H64_2"]["solida"]}
+    c = h["H64_3"]["comparacion"]
+    condiciones = {"diferencia_suficiente": c["delta_pts"] <= -umbral, "gana_con_solidez": mejor(c)["solida"]}
+    elegido, punto = ("HGB_PL", 1) if all(condiciones.values()) else ("RAW_AHC", 2)
+    otro = {"HGB_PL": "RAW_AHC", "RAW_AHC": "HGB_PL"}[elegido]
+    if not any(solida.values()):
+        sirve, punto = "CLIMA", 4
+    elif not solida[elegido]:
+        sirve, punto = otro, 3
+    else:
+        sirve = elegido
+    out = {"punto": punto, "sirve": sirve, "umbral_pts": umbral, "HGB_PL_menos_RAW_AHC_pts": c["delta_pts"],
+           "condiciones_HGB_PL": condiciones, "quitar_sin_error_conocido": sirve != "CLIMA"}
+    if sirve == "CLIMA":
+        out["texto"] = ("Ninguno gana a la climatologia con solidez: climatologia como referencia y prevision "
+                        "«experimental».")
+        return out
+    alt = {"HGB_PL": "RAW_AHC", "RAW_AHC": "HGB_PL"}[sirve]
+    # > 0: el metodo servido falla menos que el otro; < 0: se pierden esos puntos por servirlo
+    out["puntos_ganados_frente_al_otro"] = -c["delta_pts"] if sirve == "HGB_PL" else c["delta_pts"]
+    g = out["puntos_ganados_frente_al_otro"]
+    out["texto"] = (f"Se sirve {sirve} con su error medido; " + ("gana" if g >= 0 else "pierde")
+                    + f" {abs(g):.1f} puntos de error frente a {alt}.").replace(".", ",", 1)
+    return out
 
 
 # ---------------------------------------------------------------- tablas

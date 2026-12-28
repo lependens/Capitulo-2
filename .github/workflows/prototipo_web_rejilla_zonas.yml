@@ -1,0 +1,40 @@
+name: prototipo-web-rejilla-zonas
+
+# Rejilla de 0,1 grados de Murcia y Castilla-La Mancha con el Copernicus DEM GLO-30. Una vez. No gasta Open-Meteo.
+on:
+  push:
+    branches: [regiones-murcia-clm]
+    paths: [.github/workflows/prototipo_web_rejilla_zonas.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rejilla-zonas
+  cancel-in-progress: false
+
+jobs:
+  rejilla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calcular
+        run: |
+          pip install --quiet numpy rasterio
+          python prototipo_web/zonas/zonas.py rejilla murcia
+          python prototipo_web/zonas/zonas.py rejilla castilla_la_mancha
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototipo_web/datos/rejilla_murcia.* prototipo_web/datos/rejilla_castilla_la_mancha.*
+          git commit -m "data: rejilla de Murcia y Castilla-La Mancha (0,1 grados, Copernicus DEM GLO-30)" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep 10
+          done

@@ -1,0 +1,303 @@
+{
+ "que": "Murcia: M* del 06.1 sin reentrenar + IDW; estaciones y error del estudio 07",
+ "zona": "murcia",
+ "nombre": "Murcia",
+ "m_estrella": {
+  "fichero": "studies/06_1_limpieza_hgb/modelo/m_estrella.joblib",
+  "sha256": "16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154",
+  "modelo": "B6_SIN_ALT_2017",
+  "entradas": [
+   "et0_om_mm",
+   "tmax_c",
+   "tmin_c",
+   "shortwave_sum_mj_m2",
+   "wind10_mean_ms",
+   "wind10_max_ms",
+   "rh_mean_pct",
+   "rh_max_pct",
+   "rh_min_pct",
+   "doy_sin",
+   "doy_cos",
+   "Ra"
+  ],
+  "reproducido": "predicciones identicas (dif 0,0)"
+ },
+ "entorno": {
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3"
+ },
+ "ahc_mensual": {
+  "valores": {
+   "1": 0.7655,
+   "2": 0.8249,
+   "3": 0.90927,
+   "4": 0.92484,
+   "5": 0.93908,
+   "6": 0.9368,
+   "7": 0.9209,
+   "8": 0.91259,
+   "9": 0.8962,
+   "10": 0.83471,
+   "11": 0.78809,
+   "12": 0.73542
+  },
+  "como": "media entre estaciones del coeficiente mensual sum(x*y)/sum(x^2) (lc.ahc_by_station + mean_coefs) con el pool limpio, 2017-2019",
+  "nota": "de Andalucia y Extremadura, transferido: no ha visto estas estaciones"
+ },
+ "error_et0": {
+  "valor_pct": 8.2,
+  "metrica": "MAE de la suma semanal, % de la ET0 semanal media",
+  "metodo": "media_M_estrella",
+  "periodo": "2020-2025",
+  "estudio": "07",
+  "estaciones": 29,
+  "mae_sem_pct": 8.151031
+ },
+ "dominio": {
+  "altitud_min_m": 6.0,
+  "altitud_max_m": 693.0,
+  "radio_comprobado_km": 0,
+  "estaciones_sobre_800_m": [],
+  "regla": "altitudes de las estaciones con las que se midio el error en la zona; fuera, sin error conocido"
+ },
+ "grupos": {
+  "metodo": "ninguno: M* no ha visto estas estaciones",
+  "por_estacion": {
+   "MU01": 0,
+   "MU02": 0,
+   "MU03": 0,
+   "MU06": 0,
+   "MU08": 0,
+   "MU09": 0,
+   "MU10": 0,
+   "MU101": 0,
+   "MU102": 0,
+   "MU103": 0,
+   "MU104": 0,
+   "MU106": 0,
+   "MU107": 0,
+   "MU109": 0,
+   "MU11": 0,
+   "MU110": 0,
+   "MU111": 0,
+   "MU112": 0,
+   "MU119": 0,
+   "MU120": 0,
+   "MU121": 0,
+   "MU125": 0,
+   "MU130": 0,
+   "MU14": 0,
+   "MU16": 0,
+   "MU17": 0,
+   "MU18": 0,
+   "MU19": 0,
+   "MU20": 0
+  }
+ },
+ "estaciones_de_baja": {},
+ "estaciones": {
+  "MU01": {
+   "lat": 37.4186,
+   "lon": -1.5919,
+   "alt": 30.0,
+   "nombre": "Finca experimental de Aguilas (CIDA)",
+   "grupo": 0
+  },
+  "MU02": {
+   "lat": 37.7322,
+   "lon": -1.5131,
+   "alt": 236.0,
+   "nombre": "Finca experimental de Totana (CIDA)",
+   "grupo": 0
+  },
+  "MU03": {
+   "lat": 37.7481,
+   "lon": -1.1292,
+   "alt": 138.0,
+   "nombre": "Forja, S.A.-Fuente Alamo",
+   "grupo": 0
+  },
+  "MU06": {
+   "lat": 37.6748,
+   "lon": -1.0642,
+   "alt": 89.0,
+   "nombre": "La Aljorra",
+   "grupo": 0
+  },
+  "MU08": {
+   "lat": 37.8556,
+   "lon": -1.8175,
+   "alt": 693.0,
+   "nombre": "Turilla: La Paca",
+   "grupo": 0
+  },
+  "MU09": {
+   "lat": 37.6017,
+   "lon": -1.6294,
+   "alt": 322.0,
+   "nombre": "Purias-Lorca",
+   "grupo": 0
+  },
+  "MU10": {
+   "lat": 38.1608,
+   "lon": -1.1525,
+   "alt": 197.0,
+   "nombre": "Charco de Taray",
+   "grupo": 0
+  },
+  "MU101": {
+   "lat": 37.7917,
+   "lon": -1.4169,
+   "alt": 168.0,
+   "nombre": "Alhama (La Calavera)",
+   "grupo": 0
+  },
+  "MU102": {
+   "lat": 38.2533,
+   "lon": -1.6947,
+   "alt": 276.0,
+   "nombre": "Calasparra (Rotas)",
+   "grupo": 0
+  },
+  "MU103": {
+   "lat": 38.1272,
+   "lon": -1.2206,
+   "alt": 146.0,
+   "nombre": "Molina de Segura (Campotejar)",
+   "grupo": 0
+  },
+  "MU104": {
+   "lat": 37.9772,
+   "lon": -0.9836,
+   "alt": 128.0,
+   "nombre": "Murcia (Cabezo Plata)",
+   "grupo": 0
+  },
+  "MU106": {
+   "lat": 38.1042,
+   "lon": -1.7797,
+   "alt": 511.0,
+   "nombre": "Cehegín (La Torrecita)",
+   "grupo": 0
+  },
+  "MU107": {
+   "lat": 37.6989,
+   "lon": -1.2378,
+   "alt": 175.0,
+   "nombre": "Fuente Alamo (Campillo bajo)",
+   "grupo": 0
+  },
+  "MU109": {
+   "lat": 37.5883,
+   "lon": -1.7267,
+   "alt": 318.0,
+   "nombre": "Puerto Lumbreras (El Esparragal)",
+   "grupo": 0
+  },
+  "MU11": {
+   "lat": 38.0069,
+   "lon": -1.3025,
+   "alt": 162.0,
+   "nombre": "Finca Taray (Torres de cotillas)",
+   "grupo": 0
+  },
+  "MU110": {
+   "lat": 38.2353,
+   "lon": -1.3097,
+   "alt": 280.0,
+   "nombre": "Blanca (Estación de Blanca)",
+   "grupo": 0
+  },
+  "MU111": {
+   "lat": 38.29,
+   "lon": -1.4986,
+   "alt": 253.0,
+   "nombre": "Cieza (La Carrichosa)",
+   "grupo": 0
+  },
+  "MU112": {
+   "lat": 38.3944,
+   "lon": -1.2392,
+   "alt": 400.0,
+   "nombre": "Jumilla (las Encebras)",
+   "grupo": 0
+  },
+  "MU119": {
+   "lat": 37.8239,
+   "lon": -0.9314,
+   "alt": 90.0,
+   "nombre": "Torre Pacheco (Los Infiernos)",
+   "grupo": 0
+  },
+  "MU120": {
+   "lat": 37.7897,
+   "lon": -0.8208,
+   "alt": 6.0,
+   "nombre": "San Javier (Santiago de la Ribera)",
+   "grupo": 0
+  },
+  "MU121": {
+   "lat": 37.94,
+   "lon": -1.1344,
+   "alt": 54.0,
+   "nombre": "Murcia (La Alberca)",
+   "grupo": 0
+  },
+  "MU125": {
+   "lat": 38.3178,
+   "lon": -1.3256,
+   "alt": 340.0,
+   "nombre": "Jumilla (Roman)",
+   "grupo": 0
+  },
+  "MU130": {
+   "lat": 37.8461,
+   "lon": -0.8847,
+   "alt": 93.0,
+   "nombre": "San Javier (El Mirador)",
+   "grupo": 0
+  },
+  "MU14": {
+   "lat": 38.1967,
+   "lon": -1.8131,
+   "alt": 457.0,
+   "nombre": "Finca Venta de Ulea-Moratalla",
+   "grupo": 0
+  },
+  "MU16": {
+   "lat": 37.5036,
+   "lon": -1.6936,
+   "alt": 356.0,
+   "nombre": "Puerto Lumbreras",
+   "grupo": 0
+  },
+  "MU17": {
+   "lat": 38.0344,
+   "lon": -0.9997,
+   "alt": 28.0,
+   "nombre": "Beniel",
+   "grupo": 0
+  },
+  "MU18": {
+   "lat": 38.6589,
+   "lon": -1.1858,
+   "alt": 656.0,
+   "nombre": "Yecla",
+   "grupo": 0
+  },
+  "MU19": {
+   "lat": 37.8311,
+   "lon": -1.1228,
+   "alt": 227.0,
+   "nombre": "Corvera",
+   "grupo": 0
+  },
+  "MU20": {
+   "lat": 38.1911,
+   "lon": -1.2578,
+   "alt": 238.0,
+   "nombre": "Casa Rosa de Ulea",
+   "grupo": 0
+  }
+ }
+}

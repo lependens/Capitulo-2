@@ -18,6 +18,17 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
 - [x] Registro, página y gasto comprobados el 28-12: un registro diario del 22 al 28-12; descarga y cálculo, 9 min (límite, 15); peso real, 1.454. Día con más gasto del 22 al 28-12, contando todos los chats: unas 8.800 llamadas (27-12), por debajo de 9.000.
 - [ ] Al terminar lo anterior, actualizar el README, `ESTADO.md` e `IDEAS.md`.
 
+## Murcia y Castilla-La Mancha (preparadas el 28-12, sin activar)
+
+Detalle en el README, «Murcia y Castilla-La Mancha». No se activan hasta que acaben las descargas del 06.4, el 05.3 y el 10.
+
+- [x] Ficha, rejilla, media histórica, cálculo, marcador, página en ES y CA, workflow y captura SIAR, con tests.
+- [ ] **Director:** el solape de cajas del contrato v1 (ningún orden de regiones sirve; tiene que cambiar la app) y las entradas de `regiones.json`.
+- [ ] **Director:** si por encima de 800 m, en Castilla-La Mancha, la app enseña el 13,7 % o ninguna cifra.
+- [ ] Captura SIAR en el servidor: prueba con `--no-push` y cron de las 03:05 UTC.
+- [ ] Variable `MURCIA_CLM_ACTIVA` = `si`, un domingo por la noche.
+- [ ] Tras la primera ejecución: registro, página, tiempo de la descarga y gasto real.
+
 ## Lluvia de Baleares
 
 - [x] **Lluvia SIAR + AEMET** (R4 del 05.2; Josep, 28-12): `lluvia.py`, textos de la web en ES y CA y boletín. Reproduce R4 (3,62 mm). Fusionado el 28-12 con el visto bueno de Josep (PR #288).

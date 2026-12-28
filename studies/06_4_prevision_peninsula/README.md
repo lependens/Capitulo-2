@@ -84,11 +84,13 @@ Decisiones de implementación (lo que el JSON no concreta):
 | A6 | Deltas en puntos de % de la suma real media. Bloques estación-mes y semana ISO de red según el primer día (D+1) |
 | A7 | Bootstrap jerárquico: estaciones y, dentro, meses (solo hay dos años). 2.000 réplicas, semilla 20261126 en los tres |
 | A8 | **Sólida** = IC95 por debajo de 0 en los tres esquemas. H64.3: IC90 dentro de ±5 puntos con bloques estación-mes |
-| A9 | La regla se aplica literal. Si sirve un método que no gana a la climatología con solidez y el otro sí, no elige: avisa y decide el director |
+| A9 | La regla original se aplica literal y, tras la adenda 1, solo se informa. Si sirve un método que no gana a la climatología con solidez y el otro sí, no elige: avisa y decide el director |
 
 **Tests** (`tests/test_estudio_06_4_fase_a.py`): tres mundos inventados en los que se sabe qué debe salir (gana la corrección sencilla, gana el modelo, no gana nadie); triplicar la PM del test o la del grupo de la estación no cambia las predicciones que no deben verla; deltas a mano y todas las ramas de la regla. En Actions se saltan (no instala numpy): se pasan en local.
 
-**Aviso para el director, antes de ver resultados:** el margen del 5 % son ±5 puntos sobre errores que en Baleares fueron del 8–9 %. Con ese margen, el modelo podría tener bastante menos error (por ejemplo, 5 % frente a 9 %) y la regla serviría igualmente RAW_AHC. No se cambia nada de lo congelado; si se quiere otro margen, hace falta una adenda antes de `calcular`.
+**Margen (resuelto por la adenda 1, antes de calcular):** H64.3 se informa con sus ±5 puntos, pero qué se sirve lo decide `regla_servicio`: HGB_PL solo si gana a RAW_AHC por 1,5 puntos o más y con los tres IC95 por debajo de 0. El informe da también los puntos ganados o perdidos y qué habría salido con la regla original.
+
+**Adenda 1 (2026-12-28, antes de calcular):** [`thresholds_estudio_06_4_adenda1.json`](../../config/thresholds_estudio_06_4_adenda1.json). Las hipótesis se informan con sus criterios originales. Para elegir qué se sirve, el modelo tiene que ganar a la corrección sencilla por **al menos 1,5 puntos** (unos 0,05 mm/día) y con solidez; si no, se sirve la sencilla.
 
 ### Criterio para emisiones recuperadas (fijado el 2026-12-16, antes de ver resultados de la fase B)
 

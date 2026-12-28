@@ -72,6 +72,17 @@ PAUSA_S = 6.0              # 50 localizaciones por lote: ~500 por minuto (el lim
 MAX_FALLOS = 3             # si fallan tantos lotes, se para: sin todos los lotes no hay calculo
 CAMPOS_REJILLA = ("e", "oe", "l", "p")
 MODELO = "B6_SIN_ALT_2017"
+# Lo que cambia de una zona a otra (semanal_zonas.py usa este mismo codigo para Murcia y Castilla-La Mancha)
+REGION = "peninsula"
+CAMPO_E = "ET0 estimada: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR del dia (sin J01); sin IDW, M*"
+CAMPO_EL = "estaciones: modelo sin el grupo KMeans de la estacion + IDW sin la estacion (marcador)"
+ERRORES = {"estimacion": "06.1: error medio de la ET0 semanal ~9 %, tambien lejos de las "
+                         "estaciones; confirmado a ciegas en otras regiones (07)",
+           "prevision": "experimental, sin error conocido (06.4 abierto)"}
+MARCADOR_TXT = {"aviso": "Descriptivo y experimental; el error publicado de la estimacion es el del 06.1.",
+                "que": "ET0 que publica SIAR (EtPMon) en las 126 estaciones de M*",
+                "estimacion_sin": "modelo sin el grupo KMeans de la estacion + IDW sin la estacion",
+                "prevision_ahc": "prevision cruda x AHC mensual de las otras 125 estaciones (sin la evaluada)"}
 
 
 def ficha():
@@ -112,7 +123,7 @@ def fuera_de_hora(ahora=None):
 def cmd_descargar(f: date, fetcher=pedir, sleep=time.sleep, raw_dir=RAW_DIR, rejilla=REJILLA, reg_dir=REG_DIR):
     import urllib.parse
     if (Path(reg_dir) / f"{f.isoformat()}.json").exists():      # lo crudo no va al repo: el registro dice si ya se hizo
-        print(f"peninsula {f}: ya esta en el registro, no se descarga otra vez")
+        print(f"{REGION} {f}: ya esta en el registro, no se descarga otra vez")
         return
     tag = f.isoformat()
     usados, fallos = 0.0, []
@@ -140,7 +151,7 @@ def cmd_descargar(f: date, fetcher=pedir, sleep=time.sleep, raw_dir=RAW_DIR, rej
         sleep(PAUSA_S)
     if fallos:
         raise SystemExit("fallos: " + "; ".join(fallos))
-    print(f"descarga peninsula {tag}: peso {usados:.0f}")
+    print(f"descarga {REGION} {tag}: peso {usados:.0f}")
 
 
 def filas(f: date, raw_dir=RAW_DIR, rejilla=REJILLA):
@@ -231,6 +242,16 @@ def verdad(estaciones, desde, capturas=CAPTURAS):
     return ver
 
 
+def red_idw(fi, f, capturas):
+    """(estaciones de la IDW, EtPMon de los dias pasados)."""
+    est = [p for p in puntos_estaciones(fi) if p["punto_id"] not in EXCLUIR_IDW]
+    return est, verdad([p["punto_id"] for p in est], f - timedelta(days=7), capturas)
+
+
+def tabla_ahc_sin(Mk):
+    return Mk.cargar_ahc_sin(AHC_SIN)
+
+
 def entrada_registro(f, d, fi, ahc, n_rej):
     """Como la de Baleares; en la rejilla solo los campos que usa la pagina."""
     e = S.entrada_registro(f, d, {"sha256": fi["m_estrella"]["sha256"]}, ahc, n_rej)
@@ -239,21 +260,20 @@ def entrada_registro(f, d, fi, ahc, n_rej):
         return {k: [None if x is None else round(x, 2) for x in v[k]] for k in CAMPOS_REJILLA}
     e["puntos"] = {p: (v if p in est else corto(v)) for p, v in e["puntos"].items()}
     e["modelo"] = MODELO
-    e["campos"]["e"] = "ET0 estimada: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR del dia (sin J01); sin IDW, M*"
+    e["campos"]["e"] = CAMPO_E
     e["campos"]["eH"] = "M* (dias pasados; solo estaciones)"
-    e["campos"]["eL"] = "estaciones: modelo sin el grupo KMeans de la estacion + IDW sin la estacion (marcador)"
+    e["campos"]["eL"] = CAMPO_EL
     return e
 
 
 def cmd_calcular(f: date, raw_dir=RAW_DIR, rejilla=REJILLA, reg_dir=REG_DIR, capturas=CAPTURAS):
     R = S._reg()
     if (Path(reg_dir) / f"{f.isoformat()}.json").exists():
-        print(f"registro de la peninsula {f}: ya existe")
+        print(f"registro de {REGION} {f}: ya existe")
         return False
     fi = ficha()
     d, ahc = modelo_sobre_descarga(f, raw_dir, rejilla, fi)
-    est = [p for p in puntos_estaciones(fi) if p["punto_id"] not in EXCLUIR_IDW]
-    ver = verdad([p["punto_id"] for p in est], f - timedelta(days=7), capturas)
+    est, ver = red_idw(fi, f, capturas)
     d = S.anadir_media_idw(d, f, ver, est)
     escrita = R.escribir(entrada_registro(f, d, fi, ahc, len(S.leer_rejilla(rejilla))), reg_dir)
     print(json.dumps({"fecha": f.isoformat(), "registro_nuevo": escrita, "puntos": int(d.punto_id.nunique()),
@@ -291,7 +311,7 @@ def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, cap
     R = S._reg()
     reg = R.cargar(reg_dir)
     if not reg:
-        print("peninsula: registro vacio, sin pagina")
+        print(f"{REGION}: registro vacio, sin pagina")
         return None
     fi = ficha()
     f = max(d for d in reg if d <= f)            # la ultima emision disponible
@@ -312,7 +332,7 @@ def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, cap
     crops, soils = S.cultivos_json()
     dom = fi["dominio"]
     doc = {
-        "version": 1, "region": "peninsula", "experimental": True,
+        "version": 1, "region": REGION, "experimental": True,
         "fecha_calculo": f.isoformat(), "lunes": M.isoformat(),
         "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dias_pasada": [x.isoformat() for x in pasada_iso], "dias_semana": [x.isoformat() for x in actual],
@@ -320,9 +340,7 @@ def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, cap
         "modelo": {"nombre": MODELO, "sha256": fi["m_estrella"]["sha256"],
                    "dominio_altitud_m": [dom["altitud_min_m"], dom["altitud_max_m"]],
                    "estaciones_sobre_800_m": dom["estaciones_sobre_800_m"]},
-        "errores_publicados": {"estimacion": "06.1: error medio de la ET0 semanal ~9 %, tambien lejos de las "
-                                             "estaciones; confirmado a ciegas en otras regiones (07)",
-                               "prevision": "experimental, sin error conocido (06.4 abierto)"},
+        "errores_publicados": ERRORES,
         "cultivos": crops, "suelos": soils, "kc": S.kc_semanas(pasada_iso, actual),
         "estaciones": {c: {"nombre": v["nombre"], "lat": v["lat"], "lon": v["lon"], "alt": v["alt"]}
                        for c, v in fi["estaciones"].items()},
@@ -331,7 +349,7 @@ def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, cap
     out_dir.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     (out_dir / "ultimo.json").write_text(txt, encoding="utf-8")
-    print(json.dumps({"peninsula_pagina": f.isoformat(), "puntos": len(puntos), "bytes": len(txt)}))
+    print(json.dumps({f"{REGION}_pagina": f.isoformat(), "puntos": len(puntos), "bytes": len(txt)}))
     return doc
 
 
@@ -342,22 +360,21 @@ def cmd_marcador(hoy: date, reg_dir=REG_DIR, out=SITE_DATA / "marcador.json", ca
     codes = sorted(ficha()["estaciones"])
     desde = (R.lunes(min(reg)) - timedelta(days=7)) if reg else hoy
     ver = verdad(codes, desde, capturas)
-    ahc_sin = Mk.cargar_ahc_sin(AHC_SIN)
+    ahc_sin = tabla_ahc_sin(Mk)
     res = Mk.calcular(reg, ver, clima(), hoy, estaciones=codes, ahc_sin=ahc_sin)
     doc = {"generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "hoy": hoy.isoformat(),
-           "region": "peninsula", "experimental": True,
-           "aviso": "Descriptivo y experimental; el error publicado de la estimacion es el del 06.1.",
-           "verdad": {"que": "ET0 que publica SIAR (EtPMon) en las 126 estaciones de M*",
+           "region": REGION, "experimental": True,
+           "aviso": MARCADOR_TXT["aviso"],
+           "verdad": {"que": MARCADOR_TXT["que"],
                       "fuentes_usadas": sorted({v["fuente"] for v in ver.values()}),
                       "regla": "ultima captura de cada estacion y fecha civil",
                       "ultimo_dia": max((k[1] for k in ver), default=None)},
-           "estimacion_sin": "modelo sin el grupo KMeans de la estacion + IDW sin la estacion",
-           "prevision_ahc": "prevision cruda x AHC mensual de las otras 125 estaciones (sin la evaluada)",
+           "estimacion_sin": MARCADOR_TXT["estimacion_sin"], "prevision_ahc": MARCADOR_TXT["prevision_ahc"],
            "metodos": Mk.METODOS, "registro_desde": min(reg).isoformat() if reg else None,
            "sin_propia_estacion_desde": Mk.sin_propia_desde(reg), "prevision_ahc_sin_estacion": bool(ahc_sin), **res}
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(json.dumps({"peninsula_marcador": len(res["semanas"]), "acumulado": res["acumulado"]}, ensure_ascii=False))
+    print(json.dumps({f"{REGION}_marcador": len(res["semanas"]), "acumulado": res["acumulado"]}, ensure_ascii=False))
     return doc
 
 
