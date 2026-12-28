@@ -44,6 +44,12 @@ class PeninsulaTests(unittest.TestCase):
                           "siar_comarca_nombre": "Mallorca"}, "Palma")
         self.assertEqual(ib["idProvinciaEstacion"], "7")  # Baleares, como antes
 
+    def test_cultivo_de_la_fila(self):
+        f = c.siar_form({"station_code": "BA205", "siar_station_form_id": "205_6", "siar_id_comarca": "605",
+                         "siar_comarca_nombre": "x", "siar_id_cultivo": "31"}, "La Orden")
+        self.assertEqual(f["idCultivo"], "31")
+        self.assertEqual(c._cultivos([{"idCultivo": 31, "nombreCultivo": "Maiz"}, {"x": 1}]), [("31", "Maiz")])
+
     def test_municipio_por_nombre_y_cercano(self):
         p = c.propose_municipio("Mojonera, La", 36.79, -2.70, MUNIS)
         self.assertEqual((p["id"], p["metodo"]), ("04064", "nombre"))
