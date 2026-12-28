@@ -12,6 +12,7 @@ class Redireccion(unittest.TestCase):
         self.assertIn(URL, t)
         for x in ("localStorage", "clear(", "removeItem"):
             self.assertNotIn(x, t)
+        self.assertEqual(t.count(r"/^riego-v\d+$/"), 2)      # solo las copias de la app antigua: las nuevas empiezan por mi-riego-
         self.assertIn(URL, (WEB / "index.html").read_text(encoding="utf-8"))
 
     def test_enlaces_antiguos(self):

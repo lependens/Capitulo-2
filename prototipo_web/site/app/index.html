@@ -14,7 +14,11 @@
   function ir() { location.replace("https://lependens.github.io/mi-riego/" + location.search + location.hash); }
   if (!("serviceWorker" in navigator)) return ir();
   setTimeout(ir, 1500);
-  navigator.serviceWorker.getRegistration("./").then(function (r) { return r && r.unregister(); }).then(ir, ir);
+  // Da de baja el sw.js antiguo y borra solo sus copias (riego-v...), no las de la app nueva (mi-riego-...)
+  navigator.serviceWorker.getRegistration("./").then(function (r) { return r && r.unregister(); })
+    .then(function () { return caches.keys(); })
+    .then(function (l) { return Promise.all(l.filter(function (k) { return /^riego-v\d+$/.test(k); }).map(function (k) { return caches.delete(k); })); })
+    .then(ir, ir);
 })();
 </script>
 </body>
