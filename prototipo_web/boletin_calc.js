@@ -37,6 +37,7 @@ function calcula(datos, pc) {
   return {
     punto: p.id, lat: p.lat, lon: p.lon, alt: p.alt, dominio: p.dominio, est: p.est,
     et0_pasada: Balance.suma(p.et0_pasada), om_pasada: Balance.suma(p.om_pasada), lluvia_pasada: Balance.suma(p.lluvia_pasada),
+    lluvia_fuente: p.lluvia_pasada_fuente || null,
     riego_pasada_mm: est.brutaPasada, riego_pasada_om_mm: om.brutaPasada,
     de_mas_mm: est.brutaPasada === null || om.brutaPasada === null ? null : om.brutaPasada - est.brutaPasada,
     de_mas_l: est.litrosPasada === null || om.litrosPasada === null ? null : om.litrosPasada - est.litrosPasada,

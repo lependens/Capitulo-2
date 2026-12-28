@@ -474,8 +474,9 @@ def modelo_sobre_descarga(f: date, raw_dir=RAW_DIR, rejilla=REJILLA):
     return d, ficha, ahc, check
 
 
-def ficha_punto(p, reg, R, M, f, clim, siar):
-    """Lo que la pagina necesita de un punto: semana pasada (ISO), esta semana (lunes y hoy) y referencia."""
+def ficha_punto(p, reg, R, M, f, clim, siar, lluvia=None):
+    """Lo que la pagina necesita de un punto: semana pasada (ISO), esta semana (lunes y hoy) y referencia.
+    lluvia (lluvia.Lluvia, solo Baleares): los dias pasados con pluviometros en vez de Open-Meteo, y su fuente."""
     pid = p["punto_id"]
     pasada_iso, actual = R.dias(M - timedelta(days=7)), R.dias(M)
     hoy_vals, hoy_tipos = R.ensamblar(reg[f], pid, M) if f in reg else ([None] * 7, [None] * 7)
@@ -492,12 +493,17 @@ def ficha_punto(p, reg, R, M, f, clim, siar):
            "semana_hoy": hoy_vals, "semana_hoy_tipo": hoy_tipos, "semana_lunes": lun_vals,
            "lluvia_semana": ll_actual,
            "clim_semana": [clim[est][d.isocalendar()[1]] for d in actual]}
+    if lluvia is not None:
+        for campo, fuente, dias_ in (("lluvia_pasada", "lluvia_pasada_fuente", pasada_iso),
+                                     ("lluvia_semana", "lluvia_semana_fuente", actual)):
+            out[campo], out[fuente] = lluvia.serie(out["lat"], out["lon"], dias_, out[campo], f)
     if pid in siar:
         out["siar_pasada"] = siar[pid]
     return out
 
 
-def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, reg_dir=None, capturas=None):
+def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, reg_dir=None, capturas=None,
+                 aemet_dir=None):
     """Emision del dia f: la guarda en el registro (una vez) y escribe ultimo.json (y semana_<lunes>.json los lunes)."""
     R, V = _reg(), _verdad()
     reg_dir = reg_dir or R.REG_DIR
@@ -518,7 +524,10 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
         et0, ll, fu = V.semana(ver, c, pasada_iso)
         siar[c] = {"et0": et0, "lluvia": ll, "fuentes": fu, "completa": V.completa(et0)}
     hay = set(reg[f]["puntos"]) if f in reg else set()
-    puntos = [ficha_punto(p, reg, R, M, f, clim, siar) for p in rej + estaciones if p["punto_id"] in hay]
+    # lluvia de los dias pasados: SIAR + AEMET (05.2, R4). El registro guarda la de Open-Meteo, que queda de reserva.
+    L = _load("prototipo_lluvia", HERE / "lluvia.py")
+    lluvia = L.cargar(ver, estaciones, M - timedelta(days=7), aemet_dir or L.RAW_DIR)
+    puntos = [ficha_punto(p, reg, R, M, f, clim, siar, lluvia) for p in rej + estaciones if p["punto_id"] in hay]
     crops, soils = cultivos_json()
     out = {
         "version": 3, "fecha_calculo": f.isoformat(), "lunes": M.isoformat(),
@@ -533,6 +542,7 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
         "estaciones": {s["code"]: {"nombre": TOPONIMOS.get(s["name"], s["name"]), "lat": s["lat"], "lon": s["lon"], "alt": s["alt"]}
                        for s in _load("prototipo_rejilla", HERE / "rejilla.py").load_stations()},
         "fuente_siar": V.FUENTE_CAP,
+        "lluvia_aemet_hasta": max((d for d, e in lluvia.aemet.items() if e), default=None),
         "puntos": puntos,
     }
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,248 @@
+"""Lluvia de la web de Baleares: pluviometros SIAR + AEMET (fuente R4 del estudio 05.2). Solo biblioteca estandar.
+
+Decision de Josep (2026-12-28). Por punto y dia ya pasado:
+1. IDW de potencia 2 de los pluviometros SIAR y AEMET con dato ese dia (reglas del 05.2: «Ip» = 0, «Acum» o vacio =
+   sin dato, dia 07-07 de AEMET asignado al dia en que empieza).
+2. AEMET publica con 3-4 dias de retraso: hasta que llega, solo SIAR. Se recalcula en cada ejecucion la semana pasada y
+   la actual, asi que el valor cambia cuando llega AEMET (la pagina lo marca como provisional).
+3. Sin dato de SIAR ni de AEMET, Open-Meteo.
+4. En Menorca, los dias sin ningun pluviometro AEMET de Menorca y sin IB08 usan Open-Meteo (los pluviometros de Mallorca
+   no valen alli: 05.2 sin la propia estacion).
+La peninsula sigue con Open-Meteo: alli no se ha probado.
+
+SIAR sale de las capturas de la sonda (verdad.py: ultima captura con el registro valido), sin peticiones nuevas.
+AEMET, de OpenData (climatologia diaria), una vez al dia:
+
+    AEMET_API_KEY=... python prototipo_web/lluvia.py descargar [--fecha AAAA-MM-DD]   # datos/aemet/ + manifest.csv
+
+La clave va en la cabecera api_key, nunca en la URL, y no se escribe en ficheros, registros ni errores. Si la descarga
+falla, el programa lo dice y termina bien: la web se publica con lo que haya.
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import os
+import sys
+import time
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from urllib import error, parse, request
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "src"))
+from openmeteo_et0 import store  # noqa: E402
+
+API = "https://opendata.aemet.es/opendata/api"
+HOST = "opendata.aemet.es"
+UA = "Capitulo-2 prototipo web (github.com/lependens/Capitulo-2)"
+RAW_DIR = HERE / "datos" / "aemet"
+INVENTARIO = ROOT / "data" / "raw_052" / "aemet" / "inventario_baleares.json"
+PRODUCT = "aemet_climatologia_diaria"
+MAX_IDS = 25               # OpenData: «No se permite mas de 25 Idemas»
+DIAS = 14                  # f-14 .. f-1: cubre siempre desde el lunes de la semana pasada
+LON_MENORCA = 3.7          # al este de Mallorca (cap de Capdepera: 3,48)
+IB_MENORCA = "IB08"
+# fuente de cada dia
+SIAR_AEMET, SOLO_AEMET, SOLO_SIAR, OPEN_METEO = "A", "E", "S", "O"
+
+
+def _load(key, path):
+    if key in sys.modules:
+        return sys.modules[key]
+    spec = importlib.util.spec_from_file_location(key, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[key] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+I = _load("prototipo_idw", HERE / "idw.py")
+
+
+# ---------------------------------------------------------------- estaciones y valores de AEMET
+
+def _grados(s):
+    v = int(s[:-5]) + int(s[-5:-3]) / 60 + int(s[-3:-1]) / 3600
+    return -v if s[-1] in "WS" else v
+
+
+def posiciones_aemet(path=INVENTARIO):
+    return {e["indicativo"]: (_grados(e["latitud"]), _grados(e["longitud"]))
+            for e in json.loads(Path(path).read_text(encoding="utf-8"))}
+
+
+def valor_aemet(v):
+    """mm, o None si no hay dato. Las mismas reglas que studies/05_2 (run.aemet_value)."""
+    if v in (None, "", "Acum", "Varias"):
+        return None
+    if v == "Ip":
+        return 0.0
+    try:
+        x = float(str(v).replace(",", "."))
+    except ValueError:
+        return None
+    return x if x >= 0 and x != float("inf") else None
+
+
+# ---------------------------------------------------------------- descarga
+
+class AemetError(RuntimeError):
+    """Mensajes propios y cortos: nunca llevan la clave, la URL de datos ni el texto de la excepcion original."""
+
+
+class _SinRedireccion(request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):      # una redireccion reenviaria la cabecera con la clave a otra direccion
+        return None
+
+
+def pedir(url, headers, intentos=3, sleep=time.sleep):
+    """GET. Devuelve los bytes o lanza AemetError con el codigo HTTP o el tipo de fallo, sin mas."""
+    abrir = request.build_opener(_SinRedireccion()).open
+    fallo = "sin respuesta"
+    for i in range(intentos):
+        try:
+            with abrir(request.Request(url, headers={"User-Agent": UA, **headers}), timeout=30) as r:
+                return r.read()
+        except error.HTTPError as e:
+            fallo = f"HTTP {e.code}"
+            if e.code not in (429, 500, 502, 503, 504):
+                break
+        except Exception as e:  # noqa: BLE001
+            fallo = type(e).__name__
+        if i < intentos - 1:
+            sleep(20 if fallo == "HTTP 429" else 5)
+    raise AemetError(fallo)
+
+
+def url_diarios(ids, a: date, b: date):
+    return (f"{API}/valores/climatologicos/diarios/datos/fechaini/{a}T00:00:00UTC/fechafin/{b}T23:59:59UTC/"
+            f"estacion/{','.join(ids)}")
+
+
+def descargar_grupo(url, clave, get=pedir, sleep=time.sleep):
+    """Los dos pasos de OpenData: la clave solo va en la cabecera del primero. Devuelve los bytes de los datos."""
+    try:
+        w = json.loads(get(url, {"api_key": clave, "Accept": "application/json"}).decode("latin-1"))
+    except ValueError:
+        raise AemetError("respuesta inicial no JSON") from None
+    if not isinstance(w, dict) or w.get("estado") != 200 or not w.get("datos"):
+        estado = w.get("estado") if isinstance(w, dict) else None
+        raise AemetError(f"estado {estado if isinstance(estado, int) else 'desconocido'}")
+    u = parse.urlparse(str(w["datos"]))
+    if u.scheme != "https" or u.hostname != HOST:
+        raise AemetError("direccion de datos inesperada")
+    sleep(1.5)
+    body = get(w["datos"], {"Accept": "application/json"})
+    try:
+        filas = json.loads(body.decode("latin-1"))
+    except ValueError:
+        raise AemetError("datos no JSON") from None
+    if not isinstance(filas, list) or not all(isinstance(r, dict) and "fecha" in r and "indicativo" in r for r in filas):
+        raise AemetError("datos con formato inesperado")
+    if clave.encode() in body:
+        raise AemetError("los datos contienen la clave: no se guardan")
+    return body
+
+
+def cmd_descargar(f: date, clave=None, raw_dir=RAW_DIR, get=pedir, sleep=time.sleep):
+    """Descarga del dia. Nunca lanza: devuelve el numero de grupos que han fallado."""
+    clave = (os.environ.get("AEMET_API_KEY", "") if clave is None else clave).strip()
+    if not clave:
+        print("AEMET: falta AEMET_API_KEY; se sigue sin datos nuevos")
+        return 1
+    ids, tag, fallos = sorted(posiciones_aemet()), f.isoformat(), 0
+    for k in range(0, len(ids), MAX_IDS):
+        code = f"grupo{k // MAX_IDS}"
+        if store.already_fetched(PRODUCT, code, tag, raw_dir):
+            print(f"= AEMET {code} {tag}: ya descargado")
+            continue
+        url = url_diarios(ids[k:k + MAX_IDS], f - timedelta(days=DIAS), f - timedelta(days=1))
+        try:
+            body = descargar_grupo(url, clave, get, sleep)
+            store.save_raw(PRODUCT, code, tag, url, body, raw_dir)
+            filas = json.loads(body.decode("latin-1"))
+            print(f"+ AEMET {code} {tag}: {len(filas)} filas, ultimo dia {max((r['fecha'] for r in filas), default='-')}")
+        except AemetError as e:
+            fallos += 1
+            print(f"! AEMET {code}: {e}")
+        except Exception as e:  # noqa: BLE001  (disco, manifiesto...: solo el tipo)
+            fallos += 1
+            print(f"! AEMET {code}: {type(e).__name__}")
+        sleep(1.5)
+    return fallos
+
+
+# ---------------------------------------------------------------- lectura
+
+def leer_aemet(desde: date, raw_dir=RAW_DIR):
+    """{dia ISO: {indicativo: mm}} desde las descargas guardadas; de cada estacion y dia, la ultima que lo trae."""
+    out = {}
+    man = [r for r in store.read_manifest(raw_dir) if r["product"] == PRODUCT and r["tag"] > desde.isoformat()]
+    for m in sorted(man, key=lambda r: r["fetched_at_utc"]):
+        try:
+            filas = json.loads(store.load_raw(m["file"], raw_dir).decode("latin-1"))
+        except (OSError, ValueError, EOFError):
+            print(f"! AEMET: no se puede leer {m['file']}")
+            continue
+        for r in filas:
+            if r["fecha"] >= desde.isoformat():
+                out.setdefault(r["fecha"], {})[r["indicativo"]] = valor_aemet(r.get("prec"))
+    return {d: {k: v for k, v in e.items() if v is not None} for d, e in out.items()}
+
+
+# ---------------------------------------------------------------- calculo
+
+def lluvia_dia(lat, lon, siar: dict, aemet: dict, pos_siar: dict, pos_aemet: dict, om=None, excluir=()):
+    """(mm, fuente) de un punto y un dia. siar y aemet: {pluviometro: mm o None} de ese dia; om: Open-Meteo."""
+    s = {k: v for k, v in siar.items() if v is not None and k in pos_siar and k not in excluir}
+    a = {k: v for k, v in aemet.items() if v is not None and k in pos_aemet and k not in excluir}
+    if lon > LON_MENORCA and IB_MENORCA not in s and not any(pos_aemet[k][1] > LON_MENORCA for k in a):
+        s, a = {}, {}
+    v = I.idw(lat, lon, {**s, **a}, {**pos_siar, **pos_aemet})
+    if v is None:
+        return (om, OPEN_METEO) if om is not None else (None, None)
+    return v, (SIAR_AEMET if s and a else SOLO_AEMET if a else SOLO_SIAR)
+
+
+class Lluvia:
+    """Los pluviometros de las dos ultimas semanas, listos para pedir la serie de cualquier punto."""
+
+    def __init__(self, siar_por_dia, aemet_por_dia, pos_siar, pos_aemet):
+        self.siar, self.aemet, self.pos_siar, self.pos_aemet = siar_por_dia, aemet_por_dia, pos_siar, pos_aemet
+
+    def serie(self, lat, lon, dias, om, hasta: date):
+        """(mm[], fuentes[]) de una lista de dias; None en los que no han pasado (>= hasta) o no tienen dato."""
+        vals, fu = [], []
+        for d, o in zip(dias, om):
+            v, c = (None, None) if d >= hasta else lluvia_dia(
+                lat, lon, self.siar.get(d.isoformat(), {}), self.aemet.get(d.isoformat(), {}), self.pos_siar,
+                self.pos_aemet, o)
+            vals.append(None if v is None else round(v, 2))
+            fu.append(c)
+        return vals, fu
+
+
+def cargar(verdad: dict, estaciones: list, desde: date, raw_dir=RAW_DIR, inventario=INVENTARIO):
+    """verdad: la de verdad.cargar (SIAR); estaciones: semanal.puntos_estaciones(). Si AEMET no se puede leer, sin AEMET."""
+    siar = {}
+    for (est, dia), v in verdad.items():
+        siar.setdefault(dia, {})[est] = v["lluvia"]
+    pos_siar = {s["punto_id"]: (float(s["lat"]), float(s["lon"])) for s in estaciones}
+    try:
+        aemet, pos_aemet = leer_aemet(desde, raw_dir), posiciones_aemet(inventario)
+    except Exception as e:  # noqa: BLE001
+        print(f"! AEMET: {type(e).__name__}; se sigue solo con SIAR")
+        aemet, pos_aemet = {}, {}
+    return Lluvia(siar, aemet, pos_siar, pos_aemet)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("etapa", choices=["descargar"])
+    ap.add_argument("--fecha", default="")
+    a = ap.parse_args()
+    from zoneinfo import ZoneInfo
+    cmd_descargar(date.fromisoformat(a.fecha) if a.fecha else datetime.now(ZoneInfo("Europe/Madrid")).date())
