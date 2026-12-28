@@ -207,3 +207,12 @@ Decisiones de cálculo, **no validadas en campo**:
 - **Datos caducados:** si la última semana descargada acabó hace más de 7 días (móvil sin cobertura), la app no da ninguna cantidad.
 - **Eficiencia escrita por el usuario:** solo vale entre 30 y 100 %; si no, se usa la habitual y se avisa.
 - **Mala cobertura:** si la red no contesta en 4 s, `sw.js` abre la copia y la actualiza por detrás.
+
+## Reparto con Mi riego (Josep, 28-12)
+
+La app de riego tiene repo propio, [lependens/mi-riego](https://github.com/lependens/mi-riego). Aquí siguen la página informativa, el marcador, el boletín, los datos semanales y `balance.js`.
+
+- **`site/app/` no se toca.** La app antigua sigue publicada hasta que Josep pruebe la nueva; entonces Mi riego hará un PR aquí para convertirla en una redirección.
+- **Mi riego lee `data/ultimo.json` y `data/peninsula/ultimo.json` de la web publicada.** No cambiar nombres, campos, unidades ni ruta sin avisar antes a Josep.
+- **`balance.js` es la versión de referencia** y la app lleva una copia. Si cambia, decirle a Josep qué y por qué, para actualizarla.
+- No se borra ningún dato de este repo. Los fallos de la app no se corrigen aquí: se le dicen a Josep.
