@@ -21,8 +21,8 @@ _spec = importlib.util.spec_from_file_location("datos064_para_053", ROOT / "stud
 D4 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(D4)
 sys.path.insert(0, str(ROOT / "src"))
-# Orden del 2026-12-28 (Josep): best_match del 06.4, lluvia del 05.3, archive del 10, ecmwf_ifs025 del 06.4 (solo
-# informativo) y parte C del 10. Aqui solo se espera a best_match.
+# Orden del 2026-12-28 (Josep): best_match del 06.4, lluvia del 05.3, archive y parte C del 10 y, al final,
+# ecmwf_ifs025 del 06.4 (solo informativo). Aqui solo se espera a best_match.
 DEL_064 = ("previous_runs",)
 D4.PERIODOS[PRODUCTO] = ("2020-01-01", "2026-10-31")   # solo en esta copia del modulo
 

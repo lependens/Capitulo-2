@@ -1,0 +1,31 @@
+{
+ "_comment": "Adenda 1 del estudio 10, parte C (2026-12-28). Se congela al fusionar el PR que la crea. Escrita DESPUÉS de ver la fase A del 06.4 (Andalucía y Extremadura) y ANTES de descargar o mirar ninguna previsión de la Comunitat Valenciana, Murcia o Castilla-La Mancha. No cambia thresholds_v10.json: lo completa.",
+ "version": "10-adenda1",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "motivo": "En la fase A del 06.4 ningún método ganó con solidez a la climatología de la PROPIA estación, así que la regla C4 cancelaría la parte C. Pero una finca sin estación no tiene esa climatología. Frente a la interpolada de otras estaciones, el modelo ganó por 2,6-2,7 puntos y la corrección sencilla por 1,8-1,9: es un hallazgo post hoc. Aquí se comprueba con estaciones y regiones en las que nadie ha mirado una previsión.",
+ "sustituye": "C4 queda sin efecto. «ELEGIDO» en H10_4 y H10_5 pasa a ser RAW_AHC, el que sirve hoy la web. H10_4 y H10_5 se informan igual, frente a la climatología propia.",
+ "metodos": {
+  "RAW_AHC": "previsión de Open-Meteo best_match x coeficiente mensual de las 126 estaciones (2017-2019), transferido",
+  "HGB_PL": "el del 06.4, un modelo por horizonte, ajustado con las 126 y fechas objetivo hasta 2024-12-31",
+  "CLIMA_IDW": "IDW (potencia 2) de las climatologías diarias 2004-2019 (media de 15 días centrados) de las demás estaciones: las 126 y las de la parte C, menos la evaluada",
+  "MEZCLA": "0,5 x RAW_AHC + 0,5 x CLIMA_IDW"
+ },
+ "metrica": "MAE de la suma semanal D+1..D+7 en % de la suma real media, test 2025-01-01 a 2026-10-31, como en thresholds_v10.json",
+ "estadistica": "Bootstrap de estaciones enteras, jerárquico (estaciones y meses) y de semanas de red. 2.000 réplicas, semilla 20261126. «Sólida» = IC 95 % del mismo lado de 0 en los tres",
+ "hipotesis": {
+  "H10_6": "por región: RAW_AHC - CLIMA_IDW < 0, sólida",
+  "H10_7": "por región: HGB_PL - CLIMA_IDW < 0, sólida",
+  "H10_8": "las tres regiones juntas: MEZCLA - RAW_AHC <= -0,5 puntos en la estimación, y sólida"
+ },
+ "regla": [
+  "D1. H10_6 se cumple en una región: allí la previsión deja de ser «experimental» y se anuncia con su propio error medido. Se dice contra qué gana: la media histórica de las estaciones de alrededor.",
+  "D2. H10_6 no se cumple en una región: allí sigue «experimental», con su error a la vista.",
+  "D3. H10_6 se cumple en las tres regiones: el hallazgo post hoc del 06.4 se da por confirmado con datos independientes, y Andalucía y Extremadura dejan también de ser «experimentales», con el error de su fase A.",
+  "D4. Se sirve RAW_AHC. Se cambia a HGB_PL solo si le gana por al menos 1,5 puntos y con solidez (adenda 1 del 06.4); a MEZCLA, solo si se cumple H10_8. Si se cumplen las dos cosas, la de menor error.",
+  "D5. Si el método servido no gana a la climatología de la propia estación, se dice: donde hay una estación con historia, su media histórica acierta parecido."
+ ],
+ "caveats": [
+  "CLIMA_IDW usa estaciones cercanas; en una finca aislada la climatología interpolada será peor.",
+  "La hipótesis nace de mirar los datos de Andalucía y Extremadura: por eso se decide con otras regiones."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "_comment": "Adenda 2 del estudio 06.4, fase B (2026-12-28). Se congela al fusionar el PR que la crea. Escrita después de ver la fase A y antes de usar ninguna emisión del periodo que juzga.",
+ "version": "06.4-adenda2",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "que_no_cambia": "El veredicto original de la fase B (2027-11-30), con sus métodos, métricas y la climatología de la propia estación.",
+ "que_se_anade": {
+  "pregunta": "¿Sirve la previsión en una finca sin estación?",
+  "periodo": "emisiones desde el 2027-01-04. Las anteriores no cuentan para estas hipótesis, porque el marcador semanal de la web ya las enseña",
+  "CLIMA_IDW": "IDW (potencia 2) de las climatologías diarias 2004-2019 de las otras 125 estaciones, sin la evaluada",
+  "MEZCLA": "0,5 x RAW_AHC + 0,5 x CLIMA_IDW",
+  "H64_4": "RAW_AHC - CLIMA_IDW < 0 en la suma semanal, sólida en los tres esquemas",
+  "H64_5": "HGB_PL - CLIMA_IDW < 0, sólida en los tres esquemas",
+  "H64_6": "MEZCLA - RAW_AHC <= -0,5 puntos, y sólida en los tres esquemas"
+ },
+ "modelos": "Congelados al fusionar: HGB_PL, los de la fase A (sin el grupo de la estación evaluada); RAW_AHC, sin la estación evaluada",
+ "lectura_intermedia": "Se informa cada trimestre, sin decidir. Decide el 2027-11-30",
+ "relacion_con_el_10": "Si la adenda 1 del estudio 10 confirma antes la misma pregunta en otras regiones, la fase B queda como vigilancia: si H64_4 no se cumple, la península vuelve a «experimental»."
+}
