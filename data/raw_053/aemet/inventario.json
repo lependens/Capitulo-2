@@ -1,0 +1,2666 @@
+[
+ {
+  "latitud": "403236N",
+  "provincia": "AVILA",
+  "altitud": "1178",
+  "indicativo": "2430Y",
+  "nombre": "MUÑOTELLO",
+  "indsinop": "",
+  "longitud": "050239W"
+ },
+ {
+  "latitud": "403933N",
+  "provincia": "AVILA",
+  "altitud": "1130",
+  "indicativo": "2444",
+  "nombre": "ÁVILA",
+  "indsinop": "08210",
+  "longitud": "044047W"
+ },
+ {
+  "latitud": "403924N",
+  "provincia": "AVILA",
+  "altitud": "1143",
+  "indicativo": "2444C",
+  "nombre": "ÁVILA, AYUNTAMIENTO",
+  "indsinop": "",
+  "longitud": "044201W"
+ },
+ {
+  "latitud": "404944N",
+  "provincia": "AVILA",
+  "altitud": "920",
+  "indicativo": "2453E",
+  "nombre": "GOTARRENDURA",
+  "indsinop": "",
+  "longitud": "044431W"
+ },
+ {
+  "latitud": "410417N",
+  "provincia": "AVILA",
+  "altitud": "820",
+  "indicativo": "2456B",
+  "nombre": "AREVALO",
+  "indsinop": "",
+  "longitud": "044348W"
+ },
+ {
+  "latitud": "402118N",
+  "provincia": "SALAMANCA",
+  "altitud": "1960",
+  "indicativo": "2491C",
+  "nombre": "LA COVATILLA, ESTACIÓN DE ESQUÍ",
+  "indsinop": "08205",
+  "longitud": "054124W"
+ },
+ {
+  "latitud": "405256N",
+  "provincia": "AVILA",
+  "altitud": "925",
+  "indicativo": "2512Y",
+  "nombre": "RIVILLA DE BARAJAS",
+  "indsinop": "",
+  "longitud": "050107W"
+ },
+ {
+  "latitud": "402102N",
+  "provincia": "AVILA",
+  "altitud": "1525",
+  "indicativo": "2811A",
+  "nombre": "NAVARREDONDA DE GREDOS",
+  "indsinop": "08206",
+  "longitud": "050835W"
+ },
+ {
+  "latitud": "402119N",
+  "provincia": "AVILA",
+  "altitud": "1012",
+  "indicativo": "2828Y",
+  "nombre": "BARCO DE AVILA",
+  "indsinop": "",
+  "longitud": "053109W"
+ },
+ {
+  "latitud": "404032N",
+  "provincia": "SALAMANCA",
+  "altitud": "865",
+  "indicativo": "2847X",
+  "nombre": "PEDROSILLO DE LOS AIRES",
+  "indsinop": "",
+  "longitud": "053836W"
+ },
+ {
+  "latitud": "404356N",
+  "provincia": "SALAMANCA",
+  "altitud": "897",
+  "indicativo": "2863C",
+  "nombre": "PEDRAZA DE ALBA",
+  "indsinop": "",
+  "longitud": "052158W"
+ },
+ {
+  "latitud": "405734N",
+  "provincia": "SALAMANCA",
+  "altitud": "790",
+  "indicativo": "2867",
+  "nombre": "SALAMANCA AEROPUERTO",
+  "indsinop": "08202",
+  "longitud": "052954W"
+ },
+ {
+  "latitud": "405727N",
+  "provincia": "SALAMANCA",
+  "altitud": "775",
+  "indicativo": "2870",
+  "nombre": "SALAMANCA",
+  "indsinop": "08201",
+  "longitud": "053944W"
+ },
+ {
+  "latitud": "405413N",
+  "provincia": "SALAMANCA",
+  "altitud": "817",
+  "indicativo": "2873X",
+  "nombre": "BARBADILLO",
+  "indsinop": "",
+  "longitud": "054647W"
+ },
+ {
+  "latitud": "411546N",
+  "provincia": "SALAMANCA",
+  "altitud": "690",
+  "indicativo": "2891A",
+  "nombre": "VILLARINO DE LOS AIRES",
+  "indsinop": "",
+  "longitud": "062744W"
+ },
+ {
+  "latitud": "404710N",
+  "provincia": "SALAMANCA",
+  "altitud": "785",
+  "indicativo": "2914C",
+  "nombre": "BOADILLA FUENTE SAN ESTEBAN",
+  "indsinop": "",
+  "longitud": "061210W"
+ },
+ {
+  "latitud": "410041N",
+  "provincia": "SALAMANCA",
+  "altitud": "769",
+  "indicativo": "2916A",
+  "nombre": "VITIGUDINO",
+  "indsinop": "08129",
+  "longitud": "062616W"
+ },
+ {
+  "latitud": "403410N",
+  "provincia": "SALAMANCA",
+  "altitud": "1027",
+  "indicativo": "2918Y",
+  "nombre": "EL MAÍLLO",
+  "indsinop": "",
+  "longitud": "061325W"
+ },
+ {
+  "latitud": "405105N",
+  "provincia": "SALAMANCA",
+  "altitud": "748",
+  "indicativo": "2926B",
+  "nombre": "BAÑOBÁREZ",
+  "indsinop": "",
+  "longitud": "063632W"
+ },
+ {
+  "latitud": "401748N",
+  "provincia": "SALAMANCA",
+  "altitud": "880",
+  "indicativo": "2930Y",
+  "nombre": "NAVASFRÍAS",
+  "indsinop": "",
+  "longitud": "064846W"
+ },
+ {
+  "latitud": "402906N",
+  "provincia": "SALAMANCA",
+  "altitud": "805",
+  "indicativo": "2945A",
+  "nombre": "EL BODÓN BASE AÉREA",
+  "indsinop": "",
+  "longitud": "063437W"
+ },
+ {
+  "latitud": "403806N",
+  "provincia": "SALAMANCA",
+  "altitud": "680",
+  "indicativo": "2946X",
+  "nombre": "SAELICES EL CHICO",
+  "indsinop": "08195",
+  "longitud": "063600W"
+ },
+ {
+  "latitud": "395607N",
+  "provincia": "TOLEDO",
+  "altitud": "733",
+  "indicativo": "3099Y",
+  "nombre": "OCAÑA",
+  "indsinop": "",
+  "longitud": "032946W"
+ },
+ {
+  "latitud": "394146N",
+  "provincia": "TOLEDO",
+  "altitud": "635",
+  "indicativo": "3245Y",
+  "nombre": "TEMBLEQUE",
+  "indsinop": "",
+  "longitud": "033021W"
+ },
+ {
+  "latitud": "394113N",
+  "provincia": "TOLEDO",
+  "altitud": "717",
+  "indicativo": "3254Y",
+  "nombre": "MORA",
+  "indsinop": "",
+  "longitud": "034650W"
+ },
+ {
+  "latitud": "395134N",
+  "provincia": "TOLEDO",
+  "altitud": "540",
+  "indicativo": "3259",
+  "nombre": "TOLEDO, LORENZANA",
+  "indsinop": "",
+  "longitud": "040132W"
+ },
+ {
+  "latitud": "395305N",
+  "provincia": "TOLEDO",
+  "altitud": "513",
+  "indicativo": "3260B",
+  "nombre": "TOLEDO",
+  "indsinop": "08272",
+  "longitud": "040243W"
+ },
+ {
+  "latitud": "393249N",
+  "provincia": "TOLEDO",
+  "altitud": "917",
+  "indicativo": "3298X",
+  "nombre": "SAN PABLO DE LOS MONTES",
+  "indsinop": "08270",
+  "longitud": "042102W"
+ },
+ {
+  "latitud": "393750N",
+  "provincia": "TOLEDO",
+  "altitud": "750",
+  "indicativo": "3305Y",
+  "nombre": "NAVAHERMOSA",
+  "indsinop": "",
+  "longitud": "042837W"
+ },
+ {
+  "latitud": "402023N",
+  "provincia": "AVILA",
+  "altitud": "1285",
+  "indicativo": "3319D",
+  "nombre": "PUERTO DEL PICO",
+  "indsinop": "",
+  "longitud": "050046W"
+ },
+ {
+  "latitud": "402803N",
+  "provincia": "AVILA",
+  "altitud": "850",
+  "indicativo": "3337U",
+  "nombre": "CEBREROS",
+  "indsinop": "",
+  "longitud": "042721W"
+ },
+ {
+  "latitud": "400630N",
+  "provincia": "TOLEDO",
+  "altitud": "560",
+  "indicativo": "3362Y",
+  "nombre": "CASTILLO DE BAYUELA",
+  "indsinop": "",
+  "longitud": "044050W"
+ },
+ {
+  "latitud": "395731N",
+  "provincia": "TOLEDO",
+  "altitud": "372",
+  "indicativo": "3365A",
+  "nombre": "TALAVERA DE LA REINA",
+  "indsinop": "08274",
+  "longitud": "045149W"
+ },
+ {
+  "latitud": "393530N",
+  "provincia": "CACERES",
+  "altitud": "923",
+  "indicativo": "3386A",
+  "nombre": "NAVALVILLAR DE IBOR",
+  "indsinop": "",
+  "longitud": "052330W"
+ },
+ {
+  "latitud": "401719N",
+  "provincia": "AVILA",
+  "altitud": "630",
+  "indicativo": "3391",
+  "nombre": "SOTILLO DE LA ADRADA",
+  "indsinop": "08208",
+  "longitud": "043527W"
+ },
+ {
+  "latitud": "400821N",
+  "provincia": "AVILA",
+  "altitud": "350",
+  "indicativo": "3422D",
+  "nombre": "CANDELEDA",
+  "indsinop": "",
+  "longitud": "051841W"
+ },
+ {
+  "latitud": "400914N",
+  "provincia": "CACERES",
+  "altitud": "464",
+  "indicativo": "3423I",
+  "nombre": "MADRIGAL DE LA VERA",
+  "indsinop": "",
+  "longitud": "052224W"
+ },
+ {
+  "latitud": "395936N",
+  "provincia": "TOLEDO",
+  "altitud": "345",
+  "indicativo": "3427Y",
+  "nombre": "OROPESA",
+  "indsinop": "",
+  "longitud": "050652W"
+ },
+ {
+  "latitud": "395645N",
+  "provincia": "CACERES",
+  "altitud": "269",
+  "indicativo": "3434X",
+  "nombre": "NAVALMORAL DE LA MATA",
+  "indsinop": "08254",
+  "longitud": "053457W"
+ },
+ {
+  "latitud": "400640N",
+  "provincia": "CACERES",
+  "altitud": "690",
+  "indicativo": "3436D",
+  "nombre": "GARGANTA LA OLLA",
+  "indsinop": "",
+  "longitud": "054705W"
+ },
+ {
+  "latitud": "394915N",
+  "provincia": "CACERES",
+  "altitud": "406",
+  "indicativo": "3448X",
+  "nombre": "SERRADILLA",
+  "indsinop": "",
+  "longitud": "060739W"
+ },
+ {
+  "latitud": "394012N",
+  "provincia": "CACERES",
+  "altitud": "559",
+  "indicativo": "3455X",
+  "nombre": "JARAICEJO",
+  "indsinop": "",
+  "longitud": "054830W"
+ },
+ {
+  "latitud": "392857N",
+  "provincia": "CACERES",
+  "altitud": "503",
+  "indicativo": "3463X",
+  "nombre": "TRUJILLO",
+  "indsinop": "08263",
+  "longitud": "055115W"
+ },
+ {
+  "latitud": "392751N",
+  "provincia": "CACERES",
+  "altitud": "523",
+  "indicativo": "3463Y",
+  "nombre": "TRUJILLO",
+  "indsinop": "08263",
+  "longitud": "055227W"
+ },
+ {
+  "latitud": "392833N",
+  "provincia": "CACERES",
+  "altitud": "459",
+  "indicativo": "3469",
+  "nombre": "CÁCERES, CIUDAD",
+  "indsinop": "",
+  "longitud": "062235W"
+ },
+ {
+  "latitud": "392817N",
+  "provincia": "CACERES",
+  "altitud": "394",
+  "indicativo": "3469A",
+  "nombre": "CÁCERES",
+  "indsinop": "08261",
+  "longitud": "062020W"
+ },
+ {
+  "latitud": "394726N",
+  "provincia": "CACERES",
+  "altitud": "373",
+  "indicativo": "3475X",
+  "nombre": "CAÑAVERAL",
+  "indsinop": "",
+  "longitud": "062235W"
+ },
+ {
+  "latitud": "402429N",
+  "provincia": "CACERES",
+  "altitud": "470",
+  "indicativo": "3494U",
+  "nombre": "NUÑOMORAL",
+  "indsinop": "",
+  "longitud": "061423W"
+ },
+ {
+  "latitud": "401122N",
+  "provincia": "CACERES",
+  "altitud": "393",
+  "indicativo": "3503",
+  "nombre": "GUIJO DE GRANADILLA",
+  "indsinop": "",
+  "longitud": "061003W"
+ },
+ {
+  "latitud": "401554N",
+  "provincia": "CACERES",
+  "altitud": "724",
+  "indicativo": "3504X",
+  "nombre": "HERVÁS",
+  "indsinop": "",
+  "longitud": "055140W"
+ },
+ {
+  "latitud": "400451N",
+  "provincia": "CACERES",
+  "altitud": "351",
+  "indicativo": "3512X",
+  "nombre": "MONTEHERMOSO",
+  "indsinop": "",
+  "longitud": "062020W"
+ },
+ {
+  "latitud": "401531N",
+  "provincia": "CACERES",
+  "altitud": "991",
+  "indicativo": "3514B",
+  "nombre": "TORNAVACAS",
+  "indsinop": "",
+  "longitud": "054042W"
+ },
+ {
+  "latitud": "400715N",
+  "provincia": "CACERES",
+  "altitud": "1260",
+  "indicativo": "3516X",
+  "nombre": "PIORNAL",
+  "indsinop": "",
+  "longitud": "054957W"
+ },
+ {
+  "latitud": "400235N",
+  "provincia": "CACERES",
+  "altitud": "415",
+  "indicativo": "3519X",
+  "nombre": "PLASENCIA",
+  "indsinop": "08252",
+  "longitud": "060509W"
+ },
+ {
+  "latitud": "400013N",
+  "provincia": "CACERES",
+  "altitud": "313",
+  "indicativo": "3526X",
+  "nombre": "CORIA",
+  "indsinop": "08251",
+  "longitud": "063327W"
+ },
+ {
+  "latitud": "401518N",
+  "provincia": "CACERES",
+  "altitud": "459",
+  "indicativo": "3531X",
+  "nombre": "TORRECILLA DE LOS ANGELES",
+  "indsinop": "",
+  "longitud": "062442W"
+ },
+ {
+  "latitud": "401029N",
+  "provincia": "CACERES",
+  "altitud": "560",
+  "indicativo": "3536X",
+  "nombre": "HOYOS",
+  "indsinop": "",
+  "longitud": "064328W"
+ },
+ {
+  "latitud": "395217N",
+  "provincia": "CACERES",
+  "altitud": "336",
+  "indicativo": "3540X",
+  "nombre": "ZARZA LA MAYOR",
+  "indsinop": "",
+  "longitud": "065136W"
+ },
+ {
+  "latitud": "401226N",
+  "provincia": "CACERES",
+  "altitud": "450",
+  "indicativo": "3547X",
+  "nombre": "VALVERDE DEL FRESNO",
+  "indsinop": "",
+  "longitud": "065346W"
+ },
+ {
+  "latitud": "392539N",
+  "provincia": "CACERES",
+  "altitud": "321",
+  "indicativo": "3562X",
+  "nombre": "ALISEDA",
+  "indsinop": "",
+  "longitud": "064411W"
+ },
+ {
+  "latitud": "393705N",
+  "provincia": "CACERES",
+  "altitud": "425",
+  "indicativo": "3565X",
+  "nombre": "BROZAS",
+  "indsinop": "",
+  "longitud": "064442W"
+ },
+ {
+  "latitud": "392453N",
+  "provincia": "CACERES",
+  "altitud": "444",
+  "indicativo": "3576X",
+  "nombre": "VALENCIA DE ALCÁNTARA",
+  "indsinop": "08260",
+  "longitud": "071352W"
+ },
+ {
+  "latitud": "385757N",
+  "provincia": "ALBACETE",
+  "altitud": "905",
+  "indicativo": "4007Y",
+  "nombre": "OSSA DE MONTIEL",
+  "indsinop": "",
+  "longitud": "024442W"
+ },
+ {
+  "latitud": "393550N",
+  "provincia": "TOLEDO",
+  "altitud": "691",
+  "indicativo": "4061X",
+  "nombre": "QUINTANAR DE LA ORDEN",
+  "indsinop": "08275",
+  "longitud": "030254W"
+ },
+ {
+  "latitud": "392327N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "640",
+  "indicativo": "4064Y",
+  "nombre": "ALCAZAR DE SAN JUAN",
+  "indsinop": "",
+  "longitud": "031257W"
+ },
+ {
+  "latitud": "392931N",
+  "provincia": "TOLEDO",
+  "altitud": "690",
+  "indicativo": "4067",
+  "nombre": "MADRIDEJOS",
+  "indsinop": "08273",
+  "longitud": "033142W"
+ },
+ {
+  "latitud": "391543N",
+  "provincia": "ALBACETE",
+  "altitud": "718",
+  "indicativo": "4091Y",
+  "nombre": "VILLARROBLEDO",
+  "indsinop": "",
+  "longitud": "023533W"
+ },
+ {
+  "latitud": "390100N",
+  "provincia": "ALBACETE",
+  "altitud": "918",
+  "indicativo": "4096Y",
+  "nombre": "MUNERA",
+  "indsinop": "",
+  "longitud": "022920W"
+ },
+ {
+  "latitud": "391009N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "662",
+  "indicativo": "4103X",
+  "nombre": "TOMELLOSO",
+  "indsinop": "08276",
+  "longitud": "030027W"
+ },
+ {
+  "latitud": "385703N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "626",
+  "indicativo": "4116I",
+  "nombre": "ALMAGRO/FAMET",
+  "indsinop": "08349",
+  "longitud": "034431W"
+ },
+ {
+  "latitud": "385921N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "626",
+  "indicativo": "4121",
+  "nombre": "CIUDAD REAL",
+  "indsinop": "08348",
+  "longitud": "035513W"
+ },
+ {
+  "latitud": "385916N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "627",
+  "indicativo": "4121C",
+  "nombre": "CIUDAD REAL, INSTITUTO",
+  "indsinop": "",
+  "longitud": "035545W"
+ },
+ {
+  "latitud": "384415N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "900",
+  "indicativo": "4138Y",
+  "nombre": "VILLANUEVA DE LOS INFANTES",
+  "indsinop": "",
+  "longitud": "030016W"
+ },
+ {
+  "latitud": "384502N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "700",
+  "indicativo": "4147X",
+  "nombre": "VALDEPEÑAS",
+  "indsinop": "08351",
+  "longitud": "032329W"
+ },
+ {
+  "latitud": "383105N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "804",
+  "indicativo": "4148",
+  "nombre": "VISO DEL MARQUÉS",
+  "indsinop": "08345",
+  "longitud": "033400W"
+ },
+ {
+  "latitud": "391301N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "587",
+  "indicativo": "4193Y",
+  "nombre": "EL ROBLEDO",
+  "indsinop": "",
+  "longitud": "041658W"
+ },
+ {
+  "latitud": "391915N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "651",
+  "indicativo": "4195E",
+  "nombre": "ALCORNOQUERA, PARQUE NACIONAL CABAÑEROS",
+  "indsinop": "",
+  "longitud": "042342W"
+ },
+ {
+  "latitud": "385353N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "718",
+  "indicativo": "4210Y",
+  "nombre": "ABENÓJAR",
+  "indsinop": "",
+  "longitud": "041731W"
+ },
+ {
+  "latitud": "390501N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "533",
+  "indicativo": "4220X",
+  "nombre": "PUEBLA DE DON RODRIGO",
+  "indsinop": "08271",
+  "longitud": "043719W"
+ },
+ {
+  "latitud": "392702N",
+  "provincia": "CACERES",
+  "altitud": "689",
+  "indicativo": "4236Y",
+  "nombre": "PUERTO REY",
+  "indsinop": "",
+  "longitud": "050135W"
+ },
+ {
+  "latitud": "391010N",
+  "provincia": "BADAJOZ",
+  "altitud": "447",
+  "indicativo": "4244X",
+  "nombre": "HERRERA DEL DUQUE",
+  "indsinop": "08264",
+  "longitud": "050344W"
+ },
+ {
+  "latitud": "392719N",
+  "provincia": "CACERES",
+  "altitud": "660",
+  "indicativo": "4245X",
+  "nombre": "GUADALUPE",
+  "indsinop": "",
+  "longitud": "052000W"
+ },
+ {
+  "latitud": "382847N",
+  "provincia": "BADAJOZ",
+  "altitud": "542",
+  "indicativo": "4260",
+  "nombre": "PERALEDA DEL ZAUCEJO",
+  "indsinop": "",
+  "longitud": "053439W"
+ },
+ {
+  "latitud": "382434N",
+  "provincia": "CORDOBA",
+  "altitud": "575",
+  "indicativo": "4263X",
+  "nombre": "VALSEQUILLO",
+  "indsinop": "",
+  "longitud": "052102W"
+ },
+ {
+  "latitud": "382955N",
+  "provincia": "CORDOBA",
+  "altitud": "551",
+  "indicativo": "4267X",
+  "nombre": "HINOJOSA DEL DUQUE",
+  "indsinop": "08335",
+  "longitud": "050717W"
+ },
+ {
+  "latitud": "384631N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "535",
+  "indicativo": "4300Y",
+  "nombre": "ALMADÉN",
+  "indsinop": "",
+  "longitud": "045043W"
+ },
+ {
+  "latitud": "384431N",
+  "provincia": "BADAJOZ",
+  "altitud": "459",
+  "indicativo": "4325Y",
+  "nombre": "CASTUERA",
+  "indsinop": "",
+  "longitud": "053145W"
+ },
+ {
+  "latitud": "391851N",
+  "provincia": "CACERES",
+  "altitud": "590",
+  "indicativo": "4339X",
+  "nombre": "CAÑAMERO",
+  "indsinop": "",
+  "longitud": "052208W"
+ },
+ {
+  "latitud": "390612N",
+  "provincia": "BADAJOZ",
+  "altitud": "313",
+  "indicativo": "4340",
+  "nombre": "NAVALVILLAR DE PELA",
+  "indsinop": "",
+  "longitud": "052741W"
+ },
+ {
+  "latitud": "391658N",
+  "provincia": "CACERES",
+  "altitud": "413",
+  "indicativo": "4347X",
+  "nombre": "ZORITA",
+  "indsinop": "",
+  "longitud": "054237W"
+ },
+ {
+  "latitud": "385720N",
+  "provincia": "BADAJOZ",
+  "altitud": "274",
+  "indicativo": "4358X",
+  "nombre": "DON BENITO",
+  "indsinop": "08333",
+  "longitud": "055250W"
+ },
+ {
+  "latitud": "383435N",
+  "provincia": "BADAJOZ",
+  "altitud": "474",
+  "indicativo": "4362X",
+  "nombre": "RETAMAL DE LLERENA",
+  "indsinop": "",
+  "longitud": "055045W"
+ },
+ {
+  "latitud": "381354N",
+  "provincia": "BADAJOZ",
+  "altitud": "655",
+  "indicativo": "4386B",
+  "nombre": "LLERENA",
+  "indsinop": "08336",
+  "longitud": "060101W"
+ },
+ {
+  "latitud": "383306N",
+  "provincia": "BADAJOZ",
+  "altitud": "430",
+  "indicativo": "4395X",
+  "nombre": "VILLAFRANCA DE LOS BARROS",
+  "indsinop": "",
+  "longitud": "061824W"
+ },
+ {
+  "latitud": "385457N",
+  "provincia": "BADAJOZ",
+  "altitud": "228",
+  "indicativo": "4410X",
+  "nombre": "MÉRIDA",
+  "indsinop": "08331",
+  "longitud": "062308W"
+ },
+ {
+  "latitud": "391151N",
+  "provincia": "CACERES",
+  "altitud": "467",
+  "indicativo": "4411C",
+  "nombre": "ALCUESCAR",
+  "indsinop": "",
+  "longitud": "061352W"
+ },
+ {
+  "latitud": "382533N",
+  "provincia": "BADAJOZ",
+  "altitud": "433",
+  "indicativo": "4427X",
+  "nombre": "ZAFRA",
+  "indsinop": "",
+  "longitud": "062612W"
+ },
+ {
+  "latitud": "384120N",
+  "provincia": "BADAJOZ",
+  "altitud": "371",
+  "indicativo": "4436Y",
+  "nombre": "ALMENDRALEJO",
+  "indsinop": "",
+  "longitud": "062140W"
+ },
+ {
+  "latitud": "385300N",
+  "provincia": "BADAJOZ",
+  "altitud": "186",
+  "indicativo": "4452",
+  "nombre": "BADAJOZ AEROPUERTO",
+  "indsinop": "08330",
+  "longitud": "064850W"
+ },
+ {
+  "latitud": "391055N",
+  "provincia": "BADAJOZ",
+  "altitud": "283",
+  "indicativo": "4464X",
+  "nombre": "ALBURQUERQUE",
+  "indsinop": "",
+  "longitud": "065943W"
+ },
+ {
+  "latitud": "391036N",
+  "provincia": "BADAJOZ",
+  "altitud": "392",
+  "indicativo": "4468X",
+  "nombre": "PUEBLA DE OBANDO",
+  "indsinop": "",
+  "longitud": "063603W"
+ },
+ {
+  "latitud": "385310N",
+  "provincia": "BADAJOZ",
+  "altitud": "174",
+  "indicativo": "4478X",
+  "nombre": "BADAJOZ",
+  "indsinop": "08329",
+  "longitud": "070034W"
+ },
+ {
+  "latitud": "384151N",
+  "provincia": "BADAJOZ",
+  "altitud": "275",
+  "indicativo": "4486X",
+  "nombre": "OLIVENZA",
+  "indsinop": "",
+  "longitud": "070504W"
+ },
+ {
+  "latitud": "382905N",
+  "provincia": "BADAJOZ",
+  "altitud": "170",
+  "indicativo": "4489X",
+  "nombre": "ALCONCHEL",
+  "indsinop": "",
+  "longitud": "071655W"
+ },
+ {
+  "latitud": "382822N",
+  "provincia": "BADAJOZ",
+  "altitud": "377",
+  "indicativo": "4492F",
+  "nombre": "BARCARROTA",
+  "indsinop": "",
+  "longitud": "065524W"
+ },
+ {
+  "latitud": "382220N",
+  "provincia": "BADAJOZ",
+  "altitud": "247",
+  "indicativo": "4497X",
+  "nombre": "VILLANUEVA DEL FRESNO",
+  "indsinop": "",
+  "longitud": "070929W"
+ },
+ {
+  "latitud": "380453N",
+  "provincia": "BADAJOZ",
+  "altitud": "771",
+  "indicativo": "4499X",
+  "nombre": "MONESTERIO",
+  "indsinop": "",
+  "longitud": "061619W"
+ },
+ {
+  "latitud": "381231N",
+  "provincia": "BADAJOZ",
+  "altitud": "602",
+  "indicativo": "4501X",
+  "nombre": "FUENTE DE CANTOS",
+  "indsinop": "",
+  "longitud": "061841W"
+ },
+ {
+  "latitud": "381755N",
+  "provincia": "BADAJOZ",
+  "altitud": "381",
+  "indicativo": "4511C",
+  "nombre": "JEREZ DE LOS CABALLEROS",
+  "indsinop": "08337",
+  "longitud": "064554W"
+ },
+ {
+  "latitud": "381042N",
+  "provincia": "BADAJOZ",
+  "altitud": "586",
+  "indicativo": "4520X",
+  "nombre": "FREGENAL DE LA SIERRA",
+  "indsinop": "",
+  "longitud": "063942W"
+ },
+ {
+  "latitud": "375849N",
+  "provincia": "HUELVA",
+  "altitud": "267",
+  "indicativo": "4527X",
+  "nombre": "AROCHE",
+  "indsinop": "",
+  "longitud": "065833W"
+ },
+ {
+  "latitud": "373313N",
+  "provincia": "HUELVA",
+  "altitud": "60",
+  "indicativo": "4541X",
+  "nombre": "EL GRANADO",
+  "indsinop": "",
+  "longitud": "073112W"
+ },
+ {
+  "latitud": "371141N",
+  "provincia": "HUELVA",
+  "altitud": "3",
+  "indicativo": "4549Y",
+  "nombre": "AYAMONTE",
+  "indsinop": "08381",
+  "longitud": "072342W"
+ },
+ {
+  "latitud": "371306N",
+  "provincia": "HUELVA",
+  "altitud": "15",
+  "indicativo": "4554X",
+  "nombre": "CARTAYA",
+  "indsinop": "",
+  "longitud": "070501W"
+ },
+ {
+  "latitud": "375207N",
+  "provincia": "HUELVA",
+  "altitud": "572",
+  "indicativo": "4560Y",
+  "nombre": "ALAJAR",
+  "indsinop": "08380",
+  "longitud": "064030W"
+ },
+ {
+  "latitud": "373431N",
+  "provincia": "HUELVA",
+  "altitud": "280",
+  "indicativo": "4575X",
+  "nombre": "VALVERDE DEL CAMINO",
+  "indsinop": "",
+  "longitud": "064604W"
+ },
+ {
+  "latitud": "374354N",
+  "provincia": "HUELVA",
+  "altitud": "270",
+  "indicativo": "4584X",
+  "nombre": "EL CERRO DE ANDÉVALO",
+  "indsinop": "",
+  "longitud": "065632W"
+ },
+ {
+  "latitud": "373552N",
+  "provincia": "HUELVA",
+  "altitud": "276",
+  "indicativo": "4589X",
+  "nombre": "ALOSNO, THARSIS",
+  "indsinop": "",
+  "longitud": "070710W"
+ },
+ {
+  "latitud": "371524N",
+  "provincia": "HUELVA",
+  "altitud": "17",
+  "indicativo": "4605",
+  "nombre": "HUELVA",
+  "indsinop": "",
+  "longitud": "065659W"
+ },
+ {
+  "latitud": "374038N",
+  "provincia": "HUELVA",
+  "altitud": "415",
+  "indicativo": "4608X",
+  "nombre": "EL CAMPILLO",
+  "indsinop": "",
+  "longitud": "063748W"
+ },
+ {
+  "latitud": "372703N",
+  "provincia": "HUELVA",
+  "altitud": "145",
+  "indicativo": "4622X",
+  "nombre": "VILLARRASA",
+  "indsinop": "",
+  "longitud": "063812W"
+ },
+ {
+  "latitud": "371642N",
+  "provincia": "HUELVA",
+  "altitud": "18",
+  "indicativo": "4642E",
+  "nombre": "HUELVA, RONDA ESTE",
+  "indsinop": "08383",
+  "longitud": "065442W"
+ },
+ {
+  "latitud": "375457N",
+  "provincia": "JAEN",
+  "altitud": "782",
+  "indicativo": "5038X",
+  "nombre": "CAZORLA",
+  "indsinop": "08353",
+  "longitud": "030014W"
+ },
+ {
+  "latitud": "375457N",
+  "provincia": "JAEN",
+  "altitud": "799",
+  "indicativo": "5038Y",
+  "nombre": "CAZORLA",
+  "indsinop": "",
+  "longitud": "030014W"
+ },
+ {
+  "latitud": "373021N",
+  "provincia": "GRANADA",
+  "altitud": "785",
+  "indicativo": "5047E",
+  "nombre": "BAZA",
+  "indsinop": "08424",
+  "longitud": "024406W"
+ },
+ {
+  "latitud": "375141N",
+  "provincia": "GRANADA",
+  "altitud": "1100",
+  "indicativo": "5051X",
+  "nombre": "HUÉSCAR",
+  "indsinop": "08423",
+  "longitud": "023910W"
+ },
+ {
+  "latitud": "375139N",
+  "provincia": "ALMERIA",
+  "altitud": "1190",
+  "indicativo": "5060X",
+  "nombre": "VÉLEZ BLANCO - TOPARES",
+  "indsinop": "",
+  "longitud": "021341W"
+ },
+ {
+  "latitud": "370930N",
+  "provincia": "GRANADA",
+  "altitud": "2152",
+  "indicativo": "5103E",
+  "nombre": "CAMARATE 2, PARQUE NACIONAL SIERRA NEVADA",
+  "indsinop": "",
+  "longitud": "031525W"
+ },
+ {
+  "latitud": "371128N",
+  "provincia": "GRANADA",
+  "altitud": "1534",
+  "indicativo": "5103F",
+  "nombre": "CAMARATE, PARQUE NACIONAL SIERRA NEVADA",
+  "indsinop": "",
+  "longitud": "031514W"
+ },
+ {
+  "latitud": "371048N",
+  "provincia": "GRANADA",
+  "altitud": "1197",
+  "indicativo": "5107D",
+  "nombre": "DÓLAR",
+  "indsinop": "",
+  "longitud": "025911W"
+ },
+ {
+  "latitud": "375948N",
+  "provincia": "JAEN",
+  "altitud": "771",
+  "indicativo": "5164B",
+  "nombre": "BAEZA",
+  "indsinop": "",
+  "longitud": "032743W"
+ },
+ {
+  "latitud": "374651N",
+  "provincia": "JAEN",
+  "altitud": "910",
+  "indicativo": "5165X",
+  "nombre": "TORRES",
+  "indsinop": "",
+  "longitud": "033349W"
+ },
+ {
+  "latitud": "381853N",
+  "provincia": "JAEN",
+  "altitud": "580",
+  "indicativo": "5181D",
+  "nombre": "ARROYO DEL OJANCO",
+  "indsinop": "08352",
+  "longitud": "025323W"
+ },
+ {
+  "latitud": "382921N",
+  "provincia": "JAEN",
+  "altitud": "862",
+  "indicativo": "5192",
+  "nombre": "VILLARRODRIGO",
+  "indsinop": "08354",
+  "longitud": "023815W"
+ },
+ {
+  "latitud": "381030N",
+  "provincia": "JAEN",
+  "altitud": "680",
+  "indicativo": "5210X",
+  "nombre": "VILLANUEVA DEL ARZOBISPO",
+  "indsinop": "",
+  "longitud": "025953W"
+ },
+ {
+  "latitud": "382040N",
+  "provincia": "JAEN",
+  "altitud": "770",
+  "indicativo": "5246",
+  "nombre": "SANTA ELENA",
+  "indsinop": "08350",
+  "longitud": "033207W"
+ },
+ {
+  "latitud": "374635N",
+  "provincia": "JAEN",
+  "altitud": "510",
+  "indicativo": "5270",
+  "nombre": "JAÉN, INSTITUTO",
+  "indsinop": "",
+  "longitud": "034720W"
+ },
+ {
+  "latitud": "374639N",
+  "provincia": "JAEN",
+  "altitud": "580",
+  "indicativo": "5270B",
+  "nombre": "JAÉN",
+  "indsinop": "08417",
+  "longitud": "034833W"
+ },
+ {
+  "latitud": "380904N",
+  "provincia": "JAEN",
+  "altitud": "515",
+  "indicativo": "5279X",
+  "nombre": "LINARES",
+  "indsinop": "",
+  "longitud": "033746W"
+ },
+ {
+  "latitud": "380535N",
+  "provincia": "JAEN",
+  "altitud": "345",
+  "indicativo": "5281X",
+  "nombre": "BAILÉN",
+  "indsinop": "",
+  "longitud": "034657W"
+ },
+ {
+  "latitud": "380123N",
+  "provincia": "JAEN",
+  "altitud": "202",
+  "indicativo": "5298X",
+  "nombre": "ANDÚJAR",
+  "indsinop": "08347",
+  "longitud": "040348W"
+ },
+ {
+  "latitud": "384008N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "665",
+  "indicativo": "5304Y",
+  "nombre": "PUERTOLLANO",
+  "indsinop": "",
+  "longitud": "040333W"
+ },
+ {
+  "latitud": "382544N",
+  "provincia": "CIUDAD REAL",
+  "altitud": "710",
+  "indicativo": "5341C",
+  "nombre": "FUENCALIENTE",
+  "indsinop": "",
+  "longitud": "041806W"
+ },
+ {
+  "latitud": "381112N",
+  "provincia": "CORDOBA",
+  "altitud": "720",
+  "indicativo": "5346X",
+  "nombre": "CARDEÑA",
+  "indsinop": "",
+  "longitud": "041621W"
+ },
+ {
+  "latitud": "380048N",
+  "provincia": "CORDOBA",
+  "altitud": "155",
+  "indicativo": "5361X",
+  "nombre": "MONTORO",
+  "indsinop": "",
+  "longitud": "041949W"
+ },
+ {
+  "latitud": "381959N",
+  "provincia": "CORDOBA",
+  "altitud": "750",
+  "indicativo": "5390Y",
+  "nombre": "VILLANUEVA DE CÓRDOBA",
+  "indsinop": "08346",
+  "longitud": "043632W"
+ },
+ {
+  "latitud": "380115N",
+  "provincia": "CORDOBA",
+  "altitud": "525",
+  "indicativo": "5394X",
+  "nombre": "CÓRDOBA, EMBALSE DE GUADANUÑO",
+  "indsinop": "",
+  "longitud": "044748W"
+ },
+ {
+  "latitud": "375056N",
+  "provincia": "CORDOBA",
+  "altitud": "90",
+  "indicativo": "5402",
+  "nombre": "CÓRDOBA AEROPUERTO",
+  "indsinop": "08410",
+  "longitud": "045048W"
+ },
+ {
+  "latitud": "372951N",
+  "provincia": "JAEN",
+  "altitud": "908",
+  "indicativo": "5406X",
+  "nombre": "ALCALÁ LA REAL",
+  "indsinop": "",
+  "longitud": "035429W"
+ },
+ {
+  "latitud": "372905N",
+  "provincia": "CORDOBA",
+  "altitud": "550",
+  "indicativo": "5412X",
+  "nombre": "PRIEGO DE CÓRDOBA",
+  "indsinop": "",
+  "longitud": "041228W"
+ },
+ {
+  "latitud": "373322N",
+  "provincia": "CORDOBA",
+  "altitud": "650",
+  "indicativo": "5427X",
+  "nombre": "DOÑA MENCÍA",
+  "indsinop": "08412",
+  "longitud": "042114W"
+ },
+ {
+  "latitud": "374837N",
+  "provincia": "CORDOBA",
+  "altitud": "275",
+  "indicativo": "5429X",
+  "nombre": "CÓRDOBA, PRÁGDENA",
+  "indsinop": "",
+  "longitud": "042744W"
+ },
+ {
+  "latitud": "380640N",
+  "provincia": "CORDOBA",
+  "altitud": "465",
+  "indicativo": "5459X",
+  "nombre": "ESPIEL",
+  "indsinop": "",
+  "longitud": "045543W"
+ },
+ {
+  "latitud": "374511N",
+  "provincia": "CORDOBA",
+  "altitud": "120",
+  "indicativo": "5470",
+  "nombre": "FUENTE PALMERA",
+  "indsinop": "",
+  "longitud": "050602W"
+ },
+ {
+  "latitud": "381604N",
+  "provincia": "BADAJOZ",
+  "altitud": "581",
+  "indicativo": "5473X",
+  "nombre": "AZUAGA",
+  "indsinop": "",
+  "longitud": "054110W"
+ },
+ {
+  "latitud": "370352N",
+  "provincia": "GRANADA",
+  "altitud": "3092",
+  "indicativo": "5511",
+  "nombre": "PRADOLLANO, PARQUE NACIONAL SIERRA NEVADA",
+  "indsinop": "",
+  "longitud": "032217W"
+ },
+ {
+  "latitud": "370814N",
+  "provincia": "GRANADA",
+  "altitud": "687",
+  "indicativo": "5514",
+  "nombre": "GRANADA BASE AÉREA",
+  "indsinop": "08420",
+  "longitud": "033753W"
+ },
+ {
+  "latitud": "370810N",
+  "provincia": "GRANADA",
+  "altitud": "695",
+  "indicativo": "5514Z",
+  "nombre": "GRANADA BASE AÉREA",
+  "indsinop": "08420",
+  "longitud": "033800W"
+ },
+ {
+  "latitud": "371413N",
+  "provincia": "GRANADA",
+  "altitud": "1258",
+  "indicativo": "5515D",
+  "nombre": "VÍZNAR",
+  "indsinop": "08421",
+  "longitud": "033302W"
+ },
+ {
+  "latitud": "371123N",
+  "provincia": "GRANADA",
+  "altitud": "775",
+  "indicativo": "5515X",
+  "nombre": "GRANADA-CARTUJA",
+  "indsinop": "",
+  "longitud": "033544W"
+ },
+ {
+  "latitud": "370347N",
+  "provincia": "GRANADA",
+  "altitud": "2856",
+  "indicativo": "5516D",
+  "nombre": "SIERRA NEVADA 'RADIOTELESCOPIO'",
+  "indsinop": "08980",
+  "longitud": "032313W"
+ },
+ {
+  "latitud": "371125N",
+  "provincia": "GRANADA",
+  "altitud": "560",
+  "indicativo": "5530E",
+  "nombre": "GRANADA AEROPUERTO",
+  "indsinop": "08419",
+  "longitud": "034723W"
+ },
+ {
+  "latitud": "370940N",
+  "provincia": "GRANADA",
+  "altitud": "593",
+  "indicativo": "5582A",
+  "nombre": "LOJA",
+  "indsinop": "08414",
+  "longitud": "040910W"
+ },
+ {
+  "latitud": "371351N",
+  "provincia": "CORDOBA",
+  "altitud": "465",
+  "indicativo": "5598X",
+  "nombre": "BENAMEJÍ",
+  "indsinop": "",
+  "longitud": "043252W"
+ },
+ {
+  "latitud": "371140N",
+  "provincia": "SEVILLA",
+  "altitud": "410",
+  "indicativo": "5612B",
+  "nombre": "LA RODA DE ANDALUCÍA",
+  "indsinop": "08399",
+  "longitud": "044612W"
+ },
+ {
+  "latitud": "371613N",
+  "provincia": "SEVILLA",
+  "altitud": "450",
+  "indicativo": "5612X",
+  "nombre": "LORA DE ESTEPA",
+  "indsinop": "",
+  "longitud": "044937W"
+ },
+ {
+  "latitud": "372855N",
+  "provincia": "CORDOBA",
+  "altitud": "309",
+  "indicativo": "5624X",
+  "nombre": "AGUILAR DE LA FRONTERA",
+  "indsinop": "",
+  "longitud": "044109W"
+ },
+ {
+  "latitud": "373819N",
+  "provincia": "CORDOBA",
+  "altitud": "200",
+  "indicativo": "5625X",
+  "nombre": "LA RAMBLA",
+  "indsinop": "",
+  "longitud": "044550W"
+ },
+ {
+  "latitud": "373058N",
+  "provincia": "SEVILLA",
+  "altitud": "130",
+  "indicativo": "5641X",
+  "nombre": "ÉCIJA",
+  "indsinop": "08395",
+  "longitud": "050506W"
+ },
+ {
+  "latitud": "374712N",
+  "provincia": "SEVILLA",
+  "altitud": "200",
+  "indicativo": "5654X",
+  "nombre": "LA PUEBLA DE LOS INFANTES",
+  "indsinop": "",
+  "longitud": "052216W"
+ },
+ {
+  "latitud": "374714N",
+  "provincia": "SEVILLA",
+  "altitud": "230",
+  "indicativo": "5654Y",
+  "nombre": "LA PUEBLA DE LOS INFANTES",
+  "indsinop": "",
+  "longitud": "052331W"
+ },
+ {
+  "latitud": "372950N",
+  "provincia": "SEVILLA",
+  "altitud": "165",
+  "indicativo": "5656",
+  "nombre": "FUENTES DE ANDALUCÍA",
+  "indsinop": "",
+  "longitud": "052559W"
+ },
+ {
+  "latitud": "373356N",
+  "provincia": "SEVILLA",
+  "altitud": "50",
+  "indicativo": "5702X",
+  "nombre": "CARMONA",
+  "indsinop": "",
+  "longitud": "054426W"
+ },
+ {
+  "latitud": "375535N",
+  "provincia": "SEVILLA",
+  "altitud": "550",
+  "indicativo": "5704B",
+  "nombre": "CAZALLA DE LA SIERRA",
+  "indsinop": "08392",
+  "longitud": "054611W"
+ },
+ {
+  "latitud": "380558N",
+  "provincia": "SEVILLA",
+  "altitud": "720",
+  "indicativo": "5726X",
+  "nombre": "GUADALCANAL",
+  "indsinop": "",
+  "longitud": "054909W"
+ },
+ {
+  "latitud": "374728N",
+  "provincia": "SEVILLA",
+  "altitud": "450",
+  "indicativo": "5733X",
+  "nombre": "ALMADÉN DE LA PLATA",
+  "indsinop": "",
+  "longitud": "060430W"
+ },
+ {
+  "latitud": "375825N",
+  "provincia": "HUELVA",
+  "altitud": "618",
+  "indicativo": "5769X",
+  "nombre": "CALA",
+  "indsinop": "",
+  "longitud": "061920W"
+ },
+ {
+  "latitud": "372500N",
+  "provincia": "SEVILLA",
+  "altitud": "34",
+  "indicativo": "5783",
+  "nombre": "SEVILLA AEROPUERTO",
+  "indsinop": "08391",
+  "longitud": "055245W"
+ },
+ {
+  "latitud": "372142N",
+  "provincia": "SEVILLA",
+  "altitud": "84",
+  "indicativo": "5788X",
+  "nombre": "TOMARES, ZAUDÍN",
+  "indsinop": "",
+  "longitud": "060335W"
+ },
+ {
+  "latitud": "372151N",
+  "provincia": "SEVILLA",
+  "altitud": "9",
+  "indicativo": "5790Y",
+  "nombre": "SEVILLA, TABLADA",
+  "indsinop": "",
+  "longitud": "060021W"
+ },
+ {
+  "latitud": "370952N",
+  "provincia": "SEVILLA",
+  "altitud": "87",
+  "indicativo": "5796",
+  "nombre": "MORÓN DE LA FRONTERA",
+  "indsinop": "08397",
+  "longitud": "053641W"
+ },
+ {
+  "latitud": "372136N",
+  "provincia": "SEVILLA",
+  "altitud": "76",
+  "indicativo": "5835X",
+  "nombre": "CARRIÓN DE LOS CÉSPEDES",
+  "indsinop": "",
+  "longitud": "062003W"
+ },
+ {
+  "latitud": "365919N",
+  "provincia": "HUELVA",
+  "altitud": "5",
+  "indicativo": "5858X",
+  "nombre": "ALMONTE",
+  "indsinop": "",
+  "longitud": "062635W"
+ },
+ {
+  "latitud": "370553N",
+  "provincia": "HUELVA",
+  "altitud": "41",
+  "indicativo": "5860E",
+  "nombre": "MOGUER, EL ARENOSILLO",
+  "indsinop": "08384",
+  "longitud": "064417W"
+ },
+ {
+  "latitud": "365712N",
+  "provincia": "SEVILLA",
+  "altitud": "105",
+  "indicativo": "5891X",
+  "nombre": "LAS CABEZAS DE SAN JUAN",
+  "indsinop": "",
+  "longitud": "055048W"
+ },
+ {
+  "latitud": "364500N",
+  "provincia": "CADIZ",
+  "altitud": "10",
+  "indicativo": "5906X",
+  "nombre": "CHIPIONA",
+  "indsinop": "",
+  "longitud": "062402W"
+ },
+ {
+  "latitud": "363820N",
+  "provincia": "CADIZ",
+  "altitud": "21",
+  "indicativo": "5910",
+  "nombre": "ROTA, BASE NAVAL",
+  "indsinop": "08449",
+  "longitud": "061957W"
+ },
+ {
+  "latitud": "364538N",
+  "provincia": "CADIZ",
+  "altitud": "913",
+  "indicativo": "5911A",
+  "nombre": "GRAZALEMA",
+  "indsinop": "08455",
+  "longitud": "052227W"
+ },
+ {
+  "latitud": "364537N",
+  "provincia": "CADIZ",
+  "altitud": "935",
+  "indicativo": "5911X",
+  "nombre": "GRAZALEMA",
+  "indsinop": "",
+  "longitud": "052230W"
+ },
+ {
+  "latitud": "365554N",
+  "provincia": "CADIZ",
+  "altitud": "530",
+  "indicativo": "5919X",
+  "nombre": "OLVERA",
+  "indsinop": "",
+  "longitud": "051534W"
+ },
+ {
+  "latitud": "364346N",
+  "provincia": "CADIZ",
+  "altitud": "295",
+  "indicativo": "5941X",
+  "nombre": "EL BOSQUE",
+  "indsinop": "",
+  "longitud": "053044W"
+ },
+ {
+  "latitud": "363950N",
+  "provincia": "CADIZ",
+  "altitud": "105",
+  "indicativo": "5950X",
+  "nombre": "SAN JOSÉ DEL VALLE",
+  "indsinop": "",
+  "longitud": "054700W"
+ },
+ {
+  "latitud": "364502N",
+  "provincia": "CADIZ",
+  "altitud": "27",
+  "indicativo": "5960",
+  "nombre": "JEREZ DE LA FRONTERA AEROPUERTO",
+  "indsinop": "08451",
+  "longitud": "060321W"
+ },
+ {
+  "latitud": "362756N",
+  "provincia": "CADIZ",
+  "altitud": "28",
+  "indicativo": "5972X",
+  "nombre": "SAN FERNANDO",
+  "indsinop": "08453",
+  "longitud": "061220W"
+ },
+ {
+  "latitud": "362746N",
+  "provincia": "CADIZ",
+  "altitud": "24",
+  "indicativo": "5972Y",
+  "nombre": "SAN FERNANDO",
+  "indsinop": "",
+  "longitud": "061223W"
+ },
+ {
+  "latitud": "362959N",
+  "provincia": "CADIZ",
+  "altitud": "2",
+  "indicativo": "5973",
+  "nombre": "CÁDIZ",
+  "indsinop": "08452",
+  "longitud": "061528W"
+ },
+ {
+  "latitud": "362422N",
+  "provincia": "CADIZ",
+  "altitud": "70",
+  "indicativo": "5983X",
+  "nombre": "MEDINA SIDONIA",
+  "indsinop": "",
+  "longitud": "055513W"
+ },
+ {
+  "latitud": "361443N",
+  "provincia": "CADIZ",
+  "altitud": "183",
+  "indicativo": "5995B",
+  "nombre": "VEJER DE LA FRONTERA",
+  "indsinop": "08457",
+  "longitud": "055755W"
+ },
+ {
+  "latitud": "361105N",
+  "provincia": "CADIZ",
+  "altitud": "4",
+  "indicativo": "5996B",
+  "nombre": "BARBATE",
+  "indsinop": "",
+  "longitud": "055434W"
+ },
+ {
+  "latitud": "371436N",
+  "provincia": "SEVILLA",
+  "altitud": "255",
+  "indicativo": "5998X",
+  "nombre": "OSUNA",
+  "indsinop": "",
+  "longitud": "050645W"
+ },
+ {
+  "latitud": "360052N",
+  "provincia": "CADIZ",
+  "altitud": "45",
+  "indicativo": "6001",
+  "nombre": "TARIFA",
+  "indsinop": "08458",
+  "longitud": "053550W"
+ },
+ {
+  "latitud": "364459N",
+  "provincia": "MALAGA",
+  "altitud": "766",
+  "indicativo": "6032B",
+  "nombre": "RONDA",
+  "indsinop": "08443",
+  "longitud": "051006W"
+ },
+ {
+  "latitud": "364500N",
+  "provincia": "MALAGA",
+  "altitud": "760",
+  "indicativo": "6032X",
+  "nombre": "RONDA INSTITUTO",
+  "indsinop": "",
+  "longitud": "051007W"
+ },
+ {
+  "latitud": "363240N",
+  "provincia": "MALAGA",
+  "altitud": "315",
+  "indicativo": "6040X",
+  "nombre": "CORTES DE LA FRONTERA",
+  "indsinop": "",
+  "longitud": "052311W"
+ },
+ {
+  "latitud": "362608N",
+  "provincia": "CADIZ",
+  "altitud": "42",
+  "indicativo": "6042I",
+  "nombre": "JIMENA DE LA FRONTERA",
+  "indsinop": "",
+  "longitud": "052342W"
+ },
+ {
+  "latitud": "363757N",
+  "provincia": "MALAGA",
+  "altitud": "676",
+  "indicativo": "6045X",
+  "nombre": "ALPANDEIRE",
+  "indsinop": "",
+  "longitud": "051211W"
+ },
+ {
+  "latitud": "363107N",
+  "provincia": "MALAGA",
+  "altitud": "594",
+  "indicativo": "6050X",
+  "nombre": "GAUCÍN",
+  "indsinop": "",
+  "longitud": "051907W"
+ },
+ {
+  "latitud": "361623N",
+  "provincia": "CADIZ",
+  "altitud": "1",
+  "indicativo": "6056X",
+  "nombre": "SAN ROQUE",
+  "indsinop": "",
+  "longitud": "051704W"
+ },
+ {
+  "latitud": "362242N",
+  "provincia": "MALAGA",
+  "altitud": "140",
+  "indicativo": "6057X",
+  "nombre": "MANILVA",
+  "indsinop": "",
+  "longitud": "051536W"
+ },
+ {
+  "latitud": "362501N",
+  "provincia": "MALAGA",
+  "altitud": "19",
+  "indicativo": "6058I",
+  "nombre": "ESTEPONA",
+  "indsinop": "08463",
+  "longitud": "050918W"
+ },
+ {
+  "latitud": "363237N",
+  "provincia": "MALAGA",
+  "altitud": "392",
+  "indicativo": "6069X",
+  "nombre": "BENAHAVÍS",
+  "indsinop": "",
+  "longitud": "050129W"
+ },
+ {
+  "latitud": "362904N",
+  "provincia": "MALAGA",
+  "altitud": "2",
+  "indicativo": "6076X",
+  "nombre": "MARBELLA, PUERTO",
+  "indsinop": "",
+  "longitud": "045711W"
+ },
+ {
+  "latitud": "362900N",
+  "provincia": "MALAGA",
+  "altitud": "2",
+  "indicativo": "6083X",
+  "nombre": "MARBELLA",
+  "indsinop": "",
+  "longitud": "044425W"
+ },
+ {
+  "latitud": "363219N",
+  "provincia": "MALAGA",
+  "altitud": "8",
+  "indicativo": "6084X",
+  "nombre": "FUENGIROLA",
+  "indsinop": "08480",
+  "longitud": "043706W"
+ },
+ {
+  "latitud": "363714N",
+  "provincia": "MALAGA",
+  "altitud": "85",
+  "indicativo": "6088X",
+  "nombre": "TORREMOLINOS",
+  "indsinop": "",
+  "longitud": "043054W"
+ },
+ {
+  "latitud": "370125N",
+  "provincia": "MALAGA",
+  "altitud": "515",
+  "indicativo": "6100B",
+  "nombre": "ANTEQUERA",
+  "indsinop": "",
+  "longitud": "043344W"
+ },
+ {
+  "latitud": "370146N",
+  "provincia": "MALAGA",
+  "altitud": "408",
+  "indicativo": "6106X",
+  "nombre": "ANTEQUERA",
+  "indsinop": "08413",
+  "longitud": "044454W"
+ },
+ {
+  "latitud": "365117N",
+  "provincia": "MALAGA",
+  "altitud": "172",
+  "indicativo": "6127X",
+  "nombre": "ÁLORA",
+  "indsinop": "",
+  "longitud": "044148W"
+ },
+ {
+  "latitud": "363928N",
+  "provincia": "MALAGA",
+  "altitud": "230",
+  "indicativo": "6143X",
+  "nombre": "COÍN",
+  "indsinop": "",
+  "longitud": "044539W"
+ },
+ {
+  "latitud": "363958N",
+  "provincia": "MALAGA",
+  "altitud": "7",
+  "indicativo": "6155A",
+  "nombre": "MÁLAGA AEROPUERTO",
+  "indsinop": "08482",
+  "longitud": "042856W"
+ },
+ {
+  "latitud": "364304N",
+  "provincia": "MALAGA",
+  "altitud": "54",
+  "indicativo": "6156X",
+  "nombre": "MÁLAGA, CENTRO METEOROLÓGICO",
+  "indsinop": "08481",
+  "longitud": "042854W"
+ },
+ {
+  "latitud": "364300N",
+  "provincia": "MALAGA",
+  "altitud": "25",
+  "indicativo": "6172O",
+  "nombre": "MÁLAGA, PUERTO",
+  "indsinop": "08479",
+  "longitud": "042511W"
+ },
+ {
+  "latitud": "364300N",
+  "provincia": "MALAGA",
+  "altitud": "25",
+  "indicativo": "6172X",
+  "nombre": "MÁLAGA",
+  "indsinop": "",
+  "longitud": "042511W"
+ },
+ {
+  "latitud": "364254N",
+  "provincia": "MALAGA",
+  "altitud": "7",
+  "indicativo": "6175X",
+  "nombre": "RINCÓN DE LA VICTORIA",
+  "indsinop": "",
+  "longitud": "041710W"
+ },
+ {
+  "latitud": "364607N",
+  "provincia": "MALAGA",
+  "altitud": "41",
+  "indicativo": "6199X",
+  "nombre": "VÉLEZ-MÁLAGA",
+  "indsinop": "",
+  "longitud": "040537W"
+ },
+ {
+  "latitud": "364521N",
+  "provincia": "MALAGA",
+  "altitud": "35",
+  "indicativo": "6201X",
+  "nombre": "ALGARROBO",
+  "indsinop": "",
+  "longitud": "040238W"
+ },
+ {
+  "latitud": "364335N",
+  "provincia": "MALAGA",
+  "altitud": "3",
+  "indicativo": "6205X",
+  "nombre": "TORROX",
+  "indsinop": "08484",
+  "longitud": "035726W"
+ },
+ {
+  "latitud": "364546N",
+  "provincia": "MALAGA",
+  "altitud": "169",
+  "indicativo": "6213X",
+  "nombre": "NERJA",
+  "indsinop": "",
+  "longitud": "035043W"
+ },
+ {
+  "latitud": "365708N",
+  "provincia": "GRANADA",
+  "altitud": "1732",
+  "indicativo": "6248D",
+  "nombre": "CAÑAR, PARQUE NACIONAL SIERRA NEVADA",
+  "indsinop": "",
+  "longitud": "032549W"
+ },
+ {
+  "latitud": "365523N",
+  "provincia": "GRANADA",
+  "altitud": "708",
+  "indicativo": "6258X",
+  "nombre": "LANJARÓN",
+  "indsinop": "",
+  "longitud": "032933W"
+ },
+ {
+  "latitud": "364454N",
+  "provincia": "GRANADA",
+  "altitud": "20",
+  "indicativo": "6267X",
+  "nombre": "SALOBREÑA",
+  "indsinop": "",
+  "longitud": "033443W"
+ },
+ {
+  "latitud": "364322N",
+  "provincia": "GRANADA",
+  "altitud": "12",
+  "indicativo": "6268X",
+  "nombre": "MOTRIL",
+  "indsinop": "08485",
+  "longitud": "033149W"
+ },
+ {
+  "latitud": "364326N",
+  "provincia": "GRANADA",
+  "altitud": "3",
+  "indicativo": "6268Y",
+  "nombre": "MOTRIL, PUERTO",
+  "indsinop": "",
+  "longitud": "033145W"
+ },
+ {
+  "latitud": "364403N",
+  "provincia": "GRANADA",
+  "altitud": "235",
+  "indicativo": "6272X",
+  "nombre": "CASTELL DE FERRO",
+  "indsinop": "",
+  "longitud": "032248W"
+ },
+ {
+  "latitud": "364450N",
+  "provincia": "ALMERIA",
+  "altitud": "8",
+  "indicativo": "6277B",
+  "nombre": "ADRA",
+  "indsinop": "",
+  "longitud": "030114W"
+ },
+ {
+  "latitud": "364453N",
+  "provincia": "ALMERIA",
+  "altitud": "26",
+  "indicativo": "6277C",
+  "nombre": "ADRA",
+  "indsinop": "08486",
+  "longitud": "030151W"
+ },
+ {
+  "latitud": "370019N",
+  "provincia": "GRANADA",
+  "altitud": "1020",
+  "indicativo": "6281X",
+  "nombre": "VÁLOR",
+  "indsinop": "",
+  "longitud": "030417W"
+ },
+ {
+  "latitud": "364629N",
+  "provincia": "ALMERIA",
+  "altitud": "98",
+  "indicativo": "6291B",
+  "nombre": "EL EJIDO",
+  "indsinop": "",
+  "longitud": "024847W"
+ },
+ {
+  "latitud": "364113N",
+  "provincia": "ALMERIA",
+  "altitud": "3",
+  "indicativo": "6293X",
+  "nombre": "ROQUETAS DE MAR",
+  "indsinop": "08492",
+  "longitud": "024206W"
+ },
+ {
+  "latitud": "364952N",
+  "provincia": "ALMERIA",
+  "altitud": "7",
+  "indicativo": "6297",
+  "nombre": "ALMERÍA",
+  "indsinop": "",
+  "longitud": "022720W"
+ },
+ {
+  "latitud": "370545N",
+  "provincia": "GRANADA",
+  "altitud": "2300",
+  "indicativo": "6299I",
+  "nombre": "LAGUNA SECA, PARQUE NACIONAL SIERRA NEVADA",
+  "indsinop": "",
+  "longitud": "025752W"
+ },
+ {
+  "latitud": "370829N",
+  "provincia": "ALMERIA",
+  "altitud": "869",
+  "indicativo": "6302A",
+  "nombre": "ABLA",
+  "indsinop": "08427",
+  "longitud": "024648W"
+ },
+ {
+  "latitud": "370911N",
+  "provincia": "ALMERIA",
+  "altitud": "832",
+  "indicativo": "6302X",
+  "nombre": "ABLA",
+  "indsinop": "",
+  "longitud": "024648W"
+ },
+ {
+  "latitud": "370311N",
+  "provincia": "ALMERIA",
+  "altitud": "1713",
+  "indicativo": "6307C",
+  "nombre": "LAÚJAR, PARQUE NACIONAL SIERRA NEVADA",
+  "indsinop": "",
+  "longitud": "025350W"
+ },
+ {
+  "latitud": "370200N",
+  "provincia": "ALMERIA",
+  "altitud": "1510",
+  "indicativo": "6307X",
+  "nombre": "LÁUJAR DE ANDARAX",
+  "indsinop": "",
+  "longitud": "025445W"
+ },
+ {
+  "latitud": "370115N",
+  "provincia": "ALMERIA",
+  "altitud": "601",
+  "indicativo": "6312E",
+  "nombre": "RÁGOL, PARQUE NACIONAL SIERRA NEVADA",
+  "indsinop": "",
+  "longitud": "024038W"
+ },
+ {
+  "latitud": "365047N",
+  "provincia": "ALMERIA",
+  "altitud": "21",
+  "indicativo": "6325O",
+  "nombre": "ALMERÍA AEROPUERTO",
+  "indsinop": "08487",
+  "longitud": "022125W"
+ },
+ {
+  "latitud": "364319N",
+  "provincia": "ALMERIA",
+  "altitud": "42",
+  "indicativo": "6329X",
+  "nombre": "CABO DE GATA",
+  "indsinop": "",
+  "longitud": "021135W"
+ },
+ {
+  "latitud": "365849N",
+  "provincia": "ALMERIA",
+  "altitud": "16",
+  "indicativo": "6332X",
+  "nombre": "CARBONERAS",
+  "indsinop": "08488",
+  "longitud": "015413W"
+ },
+ {
+  "latitud": "365632N",
+  "provincia": "ALMERIA",
+  "altitud": "222",
+  "indicativo": "6332Y",
+  "nombre": "CARBONERAS",
+  "indsinop": "08488",
+  "longitud": "015425W"
+ },
+ {
+  "latitud": "370636N",
+  "provincia": "ALMERIA",
+  "altitud": "970",
+  "indicativo": "6335O",
+  "nombre": "NACIMIENTO, PARQUE NACIONAL SIERRA NEVADA",
+  "indsinop": "",
+  "longitud": "024157W"
+ },
+ {
+  "latitud": "371009N",
+  "provincia": "ALMERIA",
+  "altitud": "28",
+  "indicativo": "6340X",
+  "nombre": "GARRUCHA",
+  "indsinop": "",
+  "longitud": "014943W"
+ },
+ {
+  "latitud": "372424N",
+  "provincia": "ALMERIA",
+  "altitud": "508",
+  "indicativo": "6364X",
+  "nombre": "ALBOX",
+  "indsinop": "",
+  "longitud": "020905W"
+ },
+ {
+  "latitud": "372326N",
+  "provincia": "ALMERIA",
+  "altitud": "300",
+  "indicativo": "6367B",
+  "nombre": "HUÉRCAL-OVERA",
+  "indsinop": "08428",
+  "longitud": "015637W"
+ },
+ {
+  "latitud": "372525N",
+  "provincia": "ALMERIA",
+  "altitud": "326",
+  "indicativo": "6367X",
+  "nombre": "HUÉRCAL-OVERA",
+  "indsinop": "08428",
+  "longitud": "015444W"
+ },
+ {
+  "latitud": "370756N",
+  "provincia": "MALAGA",
+  "altitud": "420",
+  "indicativo": "6375X",
+  "nombre": "FUENTE DE PIEDRA",
+  "indsinop": "",
+  "longitud": "044431W"
+ },
+ {
+  "latitud": "355618N",
+  "provincia": "ALMERIA",
+  "altitud": "15",
+  "indicativo": "6381",
+  "nombre": "ALBORÁN",
+  "indsinop": "08490",
+  "longitud": "030210W"
+ },
+ {
+  "latitud": "372502N",
+  "provincia": "MURCIA",
+  "altitud": "32",
+  "indicativo": "7002Y",
+  "nombre": "ÁGUILAS",
+  "indsinop": "08432",
+  "longitud": "013513W"
+ },
+ {
+  "latitud": "373517N",
+  "provincia": "MURCIA",
+  "altitud": "66",
+  "indicativo": "7007Y",
+  "nombre": "MAZARRÓN",
+  "indsinop": "",
+  "longitud": "011350W"
+ },
+ {
+  "latitud": "373604N",
+  "provincia": "MURCIA",
+  "altitud": "17",
+  "indicativo": "7012C",
+  "nombre": "CARTAGENA",
+  "indsinop": "",
+  "longitud": "005916W"
+ },
+ {
+  "latitud": "373616N",
+  "provincia": "MURCIA",
+  "altitud": "56",
+  "indicativo": "7012D",
+  "nombre": "CARTAGENA, TENTEGORRA",
+  "indsinop": "08434",
+  "longitud": "010124W"
+ },
+ {
+  "latitud": "373605N",
+  "provincia": "MURCIA",
+  "altitud": "2",
+  "indicativo": "7012X",
+  "nombre": "TENTENGORRA",
+  "indsinop": "",
+  "longitud": "005925W"
+ },
+ {
+  "latitud": "373809N",
+  "provincia": "MURCIA",
+  "altitud": "2",
+  "indicativo": "7019X",
+  "nombre": "CARTAGENA/SALINAS CABO PALOS",
+  "indsinop": "",
+  "longitud": "004256W"
+ },
+ {
+  "latitud": "374827N",
+  "provincia": "MURCIA",
+  "altitud": "205",
+  "indicativo": "7020C",
+  "nombre": "MURCIA AEROPUERTO",
+  "indsinop": "",
+  "longitud": "010741W"
+ },
+ {
+  "latitud": "374335N",
+  "provincia": "MURCIA",
+  "altitud": "140",
+  "indicativo": "7023X",
+  "nombre": "FUENTE ÁLAMO DE MURCIA",
+  "indsinop": "",
+  "longitud": "011002W"
+ },
+ {
+  "latitud": "374420N",
+  "provincia": "MURCIA",
+  "altitud": "50",
+  "indicativo": "7026X",
+  "nombre": "TORRE-PACHECO",
+  "indsinop": "",
+  "longitud": "005803W"
+ },
+ {
+  "latitud": "374720N",
+  "provincia": "MURCIA",
+  "altitud": "4",
+  "indicativo": "7031",
+  "nombre": "SAN JAVIER AEROPUERTO",
+  "indsinop": "08433",
+  "longitud": "004812W"
+ },
+ {
+  "latitud": "374642N",
+  "provincia": "MURCIA",
+  "altitud": "4",
+  "indicativo": "7031X",
+  "nombre": "SAN JAVIER AEROPUERTO",
+  "indsinop": "08433",
+  "longitud": "004821W"
+ },
+ {
+  "latitud": "382336N",
+  "provincia": "ALBACETE",
+  "altitud": "680",
+  "indicativo": "7066Y",
+  "nombre": "YESTE, EMBALSE FUENSANTA",
+  "indsinop": "",
+  "longitud": "021308W"
+ },
+ {
+  "latitud": "380518N",
+  "provincia": "ALBACETE",
+  "altitud": "1485",
+  "indicativo": "7067Y",
+  "nombre": "NERPIO",
+  "indsinop": "",
+  "longitud": "022447W"
+ },
+ {
+  "latitud": "381742N",
+  "provincia": "ALBACETE",
+  "altitud": "960",
+  "indicativo": "7072Y",
+  "nombre": "YESTE",
+  "indsinop": "",
+  "longitud": "021738W"
+ },
+ {
+  "latitud": "381606N",
+  "provincia": "MURCIA",
+  "altitud": "955",
+  "indicativo": "7080X",
+  "nombre": "MORATALLA",
+  "indsinop": "",
+  "longitud": "015911W"
+ },
+ {
+  "latitud": "383231N",
+  "provincia": "ALBACETE",
+  "altitud": "605",
+  "indicativo": "7096B",
+  "nombre": "HELLÍN",
+  "indsinop": "08355",
+  "longitud": "014211W"
+ },
+ {
+  "latitud": "383517N",
+  "provincia": "ALBACETE",
+  "altitud": "615",
+  "indicativo": "7103Y",
+  "nombre": "TOBARRA",
+  "indsinop": "",
+  "longitud": "014122W"
+ },
+ {
+  "latitud": "380611N",
+  "provincia": "MURCIA",
+  "altitud": "643",
+  "indicativo": "7119B",
+  "nombre": "CARAVACA DE LA CRUZ",
+  "indsinop": "08365",
+  "longitud": "015238W"
+ },
+ {
+  "latitud": "381403N",
+  "provincia": "MURCIA",
+  "altitud": "350",
+  "indicativo": "7121A",
+  "nombre": "CALASPARRA",
+  "indsinop": "",
+  "longitud": "014208W"
+ },
+ {
+  "latitud": "380257N",
+  "provincia": "MURCIA",
+  "altitud": "690",
+  "indicativo": "7127X",
+  "nombre": "BULLAS",
+  "indsinop": "",
+  "longitud": "014143W"
+ },
+ {
+  "latitud": "382732N",
+  "provincia": "MURCIA",
+  "altitud": "485",
+  "indicativo": "7138B",
+  "nombre": "JUMILLA",
+  "indsinop": "",
+  "longitud": "012007W"
+ },
+ {
+  "latitud": "381536N",
+  "provincia": "MURCIA",
+  "altitud": "230",
+  "indicativo": "7145X",
+  "nombre": "CIEZA",
+  "indsinop": "",
+  "longitud": "012606W"
+ },
+ {
+  "latitud": "380741N",
+  "provincia": "MURCIA",
+  "altitud": "150",
+  "indicativo": "7158X",
+  "nombre": "ARCHENA",
+  "indsinop": "",
+  "longitud": "011821W"
+ },
+ {
+  "latitud": "380229N",
+  "provincia": "MURCIA",
+  "altitud": "255",
+  "indicativo": "7172X",
+  "nombre": "MULA",
+  "indsinop": "",
+  "longitud": "012657W"
+ },
+ {
+  "latitud": "380007N",
+  "provincia": "MURCIA",
+  "altitud": "62",
+  "indicativo": "7178I",
+  "nombre": "MURCIA",
+  "indsinop": "08430",
+  "longitud": "011015W"
+ },
+ {
+  "latitud": "375534N",
+  "provincia": "MURCIA",
+  "altitud": "985",
+  "indicativo": "7195X",
+  "nombre": "CARAVACA DE LA CRUZ, LOS ROYOS",
+  "indsinop": "",
+  "longitud": "020330W"
+ },
+ {
+  "latitud": "375041N",
+  "provincia": "MURCIA",
+  "altitud": "646",
+  "indicativo": "7203A",
+  "nombre": "LORCA, ZARCILLA DE RAMOS",
+  "indsinop": "",
+  "longitud": "015211W"
+ },
+ {
+  "latitud": "373923N",
+  "provincia": "MURCIA",
+  "altitud": "312",
+  "indicativo": "7209",
+  "nombre": "LORCA",
+  "indsinop": "08426",
+  "longitud": "014114W"
+ },
+ {
+  "latitud": "373405N",
+  "provincia": "MURCIA",
+  "altitud": "445",
+  "indicativo": "7211B",
+  "nombre": "PUERTO LUMBRERAS",
+  "indsinop": "",
+  "longitud": "014750W"
+ },
+ {
+  "latitud": "374531N",
+  "provincia": "MURCIA",
+  "altitud": "281",
+  "indicativo": "7218Y",
+  "nombre": "TOTANA",
+  "indsinop": "",
+  "longitud": "013046W"
+ },
+ {
+  "latitud": "375142N",
+  "provincia": "MURCIA",
+  "altitud": "157",
+  "indicativo": "7227X",
+  "nombre": "ALHAMA DE MURCIA",
+  "indsinop": "",
+  "longitud": "012005W"
+ },
+ {
+  "latitud": "375728N",
+  "provincia": "MURCIA",
+  "altitud": "75",
+  "indicativo": "7228",
+  "nombre": "ALCANTARILLA, BASE AÉREA",
+  "indsinop": "08429",
+  "longitud": "011343W"
+ },
+ {
+  "latitud": "380820N",
+  "provincia": "MURCIA",
+  "altitud": "170",
+  "indicativo": "7237E",
+  "nombre": "MOLINA DE SEGURA",
+  "indsinop": "",
+  "longitud": "010931W"
+ },
+ {
+  "latitud": "381140N",
+  "provincia": "MURCIA",
+  "altitud": "174",
+  "indicativo": "7250C",
+  "nombre": "ABANILLA",
+  "indsinop": "",
+  "longitud": "010202W"
+ },
+ {
+  "latitud": "383606N",
+  "provincia": "MURCIA",
+  "altitud": "640",
+  "indicativo": "7275C",
+  "nombre": "YECLA",
+  "indsinop": "08356",
+  "longitud": "010935W"
+ },
+ {
+  "latitud": "385715N",
+  "provincia": "ALBACETE",
+  "altitud": "702",
+  "indicativo": "8175",
+  "nombre": "ALBACETE BASE AÉREA",
+  "indsinop": "08280",
+  "longitud": "015123W"
+ },
+ {
+  "latitud": "385615N",
+  "provincia": "ALBACETE",
+  "altitud": "880",
+  "indicativo": "8177A",
+  "nombre": "CHINCHILLA",
+  "indsinop": "08278",
+  "longitud": "013932W"
+ },
+ {
+  "latitud": "390020N",
+  "provincia": "ALBACETE",
+  "altitud": "674",
+  "indicativo": "8178D",
+  "nombre": "ALBACETE",
+  "indsinop": "08279",
+  "longitud": "015144W"
+ },
+ {
+  "latitud": "385102N",
+  "provincia": "ALBACETE",
+  "altitud": "710",
+  "indicativo": "8198Y",
+  "nombre": "ALMANSA",
+  "indsinop": "",
+  "longitud": "010347W"
+ }
+]

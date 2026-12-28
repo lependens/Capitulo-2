@@ -1,0 +1,107 @@
+{
+ "fuente": "AEMET OpenData, inventario y climatologia diaria. (c) AEMET",
+ "consultado_utc": "2026-12-28T04:14:07Z",
+ "inventario_total": 927,
+ "sha256_inventario_total": "fa571016dd91e341260d3c5e4274f1ecf2fb55f12fce169061398f6c15cd5561",
+ "seleccionadas": 296,
+ "provincias_dentro": [
+  "ALMERIA",
+  "CADIZ",
+  "CORDOBA",
+  "GRANADA",
+  "HUELVA",
+  "JAEN",
+  "MALAGA",
+  "SEVILLA",
+  "BADAJOZ",
+  "CACERES"
+ ],
+ "provincias_limitrofes": [
+  "MURCIA",
+  "ALBACETE",
+  "CIUDAD REAL",
+  "TOLEDO",
+  "AVILA",
+  "SALAMANCA"
+ ],
+ "pruebas_de_limite": [
+  {
+   "estaciones": 1,
+   "dias": 180,
+   "estado": 200,
+   "descripcion": "exito",
+   "filas": 180,
+   "primera": "2024-01-03",
+   "ultima": "2024-06-30",
+   "pluviometros": 1
+  },
+  {
+   "estaciones": 1,
+   "dias": 184,
+   "estado": 200,
+   "descripcion": "exito",
+   "filas": 184,
+   "primera": "2023-12-30",
+   "ultima": "2024-06-30",
+   "pluviometros": 1
+  },
+  {
+   "estaciones": 1,
+   "dias": 200,
+   "estado": 400,
+   "descripcion": "El rango de fechas no puede ser superior a 6 meses",
+   "filas": null
+  },
+  {
+   "estaciones": 1,
+   "dias": 366,
+   "estado": 400,
+   "descripcion": "El rango de fechas no puede ser superior a 6 meses",
+   "filas": null
+  },
+  {
+   "estaciones": 25,
+   "dias": 180,
+   "estado": 200,
+   "descripcion": "exito",
+   "filas": 4129,
+   "primera": "2024-01-03",
+   "ultima": "2024-06-30",
+   "pluviometros": 23
+  },
+  {
+   "estaciones": 26,
+   "dias": 30,
+   "estado": 400,
+   "descripcion": "No se permite mas de 25 Idemas",
+   "filas": null
+  },
+  {
+   "estaciones": "todas",
+   "dias": 15,
+   "estado": 200,
+   "descripcion": "exito",
+   "filas": 12818,
+   "primera": "2024-06-16",
+   "ultima": "2024-06-30",
+   "pluviometros": 861
+  },
+  {
+   "estaciones": "todas",
+   "dias": 16,
+   "estado": 200,
+   "descripcion": "exito",
+   "filas": 13677,
+   "primera": "2024-06-15",
+   "ultima": "2024-06-30",
+   "pluviometros": 861
+  },
+  {
+   "estaciones": "todas",
+   "dias": 31,
+   "estado": 400,
+   "descripcion": "El rango de fechas no puede ser superior a 15 dias",
+   "filas": null
+  }
+ ]
+}
