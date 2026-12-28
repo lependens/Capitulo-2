@@ -1,21 +1,21 @@
-station_code,siar_station_form_id,siar_id_comarca,siar_comarca_nombre,aemet_municipio_id,aemet_municipio_nombre,provincia_ine,termino,zona,latitude,longitude
-AL01,1_4,,,04903,"Mojonera, La",4,"Mojonera, La",costa,36.7872,-2.7042
-AL04,4_4,,,04088,Tabernas,4,Tabernas,interior,37.0911,-2.3022
-BA103,103_6,,,06102,Puebla de Alcocer,6,Puebla de Alcocer,interior,39.0744,-5.0956
-BA205,205_6,,,06072,Lobón,6,Lobón,valle,38.86,-6.6653
-CC14,14_10,,,10067,Coria,10,Coria,valle,39.9643,-6.4555
-CC09,9_10,,,10140,Peraleda de la Mata,10,Peraleda de la Mata,interior,39.8608,-5.4639
-CA05,5_11,,,11014,Conil de la Frontera,11,Conil de la Frontera,costa,36.3328,-6.1325
-CA01,1_11,,,11020,Jerez de la Frontera,11,Jerez de la Frontera,valle,36.7569,-6.0172
-CO102,102_14,,,14035,Hinojosa del Duque,14,Hinojosa del Duque,interior,38.4961,-5.1153
-CO02,2_14,,,14001,Adamuz,14,Adamuz,valle,37.9975,-4.4453
-GR11,11_18,,,18017,Almuñécar,18,Almuñécar,costa,36.7517,-3.6789
-GR01,1_18,,,18023,Baza,18,Baza,interior,37.5644,-2.7675
-H07,7_21,,,21058,Puebla de Guzmán,21,Puebla de Guzmán,valle,37.5519,-7.2483
-H05,5_21,,,21053,Niebla,21,Niebla,costa,37.3469,-6.7353
-J103,103_23,,,23053,Jódar,23,Jódar,interior,37.8783,-3.3342
-J12,12_23,,,23040,Lahiguera,23,Lahiguera,valle,37.9486,-4.0075
-MA08,8_29,,,29080,Pizarra,29,Pizarra,valle,36.7667,-4.715
-MA101,101_29,,,29067,Málaga,29,Málaga,costa,36.7289,-4.5606
-SE20,20_41,,,41079,"Puebla del Río, La",41,"Puebla del Río, La",costa,37.1136,-6.1211
-SE18,18_41,,,41077,"Puebla de Cazalla, La",41,"Puebla de Cazalla, La",valle,37.2181,-5.3508
+station_code,siar_station_form_id,siar_id_comarca,siar_comarca_nombre,aemet_municipio_id,aemet_municipio_nombre,provincia_ine,termino,zona,latitude,longitude,siar_id_cultivo
+AL01,1_4,407,Dalias,04903,"Mojonera, La",4,"Mojonera, La",costa,36.7872,-2.7042,6
+AL04,4_4,405,Campo Tabernas,04088,Tabernas,4,Tabernas,interior,37.0911,-2.3022,7
+BA103,103_6,604,Puebla de Alcocer,06102,Puebla de Alcocer,6,Puebla de Alcocer,interior,39.0744,-5.0956,7
+BA205,205_6,602,Merida,06072,Lobón,6,Lobón,valle,38.86,-6.6653,4
+CC14,14_10,1010,Coria,10067,Coria,10,Coria,valle,39.9643,-6.4555,11
+CC09,9_10,1006,Navalmoral de la Mata,10140,Peraleda de la Mata,10,Peraleda de la Mata,interior,39.8608,-5.4639,11
+CA05,5_11,1102,Costa Noreste de Cadiz,11014,Conil de la Frontera,11,Conil de la Frontera,costa,36.3328,-6.1325,7
+CA01,1_11,1101,Campina de Cadiz,11020,Jerez de la Frontera,11,Jerez de la Frontera,valle,36.7569,-6.0172,7
+CO102,102_14,1401,Pedroches,14035,Hinojosa del Duque,14,Hinojosa del Duque,interior,38.4961,-5.1153,7
+CO02,2_14,1402,La Sierra,14001,Adamuz,14,Adamuz,valle,37.9975,-4.4453,7
+GR11,11_18,1808,La Costa,18017,Almuñécar,18,Almuñécar,costa,36.7517,-3.6789,6
+GR01,1_18,1803,Baza,18023,Baza,18,Baza,interior,37.5644,-2.7675,7
+H07,7_21,2102,Andevalo Occidental,21058,Puebla de Guzmán,21,Puebla de Guzmán,valle,37.5519,-7.2483,6
+H05,5_21,2105,Condado Campina,21053,Niebla,21,Niebla,costa,37.3469,-6.7353,6
+J103,103_23,2307,Magina,23053,Jódar,23,Jódar,interior,37.8783,-3.3342,7
+J12,12_23,2304,Campina del Norte,23040,Lahiguera,23,Lahiguera,valle,37.9486,-4.0075,7
+MA08,8_29,2903,Centro-Sur Guadalhorce,29080,Pizarra,29,Pizarra,valle,36.7667,-4.715,6
+MA101,101_29,2903,Centro-Sur Guadalhorce,29067,Málaga,29,Málaga,costa,36.7289,-4.5606,6
+SE20,20_41,4104,Las Marismas,41079,"Puebla del Río, La",41,"Puebla del Río, La",costa,37.1136,-6.1211,11
+SE18,18_41,4105,La Campina,41077,"Puebla de Cazalla, La",41,"Puebla de Cazalla, La",valle,37.2181,-5.3508,11
