@@ -97,15 +97,20 @@ La cifra comparable es **0,30**. La lectura de la regla se hace con el rango con
 
 ### Fase 3: código de la parte C (2026-12-28, antes de descargar ninguna previsión)
 
-Criterios: `thresholds_v10.json` y su [adenda 1](../../config/thresholds_v10_adenda1.json) (PR #327). Código: [`parte_c.py`](parte_c.py), que importa el de la fase A del 06.4; decisiones K1–K9 en su docstring.
+Criterios: `thresholds_v10.json` y sus adendas 1 (PR #327) y 2 (PR #337). Código: [`parte_c.py`](parte_c.py), que importa el de la fase A del 06.4; decisiones K1–K10 en su docstring.
 
 - **Reproduce el 06.4** con sus predicciones publicadas (`results/c_control_06_4.json`): frente a la climatología interpolada, −2,67 puntos el modelo y −1,85 la corrección sencilla, con los mismos IC. El coeficiente mensual es el de la web.
-- **Probado con datos inventados** en 244 estaciones y tres casos: si la previsión acierta, las tres regiones pasan a D1; si no sabe nada, se quedan en D2; si su fallo depende del viento, D4 elige el modelo. [`verificar_c.py`](verificar_c.py), la segunda cuenta independiente, coincide.
-- **Lo que decide el código y los JSON no fijan:** D4 (qué método se sirve) se mira con las tres regiones juntas, como H10.8. Manda la adenda; C1–C3 se informan.
-- **Hueco de la adenda, visto con datos inventados:** D1 y D2 miran siempre a RAW_AHC, aunque D4 sirva otro método.
-  - Si la previsión fuera muy mala, D4 podría servir la mezcla aunque fallara más que la media de las estaciones de alrededor (H10.8 solo la compara con RAW_AHC).
-  - Si se sirviera HGB_PL y RAW_AHC no ganara, la región quedaría «experimental» aunque HGB_PL sí ganara.
-  - El código aplica la regla literal y añade un aviso (`aviso_servido_no_gana_a_CLIMA_IDW`). **Propuesta, para una adenda 2 antes de ver los datos:** que D1 y D2 miren al método servido, y que la mezcla solo se sirva si también gana a CLIMA_IDW. Si sale RAW_AHC, como hoy, no cambia nada.
+- **Probado con datos inventados** en 244 estaciones y tres casos: la previsión acierta, no sabe nada o falla según el viento. [`verificar_c.py`](verificar_c.py), la segunda cuenta independiente, coincide.
+- **Regla vigente: E1–E4 de la [adenda 2](../../config/thresholds_v10_adenda2.json)** (PR #337), aplicada el 29-12, antes de empezar la descarga de la parte C. Primero se elige un método para las tres regiones y después se juzga ese método en cada una. C1–C3 se informan, sin decidir.
+- **Los dos casos que motivaron la adenda, con datos inventados** (hay pruebas de los dos):
+
+  | Caso | Regla anterior (D1–D4) | Regla vigente (E1–E4) |
+  |---|---|---|
+  | La previsión no sabe nada | sirve la mezcla, que falla más que la media de alrededor; «experimental» | sirve RAW_AHC; «experimental» |
+  | El fallo depende del viento | sirve HGB_PL, pero sigue «experimental» | sirve HGB_PL, con su error medido |
+  | La previsión acierta | RAW_AHC, con su error medido | igual |
+
+- `c_interpretation.json` dirá siempre qué habría salido con la regla anterior y qué cambia (`regla_adenda_1_informada`).
 - **A1020** (bajo malla) sigue dentro, confirmado por Josep el 28-12. También aquí se da el resultado sin ella: está a 20 m de A102 y le regala la climatología.
 
 ## Lo que no hace

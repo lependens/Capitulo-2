@@ -1,5 +1,5 @@
 """Estudio 10, parte C: prevision de la ET0 de D+1..D+7 en C. Valenciana, Murcia y CLM, sin reentrenar alli.
-Criterios: config/thresholds_v10.json (parte_C) y config/thresholds_v10_adenda1.json.
+Criterios: config/thresholds_v10.json (parte_C), config/thresholds_v10_adenda1.json y config/thresholds_v10_adenda2.json.
 
     python studies/10_mas_regiones/parte_c.py bajar     --tars DIR       previous runs de la release datos-10-om (gh)
     python studies/10_mas_regiones/parte_c.py preparar  --tars DIR --datos064 D64 --work W --datos D
@@ -25,14 +25,14 @@ Decisiones de implementacion (los JSON no las fijan; escritas el 2026-12-28, ant
   K4 H10_6, H10_7 y H10_8: solida = IC 95 % por debajo de 0 en los tres esquemas de la adenda (estaciones enteras;
      jerarquico, estaciones y meses; semanas de red). H10_4: los dos de thresholds_v10.json (estaciones y jerarquico).
   K5 H10_5: 1,25 x el MAE semanal de RAW_AHC publicado por la fase A del 06.4.
-  K6 D4 se decide con las tres regiones juntas, como H10_8: es un solo servicio. Por region se informa.
-  K7 manda la regla D1-D5 de la adenda; C1-C3 de thresholds_v10.json se informan. D1 anuncia el error, en esa region,
-     del metodo que salga de D4. D5: «no gana» = no es solida (K4) la ventaja sobre CLIMA.
-     Aviso informativo, fuera de la regla: si el metodo servido no gana con solidez a CLIMA_IDW en una region. H10_8
-     compara MEZCLA solo con RAW_AHC, asi que D4 podria servir una mezcla peor que la media de alrededor (visto con
-     datos inventados el 2026-12-28).
+  K6 manda la regla E1-E4 de la adenda 2 («se juzga lo que se sirve») y D5 de la adenda 1. Se informan, sin decidir,
+     D1-D4 de la adenda 1 (con el metodo elegido con las tres regiones juntas) y C1-C3 de thresholds_v10.json.
+  K7 «gana» y «solida» son siempre lo mismo: K4 con los tres esquemas. D5: se avisa si el metodo servido no gana asi a
+     CLIMA en esa region.
   K8 sensibilidad: sin A1020 (bajo malla), ni evaluada ni en la climatologia de las demas. No cambia la regla.
-  K9 influencia: H10_6 de cada region, quitando la estacion o la pareja de estaciones que mas la favorecen.
+  K9 influencia: metodo servido - CLIMA_IDW en cada region, sin la estacion o la pareja que mas lo favorecen.
+  K10 E4: el error en Andalucia y Extremadura sale de las predicciones publicadas de la fase A del 06.4. Si se sirve
+     MEZCLA, con la CLIMA_IDW de las otras 125 estaciones (thresholds_estudio_06_4_adenda2.json).
 """
 from __future__ import annotations
 
@@ -71,7 +71,6 @@ A = _load("e10_fase_a", S064 / "fase_a.py")          # copia propia: aqui se le 
 E = A.est
 OM = _load("e10_openmeteo", HERE / "openmeteo.py")
 THR = json.loads((ROOT / "config/thresholds_v10.json").read_text(encoding="utf-8"))["parte_C"]
-AD = json.loads((ROOT / "config/thresholds_v10_adenda1.json").read_text(encoding="utf-8"))
 REGIONES = ["CV", "MU", "CLM"]
 METODOS = ["RAW_AHC", "HGB_PL", "CLIMA_IDW", "MEZCLA", "CLIMA", "RAW"]
 TRES, DOS = ("estaciones", "jerarquico", "semana_red"), ("estaciones", "jerarquico")
@@ -201,35 +200,71 @@ def hipotesis(w, reps=E.REPS, ref064=None):
     h = {"por_region": {}}
     for r in REGIONES:
         x = w[w.region == r]
-        c4, c6, c7 = (comparar(x, m, b, reps) for m, b in
-                      (("RAW_AHC", "CLIMA"), ("RAW_AHC", "CLIMA_IDW"), ("HGB_PL", "CLIMA_IDW")))
+        c4, c6, c7, cm = (comparar(x, m, b, reps) for m, b in (
+            ("RAW_AHC", "CLIMA"), ("RAW_AHC", "CLIMA_IDW"), ("HGB_PL", "CLIMA_IDW"), ("MEZCLA", "CLIMA_IDW")))
         mae = c4["mae_pct_a"]
         h["por_region"][r] = {
             "H10_4": {"cumple": solida(c4, DOS), "comparacion": c4},
             "H10_5": {"cumple": bool(mae <= FACTOR_H5 * ref), "mae_pct": mae, "umbral": FACTOR_H5 * ref},
-            "H10_6": {"cumple": c6["solida"], "comparacion": c6}, "H10_7": {"cumple": c7["solida"], "comparacion": c7}}
+            "H10_6": {"cumple": c6["solida"], "comparacion": c6}, "H10_7": {"cumple": c7["solida"], "comparacion": c7},
+            "MEZCLA_menos_CLIMA_IDW": {"cumple": cm["solida"], "comparacion": cm}}
     c8 = comparar(w, "MEZCLA", "RAW_AHC", reps)
     h["H10_8"] = {"cumple": bool(c8["delta_pts"] <= -UMBRAL_MEZCLA and c8["solida"]), "comparacion": c8}
     c = comparar(w, "HGB_PL", "RAW_AHC", reps)
-    h["D4_HGB_PL"] = {"cumple": bool(c["delta_pts"] <= -UMBRAL_HGB and c["solida"]), "comparacion": c}
+    h["HGB_PL_candidato"] = {"cumple": bool(c["delta_pts"] <= -UMBRAL_HGB and c["solida"]), "comparacion": c}
+    c = comparar(w, "MEZCLA", "CLIMA_IDW", reps)
+    h["MEZCLA_menos_CLIMA_IDW"] = {"cumple": c["solida"], "comparacion": c}
     return h
 
 
-def regla(h6, h8, d4_hgb, mae, gana_a_clima):
-    """D1-D5, literal. h6: {region: bool}; mae: {ambito: {metodo: %}} con ambito 'todas' y cada region;
-    gana_a_clima: {metodo: {region: bool}}."""
-    candidatos = (["HGB_PL"] if d4_hgb else []) + (["MEZCLA"] if h8 else [])
-    sirve = min(candidatos, key=lambda m: mae["todas"][m]) if candidatos else "RAW_AHC"
+def elegir(hgb, mezcla, mae_todas):
+    """El candidato de menor error semanal; sin candidatos, RAW_AHC."""
+    cand = (["HGB_PL"] if hgb else []) + (["MEZCLA"] if mezcla else [])
+    return min(cand, key=lambda m: mae_todas[m]) if cand else "RAW_AHC"
+
+
+CONTRA_IDW = {"RAW_AHC": "H10_6", "HGB_PL": "H10_7", "MEZCLA": "MEZCLA_menos_CLIMA_IDW"}
+
+
+def regla(h, mae, gana_a_clima):
+    """E1-E4 de la adenda 2 y D5 de la 1, literal: primero se elige el metodo y despues se juzga ese metodo."""
+    m = elegir(h["HGB_PL_candidato"]["cumple"], h["H10_8"]["cumple"] and h["MEZCLA_menos_CLIMA_IDW"]["cumple"],
+               mae["todas"])
     reg = {}
-    for r, ok in h6.items():
-        reg[r] = {"regla": "D1" if ok else "D2", "estado": "con su error medido" if ok else "experimental",
-                  "error_semanal_pct": mae[r][sirve],
+    for r in REGIONES:
+        ok = h["por_region"][r][CONTRA_IDW[m]]["cumple"]
+        reg[r] = {"regla": "E2" if ok else "E3", "estado": "con su error medido" if ok else "experimental",
+                  "error_semanal_pct": mae[r][m],
                   "frente_a": "la media historica de las estaciones de alrededor" if ok else None,
-                  "D5_avisar_climatologia_propia": not gana_a_clima[sirve][r]}
-    todas = all(h6.values())
-    return {"D4_metodo_servido": sirve, "por_region": reg, "D3_hallazgo_confirmado": todas,
-            "D3_andalucia_y_extremadura": "dejan de ser experimentales, con el error de su fase A" if todas
+                  "D5_avisar_climatologia_propia": not gana_a_clima[m][r]}
+    todas = all(x["regla"] == "E2" for x in reg.values())
+    return {"E1_metodo_servido": m, "por_region": reg, "E4_se_cumple_en_las_tres": todas,
+            "E4_andalucia_y_extremadura": "dejan de ser experimentales, con el mismo metodo" if todas
             else "siguen experimentales"}
+
+
+def regla_adenda_1(h, mae):
+    """D1-D4 de la adenda 1, sustituida: solo se informa que habria salido."""
+    m = elegir(h["HGB_PL_candidato"]["cumple"], h["H10_8"]["cumple"], mae["todas"])
+    est = {r: "con su error medido" if h["por_region"][r]["H10_6"]["cumple"] else "experimental" for r in REGIONES}
+    todas = all(h["por_region"][r]["H10_6"]["cumple"] for r in REGIONES)
+    return {"D4_metodo_servido": m, "estado_por_region": est,
+            "error_semanal_pct": {r: mae[r][m] for r in REGIONES},
+            "D3_andalucia_y_extremadura": "dejan de ser experimentales" if todas else "siguen experimentales"}
+
+
+def diferencias(nueva, vieja):
+    """En que cambia el resultado respecto a la adenda 1 (lista vacia: en nada)."""
+    out = []
+    if nueva["E1_metodo_servido"] != vieja["D4_metodo_servido"]:
+        out.append(f"metodo servido: {nueva['E1_metodo_servido']} en vez de {vieja['D4_metodo_servido']}")
+    for r in REGIONES:
+        a, b = nueva["por_region"][r]["estado"], vieja["estado_por_region"][r]
+        if a != b:
+            out.append(f"{r}: {a} en vez de {b}")
+    if nueva["E4_se_cumple_en_las_tres"] != vieja["D3_andalucia_y_extremadura"].startswith("dejan"):
+        out.append(f"Andalucia y Extremadura: {nueva['E4_andalucia_y_extremadura']}")
+    return out
 
 
 def regla_original(h):
@@ -243,28 +278,48 @@ def con_region(w):
     return w.assign(region=w.station_code.map(estaciones().region))
 
 
-def analizar(te, cuentas, reps=E.REPS):
+def decidir(te, reps):
+    """Hipotesis y las dos reglas sobre unas predicciones."""
     w = con_region(E.semanas(te, METODOS))
     h = hipotesis(w, reps)
     mae = {k: {m: float(100 * x[f"ae_{m}"].sum() / x.pm.sum()) for m in METODOS}
            for k, x in [("todas", w)] + list(w.groupby("region"))}
-    gana = {m: {r: solida(comparar(w[w.region == r], m, "CLIMA", reps)) for r in REGIONES}
-            for m in ("RAW_AHC", "HGB_PL", "MEZCLA")}
-    rg = regla({r: h["por_region"][r]["H10_6"]["cumple"] for r in REGIONES}, h["H10_8"]["cumple"],
-               h["D4_HGB_PL"]["cumple"], mae, gana)
-    servido = rg["D4_metodo_servido"]
-    avisa = [r for r in REGIONES if not solida(comparar(w[w.region == r], servido, "CLIMA_IDW", reps))]
+    gana = {m: {r: solida(comparar(w[w.region == r], m, "CLIMA", reps)) for r in REGIONES} for m in CONTRA_IDW}
+    nueva, vieja = regla(h, mae, gana), regla_adenda_1(h, mae)
+    return w, h, mae, nueva, vieja
+
+
+def error_andalucia_extremadura(metodo, datos, pred=S064 / "results/fase_a/predictions.csv.gz"):
+    """E4 y K10: MAE semanal (%) del metodo servido en las 126, con las predicciones publicadas de la fase A."""
+    te = pd.read_csv(pred)
+    if metodo == "MEZCLA":
+        c = las_126()
+        te["MEZCLA"] = 0.5 * te.RAW_AHC + 0.5 * buscar(clima_idw(climatologias(A.cargar_pm(datos), c), c), te)
+    w = E.semanas(te, [metodo])
+    return float(100 * w[f"ae_{metodo}"].sum() / w.pm.sum())
+
+
+def analizar(te, cuentas, reps=E.REPS, datos=None):
+    """datos: solo con previsiones reales, para el error de E4."""
+    w, h, mae, rg, vieja = decidir(te, reps)
+    servido = rg["E1_metodo_servido"]
+    if datos is not None and rg["E4_se_cumple_en_las_tres"]:
+        rg["E4_error_semanal_pct"] = error_andalucia_extremadura(servido, datos)
     # K8: sin A1020, ni evaluada ni en la climatologia interpolada
     t2 = te[te.station_code != "A1020"].assign(CLIMA_IDW=lambda x: x.CLIMA_IDW_sin_A1020,
                                                MEZCLA=lambda x: 0.5 * x.RAW_AHC + 0.5 * x.CLIMA_IDW_sin_A1020)
-    h2 = hipotesis(con_region(E.semanas(t2, METODOS)), reps)
-    corta = lambda q: {"delta_pts": q["comparacion"]["delta_pts"], "cumple": q["cumple"]}  # noqa: E731
-    sens = {"sin_A1020": {"H10_6_CV": corta(h2["por_region"]["CV"]["H10_6"]), "H10_8": corta(h2["H10_8"])}}
-    inf = {r: influencia(w[w.region == r], "RAW_AHC", "CLIMA_IDW", reps) for r in REGIONES}
-    res = {"estudio": "10, parte C", "criterios": ["config/thresholds_v10.json", "config/thresholds_v10_adenda1.json"],
+    _, h2, mae2, rg2, _ = decidir(t2, reps)
+    sens = {"sin_A1020": {"metodo_servido": rg2["E1_metodo_servido"],
+                          "estado_por_region": {r: rg2["por_region"][r]["estado"] for r in REGIONES},
+                          "mae_semanal_pct_CV": mae2["CV"],
+                          "H10_6_CV_delta_pts": h2["por_region"]["CV"]["H10_6"]["comparacion"]["delta_pts"]}}
+    inf = {r: influencia(w[w.region == r], servido, "CLIMA_IDW", reps) for r in REGIONES}
+    res = {"estudio": "10, parte C", "criterios": ["config/thresholds_v10.json", "config/thresholds_v10_adenda1.json",
+                                                   "config/thresholds_v10_adenda2.json"],
            "cuentas": cuentas, "semanas": int(len(w)), "mae_semanal_pct": mae, "hipotesis": h, "regla": rg,
-           "aviso_servido_no_gana_a_CLIMA_IDW": avisa,
-           "regla_original_informada": regla_original(h), "sensibilidades": sens, "influencia_H10_6": inf,
+           "regla_adenda_1_informada": {**vieja, "que_cambia_con_la_adenda_2": diferencias(rg, vieja)},
+           "regla_original_informada": regla_original(h), "sensibilidades": sens,
+           "influencia_servido_menos_CLIMA_IDW": inf,
            "error_para_la_web": {r: E.error_para_la_web(w[w.region == r], servido, reps=reps) for r in REGIONES}}
     w["banda"] = pd.cut(w.station_code.map(estaciones().altitude_m).astype(float), [-np.inf, 200, 500, np.inf],
                         labels=["0-200 m", "200-500 m", ">= 500 m"], right=False).astype(str)
@@ -298,7 +353,7 @@ def cmd_calcular(datos, salida=RES, reps=E.REPS):
             raise SystemExit("hay codigo o criterios sin confirmar en git: se para")
         control_ahc(datos)
     te, cuentas = predicciones(datos)
-    res, tab = analizar(te, cuentas, reps)
+    res, tab = analizar(te, cuentas, reps, None if sim else datos)
     salida.mkdir(parents=True, exist_ok=True)
     te.to_csv(datos / "predicciones_C.csv.gz", index=False, float_format="%.4f")    # fuera del repo
     res["procedencia"] = {"simulado": sim, "git": _git("rev-parse", "HEAD"),
@@ -306,9 +361,8 @@ def cmd_calcular(datos, salida=RES, reps=E.REPS):
     for k, t in tab.items():
         t.to_csv(salida / f"c_{k}.csv", index=False, float_format="%.4f")
     (salida / "c_interpretation.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"mae": res["mae_semanal_pct"], "regla": res["regla"],
-                      "aviso_servido_no_gana_a_CLIMA_IDW": res["aviso_servido_no_gana_a_CLIMA_IDW"], "C1-C3": res["regla_original_informada"]},
-                     indent=1, ensure_ascii=False))
+    print(json.dumps({k: res[k] for k in ("mae_semanal_pct", "regla", "regla_adenda_1_informada",
+                                          "regla_original_informada")}, indent=1, ensure_ascii=False))
     return res
 
 
@@ -339,7 +393,11 @@ def cmd_control(datos064, salida=RES, reps=E.REPS):
                       "dif_max_delta_e_ic95": max(difs)})
     out = {"que": "codigo de la parte C sobre las predicciones publicadas de la fase A del 06.4, frente a post_hoc.json",
            "comparaciones": filas, "dif_AHC_con_la_web": control_ahc(datos064)}
-    out["pasa"] = bool(max(x["dif_max_delta_e_ic95"] for x in filas) < 1e-3)
+    d = json.loads((f / "interpretation.json").read_text(encoding="utf-8"))["hipotesis"]
+    out["E4_dif_con_el_error_publicado"] = max(
+        abs(error_andalucia_extremadura(m, datos064) - d[k]["comparacion"]["mae_pct_a"])
+        for m, k in (("RAW_AHC", "H64_2"), ("HGB_PL", "H64_1")))
+    out["pasa"] = bool(max([x["dif_max_delta_e_ic95"] for x in filas] + [out["E4_dif_con_el_error_publicado"]]) < 1e-3)
     Path(salida).mkdir(parents=True, exist_ok=True)
     (Path(salida) / "c_control_06_4.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
