@@ -1,0 +1,194 @@
+{
+ "leeme": "Lo que cambia con los estudios: regiones servidas y errores publicables. Se edita aqui y la app lo lee sola. Reglas en prototipo_web/CONTRATO_DATOS.md.",
+ "regiones": [
+  {
+   "id": "baleares",
+   "nombre": {
+    "es": "Baleares",
+    "ca": "Balears"
+   },
+   "estado": "comprobada",
+   "origen": "ultimo.json",
+   "fichero": "baleares.json",
+   "bbox": {
+    "oeste": 1.1,
+    "sur": 38.6,
+    "este": 4.4,
+    "norte": 40.15
+   },
+   "max_km": 4.5,
+   "min_puntos": 200,
+   "dominios_con_error": [
+    "dentro"
+   ],
+   "lluvia_pasada": {
+    "es": "Pluviómetros de SiAR y AEMET",
+    "ca": "Pluviòmetres de SiAR i AEMET"
+   },
+   "errores": [
+    {
+     "id": "et0_2020_2025",
+     "magnitud": "et0_estimada",
+     "estado": "medido",
+     "valor": 7.4,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "05.1",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/05_1_lluvia_kc_dual/README.md",
+     "texto": {
+      "es": "En las pruebas en Baleares, el error medio de la ET0 de una semana fue del 7,4 % entre 2020 y 2025.",
+      "ca": "En les proves a les Balears, l'error mitjà de l'ET0 d'una setmana va ser del 7,4 % entre 2020 i 2025."
+     }
+    },
+    {
+     "id": "et0_2026",
+     "magnitud": "et0_estimada",
+     "estado": "medido",
+     "valor": 6.1,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2026",
+     "estudio": "05.1",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/05_1_lluvia_kc_dual/README.md",
+     "texto": {
+      "es": "En 2026 fue del 6,1 %.",
+      "ca": "El 2026 va ser del 6,1 %."
+     }
+    },
+    {
+     "id": "prevision",
+     "magnitud": "et0_prevista",
+     "estado": "exploratorio",
+     "valor": 8.6,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "primera prueba",
+     "estudio": "04 fase A",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/04_prevision_et0/README.md",
+     "texto": {
+      "es": "La previsión de los días que faltan es experimental: 8,6 % de error medio semanal en una primera prueba.",
+      "ca": "La previsió dels dies que falten és experimental: 8,6 % d'error mitjà setmanal en una primera prova."
+     }
+    },
+    {
+     "id": "lluvia",
+     "magnitud": "lluvia",
+     "estado": "medido",
+     "valor": 3.6,
+     "unidad": "mm/semana",
+     "metrica": "error absoluto medio de la suma semanal",
+     "periodo": "2020-2025",
+     "estudio": "05.2",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/05_2_lluvia_sin_estacion/README.md",
+     "texto": {
+      "es": "La lluvia sale de los pluviómetros de SiAR y AEMET, con un error medio de 3,6 mm por semana.",
+      "ca": "La pluja surt dels pluviòmetres de SiAR i AEMET, amb un error mitjà de 3,6 mm per setmana."
+     }
+    },
+    {
+     "id": "lluvia_solo_siar",
+     "magnitud": "lluvia",
+     "estado": "medido",
+     "valor": 4.5,
+     "unidad": "mm/semana",
+     "metrica": "error absoluto medio de la suma semanal",
+     "periodo": "2020-2025",
+     "estudio": "05.2",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/05_2_lluvia_sin_estacion/README.md",
+     "texto": {
+      "es": "Mientras solo hay datos de SiAR, el error medio de la lluvia es de 4,5 mm por semana.",
+      "ca": "Mentre només hi ha dades de SiAR, l'error mitjà de la pluja és de 4,5 mm per setmana."
+     }
+    }
+   ]
+  },
+  {
+   "id": "peninsula",
+   "nombre": {
+    "es": "Andalucía y Extremadura",
+    "ca": "Andalusia i Extremadura"
+   },
+   "estado": "experimental",
+   "origen": "peninsula/ultimo.json",
+   "fichero": "peninsula.json",
+   "bbox": {
+    "oeste": -7.7,
+    "sur": 35.8,
+    "este": -1.4,
+    "norte": 40.6
+   },
+   "max_km": 8.0,
+   "min_puntos": 1400,
+   "dominios_con_error": [
+    "dentro",
+    "sobre_800",
+    "alto_cerca"
+   ],
+   "lluvia_pasada": {
+    "es": "Estimación de Open-Meteo, sin corregir",
+    "ca": "Estimació d'Open-Meteo, sense corregir"
+   },
+   "errores": [
+    {
+     "id": "et0_2020_2025",
+     "magnitud": "et0_estimada",
+     "estado": "medido",
+     "valor": 9,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "06.1",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/06_1_limpieza_hgb/README.md",
+     "texto": {
+      "es": "El error medio de la ET0 de una semana es de aproximadamente el 9 %.",
+      "ca": "L'error mitjà de l'ET0 d'una setmana és aproximadament del 9 %."
+     }
+    },
+    {
+     "id": "prevision",
+     "magnitud": "et0_prevista",
+     "estado": "sin_medir",
+     "valor": null,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": null,
+     "estudio": "06.4 (en curso)",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/06_4_prevision_peninsula/README.md",
+     "texto": {
+      "es": "La previsión de los días que faltan todavía no tiene un error conocido.",
+      "ca": "La previsió dels dies que falten encara no té un error conegut."
+     }
+    },
+    {
+     "id": "lluvia",
+     "magnitud": "lluvia",
+     "estado": "sin_medir",
+     "valor": null,
+     "unidad": "mm/semana",
+     "metrica": "error absoluto medio de la suma semanal",
+     "periodo": null,
+     "estudio": "05.3 (en curso)",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/05_3_lluvia_peninsula/README.md",
+     "texto": {
+      "es": "La lluvia es una estimación de Open-Meteo y no sabemos cuánto se equivoca. Si tienes pluviómetro, fíate más de él.",
+      "ca": "La pluja és una estimació d'Open-Meteo i no sabem quant s'equivoca. Si tens pluviòmetre, fia-te'n més."
+     }
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  {
+   "id": "error_no_es_riego",
+   "texto": {
+    "es": "Estos errores son de la ET0 y de la lluvia, no de la cantidad de riego: el cultivo, la copa y el caudal añaden otro error que no se ha medido.",
+    "ca": "Aquests errors són de l'ET0 i de la pluja, no de la quantitat de reg: el cultiu, la capçada i el cabal afegeixen un altre error que no s'ha mesurat."
+   }
+  }
+ ],
+ "atribucion": {
+  "es": "Datos: SiAR (MAPA), © AEMET y Open-Meteo.com (CC BY 4.0). ET0 corregida: proyecto Capítulo 2 (CC BY 4.0).",
+  "ca": "Dades: SiAR (MAPA), © AEMET i Open-Meteo.com (CC BY 4.0). ET0 corregida: projecte Capítol 2 (CC BY 4.0)."
+ }
+}

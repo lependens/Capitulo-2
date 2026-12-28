@@ -10,3 +10,5 @@ studies/**/results/_tmp*/
 prototipo_web/datos/semanas_peninsula/
 prototipo_web/site/data/peninsula/ultimo.json
 prototipo_web/site/data/peninsula/marcador.json
+# Datos estables para otras apps: se rehacen en cada despliegue (publicar_v1.py)
+prototipo_web/site/data/v1/
