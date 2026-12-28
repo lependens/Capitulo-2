@@ -1,0 +1,90 @@
+{
+ "_comment": "Criterios del estudio 10 (más regiones). Pedido por Josep el 2026-12-28. Se congelan al fusionar el PR que los crea, ANTES de calcular o mirar ninguna ET0 de la Comunitat Valenciana y ANTES de comparar ninguna previsión fuera de Baleares y del 06.4. Lo conocido: los resultados del 06.1, el 07 y el 07.1 (ET0 estimada en Castilla-La Mancha y Murcia ya mirada), los del 04 en Baleares y, de la Comunitat Valenciana, solo recuentos de días con las entradas completas (sin leer EtPMon ni calcular la PM).",
+ "version": "10",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "question": "¿Se puede ofrecer la ET0 de la semana pasada en la Comunitat Valenciana con el error que ya anunciamos, y la previsión de la semana que viene en la Comunitat Valenciana, Murcia y Castilla-La Mancha?",
+ "regions": {
+  "CV": {"prefixes": ["A (seguido de dígitos)", "CS", "V (seguido de dígitos)"], "parte_A": "confirmatoria, a ciegas", "parte_C": "confirmatoria"},
+  "MU": {"prefixes": ["MU"], "parte_A": "ya hecha (07, 07.1)", "parte_C": "confirmatoria"},
+  "CLM": {"prefixes": ["AB", "CR", "CU", "GU", "TO"], "parte_A": "ya hecha (07, 07.1)", "parte_C": "confirmatoria"}
+ },
+ "reference": "PM_FAO56_V1 con el procedimiento del 06 y el 07 (referencia.py) sobre datos_siar_v3 de Capitulo-1, con commit y SHA256. Control previo: reproduce la de Baleares",
+ "stations": {
+  "inclusion_CV_A": "al menos 3 años con >= 300 días de PM válida en 2020-2025, QA distinto de FAIL, sin las 'bajo plástico'. M* no se entrena aquí, así que no hace falta historia larga. La lista se publica con su SHA256 ANTES de calcular ninguna métrica",
+  "minimum_CV": "Con menos de 20 estaciones la parte A pasa a descriptiva",
+  "MU_CLM": "las 69 incluidas del 07 (29 y 40)",
+  "parte_C": "las de las listas anteriores con climatología posible: al menos 8 años con >= 300 días de PM válida en 2004-2019",
+  "limpieza": "No se excluye a nadie por su error. Se informa qué estaciones de la CV marcan los detectores Q1 (vecinas) y Q3 (EtPMon) del 06.1, y se repite sin ellas como sensibilidad"
+ },
+ "parte_A": {
+  "que": "ET0 estimada de la semana pasada en la CV",
+  "test": ["2020-01-01", "2025-12-31"],
+  "confirmation_2026": ["2026-01-01", "2026-10-31"],
+  "methods": {
+   "OM": "ET0 de Open-Meteo archive sin corregir",
+   "MSTAR": "PRINCIPAL. M* del 06.1 (studies/06_1_limpieza_hgb/modelo/m_estrella.joblib, SHA256 16f46422...8154) sin reentrenar",
+   "IDW": "PM de la red del día, potencia 2; pool = lista limpia del 06.1 + incluidas del 07 + incluidas de la CV, menos la evaluada",
+   "MEDIA": "0,5 x MSTAR + 0,5 x IDW: lo que serviría la web",
+   "OM_AHC": "Open-Meteo x coeficiente mensual del 06.1, transferido (comparador sencillo)",
+   "PM_vecina": "la estación del pool más cercana (lo que hace hoy quien usa SiAR)",
+   "MSTAR_AMPLIO": "INFORMATIVO. La receta de M* entrenada en 2017-2019 con las 126 + Murcia + Castilla-La Mancha. No cambia lo que se sirve"
+  },
+  "metric_primary": "MAE de la suma semanal (lunes-domingo, 7 días en la cohorte común) en % de la suma semanal media de la PM, con las funciones del 07",
+  "secondary": "RMSE semanal, MAE y RMSE diarios, sesgo por estación, por altitud (0-200, 200-500, >500 m) y por distancia a la estación más cercana del pool",
+  "hypotheses": {
+   "H10_1": "MSTAR - OM: IC 95 % < 0 en los dos bootstrap (corrige la rejilla)",
+   "H10_2": "MAE semanal de MSTAR <= 11,0 % (1,25 x el 8,8 % del 06.1): vale el error que anunciamos",
+   "H10_3": "MEDIA - IDW: IC 95 % < 0 en los dos bootstrap (la media aporta sobre la red)"
+  },
+  "rule": [
+   "A1. H10_1 y H10_2 se cumplen: la CV se sirve como «comprobada» para la ET0 de la semana pasada, con su propio error medido.",
+   "A2. H10_1 se cumple y H10_2 no: se sirve como «experimental», con su error medido a la vista, si ese error es <= 15 %. Por encima no se sirve.",
+   "A3. H10_1 no se cumple: la CV no se sirve con este modelo.",
+   "A4. Se sirve MEDIA salvo que su MAE semanal sea mayor que el de MSTAR en la estimación; entonces, MSTAR. H10_3 no cambia la elección: dice si se puede afirmar que mejora a la red.",
+   "A5. En la franja de altitud en que MSTAR no mejore a OM en la estimación, los puntos se marcan sin error conocido."
+  ]
+ },
+ "parte_B": {
+  "que": "DESCRIPTIVA. Un examen parecido al de García-Prats et al. (2023, doi:10.1016/j.agwat.2023.108415), que interpolan la red SiAR del Júcar con una regresión que se reajusta cada día (DRI; no es una IDW) y la validan en 2022 en 13-14 de 63 estaciones apartadas al azar",
+  "published": "MAE diario de la ET0 de 0,24-0,30 mm/día, ET0 media de 3,37 mm/día (comunicación al XXXIX Congreso Nacional de Riegos, 2023; anotado en docs/IDEAS_Y_MEJORAS.md, L27). El chat lo comprueba en el original antes de compararlo y anota página o tabla; si no lo encuentra, usa solo R2 y NSE (0,95) del artículo",
+  "universe": "Estaciones de A, V, CS, AB y CU con >= 300 días de PM válida en 2022. Sin Teruel: no hay datos SIAR de esa provincia en Capitulo-1",
+  "design": "500 particiones al azar (semilla 20261126) que apartan el 22 % de las estaciones (14 de 63). IDW solo con las no apartadas; MSTAR no usa la red; MEDIA con esa IDW",
+  "extra": "REG_DIA, informativo: regresión lineal diaria de la PM con longitud, latitud y altitud. Es una aproximación nuestra, no su método",
+  "report": "Mediana y percentiles 5-95 entre particiones del MAE diario, R2 y NSE en las apartadas",
+  "reading": "Si todo el rango publicado queda por encima de nuestro p5-p95: «error menor en un examen parecido». Si todo queda por debajo: «error mayor». Si se cruzan: «del mismo orden». Nunca «mejor que»: no son las mismas estaciones apartadas y ellos comparan un mapa de 100 m"
+ },
+ "parte_C": {
+  "que": "Previsión de la ET0 de la semana D+1..D+7 en CV, MU y CLM, sin reentrenar con sus estaciones",
+  "start": "Solo cuando la fase A del 06.4 esté cerrada: aquí se prueba el método que haya elegido su regla, tal cual",
+  "data": "Open-Meteo previous runs best_match, 2024-01-20 a 2026-10-31, horizontes 0-7, agregado como en el 06.4",
+  "test": ["2025-01-01", "2026-10-31"],
+  "methods": {
+   "ELEGIDO": "RAW_AHC o HGB_PL, el que sirva la regla del 06.4, con los coeficientes o modelos ajustados con las 126 estaciones y fechas objetivo hasta 2024-12-31",
+   "OTRO": "el no elegido, informativo",
+   "CLIMA": "climatología diaria de la PM de la propia estación, 2004-2019, como en el 06.4",
+   "RAW": "previsión de Open-Meteo sin corregir"
+  },
+  "metric_primary": "MAE de la suma semanal D+1..D+7 en % de la suma real media",
+  "hypotheses": {
+   "H10_4": "por región: ELEGIDO - CLIMA: IC 95 % < 0 en los dos bootstrap",
+   "H10_5": "por región: MAE semanal de ELEGIDO <= 1,25 x el que dio en el 06.4"
+  },
+  "rule": [
+   "C1. H10_4 se cumple: esa región ofrece la previsión con su propio error medido.",
+   "C2. H10_4 no se cumple: la previsión sigue «sin error conocido» y se enseña la climatología como referencia.",
+   "C3. H10_5 en las tres regiones: se puede anunciar el error del 06.4 como esperado en otra región nueva, hasta medirla. Si falla en alguna, no.",
+   "C4. Si el 06.4 no elige ningún método con solidez, la parte C no se ejecuta."
+  ]
+ },
+ "statistics": {
+  "principal": "Bootstrap de estaciones enteras, pareado, 2.000 réplicas, semilla 20261126, IC 95 %",
+  "comprobacion": "Bootstrap jerárquico (estaciones y, dentro, años; en la parte C, meses). Se cumple solo si los dos IC quedan del mismo lado de 0",
+  "por_anio": "En la parte A se informa en cuántos de los 6 años se mantiene el signo"
+ },
+ "caveats": [
+  "La PM es una referencia calculada con la estación SiAR, no una medida de la evapotranspiración.",
+  "Las estaciones están en zonas regables: no se comprueba la montaña del interior.",
+  "En la parte C solo hay previsiones guardadas desde 2024: menos de dos años de test.",
+  "La lluvia de estas regiones no se evalúa aquí: hasta que se compruebe, sale como estimación de Open-Meteo sin error conocido."
+ ]
+}
