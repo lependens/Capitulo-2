@@ -1,0 +1,41 @@
+papel,station_code,nombre,provincia,provincia_siar,zona,km_al_mar,altitude_m,latitude,longitude,termino,siar_station_form_id
+muestra,AL01,La Mojonera,Almería,4,costa,10.0,137.0,36.7872,-2.7042,"Mojonera, La",1_4
+muestra,AL04,Tabernas,Almería,4,interior,28.4,502.0,37.0911,-2.3022,Tabernas,4_4
+reserva,AL10,Adra,Almería,4,costa,1.0,2.0,36.7467,-2.9922,Adra,10_4
+reserva,AL11,Níjar,Almería,4,costa,16.6,169.0,36.9506,-2.1581,Níjar,11_4
+muestra,BA103,Puebla de Alcocer,Badajoz,6,interior,,506.0,39.0744,-5.0956,Puebla de Alcocer,103_6
+muestra,BA205,La Orden,Badajoz,6,valle,,185.0,38.86,-6.6653,Lobón,205_6
+reserva,BA04,Villagonzalo,Badajoz,6,valle,,259.0,38.8369,-6.1858,Villagonzalo,4_6
+reserva,BA204,Rueda Chica,Badajoz,6,valle,,185.0,38.9128,-6.7328,Badajoz,204_6
+muestra,CC14,Coria-Puebla de Argeme,Cáceres,10,valle,,238.0,39.9643,-6.4555,Coria,14_10
+muestra,CC09,Peraleda de la Mata,Cáceres,10,interior,,322.0,39.8608,-5.4639,Peraleda de la Mata,9_10
+reserva,CC103,Guadalupe,Cáceres,10,interior,,740.0,39.3869,-5.3481,Guadalupe,103_10
+reserva,CC17,Valdastillas,Cáceres,10,interior,,586.0,40.141,-5.8758,Valdastillas,17_10
+muestra,CA05,Conil de la Frontera,Cádiz,11,costa,2.8,22.0,36.3328,-6.1325,Conil de la Frontera,5_11
+muestra,CA01,Basurta-Jerez de la Frontera,Cádiz,11,valle,23.3,39.0,36.7569,-6.0172,Jerez de la Frontera,1_11
+reserva,CA101,IFAPA Centro de Chipiona,Cádiz,11,costa,1.0,7.0,36.7508,-6.3997,Chipiona,101_11
+reserva,CA07,Jimena de la Frontera,Cádiz,11,costa,15.8,50.0,36.4136,-5.3836,Jimena de la Frontera,7_11
+muestra,CO102,IFAPA Centro de Hinojosa del Duque,Córdoba,14,interior,,543.0,38.4961,-5.1153,Hinojosa del Duque,102_14
+muestra,CO02,Adamuz,Córdoba,14,valle,,145.0,37.9975,-4.4453,Adamuz,2_14
+reserva,CO09,Palma del Rio,Córdoba,14,valle,,58.0,37.7256,-5.2269,Palma del Río,9_14
+reserva,CO07,Santaella,Córdoba,14,valle,,196.0,37.5222,-4.8853,Santaella,7_14
+muestra,GR11,Almuñecar,Granada,18,costa,2.8,29.0,36.7517,-3.6789,Almuñécar,11_18
+muestra,GR01,Baza,Granada,18,interior,,718.0,37.5644,-2.7675,Baza,1_18
+reserva,GR07,Cádiar,Granada,18,interior,20.0,928.0,36.9231,-3.1839,Cádiar,7_18
+reserva,GR08,Zafarraya,Granada,18,interior,28.2,892.0,36.9903,-4.1536,Zafarraya,8_18
+muestra,H07,La Puebla de Guzmán,Huelva,21,valle,24.8,248.0,37.5519,-7.2483,Puebla de Guzmán,7_21
+muestra,H05,Niebla,Huelva,21,costa,13.0,28.0,37.3469,-6.7353,Niebla,5_21
+reserva,H02,Lepe,Huelva,21,costa,4.0,47.0,37.2361,-7.2425,Lepe,2_21
+reserva,H08,El Campillo,Huelva,21,interior,,383.0,37.6608,-6.5992,"Campillo, El",8_21
+muestra,J103,Jódar,Jaén,23,interior,,486.0,37.8783,-3.3342,Jódar,103_23
+muestra,J12,La Higuera de Arjona,Jaén,23,valle,,257.0,37.9486,-4.0075,Lahiguera,12_23
+reserva,J102,Villacarrillo,Jaén,23,interior,,649.0,38.0633,-3.2003,Villacarrillo,102_23
+reserva,J101,Torreperogil,Jaén,23,interior,,535.0,37.9742,-3.2439,Torreperogil,101_23
+muestra,MA08,Pizarra,Málaga,29,valle,25.1,71.0,36.7667,-4.715,Pizarra,8_29
+muestra,MA101,IFAPA Centro de Campanillas,Málaga,29,costa,12.1,63.0,36.7289,-4.5606,Málaga,101_29
+reserva,MA10,Antequera,Málaga,29,interior,38.3,440.0,37.0342,-4.5625,Villanueva de la Concepción,10_29
+reserva,MA02,Vélez-Málaga,Málaga,29,costa,7.8,33.0,36.7958,-4.1314,Vélez-Málaga,2_29
+muestra,SE20,Isla Mayor,Sevilla,41,costa,10.2,2.0,37.1136,-6.1211,"Puebla del Río, La",20_41
+muestra,SE18,Puebla Cazalla,Sevilla,41,valle,,193.0,37.2181,-5.3508,"Puebla de Cazalla, La",18_41
+reserva,SE11,Osuna,Sevilla,41,valle,,198.0,37.255,-5.1347,Osuna,11_41
+reserva,SE19,IFAPA  Centro Las Torres-Tomejil,Sevilla,41,valle,,12.0,37.5125,-5.9639,Alcalá del Río,19_41
