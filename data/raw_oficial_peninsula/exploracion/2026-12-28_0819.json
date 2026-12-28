@@ -1,0 +1,106 @@
+{
+ "preparado_utc": "2026-12-28T07:19:30Z",
+ "aemet": {
+  "AL01": {
+   "id": "04903",
+   "nombre": "Mojonera, La",
+   "metodo": "nombre"
+  },
+  "AL04": {
+   "id": "04088",
+   "nombre": "Tabernas",
+   "metodo": "nombre"
+  },
+  "BA103": {
+   "id": "06102",
+   "nombre": "Puebla de Alcocer",
+   "metodo": "nombre"
+  },
+  "BA205": {
+   "id": "06072",
+   "nombre": "Lobón",
+   "metodo": "nombre"
+  },
+  "CC14": {
+   "id": "10067",
+   "nombre": "Coria",
+   "metodo": "nombre"
+  },
+  "CC09": {
+   "id": "10140",
+   "nombre": "Peraleda de la Mata",
+   "metodo": "nombre"
+  },
+  "CA05": {
+   "id": "11014",
+   "nombre": "Conil de la Frontera",
+   "metodo": "nombre"
+  },
+  "CA01": {
+   "id": "11020",
+   "nombre": "Jerez de la Frontera",
+   "metodo": "nombre"
+  },
+  "CO102": {
+   "id": "14035",
+   "nombre": "Hinojosa del Duque",
+   "metodo": "nombre"
+  },
+  "CO02": {
+   "id": "14001",
+   "nombre": "Adamuz",
+   "metodo": "nombre"
+  },
+  "GR11": {
+   "id": "18017",
+   "nombre": "Almuñécar",
+   "metodo": "nombre"
+  },
+  "GR01": {
+   "id": "18023",
+   "nombre": "Baza",
+   "metodo": "nombre"
+  },
+  "H07": {
+   "id": "21058",
+   "nombre": "Puebla de Guzmán",
+   "metodo": "nombre"
+  },
+  "H05": {
+   "id": "21053",
+   "nombre": "Niebla",
+   "metodo": "nombre"
+  },
+  "J103": {
+   "id": "23053",
+   "nombre": "Jódar",
+   "metodo": "nombre"
+  },
+  "J12": {
+   "id": "23040",
+   "nombre": "Lahiguera",
+   "metodo": "nombre"
+  },
+  "MA08": {
+   "id": "29080",
+   "nombre": "Pizarra",
+   "metodo": "nombre"
+  },
+  "MA101": {
+   "id": "29067",
+   "nombre": "Málaga",
+   "metodo": "nombre"
+  },
+  "SE20": {
+   "id": "41079",
+   "nombre": "Puebla del Río, La",
+   "metodo": "nombre"
+  },
+  "SE18": {
+   "id": "41077",
+   "nombre": "Puebla de Cazalla, La",
+   "metodo": "nombre"
+  }
+ },
+ "siar_error": "GET https://servicio.mapa.gob.es/siarweb/necesidadesHidricas/inicio: HTTP 503"
+}
