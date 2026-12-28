@@ -76,6 +76,8 @@ Pendiente de decidir o de hacer (no prioritario según el director):
 
 ## App de riego (`site/app/`; Josep, 28-12)
 
+> **Estos pendientes se llevan desde el 28-12 en el repo [lependens/mi-riego](https://github.com/lependens/mi-riego), con su propio chat.** Aquí no se trabajan ni se actualizan. No borrarlos hasta que estén copiados allí.
+
 Hecho en el PR de la app separada:
 - [x] App separada de la página informativa, que vuelve a ser la portada.
 - [x] Copa del árbol, con aviso si no se indica.
