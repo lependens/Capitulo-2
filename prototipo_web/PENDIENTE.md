@@ -2,7 +2,7 @@
 
 Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana». Cuando algo se haga, se marca con [x], la fecha y el PR, sin borrarlo.
 
-Última revisión: 2026-12-22.
+Última revisión: 2026-12-28.
 
 ## Península (Andalucía y Extremadura)
 
@@ -17,6 +17,13 @@ Registro de lo que queda por hacer en el prototipo «Cuánto regar esta semana»
   - Los días del 1 al 3-12 que pasaron de 10.000 no son del 06.4: su descarga empezó el 16-12.
 - [ ] Al día siguiente de activarla, comprobar el registro de la península, la página y el gasto real en el manifiesto del artefacto.
 - [ ] Al terminar lo anterior, actualizar el README, `ESTADO.md` e `IDEAS.md`.
+
+## Lluvia de Baleares
+
+- [x] **Lluvia SIAR + AEMET** (R4 del 05.2; Josep, 28-12): `lluvia.py`, textos de la web en ES y CA y boletín. Reproduce R4 (3,62 mm). En PR a la espera del visto bueno de Josep para fusionar.
+- [ ] Al fusionar: comprobar la primera ejecución (paso «Lluvia de AEMET», `datos/aemet/manifest.csv`) y la página.
+- [ ] El jueves siguiente a un lunes, comprobar que la semana pasada deja de ser provisional.
+- [ ] El boletín se manda solo en castellano; la nota de la lluvia, también. Decidir si se hace una versión en catalán.
 
 ## Servidor (Josep)
 
