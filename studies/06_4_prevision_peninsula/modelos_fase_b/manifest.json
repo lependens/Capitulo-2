@@ -1,0 +1,723 @@
+{
+ "estudio": "06.4 fase B",
+ "congelado_utc": "2026-12-28T22:48:22+00:00",
+ "criterios": [
+  "config/thresholds_estudio_06_4.json",
+  "config/thresholds_estudio_06_4_adenda1.json",
+  "config/thresholds_estudio_06_4_adenda2.json"
+ ],
+ "entradas": [
+  "et0_om_mm",
+  "tmax_c",
+  "tmin_c",
+  "shortwave_sum_mj_m2",
+  "wind10_mean_ms",
+  "wind10_max_ms",
+  "rh_mean_pct",
+  "rh_max_pct",
+  "rh_min_pct",
+  "doy_sin",
+  "doy_cos",
+  "Ra"
+ ],
+ "hiperparametros": {
+  "learning_rate": 0.03,
+  "max_leaf_nodes": 15
+ },
+ "entrenamiento_hasta": "2024-12-31",
+ "reproduce_fase_A_dif_max_mm": 4.9999821002622014e-05,
+ "HGB_PL": [
+  {
+   "grupo": 0,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_0_L1.joblib",
+   "sha256": "25f748395a972911a4a77c398813b7a5b392ec8b922e23391add20f66a2d44c7",
+   "filas": 37723,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 0,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_0_L2.joblib",
+   "sha256": "17ec18ed5b3d65e075854c7e396e2b43d85371289af3c58d80acc0319b89db66",
+   "filas": 37615,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 0,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_0_L3.joblib",
+   "sha256": "1dd4caa1976fad0d8e6b2d678c1bf2c66de561bd8190237cb90cf3073aff9e93",
+   "filas": 37506,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 0,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_0_L4.joblib",
+   "sha256": "affd46ab1b33602a695d1dede259501dc5124c766096302d05182b4aebaa5273",
+   "filas": 37397,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 0,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_0_L5.joblib",
+   "sha256": "876a93a486bb03a9d47f2b56d0b1bc1067ded91adcd23be789c6b6d55e20e78e",
+   "filas": 37288,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 0,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_0_L6.joblib",
+   "sha256": "c11540b1662876cdb09904e67877bf6ef1e5768adc3fc7118066b5589c72fd26",
+   "filas": 37179,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 0,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_0_L7.joblib",
+   "sha256": "d2288f23e0e53442612eb03be10cf1c7b742f47755e89a59379e410fed3deaf6",
+   "filas": 37070,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 1,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_1_L1.joblib",
+   "sha256": "999174b969e1c7cae138ac5f17883d1046850dc7876354a641883d623f07117e",
+   "filas": 39426,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 1,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_1_L2.joblib",
+   "sha256": "7e9a9cc5173c5b96d6d805a0f751325744c40360875427614c831f52c8aa2d1b",
+   "filas": 39313,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 1,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_1_L3.joblib",
+   "sha256": "9ef40ceeba7456d8152b2a891a077a6c0aff0817c091216a1faf81bc3487b54c",
+   "filas": 39199,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 1,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_1_L4.joblib",
+   "sha256": "0635c682700e4e53849bf9ba50e68d36ef07c89afa92e03fad978dd0a768d090",
+   "filas": 39085,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 1,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_1_L5.joblib",
+   "sha256": "3ded938b09947ed3bd304f9dc3fb81e9d98f2b2958553e56338dc3bb56dbaadc",
+   "filas": 38971,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 1,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_1_L6.joblib",
+   "sha256": "1d1cba1d617bffc3a543bcf081f38177762ad330dbb7f25fe743d480228cfcde",
+   "filas": 38857,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 1,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_1_L7.joblib",
+   "sha256": "9466f773421e5fb4da4a25d74a435f63add225b4b799236f2c3fa0dce1f360d3",
+   "filas": 38743,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 2,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_2_L1.joblib",
+   "sha256": "25f93c755d84c1a1ad3f66bece2ed5cef5caec89c11df769521133731ce74285",
+   "filas": 36306,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 2,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_2_L2.joblib",
+   "sha256": "45cd86be0aaca7af2bcd573db7da09575feb4c4230c6eb1bb6d96af778aba576",
+   "filas": 36202,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 2,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_2_L3.joblib",
+   "sha256": "e95d4e0801579c14cc6677ecf699f377878425a7c258c611cab5da38abd28b33",
+   "filas": 36097,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 2,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_2_L4.joblib",
+   "sha256": "45154a307f82be32ddd9722e151e62c2509561d1bb101f9c8ab6c5f06c8e8070",
+   "filas": 35992,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 2,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_2_L5.joblib",
+   "sha256": "c68c83ebfe2af6f177139d8e00ddc83344919df39b84f04e046fef4a06a431bd",
+   "filas": 35887,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 2,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_2_L6.joblib",
+   "sha256": "6b0da72e4e47a1104041bebe69b7d27dfae979ac6bf7c0c91bf602d45edfb72d",
+   "filas": 35782,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 2,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_2_L7.joblib",
+   "sha256": "bf53dd107c0696c2227bbd7701aafeb7e3ac92aba7f350f9a515f200af67d0bc",
+   "filas": 35677,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 3,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_3_L1.joblib",
+   "sha256": "c6ba71ff208da38702166ec9f9a5e73a39d72fe9f266933e6eaaae8f19618193",
+   "filas": 38384,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 3,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_3_L2.joblib",
+   "sha256": "69a4111a71ffff3ad5a7f335f70c352d42c68deca82b9a1154f895c2709bc0a7",
+   "filas": 38274,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 3,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_3_L3.joblib",
+   "sha256": "19924dfabd5847ba916c76d8b46d9f2933517cb976e9ef13256acec95c4b01b6",
+   "filas": 38163,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 3,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_3_L4.joblib",
+   "sha256": "5eb801d420a97f278b8f3fe0880eb0163bc77d4d7f5ad0768ee35bdad03ffb64",
+   "filas": 38052,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 3,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_3_L5.joblib",
+   "sha256": "2b39a03ccdb53013f32fa20d4346156de4676cced92f6b1a5e2a51f2b7704806",
+   "filas": 37941,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 3,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_3_L6.joblib",
+   "sha256": "80d726c9f49cecbc28deb57d2912eaa3c02ca486bd3b7f286bc439b9be958a03",
+   "filas": 37830,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 3,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_3_L7.joblib",
+   "sha256": "55923014efbe371a45080aeefaf0b494d2309f5c5cef2cc61980d0c1ecfb128c",
+   "filas": 37719,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 4,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_4_L1.joblib",
+   "sha256": "17fc9bd12db9edf24a43b39e968db27be7a1999987391e16c5a8f6dc5634bc98",
+   "filas": 40471,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 4,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_4_L2.joblib",
+   "sha256": "8aa6470b6d39f3b0b4c7264f2988038b7785b2c6d191b675b1ba70a671fac8bf",
+   "filas": 40354,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 4,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_4_L3.joblib",
+   "sha256": "42855f41a374c4d8bf64175068e170b9266a80600e7e00f7ab5e19e6016ca81a",
+   "filas": 40237,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 4,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_4_L4.joblib",
+   "sha256": "b184debb0e3b9ce10c0056bd65c48420f0529e804c2677e8fde5b0c6d4b549cf",
+   "filas": 40120,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 4,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_4_L5.joblib",
+   "sha256": "d62b94136b8a9cc03f54ec1b9b9c55a89d3e52941137933155c7b7f62b30a5a6",
+   "filas": 40003,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 4,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_4_L6.joblib",
+   "sha256": "217a5d380e9f65466594ad23da6899c5ca8aa943e559d75f9289a39c6f7aef46",
+   "filas": 39886,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 4,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_4_L7.joblib",
+   "sha256": "0bb0fb1ec9aa68801d1d1acb67c62047f4ae3fa0392776b46c9801fb71f5031b",
+   "filas": 39769,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 5,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_5_L1.joblib",
+   "sha256": "f8cf3c11970324a7fce4356e324a9de0d429899c82195f46de2c6c36ad8a09e2",
+   "filas": 38388,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 5,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_5_L2.joblib",
+   "sha256": "61370664fb7627e523e0a55be4f85a27a92adbcc4c56d68ef6d97b1fdfd3c2eb",
+   "filas": 38278,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 5,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_5_L3.joblib",
+   "sha256": "e689d8e112a38c7b4989338dd49d668fb4e2620ddbc57723af8915d560b1f3c0",
+   "filas": 38167,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 5,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_5_L4.joblib",
+   "sha256": "74d9da570275b6e37b492795aeac69466c52860591e893f53e30a1297701f324",
+   "filas": 38056,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 5,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_5_L5.joblib",
+   "sha256": "d99f2df1d51fa1c638b2ca471469e060f24f38ad037f93f0c9805caa154fbc2c",
+   "filas": 37945,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 5,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_5_L6.joblib",
+   "sha256": "5be6f7881e0e852d38167d010de848a26a6885c40929e0dc64bdbfa3b660ef41",
+   "filas": 37834,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 5,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_5_L7.joblib",
+   "sha256": "5cdbf959b7dc9cdff1da18c53f78689b8106320e7cae762eaadb1bb552d03c12",
+   "filas": 37723,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 6,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_6_L1.joblib",
+   "sha256": "68f41ee71948343f1126aeed7b6a1e73c3c84a2054d83d2e0c69f5fc0c33d731",
+   "filas": 39084,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 6,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_6_L2.joblib",
+   "sha256": "f38fccc4437fb742090e6efd7c22b7a06b69cc5efba32db98347578ad87574fb",
+   "filas": 38972,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 6,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_6_L3.joblib",
+   "sha256": "b029b0d7ab5bc8ff38f64dc91e67a1d1da714be92bd002f7da1f5fdbeba93565",
+   "filas": 38859,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 6,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_6_L4.joblib",
+   "sha256": "9ab18ee199790822bb1ace881416304420ed70bc030cc611974266b676588f5d",
+   "filas": 38746,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 6,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_6_L5.joblib",
+   "sha256": "949c25b7063a4f011a506130f8d0dc36f428042c21ce3b2de2e028c8db2b6019",
+   "filas": 38633,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 6,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_6_L6.joblib",
+   "sha256": "7aa36bc6a2f7839e36e1403378807b99ceb41006c93fb99812124a40c27af6d2",
+   "filas": 38520,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 6,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_6_L7.joblib",
+   "sha256": "4a6fa71a9b74680e2a52080a312533ba9f1073a9808b67415f94fa28d158380b",
+   "filas": 38407,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 7,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_7_L1.joblib",
+   "sha256": "20afdce1935028eea5f9bf7f521b647ad3d0d099b99dffadda6dc9bfa9c4e0a4",
+   "filas": 39772,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 7,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_7_L2.joblib",
+   "sha256": "636bf3db869938e971c0f5fe3ebd28816ac6122a8c903771fba09a4a895774fd",
+   "filas": 39658,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 7,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_7_L3.joblib",
+   "sha256": "3cfab2fda0ed221e9d4a73dc0aff315da2dd350ac20e61261d2e7c36470f2db9",
+   "filas": 39543,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 7,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_7_L4.joblib",
+   "sha256": "abc51356978d0dcf0c388544883ad31f965e22f0ee9940c30a68255aa4faf862",
+   "filas": 39428,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 7,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_7_L5.joblib",
+   "sha256": "70f28be5d3c3cc9f0fc42535791d3ea3765a66c20a5f25a0a97cf3e855f6cc46",
+   "filas": 39313,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 7,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_7_L6.joblib",
+   "sha256": "da9d229412ed7936219a16820c38e7aac8bc1456d8f2de2aa818f0ebb8df041f",
+   "filas": 39198,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 7,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_7_L7.joblib",
+   "sha256": "809cd937fb1af6388c6473ba71897c9496fac7d0f7b57c85136ea510c52b2329",
+   "filas": 39083,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 8,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_8_L1.joblib",
+   "sha256": "ea0160510d2861dd09c39ebc0fa7e38ce65fc108cab5951f10a33e6be77ad62e",
+   "filas": 39081,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 8,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_8_L2.joblib",
+   "sha256": "01373af85a39e653bd842ef3c53a6b5774d1b53655e891e6ec89ffa8208d4e1b",
+   "filas": 38969,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 8,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_8_L3.joblib",
+   "sha256": "c9e721806600184013801696b1a6df881306b8b99ed680c4feace7bb16f3e670",
+   "filas": 38856,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 8,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_8_L4.joblib",
+   "sha256": "d60208e65f7ba295a62eff46af2a79a4c21eee424b005b63cf89b8170bb41b77",
+   "filas": 38743,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 8,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_8_L5.joblib",
+   "sha256": "54ae3a5acf4d5632c34c9dffa76c97b382c9d29c5651b1f2e0ff0d79a554e6e6",
+   "filas": 38630,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 8,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_8_L6.joblib",
+   "sha256": "212164e7a93457399f6a965ec614b5df774d19e3eaf2200e82bf996a7587e428",
+   "filas": 38517,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 8,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_8_L7.joblib",
+   "sha256": "174e8f74747e5b277095f3e8f2e67064c456559f3366516064d245d47c30720f",
+   "filas": 38404,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 9,
+   "lead": 1,
+   "fichero": "hgb_sin_grupo_9_L1.joblib",
+   "sha256": "2ac84a1d95730d636fdb37c8409f588c19d7e90df71983169e87c37abfda7acd",
+   "filas": 40471,
+   "desde": "2024-01-20",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 9,
+   "lead": 2,
+   "fichero": "hgb_sin_grupo_9_L2.joblib",
+   "sha256": "6cb267de302211caed9b073b06b51df00ac6c4b4dff0398e4854ef274d46657b",
+   "filas": 40355,
+   "desde": "2024-01-21",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 9,
+   "lead": 3,
+   "fichero": "hgb_sin_grupo_9_L3.joblib",
+   "sha256": "cbfd351176b5f312dfce3739f5ca09174bb38d9d0b7ccca67dfd6e2fc35d9e08",
+   "filas": 40238,
+   "desde": "2024-01-22",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 9,
+   "lead": 4,
+   "fichero": "hgb_sin_grupo_9_L4.joblib",
+   "sha256": "14fc41964f37591c4b13e4d45f45ee1afda2edf272c032cb5483618bb151312a",
+   "filas": 40121,
+   "desde": "2024-01-23",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 9,
+   "lead": 5,
+   "fichero": "hgb_sin_grupo_9_L5.joblib",
+   "sha256": "1b4e9bbb8efb436297f52150af4a52d5f1bf6e7667bfcd36c99998900f96d978",
+   "filas": 40004,
+   "desde": "2024-01-24",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 9,
+   "lead": 6,
+   "fichero": "hgb_sin_grupo_9_L6.joblib",
+   "sha256": "4c3b55bd3b58ab25b3a6eae1e9ec4c849353d87380d3167ea1048a647349d0fa",
+   "filas": 39887,
+   "desde": "2024-01-25",
+   "hasta": "2024-12-31"
+  },
+  {
+   "grupo": 9,
+   "lead": 7,
+   "fichero": "hgb_sin_grupo_9_L7.joblib",
+   "sha256": "a23dd78dd3654a6475cc835db8987592a3ee0287ad4afb4aee3365bebe9da5a5",
+   "filas": 39770,
+   "desde": "2024-01-26",
+   "hasta": "2024-12-31"
+  }
+ ],
+ "tablas": {
+  "ahc.json": "5dca04f63b499a47655262158a764161e76c6418e6119020a6e7b23a15d46871",
+  "clima_propia.csv": "95c2b587c21233e40b0cb6221a981c7d17421e8f91a663ac48fc3c8cfe7c4cc4",
+  "clima_idw.csv": "ba24c3b3e4943cfdd439e3e4d72845c17706ce201f3fd38144d6720c38786385"
+ },
+ "MSTAR_PREV": {
+  "0": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_0.joblib",
+   "sha256": "f6e7260c318f9601935e182e64970a613ec3bd5fb3ba8465defa08b56f501c36"
+  },
+  "1": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_1.joblib",
+   "sha256": "8bbbf2bd6bcde97701b1c182dfeef01cd89cd9821817134bce5ce2fe6739ed9a"
+  },
+  "2": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_2.joblib",
+   "sha256": "cabdd81a850c0d88cbc755b1fb2a9f73c2dca72b442e868d3eb24a75f4a9982f"
+  },
+  "3": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_3.joblib",
+   "sha256": "fcbff676629f367b848972149a282da02bd4f9c0ad0e2f4cd49daf82aa271707"
+  },
+  "4": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_4.joblib",
+   "sha256": "d93ecaeedd5ba1db145c22191c2026fc6ed1d5e8c435f55a4f9a66ac0a19a8bf"
+  },
+  "5": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_5.joblib",
+   "sha256": "c960cdd76a61d1f546f81fbe07f4e298677517276532dbb067fc7897543cde82"
+  },
+  "6": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_6.joblib",
+   "sha256": "41d499051e55e139e0bd0063621a44ffa4970dd00d85d9978db5bbad15f8b3e9"
+  },
+  "7": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_7.joblib",
+   "sha256": "31b3d0a6097566a3bc19a6cfdef66125ff2c6ff51cd0dd4dba4652201505dd03"
+  },
+  "8": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_8.joblib",
+   "sha256": "e521c19aea54e1fb09258ccfebc8a64fa0d3fd4dd11b9bbc131eb47f54bd0d71"
+  },
+  "9": {
+   "fichero": "prototipo_web/modelo_peninsula/grupos/sin_grupo_9.joblib",
+   "sha256": "96a3122a5663db6c843a94dfd05898bcf182bf895106922e5feaf24f5bad164c"
+  }
+ },
+ "datos_sha256": {
+  "reference_ae.csv.gz": "1a4d4272803203b34efa4754f4be8ccd527fd000889c7bf8ea4a385642f33870",
+  "openmeteo_archive.csv.gz": "caadede62c0a440968ec097e59ed044952dbff5c3bc6ef983e1fc2299fcd7b5a",
+  "openmeteo_previous_runs.csv.gz": "be7ce64d8ce1611e23ecb767fa997b4140c06494b00ba4a2a544e6113e24cbb0"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scikit-learn": "1.9.1",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "cpus": 2
+ },
+ "fuentes": "SiAR (MAPA); Open-Meteo (CC BY 4.0)"
+}

@@ -56,6 +56,27 @@ Las previsiones que no se guardan el día que salen ya no se pueden recuperar. P
 - Captura de **ECMWF** abierto en las 126 estaciones: no gasta cupo de Open-Meteo.
 - Captura de **Open-Meteo** cuando acabe la descarga del 07, o desde el registro de la web si ya cubre esos puntos.
 
+### Modelos congelados y seguimiento (2026-12-28, antes del 4 de enero)
+
+Criterios: el JSON original y la [adenda 2](../../config/thresholds_estudio_06_4_adenda2.json). Código: [`fase_b.py`](fase_b.py).
+
+**Congelado** en [`modelos_fase_b/`](modelos_fase_b/), con SHA256, entorno y datos de origen en `manifest.json`: los 70 HGB_PL de la fase A (10 grupos × 7 horizontes; reproducen sus predicciones hasta el redondeo), los coeficientes mensuales, y las climatologías diarias propia e interpolada. Cargar solo con scikit-learn 1.9.1.
+
+| | Decisión (antes de usar ninguna emisión del periodo) |
+|---|---|
+| B1 | Cuentan las emisiones desde el **2027-01-04** en todas las hipótesis: para H64.4–H64.6 lo fija la adenda; para H64.1–H64.3 es la primera semana completa con captura hasta D+7 |
+| B2 | Emisión = primera descarga de la web de cada día, hecha ese mismo día (hora de Madrid). L = fecha prevista − fecha de emisión, de 1 a 7 |
+| B3 | H64.4 y H64.6 usan RAW_AHC sin la estación evaluada (adenda 2). H64.1–H64.3 usan el de la fase A, sin su grupo. Se informan los dos |
+| B4 | CLIMA_IDW: IDW (potencia 2) de las climatologías de las otras 125, ±7 días como CLIMA |
+| B5 | Verdad: PM_FAO56_V1 (`data/referencia_fase_b/*.csv`) si está; si no, la EtPMon de SIAR, marcada. El 2027-11-30 solo es veredicto si toda la verdad es PM; si no, sale «provisional» |
+| B6 | Seguimiento semanal descriptivo: semana de lunes a domingo con la emisión del domingo anterior (D+1..D+7), solo HGB_PL, RAW_AHC y Open-Meteo crudo, sin intervalos ni comparación con la climatología |
+| B7 | Lecturas con corte en 31-3, 30-6, 30-9 y 30-11 de 2027; el código se niega a calcular hipótesis antes. Solo entran semanas acabadas dentro del corte |
+
+- **Seguimiento:** workflow [`estudio064_seguimiento.yml`](../../.github/workflows/estudio064_seguimiento.yml), los jueves a las 10:37 UTC. Salida en `results/fase_b/`. Primera semana: 4–10 de enero.
+- **Lecturas:** `fase_b.py lectura --corte 2027-03-31`, a mano, pasado el corte.
+- **Pendiente:** la PM_FAO56_V1 de las 126 desde noviembre de 2026 (hace falta para el veredicto) y la vía con la captura propia de ECMWF, que se está guardando y es informativa.
+- **Tests:** `tests/test_estudio_06_4_fase_b.py`, con emisiones inventadas (en Actions se saltan: no instala numpy).
+
 ### Captura ECMWF de las 126 (2026-12-12)
 
 - Workflow [`estudio064_ecmwf.yml`](../../.github/workflows/estudio064_ecmwf.yml), un intento cada 4 h (minuto 50; antes, 10:10 y 22:10 UTC) para las emisiones 00z y 12z, con el mismo `tools/capture_ecmwf.py` que Baleares (opciones nuevas `--stations-csv` y `--raw-dir`): 4 vecinos de rejilla IFS 0,25° de 2t, 2d, 10u, 10v, ssrd y tp, pasos 0–240 h.
