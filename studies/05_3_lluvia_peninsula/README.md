@@ -90,7 +90,7 @@ Solo recuentos y distancias: **no se ha comparado ninguna fuente con la lluvia S
 
 **Lo que no se ha podido hacer tal cual**
 
-- Capitulo-1 no tiene ninguna estación SIAR de Ávila ni de Salamanca. Solo dos quedan a 50 km o menos de una evaluada: AV102 (Losar del Barco, a 32 km de CC11) y SA01 (Ciudad Rodrigo, a 38 km de CC101). **Propuesta: seguir sin ellas**, salvo que se descarguen antes del cálculo. AEMET sí cubre esa zona.
+- Capitulo-1 no tiene ninguna estación SIAR de Ávila ni de Salamanca. Solo dos quedan a 50 km o menos de una evaluada: AV102 (Losar del Barco, a 32 km de CC11) y SA01 (Ciudad Rodrigo, a 38 km de CC101). **Se sigue sin ellas** (decisión de Josep, 2026-12-28, antes de calcular nada): la red SIAR (R2) y la mezcla SIAR + AEMET (R4) no las incluyen. AEMET sí cubre esa zona.
 
 ## Coste
 
