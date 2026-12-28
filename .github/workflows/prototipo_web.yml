@@ -129,6 +129,11 @@ jobs:
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 10
           done
+      # Formato congelado para apps externas (Mi riego): prototipo_web/CONTRATO_DATOS.md. Va siempre, tambien con
+      # solo_desplegar, porque v1/ no esta en el repo. Si una region no cumple, la pagina se publica igual.
+      - name: Datos estables v1 para otras apps
+        continue-on-error: true
+        run: python prototipo_web/publicar_v1.py publicar
       - uses: actions/upload-pages-artifact@v3
         if: ${{ github.ref == 'refs/heads/main' }}
         with:
@@ -144,3 +149,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Lee lo publicado como lo haria la app. Si falla, GitHub avisa por correo; la pagina ya esta desplegada.
+  comprobar_v1:
+    needs: desplegar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python prototipo_web/publicar_v1.py comprobar "https://lependens.github.io/Capitulo-2/data/v1"

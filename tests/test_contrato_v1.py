@@ -1,0 +1,118 @@
+"""Datos estables v1 para apps externas (prototipo_web/CONTRATO_DATOS.md). Si uno falla, no cambies el test: el formato
+publicado no se toca; se adapta publicar_v1.py o se crea una v2."""
+import copy
+import importlib.util
+import json
+import shutil
+import tempfile
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "prototipo_web"
+spec = importlib.util.spec_from_file_location("publicar_v1", WEB / "publicar_v1.py")
+P = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(P)
+
+# Copia escrita a mano, a proposito: no sale del programa que se comprueba.
+CAMPOS_REGION = {"contrato", "region", "generado_utc", "fecha_calculo", "lunes", "dias_pasada", "dias_semana", "cultivos",
+                 "suelos", "estaciones", "puntos"}
+CAMPOS_PUNTO = {"id", "lat", "lon", "alt", "dominio", "et0_pasada", "lluvia_pasada", "semana_hoy", "semana_hoy_tipo",
+                "lluvia_semana", "lluvia_pasada_fuente", "lluvia_semana_fuente", "siar_pasada"}
+CAMPOS_INDICE = {"contrato", "generado_utc", "regiones", "avisos", "atribucion", "licencia", "documentacion"}
+CAMPOS_INDICE_REGION = {"id", "nombre", "estado", "disponible", "fichero", "fecha_calculo", "lunes", "bbox", "max_km",
+                        "dominios_con_error", "lluvia_pasada", "errores"}
+CAMPOS_ERROR = {"id", "magnitud", "estado", "valor", "unidad", "metrica", "periodo", "estudio", "enlace", "texto"}
+
+
+class ContratoV1(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.d = Path(cls.tmp.name)
+        origen = json.loads((WEB / "site/data/ultimo.json").read_text(encoding="utf-8"))
+        (cls.d / "ultimo.json").write_text(json.dumps(origen), encoding="utf-8")
+        # la peninsula no esta en el repo: misma forma, con puntos de mas y sin fuente de la lluvia
+        pen = copy.deepcopy(origen)
+        base = [p for p in pen["puntos"] if p["id"] not in pen["estaciones"]]
+        for p in pen["puntos"]:
+            p.pop("lluvia_pasada_fuente", None), p.pop("lluvia_semana_fuente", None)
+        pen["puntos"] += [{**base[i % len(base)], "id": f"X{i}"} for i in range(1400)]
+        (cls.d / "peninsula").mkdir()
+        (cls.d / "peninsula/ultimo.json").write_text(json.dumps(pen), encoding="utf-8")
+        cls.ix = P.publicar(cls.d)
+        cls.conf = {r["id"]: r for r in json.loads(P.REGIONES.read_text(encoding="utf-8"))["regiones"]}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def leer(self, f):
+        return json.loads((self.d / "v1" / f).read_text(encoding="utf-8"))
+
+    def test_no_se_pierde_ningun_campo(self):
+        ix = self.leer("indice.json")
+        self.assertLessEqual(CAMPOS_INDICE, set(ix))
+        self.assertEqual(ix["contrato"], 1)
+        for r in ix["regiones"]:
+            self.assertLessEqual(CAMPOS_INDICE_REGION, set(r))
+            self.assertTrue(r["disponible"], r["id"])
+            for e in r["errores"]:
+                self.assertLessEqual(CAMPOS_ERROR, set(e))
+            d = self.leer(r["fichero"])
+            self.assertLessEqual(CAMPOS_REGION, set(d))
+            for p in d["puntos"]:
+                self.assertLessEqual(CAMPOS_PUNTO, set(p))
+
+    def test_regiones_y_ficheros_que_ya_se_publican(self):
+        self.assertLessEqual({("baleares", "baleares.json"), ("peninsula", "peninsula.json")},
+                             {(r["id"], r["fichero"]) for r in self.ix["regiones"]})
+
+    def test_mismos_valores_que_la_pagina(self):
+        a = {p["id"]: p for p in json.loads((self.d / "ultimo.json").read_text(encoding="utf-8"))["puntos"]}
+        for p in self.leer("baleares.json")["puntos"]:
+            for k in ("et0_pasada", "lluvia_pasada", "semana_hoy", "semana_hoy_tipo", "lluvia_semana"):
+                self.assertEqual(p[k], a[p["id"]][k])
+
+    def test_detecta_datos_malos(self):
+        bueno, r = self.leer("baleares.json"), self.conf["baleares"]
+        self.assertEqual(P.fallos(bueno, r), [])
+        for cambio in (lambda d: d.pop("dias_semana"), lambda d: d["puntos"][0].pop("lluvia_semana"),
+                       lambda d: d["puntos"][0].update(semana_hoy=[1, 2]), lambda d: d["puntos"][0].update(et0_pasada=[-1] * 7),
+                       lambda d: d["puntos"][0].update(semana_hoy=["1"] * 7), lambda d: d["puntos"][0].update(semana_hoy_tipo=["x"] * 7),
+                       lambda d: d.update(puntos=d["puntos"][:50]), lambda d: d.update(lunes="2026-12-22"),
+                       lambda d: d["cultivos"].pop("olivo"), lambda d: d["suelos"].pop("franco_arenoso")):
+            d = copy.deepcopy(bueno)
+            cambio(d)
+            self.assertNotEqual(P.fallos(d, r), [])
+
+    def test_region_rota_no_se_publica_y_la_otra_si(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            shutil.copy(self.d / "ultimo.json", t / "ultimo.json")
+            ix = {r["id"]: r for r in P.publicar(t)["regiones"]}
+            self.assertTrue(ix["baleares"]["disponible"])
+            self.assertFalse(ix["peninsula"]["disponible"])
+            self.assertIsNone(ix["peninsula"]["lunes"])
+            self.assertFalse((t / "v1/peninsula.json").exists())
+
+    def test_comprobar_lo_publicado(self):
+        leer = lambda u: self.leer(u.rsplit("/", 1)[1])                                        # noqa: E731
+        f = date.fromisoformat(self.leer("baleares.json")["fecha_calculo"])
+        self.assertEqual(P.comprobar("https://x/v1", f, leer), [])
+        self.assertEqual(len(P.comprobar("https://x/v1", f + timedelta(days=5), leer)), 2)      # datos viejos
+
+    def test_cada_error_sale_de_un_estudio_que_existe(self):
+        base = "https://github.com/lependens/Capitulo-2/blob/main/"
+        for r in self.conf.values():
+            for e in r["errores"]:
+                self.assertTrue(e["enlace"].startswith(base) and (ROOT / e["enlace"][len(base):]).exists(), e["id"])
+                if e["valor"] is not None:                                      # la cifra del texto es la del campo
+                    v = str(e["valor"]).replace(".", ",")
+                    self.assertIn(v, e["texto"]["es"])
+                    self.assertIn(v, e["texto"]["ca"])
+
+
+if __name__ == "__main__":
+    unittest.main()

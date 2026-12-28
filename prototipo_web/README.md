@@ -210,9 +210,9 @@ Decisiones de cálculo, **no validadas en campo**:
 
 ## Reparto con Mi riego (Josep, 28-12)
 
-La app de riego tiene repo propio, [lependens/mi-riego](https://github.com/lependens/mi-riego). Aquí siguen la página informativa, el marcador, el boletín, los datos semanales y `balance.js`.
+La app de riego es un proyecto aparte, [lependens/mi-riego](https://github.com/lependens/mi-riego), y **los dos repos son independientes: no hay que avisarse de los cambios**. Aquí siguen la investigación, la página informativa, el marcador, el boletín y los datos semanales.
 
-- **`site/app/` no se toca.** La app antigua sigue publicada hasta que Josep pruebe la nueva; entonces Mi riego hará un PR aquí para convertirla en una redirección.
-- **Mi riego lee `data/ultimo.json` y `data/peninsula/ultimo.json` de la web publicada.** No cambiar nombres, campos, unidades ni ruta sin avisar antes a Josep.
-- **`balance.js` es la versión de referencia** y la app lleva una copia. Si cambia, decirle a Josep qué y por qué, para actualizarla.
-- No se borra ningún dato de este repo. Los fallos de la app no se corrigen aquí: se le dicen a Josep.
+- **Lo único que los une son los datos estables de `data/v1/`:** [`CONTRATO_DATOS.md`](CONTRATO_DATOS.md). Ese formato no cambia; solo se añade.
+- **Todo lo demás se puede cambiar libremente:** `ultimo.json`, `balance.js`, la página y el boletín. La app lleva su propio cálculo.
+- **Regiones y cifras de error:** en `contrato_v1/regiones.json`. La app las lee sola.
+- **`site/app/` no se toca.** Es la app antigua, publicada hasta que Josep dé por buena la nueva; entonces se fusiona el PR, ya preparado, que la convierte en una redirección.
