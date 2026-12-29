@@ -77,6 +77,20 @@ class Recoger(unittest.TestCase):
         n = R.recuento(R.filas(respuesta([medida(p, 1, 3) for p in ps[1:]])), dt.date(2017, 1, 15))
         self.assertEqual(n["n_completas"], 0)
 
+    def test_no_vale_otra_fecha(self):
+        r = respuesta([medida("TA_MAX_1.5m", 1, 3)], "2026-12-29T00:00:00")
+        self.assertEqual(R.del_dia(r, dt.date(2017, 1, 15)), [])
+        self.assertEqual(len(R.del_dia(r, dt.date(2026, 12, 29))), 1)
+
+    def test_elige_la_forma_que_funciona(self):
+        def abrir(req, timeout):
+            bien = "idEst" not in req.full_url
+            return io.BytesIO(json.dumps(respuesta([medida("TA_MAX_1.5m", 1, 3)],
+                                                   "2017-01-15T00:00:00" if bien else "2026-12-29T00:00:00")).encode())
+        forma, detalle = R.elegir_forma(self.cliente(abrir), [1, 2], dt.date(2017, 1, 15))
+        self.assertEqual(forma, "fecha")
+        self.assertEqual(detalle["fecha"]["parametros"], {"TA_MAX_1.5m": 1})
+
 
 if __name__ == "__main__":
     unittest.main()
