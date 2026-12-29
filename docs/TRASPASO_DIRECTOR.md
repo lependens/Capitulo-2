@@ -1,8 +1,33 @@
 # Traspaso del chat «director» del proyecto ET0
 
-Versión 3.3: 2026-12-28 (sustituye a la 3.2 del 2026-12-20). La escribe el director saliente para el que entra. **Léelo entero antes de responder a Josep.** La sección 6 es una foto del 17 de diciembre con cambios posteriores: antes de afirmar nada, comprueba el estado real del repo (`git pull`) y lee `ESTADO.md`.
+Versión 3.4: 2026-12-29 (sustituye a la 3.3 del 2026-12-28). La escribe el director saliente para el que entra. **Léelo entero antes de responder a Josep.** La sección 0 es la foto más reciente. Antes de afirmar nada, comprueba el estado real del repo (`git pull`) y lee `ESTADO.md`.
 
 > Copia pública. La versión completa, con una sección privada más, está en el proyecto de claude.ai.
+
+---
+
+## 0. Por dónde va todo (29-12-2026, 9:00)
+
+**En marcha, sin nada que hacer salvo vigilar:**
+
+| Qué | Cómo va | Cuándo |
+|---|---|---|
+| **Lluvia del 05.3** (Open-Meteo) | ~49 % (faltan 450 trozos) | acaba el 30 o 31-12 |
+| **Estudio 10**, partes A y B (C. Valenciana) | código listo; espera a que acabe la lluvia | resultado ~3 al 5-1 |
+| **Estudio 10**, parte C (previsión en C. Valenciana, Murcia y CLM) | va después de A y B; rige la adenda 2 (se juzga lo que se sirve) | mediados de enero |
+| **Sonda O1** | cumple 28 días el 31-12 a las 12:00; solo caben dos días en «no» y el 27-12 ya es uno | 31-12 |
+| **03.6** | **tarea programada que se ejecuta sola el 2-1 a las 10:17**: no hay que abrir otro chat | 2-1 |
+| **Aragón** (recolector web) | 396 de 1.039 consultas, 0 fallos; las 47 estaciones ya tienen, como mínimo, de diciembre de 2018 al 26-12-2026 | acaba esta medianoche; después, Navarra y Castilla y León |
+| **06.4 fase B** | la previsión diaria ya llega a D+7 en las 126 estaciones (comprobado el 29-12) | cuenta desde el 4-1; veredicto 30-11-2027 |
+
+Orden de descargas de Open-Meteo: lluvia del 05.3 → 10 A y B → 10 C → `ecmwf_ifs025` del 06.4 (informativo).
+
+**Propuesto a Josep el 29-12, sin su sí todavía:**
+1. **Estudio de Aragón** (sería el 11): prueba ciega de M\* con el diseño de la parte A del 10, TEST 2020–2025 y criterios congelados **antes** de calcular o mirar la ET0. Por decidir: de dónde sale la referencia (CSV del recolector validado o SIAR Sync) y su hueco en la cola de Open-Meteo.
+2. **Activar Murcia y CLM en la web el domingo 3-1.** Mi riego ya elige la región por el punto más cercano. Pasos: `prototipo_web/README.md` («Para activarlas») y `servidor/README.md`. Antes: que acabe la lluvia, la captura SIAR instalada el 31-12 con O1 ya cerrado, y comprobar que el tope del estudio 10 (6.500) cabe con las ~2.690 llamadas diarias de la web y las capturas, dentro de las 9.000.
+3. **Lluvia en Murcia, CLM y C. Valenciana** (SIAR + AEMET): sin comprobar allí.
+
+**Murcia y CLM no usan un modelo propio**, sino M\* de Andalucía y Extremadura sin reentrenar: con uno propio sale lo mismo (07.1). Lo local es la IDW.
 
 ---
 
@@ -49,11 +74,15 @@ Dar la **ET0 de una ubicación sin estación** con un error conocido frente a la
 
 **GitHub:** API REST con `gh api` (GraphQL da 403). Abrir PR: `gh api repos/lependens/Capitulo-2/pulls -f title=… -f head=rama -f base=main -f body=…`; fusionar: `gh api -X PUT …/pulls/N/merge -f merge_method=squash`. Si `add_repo` con escritura se deniega, pídeselo a Josep: suele aprobarlo.
 
-**Secretos** (no pidas valores): `AEMET_API_KEY` (caduca cada ~3 meses; la actual es del 12-10-2026), `CDSAPI_KEY`, `EARTHDATA_API_KEY` (token EDL, GESDISC autorizado el 11-12), `KNMI_API_KEY`, `SIAR_NIF`, `SIAR_PASSWORD`, `BREVO_API_KEY`, `KAGGLE_API_TOKEN`, `BOLETIN_CORREO_PRUEBA`.
+**Secretos** (no pidas valores): `AEMET_API_KEY` (caduca cada ~3 meses; la actual es del 12-10-2026; renovarla antes del 12-1-2027), `CDSAPI_KEY`, `EARTHDATA_API_KEY` (token EDL, GESDISC autorizado el 11-12), `KNMI_API_KEY`, `SIAR_NIF`, `SIAR_PASSWORD`, `BREVO_API_KEY`, `KAGGLE_API_TOKEN`, `BOLETIN_CORREO_PRUEBA`.
 
-**Capturas que no se pueden reconstruir** (Actions): `daily_forecast`, `ecmwf_forecast` (0,25°) y `ecmwf_forecast_0p1`, `estudio064_ecmwf` (126 estaciones de la península), `oficial_forecast` (previsión SIAR y AEMET; **la de SIAR falló del 27-11 al 14-12** y nadie lo vio en dos semanas) y `siar_latencia`. Hay un **chat de capturas** (`docs/PROMPT_CAPTURAS.md`) que las revisa cada lunes, servidor incluido.
+**Ver lo publicado:** el shell no llega a `github.io`; usa el navegador en la nube o el job `comprobar_v1` de `prototipo_web.yml`.
 
-**Cupo de Open-Meteo** (API gratuita: 10.000 llamadas/día): la descarga del 07 acabó el 16-12; ahora la usan el 06.4 (*previous runs*) y, pronto, la web de la península (~1.450/día, ~1.660 con Baleares). Vigila el reparto.
+**Recolector web de SIAR** (sin API): código en `Capitulo-1/siar-sync/recolector_web/`; instrucciones en `docs/PROMPT_DATOS_SIAR.md`. 60 s de pausa, una consulta a la vez y parada a los 5 fallos.
+
+**Capturas que no se pueden reconstruir** (Actions): `daily_forecast`, `ecmwf_forecast` (0,25°) y `ecmwf_forecast_0p1`, `estudio064_ecmwf` (126 estaciones de la península), `estudio10_ecmwf` (383 del resto de España, desde el 28-12), `oficial_forecast` (previsión SIAR y AEMET; **la de SIAR falló del 27-11 al 14-12** y nadie lo vio en dos semanas) y `siar_latencia`. Hay un **chat de capturas** (`docs/PROMPT_CAPTURAS.md`) que las revisa cada lunes, servidor incluido.
+
+**Cupo de Open-Meteo** (API gratuita: 10.000 llamadas/día; nos permitimos 9.000): la web y las capturas gastan ~1.675 al día; el resto, la descarga en turno (sección 0). Con Murcia y CLM serían ~2.690.
 
 **Zenodo:** DOI general **10.5281/zenodo.25024994** (todas las versiones; en README y `CITATION.cff`); versión `datos-09`: 10.5281/zenodo.25065552. **Web:** https://lependens.github.io/Capitulo-2/.
 
@@ -87,11 +116,11 @@ Dar la **ET0 de una ubicación sin estación** con un error conocido frente a la
 - **Estudio nuevo:** tú preparas README, JSON y prompt en una rama → Josep fusiona → abre un chat del proyecto → te trae el informe → lo revisas con lupa.
 - **ChatGPT (suscripción de Josep hasta el 3-1-2027):** `Capitulo-1/cierre_chatgpt/` con 10 encargos y `resultados/`. **Los 10 hechos (17-12)**, más la segunda ronda de la revisión del artículo (revisión externa 5). 07: réplica del 06.1 exacta. 08: auditoría estadística (sección 4). 09: el mínimo de viento de 0,5 m/s sube la PM +0,03 mm/semana de media en Andalucía y Extremadura (máx. +4 mm en una semana). 10: auditoría de la web, lo prioritario ya aplicado. Usa a ChatGPT como **segunda opinión independiente**: solo lee Capitulo-2; en Capitulo-1, rama y PR. La revisión del artículo, **fuera de su proyecto**, para que sea ciega.
 
-**Chats que hay ahora:** 04 (fase B), 05.3, 06.4, prototipo web, artículo, capturas, revisor externo (fuera del proyecto), Mi riego (proyecto propio) y los que se abran (03.6). Cerrados: 05.2, 06, 06.1, 06.2, 07, 08.2, 08.3, 08.4, 09.
+**Chats que hay ahora:** 04 (fase B), 05.3, 06.4 (fase B), 10, datos SIAR, prototipo web, artículo, capturas, revisor externo (fuera del proyecto) y Mi riego (proyecto propio). El 03.6 se ejecuta solo. Cerrados: 05.2, 06, 06.1, 06.2, 07, 08.2, 08.3, 08.4, 09.
 
 ---
 
-## 6. Estado de cada línea (17 de diciembre de 2026)
+## 6. Estado de cada línea (29 de diciembre de 2026)
 
 | Línea | Estado | Qué te toca |
 |---|---|---|
@@ -99,16 +128,17 @@ Dar la **ET0 de una ubicación sin estación** con un error conocido frente a la
 | **06.1 Limpieza y HGB renovado** | Cerrado. Sale solo J01. **M\*** = HGB-S0 sin altitud, entrenado 2017–2019: **8,8 %** semanal, sesgo +0,02, gana al AHC con solidez y no empeora lejos de la red (a 100 km, IDW 10,8 %). Ventana y terreno no aportan | Pedir **M\* en Baleares** (su regla 4; nadie lo ha hecho) |
 | **06.2 Sesgo del sitio** | Cerrado. El sesgo **no se puede mapear**; sensor T+HR 8,8 → 8,2 %; **calibrar 4 semanas con estación prestada 8,2 → 6,5 %**; margen ± del 90 % honesto en conjunto (89,8 %) pero 21 de 126 estaciones por debajo del 80 % | Hablar con el tutor antes de publicar la parte del sensor |
 | **06.3 ANN con contexto** | En reserva | — |
-| **06.4 Previsión en la península** | Criterios congelados; captura ECMWF de las 126 funcionando; descarga de *previous runs* en curso | Revisar su fase A cuando llegue |
+| **06.4 Previsión en la península** | **Fase A cerrada y revisada (28-12).** Modelo 9,7 %, climatología de la propia estación 10,4 %, corrección sencilla (la que se sirve) 10,5 %: nadie gana con solidez, sigue «experimental». Post hoc: frente a la climatología interpolada (12,4 %) ganan los dos. Se confirma en la parte C del 10 y en la fase B (adenda 2, desde el 4-1-2027) | Revisar la parte C del 10 |
 | **07 Validación externa** | **Cerrado (16-12).** Murcia cumple todo; la meseta falla con HGB-S0 (altitud: 19,9 → 14,5 % sin ella; >800 m, 31 %). **M\* aprueba a ciegas**: MAE semanal CLM 9,7 %, Murcia 8,6 % (RMSE 13,3 % y 11,1 %). PM_VIENTO iguala o mejora a HGB-S0. Galicia necesita validación propia. **Decisión del director: modelo peninsular = M\*** (y M\* + IDW cerca de la red) | Llevarlo al artículo de revista |
 | **08.2 / 08.3 (post hoc de las revisiones 3 y 4)** | Cerrados. **E25: las mezclas sencillas (IDW + viento calibrado, IDW + coeficiente) quedan a 0,02–0,03 mm/día de la media con HGB** → la ventaja viene de combinar corrección + red, no del ML. C1 y C2 aguantan 14 de 14 variantes. Sesgo de 2026 fuera del rango de 2020–2025 | — |
-| **Artículo (congreso)** | **Borrador 1.0.** Revisión externa 5 = revisión menor; aplicada con la lección estadística. Lo deseable (E33, E34) va al **08.4** (post hoc, criterios por congelar). Título y énfasis tras E25: abiertos para el tutor (`articulo/REVISION_TUTOR.md`, punto 8). Resumen: 12-03-2027; texto: 21-05-2027 | Revisar el 08.4; después, tutor |
+| **Artículo (congreso)** | **Borrador 1.0.** Revisión externa 5 = revisión menor; aplicada con la lección estadística. **08.4 ejecutado (21-12)**, falta incorporarlo al borrador. Título y énfasis tras E25: abiertos para el tutor (`articulo/REVISION_TUTOR.md`, punto 8). Resumen: 12-03-2027; texto: 21-05-2027 | Que el chat del artículo incorpore el 08.4; después, tutor |
 | **Web** | Baleares y península (experimental, desde el 22-12) publicadas. Lluvia de Baleares: SIAR + AEMET (28-12); la península, Open-Meteo hasta el 05.3. La app de riego pasa a Mi riego | Cifras nuevas en `contrato_v1/regiones.json` al cerrar el 05.3 y el 06.4 |
 | **Boletín** | Visto bueno de Josep (20-12). Al darse de baja se borran los datos del contacto. Lo aplica el chat del prototipo | Comprobar la política 1.3 |
 | **04 fase B** | En test desde el 9-12; veredicto 30-11-2027. P4.4 compara con la previsión oficial SIAR/AEMET | Seguimiento |
 | **O1 → 03.6** | Sonda parada del 14 al 17-12: 28 días válidos el **31-12** (no antes). Recordatorio y ejecución del 03.6 movidos al **2-1-2027** | Revisar su resultado |
 | **05.2 Lluvia (Baleares)** | Cerrado. SIAR + AEMET: 3,6 mm/semana de error, frente a 5,8 de Open-Meteo; ya en la web | — |
-| **05.3 Lluvia (Andalucía y Extremadura)** | Criterios congelados; AEMET y SIAR descargados; espera a que acabe el 06.4 para bajar Open-Meteo | Revisarlo; cifra a `contrato_v1/regiones.json` |
+| **05.3 Lluvia (Andalucía y Extremadura)** | Criterios congelados; AEMET y SIAR descargados; código probado; Open-Meteo, ~49 % el 29-12 | Revisarlo; cifra a `contrato_v1/regiones.json` |
+| **10 Más regiones** | Criterios y adendas 1 y 2 congelados; código listo; sin datos de Open-Meteo todavía. A: C. Valenciana a ciegas (56 estaciones). B: examen parecido al de la UPV en el Júcar (73). C: previsión en tres regiones (118), con la regla de la adenda 2 | Revisarlo; cifras a `contrato_v1/regiones.json` |
 | **03.5.1** | Abrir a principios de mayo de 2027 | — |
 
 ---
@@ -137,13 +167,13 @@ Open-Meteo: datos CC BY 4.0, API gratuita no comercial. ERA5, AgERA5 y ECMWF ope
 
 1. **Hecho el 17-12:** M\* en Baleares no se traslada (13,6 %; M\*-B 9,2 %, peor que HGB-S0): **la web de Baleares sigue con HGB-S0 + IDW**. 07.1: M\* transferido = M\* local en CLM y Murcia; Galicia y Baleares necesitan su propio modelo. **Regla del director: ninguna región nueva se sirve sin comprobar el modelo con sus propias estaciones.** No citar el «techo local» del 07 como techo (llevaba altitud).
 2. **Web de la península:** activa desde el 22-12, experimental, con un registro diario.
-3. **08.4** (E33–E34, post hoc): Josep congela, chat de ejecución, revisión y aviso al artículo. Después, **una sola release de Zenodo** (enero).
-4. **31-12 / 2-1:** O1 cumple 28 días → 03.6 (programado el 2-1); cron diario de la web en el servidor.
-4b. **SIAR Sync de Baleares:** los CSV de Capitulo-1 acaban el 1-12; que Josep lo compruebe (lo necesitan el 04 fase B y el 03.5.1).
+3. **08.4** ejecutado y revisado; falta incorporarlo al artículo. Después, **una sola release de Zenodo** (enero).
+4. **31-12 / 2-1:** confirma los 28 días de O1 **antes** de tocar el servidor → 03.6 (se ejecuta solo el 2-1) → cron diario de la web.
+4b. **SIAR Sync de Baleares:** se lanza a mano; al día hasta el 19-12. Repetir cada mes y al cerrar las ventanas del 03.5.1.
 5. **Enero:** revisar todo lo de ChatGPT; **resumen de una página para el tutor** (Baleares + península + 07); reunión con el tutor.
 6. **Artículo de congreso:** cerrar con el tutor (título, 09, coautoría) antes del 12-03.
 7. **Artículo de revista:** Baleares + península + 07.
-8. **Después:** 06.4 fase A, 04 fase B, 03.5.1 (mayo) y mantenimiento.
+8. **Después:** 04 fase B, 06.4 fase B, 03.5.1 (mayo) y mantenimiento.
 
 ---
 
@@ -158,3 +188,5 @@ Open-Meteo: datos CC BY 4.0, API gratuita no comercial. ERA5, AgERA5 y ECMWF ope
 - **Diseñar la selección del 06.1 con la misma ventana (2017–2019) que el entrenamiento de B5/B6**: les dio ventaja.
 - **No vigilar las capturas:** la de SIAR estuvo dos semanas vacía. Y el workflow del 07 falló por falta de `numpy` al arrancar: **comprueba la primera ejecución real** de cada workflow nuevo.
 - **Fiarse del informe de un chat sin abrir los ficheros por estación.**
+- **Escribir reglas que juzgan un método distinto del que se sirve** (adenda 1 del estudio 10): corregido con la adenda 2 antes de descargar.
+- **Descartar el recolector web** sin releer el aviso legal de SiAR.
