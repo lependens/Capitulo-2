@@ -20,6 +20,7 @@ def carga(nombre):
 
 R = carga("recoger")
 S = carga("situar")
+B = carga("boletines")
 
 
 def respuesta(medidas, fecha="2017-01-15T00:00:00"):
@@ -91,6 +92,25 @@ class Recoger(unittest.TestCase):
         forma, detalle = R.elegir_forma(self.cliente(abrir), [1, 2], dt.date(2017, 1, 15))
         self.assertEqual(forma, "fecha")
         self.assertEqual(detalle["fecha"]["parametros"], {"TA_MAX_1.5m": 1})
+
+
+class Boletines(unittest.TestCase):
+    def test_tapa_los_numeros(self):
+        t = B.tapar(["Vento", "a", "10", "m", "(2m)", "10", "17,5", "-3.2", "23/01", "1450*", "-9999", "2", "-"])
+        self.assertEqual(t, ["Vento", "a", "10", "m", "(2m)", "N", "N", "N", "N", "N*", "SIN_DATO", "N", "-"])
+
+    def test_lee_la_fila(self):
+        n, bajo, v = B.leer_fila("*San Fiz " + " ".join(["N"] * 14 + ["-", "--", "N", "**", "N", "N", "-", "N", "N"]))
+        self.assertEqual((n, bajo), ("San Fiz", True))
+        self.assertEqual((v["tmax"], v["radiacion"], v["viento"]), ("si", "si", "no mide"))
+        self.assertIsNone(B.leer_fila("San Fiz N N N"))
+        n, bajo, v = B.leer_fila("Coruña-Torre de HérculesN " + "N " * 8 + "N** N N N ** ** -- N N N ** N N")
+        self.assertEqual((n, bajo, v["radiacion"], v["viento"]), ("Coruña-Torre de Hércules", False, "sin datos", "si"))
+
+    def test_regla_orientativa(self):
+        self.assertTrue(B.cumple(799, {2017, 2018, 2020, 2021, 2022}))
+        self.assertFalse(B.cumple(800, {2017, 2018, 2020, 2021, 2022}))
+        self.assertFalse(B.cumple(10, {2017, 2020, 2021, 2022, 2026}))
 
 
 class Situar(unittest.TestCase):
