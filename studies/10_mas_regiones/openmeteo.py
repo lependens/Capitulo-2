@@ -4,7 +4,7 @@
     python studies/10_mas_regiones/openmeteo.py delante-del-ifs         trozos que van antes que ecmwf_ifs025 del 06.4
     python studies/10_mas_regiones/openmeteo.py args --producto P       opciones del backfill
     python studies/10_mas_regiones/openmeteo.py peso --producto P       llamadas ponderadas que faltan
-    python studies/10_mas_regiones/openmeteo.py presupuesto --tope 6500 --por-hora 3000
+    python studies/10_mas_regiones/openmeteo.py presupuesto --tope 6000 --por-hora 2000
     python studies/10_mas_regiones/openmeteo.py lista
     python studies/10_mas_regiones/openmeteo.py verificar --antes L
     python studies/10_mas_regiones/openmeteo.py empaquetar --antes L --tar T --asset N
@@ -17,7 +17,8 @@ y, al final, ecmwf_ifs025 del 06.4, que es solo informativo):
   - previous_runs (parte C: 2024-01-20..2026-10-31 en las 118 de data/estaciones_parte_C.csv) solo si existe
     data/parte_C_autorizada.json, que se anade a mano cuando la fase A del 06.4 este cerrada y su regla haya elegido
     metodo (regla C4).
-Presupuesto: tope de 6.500 ponderadas por dia UTC entre 06.4, 05.3 y 10. Con la web (~1.660) no se pasa de 9.000.
+Presupuesto: tope de 6.000 ponderadas por dia UTC (2.000 por hora) entre 06.4, 05.3 y 10. Con la web y las capturas
+(~2.690 con Murcia y Castilla-La Mancha) no se pasa de 9.000 al dia ni de las 5.000 por hora de Open-Meteo.
 """
 from __future__ import annotations
 
