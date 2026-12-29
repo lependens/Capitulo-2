@@ -1,6 +1,6 @@
 # Inventario de MeteoGalicia (estudio 12, fase 0)
 
-Estado: **A MEDIAS (2026-12-29)**. Hechos la licencia y el mapa de las 167 estaciones. **Falta saber qué mide cada una:** esa tarde el servicio de datos diarios de MeteoGalicia no hacía caso a las consultas (punto 4). Por eso **todavía no se puede aplicar la regla de las 40 estaciones**.
+Estado: **A MEDIAS (2026-12-29)**. Hechos la licencia y el mapa de las 167 estaciones. **Falta comprobar con datos diarios qué mide cada una** (los boletines mensuales, punto 6, orientan a unas 80 útiles)**:** esa tarde el servicio de datos diarios de MeteoGalicia no hacía caso a las consultas (punto 4). Por eso **todavía no se puede aplicar la regla de las 40 estaciones**.
 
 **No se ha mirado ni guardado ningún valor** de temperatura, humedad, radiación, viento, ET0 ni balance hídrico: solo si el dato existe y su código de validación.
 
@@ -69,7 +69,7 @@ Las 3 más cercanas a cada estación SIAR ([`vecinas_siar.csv`](data/vecinas_sia
 | LU01 Castro de Rei | Castro R. de Lea **0,2 km** (+28 m); Rozas 5,0 (+43); Cospeito 11,0 (+8) |
 | LU02 Monforte | Monforte **1,9 km** (−45 m); Marroxo 3,7 (+314); Ponte Boga 14,4 (+138) |
 
-Para la fase 1 hay dos parejas buenas, las dos en Lugo. En A Coruña, la más cercana está a 11,6 km.
+Para la fase 1, según los boletines (punto 6): **Castro R. de Lea no mide viento**, así que no sirve para comparar la ET0 completa. La única pareja cercana con las cuatro variables es **Monforte** (desde 2019). En A Coruña, la más cercana está a 11,6 km.
 
 ## 4. Qué mide cada una: pendiente
 
@@ -82,3 +82,27 @@ Para la fase 1 hay dos parejas buenas, las dos en Lugo. En A Coruña, la más ce
 ## 5. A diario: pendiente
 
 Se medirá el 30 y el 31 por la mañana, si el servicio vuelve a responder bien.
+
+## 6. Orientación con los boletines mensuales (29-12, a petición del director)
+
+**No decide nada:** la regla de las 40 se aplica con los datos diarios.
+
+**Qué hay.** Los boletines siguen publicándose: `https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/AAAA/AAAAMM_es.pdf`. Se miraron los de enero, abril, julio y octubre de 2017 a 2026: existen los 40, y 34 traen la tabla por estación. No la traen los de 2017-10, 2018-10, 2019-01, 2019-10, 2020-10 y 2024-04. Fueron 40 peticiones, sin ningún bloqueo.
+
+**Cómo se ha leído.** Un programa cambia cada número por una «N» antes de guardar nada; los PDF no se conservan. La tabla distingue «no se mide» de «no hay datos» y marca con un asterisco el viento medido por debajo de 10 m.
+
+**Resultado.** Misma definición que en el punto 2, con boletines en lugar de días: año con datos = al menos un boletín con temperatura, humedad, radiación y viento.
+
+| Provincia | Cumplirían la regla | Pidiendo todos los boletines del año |
+|---|---|---|
+| A Coruña | 23 | 22 |
+| Lugo | 20 | 20 |
+| Ourense | 12 | 11 |
+| Pontevedra | 25 | 21 |
+| **Total** | **80** | **74** |
+
+- **Apunta a bastante más de 40, y a más de 5 por provincia.**
+- **Las otras 63 por debajo de 800 m:** 12 no salen en los boletines (son las 12 colaboradoras: de ellas no se sabe nada), 27 nunca tienen las cuatro variables (en la mayoría falta la radiación) y 24 tienen pocos años (en 23, los datos completos empiezan en 2019 o después).
+- **Viento:** de las 80, 60 no llevan asterisco (10 m o más, según la nota del boletín) y 20 miden más abajo (no se dice la altura exacta). SIAR mide a 2 m.
+
+**Límites.** Un valor mensual no dice cuántos días faltan ni su código de validación, y solo se han mirado 4 meses por año. Los nombres se cruzaron con la lista actual: 13 estaciones de los boletines ya no están en ella y no se cuentan. Detalle: [`boletines_estaciones.csv`](data/boletines_estaciones.csv) y [`boletines.csv`](data/boletines.csv).

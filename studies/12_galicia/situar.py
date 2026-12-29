@@ -195,7 +195,8 @@ def main(argv=None):
     guardar(DATA / "vecinas_siar.csv", cerca)
 
     ficheros = ["lista_estaciones.json", "muestra.csv.gz", "peticiones.json", "diagnostico.json", "intentos.csv",
-                "latencia.csv", "estaciones_meteogalicia.csv", "vecinas_siar.csv"]
+                "latencia.csv", "estaciones_meteogalicia.csv", "vecinas_siar.csv",
+                "boletines_peticiones.json", "boletines_tapados.json.gz", "boletines.csv", "boletines_estaciones.csv"]
     (DATA / "manifiesto.json").write_text(json.dumps({
         "fuente": "MeteoGalicia, Conselleria de Medio Ambiente e Cambio Climatico, Xunta de Galicia",
         "licencia": "CC BY-SA 4.0 (tambien estos ficheros derivados)",

@@ -2,6 +2,7 @@
 
 Orientacion mientras no responde el servicio de datos diarios: NO sustituye a la muestra diaria ni decide nada.
 
+    python studies/12_galicia/boletines.py leer    # tabla por estacion y mes: hay dato, sin datos o no se mide
     python studies/12_galicia/boletines.py bajar   # en Actions: baja los PDF, tapa los numeros y borra los PDF
 
 `bajar` mira enero, abril, julio y octubre de 2017 a 2026 (los meses de la muestra diaria). Cada numero se cambia por
@@ -32,7 +33,7 @@ BASE = "https://www.meteogalicia.gal/datosred/infoweb/clima/"
 RUTAS = ("informes/estacions/mensuais/{a}/{a}{m:02d}_es.pdf", "informes/estacions/mensuais/{a}/{a}{m:02d}_gl.pdf",
          "web/pdfsMensuais/{a}/resumoGL{a}{m:02d}.pdf")
 MESES = [(a, m) for a in range(2017, 2027) for m in (1, 4, 7, 10)]
-INTERES = re.compile(r"irradiaci|humidade|humedad|vento|viento", re.I)
+INTERES = re.compile(r"Boletín")  # las paginas de la tabla (al recoger se miraron tambien las de texto)
 
 
 def tapar(palabras):
@@ -108,5 +109,101 @@ def bajar():
     print("peticiones:", len(registro), "paginas:", len(paginas), "parada:", motivo, flush=True)
 
 
+# ---------------------------------------------------------------- lectura de la tabla (ya sin numeros)
+
+# Columnas de «Boletin Mensual Climatologico»: 23 por estacion. Solo interesan estas (desde 0).
+COLUMNAS = {"tmax": 1, "tmin": 4, "hrmax": 12, "hrmin": 13, "radiacion": 16, "viento": 17}
+N_COL = 23
+MARCA = re.compile(r"SIN_DATO|\*\*|--|N|-")
+FILA = re.compile(r"^(\**)\s*(\D*?[^\W\d_][^\d]*?)\s+((?:(?:SIN_DATO|\*\*|--|N|-)\s*){%d})$" % N_COL)
+DICE = {"N": "si", "--": "sin datos", "SIN_DATO": "sin datos", "-": "no mide", "**": "no mide"}
+
+
+def lineas(palabras, margen=4):
+    """Palabras de una pagina agrupadas en lineas de texto, por la altura del centro."""
+    out = []
+    for w in sorted(palabras, key=lambda w: ((w[1] + w[3]) / 2, w[0])):
+        c = (w[1] + w[3]) / 2
+        if out and abs(out[-1][0] - c) <= margen:
+            out[-1][1].append(w)
+        else:
+            out.append((c, [w]))
+    return [" ".join(w[4] for w in sorted(l)) for _, l in out]
+
+
+def leer_fila(linea):
+    """(nombre, viento por debajo de 10 m, {variable: si/sin datos/no mide}) o None si no es una fila de estacion."""
+    m = FILA.match(re.sub(r"(?<=[a-zñ])N(?= )", " N", linea.strip()))  # «HérculesN N N…»: nombre pegado
+    if not m:
+        return None
+    marcas = MARCA.findall(m.group(3))
+    if len(marcas) != N_COL:
+        return None
+    return m.group(2).strip(), bool(m.group(1)), {k: DICE[marcas[i]] for k, i in COLUMNAS.items()}
+
+
+def clave(nombre):
+    import unicodedata
+    s = unicodedata.normalize("NFD", nombre).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z]", "", s)
+
+
+def leer():
+    import csv
+    with gzip.open(DATA / "boletines_tapados.json.gz", "rt", encoding="utf-8") as fh:
+        paginas = json.load(fh)
+    lista = json.loads((DATA / "lista_estaciones.json").read_text(encoding="utf-8"))["estaciones"]
+    por_nombre = {clave(e["estacion"]): e for e in lista}
+    filas, raras = [], []
+    for pg in paginas:
+        if not any("Boletín" in w[4] for w in pg["palabras"]):
+            continue
+        for l in lineas(pg["palabras"]):
+            r = leer_fila(l)
+            if r is None:
+                if len(re.findall(r"(?<!\S)(?:N|--|-|\*\*)(?!\S)", l)) >= 8:
+                    raras.append((pg["mes"], l))
+                continue
+            nombre, bajo, v = r
+            e = por_nombre.get(clave(nombre))
+            filas.append({"mes": pg["mes"], "idEstacion": e["idEstacion"] if e else "", "nombre_boletin": nombre,
+                          "viento_a_menos_de_10m": int(bajo), **v})
+    filas.sort(key=lambda f: (f["mes"], str(f["idEstacion"]), f["nombre_boletin"]))
+    with open(DATA / "boletines.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, list(filas[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(filas)
+    with open(DATA / "boletines_estaciones.csv", "w", encoding="utf-8", newline="") as fh:
+        res = resumir(filas, lista)
+        w = csv.DictWriter(fh, list(res[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(res)
+    return filas, raras
+
+
+def resumir(filas, lista):
+    """Una fila por estacion de la lista. «Ano con datos» = algun boletin (o todos) con las cuatro variables."""
+    meses = sorted({f["mes"] for f in filas})
+    out = []
+    for e in lista:
+        suyas = [f for f in filas if f["idEstacion"] == e["idEstacion"]]
+        completos = {f["mes"] for f in suyas if all(f[k] == "si" for k in COLUMNAS)}
+        alguno = {int(m[:4]) for m in completos}
+        todos = {a for a in alguno if all(m in completos for m in meses if m.startswith(str(a)))}
+        con_viento = [f for f in suyas if f["viento"] == "si"]
+        out.append({"idEstacion": e["idEstacion"], "estacion": e["estacion"], "provincia": e["provincia"],
+                    "altitud_m": e["altitude"], "boletines": len({f["mes"] for f in suyas}),
+                    "boletines_completos": len(completos),
+                    "viento_a_menos_de_10m": con_viento[-1]["viento_a_menos_de_10m"] if con_viento else "",
+                    "anos_completos": " ".join(map(str, sorted(alguno))),
+                    "cumpliria": int(cumple(e["altitude"], alguno)),
+                    "cumpliria_todos_los_boletines": int(cumple(e["altitude"], todos))})
+    return out
+
+
+def cumple(altitud, anos):
+    return bool(float(altitud) < 800 and len(anos & {2017, 2018, 2019}) >= 2 and len(anos & set(range(2020, 2026))) >= 3)
+
+
 if __name__ == "__main__":
-    {"bajar": bajar}[sys.argv[1]]()
+    {"bajar": bajar, "leer": leer}[sys.argv[1]]()

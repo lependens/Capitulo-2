@@ -18,6 +18,10 @@
   "peticiones.json": "6c507fb1c348a18bc2a1b027da31deff969e5fe316de9462b71915ef68e3ece6",
   "diagnostico.json": "0eb149c59422a45ec1c3d0f126fef04235db725854fbaf934f838205c44632c2",
   "estaciones_meteogalicia.csv": "d2ff220dd24eb1b0d53decf0a9d695b08f394b0b9a35a594238f62ee5a681def",
-  "vecinas_siar.csv": "95256c37a69a8250330f282b97f4daf1682b00feb1db3d5cddbb77cd39a6b0a7"
+  "vecinas_siar.csv": "95256c37a69a8250330f282b97f4daf1682b00feb1db3d5cddbb77cd39a6b0a7",
+  "boletines_peticiones.json": "0c70fac95cfce1b59f7a17d2d74cf6834f4b0178d7659447ce874c20c1763d85",
+  "boletines_tapados.json.gz": "517e1543177701a6e925e05921af8e4399c76aedcea098aad56ac4566e2f7bf9",
+  "boletines.csv": "809d891c529572c43a7864d8154e1f737e2c08d5fbf557688514fef9e2c3ada4",
+  "boletines_estaciones.csv": "886931141078b1981312231cabcdab6b20c7a43bee55803aa391d5228b7a3337"
  }
 }
