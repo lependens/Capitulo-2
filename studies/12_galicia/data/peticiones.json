@@ -1,292 +1,114 @@
 {
  "fuente": "MeteoGalicia (Xunta de Galicia)",
- "parada": null,
- "fechas_sin_respuesta": [],
+ "parada": "ninguna forma de pedir devuelve la fecha pedida",
+ "forma": null,
+ "sonda": {
+  "fecha_estaciones_parametros": {
+   "fecha_pedida": "2017-01-15",
+   "fechas_devueltas": [
+    "2026-12-29"
+   ],
+   "estaciones": 0,
+   "parametros": {
+    "DVP_MODA_10m": 1,
+    "DV_CONDICION_10m": 1,
+    "HFRIO7_RECUENTO_1.5m": 1,
+    "HR_AVG_1.5m": 1,
+    "HR_MAX_1.5m": 1,
+    "HR_MIN_1.5m": 1,
+    "PP_SUM_1.5m": 1,
+    "TA_AVG_1.5m": 1,
+    "TA_MAX_1.5m": 1,
+    "TA_MIN_1.5m": 1,
+    "TO_AVG_1.5m": 1,
+    "VV_AVG_10m": 1,
+    "VV_MAX_10m": 1
+   }
+  },
+  "fecha": {
+   "fecha_pedida": "2017-01-15",
+   "fechas_devueltas": [
+    "2026-12-29"
+   ],
+   "estaciones": 0,
+   "parametros": {
+    "DVP_MODA_10m": 1,
+    "DV_CONDICION_10m": 1,
+    "HFRIO7_RECUENTO_1.5m": 1,
+    "HR_AVG_1.5m": 1,
+    "HR_MAX_1.5m": 1,
+    "HR_MIN_1.5m": 1,
+    "PP_SUM_1.5m": 1,
+    "TA_AVG_1.5m": 1,
+    "TA_MAX_1.5m": 1,
+    "TA_MIN_1.5m": 1,
+    "TO_AVG_1.5m": 1,
+    "VV_AVG_10m": 1,
+    "VV_MAX_10m": 1
+   }
+  }
+ },
+ "fechas_sin_datos": [
+  "2017-01-15",
+  "2017-04-15",
+  "2017-07-15",
+  "2017-10-15",
+  "2018-01-15",
+  "2018-04-15",
+  "2018-07-15",
+  "2018-10-15",
+  "2019-01-15",
+  "2019-04-15",
+  "2019-07-15",
+  "2019-10-15",
+  "2020-01-15",
+  "2020-04-15",
+  "2020-07-15",
+  "2020-10-15",
+  "2021-01-15",
+  "2021-04-15",
+  "2021-07-15",
+  "2021-10-15",
+  "2022-01-15",
+  "2022-04-15",
+  "2022-07-15",
+  "2022-10-15",
+  "2023-01-15",
+  "2023-04-15",
+  "2023-07-15",
+  "2023-10-15",
+  "2024-01-15",
+  "2024-04-15",
+  "2024-07-15",
+  "2024-10-15",
+  "2025-01-15",
+  "2025-04-15",
+  "2025-07-15",
+  "2025-10-15",
+  "2026-01-15",
+  "2026-04-15",
+  "2026-07-15",
+  "2026-10-15"
+ ],
  "nota": "sha256 de cada respuesta tal como llego; las respuestas no se guardan porque llevan valores",
  "peticiones": [
   {
    "url": "https://servizos.meteogalicia.gal/mgrss/observacion/listaEstacionsMeteo.action",
-   "utc": "2026-12-29T17:32:05Z",
+   "utc": "2026-12-29T17:39:25Z",
    "http": 200,
    "bytes": 31792,
    "sha256": "50784153725b4e0559f0bc1071029fb63037747839f6c487a78a9044129cdc88"
   },
   {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2017&dataFin=15/01/2017&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:11Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "fffd17d6ed9cdefb09c4f5ae4ea32cac919805a529da3d5907548065755884ec"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2017&dataFin=15/04/2017&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:16Z",
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10157,14000,10045,10509,14003,10144,19005,10095,10800,19001,10147,10135,10092,10176,10096,10050,10052,19010,10093,10089,10094,10517,10046,10510,10141,19004,10508,19071,10097,10178,10049,10134,19011,10087,10124,50500,19008,19003,10153,10139,10136,10106,10088,19015,19024,19018,10513,10099,10118,10146,10505,10062,10202,19021,10168,10102,10103,10101,10107,19025,10053,19014,10056,10171,10173,10137,10167,19022,10132,10201,10105,10108,10170,10100,10047,19023,10164,10098,19020,19074,10055,10174,10104,10162,19044,19041,10115,10138,19037,10109,10110,10113,19042,10130,10204,19032,19033,10112,19031,10111,19030,19038,19026,10506,10057,10131,10119,10148,10155,19039,10114,10117,10058,10500,10116,19073,19040,10048,19027,19048,10172,10169,10126,10905,10127,10906,10121,10133,10512,10163,10086,10061,10158,14005,19068,19056,19070,10166,10515,10516,19069,10165,19047,10091,10175,10067,19072,19045,10064,10156,10154,19066,10122,10501,19054,19057,10129,10177,10060,10125,10142,10161,10514,14001,19050,10085,19046&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m&dataIni=15/01/2017&dataFin=15/01/2017",
+   "utc": "2026-12-29T17:39:31Z",
    "http": 200,
    "bytes": 1936,
    "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
   },
   {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2017&dataFin=15/07/2017&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:22Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2017&dataFin=15/10/2017&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:27Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "fffd17d6ed9cdefb09c4f5ae4ea32cac919805a529da3d5907548065755884ec"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2018&dataFin=15/01/2018&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:33Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2018&dataFin=15/04/2018&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:39Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2018&dataFin=15/07/2018&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:44Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2018&dataFin=15/10/2018&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:50Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2019&dataFin=15/01/2019&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:32:55Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2019&dataFin=15/04/2019&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:01Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2019&dataFin=15/07/2019&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:06Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2019&dataFin=15/10/2019&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:12Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2020&dataFin=15/01/2020&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:17Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2020&dataFin=15/04/2020&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:23Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2020&dataFin=15/07/2020&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:28Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2020&dataFin=15/10/2020&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:34Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2021&dataFin=15/01/2021&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:39Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2021&dataFin=15/04/2021&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:45Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2021&dataFin=15/07/2021&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:51Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2021&dataFin=15/10/2021&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:33:56Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2022&dataFin=15/01/2022&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:02Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2022&dataFin=15/04/2022&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:07Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2022&dataFin=15/07/2022&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:13Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2022&dataFin=15/10/2022&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:18Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2023&dataFin=15/01/2023&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:24Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2023&dataFin=15/04/2023&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:29Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2023&dataFin=15/07/2023&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:35Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2023&dataFin=15/10/2023&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:40Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2024&dataFin=15/01/2024&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:46Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2024&dataFin=15/04/2024&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:52Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2024&dataFin=15/07/2024&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:34:57Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2024&dataFin=15/10/2024&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:03Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2025&dataFin=15/01/2025&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:08Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2025&dataFin=15/04/2025&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:14Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2025&dataFin=15/07/2025&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:19Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2025&dataFin=15/10/2025&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:25Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2026&dataFin=15/01/2026&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:30Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/04/2026&dataFin=15/04/2026&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:36Z",
-   "http": 200,
-   "bytes": 1936,
-   "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/07/2026&dataFin=15/07/2026&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:42Z",
-   "http": 200,
-   "bytes": 1801,
-   "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
-  },
-  {
-   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/10/2026&dataFin=15/10/2026&idParam=TA_MAX_1.5m,TA_MIN_1.5m,HR_AVG_1.5m,HR_MAX_1.5m,HR_MIN_1.5m,IRD_SUM_1.5m,VV_AVG_2m,VV_AVG_10m",
-   "utc": "2026-12-29T17:35:47Z",
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15/01/2017&dataFin=15/01/2017",
+   "utc": "2026-12-29T17:39:36Z",
    "http": 200,
    "bytes": 1936,
    "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
