@@ -1,0 +1,83 @@
+# Estudio 11: Aragón a ciegas
+
+Estado: **PLAN** (2026-12-29). Los criterios se congelan al fusionar el PR que los crea: [`config/thresholds_v11.json`](../../config/thresholds_v11.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+
+## Por qué
+
+Queremos ofrecer la ET0 de la semana pasada en más sitios, y **ninguna región se sirve sin comprobarla con sus propias estaciones**. El modelo de la península (M\*) no ha visto ninguna estación de Aragón: es una prueba a ciegas completa.
+
+Aragón añade algo que las otras regiones no tienen: **el viento del valle del Ebro**. M\* aprendió en Andalucía y Extremadura. Si falla por el viento, aquí se verá.
+
+## Qué se hace
+
+Lo mismo que la parte A del [estudio 10](../10_mas_regiones/README.md), en otra región. Se aplica M\* sin reentrenar y se compara con la ET0 calculada en cada estación SIAR, de 2020 a 2025.
+
+| Método | Qué es |
+|---|---|
+| **M\*** | el modelo de la península, sin tocar |
+| Red (IDW) | media de las estaciones de alrededor, sin la que se evalúa |
+| **Media de los dos** | lo que serviría la web |
+| Open-Meteo sin corregir | la referencia que hay que mejorar |
+| Coeficiente mensual, estación vecina, PM con el viento corregido y M\* ampliado | comparadores |
+
+## Las estaciones
+
+De los metadatos del catálogo SIAR, sin mirar ningún dato:
+
+| | |
+|---|---|
+| Candidatas | **48**: 47 activas y HU11 (Grañén), de baja en julio de 2025 |
+| Por provincia | Huesca 21, Zaragoza 21, Teruel 6 |
+| Altitud | 4 por debajo de 200 m; 36 entre 200 y 500; 5 entre 500 y 800; 3 por encima de 800 (todas en Teruel) |
+| Distancia a la estación más cercana | 15 km de mediana; entre 8 y 57 km |
+
+**HU11 hay que pedirla aparte.** El recolector solo baja las activas. Quedarse solo con las que siguen en marcha podría favorecer al resultado.
+
+**Dos estaciones tienen mal la longitud en el catálogo.** SIAR da las coordenadas en grados y en UTM, y en dos no coinciden: los grados dicen «oeste» donde es «este».
+
+| Estación | En grados | En UTM (la buena) | Diferencia |
+|---|---|---|---|
+| HU04, Tamarite de Litera | 0,3771 O | 0,3771 E | 63 km |
+| HU06, Selgua | 0,1265 O | 0,1265 E | 21 km |
+
+Sin corregirlo, se pediría a Open-Meteo el tiempo de otro sitio y la red daría vecinas falsas. La comprobación se hizo con las 635 estaciones del catálogo: también falla CS12 (Benicarló), que es del estudio 10. Las de los estudios 06 y 07 están bien.
+
+## Cómo se decide
+
+| Si… | Entonces |
+|---|---|
+| M\* corrige la rejilla **y** su error semanal es ≤ 11 % | Aragón se puede servir como «comprobada», con su error |
+| corrige, pero el error queda entre el 11 y el 15 % | como «experimental», con el error a la vista |
+| no corrige la rejilla, o el error pasa del 15 % | no se sirve con este modelo |
+
+Además, una franja de altitud o de viento se marca **«sin error conocido»** si tiene menos de 5 estaciones, si M\* no mejora allí a Open-Meteo o si el error pasa del 15 %. Por eso la zona de más de 800 m saldrá sin error conocido: solo hay 3 estaciones.
+
+**«Corrige la rejilla»** quiere decir que gana a Open-Meteo sin corregir en las dos formas de calcular el margen de duda: repitiendo la cuenta con estaciones al azar, y con estaciones y años al azar. Si solo gana en una, no vale.
+
+Como orientación, no como criterio: en Castilla-La Mancha M\* falló un 9,7 % y en Murcia un 8,6 % (07).
+
+## De dónde sale la referencia
+
+De `datos_siar_v3` de Capitulo-1, **no del CSV del recolector**. Es el mismo camino que las demás regiones, con commit y SHA256. No retrasa nada: Open-Meteo tiene cola hasta mediados de enero y la importación puede empezar el 31-12 por la tarde.
+
+## Orden y cupo
+
+| Paso | Cuándo (estimado) |
+|---|---|
+| Aragón en `datos_siar_v3`, con HU11 | primeros días de enero |
+| Lista de estaciones en `main`, con SHA256 | al día siguiente |
+| Descarga de Open-Meteo: ~8.600 llamadas, 2 días | detrás de la parte C del 10, hacia el 11 de enero |
+| Cálculo e informe | hacia el 14 de enero |
+
+La cola queda así: lluvia del 05.3 → 10 A y B → 10 C → **11** → `ecmwf_ifs025` del 06.4, que es informativo.
+
+## Lo que no hace
+
+- No comprueba la **previsión** ni la **lluvia** de Aragón. La captura diaria de ECMWF del estudio 10 ya guarda la previsión en sus 47 estaciones activas desde el 28-12; hay que corregir allí HU04 y HU06.
+- No dice nada del Pirineo.
+- No entrena un modelo para servirlo.
+- No activa nada en la web: eso lo decide Josep con el resultado.
+
+## Fuentes
+
+Sistema de Información Agroclimática para el Regadío (SiAR), Ministerio de Agricultura, Pesca y Alimentación. Open-Meteo.com (CC BY 4.0). Sobre el viento y la ET0 en el valle medio del Ebro: Martínez-Cob, A. y Tejero-Juste, M. (2004), *Agricultural Water Management* 64(3), 251–264, que separa estaciones ventosas y no ventosas (leído solo el resumen).

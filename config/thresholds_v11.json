@@ -1,0 +1,79 @@
+{
+ "_comment": "Criterios del estudio 11 (Aragón). Se congelan al fusionar el PR que los crea, ANTES de calcular o mirar ninguna ET0 de Aragón. Escritos el 2026-12-29, con la descarga de SIAR a medias. Lo conocido: los resultados del 06.1, el 07 y el 07.1; de Aragón, solo los metadatos del catálogo SIAR (sitio, altitud, altas y bajas) y cuántas consultas lleva el recolector. El resultado de la Comunitat Valenciana (estudio 10) no se conoce y no cambia estos criterios.",
+ "version": "11",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "question": "¿Se puede ofrecer la ET0 de la semana pasada en Aragón, con el modelo de la península sin reentrenar y con el error que ya anunciamos?",
+ "relacion_con_el_10": "Es la parte A de thresholds_v10.json en otra región: mismos métodos, métrica, umbrales y regla. Lo que cambia está en «cambios_respecto_al_10».",
+ "cambios_respecto_al_10": [
+  "Coordenadas: HU04 y HU06 se corrigen con las UTM del catálogo (stations.coordenadas).",
+  "Franjas de altitud: 0-200, 200-500, 500-800 y >= 800 m (el 10 acaba en >= 500 m).",
+  "Tercios de viento, porque el valle del Ebro es ventoso y M* aprendió en Andalucía y Extremadura.",
+  "Una franja con menos de 5 estaciones no tiene error publicable (A5).",
+  "PM_VIENTO se añade como comparador informativo.",
+  "Se informa el resultado quitando un año cada vez.",
+  "No hay partes B ni C."
+ ],
+ "reference": "PM_FAO56_V1 con el procedimiento del 06, el 07 y el 10 (referencia.py), sobre datos_siar_v3 de Capitulo-1, con commit y SHA256. No se calcula desde el CSV del recolector: se espera a que Aragón esté importado y publicado allí, como las demás regiones",
+ "controles_previos": {
+  "baleares": "El mismo camino reproduce la referencia de Baleares (<= 0,005 mm/día)",
+  "cadena": "Con las estaciones de Murcia y Castilla-La Mancha, el código reproduce el MAE semanal de M* del 07 (8,61 % y 9,67 %) antes de abrir la PM de Aragón",
+  "web_y_api": "Los datos de Aragón vienen de la web de SiAR. Se comparan con la API en 3 estaciones (una por provincia) y 30 días, al azar con semilla 20261126. Si más del 1 % de los valores de temperatura, humedad, viento o radiación difieren en más de 0,05 unidades, se para y se avisa"
+ },
+ "stations": {
+  "region": "ARA",
+  "prefixes": ["HU", "TE", "Z (seguido de dígitos)"],
+  "candidatas": "Las 48 del catálogo SIAR guardado por el 06 (SHA256 031467e7...115d) dadas de alta hasta el 2023-03-07 y sin baja o con baja desde el 2022-10-27: las 47 activas y HU11 (Grañén), de baja en julio de 2025",
+  "HU11": "El recolector solo baja las activas. Se pide aparte, para no quedarnos solo con las estaciones que han sobrevivido. Si no está en datos_siar_v3 al publicar la lista, se hace sin ella y se dice",
+  "inclusion": "Al menos 3 años con >= 300 días de PM válida en 2020-2025, QA distinto de FAIL y sin las 'bajo plástico'. La lista se publica en main con su SHA256 ANTES de calcular ninguna métrica",
+  "minimum": "Con menos de 20 estaciones el estudio pasa a descriptivo",
+  "coordenadas": "El catálogo SIAR da las coordenadas en grados y en UTM. Si difieren más de 1 km, valen las UTM. En Aragón pasa en dos: HU04 (Tamarite de Litera, 0,3771 E) y HU06 (Selgua, 0,1265 E), que en grados figuran al oeste de Greenwich",
+  "limpieza": "No se excluye a nadie por su error. Se informa qué estaciones marcan los detectores Q1 (vecinas) y Q3 (EtPMon) del 06.1, y se repite sin ellas como sensibilidad"
+ },
+ "test": ["2020-01-01", "2025-12-31"],
+ "confirmation_2026": ["2026-01-01", "2026-10-31"],
+ "methods": {
+  "OM": "ET0 de Open-Meteo archive sin corregir",
+  "MSTAR": "PRINCIPAL. M* del 06.1 (studies/06_1_limpieza_hgb/modelo/m_estrella.joblib, SHA256 16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154) sin reentrenar",
+  "IDW": "PM de la red del día, potencia 2; pool = lista limpia del 06.1 + incluidas del 07 + incluidas de la Comunitat Valenciana (10) + incluidas de Aragón, menos la evaluada",
+  "MEDIA": "0,5 x MSTAR + 0,5 x IDW: lo que serviría la web",
+  "OM_AHC": "Open-Meteo x coeficiente mensual del 06.1, transferido (comparador sencillo)",
+  "PM_vecina": "la estación del pool más cercana (lo que hace hoy quien usa SiAR)",
+  "PM_VIENTO": "INFORMATIVO. PM con los datos de Open-Meteo y el viento corregido con el cociente mensual SIAR/Open-Meteo de las 126 (PM_VIENTO_T del 07)",
+  "MSTAR_AMPLIO": "INFORMATIVO. La receta de M* entrenada en 2017-2019 con las 126 + Murcia + Castilla-La Mancha, como en el 10. No cambia lo que se sirve"
+ },
+ "metric_primary": "MAE de la suma semanal (lunes-domingo, 7 días en la cohorte común) en % de la suma semanal media de la PM, con las funciones del 07",
+ "secondary": "RMSE semanal, MAE y RMSE diarios, sesgo por estación, por franja de altitud, por tercio de viento y por distancia a la estación más cercana del pool",
+ "franjas": {
+  "altitud_m": [[0, 200], [200, 500], [500, 800], [800, null]],
+  "viento": "Tercios de las estaciones incluidas, por su viento medio a 10 m de Open-Meteo archive en 2020-2025. Los cortes se publican antes de calcular ningún error",
+  "fuera_de_lo_visto": "Informativo: qué parte de los días supera el percentil 99 del viento medio diario con el que se entrenó M*, y el error en esos días"
+ },
+ "hypotheses": {
+  "H11_1": "MSTAR - OM: IC 95 % < 0 en los dos bootstrap (corrige la rejilla)",
+  "H11_2": "MAE semanal de MSTAR <= 11,0 % (1,25 x el 8,8 % del 06.1), en la estimación: vale el error que anunciamos",
+  "H11_3": "MEDIA - IDW: IC 95 % < 0 en los dos bootstrap (la media aporta sobre la red)"
+ },
+ "rule": [
+  "A1. H11_1 y H11_2 se cumplen: Aragón se puede servir como «comprobada» para la ET0 de la semana pasada, con su propio error medido.",
+  "A2. H11_1 se cumple y H11_2 no: se puede servir como «experimental», con su error medido a la vista, si el del método servido es <= 15 %. Por encima no se sirve.",
+  "A3. H11_1 no se cumple: Aragón no se sirve con este modelo.",
+  "A4. Se sirve MEDIA salvo que su MAE semanal sea mayor que el de MSTAR en la estimación; entonces, MSTAR. H11_3 no cambia la elección: dice si se puede afirmar que mejora a la red.",
+  "A5. Una franja de altitud o un tercio de viento se marca «sin error conocido» si tiene menos de 5 estaciones, si MSTAR no mejora a OM en la estimación o si el error del método servido pasa del 15 %.",
+  "A6. Si el tercio más ventoso conserva error conocido y su error supera en más de 2 puntos al de toda la región, se anuncia también su cifra."
+ ],
+ "statistics": {
+  "principal": "Bootstrap de estaciones enteras, pareado, 2.000 réplicas, semilla 20261126, IC 95 %",
+  "comprobacion": "Bootstrap jerárquico (estaciones y, dentro, años). Se cumple solo si los dos IC quedan del mismo lado de 0",
+  "por_anio": "Se informa en cuántos de los 6 años se mantiene el signo y el resultado quitando un año cada vez",
+  "influencia": "Se rehace cada veredicto quitando una estación y cada pareja de estaciones. Si una o dos lo sostienen, se dice en la primera línea del informe",
+  "intervalo_de_H11_2": "Se informa el IC 95 % del MAE semanal de MSTAR, sin decidir con él"
+ },
+ "sensitivities": ["sin las marcadas por Q1 o Q3 (ni evaluadas ni en la red)", "sin HU04 ni HU06 (coordenada corregida; ni evaluadas ni en la red)"],
+ "caveats": [
+  "La PM es una referencia calculada con la estación SiAR, no una medida de la evapotranspiración.",
+  "Las estaciones están en zonas regables. No se comprueba el Pirineo ni la montaña de Teruel: solo hay 3 estaciones por encima de 800 m, las tres en Teruel.",
+  "Casi toda la red está en el valle del Ebro y comparte el tiempo de cada semana: las estaciones no son del todo independientes y los IC pueden salir algo estrechos.",
+  "No se evalúan ni la previsión ni la lluvia: hasta que se comprueben, salen sin error conocido.",
+  "La lista de puntos «sin error conocido» por viento exige calcular el viento medio de la rejilla de Aragón antes de servirla."
+ ]
+}
