@@ -1,0 +1,82 @@
+"""Estudio 12, fase 0: el recolector no deja pasar valores y se para cuando debe. Sin red."""
+import datetime as dt
+import importlib.util
+import io
+import json
+import tempfile
+import unittest
+import urllib.error
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def carga(nombre):
+    s = importlib.util.spec_from_file_location("e12_" + nombre, ROOT / "studies/12_galicia" / (nombre + ".py"))
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+R = carga("recoger")
+
+
+def respuesta(medidas, fecha="2017-01-15T00:00:00"):
+    return {"listDatosDiarios": [{"data": fecha, "listaEstacions": [
+        {"idEstacion": 1, "estacion": "X", "concello": "Y", "provincia": "Z", "utmx": "1", "utmy": "2",
+         "listaMedidas": medidas}]}]}
+
+
+def medida(p, c, v):
+    return {"codigoParametro": p, "lnCodigoValidacion": c, "valor": v, "unidade": "u", "nomeParametro": p}
+
+
+class Recoger(unittest.TestCase):
+    def cliente(self, abrir):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.pausas = []
+        return R.Cliente(abrir=abrir, dormir=self.pausas.append, parada=Path(d.name) / "parada.json")
+
+    def test_sin_valores(self):
+        f = R.filas(respuesta([medida("TA_MAX_1.5m", 1, 777.25), medida("VV_AVG_10m", 9, -9999),
+                               medida("ET0_SUM_1.5m", 1, 777.25)]))[0]
+        self.assertEqual((f["TA_MAX_1.5m"], f["VV_AVG_10m"]), ("1", "9n"))
+        self.assertNotIn("ET0_SUM_1.5m", f)
+        self.assertNotIn("777", json.dumps(f))
+
+    def test_no_pide_et0(self):
+        self.assertFalse([p for p in R.PARAMETROS if p.startswith(("ET0", "BH"))])
+        self.assertEqual(len(R.FECHAS), 40)
+
+    def test_para_al_primer_bloqueo(self):
+        for c in (401, 403, 429):
+            def abrir(req, timeout, c=c):
+                raise urllib.error.HTTPError(req.full_url, c, "", {}, None)
+            cl = self.cliente(abrir)
+            with self.assertRaises(R.Parada):
+                cl.pedir("a", "b")
+            with self.assertRaises(R.Parada):  # y no vuelve a pedir
+                cl.pedir("a", "b")
+            self.assertEqual(cl.peticiones, 1)
+
+    def test_para_a_los_cinco_fallos(self):
+        def abrir(req, timeout):
+            return io.BytesIO(b"<html>")
+        cl = self.cliente(abrir)
+        for _ in range(4):
+            self.assertIsNone(cl.pedir("a", "b"))
+        with self.assertRaises(R.Parada):
+            cl.pedir("a", "b")
+        self.assertEqual(self.pausas, [5] * 4)
+
+    def test_recuento(self):
+        ps = ["TA_MAX_1.5m", "TA_MIN_1.5m", "HR_MAX_1.5m", "HR_MIN_1.5m", "IRD_SUM_1.5m", "VV_AVG_10m"]
+        n = R.recuento(R.filas(respuesta([medida(p, 1, 3) for p in ps])), dt.date(2017, 1, 15))
+        self.assertEqual((n["n_estaciones"], n["n_completas"], n["codigos"]), (1, 1, "1:1"))
+        n = R.recuento(R.filas(respuesta([medida(p, 1, 3) for p in ps[1:]])), dt.date(2017, 1, 15))
+        self.assertEqual(n["n_completas"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
