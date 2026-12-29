@@ -44,6 +44,8 @@ Una estación es **útil** si mide las cuatro variables, está por debajo de 800
 
 Además, tiene que haber al menos 5 útiles en cada una de las cuatro provincias. Si una no llega, se dice y esa zona saldría sin error conocido. Si la licencia no permite publicar los resultados, se para aunque sobren estaciones.
 
+**Precisión del director (2026-12-29, sin que haya llegado ningún dato de qué mide cada estación).** El inventario tuvo que fijar qué es «tener datos en un año», porque esta regla no lo decía. Con un solo día completo de los cuatro de la muestra bastaba, y eso es demasiado generoso: contaría como buena una estación que casi no funcionó. **Para decidir se usa la cuenta de 3 días completos de 4** (códigos 1 y 5), la variante `util_3de4` de `situar.py`. Las otras se informan al lado. La lista definitiva, si se sigue, exigirá además 300 días válidos por año, como en los demás estudios.
+
 Las estaciones que se usen en la fase 1 para comparar con SIAR **no entran en el examen a ciegas**.
 
 ## Coste
