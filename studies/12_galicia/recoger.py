@@ -73,7 +73,7 @@ class Cliente:
         if self.peticiones:
             self.dormir(PAUSA_S)
         self.peticiones += 1
-        url = BASE + servicio + ("?" + urllib.parse.urlencode(params, safe="/,") if params else "")
+        url = BASE + servicio + ("?" + urllib.parse.urlencode(params) if params else "")
         fila = {"url": url, "utc": ahora()}
         self.registro.append(fila)
         try:
@@ -136,6 +136,7 @@ def diarios(cliente, fecha, forma, ids):
     params = {"dataIni": d, "dataFin": d}
     if forma == "fecha_estaciones_parametros":
         params = {"idEst": ",".join(map(str, ids)), "idParam": ",".join(PARAMETROS), **params}
+    params["request_locale"] = "gl"  # como en los enlaces oficiales
     return cliente.pedir("datosDiariosEstacionsMeteo.action", "listDatosDiarios", **params)
 
 
@@ -215,8 +216,8 @@ def diagnostico():
     """Dos peticiones calcadas de los ejemplos de la documentacion: que fecha, estaciones y parametros devuelven y con
     que cabeceras. Sin valores."""
     c, out = Cliente(), []
-    ejemplos = [{"idEst": "10124,10050"},
-                {"idEst": "10124", "idParam": "PP_SUM_1.5m", "dataIni": "15/01/2017", "dataFin": "15/01/2017"}]
+    ejemplos = [{"idEst": "10124", "request_locale": "gl"},  # el enlace oficial, tal cual
+                {"dataIni": "15/01/2017", "dataFin": "15/01/2017", "idEst": "10124", "request_locale": "gl"}]
     try:
         for q in ejemplos:
             r = c.pedir("datosDiariosEstacionsMeteo.action", "listDatosDiarios", **q)
