@@ -20,6 +20,7 @@ def carga(nombre):
 
 R = carga("recoger")
 S = carga("situar")
+B = carga("boletines")
 
 
 def respuesta(medidas, fecha="2017-01-15T00:00:00"):
@@ -91,6 +92,12 @@ class Recoger(unittest.TestCase):
         forma, detalle = R.elegir_forma(self.cliente(abrir), [1, 2], dt.date(2017, 1, 15))
         self.assertEqual(forma, "fecha")
         self.assertEqual(detalle["fecha"]["parametros"], {"TA_MAX_1.5m": 1})
+
+
+class Boletines(unittest.TestCase):
+    def test_tapa_los_numeros(self):
+        t = B.tapar(["Vento", "a", "10", "m", "(2m)", "10", "17,5", "-3.2", "23/01", "1450*", "-9999", "2", "-"])
+        self.assertEqual(t, ["Vento", "a", "10", "m", "(2m)", "N", "N", "N", "N", "N*", "SIN_DATO", "N", "-"])
 
 
 class Situar(unittest.TestCase):

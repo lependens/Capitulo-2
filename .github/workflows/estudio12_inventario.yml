@@ -41,9 +41,14 @@ jobs:
             if [ "$(date -u +%Y)" != "2026" ]; then echo "fuera de fecha"; exit 0; fi
             WHAT=programado
           else
-            case "$PEDIDO" in muestra|latencia|diagnostico) WHAT="$PEDIDO";; *) echo "pedido desconocido"; exit 1;; esac
+            case "$PEDIDO" in muestra|latencia|diagnostico|boletines) WHAT="$PEDIDO";; *) echo "pedido desconocido"; exit 1;; esac
           fi
-          python -u studies/12_galicia/recoger.py "$WHAT"
+          if [ "$WHAT" = "boletines" ]; then
+            pip install -q PyMuPDF==1.24.10
+            python -u studies/12_galicia/boletines.py bajar
+          else
+            python -u studies/12_galicia/recoger.py "$WHAT"
+          fi
       - name: Guardar
         if: always()
         run: |
