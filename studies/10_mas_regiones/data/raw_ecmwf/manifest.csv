@@ -1,3 +1,4 @@
 file,product,station_code,tag,url,fetched_at_utc,sha256_response,bytes
 ecmwf_ifs/ESPANA/2026-12-28_00z__20261228T160357Z.json.gz,ecmwf_ifs,ESPANA,2026-12-28_00z,"ecmwf-opendata source=ecmwf resol=0p25 stream=oper type=fc run=2026-12-28_00z params=2t,2d,10u,10v,ssrd,tp",2026-12-28T16:03:57Z,4224852ae7221232171daeba007c218e090e92536aa8ac3295206dee773e5d77,10875793
 ecmwf_ifs/ESPANA/2026-12-28_12z__20261229T020404Z.json.gz,ecmwf_ifs,ESPANA,2026-12-28_12z,"ecmwf-opendata source=ecmwf resol=0p25 stream=oper type=fc run=2026-12-28_12z params=2t,2d,10u,10v,ssrd,tp",2026-12-29T02:04:04Z,2535520cec83c2bb1ee466010687b9d5cf36eda75d8b02559c10ead15cf4d2be,10810105
+ecmwf_ifs/ESPANA/2026-12-29_00z__20261229T094753Z.json.gz,ecmwf_ifs,ESPANA,2026-12-29_00z,"ecmwf-opendata source=ecmwf resol=0p25 stream=oper type=fc run=2026-12-29_00z params=2t,2d,10u,10v,ssrd,tp",2026-12-29T09:47:53Z,93fef14c4c6f04f8b77b7993a6a1391311352d3243dba10f8dadd2c2e63d32f9,10909164
