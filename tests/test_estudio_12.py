@@ -19,6 +19,7 @@ def carga(nombre):
 
 
 R = carga("recoger")
+S = carga("situar")
 
 
 def respuesta(medidas, fecha="2017-01-15T00:00:00"):
@@ -90,6 +91,34 @@ class Recoger(unittest.TestCase):
         forma, detalle = R.elegir_forma(self.cliente(abrir), [1, 2], dt.date(2017, 1, 15))
         self.assertEqual(forma, "fecha")
         self.assertEqual(detalle["fecha"]["parametros"], {"TA_MAX_1.5m": 1})
+
+
+class Situar(unittest.TestCase):
+    def filas(self, dias, cod="1", viento="VV_AVG_10m"):
+        return [{"fecha": d, **{p: cod for p in S.OTRAS}, viento: cod} for d in dias]
+
+    def test_util(self):
+        dias = [f"{a}-01-15" for a in (2017, 2018, 2020, 2021, 2022)]
+        con = S.anos(self.filas(dias), ("1", "5"), 1)
+        self.assertTrue(S.util(799, con))
+        self.assertFalse(S.util(800, con))           # por debajo de 800 m
+        self.assertFalse(S.util(100, con - {2017}))  # 2 anos de 2017-2019
+        self.assertFalse(S.util(100, con - {2022}))  # 3 anos de 2020-2025
+        self.assertEqual(S.anos(self.filas(dias), ("1", "5"), 3), set())
+        self.assertEqual(S.anos(self.filas(dias, cod="0"), ("1", "5"), 1), set())
+        self.assertEqual(S.anos(self.filas(dias, cod="1n"), ("1", "5"), 1), set())  # sin valor no cuenta
+
+    def test_hacen_falta_las_cuatro_variables(self):
+        f = self.filas(["2017-01-15"])[0]
+        self.assertTrue(S.dia_completo(f, ("1", "5")))
+        for p in (*S.OTRAS, "VV_AVG_10m"):
+            self.assertFalse(S.dia_completo({**f, p: ""}, ("1", "5")))
+
+    def test_concello(self):
+        cuadrado = {"15001": ("Coruña, A", [[(-9, 43), (-8, 43), (-8, 44), (-9, 44), (-9, 43)]])}
+        self.assertEqual(S.comprobar_concello(43.5, -8.5, "A CORUÑA", cuadrado)[0], "dentro")
+        self.assertEqual(S.comprobar_concello(43.5, -7.995, "A Coruña", cuadrado)[0], "limite")
+        self.assertTrue(S.comprobar_concello(43.5, 8.5, "A Coruña", cuadrado)[0].startswith("fuera"))
 
 
 if __name__ == "__main__":

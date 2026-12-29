@@ -5,9 +5,9 @@ Fuente: MeteoGalicia (Xunta de Galicia), servicios JSON publicos. Licencia y cit
 Regla de oro: los valores de temperatura, humedad, radiacion y viento se descartan en memoria. De cada medida solo
 queda si existe y su codigo de validacion. La ET0 y el balance hidrico no se leen nunca (no estan en PARAMETROS).
 
-Formas de pedir un dia (29-12-2026): con fecha e idParam, sin idEst, el servicio ignora la fecha y devuelve el dia en
-curso de una sola estacion (primera recogida, 41 peticiones, descartada). Por eso `muestra` prueba antes, con la primera
-fecha, las dos formas que quedan y usa la que da mas estaciones; y ninguna respuesta vale si su fecha no es la pedida.
+El 29-12-2026 por la tarde el servicio ignoraba todos los parametros: devolvia el dia en curso de una sola estacion,
+tambien con su enlace oficial de ejemplo (data/diagnostico.json). Por eso `muestra` prueba antes con la primera fecha y
+ninguna respuesta vale si su fecha no es la pedida.
 
 Con cuidado: una peticion cada vez, 5 s de pausa; se para a los 5 fallos seguidos o a la primera respuesta 401, 403 o
 429, y entonces queda escrito en data/parada.json y ninguna ejecucion posterior vuelve a pedir nada.
@@ -15,6 +15,7 @@ Con cuidado: una peticion cada vez, 5 s de pausa; se para a los 5 fallos seguido
     python studies/12_galicia/recoger.py muestra    # lista de estaciones y 40 fechas (en Actions)
     python studies/12_galicia/recoger.py latencia   # una peticion: el dato de ayer, si ha salido (en Actions)
 
+    python studies/12_galicia/recoger.py programado   # lo que lanza el cron
     python studies/12_galicia/recoger.py diagnostico  # dos peticiones de ejemplo, con las cabeceras
 
 Codigos de validacion (documentacion de MeteoGalicia): 0 sin validar, 1 valido original, 2 sospechoso, 3 erroneo,
@@ -209,7 +210,35 @@ def muestra():
          "fechas_sin_datos": [str(f) for f in faltan],
          "nota": "sha256 de cada respuesta tal como llego; las respuestas no se guardan porque llevan valores",
          "peticiones": c.registro}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    anotar_intento(forma, c.peticiones, sonda, error)
     print("peticiones:", c.peticiones, "parada:", error, flush=True)
+
+
+def anotar_intento(forma, peticiones, sonda, parada):
+    ruta = DATA / "intentos.csv"
+    nuevo = not ruta.exists()
+    with open(ruta, "a", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        if nuevo:
+            w.writerow(["utc", "forma_que_funciona", "peticiones", "fechas_devueltas", "parada"])
+        dev = sorted({f for d in sonda.values() for f in d["fechas_devueltas"]})
+        w.writerow([ahora(), forma or "ninguna", peticiones, " ".join(dev), parada or ""])
+
+
+def programado():
+    """Lo que hace el cron: si aun no hay muestra, la reintenta (como mucho cada 3,5 h, 3 peticiones si sigue mal); si
+    la hay, una peticion de latencia."""
+    previo = json.loads((DATA / "peticiones.json").read_text(encoding="utf-8"))
+    if previo.get("forma") is None:
+        ultimo = dt.datetime.fromisoformat(previo["peticiones"][-1]["utc"].replace("Z", "+00:00"))
+        if dt.datetime.now(dt.timezone.utc) - ultimo < dt.timedelta(hours=3.5):
+            print("sin muestra todavia; proximo intento, mas tarde", flush=True)
+            return
+        muestra()
+        if json.loads((DATA / "peticiones.json").read_text(encoding="utf-8")).get("forma") is None:
+            return
+        time.sleep(PAUSA_S)
+    latencia()
 
 
 def diagnostico():
@@ -289,4 +318,5 @@ def latencia():
 
 if __name__ == "__main__":
     DATA.mkdir(parents=True, exist_ok=True)
-    {"muestra": muestra, "latencia": latencia, "diagnostico": diagnostico}[sys.argv[1]]()
+    {"muestra": muestra, "latencia": latencia, "diagnostico": diagnostico,
+     "programado": programado}[sys.argv[1]]()

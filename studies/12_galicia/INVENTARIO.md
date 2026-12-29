@@ -1,6 +1,6 @@
 # Inventario de MeteoGalicia (estudio 12, fase 0)
 
-Estado: **EN CURSO (2026-12-29)**. Licencia leída y definiciones fijadas; falta recoger los datos.
+Estado: **A MEDIAS (2026-12-29)**. Hechos la licencia y el mapa de las 167 estaciones. **Falta saber qué mide cada una:** esa tarde el servicio de datos diarios de MeteoGalicia no hacía caso a las consultas (punto 4). Por eso **todavía no se puede aplicar la regla de las 40 estaciones**.
 
 **No se ha mirado ni guardado ningún valor** de temperatura, humedad, radiación, viento, ET0 ni balance hídrico: solo si el dato existe y su código de validación.
 
@@ -40,3 +40,45 @@ La regla del README («útil»: las cuatro variables, por debajo de 800 m, datos
 - **Concello:** la coordenada tiene que caer en el concello que dice MeteoGalicia (límites del IGN), con 1 km de margen por la resolución del mapa.
 
 Cuatro fechas por año son una muestra: no prueban que el año esté completo.
+
+## 3. Dónde están (comprobado)
+
+Lista de MeteoGalicia consultada el 29-12: **167 estaciones en servicio**, 155 propias (`METEO`) y 12 colaboradoras (`COLAB`). Detalle: [`estaciones_meteogalicia.csv`](data/estaciones_meteogalicia.csv).
+
+| Provincia | Todas | Por debajo de 800 m |
+|---|---|---|
+| A Coruña | 40 | 40 |
+| Lugo | 44 | 36 |
+| Ourense | 35 | 20 |
+| Pontevedra | 48 | 47 |
+| **Total** | **167** | **143** |
+
+- **Altitud:** 59 por debajo de 200 m, 27 de 200 a 399, 33 de 400 a 599, 24 de 600 a 799 y 24 a 800 m o más.
+- **Costa:** 55 a menos de 10 km, 36 de 10 a 30 km y 76 a más de 30. La línea de costa simplifica las rías: es orientativo.
+- **Coordenadas bien:** los grados y las UTM coinciden en todas (menos de 0,2 km). Caen en su concello 147, y 18 más a 1 km o menos de él. Las otras 2 son muelles o costa (Coruña-Dique y Punta Langosteira, 1,1 y 1,3 km), fuera de la línea simplificada del mapa. Ningún signo cambiado.
+- **Entorno: «sin dato» en todas.** La lista no lo dice. No se han abierto las fichas web de cada estación, porque pueden enseñar valores medidos.
+
+**143 es el máximo posible, no el número de útiles:** falta saber cuáles miden las cuatro variables y desde cuándo.
+
+Las 3 más cercanas a cada estación SIAR ([`vecinas_siar.csv`](data/vecinas_siar.csv)):
+
+| SIAR | MeteoGalicia: distancia y diferencia de altitud |
+|---|---|
+| C01 A Capela | Vilanova-San Xoán 13,9 km (−269 m); Aldea Nova 14,2 (−96); CIS Ferrol 16,7 (−337) |
+| C02 Boimorto | Arzúa 11,6 km (−50 m); Olas 15,1 (−11); Melide 19,1 (+65) |
+| LU01 Castro de Rei | Castro R. de Lea **0,2 km** (+28 m); Rozas 5,0 (+43); Cospeito 11,0 (+8) |
+| LU02 Monforte | Monforte **1,9 km** (−45 m); Marroxo 3,7 (+314); Ponte Boga 14,4 (+138) |
+
+Para la fase 1 hay dos parejas buenas, las dos en Lugo. En A Coruña, la más cercana está a 11,6 km.
+
+## 4. Qué mide cada una: pendiente
+
+- El 29-12, de 18:32 a 18:43 (hora peninsular), el servicio de datos diarios respondió siempre con el día en curso y **una sola estación** (Xesteiras o Cangas-Porto), fuera cual fuera la fecha o la estación pedida. Pasó también con su propio enlace de ejemplo.
+- Se hicieron 48 peticiones en total. Las 46 al servicio de datos diarios se descartan: no son datos del inventario. Las 2 de la lista son válidas. Pruebas en [`diagnostico.json`](data/diagnostico.json).
+- **No se sabe la causa:** puede ser una avería o una forma de limitar las consultas. No hubo ninguna respuesta de bloqueo (401, 403 o 429).
+- No se ha probado a entrar por otra vía. El workflow lo reintenta solo el 30 y el 31 de diciembre, cada 3,5 horas como mínimo, con 3 peticiones por intento.
+- **Existe, según la lista oficial de parámetros diarios:** temperatura y humedad máximas y mínimas, irradiación global y viento medio a 2 m y a 10 m. Qué estaciones lo tienen no está comprobado.
+
+## 5. A diario: pendiente
+
+Se medirá el 30 y el 31 por la mañana, si el servicio vuelve a responder bien.

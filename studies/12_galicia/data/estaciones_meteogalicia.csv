@@ -1,0 +1,168 @@
+idEstacion,estacion,concello,provincia,rede,lat,lon,altitud_m,tramo_altitud,costa_km,tramo_costa,grados_frente_a_utm_km,concello_comprobado,concello_del_mapa,entorno
+10045,Mabegondo,ABEGONDO,A Coruña,METEO,43.241367,-8.262225,94.0,<200,9.0,cerca (<10 km),0.0,dentro,Abegondo,sin dato
+10046,Marco da Curra,MONFERO,A Coruña,METEO,43.343082,-7.8944,651.0,600-799,24.1,intermedia (10-30),0.0,dentro,Monfero,sin dato
+10047,Pedro Murias,RIBADEO,Lugo,METEO,43.540714,-7.083024,51.0,<200,2.5,cerca (<10 km),0.0,dentro,Ribadeo,sin dato
+10048,O Invernadeiro,VILARIÑO DE CONSO,Ourense,METEO,42.11956,-7.344628,1026.0,>=800,107.4,lejos (>30),0.0,dentro,Vilariño de Conso,sin dato
+10049,Corrubedo,RIBEIRA,A Coruña,METEO,42.555164,-9.028601,30.0,<200,0.1,cerca (<10 km),0.0,dentro,Ribeira,sin dato
+10050,CIS Ferrol,FERROL,A Coruña,METEO,43.491467,-8.252274,37.0,<200,0.2,cerca (<10 km),0.0,dentro,Ferrol,sin dato
+10052,Muralla,LOUSAME,A Coruña,METEO,42.745583,-8.776306,661.0,600-799,7.1,cerca (<10 km),0.0,dentro,Lousame,sin dato
+10053,Campus Lugo,LUGO,Lugo,METEO,42.992695,-7.546897,400.0,400-599,64.7,lejos (>30),0.0,dentro,Lugo,sin dato
+10055,Guitiriz-Mirador,VILALBA,Lugo,METEO,43.226593,-7.783072,684.0,600-799,35.8,lejos (>30),0.0,limite,Guitiriz,sin dato
+10056,Marroxo,MONFORTE DE LEMOS,Lugo,METEO,42.473194,-7.501777,645.0,600-799,93.0,lejos (>30),0.0,dentro,Monforte de Lemos,sin dato
+10057,Alto do Rodicio,MACEDA,Ourense,METEO,42.298744,-7.590657,981.0,>=800,84.8,lejos (>30),0.0,dentro,Maceda,sin dato
+10058,Verín-Vilamaior,VERÍN,Ourense,METEO,41.97433,-7.398772,546.0,400-599,107.7,lejos (>30),0.0,dentro,Verín,sin dato
+10060,Monte Aloia,TUI,Pontevedra,METEO,42.0786,-8.679444,484.0,400-599,13.4,intermedia (10-30),0.0,dentro,Tui,sin dato
+10061,Mouriscade,LALÍN,Pontevedra,METEO,42.614384,-8.137295,500.0,400-599,46.5,lejos (>30),0.0,dentro,Lalín,sin dato
+10062,Ancares,CERVANTES,Lugo,METEO,42.820778,-6.922902,1364.0,>=800,73.8,lejos (>30),0.0,dentro,Cervantes,sin dato
+10064,Lourizán,PONTEVEDRA,Pontevedra,METEO,42.40924,-8.664094,52.0,<200,1.3,cerca (<10 km),0.0,dentro,Pontevedra,sin dato
+10067,Castrove,POIO,Pontevedra,METEO,42.458405,-8.722065,515.0,400-599,3.0,cerca (<10 km),0.0,dentro,Poio,sin dato
+10085,Corón,VILANOVA DE AROUSA,Pontevedra,METEO,42.580074,-8.804707,3.0,<200,0.6,cerca (<10 km),0.0,dentro,Vilanova de Arousa,sin dato
+10086,Fornelos de Montes,FORNELOS DE MONTES,Pontevedra,METEO,42.315304,-8.400214,705.0,600-799,18.2,intermedia (10-30),0.0,dentro,Fornelos de Montes,sin dato
+10087,Fontecada,SANTA COMBA,A Coruña,METEO,42.968616,-8.868301,369.0,200-399,14.7,intermedia (10-30),0.0,dentro,Santa Comba,sin dato
+10088,Fragavella,ABADÍN,Lugo,METEO,43.454594,-7.446248,595.0,400-599,18.4,intermedia (10-30),0.0,limite,Mondoñedo,sin dato
+10089,Melide,MELIDE,A Coruña,METEO,42.907383,-7.982653,477.0,400-599,48.8,lejos (>30),0.0,dentro,Melide,sin dato
+10091,Castro Vicaludo,OIA,Pontevedra,METEO,41.99327,-8.864355,480.0,400-599,1.9,cerca (<10 km),0.0,dentro,Oia,sin dato
+10092,Punta Candieira,CEDEIRA,A Coruña,METEO,43.70426,-8.052468,254.0,200-399,0.7,cerca (<10 km),0.0,dentro,Cedeira,sin dato
+10093,Malpica,MALPICA DE BERGANTIÑOS,A Coruña,METEO,43.336,-8.836423,161.0,<200,0.4,cerca (<10 km),0.0,dentro,Malpica de Bergantiños,sin dato
+10094,Olas,MESÍA,A Coruña,METEO,43.12481,-8.279388,401.0,400-599,21.7,intermedia (10-30),0.0,dentro,Mesía,sin dato
+10095,Sergude,BOQUEIXÓN,A Coruña,METEO,42.822826,-8.461246,231.0,200-399,26.6,intermedia (10-30),0.0,dentro,Boqueixón,sin dato
+10096,Río do Sol,CORISTANCO,A Coruña,METEO,43.095192,-8.69099,540.0,400-599,22.0,intermedia (10-30),0.0,dentro,Coristanco,sin dato
+10097,Serra da Faladoira,ORTIGUEIRA,A Coruña,METEO,43.59178,-7.788782,576.0,400-599,10.2,intermedia (10-30),0.0,limite,Mañón,sin dato
+10098,Abradelo,SAMOS,Lugo,METEO,42.747143,-7.24874,826.0,>=800,83.1,lejos (>30),0.0,limite,Triacastela,sin dato
+10099,Bóveda,BÓVEDA,Lugo,METEO,42.64761,-7.476274,432.0,400-599,95.3,lejos (>30),0.0,dentro,Bóveda,sin dato
+10100,Conchada,QUIROGA,Lugo,METEO,42.492397,-7.275823,697.0,600-799,111.4,lejos (>30),0.0,dentro,Quiroga,sin dato
+10101,Corno do Boi,FRIOL,Lugo,METEO,43.0374,-7.892649,731.0,600-799,40.1,lejos (>30),0.0,dentro,Friol,sin dato
+10102,Courel,FOLGOSO DO COUREL,Lugo,METEO,42.59468,-7.192392,777.0,600-799,99.1,lejos (>30),0.0,dentro,Folgoso do Courel,sin dato
+10103,Foz,FOZ,Lugo,METEO,43.558243,-7.278138,73.0,<200,0.7,cerca (<10 km),0.0,dentro,Foz,sin dato
+10104,Penedo do Galo ,VIVEIRO,Lugo,METEO,43.660763,-7.562965,545.0,400-599,4.9,cerca (<10 km),0.0,dentro,Viveiro,sin dato
+10105,Pol,POL,Lugo,METEO,43.162598,-7.282577,647.0,600-799,40.1,lejos (>30),0.0,dentro,Pol,sin dato
+10106,A Pontenova,A PONTENOVA,Lugo,METEO,43.339153,-7.168036,490.0,400-599,18.5,intermedia (10-30),0.0,dentro,A Pontenova,sin dato
+10107,Sambreixo,GUITIRIZ,Lugo,METEO,43.14569,-7.791122,496.0,400-599,38.8,lejos (>30),0.0,dentro,Guitiriz,sin dato
+10108,Portomarín,PORTOMARÍN,Lugo,METEO,42.813114,-7.620155,447.0,400-599,73.5,lejos (>30),0.0,dentro,Portomarín,sin dato
+10109,Amiudal,AVIÓN,Ourense,METEO,42.414585,-8.238242,553.0,400-599,32.4,lejos (>30),0.0,dentro,Avión,sin dato
+10110,Baltar,BALTAR,Ourense,METEO,41.94622,-7.708379,807.0,>=800,85.4,lejos (>30),0.0,dentro,Baltar,sin dato
+10111,Entrimo,ENTRIMO,Ourense,METEO,41.944828,-8.106171,763.0,600-799,53.4,lejos (>30),0.0,dentro,Entrimo,sin dato
+10112,Gandarela,CELANOVA,Ourense,METEO,42.173622,-7.968152,623.0,600-799,56.0,lejos (>30),0.0,dentro,Celanova,sin dato
+10113,Monte Medo,BAÑOS DE MOLGAS,Ourense,METEO,42.23335,-7.629124,604.0,600-799,82.2,lejos (>30),0.0,dentro,Baños de Molgas,sin dato
+10114,As Petarelas,RUBIÁ,Ourense,METEO,42.46311,-6.929479,577.0,400-599,113.3,lejos (>30),0.0,dentro,Rubiá,sin dato
+10115,Serra do Eixe,A VEIGA,Ourense,METEO,42.355392,-7.008639,1229.0,>=800,125.0,lejos (>30),0.0,dentro,A Veiga,sin dato
+10116,Viana do Bolo,VIANA DO BOLO,Ourense,METEO,42.16304,-7.089615,851.0,>=800,127.3,lejos (>30),0.0,dentro,Viana do Bolo,sin dato
+10117,San Xoán de Río,SAN XOÁN DE RÍO,Ourense,METEO,42.393867,-7.297161,1026.0,>=800,108.9,lejos (>30),0.0,dentro,San Xoán de Río,sin dato
+10118,Burela,BURELA,Lugo,METEO,43.644855,-7.374807,421.0,400-599,2.5,cerca (<10 km),0.0,limite,Cervo,sin dato
+10119,Xurés,MUÍÑOS,Ourense,METEO,41.903606,-7.971908,1059.0,>=800,63.2,lejos (>30),0.0,dentro,Muíños,sin dato
+10121,Rebordelo,CERDEDO-COTOBADE,Pontevedra,METEO,42.467537,-8.502887,367.0,200-399,12.8,intermedia (10-30),0.0,dentro,Cerdedo-Cotobade,sin dato
+10122,Serra do Faro,RODEIRO,Pontevedra,METEO,42.579758,-7.933075,991.0,>=800,61.1,lejos (>30),0.0,dentro,Rodeiro,sin dato
+10124,Santiago-EOAS,SANTIAGO DE COMPOSTELA,A Coruña,METEO,42.87596,-8.559434,255.0,200-399,25.1,intermedia (10-30),0.0,dentro,Santiago de Compostela,sin dato
+10125,Illas Cíes,VIGO,Pontevedra,METEO,42.2139,-8.906,25.0,<200,5.7,cerca (<10 km),0.08,limite,,sin dato
+10126,Ons,BUEU,Pontevedra,METEO,42.382084,-8.936188,121.0,<200,6.7,cerca (<10 km),0.0,dentro,Bueu,sin dato
+10127,Caldas de Reis,CALDAS DE REIS,Pontevedra,METEO,42.595306,-8.618997,268.0,200-399,12.1,intermedia (10-30),0.0,dentro,Caldas de Reis,sin dato
+10129,Sanxenxo,SANXENXO,Pontevedra,METEO,42.40308,-8.798792,34.0,<200,0.2,cerca (<10 km),0.0,dentro,Sanxenxo,sin dato
+10130,Lardeira,CARBALLEDA DE VALDEORRAS,Ourense,METEO,42.375187,-6.783357,1620.0,>=800,124.5,lejos (>30),0.0,dentro,Carballeda de Valdeorras,sin dato
+10131,Cabeza de Manzaneda,MANZANEDA,Ourense,METEO,42.26016,-7.298315,1758.0,>=800,109.0,lejos (>30),0.0,dentro,Manzaneda,sin dato
+10132,O Cebreiro,PEDRAFITA DO CEBREIRO,Lugo,METEO,42.707104,-7.047078,1310.0,>=800,85.9,lejos (>30),0.0,dentro,Pedrafita do Cebreiro,sin dato
+10133,Xesteiras,CUNTIS,Pontevedra,METEO,42.675583,-8.586177,715.0,600-799,11.9,intermedia (10-30),0.0,dentro,Cuntis,sin dato
+10134,Sálvora-Pazo,RIBEIRA,A Coruña,METEO,42.47135,-9.005851,21.0,<200,5.2,cerca (<10 km),0.0,dentro,Ribeira,sin dato
+10135,Lira,CARNOTA,A Coruña,METEO,42.795036,-9.126011,170.0,<200,0.0,cerca (<10 km),0.0,dentro,Carnota,sin dato
+10136,O Xipro,A FONSAGRADA,Lugo,METEO,43.17712,-7.047859,789.0,600-799,33.6,lejos (>30),0.0,dentro,A Fonsagrada,sin dato
+10137,Ventosa,NAVIA DE SUARNA,Lugo,METEO,42.955997,-6.915305,910.0,>=800,59.0,lejos (>30),0.0,dentro,Navia de Suarna,sin dato
+10138,Xares,A VEIGA,Ourense,METEO,42.207813,-6.89256,1762.0,>=800,141.9,lejos (>30),0.0,dentro,A Veiga,sin dato
+10139,Coto Muiño,ZAS,A Coruña,METEO,43.02887,-8.974911,317.0,200-399,16.5,intermedia (10-30),0.0,dentro,Zas,sin dato
+10141,Aldea Nova,NARÓN,A Coruña,METEO,43.562504,-8.132825,278.0,200-399,6.0,cerca (<10 km),0.0,dentro,Narón,sin dato
+10142,Vigo,VIGO,Pontevedra,METEO,42.225945,-8.713502,100.0,<200,2.6,cerca (<10 km),0.0,dentro,Vigo,sin dato
+10144,Arzúa,ARZÚA,A Coruña,METEO,42.931965,-8.17469,362.0,200-399,42.5,lejos (>30),0.0,dentro,Arzúa,sin dato
+10146,Castro R. de Lea,CASTRO DE REI,Lugo,METEO,43.155926,-7.485878,428.0,400-599,48.3,lejos (>30),0.0,dentro,Castro de Rei,sin dato
+10147,Cariño,CARIÑO,A Coruña,METEO,43.7383,-7.88011,20.0,<200,1.2,cerca (<10 km),0.0,dentro,Cariño,sin dato
+10148,Ourense,OURENSE,Ourense,METEO,42.343487,-7.848846,143.0,<200,63.5,lejos (>30),0.0,dentro,Ourense,sin dato
+10153,A Gándara,VIMIANZO,A Coruña,METEO,43.10812,-9.056941,405.0,400-599,5.5,cerca (<10 km),0.0,dentro,Vimianzo,sin dato
+10154,O Viso,REDONDELA,Pontevedra,METEO,42.3207,-8.601872,260.0,200-399,1.6,cerca (<10 km),0.0,dentro,Redondela,sin dato
+10155,Ourense-Estacións,OURENSE,Ourense,METEO,42.353004,-7.877898,139.0,<200,61.1,lejos (>30),0.0,dentro,Ourense,sin dato
+10156,Pontevedra-Campolongo,PONTEVEDRA,Pontevedra,METEO,42.425896,-8.643984,20.0,<200,1.5,cerca (<10 km),0.0,dentro,Pontevedra,sin dato
+10157,Coruña-Torre de Hércules,A CORUÑA,A Coruña,METEO,43.382763,-8.409202,21.0,<200,0.1,cerca (<10 km),0.0,limite,,sin dato
+10158,Lalín,LALÍN,Pontevedra,METEO,42.656265,-8.107154,601.0,600-799,50.8,lejos (>30),0.0,dentro,Lalín,sin dato
+10161,Vigo-Campus,VIGO,Pontevedra,METEO,42.169926,-8.686054,460.0,400-599,8.9,cerca (<10 km),0.0,dentro,Vigo,sin dato
+10162,Borreiros,VIVEIRO,Lugo,METEO,43.630886,-7.630877,59.0,<200,6.5,cerca (<10 km),0.0,dentro,Viveiro,sin dato
+10163,Forcarei,FORCAREI,Pontevedra,METEO,42.610943,-8.370965,674.0,600-799,29.9,intermedia (10-30),0.0,dentro,Forcarei,sin dato
+10164,Riotorto,RIOTORTO,Lugo,METEO,43.35174,-7.265628,270.0,200-399,22.8,intermedia (10-30),0.0,dentro,Riotorto,sin dato
+10165,Atios,O PORRIÑO,Pontevedra,METEO,42.145294,-8.61188,41.0,<200,14.6,intermedia (10-30),0.0,dentro,O Porriño,sin dato
+10166,Gargamala,MONDARIZ,Pontevedra,METEO,42.246513,-8.454067,235.0,200-399,15.4,intermedia (10-30),0.0,dentro,Mondariz,sin dato
+10167,Santa Cruz,O VALADOURO,Lugo,METEO,43.54419,-7.45192,71.0,<200,13.3,intermedia (10-30),0.0,dentro,O Valadouro,sin dato
+10168,Cospeito,COSPEITO,Lugo,METEO,43.24025,-7.555116,408.0,400-599,42.5,lejos (>30),0.0,dentro,Cospeito,sin dato
+10169,Baiona,BAIONA,Pontevedra,METEO,42.1155,-8.837179,3.0,<200,1.4,cerca (<10 km),0.0,limite,,sin dato
+10170,Serra Vacaloura,PORTOMARÍN,Lugo,METEO,42.816715,-7.750347,780.0,600-799,66.7,lejos (>30),0.0,dentro,Portomarín,sin dato
+10171,Monforte,MONFORTE DE LEMOS,Lugo,METEO,42.513783,-7.523145,286.0,200-399,92.0,lejos (>30),0.0,dentro,Monforte de Lemos,sin dato
+10172,San Nomedio,AS NEVES,Pontevedra,METEO,42.133602,-8.412954,681.0,600-799,25.6,intermedia (10-30),0.0,dentro,As Neves,sin dato
+10173,O Xistral,MURAS,Lugo,METEO,43.46013,-7.592832,1031.0,>=800,25.5,intermedia (10-30),0.0,dentro,Muras,sin dato
+10174,Feiranova-Santaballa,VILALBA,Lugo,METEO,43.327644,-7.716561,480.0,400-599,38.4,lejos (>30),0.0,dentro,Vilalba,sin dato
+10175,Pazos de Borbén,PAZOS DE BORBÉN,Pontevedra,METEO,42.297,-8.527,273.0,200-399,7.9,cerca (<10 km),0.03,dentro,Pazos de Borbén,sin dato
+10176,Cee-Brens,CEE,A Coruña,METEO,42.94625,-9.184586,2.0,<200,0.1,cerca (<10 km),0.0,limite,,sin dato
+10177,Sobrada,TOMIÑO,Pontevedra,METEO,42.01846,-8.673485,59.0,<200,8.4,cerca (<10 km),0.0,dentro,Tomiño,sin dato
+10178,O Fieitoso,RIANXO,A Coruña,METEO,42.6864,-8.824,155.0,<200,1.2,cerca (<10 km),0.05,dentro,Rianxo,sin dato
+10201,Alto do Poio,PEDRAFITA DO CEBREIRO,Lugo,METEO,42.7123,-7.125666,1330.0,>=800,85.5,lejos (>30),0.0,dentro,Pedrafita do Cebreiro,sin dato
+10202,Alto do Faro,CHANTADA,Lugo,METEO,42.669987,-7.887967,842.0,>=800,67.7,lejos (>30),0.0,dentro,Chantada,sin dato
+10204,Casaio,CARBALLEDA DE VALDEORRAS,Ourense,METEO,42.340588,-6.765224,1280.0,>=800,128.6,lejos (>30),0.0,dentro,Carballeda de Valdeorras,sin dato
+10500,Verín-Vilela,VERÍN,Ourense,METEO,41.95301,-7.439182,392.0,200-399,105.5,lejos (>30),0.0,dentro,Verín,sin dato
+10501,Vilarmaior,RODEIRO,Pontevedra,COLAB,42.712383,-7.955572,640.0,600-799,63.4,lejos (>30),0.0,dentro,Rodeiro,sin dato
+10505,Rozas,CASTRO DE REI,Lugo,COLAB,43.112484,-7.466805,443.0,400-599,52.2,lejos (>30),0.0,dentro,Castro de Rei,sin dato
+10506,Lobios,LOBIOS,Ourense,COLAB,41.894962,-8.091654,487.0,400-599,53.6,lejos (>30),0.0,dentro,Lobios,sin dato
+10508,Montaos,ORDES,A Coruña,COLAB,43.035683,-8.424499,314.0,200-399,32.7,lejos (>30),0.0,dentro,Ordes,sin dato
+10509,Bordel,ABEGONDO,A Coruña,COLAB,43.21167,-8.343334,155.0,<200,15.3,intermedia (10-30),0.0,dentro,Abegondo,sin dato
+10510,Abelleira,MUROS,A Coruña,COLAB,42.8064,-9.022,37.0,<200,1.0,cerca (<10 km),0.05,dentro,Muros,sin dato
+10512,O Sisto,DOZÓN,Pontevedra,COLAB,42.6197,-8.06,598.0,400-599,52.6,lejos (>30),0.0,dentro,Dozón,sin dato
+10513,Becerreá-Agüeira,BECERREÁ,Lugo,COLAB,42.8332,-7.127,600.0,600-799,72.1,lejos (>30),0.04,dentro,Becerreá,sin dato
+10514,Vigo-Navia,VIGO,Pontevedra,COLAB,42.2139,-8.756,64.0,<200,1.5,cerca (<10 km),0.02,dentro,Vigo,sin dato
+10515,Nigrán-Panasco,NIGRÁN,Pontevedra,COLAB,42.1399,-8.809,21.0,<200,0.8,cerca (<10 km),0.06,dentro,Nigrán,sin dato
+10516,IES Escolas Proval,NIGRÁN,Pontevedra,COLAB,42.114,-8.779,11.0,<200,4.3,cerca (<10 km),0.06,dentro,Nigrán,sin dato
+10517,Vilanova-San Xoán,MIÑO,A Coruña,COLAB,43.3786,-8.198,105.0,<200,1.0,cerca (<10 km),0.03,dentro,Miño,sin dato
+10800,Camariñas,CAMARIÑAS,A Coruña,METEO,43.124447,-9.178318,5.0,<200,1.7,cerca (<10 km),0.0,limite,,sin dato
+10905,Cabo Udra,BUEU,Pontevedra,METEO,42.3396,-8.833798,44.0,<200,0.3,cerca (<10 km),0.0,limite,,sin dato
+10906,Cangas-Porto,CANGAS,Pontevedra,METEO,42.260456,-8.782575,3.0,<200,0.1,cerca (<10 km),0.0,limite,,sin dato
+14000,Coruña-Dique,A CORUÑA,A Coruña,METEO,43.36506,-8.374706,5.0,<200,0.2,cerca (<10 km),0.0,fuera (1.1 km),,sin dato
+14001,Porto de Vigo,VIGO,Pontevedra,METEO,42.24167,-8.727587,7.0,<200,0.5,cerca (<10 km),0.0,limite,,sin dato
+14003,Punta Langosteira,ARTEIXO,A Coruña,METEO,43.34723,-8.531179,5.0,<200,2.5,cerca (<10 km),0.0,fuera (1.3 km),,sin dato
+14005,Porto de Marín,MARÍN,Pontevedra,METEO,42.39707,-8.69362,4.0,<200,1.0,cerca (<10 km),0.0,dentro,Marín,sin dato
+19001,Rus,CARBALLO,A Coruña,METEO,43.15616,-8.685357,134.0,<200,15.3,intermedia (10-30),0.0,dentro,Carballo,sin dato
+19003,Pazo de Galegos,VEDRA,A Coruña,METEO,42.78478,-8.434715,225.0,200-399,26.4,intermedia (10-30),0.0,dentro,Vedra,sin dato
+19004,O Val,NARÓN,A Coruña,METEO,43.554344,-8.203325,69.0,<200,3.3,cerca (<10 km),0.0,dentro,Narón,sin dato
+19005,Guísamo,BERGONDO,A Coruña,METEO,43.307995,-8.276487,175.0,<200,5.2,cerca (<10 km),0.0,dentro,Bergondo,sin dato
+19008,Paramos,VAL DO DUBRA,A Coruña,METEO,43.00191,-8.6992,369.0,200-399,24.4,intermedia (10-30),0.0,dentro,Val do Dubra,sin dato
+19010,Lesende,LOUSAME,A Coruña,METEO,42.80141,-8.836885,157.0,<200,4.2,cerca (<10 km),0.0,dentro,Lousame,sin dato
+19011,Costa,ROIS,A Coruña,METEO,42.7965,-8.716,111.0,<200,12.1,intermedia (10-30),0.01,dentro,Rois,sin dato
+19014,Vilamor,MONDOÑEDO,Lugo,METEO,43.45692,-7.340111,115.0,<200,12.9,intermedia (10-30),0.0,dentro,Mondoñedo,sin dato
+19015,Labrada,ABADÍN,Lugo,METEO,43.405445,-7.502042,662.0,600-799,25.5,intermedia (10-30),0.0,dentro,Abadín,sin dato
+19018,Fontaneira,BALEIRA,Lugo,METEO,43.031902,-7.187797,990.0,>=800,51.1,lejos (>30),0.0,dentro,Baleira,sin dato
+19020,Morelle,SARRIA,Lugo,METEO,42.79668,-7.381559,416.0,400-599,80.7,lejos (>30),0.0,dentro,Sarria,sin dato
+19021,San Fiz,CHANTADA,Lugo,METEO,42.614433,-7.718322,391.0,200-399,79.0,lejos (>30),0.0,dentro,Chantada,sin dato
+19022,Míllara,PANTÓN,Lugo,METEO,42.53537,-7.70489,340.0,200-399,78.1,lejos (>30),0.0,dentro,Pantón,sin dato
+19023,San Clodio,RIBAS DE SIL,Lugo,METEO,42.463108,-7.287173,257.0,200-399,110.3,lejos (>30),0.0,dentro,Ribas de Sil,sin dato
+19024,Olveda,ANTAS DE ULLA,Lugo,METEO,42.72039,-7.831607,647.0,600-799,72.8,lejos (>30),0.0,limite,Taboada,sin dato
+19025,Lourenzá,LOURENZÁ,Lugo,METEO,43.43727,-7.279275,103.0,<200,13.4,intermedia (10-30),0.0,dentro,Lourenzá,sin dato
+19026,EVEGA Leiro,LEIRO,Ourense,METEO,42.359207,-8.118451,105.0,<200,41.4,lejos (>30),0.0,limite,Cenlle,sin dato
+19027,Xinzo,XINZO DE LIMIA,Ourense,METEO,42.101776,-7.717683,616.0,600-799,78.1,lejos (>30),0.0,limite,Sandiás,sin dato
+19030,Larouco,LAROUCO,Ourense,METEO,42.346,-7.153,522.0,400-599,120.7,lejos (>30),0.01,dentro,Larouco,sin dato
+19031,Pazo de Fontefiz,COLES,Ourense,METEO,42.42953,-7.836478,403.0,400-599,65.2,lejos (>30),0.0,dentro,Coles,sin dato
+19032,Prado,CASTRELO DE MIÑO,Ourense,METEO,42.31235,-8.066759,122.0,<200,45.6,lejos (>30),0.0,dentro,Castrelo de Miño,sin dato
+19033,Ponte Boga,CASTRO CALDELAS,Ourense,METEO,42.38756,-7.431971,469.0,400-599,97.8,lejos (>30),0.0,dentro,Castro Caldelas,sin dato
+19037,Corzos,A VEIGA,Ourense,METEO,42.211124,-6.991786,1217.0,>=800,134.7,lejos (>30),0.0,dentro,A Veiga,sin dato
+19038,Laza,LAZA,Ourense,METEO,42.067226,-7.472491,575.0,400-599,98.6,lejos (>30),0.0,dentro,Laza,sin dato
+19039,Riós,RIÓS,Ourense,METEO,41.98036,-7.285618,839.0,>=800,116.4,lejos (>30),0.0,dentro,Riós,sin dato
+19040,A Trabe,VILARDEVÓS,Ourense,METEO,41.898197,-7.188015,778.0,600-799,126.4,lejos (>30),0.0,limite,,sin dato
+19041,A Mezquita,A MEZQUITA,Ourense,METEO,42.01746,-7.048907,1025.0,>=800,133.9,lejos (>30),0.0,dentro,A Mezquita,sin dato
+19042,Calvos,CALVOS DE RANDÍN,Ourense,METEO,41.961655,-7.895386,890.0,>=800,70.7,lejos (>30),0.0,dentro,Calvos de Randín,sin dato
+19044,Remuíño,A ARNOIA,Ourense,METEO,42.23986,-8.130865,120.0,<200,41.2,lejos (>30),0.0,dentro,A Arnoia,sin dato
+19045,A Granxa,PONTEAREAS,Pontevedra,METEO,42.180405,-8.524929,41.0,<200,15.7,intermedia (10-30),0.0,dentro,Ponteareas,sin dato
+19046,Tremoedo,VILANOVA DE AROUSA,Pontevedra,METEO,42.539917,-8.784433,72.0,<200,3.3,cerca (<10 km),0.0,dentro,Vilanova de Arousa,sin dato
+19047,As Eiras,O ROSAL,Pontevedra,METEO,41.938732,-8.789739,47.0,<200,0.8,cerca (<10 km),0.0,dentro,O Rosal,sin dato
+19048,Cequeliños,ARBO,Pontevedra,METEO,42.134094,-8.263586,187.0,<200,35.2,lejos (>30),0.0,dentro,Arbo,sin dato
+19050,Camanzo,VILA DE CRUCES,Pontevedra,METEO,42.77911,-8.318691,211.0,200-399,35.1,lejos (>30),0.0,dentro,Vila de Cruces,sin dato
+19054,Entenza,SALCEDA DE CASELAS,Pontevedra,METEO,42.069332,-8.562408,92.0,<200,19.1,intermedia (10-30),0.0,limite,Tui,sin dato
+19056,Torrequintáns,MEIS,Pontevedra,METEO,42.53713,-8.716114,52.0,<200,8.5,cerca (<10 km),0.0,dentro,Meis,sin dato
+19057,Meder,SALVATERRA DE MIÑO,Pontevedra,METEO,42.11854,-8.442646,150.0,<200,25.2,intermedia (10-30),0.0,dentro,Salvaterra de Miño,sin dato
+19066,Barrantes,RIBADUMIA,Pontevedra,METEO,42.497288,-8.763514,27.0,<200,4.1,cerca (<10 km),0.0,dentro,Ribadumia,sin dato
+19068,Simes,MEAÑO,Pontevedra,METEO,42.436275,-8.774661,97.0,<200,3.5,cerca (<10 km),0.0,dentro,Meaño,sin dato
+19069,A Lanzada,O GROVE,Pontevedra,METEO,42.45738,-8.876006,9.0,<200,1.0,cerca (<10 km),0.0,dentro,O Grove,sin dato
+19070,A Armenteira,MEIS,Pontevedra,METEO,42.468124,-8.742008,256.0,200-399,4.8,cerca (<10 km),0.0,dentro,Meis,sin dato
+19071,Ordes,ORDES,A Coruña,METEO,43.06872,-8.412142,266.0,200-399,29.7,intermedia (10-30),0.0,dentro,Ordes,sin dato
+19072,Ponte Caldelas,PONTE CALDELAS,Pontevedra,METEO,42.39316,-8.506196,350.0,200-399,10.8,intermedia (10-30),0.0,dentro,Ponte Caldelas,sin dato
+19073,A Portela,VILAMARTÍN DE VALDEORRAS,Ourense,METEO,42.420258,-7.02708,408.0,400-599,117.8,lejos (>30),0.0,dentro,Vilamartín de Valdeorras,sin dato
+19074,Xabrega,SOBER,Lugo,METEO,42.411137,-7.634422,319.0,200-399,81.4,lejos (>30),0.0,dentro,Sober,sin dato
+50500,Santiago-San Lázaro,SANTIAGO DE COMPOSTELA,A Coruña,METEO,42.88659,-8.521138,305.0,200-399,27.9,intermedia (10-30),0.0,dentro,Santiago de Compostela,sin dato
