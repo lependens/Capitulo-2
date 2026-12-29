@@ -14,3 +14,5 @@ run_id,inicio_utc,fin_utc,hora_local,estado,barrido,detalle,peticiones_dia,max_p
 20261225T020505Z,2026-12-25T02:05:05Z,2026-12-25T02:25:04Z,2026-12-25 03:05,ok,si,,36,7200,292,10000,21,649
 20261226T020504Z,2026-12-26T02:05:04Z,2026-12-26T02:26:03Z,2026-12-26 03:05,ok,si,,36,7200,326,10000,22,958
 20261227T020504Z,2026-12-27T02:05:04Z,2026-12-27T02:19:02Z,2026-12-27 03:05,parcial,si,"5 fallos seguidos; 11 consultas sin datos: barrido H 22-12, barrido MA 22-11, barrido MA 29-11, barrido MA 06-12, barrido MA 13-12, barrido MA 20-12, barrido H 22-11, barrido H 28-11, barrido H 04-12, barrido H 10-12, barrido H 16-12",36,7200,329,10000,10,311
+20261228T020504Z,2026-12-28T02:05:04Z,2026-12-28T02:05:04Z,2026-12-28 03:05,error,no,Error obteniendo token: 503 Server Error: Service Unavailable for url: https://servicio.mapa.gob.es/siarapi/API/V1/Autenticacion/cifrarCadena?cadena=***,,,,,0,0
+20261229T020505Z,2026-12-29T02:05:05Z,2026-12-29T02:25:03Z,2026-12-29 03:05,ok,si,,36,7200,327,10000,21,725
