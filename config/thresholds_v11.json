@@ -17,7 +17,7 @@
  "controles_previos": {
   "baleares": "El mismo camino reproduce la referencia de Baleares (<= 0,005 mm/día)",
   "cadena": "Con las estaciones de Murcia y Castilla-La Mancha, el código reproduce el MAE semanal de M* del 07 (8,61 % y 9,67 %) antes de abrir la PM de Aragón",
-  "web_y_api": "Los datos de Aragón vienen de la web de SiAR. Se comparan con la API en 3 estaciones (una por provincia) y 30 días, al azar con semilla 20261126. Si más del 1 % de los valores de temperatura, humedad, viento o radiación difieren en más de 0,05 unidades, se para y se avisa"
+  "web_y_api": "Los datos de Aragón vienen de la web de SiAR. Se comparan con la API en 3 estaciones (una por provincia) y 30 días, al azar con semilla 20261126. Se miran temperatura, humedad, viento y radiación. Se para y se avisa si pasa cualquiera de estas tres cosas: difieren en más de 0,05 unidades más del 1 % de todos los valores; o más del 2 % de los de uno solo de los cuatro grupos (los fallos de una variable no se diluyen entre las demás); o más del 5 % de los valores esperados falta en uno de los dos orígenes"
  },
  "stations": {
   "region": "ARA",

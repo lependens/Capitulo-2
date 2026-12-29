@@ -13,7 +13,7 @@ Responde y escribe todo en español, corto y sencillo. Ejecuta el estudio 11 (Ar
 **1. Antes de abrir ninguna ET0**
 - Catálogo de HU, TE y Z desde el guardado por el 06, con las coordenadas de HU04 y HU06 corregidas con las UTM. Añade un test que compare grados y UTM en todas las estaciones del estudio.
 - Comprueba si HU11 está en `datos_siar_v3`. Si no está, dilo y sigue sin ella.
-- Compara web y API en 3 estaciones y 30 días. La muestra de la API la pide el chat de datos SIAR; tú no tocas el servidor.
+- Comprueba el resultado de la comparación web–API (3 estaciones, 30 días). La hace el chat de datos SIAR con `siar-sync/recolector_web/comparacion/web_api.py` de Capitulo-1; tú no tocas el servidor. Si no cumple el JSON, para y avisa.
 - Control de Baleares, PM **fuera del repo**, QA y recuentos de días. La web nueva de SiAR deja en blanco las horas de las 00:00: comprueba que eso no quita días válidos.
 - Lista de estaciones en `main` con SHA256.
 
