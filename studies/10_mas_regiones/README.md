@@ -76,6 +76,24 @@ Lista: [`data/estaciones_incluidas.csv`](data/estaciones_incluidas.csv), SHA256 
 - **A1020 (Callosa d'en Sarrià, «malla»)** es, por su nombre, una estación bajo malla. La regla congelada solo quita las «bajo plástico», así que **entra**. Está a 0,02 km de A102, que lleva el mismo nombre sin «malla». Se repetirá todo sin A1020, ni evaluada ni en la red (`sin_A1020`).
 - **Parejas casi en el mismo sitio:** A102–A1020 y V101–V108 (0,3 km). Ahí la red del día acierta por fuerza. Se repetirá IDW, MEDIA y PM_vecina escondiendo a cada estación las que tenga a menos de 1 km (`sin_red_a_menos_de_1_km`).
 
+### Corrección de coordenadas (2026-12-29, antes de descargar Open-Meteo)
+
+El catálogo SIAR da cada estación en grados y en UTM. Las 635 se han comparado: en 630 coinciden (la que más se aparta, 0,6 km) y en cinco no. Lo detectó el director. **Regla: si difieren más de 1 km, valen las UTM** (`src/openmeteo_et0/utm.py`).
+
+| Estación | En grados | En UTM (la que se usa) | Error | Dónde estaba |
+|---|---|---|---|---|
+| CS12, Benicarló | 40,4345 N, 0,3917 O | 40,4364 N, 0,3931 E | 66 km | partes A y B |
+| V109, Algimia de Alfara | 39,7668 N | 39,7517 N | 1,7 km | partes A y B; captura de ECMWF |
+| HU04, Tamarite de Litera | 0,3771 O | 0,3771 E | 63 km | captura de ECMWF |
+| HU06, Selgua | 0,1265 O | 0,1265 E | 21 km | captura de ECMWF |
+| GC110, La Granja | 29,0611 N | 29,0011 N | 6,7 km | captura de ECMWF |
+
+- **La lista de estaciones y los criterios no cambian:** `estaciones_incluidas.csv` conserva su SHA256 y los recuentos de días válidos, recalculados, son idénticos. La PM de V109 se ha rehecho fuera del repo con la latitud buena.
+- **SHA256 nuevos** (sustituyen a los del 28-12; también en los manifiestos): `catalogo_estaciones.csv` `79802f1e3c3929df960e1e8d1bcf05fc025024cfdb535ec8528ba145de6d1c17`, `catalogo_candidatas.csv` `620d84d56392a62f47f259b5a7557336d00c43883e481a4910c3ef9249a1cc9b`, `catalogo_descarga.csv` `13b8620309d0c1aed256ada89b85945d557a0d6b08d929175b675a3ca8a46068`.
+- **No había ningún dato de Open-Meteo descargado.** La parte C, el 06, el 06.4 y el 07 no tienen ninguna de las cinco.
+- **Emisiones de ECMWF desde el 28-12:** `estudio10-recaptura` vuelve a pedirlas. Solo guarda si las estaciones no corregidas salen idénticas a la captura original. La original no se borra: **vale la captura más reciente de cada emisión**.
+- `tests/test_coordenadas_siar.py` compara grados y UTM en todos los catálogos de los estudios.
+
 ### Fase 2: código de A y B, descarga y cifra de la UPV (2026-12-28, sin datos de la C. Valenciana)
 
 - **Lista en `main`** desde el PR #315 (2026-12-28, 22:31 hora local), con el SHA256 de arriba. [`run.py`](run.py) se niega a leer la PM de la C. Valenciana si la lista local no es la de `main`.

@@ -1,0 +1,64 @@
+name: estudio10-recaptura
+
+# Vuelve a pedir las emisiones de ECMWF que el estudio 10 guardo con coordenadas equivocadas (HU04, HU06, GC110 y V109,
+# corregidas el 2026-12-29 con las UTM del catalogo SIAR). ECMWF guarda sus ultimas 12 pasadas; despues, una replica.
+# Antes de guardar comprueba que las demas estaciones salen identicas a la captura original. No sobrescribe nada: la
+# recaptura es un fichero mas y vale la mas reciente de cada emision. Solo a mano; en un PR comprueba y no guarda.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        type: choice
+        options: [ecmwf, google, azure, aws]
+        default: ecmwf
+  repository_dispatch:
+    types: [estudio10-recaptura]
+  pull_request:
+    paths: [.github/workflows/estudio10_recaptura.yml, studies/10_mas_regiones/captura_espana.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio10-ecmwf   # el de la captura: comparten manifiesto
+  cancel-in-progress: false
+
+env:
+  D: studies/10_mas_regiones
+  GH_TOKEN: ${{ github.token }}
+  SOURCE: ${{ inputs.source || github.event.client_payload.source || 'ecmwf' }}
+
+jobs:
+  recaptura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ecmwf-opendata eccodes
+      - name: Traer los crudos guardados
+        run: |
+          mkdir -p _tars
+          gh release download datos-10 --pattern "ecmwf_*.tar" --dir _tars
+          tail -n +2 "$D/data/assets.csv" | awk -F, '{print $2 "  _tars/" $1}' | sha256sum -c -
+          for t in $(tail -n +2 "$D/data/assets.csv" | cut -d, -f1); do tar -xf "_tars/$t" -C "$D/data/raw_ecmwf"; done
+          python $D/captura_espana.py lista > _antes.txt
+      - name: Comprobar (y guardar, si no es un PR)
+        run: |
+          python $D/captura_espana.py recapturar --source "$SOURCE" \
+            ${{ github.event_name != 'pull_request' && '--guardar' || '' }}
+      - name: Subir crudos a la release y guardar el manifiesto
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        run: |
+          test -f _antes.txt || exit 0
+          ASSET="ecmwf_recaptura_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/captura_espana.py empaquetar --antes _antes.txt --tar "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" = "0" ]; then exit 0; fi
+          gh release upload datos-10 "$ASSET"
+          bash $D/subir.sh "data: estudio 10, emisiones ECMWF repetidas con las coordenadas corregidas ($N)"
