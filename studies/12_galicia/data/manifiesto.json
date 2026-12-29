@@ -1,0 +1,23 @@
+{
+ "fuente": "MeteoGalicia, Conselleria de Medio Ambiente e Cambio Climatico, Xunta de Galicia",
+ "licencia": "CC BY-SA 4.0 (tambien estos ficheros derivados)",
+ "consulta_de_la_lista_utc": "2026-12-29T17:39:26Z",
+ "entradas_externas": {
+  "concellos": {
+   "origen": "npm es-atlas 0.6.0, es/municipalities.json (limites del IGN)",
+   "sha256": "5fbb353b1b8ef145d2c39d59bb93d9ac473b83fff299aec791c0b812a9924b1e"
+  },
+  "costa": {
+   "origen": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_coastline.geojson",
+   "sha256": "6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6"
+  }
+ },
+ "ficheros": {
+  "lista_estaciones.json": "274c38bf7df40715654c2d0bf4685b916918775e966b474a28ac41af1320bf34",
+  "muestra.csv.gz": "fab29282773e8f959e3e9174cd371050543faab9d2dee96ccb943d0c6472d53a",
+  "peticiones.json": "6c507fb1c348a18bc2a1b027da31deff969e5fe316de9462b71915ef68e3ece6",
+  "diagnostico.json": "0eb149c59422a45ec1c3d0f126fef04235db725854fbaf934f838205c44632c2",
+  "estaciones_meteogalicia.csv": "d2ff220dd24eb1b0d53decf0a9d695b08f394b0b9a35a594238f62ee5a681def",
+  "vecinas_siar.csv": "95256c37a69a8250330f282b97f4daf1682b00feb1db3d5cddbb77cd39a6b0a7"
+ }
+}

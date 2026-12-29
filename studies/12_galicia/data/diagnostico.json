@@ -1,0 +1,181 @@
+[
+ {
+  "utc": "2026-12-29T17:41:09Z",
+  "resultado": [
+   {
+    "pedido": {
+     "idEst": "10124,10050"
+    },
+    "fechas_devueltas": [
+     "2026-12-29"
+    ],
+    "estaciones_devueltas": [
+     10133
+    ],
+    "parametros": {
+     "DVP_MODA_10m": 1,
+     "DV_CONDICION_10m": 1,
+     "HFRIO7_RECUENTO_1.5m": 1,
+     "HR_AVG_1.5m": 1,
+     "HR_MAX_1.5m": 1,
+     "HR_MIN_1.5m": 1,
+     "PP_SUM_1.5m": 1,
+     "TA_AVG_1.5m": 1,
+     "TA_MAX_1.5m": 1,
+     "TA_MIN_1.5m": 1,
+     "TO_AVG_1.5m": 1,
+     "VV_AVG_10m": 1,
+     "VV_MAX_10m": 1
+    }
+   },
+   {
+    "pedido": {
+     "idEst": "10124",
+     "idParam": "PP_SUM_1.5m",
+     "dataIni": "15/01/2017",
+     "dataFin": "15/01/2017"
+    },
+    "fechas_devueltas": [
+     "2026-12-29"
+    ],
+    "estaciones_devueltas": [
+     10906
+    ],
+    "parametros": {
+     "DVP_MODA_10m": 1,
+     "DV_CONDICION_10m": 1,
+     "HR_AVG_1.5m": 1,
+     "HR_MAX_1.5m": 1,
+     "HR_MIN_1.5m": 1,
+     "PP_SUM_1.5m": 1,
+     "TA_AVG_1.5m": 1,
+     "TA_MAX_1.5m": 1,
+     "TA_MIN_1.5m": 1,
+     "TO_AVG_1.5m": 1,
+     "VV_AVG_10m": 1,
+     "VV_MAX_10m": 1
+    }
+   }
+  ],
+  "peticiones": [
+   {
+    "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10124,10050",
+    "utc": "2026-12-29T17:41:04Z",
+    "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10124,10050",
+    "cabeceras": {
+     "Server": "Apache",
+     "Date": "Tue, 29 Dec 2026 17:41:04 GMT",
+     "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+     "Content-Type": "application/json;charset=UTF-8"
+    },
+    "http": 200,
+    "bytes": 1936,
+    "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
+   },
+   {
+    "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10124&idParam=PP_SUM_1.5m&dataIni=15/01/2017&dataFin=15/01/2017",
+    "utc": "2026-12-29T17:41:09Z",
+    "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10124&idParam=PP_SUM_1.5m&dataIni=15/01/2017&dataFin=15/01/2017",
+    "cabeceras": {
+     "Server": "Apache",
+     "Date": "Tue, 29 Dec 2026 17:41:09 GMT",
+     "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+     "Content-Type": "application/json;charset=UTF-8"
+    },
+    "http": 200,
+    "bytes": 1801,
+    "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
+   }
+  ]
+ },
+ {
+  "utc": "2026-12-29T17:42:34Z",
+  "resultado": [
+   {
+    "pedido": {
+     "idEst": "10124",
+     "request_locale": "gl"
+    },
+    "fechas_devueltas": [
+     "2026-12-29"
+    ],
+    "estaciones_devueltas": [
+     10133
+    ],
+    "parametros": {
+     "DVP_MODA_10m": 1,
+     "DV_CONDICION_10m": 1,
+     "HFRIO7_RECUENTO_1.5m": 1,
+     "HR_AVG_1.5m": 1,
+     "HR_MAX_1.5m": 1,
+     "HR_MIN_1.5m": 1,
+     "PP_SUM_1.5m": 1,
+     "TA_AVG_1.5m": 1,
+     "TA_MAX_1.5m": 1,
+     "TA_MIN_1.5m": 1,
+     "TO_AVG_1.5m": 1,
+     "VV_AVG_10m": 1,
+     "VV_MAX_10m": 1
+    }
+   },
+   {
+    "pedido": {
+     "dataIni": "15/01/2017",
+     "dataFin": "15/01/2017",
+     "idEst": "10124",
+     "request_locale": "gl"
+    },
+    "fechas_devueltas": [
+     "2026-12-29"
+    ],
+    "estaciones_devueltas": [
+     10906
+    ],
+    "parametros": {
+     "DVP_MODA_10m": 1,
+     "DV_CONDICION_10m": 1,
+     "HR_AVG_1.5m": 1,
+     "HR_MAX_1.5m": 1,
+     "HR_MIN_1.5m": 1,
+     "PP_SUM_1.5m": 1,
+     "TA_AVG_1.5m": 1,
+     "TA_MAX_1.5m": 1,
+     "TA_MIN_1.5m": 1,
+     "TO_AVG_1.5m": 1,
+     "VV_AVG_10m": 1,
+     "VV_MAX_10m": 1
+    }
+   }
+  ],
+  "peticiones": [
+   {
+    "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10124&request_locale=gl",
+    "utc": "2026-12-29T17:42:28Z",
+    "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10124&request_locale=gl",
+    "cabeceras": {
+     "Server": "Apache",
+     "Date": "Tue, 29 Dec 2026 17:42:28 GMT",
+     "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+     "Content-Type": "application/json;charset=UTF-8"
+    },
+    "http": 200,
+    "bytes": 1936,
+    "sha256": "b31c6f66337272017f5eb18d9957532dd8e06feb2477a6a42abda8ec6545da1d"
+   },
+   {
+    "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2017&dataFin=15%2F01%2F2017&idEst=10124&request_locale=gl",
+    "utc": "2026-12-29T17:42:33Z",
+    "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2017&dataFin=15%2F01%2F2017&idEst=10124&request_locale=gl",
+    "cabeceras": {
+     "Server": "Apache",
+     "Date": "Tue, 29 Dec 2026 17:42:34 GMT",
+     "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+     "Content-Type": "application/json;charset=UTF-8"
+    },
+    "http": 200,
+    "bytes": 1801,
+    "sha256": "d3c1ddfd84914deb947cdd454e8220ed603ba6d70f723b85aa6f0d7374f96f28"
+   }
+  ]
+ }
+]
