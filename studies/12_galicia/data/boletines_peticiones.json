@@ -1,0 +1,366 @@
+{
+ "fuente": "MeteoGalicia (Xunta de Galicia)",
+ "parada": null,
+ "peticiones": [
+  {
+   "mes": "2017-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2017/201701_es.pdf",
+   "utc": "2026-12-29T22:08:36Z",
+   "http": 200,
+   "bytes": 5279904,
+   "sha256": "4a99925c56dc79904bbab5e0b6d35248402d6cfa99f8f429f834701a8fe589b5",
+   "paginas": 35
+  },
+  {
+   "mes": "2017-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2017/201704_es.pdf",
+   "utc": "2026-12-29T22:08:44Z",
+   "http": 200,
+   "bytes": 2582348,
+   "sha256": "b85533edf7cc7e19f7af0d75ccb4b208267b07d5fa188989e68b823572a84396",
+   "paginas": 36
+  },
+  {
+   "mes": "2017-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2017/201707_es.pdf",
+   "utc": "2026-12-29T22:08:52Z",
+   "http": 200,
+   "bytes": 2521422,
+   "sha256": "76fe4e11b8703593b6937e24c12b4ad9f0f2db3c1020b0cf5cfcd376ae12f407",
+   "paginas": 34
+  },
+  {
+   "mes": "2017-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2017/201710_es.pdf",
+   "utc": "2026-12-29T22:08:59Z",
+   "http": 200,
+   "bytes": 3461989,
+   "sha256": "74b38f05457cf6b10b7243203006a127e72673ac92041612d2f25b81ddfc803c",
+   "paginas": 30
+  },
+  {
+   "mes": "2018-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2018/201801_es.pdf",
+   "utc": "2026-12-29T22:09:07Z",
+   "http": 200,
+   "bytes": 2672189,
+   "sha256": "85bc380aa4772e0774000d46a839e5397b59708f22e4b7fb4e44d637f927b4c8",
+   "paginas": 35
+  },
+  {
+   "mes": "2018-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2018/201804_es.pdf",
+   "utc": "2026-12-29T22:09:14Z",
+   "http": 200,
+   "bytes": 2551657,
+   "sha256": "58d49d1a2180da790f15bf8bf736bf07d3eb34a8662941b311ae54f9a3867c81",
+   "paginas": 35
+  },
+  {
+   "mes": "2018-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2018/201807_es.pdf",
+   "utc": "2026-12-29T22:09:22Z",
+   "http": 200,
+   "bytes": 1881764,
+   "sha256": "16ac61c548a868216496b07c54b7d65f87a692758a3a3240f3c27de8431a386e",
+   "paginas": 34
+  },
+  {
+   "mes": "2018-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2018/201810_es.pdf",
+   "utc": "2026-12-29T22:09:30Z",
+   "http": 200,
+   "bytes": 3654946,
+   "sha256": "acb46b93be97147f8bd6c178e629f49435274bd27ce6f52d79f5efcd7287c889",
+   "paginas": 29
+  },
+  {
+   "mes": "2019-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2019/201901_es.pdf",
+   "utc": "2026-12-29T22:09:37Z",
+   "http": 200,
+   "bytes": 2792325,
+   "sha256": "0366667e5c59a69a0be097ffe89ceec755dcf406b09bb588e0dbf951a1ccfe9d",
+   "paginas": 30
+  },
+  {
+   "mes": "2019-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2019/201904_es.pdf",
+   "utc": "2026-12-29T22:09:45Z",
+   "http": 200,
+   "bytes": 1370357,
+   "sha256": "a704f39fd5b9d9eb3803ff24e21819e69421b9163435b96ebcba06c27e0e1e80",
+   "paginas": 37
+  },
+  {
+   "mes": "2019-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2019/201907_es.pdf",
+   "utc": "2026-12-29T22:09:53Z",
+   "http": 200,
+   "bytes": 3864278,
+   "sha256": "ddc946da0827ddecf9b58d489d0121adf77ccdaa3351b5718522e582ccb575e0",
+   "paginas": 37
+  },
+  {
+   "mes": "2019-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2019/201910_es.pdf",
+   "utc": "2026-12-29T22:10:01Z",
+   "http": 200,
+   "bytes": 3746884,
+   "sha256": "4abf940b83e14b13d614b8d2593170847bdcc25bf2c1c7e4a8ee73efcccc80bb",
+   "paginas": 30
+  },
+  {
+   "mes": "2020-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2020/202001_es.pdf",
+   "utc": "2026-12-29T22:10:08Z",
+   "http": 200,
+   "bytes": 2913803,
+   "sha256": "43f0a29f75423117a5d2d323e5650b027bb6cff2b6a444375c7f7da1b405619c",
+   "paginas": 36
+  },
+  {
+   "mes": "2020-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2020/202004_es.pdf",
+   "utc": "2026-12-29T22:10:16Z",
+   "http": 200,
+   "bytes": 3234873,
+   "sha256": "293beefd8e313ce37353667db32a3f324bb3acf3729690b5c5998bff0278c633",
+   "paginas": 35
+  },
+  {
+   "mes": "2020-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2020/202007_es.pdf",
+   "utc": "2026-12-29T22:10:24Z",
+   "http": 200,
+   "bytes": 3140700,
+   "sha256": "690cc6b73bc0bebfab4274055fff49fcb81de9b0ef38e827b3f44323ce038e61",
+   "paginas": 36
+  },
+  {
+   "mes": "2020-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2020/202010_es.pdf",
+   "utc": "2026-12-29T22:10:32Z",
+   "http": 200,
+   "bytes": 3597310,
+   "sha256": "ae7934279690461b73c4b4c7e97adf22c4763d5405fa4a96f3cbff351031c0c8",
+   "paginas": 30
+  },
+  {
+   "mes": "2021-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2021/202101_es.pdf",
+   "utc": "2026-12-29T22:10:42Z",
+   "http": 200,
+   "bytes": 40283893,
+   "sha256": "97d39f551a049c4dce9d47a1bfedd52e879fcc023af98866c163f0a271a091f5",
+   "paginas": 41
+  },
+  {
+   "mes": "2021-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2021/202104_es.pdf",
+   "utc": "2026-12-29T22:11:00Z",
+   "http": 200,
+   "bytes": 2987163,
+   "sha256": "2a137283f78f24121fa84e550ea0d6b25c291ed71685fb15416c16825df307a1",
+   "paginas": 36
+  },
+  {
+   "mes": "2021-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2021/202107_es.pdf",
+   "utc": "2026-12-29T22:11:07Z",
+   "http": 200,
+   "bytes": 70031472,
+   "sha256": "3def864aca461fc7f985bea079db5c52ee13da95450eca1eb6244f36663c04d2",
+   "paginas": 40
+  },
+  {
+   "mes": "2021-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2021/202110_es.pdf",
+   "utc": "2026-12-29T22:11:32Z",
+   "http": 200,
+   "bytes": 71608016,
+   "sha256": "14d26882df9a748d802a909c0aa3b317ea95c998e0debfb109a0be1952bf8b3d",
+   "paginas": 40
+  },
+  {
+   "mes": "2022-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2022/202201_es.pdf",
+   "utc": "2026-12-29T22:12:00Z",
+   "http": 200,
+   "bytes": 69196288,
+   "sha256": "cf5f71bd93210392529cfd569fc2f995330ea247e6a5f6f2006baa2854549d23",
+   "paginas": 39
+  },
+  {
+   "mes": "2022-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2022/202204_es.pdf",
+   "utc": "2026-12-29T22:12:24Z",
+   "http": 200,
+   "bytes": 68340458,
+   "sha256": "dbb8418c24b3c6aee6212c5d4542ed4abe407edfd88d55f68b64b5d8209580ce",
+   "paginas": 40
+  },
+  {
+   "mes": "2022-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2022/202207_es.pdf",
+   "utc": "2026-12-29T22:12:49Z",
+   "http": 200,
+   "bytes": 68427205,
+   "sha256": "42ebf06d69aae5212870b32cd7c3568de1f27e1af8084b2b3458fe0fc15e4508",
+   "paginas": 41
+  },
+  {
+   "mes": "2022-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2022/202210_es.pdf",
+   "utc": "2026-12-29T22:13:14Z",
+   "http": 200,
+   "bytes": 73884508,
+   "sha256": "a52993c05bea5bf3187f9541afc0edf0b65adfba2810b18bc506022d83386c23",
+   "paginas": 40
+  },
+  {
+   "mes": "2023-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2023/202301_es.pdf",
+   "utc": "2026-12-29T22:13:41Z",
+   "http": 200,
+   "bytes": 71506178,
+   "sha256": "b22420a8048ef62a2aaf2f607d627c7671c8e6ae67fd334b313acf53ad9d8542",
+   "paginas": 40
+  },
+  {
+   "mes": "2023-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2023/202304_es.pdf",
+   "utc": "2026-12-29T22:14:06Z",
+   "http": 200,
+   "bytes": 67500220,
+   "sha256": "4c3f96f3bc6d1957d104512e58f8b4c0dbb258f01c354abfb92389194d182b35",
+   "paginas": 39
+  },
+  {
+   "mes": "2023-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2023/202307_es.pdf",
+   "utc": "2026-12-29T22:14:31Z",
+   "http": 200,
+   "bytes": 69874767,
+   "sha256": "5dbc6e94d53fc9a7c65e4355dc3aa46bf2b7119f7bff0feab1c6270573a40cf6",
+   "paginas": 38
+  },
+  {
+   "mes": "2023-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2023/202310_es.pdf",
+   "utc": "2026-12-29T22:14:56Z",
+   "http": 200,
+   "bytes": 73863462,
+   "sha256": "bad9028c95db4eb02d8d878a503f624e3cb5b5e14b2ef8ffdb9dd6c1c822660d",
+   "paginas": 42
+  },
+  {
+   "mes": "2024-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2024/202401_es.pdf",
+   "utc": "2026-12-29T22:15:23Z",
+   "http": 200,
+   "bytes": 71249827,
+   "sha256": "585844bd1f7ded9895f69cf752782d0474bb4df15565fdf9bb5a84717781adc3",
+   "paginas": 40
+  },
+  {
+   "mes": "2024-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2024/202404_es.pdf",
+   "utc": "2026-12-29T22:15:49Z",
+   "http": 200,
+   "bytes": 1625371,
+   "sha256": "776677edf543ca4fbd4878216ec860876274c673257cde62d0432fb4d99b0cb2",
+   "paginas": 17
+  },
+  {
+   "mes": "2024-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2024/202407_es.pdf",
+   "utc": "2026-12-29T22:15:56Z",
+   "http": 200,
+   "bytes": 69481573,
+   "sha256": "7205d285cb348fb20e8bba9b876711d35b88f5acf742c51185f14544059cc168",
+   "paginas": 40
+  },
+  {
+   "mes": "2024-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2024/202410_es.pdf",
+   "utc": "2026-12-29T22:16:21Z",
+   "http": 200,
+   "bytes": 73467018,
+   "sha256": "f11a5a182be81a97e906d0d2acb1deddc082f6f9eb0350905627e17bb7901e45",
+   "paginas": 40
+  },
+  {
+   "mes": "2025-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2025/202501_es.pdf",
+   "utc": "2026-12-29T22:16:48Z",
+   "http": 200,
+   "bytes": 73412648,
+   "sha256": "20a27a87dc0d1549d4beee7a5658d1b02a583aef65813d152023188cad937562",
+   "paginas": 42
+  },
+  {
+   "mes": "2025-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2025/202504_es.pdf",
+   "utc": "2026-12-29T22:17:16Z",
+   "http": 200,
+   "bytes": 69658567,
+   "sha256": "5b7598f4a1e5cf98881a3b2c1cb6461b8e0dfaba8d35be99152cd6bf1b5bfa4b",
+   "paginas": 42
+  },
+  {
+   "mes": "2025-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2025/202507_es.pdf",
+   "utc": "2026-12-29T22:17:40Z",
+   "http": 200,
+   "bytes": 70055620,
+   "sha256": "2aeb8082c12775899471d63f629037bc6b3e3276c7f9140211884c5067384543",
+   "paginas": 42
+  },
+  {
+   "mes": "2025-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2025/202510_es.pdf",
+   "utc": "2026-12-29T22:18:06Z",
+   "http": 200,
+   "bytes": 71206179,
+   "sha256": "86313a21b1965be23b4113be7c4bfda6df67a4a8c6874e5a911c3eb9ebee2cb7",
+   "paginas": 42
+  },
+  {
+   "mes": "2026-01",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2026/202601_es.pdf",
+   "utc": "2026-12-29T22:18:32Z",
+   "http": 200,
+   "bytes": 75196812,
+   "sha256": "339b25099089327fe6168ae52a215bb37d48bf88a74bce96cea3004012366b11",
+   "paginas": 43
+  },
+  {
+   "mes": "2026-04",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2026/202604_es.pdf",
+   "utc": "2026-12-29T22:18:58Z",
+   "http": 200,
+   "bytes": 68272184,
+   "sha256": "7855eecd9cad6a3d5314d664fd2aa5ec4faf61aef84ac91ed9bc3034aad0499a",
+   "paginas": 42
+  },
+  {
+   "mes": "2026-07",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2026/202607_es.pdf",
+   "utc": "2026-12-29T22:19:25Z",
+   "http": 200,
+   "bytes": 68668033,
+   "sha256": "1ff178cacbdbd0255bff56fb84354ffbe34b414415acad5d3f2f42b943cb753a",
+   "paginas": 42
+  },
+  {
+   "mes": "2026-10",
+   "url": "https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/2026/202610_es.pdf",
+   "utc": "2026-12-29T22:19:49Z",
+   "http": 200,
+   "bytes": 70866320,
+   "sha256": "4229251413c339e0a828a4981755ab398e84b0163fae084dbb567d8eb0aa9ea0",
+   "paginas": 42
+  }
+ ]
+}
