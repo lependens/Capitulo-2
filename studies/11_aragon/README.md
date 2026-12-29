@@ -1,6 +1,6 @@
 # Estudio 11: Aragón a ciegas
 
-Estado: **PLAN** (2026-12-29). Los criterios se congelan al fusionar el PR que los crea: [`config/thresholds_v11.json`](../../config/thresholds_v11.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **CRITERIOS CONGELADOS** (2026-12-29, PR #341), sin ejecutar: [`config/thresholds_v11.json`](../../config/thresholds_v11.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
