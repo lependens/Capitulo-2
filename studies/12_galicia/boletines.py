@@ -132,7 +132,7 @@ def lineas(palabras, margen=4):
 
 
 def leer_fila(linea):
-    """(nombre, viento por debajo de 10 m, {variable: si/sin datos/no mide}) o None si no es una fila de estacion."""
+    """(nombre, viento por debajo de la altura de la nota (se supone 10 m; el numero esta tapado), {variable: si/sin datos/no mide}) o None si no es una fila de estacion."""
     m = FILA.match(re.sub(r"(?<=[a-zñ])N(?= )", " N", linea.strip()))  # «HérculesN N N…»: nombre pegado
     if not m:
         return None
