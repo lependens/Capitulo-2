@@ -21,6 +21,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from openmeteo_et0 import utm  # noqa: E402
+
 DATA = HERE / "data"
 S07 = ROOT / "studies/07_validacion_externa"
 CATALOGO_ALL = DATA / "catalogo_estaciones.csv"      # las 81 de A, CS y V
@@ -46,14 +49,26 @@ d07 = _load("e10_datos07", S07 / "datos.py")
 cat06 = d07.cat06
 
 
-def filas(body, regiones, fechas):
-    """build_rows del 06 con otras provincias y otras fechas de prefiltro (se restauran al salir)."""
+def filas(body, regiones, fechas, corregidas=None):
+    """build_rows del 06 con otras provincias y otras fechas de prefiltro (se restauran al salir).
+
+    Correccion del 2026-12-29: donde los grados y las UTM del catalogo difieren mas de 1 km, valen las UTM. Las
+    columnas *_catalog conservan el texto original. corregidas: diccionario donde se anotan.
+    """
     antes = cat06.REGIONS, cat06.LAST_INSTALL, cat06.FIRST_BAJA
     try:
         cat06.REGIONS, cat06.LAST_INSTALL, cat06.FIRST_BAJA = regiones, *fechas
-        return cat06.build_rows(body)
+        rows = cat06.build_rows(body)
     finally:
         cat06.REGIONS, cat06.LAST_INSTALL, cat06.FIRST_BAJA = antes
+    reg = {str(r.get("Codigo", "")).strip().upper(): r for r in cat06.records(body)}
+    for r in rows:
+        lat, lon, aviso = utm.coordenadas(reg[r["station_code"]], cat06.dms)
+        if aviso:
+            r["latitude_deg"], r["longitude_deg_derived"] = f"{lat:.4f}", f"{lon:.4f}"
+            if corregidas is not None:
+                corregidas[r["station_code"]] = aviso
+    return rows
 
 
 def leer(p):
@@ -63,11 +78,12 @@ def leer(p):
 
 def cmd_catalogo():
     body, meta = cat06.load_raw()
-    cv = filas(body, REGION_A, FECHAS_A)
+    corregidas = {}
+    cv = filas(body, REGION_A, FECHAS_A, corregidas)
     if len(cv) != N_CV:
         raise SystemExit(f"se esperaban {N_CV} estaciones de A, CS y V y salen {len(cv)}")
     ya07 = {r["station_code"] for r in leer(d07.CATALOGO)}
-    b = [r for r in filas(body, REGION_B, FECHAS_B) if r["prefiltro"] and r["station_code"] not in ya07]
+    b = [r for r in filas(body, REGION_B, FECHAS_B, corregidas) if r["prefiltro"] and r["station_code"] not in ya07]
     cand = [r for r in cv if r["prefiltro"]] + b
     cat06.write_csv(CATALOGO_ALL, cv)
     cat06.write_csv(CANDIDATAS, cand)
@@ -76,6 +92,7 @@ def cmd_catalogo():
            "regiones": {**REGION_A, "parte_B_sin_calcular_en_el_07": REGION_B["CLM"]},
            "prefiltro_A": [x.isoformat() for x in FECHAS_A], "prefiltro_B": [x.isoformat() for x in FECHAS_B],
            "n": {"CV": len(cv), "CV_candidatas": sum(r["prefiltro"] for r in cv), "AB_CU_extra": len(b)},
+           "coordenadas_de_las_UTM": corregidas,
            "sha256": {p.name: sha(p) for p in (CATALOGO_ALL, CANDIDATAS)}}
     MANIFEST.write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(man["n"], indent=2), [r["station_code"] for r in b])
