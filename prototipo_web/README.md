@@ -242,6 +242,8 @@ Decisiones:
 5. **Marcador:** M\* no ha visto estas estaciones, así que «sin la estación» es el propio M\* y la IDW sin ella.
 6. **Media histórica:** PM del 07 recalculada con su `referencia.py` y Capitulo-1 `870f751`; recuentos idénticos a los publicados.
 
+**Pasos con fechas (director, 29-12): [`ACTIVAR_MURCIA_CLM.md`](ACTIVAR_MURCIA_CLM.md).** Propuesto para el domingo 3-1, sin esperar al 10, bajando los topes de descarga. El solape de cajas ya está resuelto (PR #319 y Mi riego). Lo que sigue es el plan original.
+
 **Para activarlas**, cuando acaben las descargas del 06.4, el 05.3 y el 10:
 1. Captura SIAR en el servidor (`servidor/README.md`), al menos dos noches antes.
 2. El director resuelve el solape de cajas de la v1 (abajo) y añade las entradas a `contrato_v1/regiones.json`.
