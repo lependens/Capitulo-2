@@ -41,6 +41,9 @@ class ContratoV1(unittest.TestCase):
         pen["puntos"] += [{**base[i % len(base)], "id": f"X{i}"} for i in range(1400)]
         (cls.d / "peninsula").mkdir()
         (cls.d / "peninsula/ultimo.json").write_text(json.dumps(pen), encoding="utf-8")
+        for z in ("murcia", "castilla_la_mancha"):                 # tampoco estan en el repo: la misma forma
+            (cls.d / z).mkdir()
+            (cls.d / z / "ultimo.json").write_text(json.dumps(pen), encoding="utf-8")
         cls.ix = P.publicar(cls.d)
         cls.conf = {r["id"]: r for r in json.loads(P.REGIONES.read_text(encoding="utf-8"))["regiones"]}
 
@@ -101,7 +104,7 @@ class ContratoV1(unittest.TestCase):
         leer = lambda u: self.leer(u.rsplit("/", 1)[1])                                        # noqa: E731
         f = date.fromisoformat(self.leer("baleares.json")["fecha_calculo"])
         self.assertEqual(P.comprobar("https://x/v1", f, leer), [])
-        self.assertEqual(len(P.comprobar("https://x/v1", f + timedelta(days=5), leer)), 2)      # datos viejos
+        self.assertEqual(len(P.comprobar("https://x/v1", f + timedelta(days=5), leer)), len(self.conf))  # datos viejos
 
     def test_cada_error_sale_de_un_estudio_que_existe(self):
         base = "https://github.com/lependens/Capitulo-2/blob/main/"
