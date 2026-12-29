@@ -15,6 +15,8 @@ Con cuidado: una peticion cada vez, 5 s de pausa; se para a los 5 fallos seguido
     python studies/12_galicia/recoger.py muestra    # lista de estaciones y 40 fechas (en Actions)
     python studies/12_galicia/recoger.py latencia   # una peticion: el dato de ayer, si ha salido (en Actions)
 
+    python studies/12_galicia/recoger.py diagnostico  # dos peticiones de ejemplo, con las cabeceras
+
 Codigos de validacion (documentacion de MeteoGalicia): 0 sin validar, 1 valido original, 2 sospechoso, 3 erroneo,
 5 valido interpolado, 9 no registrado.
 En data/muestra.csv.gz cada celda es ese codigo; vacia = la estacion no da ese parametro; «n» detras del codigo = la
@@ -44,6 +46,8 @@ FECHAS = [dt.date(a, m, 15) for a in range(2017, 2027) for m in (1, 4, 7, 10)]
 PAUSA_S = 5
 MAX_FALLOS = 5
 BLOQUEOS = (401, 403, 429)
+CABECERAS = ("Server", "Date", "Age", "Cache-Control", "Expires", "Last-Modified", "ETag", "Vary", "Via", "X-Cache",
+             "X-Cache-Hits", "X-Varnish", "Content-Type", "Retry-After")
 CAMPOS_ESTACION = ["idEstacion", "estacion", "concello", "provincia", "rede", "altitude", "lat", "lon", "utmx", "utmy"]
 SIN_VALOR = -9999
 
@@ -75,6 +79,9 @@ class Cliente:
         try:
             with self.abrir(urllib.request.Request(url, headers={"User-Agent": AGENTE}), timeout=120) as r:
                 crudo = r.read()
+                cab = getattr(r, "headers", None) or {}
+                fila["url_final"] = getattr(r, "url", url)
+                fila["cabeceras"] = {k: cab.get(k) for k in CABECERAS if cab.get(k)}
             fila.update(http=200, bytes=len(crudo), sha256=hashlib.sha256(crudo).hexdigest())
             datos = json.loads(crudo)
             if not isinstance(datos, dict) or clave not in datos:
@@ -204,6 +211,27 @@ def muestra():
     print("peticiones:", c.peticiones, "parada:", error, flush=True)
 
 
+def diagnostico():
+    """Dos peticiones calcadas de los ejemplos de la documentacion: que fecha, estaciones y parametros devuelven y con
+    que cabeceras. Sin valores."""
+    c, out = Cliente(), []
+    ejemplos = [{"idEst": "10124,10050"},
+                {"idEst": "10124", "idParam": "PP_SUM_1.5m", "dataIni": "15/01/2017", "dataFin": "15/01/2017"}]
+    try:
+        for q in ejemplos:
+            r = c.pedir("datosDiariosEstacionsMeteo.action", "listDatosDiarios", **q)
+            f = filas(r or {})
+            out.append({"pedido": q, "fechas_devueltas": sorted({x["fecha"] for x in f}),
+                        "estaciones_devueltas": [x["idEstacion"] for x in f][:10], "parametros": codigos_que_hay(r)})
+    except Parada as e:
+        out.append({"parada": str(e)})
+    ruta = DATA / "diagnostico.json"
+    previo = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else []
+    previo.append({"utc": ahora(), "resultado": out, "peticiones": c.registro})
+    ruta.write_text(json.dumps(previo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(previo[-1], ensure_ascii=False, indent=1), flush=True)
+
+
 def _csv(fila):
     import io
     s = io.StringIO()
@@ -244,6 +272,8 @@ def latencia():
         fila["estado"] = "ok" if r else "fallo"
         if r:
             fila.update(recuento(filas(r), ayer))
+            if not fila["n_estaciones"]:
+                fila["estado"] = "otra_fecha" if filas(r) else "vacio"
     except Parada as e:
         fila["estado"] = "parada"
         print(e, flush=True)
@@ -258,4 +288,4 @@ def latencia():
 
 if __name__ == "__main__":
     DATA.mkdir(parents=True, exist_ok=True)
-    {"muestra": muestra, "latencia": latencia}[sys.argv[1]]()
+    {"muestra": muestra, "latencia": latencia, "diagnostico": diagnostico}[sys.argv[1]]()

@@ -10,6 +10,8 @@ on:
   repository_dispatch:
     types: [estudio12-inventario]
   workflow_dispatch:
+    inputs:
+      what: {description: "muestra, latencia o diagnostico", default: diagnostico}
   schedule:
     - cron: "23 0-12 30,31 12 *"
 
@@ -31,13 +33,15 @@ jobs:
           python-version: "3.12"
       - name: Recoger
         env:
-          PEDIDO: ${{ github.event.client_payload.what }}
+          PEDIDO: ${{ github.event.client_payload.what || inputs.what }}
           EVENTO: ${{ github.event_name }}
         run: |
           if [ "$EVENTO" = "schedule" ]; then
             if [ "$(date -u +%Y)" != "2026" ]; then echo "fuera de fecha"; exit 0; fi
             WHAT=latencia
-          elif [ "$PEDIDO" = "latencia" ]; then WHAT=latencia; else WHAT=muestra; fi
+          else
+            case "$PEDIDO" in muestra|latencia|diagnostico) WHAT="$PEDIDO";; *) echo "pedido desconocido"; exit 1;; esac
+          fi
           python -u studies/12_galicia/recoger.py "$WHAT"
       - name: Guardar
         if: always()
