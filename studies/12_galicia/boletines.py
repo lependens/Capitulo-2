@@ -190,6 +190,7 @@ def resumir(filas, lista):
         completos = {f["mes"] for f in suyas if all(f[k] == "si" for k in COLUMNAS)}
         alguno = {int(m[:4]) for m in completos}
         todos = {a for a in alguno if all(m in completos for m in meses if m.startswith(str(a)))}
+        tres = {a for a in alguno if sum(m.startswith(str(a)) for m in completos) >= 3}
         con_viento = [f for f in suyas if f["viento"] == "si"]
         out.append({"idEstacion": e["idEstacion"], "estacion": e["estacion"], "provincia": e["provincia"],
                     "altitud_m": e["altitude"], "boletines": len({f["mes"] for f in suyas}),
@@ -197,6 +198,7 @@ def resumir(filas, lista):
                     "viento_a_menos_de_10m": con_viento[-1]["viento_a_menos_de_10m"] if con_viento else "",
                     "anos_completos": " ".join(map(str, sorted(alguno))),
                     "cumpliria": int(cumple(e["altitude"], alguno)),
+                    "cumpliria_3_boletines": int(cumple(e["altitude"], tres)),
                     "cumpliria_todos_los_boletines": int(cumple(e["altitude"], todos))})
     return out
 

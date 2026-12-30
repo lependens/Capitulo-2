@@ -1,6 +1,6 @@
 # Inventario de MeteoGalicia (estudio 12, fase 0)
 
-Estado: **A MEDIAS (2026-12-29)**. Hechos la licencia y el mapa de las 167 estaciones. **Falta comprobar con datos diarios qué mide cada una** (los boletines mensuales, punto 6, orientan a unas 80 útiles)**:** esa tarde el servicio de datos diarios de MeteoGalicia no hacía caso a las consultas (punto 4). Por eso **todavía no se puede aplicar la regla de las 40 estaciones**.
+Estado: **A MEDIAS (2026-12-29)**. Hechos la licencia y el mapa de las 167 estaciones. **Falta comprobar con datos diarios qué mide cada una** (los boletines mensuales, punto 6, orientan a unas 67 útiles)**:** esa tarde el servicio de datos diarios de MeteoGalicia no hacía caso a las consultas (punto 4). Por eso **todavía no se puede aplicar la regla de las 40 estaciones**.
 
 **No se ha mirado ni guardado ningún valor** de temperatura, humedad, radiación, viento, ET0 ni balance hídrico: solo si el dato existe y su código de validación.
 
@@ -34,6 +34,7 @@ La regla del README («útil»: las cuatro variables, por debajo de 800 m, datos
 - **Muestra:** 15 de enero, abril, julio y octubre de 2017 a 2026 (40 fechas).
 - **Día completo:** temperatura máxima y mínima, humedad máxima y mínima, radiación (`IRD_SUM_1.5m`) y velocidad media del viento a 2 o a 10 m, todas en la misma fecha y con código **1 o 5** (válido).
 - **Año con datos:** al menos **1** día completo de los 4. Es la lectura literal, y la más generosa.
+- **Para decidir (director, 29-12, PR #351, antes de tener la muestra):** cuenta el año con **3 días completos de 4** (`util_3de4`). La de 1 día queda solo como referencia. Ver el [README](README.md).
 - **Al lado, siempre, para ver si cambia la decisión:** la misma cuenta pidiendo 3 de 4 y 4 de 4 días, y admitiendo también los códigos 0 y 2.
 - **Altitud:** la de MeteoGalicia. Tramos: menos de 200, 200–399, 400–599, 600–799 y 800 m o más.
 - **Costa:** distancia a Natural Earth 1:10 m, como en los estudios 06 y 07. Cerca: menos de 10 km; intermedia: de 10 a 30; lejos: más de 30.
@@ -77,6 +78,7 @@ Para la fase 1, según los boletines (punto 6): **Castro R. de Lea no mide vient
 - Se hicieron 48 peticiones en total. Las 46 al servicio de datos diarios se descartan: no son datos del inventario. Las 2 de la lista son válidas. Pruebas en [`diagnostico.json`](data/diagnostico.json).
 - **No se sabe la causa:** puede ser una avería o una forma de limitar las consultas. No hubo ninguna respuesta de bloqueo (401, 403 o 429).
 - No se ha probado a entrar por otra vía. El workflow lo reintenta solo el 30 y el 31 de diciembre, cada 3,5 horas como mínimo, con 3 peticiones por intento.
+- **30-12, 7:53 (hora peninsular):** primer reintento, 3 peticiones y el mismo fallo ([`intentos.csv`](data/intentos.csv)). Sigue sin haber bloqueo.
 - **Existe, según la lista oficial de parámetros diarios:** temperatura y humedad máximas y mínimas, irradiación global y viento medio a 2 m y a 10 m. Qué estaciones lo tienen no está comprobado.
 
 ## 5. A diario: pendiente
@@ -91,18 +93,18 @@ Se medirá el 30 y el 31 por la mañana, si el servicio vuelve a responder bien.
 
 **Cómo se ha leído.** Un programa cambia cada número por una «N» antes de guardar nada; los PDF no se conservan. La tabla distingue «no se mide» de «no hay datos» y marca con un asterisco el viento medido a menor altura.
 
-**Resultado.** Misma definición que en el punto 2, con boletines en lugar de días: año con datos = al menos un boletín con temperatura, humedad, radiación y viento.
+**Resultado.** Boletines en lugar de días. La columna que se parece a la regla para decidir es la de **3 boletines completos al año**. Es prudente: 2019 no puede contar, porque solo hay 2 boletines con tabla.
 
-| Provincia | Cumplirían la regla | Pidiendo todos los boletines del año |
-|---|---|---|
-| A Coruña | 23 | 22 |
-| Lugo | 20 | 20 |
-| Ourense | 12 | 11 |
-| Pontevedra | 25 | 21 |
-| **Total** | **80** | **74** |
+| Provincia | **3 boletines al año** | 1 boletín al año | Todos los del año |
+|---|---|---|---|
+| A Coruña | **22** | 23 | 22 |
+| Lugo | **16** | 20 | 20 |
+| Ourense | **12** | 12 | 11 |
+| Pontevedra | **17** | 25 | 21 |
+| **Total** | **67** | 80 | 74 |
 
 - **Apunta a bastante más de 40, y a más de 5 por provincia.**
-- **Las otras 63 por debajo de 800 m:** 12 no salen en los boletines (son las 12 colaboradoras: de ellas no se sabe nada), 27 nunca tienen las cuatro variables (en la mayoría falta la radiación) y 24 tienen pocos años (en 23, los datos completos empiezan en 2019 o después).
+- **Las 63 por debajo de 800 m que no llegan ni con 1 boletín al año:** 12 no salen en los boletines (son las 12 colaboradoras: de ellas no se sabe nada), 27 nunca tienen las cuatro variables (en la mayoría falta la radiación) y 24 tienen pocos años (en 23, los datos completos empiezan en 2019 o después).
 - **Viento:** de las 80, 20 llevan el asterisco de «mide por debajo de» cierta altura y 60 no. Se supone que esa altura es 10 m, pero **no está comprobado**: el programa tapó también ese número. La altura real de cada una se verá con los datos diarios. SIAR mide a 2 m.
 
 **Límites.** Un valor mensual no dice cuántos días faltan ni su código de validación, y solo se han mirado 4 meses por año. Los nombres se cruzaron con la lista actual: 13 estaciones de los boletines ya no están en ella y no se cuentan. Detalle: [`boletines_estaciones.csv`](data/boletines_estaciones.csv) y [`boletines.csv`](data/boletines.csv).
