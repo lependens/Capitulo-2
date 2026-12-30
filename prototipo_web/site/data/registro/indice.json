@@ -386,5 +386,22 @@
    "IB11"
   ],
   "sha256": "93921d2a0b3c81942615a05a6b6b6b72d3b86bf45e4ff799bc1b37b3f28b9cc6"
+ },
+ {
+  "emision": "2026-12-30",
+  "fichero": "2026-12-30.json",
+  "puntos": 209,
+  "estaciones": [
+   "IB01",
+   "IB02",
+   "IB03",
+   "IB04",
+   "IB05",
+   "IB06",
+   "IB08",
+   "IB10",
+   "IB11"
+  ],
+  "sha256": "03d943af55c84f3ea22533efdbc48dd05b5210f648ce0acb379231bac449603f"
  }
 ]
