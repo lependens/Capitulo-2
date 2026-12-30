@@ -1,0 +1,135 @@
+{
+ "_comment": "Criterios del estudio 13 (Navarra, Castilla y León y Madrid). Se congelan al fusionar el PR que los crea, con permiso expreso de Josep (2026-12-30), ANTES de calcular o mirar ninguna ET0 de las tres regiones. Lo conocido: los resultados del 06.1, el 07 y el 07.1; de estas regiones, solo los metadatos del catálogo SIAR y, de Madrid, cuántas filas por año hay ya en Capitulo-1. Los resultados de la Comunitat Valenciana (10) y Aragón (11) no se conocen y no cambian estos criterios.",
+ "version": "13",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "question": "¿Se puede ofrecer la ET0 de la semana pasada en Navarra, en Castilla y León y en Madrid, con el modelo de la península sin reentrenar y con el error que ya anunciamos?",
+ "relacion_con_el_11": "Mismo diseño que thresholds_v11.json (Aragón): métodos, métrica, umbrales y estadística. Lo que cambia está en «cambios_respecto_al_11».",
+ "cambios_respecto_al_11": [
+  "Tres regiones, y cada una se decide por separado, con sus estaciones. Nunca se juntan para que una apruebe.",
+  "Madrid tiene 7 estaciones: es descriptiva y tiene su propia regla (A7).",
+  "La red incluye también las estaciones de Aragón.",
+  "El control web-API es el del estudio 11; aquí solo se repite si aquel no se cumple o si la web de SiAR vuelve a cambiar."
+ ],
+ "regions": {
+  "NAV": {
+   "prefixes": [
+    "NA"
+   ],
+   "candidatas": 27,
+   "papel": "confirmatoria"
+  },
+  "CYL": {
+   "prefixes": [
+    "AV",
+    "BU",
+    "LE",
+    "P (seguido de dígitos)",
+    "SA",
+    "SG",
+    "SO",
+    "VA",
+    "ZA"
+   ],
+   "candidatas": 56,
+   "papel": "confirmatoria"
+  },
+  "MAD": {
+   "prefixes": [
+    "M (seguido de dígitos)"
+   ],
+   "candidatas": 7,
+   "papel": "descriptiva"
+  }
+ },
+ "start": "Se calcula cuando el estudio 11 esté cerrado: la red usa la ET0 de Aragón, y nadie debe abrirla antes de que el 11 la examine",
+ "reference": "PM_FAO56_V1 con el procedimiento del 06, el 07 y el 10 (referencia.py), sobre datos_siar_v3 de Capitulo-1, con commit y SHA256. No se calcula desde el CSV del recolector: se espera a que cada región esté importada y publicada allí, como las demás regiones",
+ "controles_previos": {
+  "baleares": "El mismo camino reproduce la referencia de Baleares (<= 0,005 mm/día)",
+  "cadena": "Con las estaciones de Murcia y Castilla-La Mancha, el código reproduce el MAE semanal de M* del 07 (8,61 % y 9,67 %) antes de abrir la PM de estas regiones",
+  "web_y_api": "Vale el del estudio 11 (mismo recolector). Si no se cumplió, o si la web de SiAR ha cambiado desde entonces, se repite aquí con 3 estaciones por región y 30 días, semilla 20261126 y los mismos límites"
+ },
+ "stations": {
+  "candidatas": "Las del catálogo SIAR guardado por el 06 (SHA256 031467e7...115d) dadas de alta hasta el 2023-03-07 y sin baja o con baja desde el 2022-10-27: 27 de Navarra, 56 de Castilla y León y 7 de Madrid. P103 (alta en 2024) no puede cumplir la regla",
+  "inclusion": "Al menos 3 años con >= 300 días de PM válida en 2020-2025, QA distinto de FAIL y sin las 'bajo plástico'. La lista se publica en main con su SHA256 ANTES de calcular ninguna métrica",
+  "minimum": "Una región con menos de 20 estaciones incluidas pasa a descriptiva y se le aplica A7",
+  "coordenadas": "Regla del estudio 10 (src/openmeteo_et0/utm.py): si grados y UTM difieren más de 1 km, valen las UTM. En estas tres regiones coinciden todas (comprobado el 2026-12-30)",
+  "limpieza": "No se excluye a nadie por su error. Se informa qué estaciones marcan los detectores Q1 (vecinas) y Q3 (EtPMon) del 06.1, y se repite sin ellas como sensibilidad",
+  "LE08": "Sahagún, de baja en octubre de 2026: se pide aparte al recolector, como HU11 en el 11. Si no está en datos_siar_v3 al publicar la lista, se hace sin ella y se dice"
+ },
+ "test": [
+  "2020-01-01",
+  "2025-12-31"
+ ],
+ "confirmation_2026": [
+  "2026-01-01",
+  "2026-10-31"
+ ],
+ "methods": {
+  "OM": "ET0 de Open-Meteo archive sin corregir",
+  "MSTAR": "PRINCIPAL. M* del 06.1 (studies/06_1_limpieza_hgb/modelo/m_estrella.joblib, SHA256 16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154) sin reentrenar",
+  "IDW": "PM de la red del día, potencia 2; pool = lista limpia del 06.1 + incluidas del 07, del 10 (Comunitat Valenciana), del 11 (Aragón) y de este estudio, menos la evaluada",
+  "MEDIA": "0,5 x MSTAR + 0,5 x IDW: lo que serviría la web",
+  "OM_AHC": "Open-Meteo x coeficiente mensual del 06.1, transferido (comparador sencillo)",
+  "PM_vecina": "la estación del pool más cercana (lo que hace hoy quien usa SiAR)",
+  "PM_VIENTO": "INFORMATIVO. PM con los datos de Open-Meteo y el viento corregido con el cociente mensual SIAR/Open-Meteo de las 126 (PM_VIENTO_T del 07)",
+  "MSTAR_AMPLIO": "INFORMATIVO. La receta de M* entrenada en 2017-2019 con las 126 + Murcia + Castilla-La Mancha, como en el 10. No cambia lo que se sirve"
+ },
+ "metric_primary": "MAE de la suma semanal (lunes-domingo, 7 días en la cohorte común) en % de la suma semanal media de la PM, con las funciones del 07",
+ "secondary": "RMSE semanal, MAE y RMSE diarios, sesgo por estación, por franja de altitud, por tercio de viento y por distancia a la estación más cercana del pool",
+ "franjas": {
+  "altitud_m": [
+   [
+    0,
+    200
+   ],
+   [
+    200,
+    500
+   ],
+   [
+    500,
+    800
+   ],
+   [
+    800,
+    null
+   ]
+  ],
+  "viento": "Tercios de las estaciones incluidas de cada región (en Madrid no se hace), por su viento medio a 10 m de Open-Meteo archive en 2020-2025. Los cortes se publican antes de calcular ningún error",
+  "fuera_de_lo_visto": "Informativo: qué parte de los días supera el percentil 99 del viento medio diario con el que se entrenó M*, y el error en esos días"
+ },
+ "hypotheses": {
+  "H13_1": "por región confirmatoria: MSTAR - OM: IC 95 % < 0 en los dos bootstrap (corrige la rejilla)",
+  "H13_2": "por región confirmatoria: MAE semanal de MSTAR <= 11,0 % (1,25 x el 8,8 % del 06.1), en la estimación: vale el error que anunciamos",
+  "H13_3": "por región confirmatoria: MEDIA - IDW: IC 95 % < 0 en los dos bootstrap (la media aporta sobre la red)"
+ },
+ "rule": [
+  "A0. Las reglas A1-A6 se aplican a Navarra y a Castilla y León, cada una por su lado.",
+  "A1. H13_1 y H13_2 se cumplen: esa región se puede servir como «comprobada» para la ET0 de la semana pasada, con su propio error medido.",
+  "A2. H13_1 se cumple y H13_2 no: se puede servir como «experimental», con su error medido a la vista, si el del método servido es <= 15 %. Por encima no se sirve.",
+  "A3. H13_1 no se cumple: esa región no se sirve con este modelo.",
+  "A4. Se sirve MEDIA salvo que su MAE semanal sea mayor que el de MSTAR en la estimación; entonces, MSTAR. H13_3 no cambia la elección: dice si se puede afirmar que mejora a la red.",
+  "A5. Una franja de altitud o un tercio de viento se marca «sin error conocido» si tiene menos de 5 estaciones, si MSTAR no mejora a OM en la estimación o si el error del método servido pasa del 15 %.",
+  "A6. Si el tercio más ventoso conserva error conocido y su error supera en más de 2 puntos al de toda la región, se anuncia también su cifra.",
+  "A7. Madrid (y cualquier región con menos de 20 estaciones incluidas) no puede salir «comprobada». Se puede servir como «experimental», diciendo con cuántas estaciones se midió, si hay al menos 5, MSTAR mejora a OM en la estimación y el error del método servido es <= 15 %. Si no, no se sirve."
+ ],
+ "statistics": {
+  "principal": "Bootstrap de estaciones enteras, pareado, 2.000 réplicas, semilla 20261126, IC 95 %",
+  "comprobacion": "Bootstrap jerárquico (estaciones y, dentro, años). Se cumple solo si los dos IC quedan del mismo lado de 0",
+  "por_anio": "Se informa en cuántos de los 6 años se mantiene el signo y el resultado quitando un año cada vez",
+  "influencia": "Se rehace cada veredicto quitando una estación y cada pareja de estaciones. Si una o dos lo sostienen, se dice en la primera línea del informe",
+  "intervalo_de_H13_2": "Se informa el IC 95 % del MAE semanal de MSTAR, sin decidir con él"
+ },
+ "sensitivities": [
+  "sin las marcadas por Q1 o Q3 (ni evaluadas ni en la red)",
+  "solo con la red de la propia región (sin las vecinas de otras comunidades)"
+ ],
+ "caveats": [
+  "La PM es una referencia calculada con la estación SiAR, no una medida de la evapotranspiración.",
+  "Las estaciones están en zonas regables: no se comprueba la montaña.",
+  "Castilla y León es alta: 26 de sus 56 candidatas están a 800 m o más, y M* aprendió con solo 7 estaciones a esa altura. En Castilla-La Mancha, por encima de 800 m el error fue del 13,7 % (07.1).",
+  "Las estaciones de una región comparten el tiempo de cada semana: los IC pueden salir algo estrechos.",
+  "No se evalúan ni la previsión ni la lluvia: hasta que se comprueben, salen sin error conocido.",
+  "Los puntos «sin error conocido» por viento exigen calcular el viento medio de la rejilla antes de servir la región."
+ ]
+}
