@@ -21,6 +21,7 @@ def carga(nombre):
 R = carga("recoger")
 S = carga("situar")
 B = carga("boletines")
+P = carga("publicacion")
 
 
 def respuesta(medidas, fecha="2017-01-15T00:00:00"):
@@ -111,6 +112,52 @@ class Boletines(unittest.TestCase):
         self.assertTrue(B.cumple(799, {2017, 2018, 2020, 2021, 2022}))
         self.assertFalse(B.cumple(800, {2017, 2018, 2020, 2021, 2022}))
         self.assertFalse(B.cumple(10, {2017, 2020, 2021, 2022, 2026}))
+
+
+class Publicacion(unittest.TestCase):
+    PS = ["TA_MAX_1.5m", "TA_MIN_1.5m", "HR_MAX_1.5m", "HR_MIN_1.5m", "IRD_SUM_1.5m", "VV_AVG_2m"]
+
+    def resp(self, *dias):
+        return {"listDatosDiarios": [respuesta([medida(p, 1, 777) for p in self.PS], d + "T00:00:00")
+                                     ["listDatosDiarios"][0] for d in dias]}
+
+    def test_clasifica(self):
+        ayer = dt.date(2027, 1, 2)
+        e = lambda r: P.clasificar(r, ayer)["estado"]
+        self.assertEqual(e(self.resp("2027-01-01", "2027-01-02")), "ayer disponible")
+        self.assertEqual(e(self.resp("2027-01-01")), "ayer no publicado")
+        self.assertEqual(e(self.resp("2027-01-03")), "fallo: otra fecha")
+        self.assertEqual(e({"listDatosDiarios": []}), "fallo: vacia")
+        self.assertEqual(e(None), "fallo: sin respuesta")
+        self.assertNotIn("777", json.dumps(P.clasificar(self.resp("2027-01-02"), ayer)))
+
+    def test_vigila_a_su_hora_y_repite_solo_si_falla(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        ruta, P.RUTA = P.RUTA, Path(d.name) / "p.csv"
+        self.addCleanup(lambda: setattr(P, "RUTA", ruta))
+        t = [dt.datetime(2026, 12, 31, 23, 0, tzinfo=dt.timezone.utc)]
+        def dormir(s):
+            t[0] += dt.timedelta(seconds=s)
+        res = [{"listDatosDiarios": []}, self.resp("2026-12-30"), self.resp("2026-12-30", "2026-12-31")]
+        urls = []
+        def abrir(req, timeout):
+            urls.append(req.full_url)
+            return io.BytesIO(json.dumps(res[len(urls) - 1]).encode())
+        c = R.Cliente(abrir=abrir, dormir=dormir, parada=Path(d.name) / "x.json")
+        P.vigilar(reloj=lambda: t[0], dormir=dormir, cliente=c)
+        f = P.leer()
+        self.assertEqual([(x["prevista_utc"][11:16], x["intento"], x["estado"]) for x in f], [
+            ("00:30", "1", "fallo: vacia"), ("00:30", "2", "ayer no publicado"), ("02:30", "1", "ayer disponible")])
+        self.assertIn("dataIni=30%2F12%2F2026&dataFin=31%2F12%2F2026", urls[0])
+        self.assertEqual(Path("/tmp/queda").read_text(), "si")
+        dias, n = P.resumen(f)
+        self.assertEqual((n["consultas_hechas"], n["fallos_al_primer_intento"], n["fallos_tambien_al_segundo"]), (2, 1, 0))
+        self.assertTrue(dias[0]["primera_publicado"])
+
+    def test_calendario(self):
+        self.assertEqual(len(P.previstas()), 56)
+        self.assertIsNone(P.siguiente(dt.datetime(2027, 1, 8, tzinfo=dt.timezone.utc), set()))
 
 
 class Situar(unittest.TestCase):
