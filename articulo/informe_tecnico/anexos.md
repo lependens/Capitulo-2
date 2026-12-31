@@ -144,4 +144,4 @@ python studies/05_1_lluvia_kc_dual/report.py
 python articulo/informe_tecnico/scripts/inventario.py
 ```
 
-Cada estudio guarda `results/run_manifest.json` con el SHA256 de sus entradas y criterios, y las versiones de las librerías (Python 3.13, numpy 2.5, pandas 3.0, scikit-learn 1.9).
+Cada estudio guarda `results/run_manifest.json` con el SHA256 de sus entradas y criterios, y las versiones de las librerías (Python 3.13.18, NumPy 2.5.3, pandas 3.0.5 y, donde se usa, scikit-learn 1.9.1).
