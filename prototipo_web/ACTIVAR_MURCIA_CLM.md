@@ -1,6 +1,6 @@
 # Activar Murcia y Castilla-La Mancha: pasos
 
-Preparado el 2026-12-29. **Nada de esto está hecho todavía.** Detalle técnico: [`README.md`](README.md), «Murcia y Castilla-La Mancha», y [`servidor/README.md`](servidor/README.md).
+Preparado el 2026-12-29. **Hecho el 31-12:** O1 con 28 días, lluvia descargada y captura SIAR instalada en el servidor. Faltan las noches de captura y los pasos del domingo y el lunes. Detalle técnico: [`README.md`](README.md), «Murcia y Castilla-La Mancha», y [`servidor/README.md`](servidor/README.md).
 
 El domingo 3 se enciende el cálculo. **La app no enseña las regiones hasta el lunes 4**, con el primer cálculo comprobado.
 
