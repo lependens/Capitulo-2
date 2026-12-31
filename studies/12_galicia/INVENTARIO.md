@@ -102,7 +102,7 @@ Admitir también los códigos 0 y 2 no cambia nada. El recuento se ha repetido c
 - Castro R. de Lea (a 0,2 km de LU01) no da viento.
 - Monforte (a 1,9 km de LU02) da las cuatro variables desde 2019. No está entre las 79, así que usarla no gasta ninguna del examen.
 - Las demás vecinas con las cuatro variables: Marroxo a 3,7 km (314 m más alta que LU02), Rozas a 5,0 km de LU01 (solo de 2017 a 2020 en la muestra) y el resto a 11 km o más.
-- **Aviso:** el servicio diario da también A Capela, Boimorto, Castro de Rei y Monforte-CFEA (19061 a 19064), con los mismos nombres que las 4 de SIAR. No están en la lista de MeteoGalicia y no se cuentan. Están a entre 20 y 190 m de ellas y miden el viento a 2 m: **casi seguro son las mismas estaciones**, no una medida independiente. No sirven para comparar los sensores de las dos redes; hay que confirmarlo antes de la fase 1.
+- **Aviso:** el servicio diario da también A Capela, Boimorto, Castro de Rei y Monforte-CFEA (19061 a 19064), con los mismos nombres que las 4 de SIAR. No están en la lista de MeteoGalicia y no se cuentan. Están a entre 20 y 190 m de ellas y miden el viento a 2 m: **son las mismas estaciones** (confirmado en el punto 7), no una medida independiente. No sirven para comparar los sensores de las dos redes.
 
 **Qué pasó con el servicio.** El 29 y el 30 ignoraba las consultas y devolvía el día en curso de una sola estación ([`diagnostico.json`](data/diagnostico.json), [`intentos.csv`](data/intentos.csv)). El 31 respondió por fecha, pero de forma irregular: varias fechas llegaron vacías a la primera y bien a la segunda. No se sabe la causa. Nunca hubo respuesta de bloqueo. Ninguna fila vale si su fecha no es la pedida.
 
@@ -117,7 +117,7 @@ Solo hay dos consultas, las dos del 31-12 y sobre el dato del día 30 ([`latenci
 | 8:23 | nada. **No prueba que no estuviera publicado:** esa mañana el servicio también devolvía vacías fechas antiguas |
 | 16:30 | 171 estaciones, 122 con las cuatro variables, con código 1 (válido); en una, algún dato con código 2 (sospechoso) |
 
-Lo único seguro es que **a las 16:30 del día siguiente ya estaba**. El prompt pedía dos días distintos y no se ha conseguido. Hay que medirlo mejor antes de la fase 4, junto con la fiabilidad del servicio. El cron temporal se ha quitado.
+Lo único seguro es que **a las 16:30 del día siguiente ya estaba**. El prompt pedía dos días distintos y no se ha conseguido. El cron temporal se ha quitado. **Se está midiendo del 1 al 7 de enero de 2027** con [`publicacion.py`](publicacion.py): 8 consultas al día, y anteayer como control para distinguir «no publicado» de «el servicio falla».
 
 ## 6. Orientación con los boletines mensuales (29-12, a petición del director)
 
@@ -142,3 +142,21 @@ Lo único seguro es que **a las 16:30 del día siguiente ya estaba**. El prompt 
 - **Viento:** de las 80, 20 llevan el asterisco de «mide por debajo de» cierta altura y 60 no. Se supone que esa altura es 10 m, pero **no está comprobado**: el programa tapó también ese número. La altura real de cada una está en el punto 4. SIAR mide a 2 m.
 
 **Límites.** Un valor mensual no dice cuántos días faltan ni su código de validación, y solo se han mirado 4 meses por año. Los nombres se cruzaron con la lista actual: 13 estaciones de los boletines ya no están en ella y no se cuentan. Detalle: [`boletines_estaciones.csv`](data/boletines_estaciones.csv) y [`boletines.csv`](data/boletines.csv).
+
+## 7. Las 19061 a 19064 son las 4 estaciones de SIAR (31-12)
+
+Solo con coordenadas y metadatos, sin comparar ningún valor:
+
+| MeteoGalicia | SIAR | Distancia | Instalación en SIAR | Primer día con datos en MeteoGalicia |
+|---|---|---|---|---|
+| 19061 A Capela | C01 A Capela | 44 m | 2005-07-05 | 2005-07-05 |
+| 19062 Boimorto | C02 Boimorto | 23 m | 2005-07-06 | 2005-07-06 |
+| 19063 Castro De Rei | LU01 Castro de Rei | **188 m** | 2005-07-05 | 2005-07-05 |
+| 19064 Monforte-CFEA | LU02 Monforte de Lemos | 23 m | 2005-07-06 | 2005-07-06 |
+
+- **La fecha es la prueba más fuerte:** coincide el día exacto en las cuatro. Se pidió del 25 de junio al 20 de julio de 2005 ([`origen_19061_19064.json`](data/origen_19061_19064.json)); una estación con datos anteriores a esa ventana habría salido desde el primer día.
+- Coinciden también el concello y la altura del viento (2 m). Tienen las cuatro variables desde el primer día y las cuatro faltan en la lista oficial de MeteoGalicia.
+- **Castro de Rei, un matiz:** MeteoGalicia le pone exactamente las coordenadas de su propia Castro R. de Lea (10146), a 188 m de las que da SIAR. No es la 10146, que no mide viento. Una de las dos fuentes tiene la posición aproximada; no se sabe cuál.
+- **No comprobado:** ninguna de las dos redes lo dice por escrito en lo que se ha consultado.
+
+**Para la fase 1:** no aportan una medida independiente ni pueden entrar en el examen a ciegas como estaciones de MeteoGalicia. La única pareja independiente y cercana con las cuatro variables desde 2019 es Monforte (10171), a 1,9 km de LU02.
