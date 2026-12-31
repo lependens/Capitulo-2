@@ -2,6 +2,8 @@
 
 Estado: **CRITERIOS ESCRITOS (2026-12-31), sin calcular nada.** Se congelan cuando Josep fusione el PR que crea este archivo. La especificación es [`config/thresholds_v12_1.json`](../../config/thresholds_v12_1.json); si algo no coincide, manda el JSON. Prompt: [`PROMPT_FASE_1.md`](PROMPT_FASE_1.md).
 
+**Código listo y probado con datos inventados (2027-01-01). Sin descargar ni mirar ningún valor.** Descarga: [`fase1_bajar.py`](fase1_bajar.py). Cálculo: [`fase1.py`](fase1.py), con lo que el JSON no fija escrito arriba del archivo. Segunda cuenta: [`fase1_segunda.py`](fase1_segunda.py). La descarga no pide nada antes del 8 de enero de 2027, para no mezclarse con la medida de 7 días del servicio.
+
 ## La pregunta
 
 En Galicia aprenderíamos con los datos de MeteoGalicia. Antes hay que saber si sus aparatos dan una ET0 parecida a la de SIAR, y qué pasa con el viento: 60 de las 79 estaciones lo miden a 10 m y SIAR a 2 m.

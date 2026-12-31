@@ -1,0 +1,43 @@
+name: estudio12-fase1
+
+# Estudio 12, fase 1: descarga de las siete estaciones permitidas de MeteoGalicia. Solo a mano y no antes del 8-1-2027
+# (lo comprueba fase1_bajar.py). Una peticion cada vez, 5 s de pausa; se para al primer 401, 403 o 429 o a los 5 fallos.
+#   gh api repos/lependens/capitulo-2/dispatches -f event_type=estudio12-fase1 -F client_payload[what]=prueba
+# what: prueba | control | resto (`resto` exige C1 cumplido y la referencia de parejas en main)
+on:
+  repository_dispatch:
+    types: [estudio12-fase1]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio12-fase1
+  cancel-in-progress: false
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar
+        env:
+          PEDIDO: ${{ github.event.client_payload.what }}
+        run: |
+          case "$PEDIDO" in prueba|control|resto) ;; *) echo "pedido desconocido"; exit 1;; esac
+          python -u studies/12_galicia/fase1_bajar.py "$PEDIDO"
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p studies/12_galicia/data/fase1
+          git add studies/12_galicia/data/fase1
+          if git diff --cached --quiet; then echo "nada nuevo"; exit 0; fi
+          git commit -m "data: fase 1 del estudio 12, siete estaciones de MeteoGalicia (CC BY-SA 4.0)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          exit 1
