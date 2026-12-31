@@ -42,6 +42,8 @@ El encargo revisa el futuro artículo de revista (Baleares, Andalucía y Extrema
 
 **Recuento para la revista:** 0 resueltas del todo, 6 de texto (1, 4, 6, 8, 9 y 10) y 4 de cálculo (2, 3, 5 y 7). **Para la comunicación:** 8 resueltas y 2 que no aplican; ninguna pide cálculo.
 
+**Decisión (Josep, 2026-12-31):** los cuatro puntos de cálculo (2, 3, 5 y 7) quedan para el artículo de revista. No se empiezan ahora.
+
 ## 4. DOI
 
 Comprobados el 2026-12-31 contra el registro de Crossref (autores, título, revista, volumen y páginas).
