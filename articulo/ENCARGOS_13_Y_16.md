@@ -17,7 +17,7 @@ Fecha: 2026-12-31. No se ha calculado nada nuevo. Informes originales en Capitul
 
 ## 2. Mezcla con Open-Meteo sin corregir
 
-Corregida la frase de 3.2 con el texto del aviso del 08.4, y con ella el pie de la tabla 2.2, la lista de análisis post hoc de 2.5 y el origen de las cifras. **El resto del aviso del 08.4 sigue pendiente:** 3.3 (mezclas en la semana y peso igual por estación), una frase en la Discusión, la fila de S2, la tabla de semanas por estación y el apartado 4.17 del informe técnico.
+Corregida la frase de 3.2 con el texto del aviso del 08.4, y con ella el pie de la tabla 2.2, la lista de análisis post hoc de 2.5 y el origen de las cifras. El resto del aviso del 08.4 se incorporó el mismo día en el borrador 1.1.
 
 ## 3. Las diez objeciones del encargo 16
 

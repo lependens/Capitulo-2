@@ -386,6 +386,27 @@ Detalle: [`studies/08_2_revision_externa_3/README.md`](../../studies/08_2_revisi
 
 Detalle: [`studies/08_3_revision_externa_4/README.md`](../../studies/08_3_revision_externa_4/README.md).
 
+## 4.17 Estudio 08.4: análisis pedidos por la revisión externa 5 (post hoc)
+
+**Criterio:** `config/thresholds_v8_4.json`. No cambia ninguna hipótesis ni ningún veredicto. IC *jackknife* de estación salvo que se diga otra cosa.
+
+- **E33, mezcla con Open-Meteo sin corregir.** RMSE diario de 0,502 mm/día en 2020–2025 y 0,468 en 2026.
+
+  | Mezcla sin corregir − … (mm/día) | 2020–2025: Δ [IC 95 %] / por bloques | 2026: Δ [IC 95 %] / por bloques |
+  |---|---|---|
+  | Coeficiente mensual + IDW | +0,0979 [−0,0030; +0,1989] / [+0,0614; +0,1310] | +0,0545 [−0,0503; +0,1592] / [+0,0215; +0,0861] |
+  | Viento calibrado + IDW | +0,0986 [+0,0312; +0,1660] / [+0,0738; +0,1208] | +0,0584 [−0,0326; +0,1493] / [+0,0299; +0,0860] |
+  | IDW sola | +0,0672 [−0,0248; +0,1593] / [+0,0330; +0,0974] | +0,0113 [−0,0665; +0,0891] / [−0,0166; +0,0392] |
+  | Media HGB + IDW | +0,1248 [+0,0168; +0,2327] / [+0,0852; +0,1618] | +0,0804 [−0,0228; +0,1837] / [+0,0436; +0,1156] |
+
+  **Lectura:** sin diferencia concluyente con la estación como unidad. Con nueve estaciones no se demuestra que corregir antes de promediar sea necesario, ni que dé lo mismo. En 2020–2025 la mezcla sin corregir gana a las corregidas en IB02, IB03 e IB11, donde los sesgos de la IDW y de Open-Meteo se compensan.
+- **E33, mezclas corregidas en la semana.** Viento calibrado menos coeficiente mensual: +0,17 puntos (IC 90 % [−0,9614; +1,2984]) en 2020–2025 y −0,26 ([−0,8504; +0,3325]) en 2026. Equivalentes entre sí con el margen de ±5 puntos, que es ancho.
+- **E34, mismo peso por estación** (abril a septiembre, mm/semana). Media − HGB: −0,21 [−0,5871; +0,1637] y −0,29 [−0,7248; +0,1495]. Media − IDW: −0,31 [−0,7210; +0,1052] y −0,36 [−0,6839; −0,0347]. Ningún contraste cambia de signo ni de lado del 0.
+- **E34, semanas válidas:** 2.719 de 2.808 en 2020–2025 y 353 de 378 en 2026. IB10 es la que más pierde en 2026 (13 de 42; 11 de 26 de abril a septiembre).
+- **Sin hacer:** el balance de riego de las mezclas, la exposición de cada estación y las marcas de calidad.
+
+Detalle: [`studies/08_4_revision_externa_5/README.md`](../../studies/08_4_revision_externa_5/README.md).
+
 ## Resumen de 4.7–4.14
 
 | Estudio | Veredicto | Consecuencia |
