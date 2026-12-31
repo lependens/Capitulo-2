@@ -18,7 +18,7 @@ Hace falta otra red. La candidata es **MeteoGalicia** (Xunta de Galicia).
 | Fase | Qué | Quién decide si se sigue |
 |---|---|---|
 | **0. Inventario** | qué estaciones miden todo lo necesario, desde cuándo y con qué licencia. **Sin calcular ET0** | Josep, con el informe |
-| 1. ¿Son comparables? | temperatura, humedad, radiación y viento de MeteoGalicia frente a las 4 de SIAR | director |
+| [1. ¿Son comparables?](FASE_1.md) | temperatura, humedad, radiación y viento de MeteoGalicia frente a las 4 de SIAR | la regla congelada |
 | 2. Criterios | estaciones para aprender y estaciones apartadas para el examen, por sorteo; se congelan | Josep (fusiona) |
 | 3. Modelo y examen | la receta de M\* (sin altitud, 2017–2019), entrenada en Galicia; examen a ciegas 2020–2025 | la regla congelada |
 | 4. Web | rejilla, captura diaria y entrada en el contrato v1 | Josep |

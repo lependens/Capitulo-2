@@ -1,0 +1,70 @@
+{
+ "_comment": "Criterios de la fase 1 del estudio 12 (¿son comparables MeteoGalicia y SIAR?). Se congelan al fusionar el PR que los crea, ANTES de guardar o mirar ningún valor de MeteoGalicia. Lo conocido al escribirlos: el inventario de la fase 0 (qué mide cada estación y sus códigos de validación, sin valores) y los resultados del 07 y el 07.1 con las 4 estaciones SIAR de Galicia. Esta fase no entrena ningún modelo ni gasta ninguna de las 79 estaciones útiles.",
+ "version": "12_1",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "question": "¿La ET0 calculada con una estación de MeteoGalicia se parece lo bastante a la de SIAR como para aprender y examinar con esa red? ¿Y qué se hace con el viento medido a 10 m?",
+ "limit": "Solo hay una pareja con las cuatro variables (Monforte) a menos de 5 km y con altitud parecida. Esta fase puede descubrir un problema grande; no puede demostrar que las 79 estaciones sean buenas. No se calcula significación estadística entre redes.",
+ "stations_allowed": {
+  "19061": {"nombre": "A Capela", "siar": "C01", "papel": "CONTROL"},
+  "19062": {"nombre": "Boimorto", "siar": "C02", "papel": "CONTROL"},
+  "19063": {"nombre": "Castro de Rei", "siar": "LU01", "papel": "CONTROL"},
+  "19064": {"nombre": "Monforte-CFEA", "siar": "LU02", "papel": "CONTROL"},
+  "10171": {"nombre": "Monforte", "siar": "LU02", "distancia_km": 1.9, "papel": "PRINCIPAL"},
+  "10146": {"nombre": "Castro R. de Lea", "siar": "LU01", "distancia_km": 0.2, "papel": "SEGUNDA, sin viento"},
+  "10505": {"nombre": "Rozas", "siar": "LU01", "distancia_km": 5.0, "papel": "INFORMATIVA (2017-2020)"}
+ },
+ "blinding": {
+  "rule": "Solo se guardan y se miran valores de las siete estaciones de stations_allowed. Si el servicio devuelve más estaciones en una respuesta, las demás se descartan en memoria y no se guarda la respuesta. Ninguna de las siete puede estar entre las 79 (util_3de4 = 1): se comprueba en el código antes de pedir nada",
+  "not_used": "Marroxo (10056), a 3,7 km de LU02, está entre las 79 y 314 m más alta: no se abre",
+  "after": "Las siete quedan fuera del aprendizaje y del examen de la fase 3",
+  "et0_of_the_source": "La evapotranspiración y el balance hídrico que publica MeteoGalicia no se leen"
+ },
+ "period": {
+  "main": ["2020-01-01", "2025-12-31"],
+  "rozas": ["2017-01-01", "2020-12-31"],
+  "minimum": "Un año cuenta con >= 300 días comunes válidos. Una comparación con menos de 3 años que cuenten es solo descriptiva"
+ },
+ "data": {
+  "codes": "Se aceptan los códigos de validación 1 (válido) y 5 (interpolado). Se informa el resultado sin los días con algún 5",
+  "variables": ["TA_MAX_1.5m", "TA_MIN_1.5m", "HR_MAX_1.5m", "HR_MIN_1.5m", "IRD_SUM_1.5m", "VV_AVG_2m", "VV_AVG_10m"],
+  "units": "Se leen de la respuesta del servicio o de su documentación y se escriben en el informe; no se suponen. El control C1 las comprueba",
+  "siar": "datos_siar_v3 de Capitulo-1, con commit y SHA256, y PM_FAO56_V1 con el mismo procedimiento del 07. EtPMon no se usa",
+  "pm": "La misma función PM para las dos redes, con la latitud y la altitud de cada estación"
+ },
+ "wind": {
+  "principal": "Ecuación 47 de FAO-56 con z = 10 m (u2 = 0,748 x u10), la misma constante WIND_10M_TO_2M del proyecto. Se fija ahora y no se ajusta con los resultados",
+  "informative": "Cociente medio entre el viento de SIAR y el de MeteoGalicia a 10 m en Monforte y en Rozas, por mes. No se usa para corregir: con una o dos parejas no se puede extender a las demás",
+  "for_the_exam": "Pase lo que pase, la fase 2 separa en el informe las estaciones de 10 m y las de 2 m, y el sorteo las reparte por igual entre aprender y examinar"
+ },
+ "control_C1": {
+  "purpose": "Comprobar unidades, fechas y hora de corte del día. 19061 a 19064 son, casi seguro, las mismas estaciones que las 4 de SIAR",
+  "test": "Diferencia absoluta día a día frente a su estación SIAR, 2020-2025",
+  "same_station_if": "En cada una de las cuatro, al menos el 90 % de los días comunes cumplen a la vez: Tmax y Tmin <= 0,3 °C, HRmax y HRmin <= 2 puntos, radiación <= 0,5 MJ/m2 y viento <= 0,2 m/s",
+  "day_shift": "Se repite desplazando MeteoGalicia un día antes y un día después. El mejor tiene que ser el mismo día",
+  "if_met": "La lectura de MeteoGalicia es correcta y se sigue",
+  "if_not": "Se para antes de abrir 10171, 10146 y 10505. Se informa qué variable falla y en qué estación. No se cambian los límites: el director decide con una adenda"
+ },
+ "reference_step": {
+  "what": "Antes de abrir 10171, 10146 y 10505 se calcula lo que se diferencian entre sí dos estaciones SIAR vecinas: todas las parejas de las listas del 06.1 y el 07 a 10 km o menos y con 100 m de desnivel o menos, sin J01 (13 en Andalucía y Extremadura, más las de Murcia y Castilla-La Mancha)",
+  "use": "INFORMATIVO: sirve para leer el resultado de Monforte. No cambia los límites"
+ },
+ "decision_metrics": {
+  "main": "Monforte (10171) frente a LU02: suma semanal de PM, lunes a domingo, con los 7 días comunes. Sesgo semanal en % y MAE semanal en % de la suma media de LU02",
+  "second": "Castro R. de Lea (10146) frente a LU01, sin viento: sesgo medio de Tmax y Tmin (°C), HRmax y HRmin (puntos) y radiación (%)"
+ },
+ "decision_rules": {
+  "SIGUE": "Monforte: |sesgo| <= 5 % y MAE <= 8 %. Y Castro R. de Lea: |sesgo| <= 0,5 °C en Tmax y Tmin, <= 5 puntos en HRmax y HRmin y <= 5 % en radiación. Se pasa a la fase 2",
+  "SIGUE_CON_AVISO": "No se cumple SIGUE, pero Monforte queda en |sesgo| <= 10 % y MAE <= 12 %. Decide Josep. Si se sigue, el error se anuncia como «frente a MeteoGalicia», no como «frente a SIAR»",
+  "PARA": "Monforte con |sesgo| > 10 % o MAE > 12 %. No se pasa a la fase 2 sin averiguar la causa",
+  "DESCRIPTIVA": "Si Monforte no llega a 3 años que cuenten, no hay veredicto y decide Josep",
+  "ROZAS": "Nunca cambia el veredicto: 5 km y solo hasta 2020"
+ },
+ "why_these_limits": "Juicio del director, fijado antes de ver valores. 5 % es el margen de equivalencia que ya usa el proyecto en la suma semanal. 8 % es algo menos que el error que anunciamos en la península (unos 9 %): si las dos redes difieren entre ellas más que eso, no se podría distinguir un fallo del modelo de una diferencia entre aparatos",
+ "diagnosis": {
+  "one_by_one": "PM de LU02 cambiando una sola variable cada vez por la de Monforte (temperatura, humedad, radiación, viento), para saber cuál pesa",
+  "seasons": "Sesgo y MAE por año, por trimestre y de abril a septiembre",
+  "radiation": "Radiación de las dos estaciones frente a la de cielo despejado (Rso, FAO-56): días por encima de Rso y percentil 95 de Rs/Rso, por año. Dice si alguna de las dos deriva; no decide",
+  "who_is_wrong": "Si difieren, no se da por hecho que falla MeteoGalicia: SIAR tampoco es una verdad sin error"
+ },
+ "second_count": "El sesgo y el MAE semanal de Monforte se calculan otra vez con código aparte, sin importar el principal"
+}
