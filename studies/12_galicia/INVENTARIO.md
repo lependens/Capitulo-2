@@ -1,6 +1,6 @@
 # Inventario de MeteoGalicia (estudio 12, fase 0)
 
-Estado: **A MEDIAS (2026-12-29)**. Hechos la licencia y el mapa de las 167 estaciones. **Falta comprobar con datos diarios qué mide cada una** (los boletines mensuales, punto 6, orientan a unas 67 útiles)**:** esa tarde el servicio de datos diarios de MeteoGalicia no hacía caso a las consultas (punto 4). Por eso **todavía no se puede aplicar la regla de las 40 estaciones**.
+Estado: **HECHO (2026-12-31), salvo la hora de publicación (punto 5).** Con la cuenta para decidir (3 días completos de 4) hay **79 estaciones útiles**: más de 40, y más de 5 en cada provincia. Según la regla del README, **se sigue: la mitad para aprender y la mitad para el examen a ciegas**. La licencia lo permite (CC BY-SA 4.0).
 
 **No se ha mirado ni guardado ningún valor** de temperatura, humedad, radiación, viento, ET0 ni balance hídrico: solo si el dato existe y su código de validación.
 
@@ -70,24 +70,58 @@ Las 3 más cercanas a cada estación SIAR ([`vecinas_siar.csv`](data/vecinas_sia
 | LU01 Castro de Rei | Castro R. de Lea **0,2 km** (+28 m); Rozas 5,0 (+43); Cospeito 11,0 (+8) |
 | LU02 Monforte | Monforte **1,9 km** (−45 m); Marroxo 3,7 (+314); Ponte Boga 14,4 (+138) |
 
-Para la fase 1, según los boletines (punto 6): **Castro R. de Lea no mide viento**, así que no sirve para comparar la ET0 completa. La única pareja cercana con las cuatro variables es **Monforte** (desde 2019). En A Coruña, la más cercana está a 11,6 km.
+Para la fase 1 (punto 4): **Castro R. de Lea no mide viento**, así que no sirve para comparar la ET0 completa. La única pareja cercana con las cuatro variables es **Monforte** (desde 2019). En A Coruña, la más cercana está a 11,6 km.
 
-## 4. Qué mide cada una: pendiente
+## 4. Qué mide cada una y desde cuándo
 
-- El 29-12, de 18:32 a 18:43 (hora peninsular), el servicio de datos diarios respondió siempre con el día en curso y **una sola estación** (Xesteiras o Cangas-Porto), fuera cual fuera la fecha o la estación pedida. Pasó también con su propio enlace de ejemplo.
-- Se hicieron 48 peticiones en total. Las 46 al servicio de datos diarios se descartan: no son datos del inventario. Las 2 de la lista son válidas. Pruebas en [`diagnostico.json`](data/diagnostico.json).
-- **No se sabe la causa:** puede ser una avería o una forma de limitar las consultas. No hubo ninguna respuesta de bloqueo (401, 403 o 429).
-- No se ha probado a entrar por otra vía. El workflow lo reintenta solo el 30 y el 31 de diciembre, cada 3,5 horas como mínimo, con 3 peticiones por intento.
-- **30-12, 7:53 (hora peninsular):** primer reintento, 3 peticiones y el mismo fallo ([`intentos.csv`](data/intentos.csv)). Sigue sin haber bloqueo.
-- **Existe, según la lista oficial de parámetros diarios:** temperatura y humedad máximas y mínimas, irradiación global y viento medio a 2 m y a 10 m. Qué estaciones lo tienen no está comprobado.
+Muestra recogida el 31-12 por la mañana. Detalle por estación: [`estaciones_meteogalicia.csv`](data/estaciones_meteogalicia.csv).
 
-## 5. A diario: pendiente
+| Provincia | **Para decidir: 3 de 4 días** | 1 de 4 | 4 de 4 |
+|---|---|---|---|
+| A Coruña | **23** | 23 | 20 |
+| Lugo | **20** | 20 | 15 |
+| Ourense | **12** | 12 | 11 |
+| Pontevedra | **24** | 26 | 19 |
+| **Total** | **79** | 81 | 65 |
 
-Se medirá el 30 y el 31 por la mañana, si el servicio vuelve a responder bien.
+Admitir también los códigos 0 y 2 no cambia nada. El recuento se ha repetido con un cálculo aparte de `situar.py` y sale la misma lista.
+
+**Regla del README:** 79 es 40 o más, y ninguna provincia baja de 5. **Se sigue, con examen a ciegas.** Con cualquiera de las tres cuentas saldría lo mismo.
+
+**Cómo son las 79:**
+- **Viento:** 60 lo miden a 10 m y 19 a 2 m (Pontevedra 7, Lugo 6, Ourense 4, A Coruña 2). SIAR mide a 2 m: en las 60 habrá que convertir, y eso añade error.
+- **Altitud:** 28 por debajo de 200 m, 15 de 200 a 399, 23 de 400 a 599 y 13 de 600 a 799.
+- **Costa:** 33 a menos de 10 km, 18 de 10 a 30 y 28 a más de 30.
+- Todas son de la red propia (`METEO`); ninguna colaboradora.
+
+**Las otras 64 por debajo de 800 m:** 29 no dan radiación (4 de ellas tampoco viento), 7 dan radiación pero no viento, 26 no llegan a los años y 2 fallan solo por pedir 3 días de 4.
+
+**Faltan 7 de las 40 fechas:** 2018-10, 2023-07, 2023-10, 2024-01, 2024-04, 2024-07 y 2026-10. El servicio las devolvió vacías o con otro día, en los dos intentos. Por eso 2023 y 2024 no pueden sumar con 3 de 4, y 2018 exige los 3 días que hay. **Las fechas que faltan solo podrían subir el 79, nunca bajarlo.**
+
+**Para la fase 1 (comparar con SIAR):**
+- Castro R. de Lea (a 0,2 km de LU01) no da viento.
+- Monforte (a 1,9 km de LU02) da las cuatro variables desde 2019. No está entre las 79, así que usarla no gasta ninguna del examen.
+- Las demás vecinas con las cuatro variables: Marroxo a 3,7 km (314 m más alta que LU02), Rozas a 5,0 km de LU01 (solo de 2017 a 2020 en la muestra) y el resto a 11 km o más.
+- **Aviso:** el servicio diario da también A Capela, Boimorto, Castro de Rei y Monforte-CFEA (19061 a 19064), con los mismos nombres que las 4 de SIAR. No están en la lista de MeteoGalicia y no se cuentan. Están a entre 20 y 190 m de ellas y miden el viento a 2 m: **casi seguro son las mismas estaciones**, no una medida independiente. No sirven para comparar los sensores de las dos redes; hay que confirmarlo antes de la fase 1.
+
+**Qué pasó con el servicio.** El 29 y el 30 ignoraba las consultas y devolvía el día en curso de una sola estación ([`diagnostico.json`](data/diagnostico.json), [`intentos.csv`](data/intentos.csv)). El 31 respondió por fecha, pero de forma irregular: varias fechas llegaron vacías a la primera y bien a la segunda. No se sabe la causa. Nunca hubo respuesta de bloqueo. Ninguna fila vale si su fecha no es la pedida.
+
+Esto es una muestra de 33 días. La lista definitiva exigirá 300 días válidos por año, y ahí puede caer alguna.
+
+## 5. A diario: sin resolver
+
+Solo hay dos consultas, las dos del 31-12 y sobre el dato del día 30 ([`latencia.csv`](data/latencia.csv)):
+
+| Hora peninsular | Qué había |
+|---|---|
+| 8:23 | nada. **No prueba que no estuviera publicado:** esa mañana el servicio también devolvía vacías fechas antiguas |
+| 16:30 | 171 estaciones, 122 con las cuatro variables, con código 1 (válido); en una, algún dato con código 2 (sospechoso) |
+
+Lo único seguro es que **a las 16:30 del día siguiente ya estaba**. El prompt pedía dos días distintos y no se ha conseguido. Hay que medirlo mejor antes de la fase 4, junto con la fiabilidad del servicio. El cron temporal se ha quitado.
 
 ## 6. Orientación con los boletines mensuales (29-12, a petición del director)
 
-**No decide nada:** la regla de las 40 se aplica con los datos diarios.
+**Superada por el punto 4.** Se conserva como contraste: 66 de las 67 que salían con 3 boletines al año están también entre las 79 (la otra es Cariño).
 
 **Qué hay.** Los boletines siguen publicándose: `https://www.meteogalicia.gal/datosred/infoweb/clima/informes/estacions/mensuais/AAAA/AAAAMM_es.pdf`. Se miraron los de enero, abril, julio y octubre de 2017 a 2026: existen los 40, y 34 traen la tabla por estación. No la traen los de 2017-10, 2018-10, 2019-01, 2019-10, 2020-10 y 2024-04. Fueron 40 peticiones, sin ningún bloqueo.
 
@@ -105,6 +139,6 @@ Se medirá el 30 y el 31 por la mañana, si el servicio vuelve a responder bien.
 
 - **Apunta a bastante más de 40, y a más de 5 por provincia.**
 - **Las 63 por debajo de 800 m que no llegan ni con 1 boletín al año:** 12 no salen en los boletines (son las 12 colaboradoras: de ellas no se sabe nada), 27 nunca tienen las cuatro variables (en la mayoría falta la radiación) y 24 tienen pocos años (en 23, los datos completos empiezan en 2019 o después).
-- **Viento:** de las 80, 20 llevan el asterisco de «mide por debajo de» cierta altura y 60 no. Se supone que esa altura es 10 m, pero **no está comprobado**: el programa tapó también ese número. La altura real de cada una se verá con los datos diarios. SIAR mide a 2 m.
+- **Viento:** de las 80, 20 llevan el asterisco de «mide por debajo de» cierta altura y 60 no. Se supone que esa altura es 10 m, pero **no está comprobado**: el programa tapó también ese número. La altura real de cada una está en el punto 4. SIAR mide a 2 m.
 
 **Límites.** Un valor mensual no dice cuántos días faltan ni su código de validación, y solo se han mirado 4 meses por año. Los nombres se cruzaron con la lista actual: 13 estaciones de los boletines ya no están en ella y no se cuentan. Detalle: [`boletines_estaciones.csv`](data/boletines_estaciones.csv) y [`boletines.csv`](data/boletines.csv).

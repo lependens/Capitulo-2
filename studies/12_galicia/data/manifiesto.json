@@ -1,7 +1,7 @@
 {
  "fuente": "MeteoGalicia, Conselleria de Medio Ambiente e Cambio Climatico, Xunta de Galicia",
  "licencia": "CC BY-SA 4.0 (tambien estos ficheros derivados)",
- "consulta_de_la_lista_utc": "2026-12-30T06:53:36Z",
+ "consulta_de_la_lista_utc": "2026-12-31T06:56:10Z",
  "entradas_externas": {
   "concellos": {
    "origen": "npm es-atlas 0.6.0, es/municipalities.json (limites del IGN)",
@@ -13,12 +13,13 @@
   }
  },
  "ficheros": {
-  "lista_estaciones.json": "663ed0510a34ff3e84b920d94cd0658c6220e980305d84865035ea42e864818e",
-  "muestra.csv.gz": "fab29282773e8f959e3e9174cd371050543faab9d2dee96ccb943d0c6472d53a",
-  "peticiones.json": "82fd56daed95e6fa0f7ea97828afc1716f4382548d49124e277126cf4ed46b25",
+  "lista_estaciones.json": "51db6bf6b6742d8929298ea1f6923f4622b68da5795a964cded7717e6d5737ce",
+  "muestra.csv.gz": "9b47349fb783a1df7f6d3bf0de7ec6e6d89082614f151cedf28d464db91f8857",
+  "peticiones.json": "c09301741acf3cc2a8dcb28c69a443aa70188dff8507872d731760a362e4af81",
   "diagnostico.json": "0eb149c59422a45ec1c3d0f126fef04235db725854fbaf934f838205c44632c2",
-  "intentos.csv": "374b4eca86ee2d7677d1d93d821093739cc600e65458e83a25f2479f9c807978",
-  "estaciones_meteogalicia.csv": "d2ff220dd24eb1b0d53decf0a9d695b08f394b0b9a35a594238f62ee5a681def",
+  "intentos.csv": "be0da3e9a6db46f0f83b82702c1ceab60afd18a2ad0dd6c84b3a14b829a6a815",
+  "latencia.csv": "2732a988a60b706d3b328dfd25da3eb7e746315d49ffecf7f681f5bc42e2e9c5",
+  "estaciones_meteogalicia.csv": "1939ab9f50b9997209d919fb54a5d204cc550a93d1a64635e1db38f63c3fbab4",
   "vecinas_siar.csv": "95256c37a69a8250330f282b97f4daf1682b00feb1db3d5cddbb77cd39a6b0a7",
   "boletines_peticiones.json": "0c70fac95cfce1b59f7a17d2d74cf6834f4b0178d7659447ce874c20c1763d85",
   "boletines_tapados.json.gz": "517e1543177701a6e925e05921af8e4399c76aedcea098aad56ac4566e2f7bf9",
