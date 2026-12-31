@@ -1,6 +1,6 @@
 # Estudio 12: Galicia con modelo propio
 
-Estado: **FASE 0, INVENTARIO** (preparada el 2026-12-29, a petición de Josep). Todavía no hay criterios congelados: se escriben con el inventario en la mano y **antes de calcular ninguna ET0** de MeteoGalicia. Prompt: [`PROMPT_INVENTARIO.md`](PROMPT_INVENTARIO.md).
+Estado: **FASE 0 HECHA (2026-12-31): 79 estaciones útiles, se sigue** ([inventario](INVENTARIO.md)). Fase 0 (preparada el 2026-12-29, a petición de Josep). Todavía no hay criterios congelados: se escriben con el inventario en la mano y **antes de calcular ninguna ET0** de MeteoGalicia. Prompt: [`PROMPT_INVENTARIO.md`](PROMPT_INVENTARIO.md).
 
 ## Por qué
 
