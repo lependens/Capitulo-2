@@ -100,6 +100,7 @@ python studies/08_robustez_comunicacion/run.py report    # IC por estación, cor
 python studies/08_1_robustez_2/run.py report             # 2026 por estación, abril–septiembre, distancias
 python studies/08_2_revision_externa_3/run.py            # tabla 1a pareada, C2 por estación, mm/semana
 python studies/08_3_revision_externa_4/run.py            # mezclas (E25), sensibilidad C1/C2 (E26), mm pareados, sesgo, ET0 × lluvia, detalles (E31)
+python studies/08_4_revision_externa_5/run.py            # mezcla sin corregir y mezclas en la semana (E33), peso igual y semanas por estación (E34)
 python articulo/articulo/figuras/figura_1.py             # figura 1
 ```
 
@@ -110,9 +111,10 @@ python articulo/articulo/figuras/figura_1.py             # figura 1
 | Tabla 2 | `paired_ci.csv` del 03.2, 03.3 y 03.5; 08 (`e2_ic_por_estacion.csv`); 08.1 (`e9_2026_ic_por_estacion.csv`, `e16_comparaciones.csv`, `e17_media_ic_por_estacion.csv`); 08.2 (`e22_c2_por_estacion.csv`) |
 | Tabla 4 | 05 (`metrics_summary.csv`) y 08 (`e4_6_ic_tabla3.csv`, `e4_4_peor_finca.csv`) |
 | Figura 1 | 03.3 (`metrics_by_station.csv`), 08.1 (`e16_por_estacion.csv`, `e20_distancias.csv`) |
+| Mezcla sin corregir, mezclas en la semana, peso igual y tabla S3 (3.2 y 3.3) | 08.4: `e33_*.csv` y `e34_*.csv` |
 | Mezclas, C1/C2 por estación y en sensibilidad, mm pareados, sesgo por ventana, ET0 × lluvia, filas y riego (3.2, 3.3 y 3.5) | 08.3: `e25_mezclas_ic.csv` (con los IC 90 % *jackknife* sin redondear), `e25_mezclas_metricas.csv`, `e25_mezclas_sin_ib08_ib10.csv`, `e26_sensibilidad_c1_c2.csv`, `e27_mm_pareados.csv`, `e28_rango.csv`, `e29_*.csv`, `e31_*.csv`; C1 y C2 por estación: 08.1 `e17_media_ic_por_estacion.csv` y 08.2 `e22_c2_por_estacion.csv` |
 
-Comprobado el 2026-12-16 sobre `main`: los informes del 03.2, 03.3, 03.5, 05, 05.1 (semanal), 08, 08.1 y 08.2 y la figura 1 se ejecutaron (el 08.3 se añadió el mismo día, tras la revisión externa 5, y su `run.py` deja todos sus ficheros idénticos) y dejaron los resultados guardados sin cambios. Solo difieren las marcas de tiempo (`generado_utc`, cabeceras gzip y los SHA256 de los manifiestos que las contienen) y el inventario `e21_inventario_horario.csv` del 08.2, que cuenta las descargas diarias del pronóstico y crece cada día. El contenido de los `.csv.gz` es idéntico byte a byte. La tabla completa de cifras y ficheros está en la sección «Origen de cada cifra» de la comunicación.
+Comprobado el 2026-12-16 sobre `main`: los informes del 03.2, 03.3, 03.5, 05, 05.1 (semanal), 08, 08.1 y 08.2 y la figura 1 se ejecutaron (el 08.3 se añadió el mismo día, tras la revisión externa 5, y su `run.py` deja todos sus ficheros idénticos; lo mismo el del 08.4, comprobado el 2026-12-31) y dejaron los resultados guardados sin cambios. Solo difieren las marcas de tiempo (`generado_utc`, cabeceras gzip y los SHA256 de los manifiestos que las contienen) y el inventario `e21_inventario_horario.csv` del 08.2, que cuenta las descargas diarias del pronóstico y crece cada día. El contenido de los `.csv.gz` es idéntico byte a byte. La tabla completa de cifras y ficheros está en la sección «Origen de cada cifra» de la comunicación.
 
 **Nivel 2, reentrenando.** Antes de cada `report` se ejecuta el `fit` del estudio con los comandos de su README: `03_2 ... fit --models Ridge,HGB`, `03_3 ... fit`, `03_5 ... fit`, `05_balance_hidrico/balance.py run`, `05_1 .../run.py` y `08 ... fit`; el 08.1 reajusta Ridge para 2026 con su `fit`. RF y redes neuronales (fuera de la comunicación) se ajustaron en Kaggle. La comprobación documentada de este nivel es la del 03.5: 126 celdas reajustadas reproducen las 794.286 predicciones de 2020–2025 con diferencia máxima 0,0 (3.6). No se ha repetido el nivel 2 completo de punta a punta sobre una instantánea limpia.
 
