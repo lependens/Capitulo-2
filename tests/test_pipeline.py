@@ -165,6 +165,39 @@ class CliTest(unittest.TestCase):
             cli.run_daily_forecast(["IB01"], raw_dir=raw, fetcher=fetcher, sleep=lambda s: None, now=now)
             self.assertEqual(len(n), 1)
 
+    def test_daily_forecast_fecha_local_madrid(self):
+        # auditoria 12, A1: 2025-07-01 22:30 UTC = 2025-07-02 00:30 en Madrid -> emision del 02-07, L = 0 para el 02-07
+        with tempfile.TemporaryDirectory() as t:
+            raw = Path(t)
+            cli.run_daily_forecast(["IB01"], raw_dir=raw, fetcher=lambda url: fake_body(), sleep=lambda s: None,
+                                   now=datetime(2025, 7, 1, 21, 59, tzinfo=timezone.utc))
+            cli.run_daily_forecast(["IB01"], raw_dir=raw, fetcher=lambda url: fake_body(), sleep=lambda s: None,
+                                   now=datetime(2025, 7, 1, 22, 30, tzinfo=timezone.utc))
+            tags = sorted(r["tag"] for r in store.read_manifest(raw))
+            self.assertEqual(tags, ["2025-07-01", "2025-07-02"])  # con la fecha UTC la segunda se habria saltado
+        self.assertEqual(cli.emission_tag(datetime(2026, 1, 1, 23, 5, tzinfo=timezone.utc)), "2026-01-02")
+        self.assertEqual(cli.emission_tag(datetime(2026, 1, 1, 22, 59, tzinfo=timezone.utc)), "2026-01-01")
+
+    def test_daily_forecast_hora_por_peticion(self):
+        # cada estacion guarda la hora de su propia peticion, no la del inicio del lote
+        import itertools
+        with tempfile.TemporaryDirectory() as t:
+            raw = Path(t)
+            ticks = itertools.count()
+            from unittest import mock
+            base = datetime(2026, 1, 1, 22, 59, 59, tzinfo=timezone.utc)
+            class Clock(datetime):
+                @classmethod
+                def now(cls, tz=None):
+                    from datetime import timedelta
+                    return base + timedelta(seconds=next(ticks))
+            with mock.patch.object(cli, "datetime", Clock):
+                cli.run_daily_forecast(["IB01", "IB02"], raw_dir=raw, fetcher=lambda url: fake_body(),
+                                       sleep=lambda s: None)
+            m = {r["station_code"]: r for r in store.read_manifest(raw)}
+            self.assertEqual((m["IB01"]["tag"], m["IB02"]["tag"]), ("2026-01-01", "2026-01-02"))
+            self.assertNotEqual(m["IB01"]["fetched_at_utc"], m["IB02"]["fetched_at_utc"])
+
     def test_fetch_retries_then_fails(self):
         import urllib.error
         from unittest import mock

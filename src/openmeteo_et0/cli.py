@@ -10,6 +10,7 @@ Uso (desde la raiz del repo):
 import argparse
 import sys
 import time
+from zoneinfo import ZoneInfo
 from datetime import date, datetime, timezone
 
 from . import client, normalize, store
@@ -83,12 +84,28 @@ def run_backfill(product, start, end, codes=None, force=False, models=None,
     return failures
 
 
+MADRID = ZoneInfo("Europe/Madrid")
+
+
+def emission_tag(t_utc):
+    """Fecha de emision = fecha LOCAL de Madrid del instante de la peticion (adenda 4.1 del 04; auditoria 12, A1).
+
+    Hasta el 2026-12-31 era la fecha UTC; las 288 capturas anteriores tienen las dos iguales (comprobado en la
+    auditoria), asi que el cambio no altera ninguna emision ya guardada.
+    """
+    return t_utc.astimezone(MADRID).strftime("%Y-%m-%d")
+
+
 def run_daily_forecast(codes=None, pause=1.0, raw_dir=store.RAW_DIR, fetcher=client.fetch,
                        sleep=time.sleep, now=None):
-    now = now or datetime.now(timezone.utc)
-    tag = now.strftime("%Y-%m-%d")  # fecha de emision (UTC)
+    """Una captura `forecast` por estacion y dia local de Madrid. La hora y la fecha se toman al hacer cada peticion
+    (no una vez al empezar el lote), para que un lote que cruce la medianoche no las mezcle. `now` (tests): instante
+    fijo para todas las peticiones."""
+    clock = (lambda: now) if now is not None else (lambda: datetime.now(timezone.utc))
     failures = []
     for st in load_stations(codes=codes):
+        t = clock()
+        tag = emission_tag(t)
         if store.already_fetched("forecast", st.code, tag, raw_dir):
             print(f"= forecast {st.code} {tag}: ya capturado hoy")
             continue
@@ -96,7 +113,7 @@ def run_daily_forecast(codes=None, pause=1.0, raw_dir=store.RAW_DIR, fetcher=cli
         url = client.build_url("forecast", params)
         try:
             body = fetcher(url)
-            store.save_raw("forecast", st.code, tag, url, body, raw_dir, now=now)
+            store.save_raw("forecast", st.code, tag, url, body, raw_dir, now=t)
             print(f"+ forecast {st.code} {tag}: {len(body)} bytes")
         except Exception as e:
             failures.append(f"{st.code} {tag}: {e}")

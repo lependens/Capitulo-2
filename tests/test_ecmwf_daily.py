@@ -101,11 +101,15 @@ class Duplicados(unittest.TestCase):
         from pathlib import Path
         tmp = Path(tmp)
         rows = []
-        for i, (fetched, source, ok) in enumerate(caps):
-            p = _payload("2026-01-10_00z", range(0, 145, 3), t=290.0 + i)
+        for i, cap in enumerate(caps):
+            fetched, source, ok = cap[:3]
+            steps = cap[3] if len(cap) > 3 else range(0, 145, 3)
+            p = _payload("2026-01-10_00z", steps, t=290.0 + i)
+            if ok == "roto":
+                body = b"{no es json"
             if not ok:
                 del p["fields"]["ssrd"]
-            body = json.dumps(p).encode()
+            body = b"{no es json" if ok == "roto" else json.dumps(p).encode()
             rel = f"ecmwf_ifs/IB01/2026-01-10_00z__{i}.json.gz"
             (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
             (tmp / rel).write_bytes(gzip.compress(body))
@@ -132,6 +136,18 @@ class Duplicados(unittest.TestCase):
         self.assertEqual(len({r["date"] for r in rows}), len(rows))          # sin repetidos
         self.assertTrue(all(r["fetched_at_utc"] == "2026-01-10T12:00:00Z" for r in rows))
         self.assertTrue(all(r["recuperada"] == 0 and r["fuente"] == "ecmwf" for r in rows))
+
+    def test_cero_dias_no_bloquea(self):
+        # auditoria 12, A3: la primera captura solo trae los pasos 0-6 h (0 dias); vale la siguiente completa
+        rows = self._build([("2026-01-10T08:00:00Z", "ecmwf", True, range(0, 7, 3)),
+                            ("2026-01-10T12:00:00Z", "ecmwf", True)])
+        self.assertGreater(len(rows), 0)
+        self.assertTrue(all(r["fetched_at_utc"] == "2026-01-10T12:00:00Z" for r in rows))
+
+    def test_json_roto_no_bloquea(self):
+        rows = self._build([("2026-01-10T08:00:00Z", "ecmwf", "roto"), ("2026-01-10T12:00:00Z", "ecmwf", True)])
+        self.assertGreater(len(rows), 0)
+        self.assertTrue(all(r["fetched_at_utc"] == "2026-01-10T12:00:00Z" for r in rows))
 
     def test_recuperada(self):
         rows = self._build([("2026-01-11T03:00:00Z", "ecmwf", True)])        # 27 h despues de la pasada

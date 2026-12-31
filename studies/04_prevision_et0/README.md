@@ -90,6 +90,14 @@ Criterios: `config/thresholds_v4.json` (congelado) + adenda `config/thresholds_v
 
 **Referencia del test** (2026-12-21): `data/reference/reference_2026_11.csv` (noviembre, Capitulo-1 `datos_siar_v3`) y `reference_2026_12.csv` (1–18 de diciembre, sonda O1 con `tools/siar_o1_a_crudo.py`: última captura completa por día, que recoge las revisiones), ambas con `tools/build_reference_from_raw.py`, manifiesto y SHA256. Comprobado antes: control 2025 superado, enero–octubre de 2026 reproducido byte a byte, y en el solape 28-10 a 01-12 (314 estación-día) las dos fuentes dan las 21 variables idénticas y la misma PM. IB08 no tiene datos de SIAR desde el 10-12 (salvo el 12). Diciembre se amplía por tramos ya barridos. **Pendiente**: el código de la evaluación final (se escribe antes del 2027-11-30 y no se ejecuta hasta entonces).
 
+### Auditoría independiente (encargo 12, Capitulo-1 PR #116): arreglos de código (2026-12-31)
+
+Sin tocar criterios ni mirar errores de la fase B.
+
+- **A1** (`cli.run_daily_forecast`): la emisión de Open-Meteo se fechaba con el día UTC; ahora con el **día local de Madrid** del momento de cada petición, y cada estación guarda la hora de su propia petición. Las 288 capturas anteriores tenían las dos fechas iguales: ninguna emisión guardada cambia.
+- **A3** (`ecmwf_daily.build_ecmwf_daily`): una captura que no da ningún día (o que no se puede leer) ya no se marca vista, así que no tapa una captura posterior completa de la misma pasada. Con las capturas actuales no cambia nada (612 pasadas antes y después).
+- Confirmados y pendientes de decisión (protocolo o evaluador; no se han cambiado): A2 (día de UTC+1 fijo en *previous runs* frente a día civil con horario de verano en el servicio y en ECMWF), A4 (disponibilidad de la PM de D−1 para la persistencia a la hora de emisión), A5 (pliegues sin versionar y `entrenar.py` reescribe el manifiesto al regenerar), A6 (`weekly` de la fase A acepta siete filas con un horizonte repetido y suma NaN como 0: no reutilizar en el evaluador). Detalle en el PR de esta sección.
+
 ## Fase A: informe exploratorio (2026-12-03)
 
 > Versión en lenguaje llano: [FASE_A_ANALISIS_SENCILLO.md](FASE_A_ANALISIS_SENCILLO.md).
