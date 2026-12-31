@@ -74,7 +74,7 @@ Latitud y longitud no entran: con 9 estaciones actúan como identificador de est
 
 ## 3.6 Cómputo y reproducibilidad
 
-- Python 3.13, numpy 2.5, pandas 3.0 y scikit-learn 1.9 (versiones de `run_manifest.json` del 03.2); la librería de descarga (`src/openmeteo_et0/`) usa solo la librería estándar.
+- **Versiones exactas:** Python 3.13.18, NumPy 2.5.3, pandas 3.0.5 y scikit-learn 1.9.1, iguales en todas las celdas HGB del 03.2, 03.3, 03.5 y 08 (`env` de cada celda y `run_manifest.json`). La versión de SciPy no se registró; la réplica independiente (encargo 13, `Capitulo-1/cierre_chatgpt/resultados/13_replica_baleares.md`) obtuvo las mismas predicciones con SciPy 1.18.1 y Python 3.12.16. **Las versiones importan:** con scikit-learn 1.8.0, NumPy 2.3.5, pandas 2.2.3 y SciPy 1.17.0, H1 pasa de −0,049809 a −0,052254 mm/día y cruza el umbral puntual de 0,05; C1 (−0,050700) y C2 (−0,068514) se mantienen. No se ha aislado qué biblioteca lo causa. H1 se informa con el entorno original; la librería de descarga (`src/openmeteo_et0/`) usa solo la librería estándar.
 - Descargas y algunos ajustes en GitHub Actions (por ejemplo, `estudio_0342_fit`); RF y redes neuronales en Kaggle (CPU, 4 núcleos, hasta 4 sesiones en paralelo, `kaggle_session.sh` de cada estudio).
 - Cada celda guarda sus predicciones, la rejilla de validación interna y el entorno; cada estudio guarda `run_manifest.json` con el SHA256 de sus entradas y criterios. El 03.5 reajusta 126 celdas y reproduce sus predicciones de 2020–2025 con diferencia máxima 0,0 en 794.286 predicciones.
 - Cada estudio se vuelve a ejecutar con los comandos de su README; los *tests* (`python -m unittest discover -s tests`) comprueban particiones, cohortes y separación de datos.
