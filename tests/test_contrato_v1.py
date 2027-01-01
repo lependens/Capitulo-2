@@ -113,6 +113,19 @@ class ContratoV1(unittest.TestCase):
         d = P.region(origen, r)
         self.assertEqual((P.fallos(d, r), d["dias_despues"], d["puntos"][0]["et0_despues"]), ([], [], []))
 
+    def test_origen_de_la_et0(self):
+        """Añadido el 2027-01-01: opcional y de toda la region; con valores fuera de la lista no se publica."""
+        r = self.conf["baleares"]
+        origen = json.loads((self.d / "ultimo.json").read_text(encoding="utf-8"))
+        origen.pop("et0_pasada_origen", None), origen.pop("semana_hoy_origen", None)
+        d = P.region(origen, r)                                 # un ultimo.json anterior
+        self.assertEqual((P.fallos(d, r), d["et0_pasada_origen"], d["semana_hoy_origen"]), ([], None, None))
+        origen.update(et0_pasada_origen=["E"] * 6 + ["M"], semana_hoy_origen=["E", "M", None, "P", "P", "P", "P"])
+        d = P.region(origen, r)
+        self.assertEqual((P.fallos(d, r), d["semana_hoy_origen"][1]), ([], "M"))
+        for k, v in (("et0_pasada_origen", ["P"] * 7), ("et0_pasada_origen", ["E"] * 6), ("semana_hoy_origen", ["X"] * 7), ("semana_hoy_origen", 3)):
+            self.assertNotEqual(P.fallos({**d, k: v}, r), [])
+
     def test_region_rota_no_se_publica_y_la_otra_si(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)

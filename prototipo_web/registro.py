@@ -109,6 +109,28 @@ def ultima_estimacion(registro: dict, punto: str, dias_obj, campo="e"):
     return out
 
 
+def origen(registro: dict, estaciones, dias_obj):
+    """De que sale la ET0 de cada dia, igual para toda la region (la IDW usa todas las estaciones con dato de ese dia):
+    "E" media de modelo y estaciones, "M" solo modelo (ninguna estacion tenia dato al calcularla), "P" prevision.
+    Como ultima_estimacion, manda la emision mas reciente con ese dia. None si no hay valor o no se guardo la IDW."""
+    out = []
+    for d in dias_obj:
+        o = None
+        for e in sorted(registro, reverse=True):
+            k = (d - e).days
+            pts = [registro[e]["puntos"][s] for s in estaciones if s in registro[e]["puntos"]]
+            if 0 <= k < 7 and any(p.get("p") and p["p"][k] is not None for p in pts):
+                o = "P"
+            elif -7 <= k < 0 and any(p.get("e") and p["e"][k + 7] is not None for p in pts):
+                con = [p["eI"][k + 7] for p in pts if p.get("eI")]
+                o = None if not con else "E" if any(v is not None for v in con) else "M"
+            else:
+                continue
+            break
+        out.append(o)
+    return out
+
+
 def suma(vals, n=7):
     """Total de una semana: solo con exactamente n valores numericos (una serie incompleta no da total)."""
     if not isinstance(vals, (list, tuple)) or len(vals) != n:

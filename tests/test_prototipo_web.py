@@ -155,6 +155,41 @@ class DiasDespues(unittest.TestCase):
                 self.assertEqual((G.despues(f, M)[0], G.despues(f, M)[-1]), (date(2027, 1, 4), f + timedelta(days=6)))
 
 
+class OrigenET0(unittest.TestCase):
+    def test_modelo_y_estaciones_solo_modelo_o_prevision(self):
+        G = S._reg()
+        M, n = date(2026, 12, 28), None
+        def em(f, e, i):
+            return {"emision": f.isoformat(), "puntos": {"IB01": {"e": e, "eI": i, "p": [2.0] * 7}, "P0": {"e": e, "p": [2.0] * 7}}}
+        # el jueves 31: lunes y martes con estaciones, el miercoles aun sin ninguna
+        jue = date(2026, 12, 31)
+        reg = {jue: em(jue, [1.0] * 7, [1.1, 1.1, 1.1, 1.1, 1.1, 1.1, n])}
+        self.assertEqual(G.origen(reg, ["IB01"], G.dias(M)), ["E", "E", "M", "P", "P", "P", "P"])
+        # el viernes ya hay dato del miercoles: manda la emision mas reciente
+        vie = date(2027, 1, 1)
+        reg[vie] = em(vie, [1.0] * 7, [1.1] * 6 + [n])
+        self.assertEqual(G.origen(reg, ["IB01"], G.dias(M)), ["E", "E", "E", "M", "P", "P", "P"])
+        # sin valor o sin IDW guardada no se inventa; una emision con el dia en blanco deja paso a la anterior
+        self.assertEqual(G.origen({}, ["IB01"], G.dias(M)), [n] * 7)
+        self.assertEqual(G.origen(reg, ["OTRA"], G.dias(M)), [n] * 7)
+        reg[vie] = em(vie, [1.0] * 5 + [n, 1.0], [1.1] * 6 + [n])
+        self.assertEqual(G.origen(reg, ["IB01"], G.dias(M))[2], "M")
+        del reg[jue]["puntos"]["IB01"]["eI"]
+        self.assertEqual(G.origen(reg, ["IB01"], G.dias(M))[2], n)
+
+    def test_coincide_con_el_registro_real(self):
+        """En los dias E la media no es el modelo solo; en los dias M, si."""
+        G = S._reg()
+        for carpeta in (S.SITE_DATA / "registro", S.SITE_DATA / "peninsula" / "registro"):
+            reg = G.cargar(carpeta)
+            f = date(2027, 1, 1)                 # emision fija: la de ese dia trae de los dos casos
+            pts = {k: v for k, v in reg[f]["puntos"].items() if v.get("eI")}
+            dias = [f + timedelta(days=i) for i in range(-7, 0)]
+            for i, o in enumerate(G.origen({f: reg[f]}, pts, dias)):
+                iguales = all(abs(p["e"][i] - p["eH"][i]) < 0.002 for p in pts.values() if p["e"][i] is not None)
+                self.assertEqual(o, "M" if iguales else "E", (str(carpeta), i))
+
+
 class DescargaSimulada(unittest.TestCase):
     def test_descarga_guarda_crudo_y_filas(self):
         f = date(2026, 12, 7)
