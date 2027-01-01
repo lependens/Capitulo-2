@@ -32,6 +32,7 @@ Detalle en el README, «Murcia y Castilla-La Mancha». No se activan hasta que a
 ## Datos v1
 
 - [x] **Previsión de los días posteriores al domingo** (Josep, 2027-01-01): `dias_despues` y `et0_despues`. Sale de la descarga que ya se hace, sin llamadas nuevas. La usa Mi riego en «Los próximos 7 días».
+- [x] **Origen de la ET0 de cada día** (Josep, 2027-01-01): `et0_pasada_origen` y `semana_hoy_origen`. Sale del registro, sin llamadas nuevas.
 
 ## Lluvia
 

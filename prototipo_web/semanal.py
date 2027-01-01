@@ -536,6 +536,9 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
         "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dias_pasada": [x.isoformat() for x in pasada_iso], "dias_semana": [x.isoformat() for x in actual],
         "dias_despues": [x.isoformat() for x in R.despues(f, M)],
+        # de que sale la ET0 de cada dia (Josep, 2027-01-01): modelo y estaciones, solo modelo o prevision
+        "et0_pasada_origen": R.origen(reg, codes, pasada_iso),
+        "semana_hoy_origen": R.origen({f: reg[f]} if f in reg else {}, codes, actual),
         "hay_lunes": M in reg, "ahc_mensual": {str(k): round(v, 4) for k, v in ahc.items()},
         "modelo": {"sha256": ficha["sha256"], "hiperparametros": ficha["hiperparametros"],
                    "dominio_altitud_m": [ficha["dominio"]["altitud_m"]["min"], ficha["dominio"]["altitud_m"]["max"]]},

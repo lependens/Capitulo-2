@@ -82,8 +82,8 @@
      "estudio": "05.2",
      "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/05_2_lluvia_sin_estacion/README.md",
      "texto": {
-      "es": "La lluvia sale de los pluviómetros de SiAR y AEMET, con un error medio de 3,6 mm por semana.",
-      "ca": "La pluja surt dels pluviòmetres de SiAR i AEMET, amb un error mitjà de 3,6 mm per setmana."
+      "es": "La lluvia sale de pluviómetros. Con los datos de SiAR y AEMET, el error medio es de 3,6 mm por semana.",
+      "ca": "La pluja surt de pluviòmetres. Amb les dades de SiAR i AEMET, l'error mitjà és de 3,6 mm per setmana."
      }
     },
     {
@@ -171,8 +171,8 @@
      "estudio": "05.3",
      "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/05_3_lluvia_peninsula/README.md",
      "texto": {
-      "es": "La lluvia sale de los pluviómetros de SiAR y AEMET, con un error medio de 2,6 mm por semana. El lunes, cuando aún faltan los últimos días de AEMET, es de 2,8 mm.",
-      "ca": "La pluja surt dels pluviòmetres de SiAR i AEMET, amb un error mitjà de 2,6 mm per setmana. El dilluns, quan encara falten els darrers dies d'AEMET, és de 2,8 mm."
+      "es": "La lluvia sale de pluviómetros. Con los datos de SiAR y AEMET, el error medio es de 2,6 mm por semana; el lunes, cuando aún faltan los últimos días de AEMET, de 2,8 mm.",
+      "ca": "La pluja surt de pluviòmetres. Amb les dades de SiAR i AEMET, l'error mitjà és de 2,6 mm per setmana; el dilluns, quan encara falten els darrers dies d'AEMET, de 2,8 mm."
      }
     },
     {
