@@ -33,6 +33,7 @@ CULTIVOS = ("cesped", "almendro", "olivo", "vina", "citricos", "tomate_verano")
 SUELOS = ("franco_arenoso", "franco_arcilloso")
 FUENTES = {"A", "E", "S", "O", None}
 TIPOS = {"est", "prev", None}
+ORIGEN = {"et0_pasada_origen": {"E", "M", None}, "semana_hoy_origen": {"E", "M", "P", None}}     # opcionales, de toda la region
 MAX_ET0, MAX_LLUVIA = 20.0, 700.0       # mm/dia: por encima, dato imposible
 
 
@@ -49,6 +50,7 @@ def region(origen: dict, r: dict) -> dict:
     doc = {"contrato": CONTRATO, "region": r["id"], "generado_utc": origen["generado_utc"]}
     doc.update({k: origen[k] for k in CABECERA})
     doc["dias_despues"] = origen.get("dias_despues", [])       # añadido el 2027-01-01; un ultimo.json anterior no lo trae
+    doc.update({k: origen.get(k) for k in ORIGEN})             # añadidos el 2027-01-01; null si no se sabe
     doc["estaciones"] = {c: {k: v[k] for k in ("nombre", "lat", "lon", "alt")} for c, v in origen["estaciones"].items()}
     doc["puntos"] = puntos
     return doc
@@ -79,6 +81,7 @@ def fallos(d: dict, r: dict) -> list[str]:
         n = (date.fromisoformat(d["fecha_calculo"]) - lunes).days
         if despues and despues != [(lunes + timedelta(days=7 + i)).isoformat() for i in range(n)]:
             m.append("dias_despues")
+        m += [k for k, v in ORIGEN.items() if d.get(k) is not None and not (len(d[k]) == 7 and set(d[k]) <= v)]
         for c in CULTIVOS:
             m += [f"cultivo {c}.{k}" for k in CULTIVO if k not in d["cultivos"].get(c, {})]
         for s in SUELOS:

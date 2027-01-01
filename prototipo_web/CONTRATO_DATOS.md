@@ -59,6 +59,7 @@ Todas las series tienen 7 valores, de lunes a domingo, salvo `et0_despues`. `nul
 | `contrato`, `region`, `generado_utc`, `fecha_calculo`, `lunes` | | Cabecera |
 | `dias_pasada`, `dias_semana` | fecha ISO | Semana anterior y semana en curso |
 | `dias_despues` | fecha ISO | Añadido el 2027-01-01. Días posteriores al domingo que ya cubre la previsión, hasta `fecha_calculo` + 6: ninguno el lunes, seis el domingo. Puede faltar o venir vacío |
+| `et0_pasada_origen`, `semana_hoy_origen` | | Añadido el 2027-01-01. De qué sale la ET0 de cada día, igual para todos los puntos: `E` media del modelo y las estaciones, `M` solo el modelo (ninguna estación tenía dato al calcularla), `P` previsión. `null` si no se sabe; el campo entero puede faltar o ser `null`. Con `M`, el error publicado (`et0_estimada`) no aplica: es el de la media. No dice cuántas estaciones había |
 | `estaciones` | | Por código: `nombre`, `lat`, `lon`, `alt` |
 | `cultivos` | | Seis cultivos: `Kc_ini`, `Kc_mid`, `Kc_end`, `fases_dias`, `inicio` (`MM-DD`), `Kc_fuera_temporada`, `Zr_m`, `p` |
 | `suelos` | mm/m | `agua_disponible_mm_por_m` |
