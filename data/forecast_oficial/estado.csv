@@ -1223,3 +1223,21 @@ captured_at_utc,run_tag,source,station_code,status,detail
 2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB11,ok,7 dias
 2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB06,error,"07044 elaborado , 0 dias"
 2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB11,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB01,ok,7 dias
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB01,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB02,ok,7 dias
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB02,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB03,ok,7 dias
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB03,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB04,ok,7 dias
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB04,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB05,ok,7 dias
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB05,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB06,ok,7 dias
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB06,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB08,no_disponible,SIAR no tiene cultivos (ni Kc) para esta comarca: no calcula prevision
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB08,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB10,ok,7 dias
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB10,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T20:02:21Z,2027-01-01_2102,siar,IB11,ok,7 dias
+2027-01-01T20:02:21Z,2027-01-01_2102,aemet,IB11,error,GET https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/diaria/07024: HTTP 504
