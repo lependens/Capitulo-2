@@ -492,6 +492,8 @@ def ficha_punto(p, reg, R, M, f, clim, siar, lluvia=None):
            "lluvia_pasada": R.ultima_estimacion(reg, pid, pasada_iso, "l"),
            "semana_hoy": hoy_vals, "semana_hoy_tipo": hoy_tipos, "semana_lunes": lun_vals,
            "lluvia_semana": ll_actual,
+           # prevista x AHC de los dias posteriores al domingo que ya trae la descarga de hoy (Josep, 2027-01-01)
+           "et0_despues": [R.valor(reg[f], pid, d)[0] for d in R.despues(f, M)] if f in reg else [],
            "clim_semana": [clim[est][d.isocalendar()[1]] for d in actual]}
     if lluvia is not None:
         for campo, fuente, dias_ in (("lluvia_pasada", "lluvia_pasada_fuente", pasada_iso),
@@ -533,6 +535,7 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
         "version": 3, "fecha_calculo": f.isoformat(), "lunes": M.isoformat(),
         "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dias_pasada": [x.isoformat() for x in pasada_iso], "dias_semana": [x.isoformat() for x in actual],
+        "dias_despues": [x.isoformat() for x in R.despues(f, M)],
         "hay_lunes": M in reg, "ahc_mensual": {str(k): round(v, 4) for k, v in ahc.items()},
         "modelo": {"sha256": ficha["sha256"], "hiperparametros": ficha["hiperparametros"],
                    "dominio_altitud_m": [ficha["dominio"]["altitud_m"]["min"], ficha["dominio"]["altitud_m"]["max"]]},

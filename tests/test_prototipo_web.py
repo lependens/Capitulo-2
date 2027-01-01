@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,6 +136,23 @@ class Semanas(unittest.TestCase):
         self.assertEqual(kc["cesped"]["pasada"], [0.85] * 7)
         pas, prox = S.ventanas(date(2026, 12, 7))
         self.assertEqual(S.kc_semanas(pas, prox)["tomate_verano"]["proxima"], [None] * 7)
+
+
+class DiasDespues(unittest.TestCase):
+    def test_salen_de_la_emision_de_hoy(self):
+        G = S._reg()
+        M = date(2026, 12, 28)
+        for n in range(7):
+            f = M + timedelta(days=n)
+            reg = {f: {"emision": f.isoformat(), "puntos": {"P0": {"e": [9.0] * 7, "l": [0] * 7, "p": [1.0, 1.1, 1.2, 1.3, 1.4, 1.5, None]}}}}
+            p = {"punto_id": "P0", "lat": "39.5", "lon": "2.7", "altitud_m": "50", "dominio": "dentro", "estacion_cercana": "IB04",
+                 "dist_estacion_km": "5"}
+            clim = {"IB04": {w: 1.0 for w in range(1, 54)}}
+            q = S.ficha_punto(p, reg, G, M, f, clim, {})
+            self.assertEqual(len(G.despues(f, M)), n)
+            self.assertEqual(q["semana_hoy"][n:] + q["et0_despues"], reg[f]["puntos"]["P0"]["p"])       # la prevision entera, sin huecos ni repetidos
+            if n:
+                self.assertEqual((G.despues(f, M)[0], G.despues(f, M)[-1]), (date(2027, 1, 4), f + timedelta(days=6)))
 
 
 class DescargaSimulada(unittest.TestCase):

@@ -345,6 +345,7 @@ def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, cap
         "fecha_calculo": f.isoformat(), "lunes": M.isoformat(),
         "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dias_pasada": [x.isoformat() for x in pasada_iso], "dias_semana": [x.isoformat() for x in actual],
+        "dias_despues": [x.isoformat() for x in R.despues(f, M)],
         "hay_lunes": M in reg, "ahc_mensual": fi["ahc_mensual"]["valores"],
         "modelo": {"nombre": MODELO, "sha256": fi["m_estrella"]["sha256"],
                    "dominio_altitud_m": [dom["altitud_min_m"], dom["altitud_max_m"]],
