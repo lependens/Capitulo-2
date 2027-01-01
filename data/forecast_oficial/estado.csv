@@ -1205,3 +1205,21 @@ captured_at_utc,run_tag,source,station_code,status,detail
 2026-12-31T21:57:22Z,2026-12-31_2257,siar,IB11,ok,7 dias
 2026-12-31T21:57:22Z,2026-12-31_2257,aemet,IB06,ok,"07044 elaborado 2026-12-31T21:03:09, 7 dias"
 2026-12-31T21:57:22Z,2026-12-31_2257,aemet,IB11,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB01,ok,7 dias
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB01,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB02,ok,7 dias
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB02,ok,"07017 elaborado 2027-01-01T08:57:08, 7 dias"
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB03,ok,7 dias
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB03,error,"07033 elaborado , 0 dias"
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB04,ok,7 dias
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB04,ok,"07040 elaborado 2027-01-01T08:57:08, 7 dias"
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB05,ok,7 dias
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB05,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB06,ok,7 dias
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB08,no_disponible,SIAR no tiene cultivos (ni Kc) para esta comarca: no calcula prevision
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB08,ok,"07037 elaborado 2027-01-01T08:57:08, 7 dias"
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB10,ok,7 dias
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB10,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T11:25:45Z,2027-01-01_1225,siar,IB11,ok,7 dias
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB06,error,"07044 elaborado , 0 dias"
+2027-01-01T11:25:45Z,2027-01-01_1225,aemet,IB11,error,AEMET: estado 404 (Error al obtener los datos)
