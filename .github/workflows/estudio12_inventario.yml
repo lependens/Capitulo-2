@@ -32,8 +32,10 @@ jobs:
         env:
           PEDIDO: ${{ github.event.client_payload.what || inputs.what }}
         run: |
-          case "$PEDIDO" in muestra|latencia|diagnostico|boletines) WHAT="$PEDIDO";; *) echo "pedido desconocido"; exit 1;; esac
-          if [ "$WHAT" = "boletines" ]; then
+          case "$PEDIDO" in muestra|latencia|diagnostico|boletines|cuatro) WHAT="$PEDIDO";; *) echo "pedido desconocido"; exit 1;; esac
+          if [ "$WHAT" = "cuatro" ]; then
+            python -u studies/12_galicia/fase1_muestra.py bajar
+          elif [ "$WHAT" = "boletines" ]; then
             pip install -q PyMuPDF==1.24.10
             python -u studies/12_galicia/boletines.py bajar
           else
