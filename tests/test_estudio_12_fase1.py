@@ -68,10 +68,11 @@ class Servidor:
         return io.BytesIO(json.dumps({"listDatosDiarios": out}).encode())
 
 
-def medidas(v, viento="VV_AVG_2m", cod=1):
+def medidas(v, viento="VV_AVG_2m", cod=1, cod_t=None):
     ps = ["TA_MAX_1.5m", "TA_MIN_1.5m", "HR_MAX_1.5m", "HR_MIN_1.5m", "IRD_SUM_1.5m", viento]
     v = [*v[:4], v[4] * 100, v[5]]
-    return [{"codigoParametro": p, "lnCodigoValidacion": cod, "valor": x, "unidade": U[p[0]]}
+    return [{"codigoParametro": p, "lnCodigoValidacion": cod_t if cod_t and p[0] == "T" else cod,
+             "valor": x, "unidade": U[p[0]]}
             for p, x in zip(ps, v) if p]
 
 
@@ -175,11 +176,13 @@ class Calculo(Base):
                     d += dt.timedelta(days=1)
         return c
 
-    def todo(self, control=lambda v, f: v, monforte=lambda v, f: v, castro=lambda v, f: v):
+    def todo(self, control=lambda v, f: v, monforte=lambda v, f: v, castro=lambda v, f: v, interpoladas=None):
         n = {"19061": 0, "19062": 1, "19063": 2, "19064": 3, "10171": 3, "10146": 2, "10505": 2}
         k = self.F.WIND_10M_TO_2M
         def mg(i, f):
             v = tiempo(f, n[i])
+            if i == "19062" and interpoladas and f < interpoladas:  # Boimorto: temperaturas con codigo 5
+                return medidas([v[0] + 2, v[1] - 2, *v[2:]], cod_t=5)
             if i.startswith("19"):
                 return medidas(control(v, f))
             v = (monforte if i == "10171" else castro)(v, f)
@@ -215,7 +218,8 @@ class Calculo(Base):
         self.assertEqual(r["monforte"]["anios_que_cuentan"], [2020, 2021, 2022, 2023, 2024, 2025])
         self.assertAlmostEqual(r["monforte"]["sesgo_pct"], otra["sesgo_pct"], delta=0.002)
         self.assertEqual(r["monforte"]["semanas"], otra["semanas"])
-        self.assertLess(r["monforte"]["sin_codigo_5"]["semanas"], r["monforte"]["semanas"])
+        self.assertLess(r["monforte_solo_codigo_1"]["semanas"], r["monforte"]["semanas"])
+        self.assertEqual((r["veredicto_codigos_1_y_5"], r["veredicto_solo_codigo_1"]), ("SIGUE", "SIGUE"))
         self.assertAlmostEqual(float(self.lee("viento_cociente.csv")[0]["siar_entre_mg10"]), 0.748, delta=0.001)
         self.assertEqual(r["rozas_informativa"]["anios_que_cuentan"], [2017, 2018, 2019, 2020])
 
@@ -238,8 +242,32 @@ class Calculo(Base):
 
     def test_castro_malo_no_deja_seguir(self):
         r, _ = self.todo(castro=lambda v, f: [v[0] + 0.6, *v[1:]])
+        self.assertEqual(r["castro_r_de_lea_solo_codigo_1"]["cumple"], False)
         self.assertAlmostEqual(r["castro_r_de_lea"]["tmax"], 0.6, delta=0.001)
         self.assertEqual(r["veredicto"], "SIGUE_CON_AVISO")
+
+    def test_adenda_boimorto_interpolado(self):
+        self.todo(interpoladas="2023-01-16")
+        c = json.loads((self.res / "control_C1.json").read_text())
+        b, o = c["estaciones"]["19062"], c["regla_original_sin_decidir"]
+        self.assertTrue(c["cumple"])
+        self.assertEqual((b["pct_cumplen"], b["dias_comunes"]), (100, 1081))  # 2192 dias menos 1111 interpolados
+        self.assertFalse(o["cumple"])
+        self.assertEqual([k for k, v in o["estaciones"].items() if not v["cumple"]], ["19062"])
+
+    def test_adenda_pocos_dias_medidos_no_es_evaluable(self):
+        for desde, cumple in (("2025-03-07", True), ("2025-03-08", False)):  # 300 y 299 dias con codigo 1
+            self.setUp()
+            with contextlib.suppress(SystemExit):
+                self.todo(interpoladas=desde)
+            c = json.loads((self.res / "control_C1.json").read_text())
+            self.assertEqual((c["cumple"], c["estaciones"]["19062"]["evaluable"]), (cumple, cumple))
+
+    def test_adenda_vale_el_peor(self):
+        P = self.F.peor
+        self.assertEqual([P("SIGUE", "SIGUE_CON_AVISO"), P("PARA", "SIGUE"), P("DESCRIPTIVA", "SIGUE"),
+                          P("DESCRIPTIVA", "PARA"), P("SIGUE", "SIGUE")],
+                         ["SIGUE_CON_AVISO", "PARA", "DESCRIPTIVA", "PARA", "SIGUE"])
 
     def test_c1_para_si_no_coincide(self):
         ayer = lambda v, f: tiempo(str(dt.date.fromisoformat(f) - dt.timedelta(days=1)), 0)
