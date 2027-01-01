@@ -62,6 +62,7 @@ AHC_SIN = HERE / "datos" / "ahc_sin_estacion_peninsula.json"   # modelo_peninsul
 SITE_DATA = HERE / "site" / "data" / "peninsula"
 REG_DIR = SITE_DATA / "registro"
 CAPTURAS = ROOT / "data" / "raw" / "siar_peninsula" / "capturas"
+CAPTURAS_MC = ROOT / "data" / "raw" / "siar_murcia_clm" / "capturas"   # pluviometros SIAR vecinos (05.3)
 FUENTE_CAP = "SIAR (MAPA), API; captura diaria del servidor (data/raw/siar_peninsula/capturas)"
 PRODUCT = "forecast_rejilla_peninsula"
 LOTE_EST = "estaciones"
@@ -79,7 +80,8 @@ CAMPO_E = "ET0 estimada: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR del dia (sin J01
 CAMPO_EL = "estaciones: modelo sin el grupo KMeans de la estacion + IDW sin la estacion (marcador)"
 ERRORES = {"estimacion": "06.1: error medio de la ET0 semanal ~9 %, tambien lejos de las "
                          "estaciones; confirmado a ciegas en otras regiones (07)",
-           "prevision": "experimental: 10,5 % de error medio semanal (06.4, fase A, 2025-01 a 2026-10)"}
+           "prevision": "experimental: 10,5 % de error medio semanal (06.4, fase A, 2025-01 a 2026-10)",
+           "lluvia": "05.3: error absoluto medio de la lluvia semanal 2,6 mm con SIAR + AEMET y 2,9 mm solo con SIAR (2020-2025)"}
 MARCADOR_TXT = {"aviso": "Descriptivo y experimental; el error publicado de la estimacion es el del 06.1.",
                 "que": "ET0 que publica SIAR (EtPMon) en las 126 estaciones de M*",
                 "estimacion_sin": "modelo sin el grupo KMeans de la estacion + IDW sin la estacion",
@@ -257,6 +259,12 @@ def red_idw(fi, f, capturas):
     return est, verdad([p["punto_id"] for p in est], f - timedelta(days=7), capturas)
 
 
+def pluviometros(desde, capturas, aemet_dir=None):
+    """Lluvia de los dias pasados con SIAR + AEMET a 50 km como maximo (05.3). None (otras zonas): la de Open-Meteo."""
+    L = S._load("prototipo_lluvia", HERE / "lluvia.py")
+    return L.cargar_peninsula(desde, (capturas, CAPTURAS_MC), aemet_dir or L.RAW_DIR_PEN)
+
+
 def tabla_ahc_sin(Mk):
     return Mk.cargar_ahc_sin(AHC_SIN)
 
@@ -315,7 +323,7 @@ def clima():
 
 # ---------------------------------------------------------------- pagina y marcador
 
-def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, capturas=CAPTURAS):
+def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, capturas=CAPTURAS, aemet_dir=None):
     """ultimo.json de la peninsula desde el registro (no hace falta la descarga del dia)."""
     R = S._reg()
     reg = R.cargar(reg_dir)
@@ -337,7 +345,8 @@ def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, cap
         siar[c] = {"et0": et0, "lluvia": ll, "fuentes": fu, "completa": V.completa(et0)}
     hay = set(reg[f]["puntos"])
     rej = S.leer_rejilla(rejilla)
-    puntos = [S.ficha_punto(p, reg, R, M, f, cl, siar) for p in rej + est if p["punto_id"] in hay]
+    lluvia = pluviometros(M - timedelta(days=7), capturas, aemet_dir)     # el registro guarda la de Open-Meteo, de reserva
+    puntos = [S.ficha_punto(p, reg, R, M, f, cl, siar, lluvia) for p in rej + est if p["punto_id"] in hay]
     crops, soils = S.cultivos_json()
     dom = fi["dominio"]
     doc = {
@@ -357,7 +366,9 @@ def cmd_pagina(f: date, reg_dir=REG_DIR, out_dir=SITE_DATA, rejilla=REJILLA, cap
         "cultivos": crops, "suelos": soils, "kc": S.kc_semanas(pasada_iso, actual),
         "estaciones": {c: {"nombre": v["nombre"], "lat": v["lat"], "lon": v["lon"], "alt": v["alt"]}
                        for c, v in fi["estaciones"].items()},
-        "fuente_siar": FUENTE_CAP, "puntos": puntos,
+        "fuente_siar": FUENTE_CAP,
+        "lluvia_aemet_hasta": max((d for d, e in lluvia.aemet.items() if e), default=None) if lluvia else None,
+        "puntos": puntos,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))

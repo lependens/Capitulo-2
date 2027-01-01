@@ -101,7 +101,7 @@ del día y que el marcador sigue leyendo la verdad.
 
 ## SIAR diario de Andalucía y Extremadura (península, 2026-12-12)
 
-Para la IDW y el marcador de la península hace falta la ET0 de SIAR de las 126 estaciones (las de M\*, sin J01) cada día. Lo hace `tools/siar_peninsula.py`, con el mismo cliente, las mismas credenciales y el mismo formato que la sonda O1. **SIAR Sync no se toca.**
+Para la IDW y el marcador de la península hace falta la ET0 de SIAR de las 126 estaciones (las de M\*, sin J01) cada día. Desde el 05.3 guarda también, solo por su lluvia, las otras 15 activas de las mismas provincias (J01 incluida), que SIAR ya devolvía. Lo hace `tools/siar_peninsula.py`, con el mismo cliente, las mismas credenciales y el mismo formato que la sonda O1. **SIAR Sync no se toca.**
 
 - **Cuándo:** cada día a las 02:05 UTC (03:05 en Madrid en invierno, 04:05 en verano), antes de que SIAR Sync gaste la cuota (la agota hacia las 10–12 h). Se corta a los 34 minutos, para acabar antes del minuto 41 de O1. Tiene su propio bloqueo `flock`.
 - **Qué pide:** por **provincia**, **una consulta por minuto** y 70 registros como máximo en cada una (la cuenta admite 100 por minuto y SIAR devuelve todas las estaciones de la provincia, no solo las del modelo). Primero los días `hoy−3..hoy−1` (10 consultas), luego la repesca de provincias y días sin ninguna fila (`hoy−12..hoy−4`) y al final el barrido de revisiones `hoy−35..hoy−4`, que toca a unas provincias distintas cada día de la semana. Lo que falla se repite una vez. Cada consulta queda en `consultas.csv` con su código HTTP.

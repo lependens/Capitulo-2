@@ -47,7 +47,7 @@ Cada región:
 | `bbox` (`oeste`, `sur`, `este`, `norte`) | Grados WGS84. **Sirve para descartar, no para elegir:** si un sitio cae en varias cajas, se mira el punto más cercano de **todas** ellas y gana la región de ese punto, si está a menos de su `max_km`. Precisado el 2026-12-28, antes de publicar ninguna región con cajas solapadas: no cambia ningún resultado anterior |
 | `max_km` | Distancia máxima al punto más cercano; más lejos, fuera de zona |
 | `dominios_con_error` | Valores de `dominio` en los que valen los errores publicados |
-| `lluvia_pasada` (`es`, `ca`) | De dónde sale la lluvia |
+| `lluvia_pasada` (`es`, `ca`) | De dónde sale la lluvia. Se lee cada vez: si falta AEMET en toda la semana pasada, dice solo SiAR |
 | `errores[]` | `id`, `magnitud` (`et0_estimada`, `et0_prevista`, `lluvia`), `estado` (`medido`, `exploratorio`, `sin_medir`), `valor` (`null` si `sin_medir`), `unidad`, `metrica`, `periodo`, `estudio`, `enlace` y `texto` listo para enseñar |
 
 ## Fichero de una región
@@ -78,7 +78,7 @@ Cada punto:
 | `semana_hoy_tipo` | | `est` (día pasado, estimado) o `prev` (previsión) |
 | `et0_despues` | mm/día | Añadido el 2027-01-01. Previsión de la ET0 de cada `dias_despues`, hecha igual que los días `prev` de `semana_hoy` (Open-Meteo × coeficiente mensual). Experimental: el error publicado (`et0_prevista`) es de la suma de una semana, no de cada día |
 | `lluvia_semana` | mm/día | Lluvia ya caída esta semana; `null` en los días que faltan |
-| `lluvia_pasada_fuente`, `lluvia_semana_fuente` | | Por día: `A` SiAR y AEMET, `E` solo AEMET, `S` solo SiAR, `O` Open-Meteo. Con `S` u `O` en Baleares, la cifra puede cambiar. `null` si no se detalla |
+| `lluvia_pasada_fuente`, `lluvia_semana_fuente` | | Por día: `A` SiAR y AEMET, `E` solo AEMET, `S` solo SiAR, `O` Open-Meteo. Con `S` u `O`, la cifra puede cambiar cuando llegue AEMET. En la península se detalla desde el 05.3. `null` si no se detalla |
 | `siar_pasada` | mm/día | Solo en estaciones: `et0`, `lluvia` y `completa`; si no, `null` |
 
 ## Licencias

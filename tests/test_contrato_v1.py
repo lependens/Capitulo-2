@@ -65,6 +65,34 @@ class ContratoV1(unittest.TestCase):
             for p in d["puntos"]:
                 self.assertLessEqual(CAMPOS_PUNTO, set(p))
 
+    def test_sin_aemet_el_indice_no_dice_aemet(self):
+        d = {"puntos": [{"lluvia_pasada_fuente": list("SSSSSSO")}, {"lluvia_pasada_fuente": None}]}
+        self.assertTrue(P.solo_siar(d))
+        self.assertFalse(P.solo_siar({"puntos": [{"lluvia_pasada_fuente": list("AASSSSS")}]}))
+        self.assertFalse(P.solo_siar({"puntos": [{"lluvia_pasada_fuente": None}]}))
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / "peninsula").mkdir()
+            for f in ("ultimo.json", "peninsula/ultimo.json"):
+                o = json.loads((self.d / f).read_text(encoding="utf-8"))
+                for p in o["puntos"]:
+                    p["lluvia_pasada_fuente"] = ["S"] * 7
+                (t / f).write_text(json.dumps(o), encoding="utf-8")
+            for r in P.publicar(t)["regiones"]:
+                self.assertEqual(r["lluvia_pasada"], P.SIN_AEMET)
+                self.assertIn("lluvia_solo_siar", [e["id"] for e in r["errores"]])
+
+    def test_lluvia_de_la_peninsula_es_la_del_05_3(self):
+        import csv
+        with open(ROOT / "studies/05_3_lluvia_peninsula/results/error_lluvia.csv", encoding="utf-8") as f:
+            mae = {r["fuente"]: round(float(r["mae"]), 1) for r in csv.DictReader(f) if (r["por"], r["grupo"]) == ("periodo", "2020-2025")}
+        e = {x["id"]: x for x in self.conf["peninsula"]["errores"]}
+        self.assertEqual((e["lluvia"]["valor"], e["lluvia_solo_siar"]["valor"]), (mae["R4"], mae["R2"]))
+        self.assertIn(str(mae["R4_lunes"]).replace(".", ",") + " mm", e["lluvia"]["texto"]["es"])
+        app = (WEB / "site/app.js").read_text(encoding="utf-8")
+        for k in mae.values():
+            self.assertIn(f"{k:.1f} mm".replace(".", ","), app)
+
     def test_regiones_y_ficheros_que_ya_se_publican(self):
         self.assertLessEqual({("baleares", "baleares.json"), ("peninsula", "peninsula.json")},
                              {(r["id"], r["fichero"]) for r in self.ix["regiones"]})

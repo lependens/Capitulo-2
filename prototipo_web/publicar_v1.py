@@ -33,6 +33,8 @@ CULTIVOS = ("cesped", "almendro", "olivo", "vina", "citricos", "tomate_verano")
 SUELOS = ("franco_arenoso", "franco_arcilloso")
 FUENTES = {"A", "E", "S", "O", None}
 TIPOS = {"est", "prev", None}
+# en el indice, cuando ningun punto tiene AEMET en la semana pasada (AEMET caida): que el texto no diga lo contrario
+SIN_AEMET = {"es": "Pluviómetros de SiAR (faltan los datos de AEMET)", "ca": "Pluviòmetres de SiAR (falten les dades d'AEMET)"}
 ORIGEN = {"et0_pasada_origen": {"E", "M", None}, "semana_hoy_origen": {"E", "M", "P", None}}     # opcionales, de toda la region
 MAX_ET0, MAX_LLUVIA = 20.0, 700.0       # mm/dia: por encima, dato imposible
 
@@ -54,6 +56,12 @@ def region(origen: dict, r: dict) -> dict:
     doc["estaciones"] = {c: {k: v[k] for k in ("nombre", "lat", "lon", "alt")} for c, v in origen["estaciones"].items()}
     doc["puntos"] = puntos
     return doc
+
+
+def solo_siar(d: dict) -> bool:
+    """True si la semana pasada hay lluvia de SIAR y ningun dia de AEMET en ningun punto."""
+    f = {c for p in d["puntos"] for c in p["lluvia_pasada_fuente"] or []}
+    return "S" in f and not f & {"A", "E"}
 
 
 def _num(v):
@@ -149,6 +157,8 @@ def publicar(site_data=SITE_DATA, regiones=REGIONES) -> dict:
             print(f"::error::datos v1, {r['id']} no se publica: " + "; ".join(m[:10]))
         else:
             destino.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        if not m and solo_siar(d):
+            r = {**r, "lluvia_pasada": SIN_AEMET}
         ix["regiones"].append({**{k: v for k, v in r.items() if k not in ("origen", "min_puntos")}, "disponible": not m,
                                "fecha_calculo": None if m else d["fecha_calculo"], "lunes": None if m else d["lunes"]})
     m = fallos_indice(ix)
