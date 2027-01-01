@@ -25,6 +25,14 @@ Solo siete, y **ninguna es de las 79**: no se gasta nada del examen.
 2. **Referencia.** Cuánto se diferencian dos estaciones SIAR vecinas. Ayuda a leer el resultado, no lo cambia.
 3. **Monforte y Castro R. de Lea.** El viento de 10 m se pasa a 2 m con la fórmula de FAO-56 (se multiplica por 0,748). No se ajusta mirando el resultado.
 
+## Adenda 1 (2027-01-01): los valores interpolados
+
+[`config/thresholds_v12_1_1.json`](../../config/thresholds_v12_1_1.json). En Boimorto, MeteoGalicia da de 2020 a enero de 2023 temperaturas **interpoladas** (código 5), no las del aparato. El control habría fallado por eso, no por leer mal los datos.
+
+- **El control usa solo días con código 1**, el de los datos medidos, en las cuatro estaciones. Hacen falta 300 días así por estación. Los límites y el 90 % no cambian.
+- **Monforte y Castro R. de Lea se calculan dos veces:** con y sin los valores interpolados. Si el veredicto cambia, vale el peor.
+- **Qué se sabía al escribirla:** 62 días de las cuatro de control. De Monforte, Castro R. de Lea y Rozas, ningún valor.
+
 ## Qué se decide
 
 Con la suma de ET0 de cada semana, de 2020 a 2025:
