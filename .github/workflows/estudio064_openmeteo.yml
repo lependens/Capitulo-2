@@ -4,8 +4,8 @@ name: estudio064-openmeteo
 # hasta 2026-10-31) de las 126 estaciones de studies/06_4_prevision_peninsula/data/estaciones_064.csv, con el mismo
 # comando backfill que el workflow backfill y el 04 (mismas variables y misma agregacion), pero:
 #   - NO descarga nada mientras al 07 (estudio07_openmeteo) le quede algun trozo: el cupo es suyo hasta que acabe;
-#   - tope de 7.000 llamadas ponderadas por dia UTC (3.000 por hora), descontando lo ya gastado ese dia y sin pasar
-#     de medianoche: con la web (~1.660/dia) ningun dia pasa de 9.000 (regla del director, 2026-12-17);
+#   - tope de 6.000 llamadas ponderadas por dia UTC (2.000 por hora), descontando lo ya gastado ese dia y sin pasar
+#     de medianoche: con la web (~2.690/dia con Murcia y CLM) ningun dia pasa de 9.000 (director, 2026-12-29);
 #   - primero best_match (completo el 2026-12-28); ecmwf_ifs025, que es solo informativo, espera a la lluvia del 05.3 y a
 #     las partes A, B y C del estudio 10 (Josep, 2026-12-28), y comparte con ellos el presupuesto del dia;
 #   - crudos como .tar en la release datos-06-4; en git solo el manifiesto y data/assets.csv (SHA256).
@@ -31,8 +31,8 @@ env:
   D10: studies/10_mas_regiones
   GH_TOKEN: ${{ github.token }}
   PYTHONPATH: src
-  TOPE: "7000"
-  POR_HORA: "3000"
+  TOPE: "6000"
+  POR_HORA: "2000"
 
 jobs:
   openmeteo:

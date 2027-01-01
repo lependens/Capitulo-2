@@ -4,8 +4,8 @@ name: estudio10-openmeteo
 # previous runs (parte C, 118 estaciones, 2024-01-20..2026-10-31, ~41.000). Mismo comando backfill que el 07 y el 06.4.
 #   - Orden (Josep, 2026-12-28): lluvia del 05.3, partes A y B, parte C y ecmwf_ifs025 del 06.4.
 #   - La parte C espera ademas a data/parte_C_autorizada.json (fase A del 06.4 cerrada y metodo elegido).
-#   - Tope de 6.500 llamadas ponderadas por dia UTC (3.000 por hora), descontando lo que hoy hayan gastado el 06.4 y el
-#     05.3: con la web (~1.660) y las capturas ningun dia pasa de 9.000.
+#   - Tope de 6.000 llamadas ponderadas por dia UTC (2.000 por hora), descontando lo que hoy hayan gastado el 06.4 y el
+#     05.3: con la web y las capturas (~2.690 con Murcia y Castilla-La Mancha) ningun dia pasa de 9.000.
 #   - Crudos como .tar en la release datos-10-om (datos-10 es de la captura de ECMWF); en git, manifiesto y SHA256.
 # No lee ninguna ET0 de SIAR. Al cerrar el estudio se quita el cron.
 
@@ -27,8 +27,8 @@ env:
   D: studies/10_mas_regiones
   GH_TOKEN: ${{ github.token }}
   PYTHONPATH: src
-  TOPE: "6500"
-  POR_HORA: "3000"
+  TOPE: "6000"
+  POR_HORA: "2000"
 
 jobs:
   openmeteo:
