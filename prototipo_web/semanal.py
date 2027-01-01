@@ -476,7 +476,7 @@ def modelo_sobre_descarga(f: date, raw_dir=RAW_DIR, rejilla=REJILLA):
 
 def ficha_punto(p, reg, R, M, f, clim, siar, lluvia=None):
     """Lo que la pagina necesita de un punto: semana pasada (ISO), esta semana (lunes y hoy) y referencia.
-    lluvia (lluvia.Lluvia, solo Baleares): los dias pasados con pluviometros en vez de Open-Meteo, y su fuente."""
+    lluvia (lluvia.Lluvia: Baleares, Andalucia y Extremadura): los dias pasados con pluviometros en vez de Open-Meteo, y su fuente."""
     pid = p["punto_id"]
     pasada_iso, actual = R.dias(M - timedelta(days=7)), R.dias(M)
     hoy_vals, hoy_tipos = R.ensamblar(reg[f], pid, M) if f in reg else ([None] * 7, [None] * 7)

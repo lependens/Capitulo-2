@@ -97,6 +97,13 @@ jobs:
         run: |
           python prototipo_web/semanal_peninsula.py descargar
           python prototipo_web/semanal_peninsula.py calcular
+      - name: Peninsula - lluvia de AEMET (203 pluviometros, 9 peticiones; si falla, sigue solo con SIAR)
+        if: ${{ !inputs.solo_desplegar && vars.PENINSULA_ACTIVA == 'si' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: python prototipo_web/lluvia.py descargar --region peninsula
       # Tambien con solo_desplegar: estos JSON no estan en el repo y sin ellos la zona se quedaria sin datos
       - name: Peninsula - pagina y marcador (desde el registro)
         continue-on-error: true
@@ -124,6 +131,7 @@ jobs:
           [ -f prototipo_web/datos/semanas_peninsula/manifest.csv ] && python tools/guardar_prevision_126.py prototipo_web/datos/semanas_peninsula || true
           git add studies/06_4_prevision_peninsula/data/raw_om_diario 2>/dev/null || true
           git add prototipo_web/site/data/peninsula 2>/dev/null || true
+          git add prototipo_web/datos/aemet_peninsula 2>/dev/null || true
           git commit -m "data: registro de la peninsula $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break

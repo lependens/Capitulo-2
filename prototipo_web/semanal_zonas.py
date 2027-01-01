@@ -72,6 +72,7 @@ def cod(zona):
         return est, ver
 
     P.modelos, P.red_idw = modelos, red_idw
+    P.pluviometros = lambda *a: None          # lluvia de Open-Meteo: SIAR + AEMET no se ha probado aqui (05.3, regla 6)
     P.tabla_ahc_sin = lambda Mk: {c: {int(k): v for k, v in fz["ahc_mensual"]["valores"].items()} for c in fz["estaciones"]}
     return P
 
