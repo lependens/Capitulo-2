@@ -87,6 +87,32 @@ class ContratoV1(unittest.TestCase):
             cambio(d)
             self.assertNotEqual(P.fallos(d, r), [])
 
+    def test_dias_despues_del_domingo(self):
+        """Añadido el 2027-01-01: solo los dias que cubre la prevision, y sin ellos la region se publica igual."""
+        r = self.conf["baleares"]
+        origen = json.loads((self.d / "ultimo.json").read_text(encoding="utf-8"))
+        lunes = date.fromisoformat(origen["lunes"])
+        for n in range(7):                                      # de lunes a domingo
+            o = copy.deepcopy(origen)
+            o["fecha_calculo"] = (lunes + timedelta(days=n)).isoformat()
+            o["dias_despues"] = [(lunes + timedelta(days=7 + i)).isoformat() for i in range(n)]
+            for p in o["puntos"]:
+                p["et0_despues"] = [1.5] * n
+            d = P.region(o, r)
+            self.assertEqual(P.fallos(d, r), [])
+            self.assertEqual((d["dias_despues"], d["puntos"][0]["et0_despues"]), (o["dias_despues"], [1.5] * n))
+        for cambio in (lambda d: d["dias_despues"].pop(), lambda d: d["puntos"][0]["et0_despues"].pop(),
+                       lambda d: d["puntos"][0].update(et0_despues=[99] * 6), lambda d: d["dias_despues"].reverse()):
+            malo = copy.deepcopy(d)
+            cambio(malo)
+            self.assertNotEqual(P.fallos(malo, r), [])
+        d["puntos"][0]["et0_despues"][2] = None                 # un dia sin dato es null
+        self.assertEqual(P.fallos(d, r), [])
+        for k in [origen] + origen["puntos"]:                   # un ultimo.json anterior
+            k.pop("dias_despues", None), k.pop("et0_despues", None)
+        d = P.region(origen, r)
+        self.assertEqual((P.fallos(d, r), d["dias_despues"], d["puntos"][0]["et0_despues"]), ([], [], []))
+
     def test_region_rota_no_se_publica_y_la_otra_si(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)

@@ -88,6 +88,11 @@ def ensamblar(entrada: dict, punto: str, semana: date, campo_est: str = "e"):
     return vals, tipos
 
 
+def despues(emision: date, semana: date):
+    """Dias posteriores al domingo de esa semana que ya cubre la prevision de la emision (hoy + 6): ninguno el lunes, seis el domingo."""
+    return dias(semana + timedelta(days=7), (emision - semana).days)
+
+
 def ultima_estimacion(registro: dict, punto: str, dias_obj, campo="e"):
     """Para cada dia, la estimacion (dia pasado) de la emision mas reciente que lo cubre."""
     out = []

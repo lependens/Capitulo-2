@@ -52,12 +52,13 @@ Cada región:
 
 ## Fichero de una región
 
-Todas las series tienen 7 valores, de lunes a domingo. `null` significa **sin dato**, nunca cero.
+Todas las series tienen 7 valores, de lunes a domingo, salvo `et0_despues`. `null` significa **sin dato**, nunca cero.
 
 | Campo | Unidad | Contenido |
 |---|---|---|
 | `contrato`, `region`, `generado_utc`, `fecha_calculo`, `lunes` | | Cabecera |
 | `dias_pasada`, `dias_semana` | fecha ISO | Semana anterior y semana en curso |
+| `dias_despues` | fecha ISO | Añadido el 2027-01-01. Días posteriores al domingo que ya cubre la previsión, hasta `fecha_calculo` + 6: ninguno el lunes, seis el domingo. Puede faltar o venir vacío |
 | `estaciones` | | Por código: `nombre`, `lat`, `lon`, `alt` |
 | `cultivos` | | Seis cultivos: `Kc_ini`, `Kc_mid`, `Kc_end`, `fases_dias`, `inicio` (`MM-DD`), `Kc_fuera_temporada`, `Zr_m`, `p` |
 | `suelos` | mm/m | `agua_disponible_mm_por_m` |
@@ -74,6 +75,7 @@ Cada punto:
 | `lluvia_pasada` | mm/día | Lluvia de la semana anterior |
 | `semana_hoy` | mm/día | ET0 de la semana en curso |
 | `semana_hoy_tipo` | | `est` (día pasado, estimado) o `prev` (previsión) |
+| `et0_despues` | mm/día | Añadido el 2027-01-01. Previsión de la ET0 de cada `dias_despues`, hecha igual que los días `prev` de `semana_hoy` (Open-Meteo × coeficiente mensual). Experimental: el error publicado (`et0_prevista`) es de la suma de una semana, no de cada día |
 | `lluvia_semana` | mm/día | Lluvia ya caída esta semana; `null` en los días que faltan |
 | `lluvia_pasada_fuente`, `lluvia_semana_fuente` | | Por día: `A` SiAR y AEMET, `E` solo AEMET, `S` solo SiAR, `O` Open-Meteo. Con `S` u `O` en Baleares, la cifra puede cambiar. `null` si no se detalla |
 | `siar_pasada` | mm/día | Solo en estaciones: `et0`, `lluvia` y `completa`; si no, `null` |

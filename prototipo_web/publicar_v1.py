@@ -44,9 +44,11 @@ def region(origen: dict, r: dict) -> dict:
         q.update({k: p.get(k) for k in PUNTO_NULO})
         if q["siar_pasada"]:
             q["siar_pasada"] = {k: q["siar_pasada"][k] for k in ("et0", "lluvia", "completa")}
+        q["et0_despues"] = p.get("et0_despues", [])
         puntos.append(q)
     doc = {"contrato": CONTRATO, "region": r["id"], "generado_utc": origen["generado_utc"]}
     doc.update({k: origen[k] for k in CABECERA})
+    doc["dias_despues"] = origen.get("dias_despues", [])       # añadido el 2027-01-01; un ultimo.json anterior no lo trae
     doc["estaciones"] = {c: {k: v[k] for k in ("nombre", "lat", "lon", "alt")} for c, v in origen["estaciones"].items()}
     doc["puntos"] = puntos
     return doc
@@ -56,8 +58,8 @@ def _num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v
 
 
-def _serie(a, tope):
-    return isinstance(a, list) and len(a) == 7 and all(v is None or (_num(v) and 0 <= v <= tope) for v in a)
+def _serie(a, tope, n=7):
+    return isinstance(a, list) and len(a) == n and all(v is None or (_num(v) and 0 <= v <= tope) for v in a)
 
 
 def fallos(d: dict, r: dict) -> list[str]:
@@ -72,6 +74,11 @@ def fallos(d: dict, r: dict) -> list[str]:
         for k, ini in (("dias_pasada", lunes - timedelta(days=7)), ("dias_semana", lunes)):
             if d[k] != [(ini + timedelta(days=i)).isoformat() for i in range(7)]:
                 m.append(k)
+        # Los dias posteriores al domingo son opcionales: vacios, o justo los que cubre la prevision (fecha_calculo + 6)
+        despues = d.get("dias_despues", [])
+        n = (date.fromisoformat(d["fecha_calculo"]) - lunes).days
+        if despues and despues != [(lunes + timedelta(days=7 + i)).isoformat() for i in range(n)]:
+            m.append("dias_despues")
         for c in CULTIVOS:
             m += [f"cultivo {c}.{k}" for k in CULTIVO if k not in d["cultivos"].get(c, {})]
         for s in SUELOS:
@@ -87,6 +94,7 @@ def fallos(d: dict, r: dict) -> list[str]:
             s = p["siar_pasada"]
             ok = (all(_num(p[k]) for k in ("lat", "lon", "alt")) and isinstance(p["dominio"], str)
                   and _serie(p["et0_pasada"], MAX_ET0) and _serie(p["semana_hoy"], MAX_ET0)
+                  and _serie(p.get("et0_despues", []), MAX_ET0, len(despues))
                   and _serie(p["lluvia_pasada"], MAX_LLUVIA) and _serie(p["lluvia_semana"], MAX_LLUVIA)
                   and len(p["semana_hoy_tipo"]) == 7 and set(p["semana_hoy_tipo"]) <= TIPOS
                   and all(p[k] is None or (len(p[k]) == 7 and set(p[k]) <= FUENTES) for k in PUNTO_NULO[:2])

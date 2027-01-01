@@ -29,6 +29,10 @@ Detalle en el README, «Murcia y Castilla-La Mancha». No se activan hasta que a
 - [ ] Variable `MURCIA_CLM_ACTIVA` = `si`, un domingo por la noche.
 - [ ] Tras la primera ejecución: registro, página, tiempo de la descarga y gasto real.
 
+## Datos v1
+
+- [x] **Previsión de los días posteriores al domingo** (Josep, 2027-01-01): `dias_despues` y `et0_despues`. Sale de la descarga que ya se hace, sin llamadas nuevas. La usa Mi riego en «Los próximos 7 días».
+
 ## Lluvia de Baleares
 
 - [x] **Lluvia SIAR + AEMET** (R4 del 05.2; Josep, 28-12): `lluvia.py`, textos de la web en ES y CA y boletín. Reproduce R4 (3,62 mm). Fusionado el 28-12 con el visto bueno de Josep (PR #288).
