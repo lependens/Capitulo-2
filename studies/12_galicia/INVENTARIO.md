@@ -145,7 +145,7 @@ Lo único seguro es que **a las 16:30 del día siguiente ya estaba**. El prompt 
 
 ## 7. Las 19061 a 19064 son las 4 estaciones de SIAR (31-12)
 
-Solo con coordenadas y metadatos, sin comparar ningún valor:
+Primero con coordenadas y metadatos; después, a petición de Josep (1-1-2027), con una muestra de valores (más abajo).
 
 | MeteoGalicia | SIAR | Distancia | Instalación en SIAR | Primer día con datos en MeteoGalicia |
 |---|---|---|---|---|
@@ -158,5 +158,21 @@ Solo con coordenadas y metadatos, sin comparar ningún valor:
 - Coinciden también el concello y la altura del viento (2 m). Tienen las cuatro variables desde el primer día y las cuatro faltan en la lista oficial de MeteoGalicia.
 - **Castro de Rei, un matiz:** MeteoGalicia le pone exactamente las coordenadas de su propia Castro R. de Lea (10146), a 188 m de las que da SIAR. No es la 10146, que no mide viento. Una de las dos fuentes tiene la posición aproximada; no se sabe cuál.
 - **No comprobado:** ninguna de las dos redes lo dice por escrito en lo que se ha consultado.
+
+**Con valores** (62 días: enero y julio de 2022; límites del control C1; [`muestra_mismas.json`](results/fase1/muestra_mismas.json)):
+
+| Estación | Días comunes | Cumplen los seis límites a la vez | Detalle |
+|---|---|---|---|
+| 19061 A Capela | 62 | 100 % | iguales, salvo el redondeo |
+| 19063 Castro de Rei | 52 | 100 % | iguales; en radiación, 0,36 MJ/m² como mucho |
+| 19064 Monforte-CFEA | 62 | 98,4 % | iguales; un día, la humedad mínima difiere 9 puntos |
+| 19062 Boimorto | 60 | **5 %** | humedad, radiación y viento, iguales. **Temperaturas, no** |
+
+- Con las fechas corridas un día no coincide ningún día en ninguna de las cuatro.
+- **Son las mismas estaciones, también Boimorto:** su humedad, radiación y viento son iguales los 60 días.
+- **Boimorto:** en los 62 días, MeteoGalicia da las temperaturas con código 5 (interpolado), no las medidas. Difieren de SIAR hasta 2,8 °C en la máxima y 3,2 °C en la mínima.
+- **Aviso para C1:** los criterios aceptan el código 5. En la muestra de la fase 0, Boimorto lleva ese código en las 13 fechas de enero de 2020 a enero de 2023. Con eso, **C1 casi seguro no se cumplirá en Boimorto** (pide el 90 % de los días) y la fase 1 se parará, aunque los datos se lean bien. Lo decide el director; aquí no se cambia nada.
+- **En las 79 útiles el código 5 es raro:** menos del 1 % de las temperaturas de la muestra, y ninguna humedad, radiación ni viento.
+- Unidades que trae la respuesta: °C, %, 10 kJ/(m²·día) y m/s. Son 2 peticiones; las dos respondieron a la primera.
 
 **Para la fase 1:** no aportan una medida independiente ni pueden entrar en el examen a ciegas como estaciones de MeteoGalicia. La única pareja independiente y cercana con las cuatro variables desde 2019 es Monforte (10171), a 1,9 km de LU02.

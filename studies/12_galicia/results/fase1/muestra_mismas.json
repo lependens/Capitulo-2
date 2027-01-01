@@ -1,0 +1,106 @@
+{
+ "19061": {
+  "siar": "C01",
+  "dias_comunes": 62,
+  "pct_cumplen_todo": 100.0,
+  "pct_por_variable": {
+   "tmax": 100.0,
+   "tmin": 100.0,
+   "hrmax": 100.0,
+   "hrmin": 100.0,
+   "rs": 100.0,
+   "u2": 100.0
+  },
+  "mayor_diferencia": {
+   "tmax": 0.0,
+   "tmin": 0.01,
+   "hrmax": 0.0,
+   "hrmin": 0.0,
+   "rs": 0.005,
+   "u2": 0.005
+  },
+  "pct_un_dia_antes": 0.0,
+  "pct_un_dia_despues": 0.0,
+  "siar_sha256": {
+   "C01_datos_completos.csv": "2a1f0dddcd7b66a0cdc9d707758baf87c3b73f80edbe34306c185189fa044338"
+  }
+ },
+ "19062": {
+  "siar": "C02",
+  "dias_comunes": 60,
+  "pct_cumplen_todo": 5.0,
+  "pct_por_variable": {
+   "tmax": 23.33,
+   "tmin": 20.0,
+   "hrmax": 100.0,
+   "hrmin": 100.0,
+   "rs": 100.0,
+   "u2": 100.0
+  },
+  "mayor_diferencia": {
+   "tmax": 2.75,
+   "tmin": 3.24,
+   "hrmax": 0.0,
+   "hrmin": 0.0,
+   "rs": 0.005,
+   "u2": 0.005
+  },
+  "pct_un_dia_antes": 0.0,
+  "pct_un_dia_despues": 0.0,
+  "siar_sha256": {
+   "C02_datos_completos.csv": "63ba021e01bdc90fdb75a029ff5291409b79f01571d6cbdcc19cb0cc01ed6e32"
+  }
+ },
+ "19063": {
+  "siar": "LU01",
+  "dias_comunes": 52,
+  "pct_cumplen_todo": 100.0,
+  "pct_por_variable": {
+   "tmax": 100.0,
+   "tmin": 100.0,
+   "hrmax": 100.0,
+   "hrmin": 100.0,
+   "rs": 100.0,
+   "u2": 100.0
+  },
+  "mayor_diferencia": {
+   "tmax": 0.01,
+   "tmin": 0.01,
+   "hrmax": 0.0,
+   "hrmin": 0.0,
+   "rs": 0.361,
+   "u2": 0.014
+  },
+  "pct_un_dia_antes": 0.0,
+  "pct_un_dia_despues": 0.0,
+  "siar_sha256": {
+   "LU01_datos_completos.csv": "9c4a1e8e87b1264d6120a76b83176f63cc765751a02b53f69a93a2abb402709f"
+  }
+ },
+ "19064": {
+  "siar": "LU02",
+  "dias_comunes": 62,
+  "pct_cumplen_todo": 98.4,
+  "pct_por_variable": {
+   "tmax": 100.0,
+   "tmin": 100.0,
+   "hrmax": 100.0,
+   "hrmin": 98.39,
+   "rs": 100.0,
+   "u2": 100.0
+  },
+  "mayor_diferencia": {
+   "tmax": 0.0,
+   "tmin": 0.01,
+   "hrmax": 0.0,
+   "hrmin": 9.0,
+   "rs": 0.01,
+   "u2": 0.005
+  },
+  "pct_un_dia_antes": 0.0,
+  "pct_un_dia_despues": 0.0,
+  "siar_sha256": {
+   "LU02_datos_completos.csv": "8941a2ef1ae7b0c4b94178bddf6239a920bd400051d828316aaae00bde712f2e"
+  }
+ }
+}
