@@ -1,4 +1,5 @@
-"""Estudio 12, fase 1: ¿se parecen MeteoGalicia y SIAR? Calculo completo segun config/thresholds_v12_1.json.
+"""Estudio 12, fase 1: ¿se parecen MeteoGalicia y SIAR? Calculo completo segun config/thresholds_v12_1.json y su
+adenda 1, config/thresholds_v12_1_1.json.
 
     python studies/12_galicia/fase1.py control    --capitulo1 C1   # C1: 19061 a 19064 frente a su estacion SIAR
     python studies/12_galicia/fase1.py referencia --capitulo1 C1   # parejas SIAR vecinas (solo si C1 se cumple)
@@ -14,12 +15,15 @@ Lo que el JSON no fija, decidido aqui ANTES de ver ningun valor (2026-12-31):
  4. Semana: lunes a domingo, con los 7 dias comunes. Pertenece al anio, trimestre y mes de su jueves.
  5. Sesgo semanal % = (media MeteoGalicia - media SIAR) / media SIAR. MAE % = media de |diferencia| / media SIAR.
  6. C1: los dias comunes tienen las seis variables (viento a 2 m) en las dos. Los limites incluyen el igual, con 1e-6 de
-    holgura por el redondeo. Una de las cuatro con menos de 3 anios que cuenten no es evaluable, y C1 no se cumple.
+    holgura por el redondeo. Adenda 1: solo dias con codigo 1 en las seis, y evaluable con >= 300 dias comunes en todo
+    el periodo; si una no llega, C1 no se cumple. Al lado, sin decidir, la regla original (codigos 1 y 5, 3 anios).
     El mejor desplazamiento es el de mayor porcentaje de dias que cumplen; si empatan, no se cumple.
  7. Castro R. de Lea: sesgo = media de (MeteoGalicia - SIAR) en los dias comunes; en radiacion, dividido por la media de
     SIAR. Con menos de 3 anios que cuenten no puede dar SIGUE: se aplica la regla siguiente.
  8. Parejas SIAR: sesgo y MAE respecto a la media de las dos, porque ninguna es la de referencia. El sesgo, sin signo.
- 9. «Sin codigo 5»: se quita el dia de MeteoGalicia si alguna de las variables usadas lleva un 5.
+ 9. Adenda 1: el veredicto se calcula con los codigos 1 y 5 y solo con codigo 1 (se quita la medida que lleve un 5), y
+    vale el mas desfavorable. Orden, de mejor a peor: SIGUE, SIGUE_CON_AVISO, DESCRIPTIVA, PARA. DESCRIPTIVA va ahi
+    porque deja la decision a Josep, pero no puede tapar un PARA. Los desgloses usan los codigos 1 y 5.
 10. Una variable cada vez: PM de LU02 (con su latitud y altitud) poniendo la de Monforte en un solo grupo. Temperatura es
     Tmax y Tmin; humedad, HRmax y HRmin. Se compara con la PM de LU02 sin tocar.
 11. Rs/Rso con la Rso de siar_science (ecuacion 37) para la latitud y altitud de cada estacion.
@@ -47,7 +51,9 @@ from openmeteo_et0.pm import WIND_10M_TO_2M  # noqa: E402
 DATA = HERE / "data" / "fase1"
 RESULTS = HERE / "results" / "fase1"
 CONFIG = json.loads((ROOT / "config" / "thresholds_v12_1.json").read_text(encoding="utf-8"))
+ADENDA = json.loads((ROOT / "config" / "thresholds_v12_1_1.json").read_text(encoding="utf-8"))
 MIN_DIAS, MIN_ANIOS = 300, 3
+ORDEN = ("SIGUE", "SIGUE_CON_AVISO", "DESCRIPTIVA", "PARA")
 VARS = ["tmax", "tmin", "hrmax", "hrmin", "rs", "u2"]
 SIAR_COL = {"tmax": "TempMax", "tmin": "TempMin", "hrmax": "HumedadMax", "hrmin": "HumedadMin", "rs": "Radiacion",
             "u2": "VelViento"}
@@ -83,7 +89,7 @@ def factor(parametro, unidad):
 
 
 def leer_mg(ruta, codigos=("1", "5")):
-    """{estacion: tabla por fecha con tmax..rs, u_2m, u_10m, u2 y con5}. Solo codigos aceptados; unidades del proyecto."""
+    """{estacion: tabla por fecha con tmax..rs, u_2m, u_10m y u2}. Solo codigos aceptados; unidades del proyecto."""
     d = pd.read_csv(ruta, dtype=str, keep_default_na=False)
     d = d[d.codigo.isin(codigos) & (d.valor != "")].copy()
     inv = {v: k for k, v in MG_PAR.items()}
@@ -92,9 +98,7 @@ def leer_mg(ruta, codigos=("1", "5")):
     out = {}
     for est, g in d.groupby("idEstacion"):
         t = g.pivot(index="fecha", columns="var", values="x").reindex(columns=list(MG_PAR))
-        cinco = g.assign(c=g.codigo == "5").pivot(index="fecha", columns="var", values="c").reindex(columns=list(MG_PAR))
         t["u2"] = t.u_2m.where(t.u_2m.notna(), t.u_10m * WIND_10M_TO_2M)
-        t["con5"] = cinco.eq(True).any(axis=1)
         out[est] = t.sort_index()
     return out
 
@@ -182,11 +186,9 @@ def errores(s, base="y"):
             "mae_pct": round(100 * (s.x - s.y).abs().mean() / ref, 3)}
 
 
-def comparar_pm(x, y, solo=None):
+def comparar_pm(x, y):
     """x, y: series diarias de PM. Dias comunes, anios que cuentan y error semanal."""
     idx = x.index[x.notna()].intersection(y.index[y.notna()]).sort_values()
-    if solo is not None:
-        idx = idx.intersection(solo)
     an = anios_que_cuentan(idx)
     dentro = [f for f in idx if int(f[:4]) in an]
     s = semanas(x[dentro], y[dentro])
@@ -209,8 +211,9 @@ def desplazar(t, n):
     return u
 
 
-def control_c1(mg, siar):
-    """mg y siar: {codigo MeteoGalicia: tabla}. Resultado literal de control_C1."""
+def control_c1(mg, siar, original=False):
+    """mg y siar: {codigo MeteoGalicia: tabla}. Adenda 1: mg solo con codigo 1 y 300 dias comunes en total.
+    original=True: la regla sin adenda (mg con codigos 1 y 5, y 3 anios de 300 dias)."""
     out = {}
     for i in sorted(siar):
         a = mg.get(i, pd.DataFrame(columns=VARS, dtype=float)).copy()
@@ -219,13 +222,14 @@ def control_c1(mg, siar):
         p, por, idx = cumple_c1(a, siar[i])
         an = anios_que_cuentan(idx)
         desp = {n: cumple_c1(desplazar(a, n), siar[i])[0] if len(a) else None for n in (-1, 1)}
+        evaluable = len(an) >= MIN_ANIOS if original else len(idx) >= MIN_DIAS
         mejor = p is not None and all(q is None or p > q for q in desp.values())
         x, y = comunes(a, siar[i], VARS) if len(a) else (a, a)
-        out[i] = {"dias_comunes": len(idx), "anios_que_cuentan": an, "pct_cumplen": None if p is None else round(p, 2),
+        out[i] = {"dias_comunes": len(idx), "anios_que_cuentan": an, "evaluable": evaluable, "pct_cumplen": None if p is None else round(p, 2),
                   "pct_por_variable": por, "pct_un_dia_antes": desp[-1], "pct_un_dia_despues": desp[1],
                   "mediana_diferencia": {v: round(float((x[v] - y[v]).median()), 4) for v in VARS} if len(x) else {},
                   "mismo_dia_es_el_mejor": bool(mejor),
-                  "cumple": bool(p is not None and p >= 90 and mejor and len(an) >= MIN_ANIOS)}
+                  "cumple": bool(p is not None and p >= 90 and mejor and evaluable)}
     return {"cumple": all(v["cumple"] for v in out.values()) and len(out) == 4, "estaciones": out}
 
 
@@ -253,6 +257,10 @@ def veredicto(monforte, castro):
     if s <= 5 and m <= 8 and castro["cumple"]:
         return "SIGUE"
     return "SIGUE_CON_AVISO" if s <= 10 and m <= 12 else "PARA"
+
+
+def peor(a, b):
+    return max(a, b, key=ORDEN.index)
 
 
 # ------------------------------------------------------------------ diagnostico
@@ -335,12 +343,15 @@ def cmd_control(c1):
     ini, fin = CONFIG["period"]["main"]
     s = CONFIG["stations_allowed"]
     ctl = [i for i in s if s[i]["papel"] == "CONTROL"]
-    mg = leer_mg(DATA / "valores_control.csv.gz")
+    ruta = DATA / "valores_control.csv.gz"
     siar, hs = {}, {}
     for i in ctl:
         siar[i], h = leer_siar(c1, s[i]["siar"], ini, fin)
         hs.update(h)
-    r = control_c1({i: recorte(t, ini, fin) for i, t in mg.items()}, siar)
+    tablas = lambda cods: {i: recorte(t, ini, fin) for i, t in leer_mg(ruta, cods).items()}
+    r = control_c1(tablas(("1",)), siar)
+    r["regla"] = "adenda 1: solo codigo 1 y >= 300 dias comunes"
+    r["regla_original_sin_decidir"] = control_c1(tablas(("1", "5")), siar, original=True)
     r.update(capitulo1_git_sha=ref06().br.git_sha(c1), siar_sha256=hs)
     guardar_json(RESULTS / "control_C1.json", r)
     print(json.dumps(r, indent=1, ensure_ascii=False))
@@ -386,15 +397,18 @@ def cmd_veredicto(c1):
     pm_lu02, pm_mon = pm(c1, lu02, *msi["LU02"]), pm(c1, mon, *mmg["10171"])
     monforte, sem, dias_ = comparar_pm(pm_mon, pm_lu02)
     monforte["todos_los_dias"] = errores(semanas(pm_mon[dias_], pm_lu02[dias_]))
-    monforte["sin_codigo_5"] = comparar_pm(pm_mon, pm_lu02, solo=mon.index[~mon.con5])[0]
     castro = sesgos_castro(cas, recorte(lu01, ini, fin))
-    castro["sin_codigo_5"] = sesgos_castro(recorte(mg1["10146"], ini, fin), recorte(lu01, ini, fin))
+    monforte1 = comparar_pm(pm(c1, recorte(mg1["10171"], ini, fin), *mmg["10171"]), pm_lu02)[0]
+    castro1 = sesgos_castro(recorte(mg1["10146"], ini, fin), recorte(lu01, ini, fin))
+    v15, v1 = veredicto(monforte, castro), veredicto(monforte1, castro1)
     r0, r1 = CONFIG["period"]["rozas"]
     roz = recorte(mg["10505"], r0, r1) if "10505" in mg else None
     rozas = None
     if roz is not None:
         rozas = comparar_pm(pm(c1, roz, *mmg["10505"]), pm(c1, recorte(lu01, r0, r1), *msi["LU01"]))[0]
-    res = {"veredicto": veredicto(monforte, castro), "monforte": monforte, "castro_r_de_lea": castro,
+    res = {"veredicto": peor(v15, v1), "veredicto_codigos_1_y_5": v15, "veredicto_solo_codigo_1": v1,
+           "monforte": monforte, "castro_r_de_lea": castro, "monforte_solo_codigo_1": monforte1,
+           "castro_r_de_lea_solo_codigo_1": castro1,
            "rozas_informativa": rozas, "factor_viento_10_a_2": WIND_10M_TO_2M,
            "capitulo1_git_sha": ref06().br.git_sha(c1), "siar_sha256": {**h1, **h2}}
     guardar_json(RESULTS / "veredicto.json", res)
