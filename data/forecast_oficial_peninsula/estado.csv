@@ -199,3 +199,43 @@ captured_at_utc,run_tag,source,station_code,status,detail
 2026-12-31T17:32:59Z,2026-12-31_1832,aemet,SE20,ok,"41079 elaborado 2026-12-31T15:29:08, 7 dias"
 2026-12-31T17:32:59Z,2026-12-31_1832,siar,SE18,ok,7 dias
 2026-12-31T17:32:59Z,2026-12-31_1832,aemet,SE18,ok,"41077 elaborado 2026-12-31T15:29:08, 7 dias"
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,AL01,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,AL01,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,AL04,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,AL04,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,BA103,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,BA103,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,BA205,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,BA205,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,CC14,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,CC09,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,CA05,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,CA01,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,CO102,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,CO102,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,CO02,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,CO02,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,GR11,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,GR11,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,GR01,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,GR01,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,H07,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,H07,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,H05,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,H05,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,J103,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,J103,error,"23053 elaborado , 0 dias"
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,J12,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,J12,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,MA08,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,MA08,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,MA101,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,MA101,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,SE20,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,SE20,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,siar,SE18,ok,7 dias
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,SE18,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,CC14,ok,"10067 elaborado 2027-01-01T17:31:10, 7 dias"
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,CC09,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,CA05,error,AEMET: estado 404 (Error al obtener los datos)
+2027-01-01T17:46:27Z,2027-01-01_1846,aemet,CA01,error,AEMET: estado 404 (Error al obtener los datos)
