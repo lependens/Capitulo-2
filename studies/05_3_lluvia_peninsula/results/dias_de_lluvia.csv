@@ -1,0 +1,4 @@
+fuente,n_dias,dias_con_lluvia,aciertos_pct,falsas_alarmas_pct
+R0,274206,39295,87.680,32.326
+R2,274206,39295,89.620,17.552
+R4,274206,39295,88.591,22.250
