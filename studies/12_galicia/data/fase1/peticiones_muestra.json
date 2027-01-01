@@ -1,0 +1,49 @@
+{
+ "licencia": "CC BY-SA 4.0",
+ "fuente": "MeteoGalicia, Xunta de Galicia",
+ "parada": null,
+ "intentos": [
+  {
+   "mes": "2022-01",
+   "intento": 1,
+   "dias": 31,
+   "ajenas_descartadas": 0
+  },
+  {
+   "mes": "2022-07",
+   "intento": 1,
+   "dias": 31,
+   "ajenas_descartadas": 0
+  }
+ ],
+ "peticiones": [
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=19061%2C19062%2C19063%2C19064&idParam=TA_MAX_1.5m%2CTA_MIN_1.5m%2CHR_MAX_1.5m%2CHR_MIN_1.5m%2CIRD_SUM_1.5m%2CVV_AVG_2m%2CVV_AVG_10m&dataIni=01%2F01%2F2022&dataFin=31%2F01%2F2022&request_locale=gl",
+   "utc": "2027-01-01T20:38:08Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=19061%2C19062%2C19063%2C19064&idParam=TA_MAX_1.5m%2CTA_MIN_1.5m%2CHR_MAX_1.5m%2CHR_MIN_1.5m%2CIRD_SUM_1.5m%2CVV_AVG_2m%2CVV_AVG_10m&dataIni=01%2F01%2F2022&dataFin=31%2F01%2F2022&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Fri, 01 Jan 2027 20:38:08 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 120549,
+   "sha256": "3a169bc99685e4eba09a0ab66aaa47742aa398bdc6f1a32290a8d0a983f18753"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=19061%2C19062%2C19063%2C19064&idParam=TA_MAX_1.5m%2CTA_MIN_1.5m%2CHR_MAX_1.5m%2CHR_MIN_1.5m%2CIRD_SUM_1.5m%2CVV_AVG_2m%2CVV_AVG_10m&dataIni=01%2F07%2F2022&dataFin=31%2F07%2F2022&request_locale=gl",
+   "utc": "2027-01-01T20:38:43Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=19061%2C19062%2C19063%2C19064&idParam=TA_MAX_1.5m%2CTA_MIN_1.5m%2CHR_MAX_1.5m%2CHR_MIN_1.5m%2CIRD_SUM_1.5m%2CVV_AVG_2m%2CVV_AVG_10m&dataIni=01%2F07%2F2022&dataFin=31%2F07%2F2022&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Fri, 01 Jan 2027 20:38:43 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 120618,
+   "sha256": "1586c43c498b82918d99df135c63faafc00373d6656da391afdfb7d4fe206e77"
+  }
+ ]
+}
