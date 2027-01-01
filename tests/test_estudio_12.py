@@ -22,6 +22,7 @@ R = carga("recoger")
 S = carga("situar")
 B = carga("boletines")
 P = carga("publicacion")
+PI = carga("publicacion_id")
 
 
 def respuesta(medidas, fecha="2017-01-15T00:00:00"):
@@ -154,6 +155,21 @@ class Publicacion(unittest.TestCase):
         dias, n = P.resumen(f)
         self.assertEqual((n["consultas_hechas"], n["fallos_al_primer_intento"], n["fallos_tambien_al_segundo"]), (2, 1, 0))
         self.assertTrue(dias[0]["primera_publicado"])
+
+    def test_segunda_consulta_aparte(self):
+        self.assertEqual((P.RUTA.name, P.HORAS[0], len(P.previstas())), ("publicacion.csv", "00:30", 56))  # no cambia
+        self.assertEqual((PI.P.RUTA.name, PI.P.HORAS[0], PI.P.HORAS[-1], len(PI.P.previstas())),
+                         ("publicacion_id.csv", "00:38", "16:38", 48))
+        urls = []
+        def abrir(req, timeout):
+            urls.append(req.full_url)
+            return io.BytesIO(b'{"listDatosDiarios": []}')
+        c = R.Cliente(abrir=abrir, dormir=lambda s: None, parada=Path("/nada/parada.json"))
+        PI.P.pedir(c, dt.date(2027, 1, 1), dt.date(2027, 1, 2))
+        P.pedir(c, dt.date(2027, 1, 1), dt.date(2027, 1, 2))
+        self.assertEqual(len(PI.IDS), 6)
+        self.assertIn("idEst=" + "%2C".join(PI.IDS), urls[0])
+        self.assertNotIn("idEst", urls[1])
 
     def test_calendario(self):
         self.assertEqual(len(P.previstas()), 56)
