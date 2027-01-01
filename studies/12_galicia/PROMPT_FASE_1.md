@@ -6,7 +6,7 @@ Pega esto en el chat de Galicia **cuando el PR de los criterios esté fusionado*
 
 Haz la **fase 1 del estudio 12** en `lependens/Capitulo-2`. Capitulo-1, solo lectura. Responde y escribe en español, corto y sencillo.
 
-**Lee primero:** `studies/12_galicia/FASE_1.md` y `config/thresholds_v12_1.json` (congelado: es la especificación; no lo cambies), `studies/12_galicia/INVENTARIO.md` y `studies/07_validacion_externa/referencia.py`.
+**Lee primero:** `studies/12_galicia/FASE_1.md` y `config/thresholds_v12_1.json` con su adenda `config/thresholds_v12_1_1.json` (congelados: son la especificación; no los cambies), `studies/12_galicia/INVENTARIO.md` y `studies/07_validacion_externa/referencia.py`.
 
 **Regla de oro:** solo se guardan y se miran valores de las siete estaciones de la lista. Ninguna de las 79. Si una respuesta trae otras, descártalas en memoria y no guardes la respuesta. Que el código lo compruebe antes de pedir, con un test.
 
