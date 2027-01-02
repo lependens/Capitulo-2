@@ -1,0 +1,21 @@
+{
+ "_comment": "Adenda 2 a thresholds_v15.json, de 2027-01-02, autorizada por Josep. Escrita y fusionada ANTES de descargar nada y sin haber calculado ningún error del estudio 15. Solo cambia el coste y añade una descarga. Todo lo demás sigue igual.",
+ "version": "15_2",
+ "amends": "config/thresholds_v15.json",
+ "status": "CONGELADA al fusionar el PR que la crea (permiso de Josep, 2027-01-02)",
+ "reason": "Los criterios decían por error que las entradas de Open-Meteo ya estaban en el repo. De la C. Valenciana solo había 2020-2026: ninguna de sus 56 estaciones tenía 2017-2019, que son los años de entrenamiento y de selección",
+ "replaces": "cost: «Ninguna llamada a Open-Meteo»",
+ "cost": "Open-Meteo archive 2017-01-01..2019-12-31 de las 56 estaciones de la C. Valenciana: 168 peticiones, unas 4.400 llamadas ponderadas. Unos 200 ajustes pequeños de HGB",
+ "download": {
+  "request": "Las mismas variables, la misma petición y las mismas coordenadas que el archive del estudio 10 (CS12 y V109, con las UTM). Solo cambian las fechas",
+  "three_full_years": "Los tres años completos de las 56, también antes del alta de la estación (CS12 es de 2018 y V109 de 2017): es reanálisis",
+  "same_model": "Antes de usarlo se comprueba que la respuesta es del mismo modelo de datos que la del 10: parámetros de la petición, coordenadas y cota de la celda, unidades",
+  "quota": "Como mucho 9.000 llamadas ponderadas por día (UTC) sumando la web, las capturas y las descargas; 2.000 por hora; como mucho 3.500 de esta descarga por día. Lo que baje se descuenta del cupo de las descargas de los estudios 10 y 11",
+  "keep": "Crudos en la release datos-15-om; en git, manifiesto y SHA256. Los ficheros del estudio 10 con 2020-2026 no se tocan"
+ },
+ "rule": "No se calcula ningún error hasta tener los tres años completos de las 56",
+ "unchanged": "Estaciones, receta, candidatos, bloques, reglas P1 y P2, adenda 1, FINALISTA, fase 2 a ciegas, H15 y la fecha límite: el finalista en main antes de que el estudio 11 abra la ET0 de Aragón",
+ "limits": [
+  "Las 2017-2019 de la C. Valenciana se piden en enero de 2027 y las de las otras cuatro comunidades se pidieron en diciembre de 2026"
+ ]
+}

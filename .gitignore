@@ -18,3 +18,5 @@ prototipo_web/site/data/castilla_la_mancha/marcador.json
 prototipo_web/site/data/zonas.json
 # Datos estables para otras apps: se rehacen en cada despliegue (publicar_v1.py)
 prototipo_web/site/data/v1/
+# Estudio 15: los crudos de Open-Meteo van a la release datos-15-om; en git, solo el manifiesto
+studies/15_modelos_por_zonas/data/raw_om/*/

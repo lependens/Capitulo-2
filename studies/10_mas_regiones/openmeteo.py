@@ -34,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = HERE / "data"
 RAW = DATA / "raw_om"
+RAW_15 = HERE.parent / "15_modelos_por_zonas/data/raw_om"
 ASSETS = DATA / "assets_openmeteo.csv"      # assets.csv es de la captura de ECMWF
 AUTORIZADA = DATA / "parte_C_autorizada.json"
 CATALOGO_C = DATA / "catalogo_parte_C.csv"
@@ -106,11 +107,11 @@ def delante_del_ifs(raw=RAW, raw064=None, raw053=None, autorizada=AUTORIZADA):
     return sum(de_otros(raw064, raw053)) + len(pendientes("archive", raw)) + c
 
 
-def presupuesto(tope, por_hora, now=None, raw=RAW, raw064=None, raw053=None):
-    """Tope diario menos lo gastado hoy por el 06.4, el 05.3 y este estudio, sin pasar de medianoche (UTC)."""
+def presupuesto(tope, por_hora, now=None, raw=RAW, raw064=None, raw053=None, raw15=None):
+    """Tope diario menos lo gastado hoy por el 06.4, el 05.3, el 15 y este estudio, sin pasar de medianoche (UTC)."""
     now = now or datetime.now(timezone.utc)
     dia = now.strftime("%Y-%m-%d")
-    otros = sum(D4.gastado_por_dia(x).get(dia, 0.0) for x in (raw064 or O53.D4.RAWS["om"], raw053 or O53.RAW))
+    otros = sum(D4.gastado_por_dia(x).get(dia, 0.0) for x in (raw064 or O53.D4.RAWS["om"], raw053 or O53.RAW, raw15 or RAW_15))   # 15: adenda 2
     return D4.presupuesto(tope - otros, por_hora, now=now, raw_dir=raw)
 
 
