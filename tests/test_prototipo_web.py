@@ -362,5 +362,46 @@ class BalancePagina(unittest.TestCase):
             self.assertNotIn(prohibido, txt)
 
 
+@unittest.skipUnless(HAVE_ML, "necesita pandas")
+class Regla036(unittest.TestCase):
+    """03.6 (config/thresholds_v3_6.json): ayer con HGB-S0 si hay < 50 % de estaciones; aviso si la semana cambia > 1 %."""
+
+    def _estaciones(self, n):
+        return [{"punto_id": f"IB{i:02d}", "lat": str(39.0 + 0.1 * i), "lon": "3.0"} for i in range(n)]
+
+    def _d(self, f):
+        import pandas as pd
+        return pd.DataFrame([{"punto_id": "P0", "lat": 39.05, "lon": 3.0, "date": (f - timedelta(days=k)).isoformat(),
+                              "et0_corr": 1.0, "et0_loso": float("nan")} for k in (2, 1)])
+
+    def test_ayer_con_menos_de_la_mitad_queda_hgb(self):
+        f = date(2027, 1, 5)
+        est = self._estaciones(9)
+        ayer, antes = (f - timedelta(days=1)).isoformat(), (f - timedelta(days=2)).isoformat()
+        ver = {(s["punto_id"], antes): {"et0": 3.0} for s in est[:4]}
+        ver.update({(s["punto_id"], ayer): {"et0": 3.0} for s in est[:4]})       # 4 de 9 < 50 %
+        d = S.anadir_media_idw(self._d(f), f, ver, est, ayer_min_frac=0.5)
+        self.assertEqual(list(d["et0_media"]), [2.0, 1.0])                        # anteayer sin umbral; ayer, HGB-S0
+        ver.update({(est[4]["punto_id"], ayer): {"et0": 3.0}})                    # 5 de 9
+        d = S.anadir_media_idw(self._d(f), f, ver, est, ayer_min_frac=0.5)
+        self.assertEqual(list(d["et0_media"]), [2.0, 2.0])
+        d = S.anadir_media_idw(self._d(f), f, {k: v for k, v in ver.items() if k[0] == "IB00"}, est)   # sin umbral
+        self.assertEqual(list(d["et0_media"]), [2.0, 2.0])
+
+    def test_aviso_si_la_semana_cambia_desde_el_lunes(self):
+        G = S._reg()
+        M = date(2026, 12, 28)
+        p = {"punto_id": "P0", "lat": "39.5", "lon": "2.7", "altitud_m": "50", "dominio": "dentro", "estacion_cercana": "IB04",
+             "dist_estacion_km": "5"}
+        clim = {"IB04": {w: 1.0 for w in range(1, 54)}}
+        lun = {"emision": M.isoformat(), "puntos": {"P0": {"e": [1.0] * 7, "l": [0] * 7, "p": [1.0] * 7}}}
+        for ult, aviso in ((1.0, None), (1.001, None), (1.2, 7.0)):
+            f = M + timedelta(days=1)
+            # la emision del martes cubre del martes pasado (sin dato: manda la del lunes) al lunes de hoy
+            hoy = {"emision": f.isoformat(), "puntos": {"P0": {"e": [None] + [ult] * 6, "l": [0] * 7, "p": [1.0] * 7}}}
+            q = S.ficha_punto(p, {M: lun, f: hoy}, G, M, f, clim, {})
+            self.assertEqual(q.get("et0_pasada_lunes"), aviso)
+
+
 if __name__ == "__main__":
     unittest.main()

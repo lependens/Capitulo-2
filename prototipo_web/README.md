@@ -38,7 +38,7 @@ Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica
 | Fase | Contenido | Espera a |
 |---|---|---|
 | 1 | Modelo de servicio, rejilla, workflow semanal, página con ET0 pasada y prevista, lluvia y riego por cultivo | nada (la descarga de la rejilla es pequeña: unos 250 puntos, una llamada por punto a la semana) |
-| 1b | Datos SIAR de la semana (servidor) en las estaciones; media modelo + red cerca de ellas | O1 / L25 (finales de diciembre) |
+| 1b | Datos SIAR de la semana (servidor) en las estaciones; media modelo + red cerca de ellas | **decidido por el 03.6 (2-1-2027)**: ver «Fase 1b» |
 | 2 | Boletín de los lunes por correo (ubicaciones y cultivo), con un servicio externo con doble opt-in, política de privacidad y baja con un clic. Los correos **no** se guardan en el servidor ni en el repo | Fase 1 funcionando |
 | 3 | Lluvia del 05.2, previsión validada del 04, extensión a la península | 05.2, 04, 06, 07 |
 
@@ -122,6 +122,15 @@ Antes la semana pasada decía «≈ 10 % (05.1)», que era el RMSE semanal de HG
 - **Registro:** `e` = la estimación servida (la media); nuevos `eH` (HGB-S0), `eI` (IDW) y, en las 9 estaciones, `eL` = 0,5 × HGB-S0 **entrenado sin esa estación** (`modelo/loso/`, 9 modelos con su SHA256 en `modelo/loso/ficha.json`, `modelo/entrenar_loso.py`) + 0,5 × IDW **sin esa estación**.
 - **Marcador:** en las estaciones usa `eL` cuando la emisión lo tiene. La página lo avisa: «marcador sin la propia estación desde AAAA-MM-DD». Antes de esa fecha es optimista. La previsión × AHC usa un AHC con las 9 estaciones (efecto pequeño; no se ha separado).
 - **Puntos amarillos (> 120 m):** «Aquí no tenemos estaciones para comprobarlo. En la península, el modelo sin altitud mantiene un error parecido hasta los ~1.000 m, pero en Baleares no lo hemos verificado», sin cifra de error.
+
+## Fase 1b: reglas del estudio 03.6 (2027-01-02)
+
+El [03.6](../studies/03_6_semana_operativa/README.md) midió con las latencias reales de SIAR (O1) cómo debe montarse la semana pasada. La web ya servía la media desde el 11-12 con las capturas del servidor; cambia esto:
+
+- **Semana pasada:** media 0,5 × HGB-S0 + 0,5 × IDW de las estaciones que SIAR ya ha publicado (como hasta ahora). La emisión del lunes sale en la primera ejecución del día (cron 05:15 UTC: 06:15 en invierno, 07:15 en verano), después de las 06:00 que fija la regla. Sin cambios en el código.
+- **Ayer (nuevo):** si al emitir hay menos del 50 % de las estaciones de Baleares con el dato de ayer, ayer queda HGB-S0 solo; la emisión de un día posterior lo sustituye por la media cuando llega el dato (`semanal.anadir_media_idw`, `AYER_MIN_FRAC_BALEARES`). Antes bastaba una estación. La península no cambia: la regla se midió solo en Baleares.
+- **Revisiones (nuevo aviso):** cada emisión usa la última captura de SIAR, así que la semana ya se recalculaba sola. Si la semana pasada ha cambiado más de un 1 % desde la emisión del lunes (SIAR revisó o llegó un día que faltaba), la página lo dice: «Recalculada con datos del SiAR llegados después del lunes (el lunes dábamos X mm)» (`ficha_punto`, campo `et0_pasada_lunes`).
+- **Fuente SIAR:** la sonda O1 del servidor (`data/raw/siar_latencia/capturas`), que sigue en marcha como captura diaria. **No hay que apagarla**: si se apaga, la web vuelve a HGB-S0 solo en todos los días.
 
 ## Península (experimental): decisiones del director (2026-12-12)
 
