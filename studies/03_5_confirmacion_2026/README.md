@@ -1,6 +1,6 @@
 # Estudio 03.5: confirmación en 2026 de la media modelo + red, y comprobaciones para el servicio
 
-Estado: **EJECUTADO** (PR #36 datos, #38 reajuste y cálculo, #39 sonda O1; cierre en el PR que añade este informe). Criterios congelados en `config/thresholds_v3_5.json` (2026-11-30) **antes de exportar ni mirar ningún dato de 2026**. **O1 sigue en curso**: necesita 28 días de capturas propias (ver «O1»).
+Estado: **EJECUTADO** (PR #36 datos, #38 reajuste y cálculo, #39 sonda O1; cierre en el PR que añade este informe). Criterios congelados en `config/thresholds_v3_5.json` (2026-11-30) **antes de exportar ni mirar ningún dato de 2026**. **O1 cerrado el 2-1-2027** (29 días válidos; ver «O1») y aplicado en el [03.6](../03_6_semana_operativa/README.md).
 
 **Resultado en una frase:** la media HGB-S0 + IDW queda **CONFIRMADA en 2026 con interés práctico** (C1 −0,052 y C2 −0,069 mm/día, los dos IC 95 % por debajo de 0); con termohigrómetro (C3) también se confirma, pero la mejora es pequeña (−0,026). Para el servicio: con la Open-Meteo del mismo día se pierde poco (O2 +0,023), pero con la red de ayer la media deja de servir (O3 +0,139).
 
@@ -123,15 +123,33 @@ Fuera de Menorca la media pierde frente al modelo: la única estación de Menorc
 |---|---|---|---|
 | **O2** | HGB-S0 con la Open-Meteo «del mismo día» (`historical_forecast`) en lugar de `archive` | 0,462 frente a 0,439: **+0,023** [+0,002; +0,042] | Regla fijada (Δ ≤ +0,05 → se puede usar el modelo de `archive` con datos recientes): **usable**. Se pierde algo (IC por encima de 0) pero menos de 0,05 incluso en el extremo del IC. En F2 está entre −0,048 (Menorca) y +0,048 (Ibiza) |
 | **O3** | la media con la IDW de **ayer** | 0,526: **+0,139** frente a la media con la red del día y **+0,087** frente a HGB-S0 solo | Sin regla fijada. Lectura: **no sirve**; con la red de ayer la media es peor que el modelo solo. La media solo tiene sentido si el dato SIAR del día está disponible |
-| **O1** | ¿a qué hora publica SIAR el dato del día d? | **en curso** | ver abajo |
+| **O1** | ¿a qué hora publica SIAR el dato del día d? | Un día normal, hacia la **01:40** de d+1 (mediana 1,75 h); pero solo el **72 %** de los estación-días está completo a las 08:00 de d+1 (retrasos de toda la red en 6 días) | Lectura fijada (≥ 90 % a las 08:00): **no se cumple**, ni a ninguna hora de d+1. Revisiones > 0,05 mm/día (IB10): **recalcular**. Ver abajo |
 
 Consecuencia para el servicio: la «ET0 de ayer» se puede servir con la media siempre que SIAR haya publicado el día de ayer cuando el servicio calcula (O1); si no, se sirve HGB-S0 con la Open-Meteo del día (O2) y se sustituye por la media cuando llegue el dato SIAR.
 
-### O1: latencia de SIAR (en curso)
+### O1: latencia de SIAR
 
 El plan preveía medirla con las capturas de SIAR Sync del servidor. Al revisarlas **no sirven**: SIAR Sync descarga hasta una fecha objetivo y no consulta cada día el dato más reciente (el último día de `datos_siar_v3`, el 31-10, se guardó el 24-11). Josep aprobó el 30-11 sustituirlas por una consulta propia, diseñada y fijada antes de capturar (`O1_DISENO.md`): cada hora, las 9 estaciones F1, hoy−2..hoy, más un barrido diario de revisiones hasta 35 días atrás (`.github/workflows/siar_latencia.yml`, `tools/siar_latency_probe.py`). Necesita 28 días válidos; el resultado se añadirá aquí (`results/o1/`) con la lectura fijada: si ≥ 90 % de los estación-días están completos a las 08:00 de d+1, la media puede servir la ET0 de ayer a primera hora.
 
 Indicio de lo que había (no es medida): entre el 16 y el 30-11, ninguna fila de octubre de las 9 estaciones cambió en los 164 commits de SIAR Sync.
+
+#### Resultado de O1 (cerrado el 2-1-2027)
+
+`python3 tools/siar_latency_probe.py analyze` → [`results/o1/latencia_por_dia.csv`](results/o1/latencia_por_dia.csv) (261 estación-días) y [`results/o1/o1_resumen.json`](results/o1/o1_resumen.json). Análisis tal como se fijó en `O1_DISENO.md`; lo añadido al cerrar se marca como informativo. Se usaron las capturas hasta la de las 08:43 UTC del 2-1-2027 (commit `9c8e7fb`); la sonda sigue capturando, así que repetir `analyze` más tarde puede añadir días de enero y cambiar algo las cifras.
+
+- **Días válidos: 29** (1 al 31 de diciembre de 2026, sin el 15 y el 16, perdidos por el cuelgue de la sonda del 14-12). Cumple los 28 exigidos.
+- **Hora de publicación.** Un día normal SIAR publica el día d de madrugada: la primera captura completa es la de las 01:41 de d+1 en el 59 % de los estación-días (142 de 239 con dato completo). IB03 aparece hacia las 02:41 y **IB02 siempre hacia las 04:41** (a la 01:41 ya hay una fila, pero incompleta, con 6999 como «sin dato»). Latencia: mediana 1,75 h desde las 00:00 de d+1; P90 24,7 h.
+- **Disponible a las 08:00 de d+1: 72 %** de los estación-días (78 % sin IB08). Igual a las 06, 08 y 10 h; a las 12 h no cambia, pero hay 17 días «sin determinar» (ver «Cambio del 01-12-2026»). **La lectura fijada (≥ 90 % a las 08:00) no se cumple, ni a ninguna hora de d+1.** Con 2 días de retraso se llega al 86 %, con 3 al 89,5 % (93 % a las 12 h) y con 4 al 93 %.
+- **Por qué no llega.** No es un goteo por estaciones, sino **días en que toda la red se retrasa**: el 2-12 (publicado a las 12 h de d+1), el 23-12 (el 26 a la 01 h), el 24 y el 31-12 (la noche siguiente, ~24 h), el 27-12 (a las 15 h del lunes 28; esa noche SIAR estuvo caído, HTTP 503) y el 14-12 (corte de la sonda, no de SIAR: cuenta como «sin determinar»). Aparte, retrasos sueltos de IB01 (22 y 25-12) e IB04 (5 y 18-12) hasta las 13 h.
+- **Por estación (a las 08 h de d+1):** IB02, IB03, IB05, IB06, IB10 e IB11, 79 %; IB01 e IB04, 72 %; **IB08, 31 %: sin datos desde el 10-12 salvo el 12** (avería o baja, no retraso; ya anotada en `ESTADO.md`, fila 7h). Mediana de la latencia entre 1,7 y 4,7 h en todas.
+- **Por día de la semana (a las 08 h de d+1):** martes y sábado 92 %, viernes 86 %, lunes y domingo 69 %, jueves 56 %, miércoles 47 %. Con unos 4 días por día de la semana y los retrasos concentrados en Navidad, **no se ve un patrón semanal**: los días bajos son los de los retrasos generales (dos miércoles, dos jueves festivos o vísperas, un domingo con SIAR caído).
+- **Revisiones.** 126 estación-días tienen algún cambio, pero en 101 solo cambia `extra_json` (un campo de formato, sin valores meteorológicos). **Revisiones de verdad: 25 estación-días**, 23 de IB10 y 2 de IB02. En IB10 la ET0 de la primera versión es casi siempre más baja (21 de 23; mediana +0,22 mm/día, máximo +0,85 mm/día) y cambian también radiación, temperaturas, humedad y viento: parece un reprocesado de la estación. En IB02, −0,046 y +0,015 mm/día.
+  - **Cuándo llegan (informativo).** Las de IB10 llegan unas 3 horas después del primer valor, hacia las 04:45 de d+1. Solo 4 cambios fueron después de las 06:00 de d+1 (IB02 e IB10, los días 5 y 18, por la tarde de d+1). El barrido diario hasta 35 días atrás **no encontró ningún cambio después de d+1**.
+  - **Efecto en la suma semanal (regla del 1 %):** primera versión frente a la última, 2 semanas de IB10 de 15 comparables cambian más de un 1 % (20,2 % la del 7-12 y 11,2 % la del 21-12). **Regla: recalcular la semana cuando SIAR revisa.** Informativo: con lo que se veía el lunes a las 08:00, la semana coincidía con la última versión en las 32 semanas-estación con datos (diferencia 0,0 %), porque todas las revisiones llegaron antes.
+  - **Regla de los días servidos** (|ΔEtPMon| > 0,05 mm/día): se cumple en IB10 → **el servicio debe recalcular los días ya servidos**. La web ya lo hace: en cada ejecución usa la última captura.
+- **Consecuencia para el servicio** (aplicada en el [03.6](../03_6_semana_operativa/README.md)): la «ET0 de ayer» no se puede dar siempre con la media a primera hora; se da con la media cuando hay al menos la mitad de las estaciones (4 de cada 5 días en diciembre) y, si no, con HGB-S0 hasta que llegue el dato. Para la semana pasada, lo publicado el lunes a las 06:00 basta: la media operativa gana a HGB-S0 y equivale a la media con toda la red.
+- **Salvedad.** Un mes de invierno con Navidad. La sonda sigue en el servidor como captura diaria (es la fuente SIAR de la web de Baleares) y servirá para repetir la medida en verano.
+
 
 ## Post hoc (mirado con los datos; no confirma nada)
 

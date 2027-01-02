@@ -1,0 +1,40 @@
+{
+ "generado_utc": "2027-01-01T08:13:35Z",
+ "commit": "33f06790230e164013ec13a7349932b902a14f61",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "entradas": {
+  "studies/06_4_prevision_peninsula/data/estaciones_064.csv": "09d7de7c750cea58596231cf965fdc47be8624b7445027d1e0ec7089e8f45615",
+  "studies/05_3_lluvia_peninsula/data/siar_lluvia.csv.gz": "9681333fb56ca0dbe02d0372b3217f32b03eb95b14fd9adb4502e747d21c662a",
+  "studies/05_3_lluvia_peninsula/data/et0_pm.csv.gz": "c1b2eeaac623e3dd6d1f565202e727af0ecdcf6ef360a54a9ef21782c0d8e187",
+  "data/raw_053/aemet/manifest.json": "e593cff841975dd463d295d4c4e9ff3195a29d52871df38c235c2e52c9d04e16",
+  "studies/05_3_lluvia_peninsula/data/raw_om/manifest.csv": "96bc82475bfff3a6b79fbe7f4dcc21ae28f8bb5b0bfc38345e1b0a51661afc4e",
+  "config/thresholds_v5_3.json": "4ddb5ed4464fd974b0b0a6a19fbb0e7769226ebed1ffa13353048d2bf17cec24"
+ },
+ "codigo": {
+  "calculo.py": "3eba7425d3f1f9e9cbb7b988f01dedbd86763b5cd393d7b4cc159d328ff0042c",
+  "datos.py": "bd09d27654aecc563e0470576109d6664f5b42fcb822d35e21f0fbfd24db5376",
+  "inventado.py": "276669e2ecb72727dd61e608b2c228565a03f9253309073df5d06716115621d1",
+  "openmeteo.py": "597043893ad07a5824a845298e84ea8c29db3f6d75752fb960813fbb54a43d5b",
+  "run.py": "87e07c1b2f45b66833f3e812c49501beb5d3e06588db3f4e5c54a3f9e89f590a",
+  "verificar.py": "672dc7f2b155f3a0bbcfaab3fc8c0f7c88b77b94bb295514bbfb50cef6931388"
+ },
+ "resultados": {
+  "dias_de_lluvia.csv": "add206b091e698ca7f9ec703f787a1f2984eb516fbf223781a32baff715dfca4",
+  "dias_sin_fuente.csv": "aa0d192e9c939db82124675819d6893a1bf23229c624d7790b6922006ed9ed0e",
+  "error_lluvia.csv": "22f6c6e51267835f31b97868607802944a2e77a22129bf7157e94fdeee1f30c9",
+  "error_por_estacion.csv": "38fb2c75074bcece9566c28c280eff3557711f6d198bc10b2bafbeeb00db607a",
+  "fase0.json": "5683b8c88c20f0eb9bc9fbffdcce1e21a581d380997b8ff87ae5b4d7ce953ed2",
+  "interpretation.json": "9d5e8209552b0e98482b8fd9d93c3e45fd23c6891b48318882a93689ca11ed1d",
+  "inventario_aemet.csv": "bc2824c7741d2cff212884992513607ffdcdb778cbed143655fb95d448440408",
+  "inventario_estaciones.csv": "72adfbe801b18cd97af47573a3fc26a8c350d3f111bd76ef9f2e4cd55ba0b4dd",
+  "lluvia_semanal.csv.gz": "9989db6e5ce404ba96d7f68a22655921c1eb34acee91970202b8192299707e87",
+  "meses_no_juzgables.csv": "d9a9ba34a201b78c741898919500ce4ce2af3b6a266f676970c0fd1c2701162f",
+  "meses_quitados.csv": "69f908e08231572e606978d276e9602bb1b73ba50d8b1c06f4ba818e1858a273",
+  "resumen.md": "079351c74a4a56dbea96a9c03eee8c35dc6c7dbc0526a3a088ea2b048dbcbb67",
+  "riego.csv": "bc90d745d20919f2b020fae9b9c3a304a0431698a18508cceed0d6cfdebf50a1",
+  "riego_unidades.csv.gz": "d02f4188c4e606ac041aaa5d05943cf34f5d9448fc2b2b3c178c2c769c1f9148"
+ },
+ "fuentes": "SiAR (MAPA); (c) AEMET; Open-Meteo (CC BY 4.0)"
+}

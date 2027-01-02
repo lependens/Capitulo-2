@@ -1,0 +1,21 @@
+{
+ "_comment": "Adenda 1 a thresholds_v12_1.json (fase 1 del estudio 12), de 2027-01-01. Se congela al fusionar el PR que la crea, ANTES de descargar ningún valor de 10171, 10146 y 10505. Todo lo que no se nombra aquí sigue como en thresholds_v12_1.json.",
+ "version": "12_1_1",
+ "amends": "config/thresholds_v12_1.json",
+ "status": "CONGELADA al fusionar el PR que la crea",
+ "what_was_known": "Ya vistos, a petición de Josep: 62 días (enero y julio de 2022) de las cuatro estaciones de control, 19061 a 19064, frente a SIAR. Cumplen los límites de C1 el 100 %, el 5 %, el 100 % y el 98,4 % de los días comunes. En Boimorto (19062), la humedad, la radiación y el viento son iguales, pero MeteoGalicia da las temperaturas con código 5 (interpolado), no las medidas. También se conocen los códigos, sin valores, de la muestra de la fase 0. No se ha visto ningún valor de 10171, 10146 ni 10505, ni ninguna temperatura de Boimorto con código 1",
+ "reason": "C1 pregunta si leemos bien los datos de MeteoGalicia. Un valor interpolado no es la medida del aparato, así que no sirve para responder. Es un defecto de la regla original, no de la lectura",
+ "changes": {
+  "control_C1": {
+   "codes": "En C1 solo cuentan los días en que las seis variables de MeteoGalicia llevan código 1. Vale igual para las cuatro estaciones",
+   "minimum": "Para C1, una estación es evaluable con >= 300 días comunes de código 1 en todo 2020-2025. Sustituye, solo en C1, a los 3 años con 300 días: Boimorto lleva código 5 hasta enero de 2023 y podría no llegar a 3 años completos, y C1 mira la lectura, no el clima",
+   "unchanged": "Los seis límites, el 90 % de los días, que se cumpla en las cuatro estaciones, la prueba de desplazar un día y que se pare si no se cumple",
+   "also_report": "El resultado con la regla original (códigos 1 y 5, 3 años), al lado y sin que decida"
+  },
+  "decision": {
+   "rule": "El veredicto de Monforte y Castro R. de Lea se calcula dos veces: con los códigos 1 y 5, como estaba previsto, y solo con código 1. Si no coinciden, vale el más desfavorable",
+   "reason": "Se ha visto que un valor interpolado puede separarse hasta 3,2 °C de la medida. Se fija antes de ver ningún valor de esas estaciones"
+  }
+ },
+ "for_phase_2": "Aviso para los criterios de la fase 2, sin decidir aquí: valorar que la ET0 de referencia de las 79 use solo el código 1. En la muestra, el código 5 es menos del 1 % de sus temperaturas"
+}

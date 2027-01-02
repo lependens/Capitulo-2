@@ -3,7 +3,7 @@
 Se ejecuta en el servidor de casa una vez al dia, de madrugada (cron 02:05 UTC, antes de que SIAR Sync gaste la
 cuota), con el mismo cliente, credenciales y formato que la sonda O1, SIN tocar SIAR Sync:
   - se pide POR PROVINCIA (ambito PROVINCIA; 10 provincias). SIAR devuelve TODAS las estaciones activas de la provincia;
-    se guardan solo las 126 de M*;
+    se guardan las 126 de M* y, solo por su lluvia, las 15 de SOLO_LLUVIA (vienen en la misma respuesta: sin mas cuota);
   - UNA CONSULTA POR MINUTO, y cada una con MAX_REG_PETICION registros como mucho contando las estaciones reales. La
     cuenta admite 100 registros por minuto y desde el 14-12-2026 el contador por minuto de SIAR esta congelado: no
     sirve para saber si el minuto esta lleno (del 18 al 21-12 fallaron cada noche BA, GR y H);
@@ -43,6 +43,9 @@ BARRIDO = (35, 4)           # hoy-35 .. hoy-4
 BARRIDO_DIA = {0: ("SE",), 1: ("BA",), 2: ("CC",), 3: ("J",), 4: ("AL", "CA"), 5: ("CO", "GR"), 6: ("H", "MA")}
 BARRIDO_PARTIDO = ()         # provincias tan grandes que el barrido se reparte: 1 de cada 7 tramos cada noche
 CATALOGO = ROOT / "studies/06_andalucia_extremadura/data/catalogo_estaciones.csv"
+# Las demas estaciones activas de las 10 provincias, sin las «bajo plastico»: la red de lluvia del 05.3 (J01 tambien)
+SOLO_LLUVIA = ("AL201", "BA107", "BA108", "BA109", "CA10", "CA11", "CC107", "CC108", "CC109", "GR102", "GR12", "H11",
+               "H12", "J01", "MA11")
 MARGEN = 1000
 MAX_REG_PETICION = 70       # de los 100 por minuto de la cuenta
 MAX_MINUTOS = 34            # 02:05 -> 02:39: antes de la sonda O1 (minuto 41)
@@ -54,8 +57,10 @@ ESTADO_COLS = ["run_id", "inicio_utc", "fin_utc", "hora_local", "estado", "barri
 
 
 def estaciones():
-    """Las 126 estaciones de entrenamiento de M* (06.1), que ya excluye J01."""
-    return sorted(json.loads(FICHA_MSTAR.read_text(encoding="utf-8"))["entrenamiento"]["estaciones"])
+    """Las 126 estaciones de entrenamiento de M* (06.1), que ya excluye J01, y las de SOLO_LLUVIA.
+
+    La IDW de la ET0 y el marcador no usan las segundas: semanal_peninsula.py pide las suyas por codigo."""
+    return sorted([*json.loads(FICHA_MSTAR.read_text(encoding="utf-8"))["entrenamiento"]["estaciones"], *SOLO_LLUVIA])
 
 
 def configurar(zona):

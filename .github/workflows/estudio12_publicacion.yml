@@ -1,0 +1,63 @@
+name: estudio12-publicacion
+
+# Estudio 12, antes de la fase 1: a que hora publica MeteoGalicia el dato de ayer y cuantas veces falla. Sin valores.
+# Del 1 al 7 de enero de 2027, 8 consultas al dia (16 peticiones como mucho). Cada ejecucion espera a la hora exacta y
+# lanza la siguiente; el cron es solo respaldo por si se corta la cadena. Fuera de esas fechas no pide nada.
+# Se borra al terminar la medida.
+#   gh api repos/lependens/capitulo-2/dispatches -f event_type=estudio12-publicacion -F client_payload[what]=origen
+on:
+  repository_dispatch:
+    types: [estudio12-publicacion]
+  schedule:
+    - cron: "11 */4 1-7 1 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio12-publicacion
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Origen
+        if: github.event.client_payload.what == 'origen'
+        run: python -u studies/12_galicia/publicacion.py origen
+      - name: Guardar el origen
+        if: github.event.client_payload.what == 'origen'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/12_galicia/data
+          git commit -m "data: desde cuando hay datos de 19061 a 19064, sin valores (estudio 12)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          exit 1
+      - name: Vigilar
+        run: python -u studies/12_galicia/publicacion.py vigilar
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/12_galicia/data
+          if git diff --cached --quiet; then echo "nada nuevo"; exit 0; fi
+          git commit -m "data: publicacion del dato de ayer en MeteoGalicia, sin valores (estudio 12)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          exit 1
+      - name: Lanzar la siguiente
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(cat /tmp/queda)" = "si" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=estudio12-publicacion -F 'client_payload[what]=vigilar'
+          fi

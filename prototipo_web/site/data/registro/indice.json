@@ -386,5 +386,56 @@
    "IB11"
   ],
   "sha256": "93921d2a0b3c81942615a05a6b6b6b72d3b86bf45e4ff799bc1b37b3f28b9cc6"
+ },
+ {
+  "emision": "2026-12-30",
+  "fichero": "2026-12-30.json",
+  "puntos": 209,
+  "estaciones": [
+   "IB01",
+   "IB02",
+   "IB03",
+   "IB04",
+   "IB05",
+   "IB06",
+   "IB08",
+   "IB10",
+   "IB11"
+  ],
+  "sha256": "03d943af55c84f3ea22533efdbc48dd05b5210f648ce0acb379231bac449603f"
+ },
+ {
+  "emision": "2026-12-31",
+  "fichero": "2026-12-31.json",
+  "puntos": 209,
+  "estaciones": [
+   "IB01",
+   "IB02",
+   "IB03",
+   "IB04",
+   "IB05",
+   "IB06",
+   "IB08",
+   "IB10",
+   "IB11"
+  ],
+  "sha256": "014ebc2125cef4217a7aedfbd4e2ed9a56be6779f4998f6de61c85369195b47e"
+ },
+ {
+  "emision": "2027-01-01",
+  "fichero": "2027-01-01.json",
+  "puntos": 209,
+  "estaciones": [
+   "IB01",
+   "IB02",
+   "IB03",
+   "IB04",
+   "IB05",
+   "IB06",
+   "IB08",
+   "IB10",
+   "IB11"
+  ],
+  "sha256": "cae088f674365fb83ae0f9de38f3e430a8296b0c8c2b3641d3733afd5c7c81c9"
  }
 ]

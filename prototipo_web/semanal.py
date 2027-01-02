@@ -476,7 +476,7 @@ def modelo_sobre_descarga(f: date, raw_dir=RAW_DIR, rejilla=REJILLA):
 
 def ficha_punto(p, reg, R, M, f, clim, siar, lluvia=None):
     """Lo que la pagina necesita de un punto: semana pasada (ISO), esta semana (lunes y hoy) y referencia.
-    lluvia (lluvia.Lluvia, solo Baleares): los dias pasados con pluviometros en vez de Open-Meteo, y su fuente."""
+    lluvia (lluvia.Lluvia: Baleares, Andalucia y Extremadura): los dias pasados con pluviometros en vez de Open-Meteo, y su fuente."""
     pid = p["punto_id"]
     pasada_iso, actual = R.dias(M - timedelta(days=7)), R.dias(M)
     hoy_vals, hoy_tipos = R.ensamblar(reg[f], pid, M) if f in reg else ([None] * 7, [None] * 7)
@@ -492,6 +492,8 @@ def ficha_punto(p, reg, R, M, f, clim, siar, lluvia=None):
            "lluvia_pasada": R.ultima_estimacion(reg, pid, pasada_iso, "l"),
            "semana_hoy": hoy_vals, "semana_hoy_tipo": hoy_tipos, "semana_lunes": lun_vals,
            "lluvia_semana": ll_actual,
+           # prevista x AHC de los dias posteriores al domingo que ya trae la descarga de hoy (Josep, 2027-01-01)
+           "et0_despues": [R.valor(reg[f], pid, d)[0] for d in R.despues(f, M)] if f in reg else [],
            "clim_semana": [clim[est][d.isocalendar()[1]] for d in actual]}
     if lluvia is not None:
         for campo, fuente, dias_ in (("lluvia_pasada", "lluvia_pasada_fuente", pasada_iso),
@@ -533,6 +535,10 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
         "version": 3, "fecha_calculo": f.isoformat(), "lunes": M.isoformat(),
         "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dias_pasada": [x.isoformat() for x in pasada_iso], "dias_semana": [x.isoformat() for x in actual],
+        "dias_despues": [x.isoformat() for x in R.despues(f, M)],
+        # de que sale la ET0 de cada dia (Josep, 2027-01-01): modelo y estaciones, solo modelo o prevision
+        "et0_pasada_origen": R.origen(reg, codes, pasada_iso),
+        "semana_hoy_origen": R.origen({f: reg[f]} if f in reg else {}, codes, actual),
         "hay_lunes": M in reg, "ahc_mensual": {str(k): round(v, 4) for k, v in ahc.items()},
         "modelo": {"sha256": ficha["sha256"], "hiperparametros": ficha["hiperparametros"],
                    "dominio_altitud_m": [ficha["dominio"]["altitud_m"]["min"], ficha["dominio"]["altitud_m"]["max"]]},

@@ -126,6 +126,9 @@ class Peninsula(unittest.TestCase):
             doc = P.cmd_pagina(F, reg_dir=t / "reg", out_dir=t / "site", rejilla=rj)
             self.assertTrue(doc["experimental"])
             self.assertEqual(len(doc["puntos"]), 5 + 126)
+            fu = {c for p in doc["puntos"] for c in p["lluvia_pasada_fuente"]}
+            self.assertLessEqual(fu, {"A", "E", "S", "O", None})           # SIAR + AEMET (05.3); None: sin dato
+            self.assertIn("S", fu)
             m = P.cmd_marcador(F, reg_dir=t / "reg", out=t / "site" / "marcador.json")
             self.assertEqual(m["region"], "peninsula")
 

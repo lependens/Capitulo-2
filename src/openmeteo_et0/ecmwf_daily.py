@@ -139,14 +139,22 @@ def build_ecmwf_daily(raw_dir, stations):
                  key=lambda r: r["fetched_at_utc"])
     for r in man:
         st = stations[r["station_code"]]
-        payload = json.loads(store.load_raw(r["file"], raw_dir))
-        key = (st.code, payload["run"])
+        key = (st.code, r["tag"])
         if key in seen:
             continue
+        # Auditoria 12, A3: una captura que no se puede procesar (fichero ilegible, JSON roto, variables o pasos
+        # que faltan) o que no da NINGUN dia no cuenta como la primera valida: no se marca vista y la siguiente
+        # captura de la misma pasada tiene su oportunidad. Que hacer con una captura parcial (algun dia, pero no
+        # los 7 horizontes) es una cuestion de protocolo pendiente (ver studies/04_prevision_et0/README.md).
         try:
+            payload = json.loads(store.load_raw(r["file"], raw_dir))
+            if payload.get("run") != r["tag"]:
+                raise ValueError(f"run {payload.get('run')} distinto del tag {r['tag']}")
             recs = daily_from_payload(payload, st.latitude, st.altitude_m)
-        except ValueError:
-            continue  # captura incompleta: no cuenta como la primera valida
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if not recs:
+            continue
         seen.add(key)
         run = run_time(payload["run"])
         fuente = fuente_captura(r.get("url", ""))

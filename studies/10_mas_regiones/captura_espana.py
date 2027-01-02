@@ -10,6 +10,9 @@ solo se guarda. Mismos campos, pasos y vecinos que tools/capture_ecmwf.py (se im
     estaciones                      regenera data/estaciones_captura.csv desde el catalogo SIAR guardado por el 06
     capturar [--max-edad-h 24]      emisiones 00z/12z que falten
     lista | empaquetar --antes L --tar T      crudos nuevos a un .tar para la release datos-10
+    recapturar [--guardar] [--source S]       vuelve a pedir las emisiones guardadas con coordenadas distintas de las de
+                                    estaciones_captura.csv. Antes de guardar, el resto de estaciones tiene que salir
+                                    identico. Lo crudo no se sobrescribe: vale la captura mas reciente de cada emision
 """
 from __future__ import annotations
 
@@ -26,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import capture_ecmwf as ce  # noqa: E402
-from openmeteo_et0 import store  # noqa: E402
+from openmeteo_et0 import store, utm  # noqa: E402
 from openmeteo_et0.stations import load_stations  # noqa: E402
 
 DATA = HERE / "data"
@@ -68,8 +71,9 @@ def cmd_estaciones(out=ESTACIONES):
         code = str(r.get("Codigo", "")).strip().upper()
         if code in ya or prefijo(code) == "IB" or c.civil_date(r.get("Fecha_Baja")) or c.bajo_plastico(r.get("Estacion", "")):
             continue
+        lat, lon, _ = utm.coordenadas(r, c.dms)      # las UTM si difieren mas de 1 km: HU04, HU06 y GC110 (y V109)
         filas.append({"station_code": code, "name": str(r.get("Estacion", "")).strip(),
-                      "latitude_deg": f"{c.dms(r['Latitud']):.4f}", "longitude_deg_derived": f"{c.dms(r['Longitud']):.4f}",
+                      "latitude_deg": f"{lat:.4f}", "longitude_deg_derived": f"{lon:.4f}",
                       "altitude_m": f"{float(r['Altitud']):g}", "provincia": prefijo(code),
                       "fecha_instalacion": c.civil_date(r.get("Fecha_Instalacion")), "fecha_baja": ""})
     filas.sort(key=lambda x: x["station_code"])
@@ -175,6 +179,71 @@ def cmd_capturar(max_edad_h, reintentos, raw_dir=RAW, estaciones_csv=ESTACIONES)
     return 1 if fallos else 0
 
 
+def ultimas(raw_dir):
+    """{etiqueta: documento} con la captura mas reciente de cada emision (necesita los crudos en raw_dir)."""
+    out = {}
+    for r in sorted(store.read_manifest(raw_dir), key=lambda r: r["fetched_at_utc"]):
+        out[r["tag"]] = json.loads(store.load_raw(r["file"], raw_dir))
+    return out
+
+
+def desplazadas(doc, est):
+    """Codigos cuya coordenada en el documento no es la del catalogo actual."""
+    e = doc["estaciones"]
+    return [s.code for s in est if s.code not in e or (e[s.code]["latitude"], e[s.code]["longitude"]) != (s.latitude, s.longitude)]
+
+
+def distintas(viejo, nuevo):
+    """Codigos con algun vecino o valor distinto entre dos documentos de la misma emision."""
+    out = set(viejo["vecinos"]) ^ set(nuevo["vecinos"])
+    comunes = set(viejo["vecinos"]) & set(nuevo["vecinos"])
+    out |= {c for c in comunes if viejo["vecinos"][c] != nuevo["vecinos"][c]}
+    a, b = viejo["valores"], nuevo["valores"]
+    if {(v, s) for v in a for s in a[v]} != {(v, s) for v in b for s in b[v]}:
+        raise ValueError("las dos capturas no tienen los mismos campos")
+    for v in a:
+        for s in a[v]:
+            out |= {c for c in comunes if a[v][s][c] != b[v][s][c]}
+    return sorted(out)
+
+
+def cmd_recapturar(source, guardar, raw_dir=RAW, estaciones_csv=ESTACIONES, cliente=None):
+    est = load_stations(estaciones_csv)
+    fallos = 0
+    for tag, viejo in sorted(ultimas(raw_dir).items()):
+        mal = desplazadas(viejo, est)
+        if not mal:
+            print(f"= {tag}: coordenadas al dia")
+            continue
+        try:
+            if cliente is None:
+                from ecmwf.opendata import Client
+                cliente = Client(source=source, resol="0p25")
+            run = datetime.strptime(tag, "%Y-%m-%d_%Hz")
+            with tempfile.TemporaryDirectory() as tmp:
+                g = Path(tmp) / "fc.grib2"
+                ce._retrieve(cliente, run, g, dict(type="fc", stream="oper", step=ce.STEPS, param=ce.PARAMS), 3)
+                d = extraer(g, est)
+            if d is None or faltan_campos(d):
+                raise ValueError("emision incompleta")
+            otras = sorted(set(distintas(viejo, d)) - set(mal))
+            if otras:
+                raise ValueError(f"{len(otras)} estaciones sin corregir salen distintas ({otras[:5]}): no se guarda")
+            print(f"+ {tag}: {len(est) - len(mal)} estaciones identicas; corregidas {mal}")
+            if guardar:
+                doc = {"run": tag, "license": ce.LICENSE_NOTE, "grid": "0.25deg", "params": ce.PARAMS,
+                       "recaptura": {"motivo": "coordenadas del catalogo corregidas con las UTM", "estaciones": mal},
+                       "estaciones": {s.code: {"latitude": s.latitude, "longitude": s.longitude} for s in est}, **d}
+                url = (f"ecmwf-opendata source={source} resol=0p25 stream=oper type=fc run={tag} "
+                       f"params={','.join(ce.PARAMS)} recaptura={'+'.join(mal)}")
+                store.save_raw(ce.PRODUCT, CODIGO, tag, url, json.dumps(doc, sort_keys=True, separators=(",", ":")).encode(),
+                               raw_dir=raw_dir)
+        except Exception as e:  # noqa: BLE001 - una emision mala no impide las otras
+            print(f"::error::{tag}: {type(e).__name__}: {e}")
+            fallos += 1
+    return 1 if fallos else 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
@@ -183,6 +252,9 @@ def main(argv=None):
     c = s.add_parser("capturar")
     c.add_argument("--max-edad-h", type=float, default=24)
     c.add_argument("--reintentos", type=int, default=3)
+    r = s.add_parser("recapturar")
+    r.add_argument("--source", default=ce.SOURCE, choices=["ecmwf", "google", "azure", "aws"])
+    r.add_argument("--guardar", action="store_true", help="sin esto solo comprueba")
     e = s.add_parser("empaquetar")
     e.add_argument("--antes", required=True)
     e.add_argument("--tar", required=True)
@@ -191,6 +263,8 @@ def main(argv=None):
         print(cmd_estaciones())
     elif a.cmd == "capturar":
         return cmd_capturar(a.max_edad_h, a.reintentos)
+    elif a.cmd == "recapturar":
+        return cmd_recapturar(a.source, a.guardar)
     elif a.cmd == "lista":
         print("\n".join(_descarga06().present_files(RAW)) if RAW.exists() else "")
     else:

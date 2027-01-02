@@ -1,0 +1,92 @@
+{
+  "que": "cadena del estudio 10 en Murcia y CLM frente a metrics.csv del 07 (TEST 2020-2025)",
+  "pasa": true,
+  "receta_MSTAR_dif_max_mm_dia": 0.0,
+  "filas": [
+    {
+      "region": "CLM",
+      "metodo": "OM",
+      "n_dias": 87362,
+      "n_dias_07": 87362,
+      "mae_sem_pct": 15.313667070202811,
+      "mae_sem_pct_07": 15.313667
+    },
+    {
+      "region": "CLM",
+      "metodo": "MSTAR",
+      "n_dias": 87362,
+      "n_dias_07": 87362,
+      "mae_sem_pct": 9.669503995463394,
+      "mae_sem_pct_07": 9.669504
+    },
+    {
+      "region": "CLM",
+      "metodo": "IDW",
+      "n_dias": 87362,
+      "n_dias_07": 87362,
+      "mae_sem_pct": 8.937424399264092,
+      "mae_sem_pct_07": 8.937424
+    },
+    {
+      "region": "CLM",
+      "metodo": "MEDIA",
+      "n_dias": 87362,
+      "n_dias_07": 87362,
+      "mae_sem_pct": 8.991508307765994,
+      "mae_sem_pct_07": 8.991508
+    },
+    {
+      "region": "CLM",
+      "metodo": "PM_vecina",
+      "n_dias": 87362,
+      "n_dias_07": 87362,
+      "mae_sem_pct": 10.2154283197125,
+      "mae_sem_pct_07": 10.215428
+    },
+    {
+      "region": "MU",
+      "metodo": "OM",
+      "n_dias": 62772,
+      "n_dias_07": 62772,
+      "mae_sem_pct": 11.170977897628044,
+      "mae_sem_pct_07": 11.170978
+    },
+    {
+      "region": "MU",
+      "metodo": "MSTAR",
+      "n_dias": 62772,
+      "n_dias_07": 62772,
+      "mae_sem_pct": 8.610176004128249,
+      "mae_sem_pct_07": 8.610176
+    },
+    {
+      "region": "MU",
+      "metodo": "IDW",
+      "n_dias": 62772,
+      "n_dias_07": 62772,
+      "mae_sem_pct": 8.512639297253196,
+      "mae_sem_pct_07": 8.512639
+    },
+    {
+      "region": "MU",
+      "metodo": "MEDIA",
+      "n_dias": 62772,
+      "n_dias_07": 62772,
+      "mae_sem_pct": 8.151030930489545,
+      "mae_sem_pct_07": 8.151031
+    },
+    {
+      "region": "MU",
+      "metodo": "PM_vecina",
+      "n_dias": 62772,
+      "n_dias_07": 62772,
+      "mae_sem_pct": 11.28559652722195,
+      "mae_sem_pct_07": 11.285597
+    }
+  ],
+  "entrenamiento_M": {
+    "filas": 136933,
+    "filas_en_la_ficha": 136933,
+    "p99_viento_ms": 6.801071999999997
+  }
+}

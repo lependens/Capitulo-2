@@ -71,6 +71,8 @@ El revisor, en cambio, trata el *jackknife* como sensibilidad. Se sigue al direc
 
 Ninguno condiciona la aceptación según el revisor.
 
+**Actualización (2026-12-31):** el estudio 08.4 los resolvió y están en el borrador 1.1. E33, hecho salvo el balance de riego de las mezclas. E34, hecho salvo la exposición de cada estación y las marcas de calidad, que no están en el repositorio.
+
 ## 6. Título
 
 El revisor prefiere la variante «¿Qué ET0 usar en un punto sin estación? Open-Meteo corregido y la red SiAR en Baleares», aunque considera defendible el actual. Lo decide Josep con el tutor (REVISION_TUTOR.md, punto 8).

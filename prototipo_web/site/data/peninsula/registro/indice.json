@@ -54,5 +54,26 @@
   "puntos": 1454,
   "estaciones": [],
   "sha256": "27e9c7818d0c2f4d12613a3c16b5e17e06eddf15e1100896ccebc62adb50d3a1"
+ },
+ {
+  "emision": "2026-12-30",
+  "fichero": "2026-12-30.json",
+  "puntos": 1454,
+  "estaciones": [],
+  "sha256": "96974ce614582dd8b41ab633199725a4e06a78b97dc61a9051585313f3997567"
+ },
+ {
+  "emision": "2026-12-31",
+  "fichero": "2026-12-31.json",
+  "puntos": 1454,
+  "estaciones": [],
+  "sha256": "ac5792709aa2f816035f4ac33b9d6f1c4691cb134bca049ce6ef68f0d4da7419"
+ },
+ {
+  "emision": "2027-01-01",
+  "fichero": "2027-01-01.json",
+  "puntos": 1454,
+  "estaciones": [],
+  "sha256": "71ffed0dce6c86f5570d740a2bf0e3fe75d8cc41bd99aea4a1f33b689d2eb874"
  }
 ]

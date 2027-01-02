@@ -1,0 +1,4 @@
+run_id,inicio_utc,fin_utc,hora_local,estado,barrido,detalle,peticiones_dia,max_peticiones_dia,registros_dia,max_registros_dia,consultas_ok,filas
+20261231T184707Z,2026-12-31T18:47:07Z,2026-12-31T19:22:04Z,2026-12-31 19:47,ok,si,,209,7200,1489,10000,36,1216
+20270101T030505Z,2027-01-01T03:05:05Z,2027-01-01T03:21:04Z,2027-01-01 04:05,parcial,si,"2 consultas sin datos: barrido GU 27-11, barrido GU 11-12",66,7200,1158,10000,13,263
+20270102T030505Z,2027-01-02T03:05:05Z,2027-01-02T03:16:04Z,2027-01-02 04:05,ok,si,,67,7200,1377,10000,12,283

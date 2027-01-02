@@ -25,8 +25,32 @@
     "CV_candidatas": 57,
     "AB_CU_extra": 0
   },
+  "coordenadas_de_las_UTM": {
+    "CS12": {
+      "grados_catalogo": [
+        40.4345,
+        -0.3917
+      ],
+      "utm": [
+        40.4364,
+        0.3931
+      ],
+      "diferencia_km": 66.4
+    },
+    "V109": {
+      "grados_catalogo": [
+        39.7668,
+        -0.3601
+      ],
+      "utm": [
+        39.7517,
+        -0.3601
+      ],
+      "diferencia_km": 1.7
+    }
+  },
   "sha256": {
-    "catalogo_estaciones.csv": "7793602084b97a3902ffc01ff0b28604e32dc0b7d878ac682b0e72a8763ff2e2",
-    "catalogo_candidatas.csv": "81c85435288e24fbb9a413f957f009b140328ee8aa88374b1c6cf1a9a81b37be"
+    "catalogo_estaciones.csv": "79802f1e3c3929df960e1e8d1bcf05fc025024cfdb535ec8528ba145de6d1c17",
+    "catalogo_candidatas.csv": "620d84d56392a62f47f259b5a7557336d00c43883e481a4910c3ef9249a1cc9b"
   }
 }

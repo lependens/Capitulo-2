@@ -1,0 +1,53 @@
+name: estudio12-inventario
+
+# Estudio 12, fase 0: que mide cada estacion de MeteoGalicia y desde cuando. No guarda ni muestra ningun valor.
+# Una peticion cada vez, 5 s de pausa; se para a los 5 fallos seguidos o a la primera respuesta 401, 403 o 429.
+# Muestra (a mano, ~45 peticiones):
+#   gh api repos/lependens/capitulo-2/dispatches -f event_type=estudio12-inventario -F client_payload[what]=muestra
+# El cron temporal del 30 y el 31 de diciembre de 2026 se quito al cerrar la fase 0.
+on:
+  repository_dispatch:
+    types: [estudio12-inventario]
+  workflow_dispatch:
+    inputs:
+      what: {description: "muestra, latencia o diagnostico", default: diagnostico}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio12-inventario
+  cancel-in-progress: false
+
+jobs:
+  recoger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recoger
+        env:
+          PEDIDO: ${{ github.event.client_payload.what || inputs.what }}
+        run: |
+          case "$PEDIDO" in muestra|latencia|diagnostico|boletines|cuatro) WHAT="$PEDIDO";; *) echo "pedido desconocido"; exit 1;; esac
+          if [ "$WHAT" = "cuatro" ]; then
+            python -u studies/12_galicia/fase1_muestra.py bajar
+          elif [ "$WHAT" = "boletines" ]; then
+            pip install -q PyMuPDF==1.24.10
+            python -u studies/12_galicia/boletines.py bajar
+          else
+            python -u studies/12_galicia/recoger.py "$WHAT"
+          fi
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studies/12_galicia/data
+          if git diff --cached --quiet; then echo "nada nuevo"; exit 0; fi
+          git commit -m "data: inventario de MeteoGalicia, sin valores (estudio 12, fase 0)"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          exit 1

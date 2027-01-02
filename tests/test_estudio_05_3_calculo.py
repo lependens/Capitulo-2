@@ -193,6 +193,17 @@ class Controles(unittest.TestCase):
             self.assertEqual(RUN.main(["real"]), 1)
             e.assert_not_called()
 
+    def test_resultados_publicados(self):
+        man = json.loads((D.RESULTS / "manifest.json").read_text(encoding="utf-8"))
+        for f, h in man["resultados"].items():
+            self.assertEqual(D.X05.sha256(D.RESULTS / f), h, f)
+        for f, h in man["entradas"].items():
+            self.assertEqual(D.X05.sha256(ROOT / f), h, f)
+        with contextlib.redirect_stdout(io.StringIO()) as s:
+            self.assertEqual(VER.main([]), 0, s.getvalue())          # la segunda cuenta, con los datos reales
+        r = json.loads((D.RESULTS / "interpretation.json").read_text(encoding="utf-8"))
+        self.assertEqual(r["regla"]["por_comunidad"], {"Andalucia": "R4", "Extremadura": "R4"})
+
     def test_et0_publicada(self):
         man = json.loads((D.DATA / "et0_pm.manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(man["output_sha256"], D.X05.sha256(D.ET0_CSV))

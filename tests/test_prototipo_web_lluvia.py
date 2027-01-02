@@ -158,6 +158,66 @@ class Fallos(unittest.TestCase):
                 self.assertEqual(L.leer_aemet(date(2026, 12, 14), t)["2026-12-20"], {"B893": 2.0})
 
 
+class Peninsula(unittest.TestCase):
+    """05.3: 50 km como maximo, 203 pluviometros AEMET y los SIAR de las capturas."""
+
+    def test_red(self):
+        pa, ps = L.posiciones_aemet_peninsula(), L.posiciones_siar_peninsula()
+        self.assertEqual(len(pa), 203)
+        self.assertEqual(-(-len(pa) // L.MAX_IDS), 9)                       # peticiones al dia
+        self.assertIn("J01", ps)
+        self.assertEqual({f"H{n}" for n in range(102, 108)} & set(ps), set())   # «bajo plastico»
+
+    def test_limite_de_50_km(self):
+        ps, pa = {"X1": (38.0, -5.0), "X2": (38.6, -5.0)}, {"Y": (38.0, -5.1)}      # X2 a 66,7 km de X1
+        p = (38.0, -5.0)
+        f = lambda s, a, **k: L.lluvia_dia(*p, s, a, ps, pa, 7.0, **k)  # noqa: E731
+        self.assertEqual(f({"X2": 9.0}, {}, max_km=50), (7.0, "O"))
+        self.assertEqual(f({"X2": 9.0}, {}), (9.0, "S"))                    # Baleares: sin limite
+        self.assertEqual(f({"X2": 9.0}, {"Y": 1.0}, max_km=50), (1.0, "E"))
+        ll = L.Lluvia({"2026-12-26": {"X2": 9.0}}, {}, ps, pa, 50)
+        self.assertEqual(ll.serie(*p, [date(2026, 12, 26)], [7.0], F), ([7.0], ["O"]))
+
+    def test_cargar_con_y_sin_aemet(self):
+        ps = L.posiciones_siar_peninsula()
+        with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()):
+            t = Path(t)
+            for c, filas_ in (("a", [("J01", "4.0"), ("SE01", "999")]), ("b", [("MU02", "2.0")])):
+                (t / c).mkdir()
+                (t / c / "2026-12-27.csv").write_text("estacion,fecha_civil,EtPMon,Precipitacion,captura_utc\n" + "".join(
+                    f"{e},2026-12-26,1.0,{v},2026-12-27T02:00:00Z\n" for e, v in filas_), encoding="utf-8")
+            dia = [date(2026, 12, 26)]
+            ll = L.cargar_peninsula(F - timedelta(days=7), (t / "a", t / "b", t / "no"), t / "aemet")
+            self.assertEqual(ll.siar, {"2026-12-26": {"J01": 4.0, "MU02": 2.0}})            # J01 cuenta; 999 mm, no
+            self.assertEqual(ll.serie(*ps["J01"], dia, [9.0], F), ([4.0], ["S"]))           # AEMET caida: solo SIAR
+            cerca = next(iter(L.cercanos(*ps["J01"], L.posiciones_aemet_peninsula(), 50)))
+            L.store.save_raw(L.PRODUCT, "grupo0", "2026-12-28", "u", json.dumps(filas([cerca], *dia * 2)).encode(), t / "aemet")
+            ll = L.cargar_peninsula(F - timedelta(days=7), (t / "a",), t / "aemet")
+            self.assertEqual(ll.serie(*ps["J01"], dia, [9.0], F)[1], ["A"])
+
+    def test_aemet_caida_se_para_a_los_dos_grupos(self):
+        pet = []
+
+        def get(url, headers):
+            pet.append(url)
+            raise L.AemetError("TimeoutError")
+        with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()):
+            n = L.cmd_descargar(F, CLAVE, Path(t), get, sleep=lambda s: None, ids=L.posiciones_aemet_peninsula())
+        self.assertEqual((n, len(pet)), (9, 2))
+
+    def test_la_web_da_lo_mismo_que_el_estudio(self):
+        try:
+            import pandas  # noqa: F401
+        except ImportError:
+            self.skipTest("sin pandas")
+        spec = importlib.util.spec_from_file_location("comprobar_lluvia_pen", PW / "comprobar_lluvia_peninsula.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        with contextlib.redirect_stdout(io.StringIO()):
+            r = m.main("2025-11-01", "2025-11-30")                          # un mes lluvioso; el periodo entero, a mano
+        self.assertLess(max(r["diferencia_diaria_maxima_R4"], r["diferencia_diaria_maxima_R2"]), 1e-6)
+
+
 class Reproduce052(unittest.TestCase):
     def test_r4_sin_la_propia_estacion(self):
         try:
@@ -183,7 +243,16 @@ class Textos(unittest.TestCase):
         for t in (app, bol):
             for x in ("3,6 mm", "4,5 mm", "5,8 mm", "AEMET", "rovisional"):
                 self.assertIn(x, t)
-        self.assertEqual(app.count("aviso_lluvia_pen:"), 2)                # la peninsula conserva el texto de Open-Meteo
+        for k in ("aviso_lluvia_pen:", "aviso_lluvia_siar:", "aviso_lluvia_siar_pen:", "aviso_lluvia_zona:"):
+            self.assertEqual(app.count(k), 2, k)
+        import re
+        for k in ("aviso_lluvia_siar", "aviso_lluvia_siar_pen"):            # sin AEMET, el texto no dice que se use
+            for x in re.findall(k + r': "(.*?)",', app):
+                self.assertRegex(x, "^(Faltan los datos de AEMET|Falten les dades d'AEMET)")
+                self.assertNotIn("SiAR + AEMET", x)
+        for x in re.findall(r'aviso_lluvia_zona: "(.*?)",', app):           # Murcia y Castilla-La Mancha no cambian
+            self.assertIn("Open-Meteo", x)
+            self.assertNotIn("AEMET", x)
         self.assertIn("© AEMET", idx)
         self.assertIn("© AEMET", bol)
 

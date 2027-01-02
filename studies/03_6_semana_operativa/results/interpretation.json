@@ -1,0 +1,38 @@
+{
+  "H36_1": {
+    "se_cumple": true,
+    "dif_pts": -0.631939592089677,
+    "ic95_pts": [
+      -1.0141407396111555,
+      -0.23932751487230483
+    ],
+    "confirmacion_2026_descriptiva": {
+      "dif_pts": -0.8626720088179134,
+      "ic95_pts": [
+        -1.342869828461414,
+        -0.396879998960971
+      ]
+    }
+  },
+  "H36_2": {
+    "06h": true,
+    "08h": true,
+    "10h": true,
+    "12h": true,
+    "margen_mm": 1.0117995978300847,
+    "margen_pts": 5.0
+  },
+  "semana_pasada": "media operativa (0,5 HGB-S0 + 0,5 IDW de las estaciones publicadas)",
+  "hora_calculo_lunes": "06:00",
+  "ayer": {
+    "regla": "si a las 08 hay < 50 % de estaciones con el dia de ayer, HGB-S0 para ayer y se sustituye cuando llegue el dato (regla en vivo de la web)",
+    "n_dias": 29,
+    "dias_con_menos_del_50pct": 6,
+    "frac_dias_con_menos_del_50pct": 0.20689655172413793,
+    "mediana_frac_estaciones": 0.8888888888888888
+  },
+  "recalcular_si_siar_revisa": true,
+  "nota": "Nada de esto cambia los resultados de los estudios anteriores (regla 4).",
+  "o1_dias_validos": 29,
+  "config": "config/thresholds_v3_6.json"
+}

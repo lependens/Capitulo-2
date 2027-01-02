@@ -15,3 +15,5 @@ studies/10_mas_regiones/data/assets.csv merge=union
 studies/10_mas_regiones/data/raw_ecmwf/manifest.csv merge=union
 studies/10_mas_regiones/data/assets_openmeteo.csv merge=union
 studies/10_mas_regiones/data/raw_om/manifest.csv merge=union
+studies/11_aragon/data/assets_openmeteo.csv merge=union
+studies/11_aragon/data/raw_om/manifest.csv merge=union

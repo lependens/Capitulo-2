@@ -94,7 +94,7 @@
       h3: "En el estudio 01, la ET0 de Open-Meteo sin corregir era cerca de un 19 % más alta que la referencia del SiAR en Baleares. Usar esa ET0 directamente puede llevar a recomendar demasiada agua.",
       h4: "El cálculo estima el agua que hace falta para cubrir las necesidades del cultivo, con los coeficientes de cultivo (Kc) de la FAO-56. La cantidad de agua que debes aplicar tiene en cuenta la eficiencia de tu sistema de riego. Es una orientación: sigue el asesoramiento técnico de la finca.",
       h5: "De momento, el servicio solo está disponible en las Illes Balears.",
-      fuentes: "Fuentes y licencias", f_siar: "datos de las estaciones que hemos usado para entrenar el modelo, ET0 publicada y lluvia.", f_aemet: "lluvia diaria de sus pluviómetros en Baleares (AEMET OpenData). Elaboración propia a partir de sus datos.",
+      fuentes: "Fuentes y licencias", f_siar: "datos de las estaciones que hemos usado para entrenar el modelo, ET0 publicada y lluvia.", f_aemet: "lluvia diaria de sus pluviómetros en Baleares, Andalucía y Extremadura (AEMET OpenData). Elaboración propia a partir de sus datos.",
       f_om: "API gratuita de uso no comercial. Por eso no hay anuncios ni cobro.",
       f_ecmwf: "y los demás modelos meteorológicos que proporciona Open-Meteo.", f_ne: "(línea de costa, dominio público).",
       f_osm: "(mapa)", f_fao: "Crop evapotranspiration: coeficientes de cultivo (Kc).",
@@ -127,7 +127,9 @@
       sin_error: "error no verificado en este punto", medido: "publicada por el SiAR",
       no_lunes: "La previsión del lunes no está disponible para este punto.",
       aviso_om: "En este punto y esta semana, la diferencia entre la ET0 de Open-Meteo sin corregir y nuestra estimación es de {p}.",
-      aviso_lluvia_pen: "La lluvia de Open-Meteo es una estimación. En el estudio 05.1 aparecían más días con poca lluvia que en los registros de los pluviómetros. Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
+      aviso_lluvia_pen: "La lluvia se calcula con los pluviómetros del SiAR y de AEMET a 50 km como máximo, y los más próximos pesan más. Si un día no hay datos de ninguno de los dos, se usa Open-Meteo. En Andalucía y Extremadura, el error absoluto medio de la lluvia semanal es de 2,6 mm con SiAR + AEMET (2,8 mm el lunes, cuando aún faltan los últimos días de AEMET) y de 2,9 mm solo con SiAR (Open-Meteo: 4,5 mm; estudio 05.3, 2020–2025). En semanas de más de 30 mm es de unos 12 mm, y en el norte de Cáceres (Tiétar, Jerte y Ambroz) puede salir más lluvia de la que ha caído. Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
+      aviso_lluvia_siar: "Faltan los datos de AEMET de la semana pasada: por ahora la lluvia se calcula solo con los pluviómetros del SiAR, y con Open-Meteo los días en que no los hay; en Menorca, también cuando solo hay datos de otras islas. En Baleares, el error absoluto medio de la lluvia semanal es de 4,5 mm solo con SiAR y de 5,8 mm con Open-Meteo (estudio 05.2, 2020–2025). Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
+      aviso_lluvia_siar_pen: "Faltan los datos de AEMET de la semana pasada: por ahora la lluvia se calcula solo con los pluviómetros del SiAR a 50 km como máximo, y con Open-Meteo donde no los hay. En Andalucía y Extremadura, el error absoluto medio de la lluvia semanal es de 2,9 mm solo con SiAR y de 4,5 mm con Open-Meteo (estudio 05.3, 2020–2025). En semanas de más de 30 mm es mucho mayor, y en el norte de Cáceres (Tiétar, Jerte y Ambroz) puede salir más lluvia de la que ha caído. Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
       aviso_lluvia: "La lluvia se calcula con los pluviómetros del SiAR y de AEMET en Baleares, y los más próximos pesan más. Si un día no hay datos de ninguno de los dos, se usa Open-Meteo; en Menorca, también cuando solo hay datos de otras islas. En Baleares, el error absoluto medio de la lluvia semanal es de 3,6 mm con SiAR + AEMET y de 4,5 mm solo con SiAR (Open-Meteo: 5,8 mm; estudio 05.2, 2020–2025). Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
       ll_fuentes: { A: "SiAR + AEMET", E: "AEMET", S: "solo SiAR", O: "Open-Meteo" }, ll_dias: "{n} de 7 días", ll_dias_sem: "{n} días", ll_dia_sem: "1 día",
       ll_provisional: "provisional", ll_provisional_nota: "Lluvia provisional: AEMET publica sus datos con 3 o 4 días de retraso. Cuando lleguen, la lluvia y el riego de esta página pueden cambiar.",
@@ -234,7 +236,7 @@
       h3: "A l'estudi 01, l'ET0 d'Open-Meteo sense corregir era prop d'un 19 % més alta que la referència del SiAR a les Balears. Fer servir aquesta ET0 directament pot dur a recomanar massa aigua.",
       h4: "El càlcul estima l'aigua que cal per cobrir les necessitats del cultiu, amb els coeficients de cultiu (Kc) de la FAO-56. La quantitat d'aigua que has d'aplicar té en compte l'eficiència del teu sistema de reg. És una orientació: segueix l'assessorament tècnic de la finca.",
       h5: "De moment, el servei només està disponible a les Illes Balears.",
-      fuentes: "Fonts i llicències", f_siar: "dades de les estacions que hem emprat per entrenar el model, ET0 publicada i pluja.", f_aemet: "pluja diària dels seus pluviòmetres a les Balears (AEMET OpenData). Elaboració pròpia a partir de les seves dades.",
+      fuentes: "Fonts i llicències", f_siar: "dades de les estacions que hem emprat per entrenar el model, ET0 publicada i pluja.", f_aemet: "pluja diària dels seus pluviòmetres a les Balears, Andalusia i Extremadura (AEMET OpenData). Elaboració pròpia a partir de les seves dades.",
       f_om: "API gratuïta d'ús no comercial. Per això no hi ha anuncis ni cobrament.",
       f_ecmwf: "i els altres models meteorològics que proporciona Open-Meteo.", f_ne: "(línia de costa, domini públic).",
       f_osm: "(mapa)", f_fao: "Crop evapotranspiration: coeficients de cultiu (Kc).",
@@ -267,7 +269,9 @@
       sin_error: "error no verificat en aquest punt", medido: "publicada pel SiAR",
       no_lunes: "La previsió de dilluns no està disponible per a aquest punt.",
       aviso_om: "En aquest punt i aquesta setmana, la diferència entre l'ET0 d'Open-Meteo sense corregir i la nostra estimació és de {p}.",
-      aviso_lluvia_pen: "La pluja d'Open-Meteo és una estimació. En l'estudi 05.1 hi apareixien més dies amb poca pluja que als registres dels pluviòmetres. Si tens un pluviòmetre a la finca, pren-ne les lectures com a referència.",
+      aviso_lluvia_pen: "La pluja es calcula amb els pluviòmetres del SiAR i d'AEMET a 50 km com a màxim, i els més propers hi pesen més. Si un dia no hi ha dades de cap dels dos, es fa servir Open-Meteo. A Andalusia i Extremadura, l'error absolut mitjà de la pluja setmanal és de 2,6 mm amb SiAR + AEMET (2,8 mm el dilluns, quan encara falten els darrers dies d'AEMET) i de 2,9 mm només amb SiAR (Open-Meteo: 4,5 mm; estudi 05.3, 2020–2025). En setmanes de més de 30 mm és d'uns 12 mm, i al nord de Càceres (Tiétar, Jerte i Ambroz) pot sortir més pluja de la que ha caigut. Si tens un pluviòmetre a la finca, pren-ne les lectures com a referència.",
+      aviso_lluvia_siar: "Falten les dades d'AEMET de la setmana passada: ara per ara la pluja es calcula només amb els pluviòmetres del SiAR, i amb Open-Meteo els dies que no n'hi ha; a Menorca, també quan només hi ha dades d'altres illes. A les Balears, l'error absolut mitjà de la pluja setmanal és de 4,5 mm només amb SiAR i de 5,8 mm amb Open-Meteo (estudi 05.2, 2020–2025). Si tens un pluviòmetre a la finca, pren-ne les lectures com a referència.",
+      aviso_lluvia_siar_pen: "Falten les dades d'AEMET de la setmana passada: ara per ara la pluja es calcula només amb els pluviòmetres del SiAR a 50 km com a màxim, i amb Open-Meteo on no n'hi ha. A Andalusia i Extremadura, l'error absolut mitjà de la pluja setmanal és de 2,9 mm només amb SiAR i de 4,5 mm amb Open-Meteo (estudi 05.3, 2020–2025). En setmanes de més de 30 mm és molt més alt, i al nord de Càceres (Tiétar, Jerte i Ambroz) pot sortir més pluja de la que ha caigut. Si tens un pluviòmetre a la finca, pren-ne les lectures com a referència.",
       aviso_lluvia: "La pluja es calcula amb els pluviòmetres del SiAR i d'AEMET a les Balears, i els més propers hi pesen més. Si un dia no hi ha dades de cap dels dos, es fa servir Open-Meteo; a Menorca, també quan només hi ha dades d'altres illes. A les Balears, l'error absolut mitjà de la pluja setmanal és de 3,6 mm amb SiAR + AEMET i de 4,5 mm només amb SiAR (Open-Meteo: 5,8 mm; estudi 05.2, 2020–2025). Si tens un pluviòmetre a la finca, pren-ne les lectures com a referència.",
       ll_fuentes: { A: "SiAR + AEMET", E: "AEMET", S: "només SiAR", O: "Open-Meteo" }, ll_dias: "{n} de 7 dies", ll_dias_sem: "{n} dies", ll_dia_sem: "1 dia",
       ll_provisional: "provisional", ll_provisional_nota: "Pluja provisional: AEMET publica les seves dades amb 3 o 4 dies de retard. Quan arribin, la pluja i el reg d'aquesta pàgina poden canviar.",
@@ -452,7 +456,7 @@
     function err(txt) { return conError ? txt : t("sin_error"); }
 
     // semana pasada: SIAR en las estaciones (si esta completa), el modelo en el resto
-    // fuente de la lluvia por dia (solo Baleares): "SiAR + AEMET: 4 de 7 días · solo SiAR: 3 de 7 días · provisional"
+    // fuente de la lluvia por dia (Baleares, Andalucia y Extremadura): "SiAR + AEMET: 4 de 7 días · solo SiAR: 3 de 7 días · provisional"
     function fuentesLluvia(fu, semanaEntera) {
       var n = {}, partes = [];
       (fu || []).forEach(function (c) { if (c) n[c] = (n[c] || 0) + 1; });
@@ -461,7 +465,7 @@
         partes.push(T[lang].ll_fuentes[c] + (semanaEntera && n[c] === 7 ? "" : ": " +
           t(semanaEntera ? "ll_dias" : n[c] === 1 ? "ll_dia_sem" : "ll_dias_sem", { n: n[c] })));
       });
-      return { txt: partes.join(" · "), provisional: !!(n.S || n.O) };
+      return { txt: partes.join(" · "), provisional: !!(n.S || n.O), sinAemet: partes.length > 0 && !n.A && !n.E };
     }
     var siar = esEst && p.siar_pasada && p.siar_pasada.completa ? p.siar_pasada : null;
     var et0Pas = siar ? siar.et0 : p.et0_pasada;
@@ -489,7 +493,7 @@
         var pct = (oPas / ePas - 1) * 100;
         h.push("<p class='aviso suave'>" + t("aviso_om", { p: (pct >= 0 ? "+" : "") + fmt(pct, 0) + " %" }) + "</p>");
       }
-      h.push("<p class='nota'>" + t("aviso_lluvia") + "</p>");
+      h.push("<p class='nota'>" + t(fuPas.sinAemet ? "aviso_lluvia_siar" : "aviso_lluvia") + "</p>");
     }
 
     // esta semana

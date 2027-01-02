@@ -70,8 +70,13 @@ class Peninsula(unittest.TestCase):
 
     def test_estaciones(self):
         e = P.estaciones()
-        self.assertEqual(len(e), 126)
-        self.assertNotIn("J01", e)
+        self.assertEqual(len(e), 126 + 15)                       # las de M* y las que solo cuentan para la lluvia (05.3)
+        self.assertEqual(len(set(e)), len(e))
+        self.assertIn("J01", P.SOLO_LLUVIA)
+        with open(P.CATALOGO, encoding="utf-8") as f:            # toda la red activa: la respuesta de SIAR ya las trae
+            act = {r["station_code"] for r in csv.DictReader(f) if not r["fecha_baja"].strip()}
+        self.assertEqual(act - set(e), set())
+        self.assertLessEqual(set(P.SOLO_LLUVIA), act)
         provs = P.provincias(e)
         self.assertEqual(sorted(provs), ["AL", "BA", "CA", "CC", "CO", "GR", "H", "J", "MA", "SE"])
         self.assertEqual(sorted(p for d in P.BARRIDO_DIA.values() for p in d), sorted(provs))   # todas, una vez por semana

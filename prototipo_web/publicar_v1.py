@@ -33,6 +33,9 @@ CULTIVOS = ("cesped", "almendro", "olivo", "vina", "citricos", "tomate_verano")
 SUELOS = ("franco_arenoso", "franco_arcilloso")
 FUENTES = {"A", "E", "S", "O", None}
 TIPOS = {"est", "prev", None}
+# en el indice, cuando ningun punto tiene AEMET en la semana pasada (AEMET caida): que el texto no diga lo contrario
+SIN_AEMET = {"es": "Pluviómetros de SiAR (faltan los datos de AEMET)", "ca": "Pluviòmetres de SiAR (falten les dades d'AEMET)"}
+ORIGEN = {"et0_pasada_origen": {"E", "M", None}, "semana_hoy_origen": {"E", "M", "P", None}}     # opcionales, de toda la region
 MAX_ET0, MAX_LLUVIA = 20.0, 700.0       # mm/dia: por encima, dato imposible
 
 
@@ -44,20 +47,29 @@ def region(origen: dict, r: dict) -> dict:
         q.update({k: p.get(k) for k in PUNTO_NULO})
         if q["siar_pasada"]:
             q["siar_pasada"] = {k: q["siar_pasada"][k] for k in ("et0", "lluvia", "completa")}
+        q["et0_despues"] = p.get("et0_despues", [])
         puntos.append(q)
     doc = {"contrato": CONTRATO, "region": r["id"], "generado_utc": origen["generado_utc"]}
     doc.update({k: origen[k] for k in CABECERA})
+    doc["dias_despues"] = origen.get("dias_despues", [])       # añadido el 2027-01-01; un ultimo.json anterior no lo trae
+    doc.update({k: origen.get(k) for k in ORIGEN})             # añadidos el 2027-01-01; null si no se sabe
     doc["estaciones"] = {c: {k: v[k] for k in ("nombre", "lat", "lon", "alt")} for c, v in origen["estaciones"].items()}
     doc["puntos"] = puntos
     return doc
+
+
+def solo_siar(d: dict) -> bool:
+    """True si la semana pasada hay lluvia de SIAR y ningun dia de AEMET en ningun punto."""
+    f = {c for p in d["puntos"] for c in p["lluvia_pasada_fuente"] or []}
+    return "S" in f and not f & {"A", "E"}
 
 
 def _num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v
 
 
-def _serie(a, tope):
-    return isinstance(a, list) and len(a) == 7 and all(v is None or (_num(v) and 0 <= v <= tope) for v in a)
+def _serie(a, tope, n=7):
+    return isinstance(a, list) and len(a) == n and all(v is None or (_num(v) and 0 <= v <= tope) for v in a)
 
 
 def fallos(d: dict, r: dict) -> list[str]:
@@ -72,6 +84,12 @@ def fallos(d: dict, r: dict) -> list[str]:
         for k, ini in (("dias_pasada", lunes - timedelta(days=7)), ("dias_semana", lunes)):
             if d[k] != [(ini + timedelta(days=i)).isoformat() for i in range(7)]:
                 m.append(k)
+        # Los dias posteriores al domingo son opcionales: vacios, o justo los que cubre la prevision (fecha_calculo + 6)
+        despues = d.get("dias_despues", [])
+        n = (date.fromisoformat(d["fecha_calculo"]) - lunes).days
+        if despues and despues != [(lunes + timedelta(days=7 + i)).isoformat() for i in range(n)]:
+            m.append("dias_despues")
+        m += [k for k, v in ORIGEN.items() if d.get(k) is not None and not (len(d[k]) == 7 and set(d[k]) <= v)]
         for c in CULTIVOS:
             m += [f"cultivo {c}.{k}" for k in CULTIVO if k not in d["cultivos"].get(c, {})]
         for s in SUELOS:
@@ -87,6 +105,7 @@ def fallos(d: dict, r: dict) -> list[str]:
             s = p["siar_pasada"]
             ok = (all(_num(p[k]) for k in ("lat", "lon", "alt")) and isinstance(p["dominio"], str)
                   and _serie(p["et0_pasada"], MAX_ET0) and _serie(p["semana_hoy"], MAX_ET0)
+                  and _serie(p.get("et0_despues", []), MAX_ET0, len(despues))
                   and _serie(p["lluvia_pasada"], MAX_LLUVIA) and _serie(p["lluvia_semana"], MAX_LLUVIA)
                   and len(p["semana_hoy_tipo"]) == 7 and set(p["semana_hoy_tipo"]) <= TIPOS
                   and all(p[k] is None or (len(p[k]) == 7 and set(p[k]) <= FUENTES) for k in PUNTO_NULO[:2])
@@ -138,6 +157,8 @@ def publicar(site_data=SITE_DATA, regiones=REGIONES) -> dict:
             print(f"::error::datos v1, {r['id']} no se publica: " + "; ".join(m[:10]))
         else:
             destino.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        if not m and solo_siar(d):
+            r = {**r, "lluvia_pasada": SIN_AEMET}
         ix["regiones"].append({**{k: v for k, v in r.items() if k not in ("origen", "min_puntos")}, "disponible": not m,
                                "fecha_calculo": None if m else d["fecha_calculo"], "lunes": None if m else d["lunes"]})
     m = fallos_indice(ix)

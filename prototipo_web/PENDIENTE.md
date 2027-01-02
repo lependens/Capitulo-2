@@ -29,8 +29,18 @@ Detalle en el README, «Murcia y Castilla-La Mancha». No se activan hasta que a
 - [ ] Variable `MURCIA_CLM_ACTIVA` = `si`, un domingo por la noche.
 - [ ] Tras la primera ejecución: registro, página, tiempo de la descarga y gasto real.
 
-## Lluvia de Baleares
+## Datos v1
 
+- [x] **Previsión de los días posteriores al domingo** (Josep, 2027-01-01): `dias_despues` y `et0_despues`. Sale de la descarga que ya se hace, sin llamadas nuevas. La usa Mi riego en «Los próximos 7 días».
+- [x] **Origen de la ET0 de cada día** (Josep, 2027-01-01): `et0_pasada_origen` y `semana_hoy_origen`. Sale del registro, sin llamadas nuevas.
+
+## Lluvia
+
+- [ ] **Lluvia SIAR + AEMET en Andalucía y Extremadura** (05.3, 2027-01-01): hecho en un PR que **revisa y fusiona el director**. Después de fusionar:
+  - [ ] publicar (`solo_desplegar`) y comprobar la página en ES y CA y `data/v1/`;
+  - [ ] a la mañana siguiente, comprobar que `data/raw/siar_peninsula/capturas/` trae J01 y las otras 14;
+  - [ ] cuando vuelva AEMET, comprobar los 9 grupos en `datos/aemet_peninsula/manifest.csv`.
+- [ ] **AEMET no responde desde el 31-12** (`TimeoutError` en todos los grupos; última descarga buena, 30-12 12:48 UTC). Se reintenta en cada ejecución. Mientras, SIAR solo.
 - [x] **Lluvia SIAR + AEMET** (R4 del 05.2; Josep, 28-12): `lluvia.py`, textos de la web en ES y CA y boletín. Reproduce R4 (3,62 mm). Fusionado el 28-12 con el visto bueno de Josep (PR #288).
 - [x] Primera ejecución comprobada el 28-12, también en la página en ES y CA: AEMET + SIAR del 21 al 24-12; SIAR solo, 25 y 26; Open-Meteo, 27. En Menorca, Open-Meteo del 25 al 27. Sin claves ni correos en el registro de la ejecución.
 - [ ] El jueves siguiente a un lunes, comprobar que la semana pasada deja de ser provisional.
@@ -104,7 +114,7 @@ Hecho en el PR de la app separada:
 Pendiente, por prioridad:
 - [ ] Probar en un iPhone y un Android reales: instalar, sin cobertura, descargas y mapa.
 - [ ] Revisión de un agrónomo antes del piloto: copa, cultivos nuevos, marcos de partida.
-- [ ] Lluvia de Andalucía y Extremadura: esperar al 05.3 (hoy, Open-Meteo sin corregir).
+- [x] Lluvia de Andalucía y Extremadura: resuelto por el 05.3 (ver «Lluvia»).
 - [ ] Margen de la recomendación («entre 4 y 6 h»): necesita un estudio que junte ET0, lluvia y Kc.
 - [ ] Sesión para ver las parcelas en varios dispositivos: decidir el servicio y ampliar la política de privacidad.
 - [ ] Agua regenerada y sales (fracción de lavado), con un agrónomo.

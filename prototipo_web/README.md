@@ -9,7 +9,7 @@ No es un estudio prerregistrado: es un **producto de prueba** que usa lo que ya 
 Una página web pública y gratuita, **sin anuncios, sin cookies, sin analítica y sin guardar datos personales**. El usuario pincha en el mapa o escribe sus coordenadas, elige cultivo y sistema de riego, y ve:
 
 1. **ET0 de la semana pasada** en su punto, corregida con HGB-S0, con su error publicado (MAE de la suma semanal de la media HGB-S0 + IDW: 7,4 % en 2020–2025 y 6,1 % en 2026, 05.1).
-2. **Lluvia de la semana pasada y de los días ya pasados de esta** con los pluviómetros SIAR + AEMET en Baleares (05.2; sección «Lluvia SIAR + AEMET»). La península sigue con Open-Meteo.
+2. **Lluvia de la semana pasada y de los días ya pasados de esta** con los pluviómetros SIAR + AEMET (Baleares, 05.2; Andalucía y Extremadura, 05.3; secciones «Lluvia SIAR + AEMET»).
 3. **ET0 prevista para la semana que viene**, de dos formas:
    - la previsión de Open-Meteo pasada por HGB-S0, marcada como **experimental** hasta que el 04 la valide;
    - una referencia: el promedio de la semana pasada con la climatología (~14 % de error, prueba exploratoria del 2026-12-03).
@@ -158,7 +158,7 @@ Cuota de Open-Meteo (todos los manifiestos del repo, peso ponderado por día UTC
 
 ## Lluvia SIAR + AEMET en Baleares (Josep, 28-12)
 
-La web de Baleares usa la fuente R4 del [05.2](../studies/05_2_lluvia_sin_estacion/README.md). Código: [`lluvia.py`](lluvia.py). La península sigue con Open-Meteo, porque allí no se ha probado.
+La web de Baleares usa la fuente R4 del [05.2](../studies/05_2_lluvia_sin_estacion/README.md). Código: [`lluvia.py`](lluvia.py). La península tiene su propia sección, más abajo.
 
 **Cálculo**, por punto y día ya pasado:
 1. IDW de potencia 2 de los pluviómetros SIAR y AEMET con dato ese día, con las reglas del 05.2 («Ip» = 0, «Acum» = sin dato, día 07–07 asignado al día en que empieza).
@@ -179,6 +179,23 @@ La web de Baleares usa la fuente R4 del [05.2](../studies/05_2_lluvia_sin_estaci
 - Regla de Menorca: en IB08, sin AEMET ni su propia estación, Open-Meteo da 6,22 mm y la red SIAR sola 6,87.
 - Informativo: con AEMET solo de lunes a jueves y SIAR el resto, lo que se ve un lunes, el error sería de unos 4,0 mm.
 - Riego antes y después, con el cálculo del 27-12 (semana del 21-12, franco arenoso, goteo, 200 puntos). En la semana pasada la lluvia media de la rejilla pasa de 7,1 a 8,8 mm, y en los días pasados de la actual, de 7,4 a 12,8. El riego medio del césped baja de 0,40 a 0,08 mm y el de los cítricos, de 0,11 a 0,05. Por puntos, el cambio va de −4,7 a +1,5 mm. En almendro, viña y tomate no cambia: ya era 0. Es una semana de diciembre con poca demanda, así que dice poco del efecto en temporada; el del año entero está en el 05.2.
+
+## Lluvia SIAR + AEMET en Andalucía y Extremadura (05.3, 2027-01-01)
+
+Instrucciones: [`studies/05_3_lluvia_peninsula/AVISO_WEB.md`](../studies/05_3_lluvia_peninsula/AVISO_WEB.md). Mismo código que Baleares (`lluvia.py`), con estas diferencias:
+
+- **50 km como máximo** del pluviómetro al punto. Sin ninguno a esa distancia, Open-Meteo.
+- **AEMET:** 203 pluviómetros, 9 peticiones al día, crudo en `datos/aemet_peninsula/` (unos 110 KB al día). Se piden en un paso propio, después de guardar Baleares. Con dos grupos seguidos sin respuesta se para, para no agotar el tiempo.
+- **SIAR:** las capturas del servidor. Desde este cambio `tools/siar_peninsula.py` guarda también las otras 15 estaciones activas de las 10 provincias (J01 entre ellas), **solo para la lluvia**: SIAR ya las devolvía en la misma respuesta. Cuentan además las de Murcia y Castilla-La Mancha que estén a 50 km o menos.
+- **Murcia y Castilla-La Mancha siguen con Open-Meteo.**
+
+**Control** (`comprobar_lluvia_peninsula.py`; un mes, en los tests): en las 126 estaciones y 314.496 días (2020-01 a 2026-10), la función de la web y `calculo.fuentes` dan lo mismo (diferencia máxima, 10⁻¹³ mm). Rehace los errores del estudio: 2,64 mm por semana con SIAR + AEMET, 2,95 solo con SIAR y 2,76 el lunes.
+
+**Con la red que se capturaba hasta hoy** (sin esas 15 estaciones) el mismo cálculo da 2,68 mm; con ellas, 2,64.
+
+**Sin AEMET** (Baleares y península): si no hay ningún día de AEMET en la semana pasada, la página dice que faltan sus datos y enseña el error de SIAR solo (`aviso_lluvia_siar`), y el índice de la v1 cambia `lluvia_pasada` a «Pluviómetros de SiAR (faltan los datos de AEMET)».
+
+**Diferencia con el estudio:** el 05.3 quita los meses en que un pluviómetro marca 0 y sus vecinos 20 mm o más. La web no puede saberlo hasta que acaba el mes y no lo aplica.
 
 ## App de riego separada de la página informativa (Josep, 28-12)
 
@@ -241,6 +258,8 @@ Decisiones:
 4. **Previsión y lluvia, sin error conocido.** La previsión es Open-Meteo × AHC mensual de Andalucía y Extremadura.
 5. **Marcador:** M\* no ha visto estas estaciones, así que «sin la estación» es el propio M\* y la IDW sin ella.
 6. **Media histórica:** PM del 07 recalculada con su `referencia.py` y Capitulo-1 `870f751`; recuentos idénticos a los publicados.
+
+**Pasos con fechas (director, 29-12): [`ACTIVAR_MURCIA_CLM.md`](ACTIVAR_MURCIA_CLM.md).** Propuesto para el domingo 3-1, sin esperar al 10, bajando los topes de descarga. El solape de cajas ya está resuelto (PR #319 y Mi riego). Lo que sigue es el plan original.
 
 **Para activarlas**, cuando acaben las descargas del 06.4, el 05.3 y el 10:
 1. Captura SIAR en el servidor (`servidor/README.md`), al menos dos noches antes.

@@ -1,0 +1,13 @@
+siar,siar_nombre,siar_altitud_m,orden,idEstacion,estacion,distancia_km,altitud_m,diferencia_altitud_m
+C01,A Capela,374.0,1,10517,Vilanova-San Xoán,13.9,105.0,-269.0
+C01,A Capela,374.0,2,10141,Aldea Nova,14.2,278.0,-96.0
+C01,A Capela,374.0,3,10050,CIS Ferrol,16.7,37.0,-337.0
+C02,Boimorto,412.0,1,10144,Arzúa,11.6,362.0,-50.0
+C02,Boimorto,412.0,2,10094,Olas,15.1,401.0,-11.0
+C02,Boimorto,412.0,3,10089,Melide,19.1,477.0,65.0
+LU01,Castro de Rei,400.0,1,10146,Castro R. de Lea,0.2,428.0,28.0
+LU01,Castro de Rei,400.0,2,10505,Rozas,5.0,443.0,43.0
+LU01,Castro de Rei,400.0,3,10168,Cospeito,11.0,408.0,8.0
+LU02,Monforte de Lemos,331.0,1,10171,Monforte,1.9,286.0,-45.0
+LU02,Monforte de Lemos,331.0,2,10056,Marroxo,3.7,645.0,314.0
+LU02,Monforte de Lemos,331.0,3,19033,Ponte Boga,14.4,469.0,138.0

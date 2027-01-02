@@ -1,0 +1,493 @@
+{
+  "diseno": "studies/03_5_confirmacion_2026/O1_DISENO.md",
+  "global_": {
+    "n_dias": 261,
+    "n_con_dato_completo": 239,
+    "latencia_mediana_h": 1.751,
+    "latencia_p90_h": 24.6898,
+    "latencia_max_h": 58.769,
+    "dias_parciales": 0,
+    "dias_con_revision": 126,
+    "max_abs_delta_EtPMon": 0.8472,
+    "frac_disponible_06h": 0.7241379310344828,
+    "sin_determinar_06h": 8,
+    "frac_disponible_08h": 0.7241379310344828,
+    "sin_determinar_08h": 8,
+    "frac_disponible_10h": 0.7241379310344828,
+    "sin_determinar_10h": 8,
+    "frac_disponible_12h": 0.7241379310344828,
+    "sin_determinar_12h": 17
+  },
+  "por_estacion": {
+    "IB01": {
+      "n_dias": 29,
+      "n_con_dato_completo": 29,
+      "latencia_mediana_h": 1.685,
+      "latencia_p90_h": 24.6852,
+      "latencia_max_h": 58.734,
+      "dias_parciales": 0,
+      "dias_con_revision": 13,
+      "max_abs_delta_EtPMon": 0.0,
+      "frac_disponible_06h": 0.7241379310344828,
+      "sin_determinar_06h": 1,
+      "frac_disponible_08h": 0.7241379310344828,
+      "sin_determinar_08h": 1,
+      "frac_disponible_10h": 0.7241379310344828,
+      "sin_determinar_10h": 1,
+      "frac_disponible_12h": 0.7241379310344828,
+      "sin_determinar_12h": 2
+    },
+    "IB02": {
+      "n_dias": 29,
+      "n_con_dato_completo": 26,
+      "latencia_mediana_h": 4.686,
+      "latencia_p90_h": 8.6935,
+      "latencia_max_h": 58.735,
+      "dias_parciales": 0,
+      "dias_con_revision": 14,
+      "max_abs_delta_EtPMon": 0.0463,
+      "frac_disponible_06h": 0.7931034482758621,
+      "sin_determinar_06h": 1,
+      "frac_disponible_08h": 0.7931034482758621,
+      "sin_determinar_08h": 1,
+      "frac_disponible_10h": 0.7931034482758621,
+      "sin_determinar_10h": 1,
+      "frac_disponible_12h": 0.7931034482758621,
+      "sin_determinar_12h": 2
+    },
+    "IB03": {
+      "n_dias": 29,
+      "n_con_dato_completo": 29,
+      "latencia_mediana_h": 2.701,
+      "latencia_p90_h": 24.6892,
+      "latencia_max_h": 58.735,
+      "dias_parciales": 0,
+      "dias_con_revision": 13,
+      "max_abs_delta_EtPMon": 0.0,
+      "frac_disponible_06h": 0.7931034482758621,
+      "sin_determinar_06h": 1,
+      "frac_disponible_08h": 0.7931034482758621,
+      "sin_determinar_08h": 1,
+      "frac_disponible_10h": 0.7931034482758621,
+      "sin_determinar_10h": 1,
+      "frac_disponible_12h": 0.7931034482758621,
+      "sin_determinar_12h": 2
+    },
+    "IB04": {
+      "n_dias": 29,
+      "n_con_dato_completo": 29,
+      "latencia_mediana_h": 1.702,
+      "latencia_p90_h": 24.6904,
+      "latencia_max_h": 58.751,
+      "dias_parciales": 0,
+      "dias_con_revision": 13,
+      "max_abs_delta_EtPMon": 0.0,
+      "frac_disponible_06h": 0.7241379310344828,
+      "sin_determinar_06h": 1,
+      "frac_disponible_08h": 0.7241379310344828,
+      "sin_determinar_08h": 1,
+      "frac_disponible_10h": 0.7241379310344828,
+      "sin_determinar_10h": 1,
+      "frac_disponible_12h": 0.7241379310344828,
+      "sin_determinar_12h": 2
+    },
+    "IB05": {
+      "n_dias": 29,
+      "n_con_dato_completo": 29,
+      "latencia_mediana_h": 1.718,
+      "latencia_p90_h": 24.6906,
+      "latencia_max_h": 58.751,
+      "dias_parciales": 0,
+      "dias_con_revision": 13,
+      "max_abs_delta_EtPMon": 0.0,
+      "frac_disponible_06h": 0.7931034482758621,
+      "sin_determinar_06h": 1,
+      "frac_disponible_08h": 0.7931034482758621,
+      "sin_determinar_08h": 1,
+      "frac_disponible_10h": 0.7931034482758621,
+      "sin_determinar_10h": 1,
+      "frac_disponible_12h": 0.7931034482758621,
+      "sin_determinar_12h": 2
+    },
+    "IB06": {
+      "n_dias": 29,
+      "n_con_dato_completo": 29,
+      "latencia_mediana_h": 1.718,
+      "latencia_p90_h": 24.7046,
+      "latencia_max_h": 58.752,
+      "dias_parciales": 0,
+      "dias_con_revision": 13,
+      "max_abs_delta_EtPMon": 0.0,
+      "frac_disponible_06h": 0.7931034482758621,
+      "sin_determinar_06h": 1,
+      "frac_disponible_08h": 0.7931034482758621,
+      "sin_determinar_08h": 1,
+      "frac_disponible_10h": 0.7931034482758621,
+      "sin_determinar_10h": 1,
+      "frac_disponible_12h": 0.7931034482758621,
+      "sin_determinar_12h": 2
+    },
+    "IB08": {
+      "n_dias": 29,
+      "n_con_dato_completo": 10,
+      "latencia_mediana_h": 1.7595,
+      "latencia_p90_h": 3.7339999999999964,
+      "latencia_max_h": 12.734,
+      "dias_parciales": 0,
+      "dias_con_revision": 10,
+      "max_abs_delta_EtPMon": 0.0,
+      "frac_disponible_06h": 0.3103448275862069,
+      "sin_determinar_06h": 0,
+      "frac_disponible_08h": 0.3103448275862069,
+      "sin_determinar_08h": 0,
+      "frac_disponible_10h": 0.3103448275862069,
+      "sin_determinar_10h": 0,
+      "frac_disponible_12h": 0.3103448275862069,
+      "sin_determinar_12h": 1
+    },
+    "IB10": {
+      "n_dias": 29,
+      "n_con_dato_completo": 29,
+      "latencia_mediana_h": 1.735,
+      "latencia_p90_h": 24.706000000000003,
+      "latencia_max_h": 58.768,
+      "dias_parciales": 0,
+      "dias_con_revision": 24,
+      "max_abs_delta_EtPMon": 0.8472,
+      "frac_disponible_06h": 0.7931034482758621,
+      "sin_determinar_06h": 1,
+      "frac_disponible_08h": 0.7931034482758621,
+      "sin_determinar_08h": 1,
+      "frac_disponible_10h": 0.7931034482758621,
+      "sin_determinar_10h": 1,
+      "frac_disponible_12h": 0.7931034482758621,
+      "sin_determinar_12h": 2
+    },
+    "IB11": {
+      "n_dias": 29,
+      "n_con_dato_completo": 29,
+      "latencia_mediana_h": 1.751,
+      "latencia_p90_h": 24.706200000000003,
+      "latencia_max_h": 58.769,
+      "dias_parciales": 0,
+      "dias_con_revision": 13,
+      "max_abs_delta_EtPMon": 0.0,
+      "frac_disponible_06h": 0.7931034482758621,
+      "sin_determinar_06h": 1,
+      "frac_disponible_08h": 0.7931034482758621,
+      "sin_determinar_08h": 1,
+      "frac_disponible_10h": 0.7931034482758621,
+      "sin_determinar_10h": 1,
+      "frac_disponible_12h": 0.7931034482758621,
+      "sin_determinar_12h": 2
+    }
+  },
+  "por_dia_semana": {
+    "lunes": {
+      "n_dias": 36,
+      "n_con_dato_completo": 33,
+      "latencia_mediana_h": 1.768,
+      "latencia_p90_h": 58.751,
+      "latencia_max_h": 58.769,
+      "dias_parciales": 0,
+      "dias_con_revision": 11,
+      "max_abs_delta_EtPMon": 0.3207,
+      "frac_disponible_06h": 0.6944444444444444,
+      "sin_determinar_06h": 8,
+      "frac_disponible_08h": 0.6944444444444444,
+      "sin_determinar_08h": 8,
+      "frac_disponible_10h": 0.6944444444444444,
+      "sin_determinar_10h": 8,
+      "frac_disponible_12h": 0.6944444444444444,
+      "sin_determinar_12h": 8
+    },
+    "martes": {
+      "n_dias": 36,
+      "n_con_dato_completo": 34,
+      "latencia_mediana_h": 1.718,
+      "latencia_p90_h": 4.686,
+      "latencia_max_h": 13.685,
+      "dias_parciales": 0,
+      "dias_con_revision": 20,
+      "max_abs_delta_EtPMon": 0.1976,
+      "frac_disponible_06h": 0.9166666666666666,
+      "sin_determinar_06h": 0,
+      "frac_disponible_08h": 0.9166666666666666,
+      "sin_determinar_08h": 0,
+      "frac_disponible_10h": 0.9166666666666666,
+      "sin_determinar_10h": 0,
+      "frac_disponible_12h": 0.9166666666666666,
+      "sin_determinar_12h": 0
+    },
+    "miercoles": {
+      "n_dias": 36,
+      "n_con_dato_completo": 33,
+      "latencia_mediana_h": 4.686,
+      "latencia_p90_h": 49.7348,
+      "latencia_max_h": 49.752,
+      "dias_parciales": 0,
+      "dias_con_revision": 19,
+      "max_abs_delta_EtPMon": 0.4123,
+      "frac_disponible_06h": 0.4722222222222222,
+      "sin_determinar_06h": 0,
+      "frac_disponible_08h": 0.4722222222222222,
+      "sin_determinar_08h": 0,
+      "frac_disponible_10h": 0.4722222222222222,
+      "sin_determinar_10h": 0,
+      "frac_disponible_12h": 0.4722222222222222,
+      "sin_determinar_12h": 9
+    },
+    "jueves": {
+      "n_dias": 45,
+      "n_con_dato_completo": 39,
+      "latencia_mediana_h": 2.686,
+      "latencia_p90_h": 24.7042,
+      "latencia_max_h": 24.723,
+      "dias_parciales": 0,
+      "dias_con_revision": 18,
+      "max_abs_delta_EtPMon": 0.2465,
+      "frac_disponible_06h": 0.5555555555555556,
+      "sin_determinar_06h": 0,
+      "frac_disponible_08h": 0.5555555555555556,
+      "sin_determinar_08h": 0,
+      "frac_disponible_10h": 0.5555555555555556,
+      "sin_determinar_10h": 0,
+      "frac_disponible_12h": 0.5555555555555556,
+      "sin_determinar_12h": 0
+    },
+    "viernes": {
+      "n_dias": 36,
+      "n_con_dato_completo": 33,
+      "latencia_mediana_h": 1.751,
+      "latencia_p90_h": 4.686,
+      "latencia_max_h": 13.688,
+      "dias_parciales": 0,
+      "dias_con_revision": 20,
+      "max_abs_delta_EtPMon": 0.44,
+      "frac_disponible_06h": 0.8611111111111112,
+      "sin_determinar_06h": 0,
+      "frac_disponible_08h": 0.8611111111111112,
+      "sin_determinar_08h": 0,
+      "frac_disponible_10h": 0.8611111111111112,
+      "sin_determinar_10h": 0,
+      "frac_disponible_12h": 0.8611111111111112,
+      "sin_determinar_12h": 0
+    },
+    "sabado": {
+      "n_dias": 36,
+      "n_con_dato_completo": 34,
+      "latencia_mediana_h": 1.726,
+      "latencia_p90_h": 4.686,
+      "latencia_max_h": 13.718,
+      "dias_parciales": 0,
+      "dias_con_revision": 20,
+      "max_abs_delta_EtPMon": 0.8188,
+      "frac_disponible_06h": 0.9166666666666666,
+      "sin_determinar_06h": 0,
+      "frac_disponible_08h": 0.9166666666666666,
+      "sin_determinar_08h": 0,
+      "frac_disponible_10h": 0.9166666666666666,
+      "sin_determinar_10h": 0,
+      "frac_disponible_12h": 0.9166666666666666,
+      "sin_determinar_12h": 0
+    },
+    "domingo": {
+      "n_dias": 36,
+      "n_con_dato_completo": 33,
+      "latencia_mediana_h": 1.735,
+      "latencia_p90_h": 15.687,
+      "latencia_max_h": 15.702,
+      "dias_parciales": 0,
+      "dias_con_revision": 18,
+      "max_abs_delta_EtPMon": 0.8472,
+      "frac_disponible_06h": 0.6944444444444444,
+      "sin_determinar_06h": 0,
+      "frac_disponible_08h": 0.6944444444444444,
+      "sin_determinar_08h": 0,
+      "frac_disponible_10h": 0.6944444444444444,
+      "sin_determinar_10h": 0,
+      "frac_disponible_12h": 0.6944444444444444,
+      "sin_determinar_12h": 0
+    }
+  },
+  "disponible_por_retraso": {
+    "disp_d1_06h": {
+      "n": 261,
+      "frac_si": 0.7241379310344828,
+      "sin_determinar": 8
+    },
+    "disp_d1_08h": {
+      "n": 261,
+      "frac_si": 0.7241379310344828,
+      "sin_determinar": 8
+    },
+    "disp_d1_10h": {
+      "n": 261,
+      "frac_si": 0.7241379310344828,
+      "sin_determinar": 8
+    },
+    "disp_d1_12h": {
+      "n": 261,
+      "frac_si": 0.7241379310344828,
+      "sin_determinar": 17
+    },
+    "disp_d2_06h": {
+      "n": 261,
+      "frac_si": 0.8582375478927203,
+      "sin_determinar": 8
+    },
+    "disp_d2_08h": {
+      "n": 261,
+      "frac_si": 0.8582375478927203,
+      "sin_determinar": 8
+    },
+    "disp_d2_10h": {
+      "n": 259,
+      "frac_si": 0.8648648648648649,
+      "sin_determinar": 8
+    },
+    "disp_d2_12h": {
+      "n": 259,
+      "frac_si": 0.8648648648648649,
+      "sin_determinar": 8
+    },
+    "disp_d3_06h": {
+      "n": 258,
+      "frac_si": 0.8953488372093024,
+      "sin_determinar": 8
+    },
+    "disp_d3_08h": {
+      "n": 258,
+      "frac_si": 0.8953488372093024,
+      "sin_determinar": 8
+    },
+    "disp_d3_10h": {
+      "n": 258,
+      "frac_si": 0.8953488372093024,
+      "sin_determinar": 8
+    },
+    "disp_d3_12h": {
+      "n": 258,
+      "frac_si": 0.9263565891472868,
+      "sin_determinar": 0
+    },
+    "disp_d4_06h": {
+      "n": 257,
+      "frac_si": 0.9299610894941635,
+      "sin_determinar": 0
+    },
+    "disp_d4_08h": {
+      "n": 257,
+      "frac_si": 0.9299610894941635,
+      "sin_determinar": 0
+    },
+    "disp_d4_10h": {
+      "n": 257,
+      "frac_si": 0.9299610894941635,
+      "sin_determinar": 0
+    },
+    "disp_d4_12h": {
+      "n": 257,
+      "frac_si": 0.9299610894941635,
+      "sin_determinar": 0
+    },
+    "disp_d5_06h": {
+      "n": 256,
+      "frac_si": 0.93359375,
+      "sin_determinar": 0
+    },
+    "disp_d5_08h": {
+      "n": 256,
+      "frac_si": 0.93359375,
+      "sin_determinar": 0
+    },
+    "disp_d5_10h": {
+      "n": 256,
+      "frac_si": 0.93359375,
+      "sin_determinar": 0
+    },
+    "disp_d5_12h": {
+      "n": 256,
+      "frac_si": 0.93359375,
+      "sin_determinar": 0
+    },
+    "disp_d6_06h": {
+      "n": 255,
+      "frac_si": 0.9372549019607843,
+      "sin_determinar": 0
+    },
+    "disp_d6_08h": {
+      "n": 255,
+      "frac_si": 0.9372549019607843,
+      "sin_determinar": 0
+    },
+    "disp_d6_10h": {
+      "n": 255,
+      "frac_si": 0.9372549019607843,
+      "sin_determinar": 0
+    },
+    "disp_d6_12h": {
+      "n": 255,
+      "frac_si": 0.9372549019607843,
+      "sin_determinar": 0
+    },
+    "disp_d7_06h": {
+      "n": 254,
+      "frac_si": 0.9409448818897638,
+      "sin_determinar": 0
+    },
+    "disp_d7_08h": {
+      "n": 254,
+      "frac_si": 0.9409448818897638,
+      "sin_determinar": 0
+    },
+    "disp_d7_10h": {
+      "n": 254,
+      "frac_si": 0.9409448818897638,
+      "sin_determinar": 0
+    },
+    "disp_d7_12h": {
+      "n": 254,
+      "frac_si": 0.9409448818897638,
+      "sin_determinar": 0
+    }
+  },
+  "hora_primera_completa": {
+    "d+1 01h": 142,
+    "d+1 02h": 19,
+    "d+1 03h": 5,
+    "d+1 04h": 23,
+    "d+1 12h": 9,
+    "d+1 13h": 4,
+    "d+1 15h": 8,
+    "d+2 00h": 14,
+    "d+3 01h": 7,
+    "d+3 10h": 8
+  },
+  "revision_semanal": {
+    "regla": "> 1.0 % -> recalcular la semana pasada cuando SIAR revisa",
+    "n_semanas": 15,
+    "semanas_con_cambio": 2,
+    "semanas_mas_de_1pct": 2,
+    "max_abs_pct": 20.2404,
+    "detalle": [
+      {
+        "estacion": "IB10",
+        "lunes": "2026-12-07",
+        "pct": 20.2404
+      },
+      {
+        "estacion": "IB10",
+        "lunes": "2026-12-21",
+        "pct": 11.1949
+      }
+    ]
+  },
+  "lectura": {
+    "regla": ">= 90% de estacion-dias completos a las 08:00 de d+1 -> la media puede servir la ET0 de ayer a primera hora",
+    "se_cumple": false,
+    "primera_hora_con_90": null,
+    "recalcular_dias_servidos": true,
+    "recalcular_semana_si_siar_revisa": true
+  }
+}

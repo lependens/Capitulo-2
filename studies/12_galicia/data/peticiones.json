@@ -1,0 +1,921 @@
+{
+ "fuente": "MeteoGalicia (Xunta de Galicia)",
+ "parada": null,
+ "forma": "fecha",
+ "sonda": {
+  "fecha_estaciones_parametros": {
+   "fecha_pedida": "2017-01-15",
+   "fechas_devueltas": [
+    "2017-01-15"
+   ],
+   "estaciones": 138,
+   "parametros": {
+    "HR_AVG_1.5m": 138,
+    "HR_MAX_1.5m": 138,
+    "HR_MIN_1.5m": 138,
+    "IRD_SUM_1.5m": 111,
+    "TA_MAX_1.5m": 138,
+    "TA_MIN_1.5m": 138,
+    "VV_AVG_10m": 80,
+    "VV_AVG_2m": 40
+   }
+  },
+  "fecha": {
+   "fecha_pedida": "2017-01-15",
+   "fechas_devueltas": [
+    "2017-01-15"
+   ],
+   "estaciones": 142,
+   "parametros": {
+    "BCN_AVG_1.5m": 12,
+    "BCN_MAX_1.5m": 12,
+    "BH_SUM_1.5m": 94,
+    "DVP_MODA_10m": 81,
+    "DVP_MODA_2m": 44,
+    "DV_CONDICION_10m": 80,
+    "DV_CONDICION_2m": 44,
+    "ET0_SUM_1.5m": 92,
+    "HFRIO7_RECUENTO_1.5m": 137,
+    "HF_SUM_2m": 47,
+    "HR_AVG_1.5m": 142,
+    "HR_MAX_1.5m": 142,
+    "HR_MIN_1.5m": 142,
+    "HSOL_SUM_1.5m": 115,
+    "HS_CV_AVG_-0.2m": 40,
+    "HrAuga_RECUENTO_0m": 1,
+    "HrEscNeve_RECUENTO_0m": 1,
+    "INS_RATIO_1.5m": 111,
+    "IRD_SUM_1.5m": 115,
+    "IUVX_MAX_1.5m": 3,
+    "PP_SUM_1.5m": 142,
+    "PRED_AVG_1.5m": 95,
+    "PR_AVG_1.5m": 92,
+    "TA_AVG_0.1m": 99,
+    "TA_AVG_1.5m": 142,
+    "TA_MAX_1.5m": 142,
+    "TA_MIN_1.5m": 142,
+    "TO_AVG_1.5m": 138,
+    "TS_AVG_-0.1m": 83,
+    "Temp.Pav_AVG_0m": 1,
+    "Temp.Pav_MAX_0m": 1,
+    "Temp.Pav_MIN_0m": 1,
+    "VV_AVG_10m": 80,
+    "VV_AVG_2m": 44,
+    "VV_MAX_10m": 80,
+    "VV_MAX_2m": 44
+   }
+  }
+ },
+ "fechas_sin_datos": [
+  "2018-10-15",
+  "2023-07-15",
+  "2023-10-15",
+  "2024-01-15",
+  "2024-04-15",
+  "2024-07-15",
+  "2026-10-15"
+ ],
+ "nota": "sha256 de cada respuesta tal como llego; las respuestas no se guardan porque llevan valores",
+ "peticiones": [
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/listaEstacionsMeteo.action",
+   "utc": "2026-12-31T06:56:10Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/listaEstacionsMeteo.action",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:56:10 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 31792,
+   "sha256": "50784153725b4e0559f0bc1071029fb63037747839f6c487a78a9044129cdc88"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10157%2C14000%2C10045%2C10509%2C14003%2C10144%2C19005%2C10095%2C10800%2C19001%2C10147%2C10135%2C10092%2C10176%2C10096%2C10050%2C10052%2C19010%2C10093%2C10089%2C10094%2C10517%2C10046%2C10510%2C10141%2C19004%2C10508%2C19071%2C10097%2C10178%2C10049%2C10134%2C19011%2C10087%2C10124%2C50500%2C19008%2C19003%2C10153%2C10139%2C10136%2C10106%2C10088%2C19015%2C19024%2C19018%2C10513%2C10099%2C10118%2C10146%2C10505%2C10062%2C10202%2C19021%2C10168%2C10102%2C10103%2C10101%2C10107%2C19025%2C10053%2C19014%2C10056%2C10171%2C10173%2C10137%2C10167%2C19022%2C10132%2C10201%2C10105%2C10108%2C10170%2C10100%2C10047%2C19023%2C10164%2C10098%2C19020%2C19074%2C10055%2C10174%2C10104%2C10162%2C19044%2C19041%2C10115%2C10138%2C19037%2C10109%2C10110%2C10113%2C19042%2C10130%2C10204%2C19032%2C19033%2C10112%2C19031%2C10111%2C19030%2C19038%2C19026%2C10506%2C10057%2C10131%2C10119%2C10148%2C10155%2C19039%2C10114%2C10117%2C10058%2C10500%2C10116%2C19073%2C19040%2C10048%2C19027%2C19048%2C10172%2C10169%2C10126%2C10905%2C10127%2C10906%2C10121%2C10133%2C10512%2C10163%2C10086%2C10061%2C10158%2C14005%2C19068%2C19056%2C19070%2C10166%2C10515%2C10516%2C19069%2C10165%2C19047%2C10091%2C10175%2C10067%2C19072%2C19045%2C10064%2C10156%2C10154%2C19066%2C10122%2C10501%2C19054%2C19057%2C10129%2C10177%2C10060%2C10125%2C10142%2C10161%2C10514%2C14001%2C19050%2C10085%2C19046&idParam=TA_MAX_1.5m%2CTA_MIN_1.5m%2CHR_AVG_1.5m%2CHR_MAX_1.5m%2CHR_MIN_1.5m%2CIRD_SUM_1.5m%2CVV_AVG_2m%2CVV_AVG_10m&dataIni=15%2F01%2F2017&dataFin=15%2F01%2F2017&request_locale=gl",
+   "utc": "2026-12-31T06:56:15Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?idEst=10157%2C14000%2C10045%2C10509%2C14003%2C10144%2C19005%2C10095%2C10800%2C19001%2C10147%2C10135%2C10092%2C10176%2C10096%2C10050%2C10052%2C19010%2C10093%2C10089%2C10094%2C10517%2C10046%2C10510%2C10141%2C19004%2C10508%2C19071%2C10097%2C10178%2C10049%2C10134%2C19011%2C10087%2C10124%2C50500%2C19008%2C19003%2C10153%2C10139%2C10136%2C10106%2C10088%2C19015%2C19024%2C19018%2C10513%2C10099%2C10118%2C10146%2C10505%2C10062%2C10202%2C19021%2C10168%2C10102%2C10103%2C10101%2C10107%2C19025%2C10053%2C19014%2C10056%2C10171%2C10173%2C10137%2C10167%2C19022%2C10132%2C10201%2C10105%2C10108%2C10170%2C10100%2C10047%2C19023%2C10164%2C10098%2C19020%2C19074%2C10055%2C10174%2C10104%2C10162%2C19044%2C19041%2C10115%2C10138%2C19037%2C10109%2C10110%2C10113%2C19042%2C10130%2C10204%2C19032%2C19033%2C10112%2C19031%2C10111%2C19030%2C19038%2C19026%2C10506%2C10057%2C10131%2C10119%2C10148%2C10155%2C19039%2C10114%2C10117%2C10058%2C10500%2C10116%2C19073%2C19040%2C10048%2C19027%2C19048%2C10172%2C10169%2C10126%2C10905%2C10127%2C10906%2C10121%2C10133%2C10512%2C10163%2C10086%2C10061%2C10158%2C14005%2C19068%2C19056%2C19070%2C10166%2C10515%2C10516%2C19069%2C10165%2C19047%2C10091%2C10175%2C10067%2C19072%2C19045%2C10064%2C10156%2C10154%2C19066%2C10122%2C10501%2C19054%2C19057%2C10129%2C10177%2C10060%2C10125%2C10142%2C10161%2C10514%2C14001%2C19050%2C10085%2C19046&idParam=TA_MAX_1.5m%2CTA_MIN_1.5m%2CHR_AVG_1.5m%2CHR_MAX_1.5m%2CHR_MIN_1.5m%2CIRD_SUM_1.5m%2CVV_AVG_2m%2CVV_AVG_10m&dataIni=15%2F01%2F2017&dataFin=15%2F01%2F2017&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:56:15 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 144177,
+   "sha256": "ac41cc3d8e6512c2013060b092f341f9c7630e6eee98d28f582b06e2902dec20"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2017&dataFin=15%2F01%2F2017&request_locale=gl",
+   "utc": "2026-12-31T06:56:42Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2017&dataFin=15%2F01%2F2017&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:56:42 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 383626,
+   "sha256": "beb6e2d267176465f53762389d6858b845c739084f0ad0b294a62956d3cf4158"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2017&dataFin=15%2F01%2F2017&request_locale=gl",
+   "utc": "2026-12-31T06:57:12Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2017&dataFin=15%2F01%2F2017&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:57:12 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 383626,
+   "sha256": "beb6e2d267176465f53762389d6858b845c739084f0ad0b294a62956d3cf4158"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2017&dataFin=15%2F04%2F2017&request_locale=gl",
+   "utc": "2026-12-31T06:57:34Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2017&dataFin=15%2F04%2F2017&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:57:34 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 386251,
+   "sha256": "12a2e8f9e950307419cc694bcfff081530b3833ccc8ae37d5bec94dfc2a05ab5"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2017&dataFin=15%2F07%2F2017&request_locale=gl",
+   "utc": "2026-12-31T06:58:08Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2017&dataFin=15%2F07%2F2017&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:58:09 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 390701,
+   "sha256": "fce8a06884fc8b2487dd1c3213647258a348f60252977ffdf6050e036edc6404"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2017&dataFin=15%2F10%2F2017&request_locale=gl",
+   "utc": "2026-12-31T06:58:19Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2017&dataFin=15%2F10%2F2017&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:58:19 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 392403,
+   "sha256": "706d9af978dfd3ef07340e08217a9d73142d6611228cb55b7b4eb2e792056988"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2018&dataFin=15%2F01%2F2018&request_locale=gl",
+   "utc": "2026-12-31T06:58:35Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2018&dataFin=15%2F01%2F2018&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:58:35 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 1805,
+   "sha256": "da3a5dc8e84564a7d336b9c2e81da06e92dfa8d186a506c262638051947ec251"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2018&dataFin=15%2F04%2F2018&request_locale=gl",
+   "utc": "2026-12-31T06:58:40Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2018&dataFin=15%2F04%2F2018&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:58:40 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 392490,
+   "sha256": "850baf50d090c54d8a91aa2e061711e22341144aa1172368d73c9cd3afcff1d6"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2018&dataFin=15%2F07%2F2018&request_locale=gl",
+   "utc": "2026-12-31T06:59:06Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2018&dataFin=15%2F07%2F2018&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:59:06 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 392900,
+   "sha256": "c796b532982c82821233d59b13ed7ee39a5f4b9cd4eff4b5bf36a8f6966d3838"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2018&dataFin=15%2F10%2F2018&request_locale=gl",
+   "utc": "2026-12-31T06:59:39Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2018&dataFin=15%2F10%2F2018&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:59:40 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 3103,
+   "sha256": "5893362624c9d01bbb3f32750f86544af2bb85a407527586198e10daa8476be8"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2019&dataFin=15%2F01%2F2019&request_locale=gl",
+   "utc": "2026-12-31T06:59:45Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2019&dataFin=15%2F01%2F2019&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 06:59:45 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 392381,
+   "sha256": "3d4e0205d665ec70102054f3dbe8381079e4816844cb120709b61a17335a07c3"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2019&dataFin=15%2F04%2F2019&request_locale=gl",
+   "utc": "2026-12-31T07:00:15Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2019&dataFin=15%2F04%2F2019&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:00:15 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 400971,
+   "sha256": "64fde877a916e2f41a586972c6cc27b84519979e622ef9631785af69d0c1ead0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2019&dataFin=15%2F07%2F2019&request_locale=gl",
+   "utc": "2026-12-31T07:00:52Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2019&dataFin=15%2F07%2F2019&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:00:52 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2019&dataFin=15%2F10%2F2019&request_locale=gl",
+   "utc": "2026-12-31T07:01:27Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2019&dataFin=15%2F10%2F2019&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:01:28 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 421895,
+   "sha256": "b39bf4d0d6506ee0e3620498833d5e1e2429b5f4600c46afadb035899bca4654"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2020&dataFin=15%2F01%2F2020&request_locale=gl",
+   "utc": "2026-12-31T07:01:53Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2020&dataFin=15%2F01%2F2020&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:01:54 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 421767,
+   "sha256": "442d4e22a86910b2b0df5aa50201d66fcb882fb5aa62dbadf07c2932e01289aa"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2020&dataFin=15%2F04%2F2020&request_locale=gl",
+   "utc": "2026-12-31T07:02:26Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2020&dataFin=15%2F04%2F2020&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:02:27 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 422100,
+   "sha256": "434363a465d229bc3e424fe1b0c2f37930ba017fac9a52cce7ea0fa2faebab68"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2020&dataFin=15%2F07%2F2020&request_locale=gl",
+   "utc": "2026-12-31T07:03:03Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2020&dataFin=15%2F07%2F2020&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:03:04 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 422770,
+   "sha256": "c14eea9d9de452f176022bc284a9d8646052e13f4a0ecdb5d05f2867696bf14e"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2020&dataFin=15%2F10%2F2020&request_locale=gl",
+   "utc": "2026-12-31T07:03:40Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2020&dataFin=15%2F10%2F2020&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:03:40 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2021&dataFin=15%2F01%2F2021&request_locale=gl",
+   "utc": "2026-12-31T07:03:45Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2021&dataFin=15%2F01%2F2021&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:03:46 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 425208,
+   "sha256": "4f9bbad6ba3525ec7f9feae1be4f439895bb26b1c006f9cee7b75b3d9caf1cba"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2021&dataFin=15%2F04%2F2021&request_locale=gl",
+   "utc": "2026-12-31T07:04:20Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2021&dataFin=15%2F04%2F2021&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:04:21 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 428010,
+   "sha256": "e359e435d1f8fe6d404e395035ce3106bd71503b856863ff1bef17fac0f6a68f"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2021&dataFin=15%2F07%2F2021&request_locale=gl",
+   "utc": "2026-12-31T07:04:45Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2021&dataFin=15%2F07%2F2021&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:04:46 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 428085,
+   "sha256": "6638bf8312e6358e8bd9cc06dae04e25186d40e90b39c92b6856a9b3775fd5d5"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2021&dataFin=15%2F10%2F2021&request_locale=gl",
+   "utc": "2026-12-31T07:05:22Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2021&dataFin=15%2F10%2F2021&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:05:22 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 429910,
+   "sha256": "16b161d4c9367e97f8ef44543e0e757958641a392d3cad66ea450a2913ad27b0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2022&dataFin=15%2F01%2F2022&request_locale=gl",
+   "utc": "2026-12-31T07:05:58Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2022&dataFin=15%2F01%2F2022&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:05:58 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2022&dataFin=15%2F04%2F2022&request_locale=gl",
+   "utc": "2026-12-31T07:06:33Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2022&dataFin=15%2F04%2F2022&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:06:33 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 435334,
+   "sha256": "3c9ba564d51cc8dd481cb089432ea5b499f46b435cfc990fef00245c9f5c5b72"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2022&dataFin=15%2F07%2F2022&request_locale=gl",
+   "utc": "2026-12-31T07:07:05Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2022&dataFin=15%2F07%2F2022&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:07:05 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 436112,
+   "sha256": "ed5bb13b509d7aea6f0312c65214c8d150c66f840764a59ca1659c8cd139cab1"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2022&dataFin=15%2F10%2F2022&request_locale=gl",
+   "utc": "2026-12-31T07:07:40Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2022&dataFin=15%2F10%2F2022&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:07:41 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2023&dataFin=15%2F01%2F2023&request_locale=gl",
+   "utc": "2026-12-31T07:08:16Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2023&dataFin=15%2F01%2F2023&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:08:16 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2023&dataFin=15%2F04%2F2023&request_locale=gl",
+   "utc": "2026-12-31T07:08:51Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2023&dataFin=15%2F04%2F2023&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:08:52 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 442718,
+   "sha256": "236178647be021f6670b4a47cb7eee7174573b8f2f66e1d5bc295410756379ca"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2023&dataFin=15%2F07%2F2023&request_locale=gl",
+   "utc": "2026-12-31T07:09:27Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2023&dataFin=15%2F07%2F2023&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:09:28 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2023&dataFin=15%2F10%2F2023&request_locale=gl",
+   "utc": "2026-12-31T07:10:03Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2023&dataFin=15%2F10%2F2023&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:10:03 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 3123,
+   "sha256": "c4de482947012eb35b77ac5f1657085321dbde3cad28e9be6b2fc29d8f84fd8e"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2024&dataFin=15%2F01%2F2024&request_locale=gl",
+   "utc": "2026-12-31T07:10:08Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2024&dataFin=15%2F01%2F2024&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:10:08 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2024&dataFin=15%2F04%2F2024&request_locale=gl",
+   "utc": "2026-12-31T07:10:43Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2024&dataFin=15%2F04%2F2024&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:10:44 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2024&dataFin=15%2F07%2F2024&request_locale=gl",
+   "utc": "2026-12-31T07:10:49Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2024&dataFin=15%2F07%2F2024&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:10:49 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2024&dataFin=15%2F10%2F2024&request_locale=gl",
+   "utc": "2026-12-31T07:11:24Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2024&dataFin=15%2F10%2F2024&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:11:24 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2025&dataFin=15%2F01%2F2025&request_locale=gl",
+   "utc": "2026-12-31T07:11:59Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2025&dataFin=15%2F01%2F2025&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:12:00 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 2576,
+   "sha256": "955b290d247d7e71b46648ef1cf689e1e01309ace1b369a8016d47e3fb3f5f60"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2025&dataFin=15%2F04%2F2025&request_locale=gl",
+   "utc": "2026-12-31T07:12:05Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2025&dataFin=15%2F04%2F2025&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:12:05 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 462563,
+   "sha256": "a45556618e84633d67e175dd1e70e5313dc300973c54c58dd9eb31a07c415218"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2025&dataFin=15%2F07%2F2025&request_locale=gl",
+   "utc": "2026-12-31T07:12:41Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2025&dataFin=15%2F07%2F2025&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:12:41 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 462765,
+   "sha256": "9053b74093d26a5ce4f34edced196c9ab019fa5d2aae16279aa1ca28c9a0d784"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2025&dataFin=15%2F10%2F2025&request_locale=gl",
+   "utc": "2026-12-31T07:13:16Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2025&dataFin=15%2F10%2F2025&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:13:17 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2026&dataFin=15%2F01%2F2026&request_locale=gl",
+   "utc": "2026-12-31T07:13:52Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2026&dataFin=15%2F01%2F2026&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:13:52 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 467153,
+   "sha256": "d823989f5614b191a74e1e0035e21b46f039668c47771c87839c4b932edfb4bb"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2026&dataFin=15%2F04%2F2026&request_locale=gl",
+   "utc": "2026-12-31T07:14:26Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2026&dataFin=15%2F04%2F2026&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:14:26 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 465248,
+   "sha256": "98d3623cbedfba9015f5f97d7f007f8fe31ecd892a3ccae1835b880c1b5182ce"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2026&dataFin=15%2F07%2F2026&request_locale=gl",
+   "utc": "2026-12-31T07:15:01Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2026&dataFin=15%2F07%2F2026&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:15:01 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2026&dataFin=15%2F10%2F2026&request_locale=gl",
+   "utc": "2026-12-31T07:15:36Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2026&dataFin=15%2F10%2F2026&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:15:37 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2018&dataFin=15%2F01%2F2018&request_locale=gl",
+   "utc": "2026-12-31T07:16:12Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2018&dataFin=15%2F01%2F2018&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:16:12 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 392048,
+   "sha256": "4af995d580c6d8223a62be259e62f3840d077fe937fbabe5a05018e357d6a495"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2018&dataFin=15%2F10%2F2018&request_locale=gl",
+   "utc": "2026-12-31T07:16:47Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2018&dataFin=15%2F10%2F2018&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:16:47 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 2946,
+   "sha256": "557a2d687fdfa53dffe1f4243c19b3e8ae94d3a3cc7baa70da44775cb97b9bd7"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2019&dataFin=15%2F07%2F2019&request_locale=gl",
+   "utc": "2026-12-31T07:16:52Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2019&dataFin=15%2F07%2F2019&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:16:52 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 418916,
+   "sha256": "74989c426012189f06921bccb28432bb53c1d98d501f6ea428326367af65793f"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2020&dataFin=15%2F10%2F2020&request_locale=gl",
+   "utc": "2026-12-31T07:17:20Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2020&dataFin=15%2F10%2F2020&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:17:20 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 427748,
+   "sha256": "4f147fc9046e6938df62912d70555152e5e6f2a5a77e368086775f9070fe160e"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2022&dataFin=15%2F01%2F2022&request_locale=gl",
+   "utc": "2026-12-31T07:17:53Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2022&dataFin=15%2F01%2F2022&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:17:53 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 434654,
+   "sha256": "224642f3952ce3e6d0d6337d41c14eca076f776c42c6896ccbc3b14e761685ed"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2022&dataFin=15%2F10%2F2022&request_locale=gl",
+   "utc": "2026-12-31T07:18:16Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2022&dataFin=15%2F10%2F2022&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:18:16 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 436067,
+   "sha256": "818b5cd19e54ce91cf0e6b839f9d81ac621ac6056d860a8c21b60aa69013e652"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2023&dataFin=15%2F01%2F2023&request_locale=gl",
+   "utc": "2026-12-31T07:18:44Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2023&dataFin=15%2F01%2F2023&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:18:44 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 439299,
+   "sha256": "7bc0485e4020aa1df54e9f8bad9c0c758bfaddae01dd47f625fba8063ac099c2"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2023&dataFin=15%2F07%2F2023&request_locale=gl",
+   "utc": "2026-12-31T07:19:03Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2023&dataFin=15%2F07%2F2023&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:19:03 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2023&dataFin=15%2F10%2F2023&request_locale=gl",
+   "utc": "2026-12-31T07:19:38Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2023&dataFin=15%2F10%2F2023&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:19:38 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2024&dataFin=15%2F01%2F2024&request_locale=gl",
+   "utc": "2026-12-31T07:19:43Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2024&dataFin=15%2F01%2F2024&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:19:44 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2024&dataFin=15%2F04%2F2024&request_locale=gl",
+   "utc": "2026-12-31T07:20:19Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F04%2F2024&dataFin=15%2F04%2F2024&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:20:19 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 23,
+   "sha256": "9d89147f34414585f85ad49ad793ffd100694f74af3415cc2aacfdda1b8ba7e0"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2024&dataFin=15%2F07%2F2024&request_locale=gl",
+   "utc": "2026-12-31T07:20:54Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2024&dataFin=15%2F07%2F2024&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:20:54 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 1805,
+   "sha256": "6eb80140981737cfe5e035037ce2bad38f60b965148ec78237735e025f25883b"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2024&dataFin=15%2F10%2F2024&request_locale=gl",
+   "utc": "2026-12-31T07:20:59Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2024&dataFin=15%2F10%2F2024&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:21:00 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 455340,
+   "sha256": "0548cc8392b954163f7467d5eac6adb06efc02b3a8ccff2e6826a3efeac89464"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2025&dataFin=15%2F01%2F2025&request_locale=gl",
+   "utc": "2026-12-31T07:21:23Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F01%2F2025&dataFin=15%2F01%2F2025&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:21:23 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 463295,
+   "sha256": "45cf3c18e99c33bacd4c9a7a24f57dc44601f31fbf26edeb10a94e09daa30f11"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2025&dataFin=15%2F10%2F2025&request_locale=gl",
+   "utc": "2026-12-31T07:21:57Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2025&dataFin=15%2F10%2F2025&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:21:58 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 464412,
+   "sha256": "d10f21c72eda02dcae753759e070bb06350764eeb2f6067454ca63df2105dea8"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2026&dataFin=15%2F07%2F2026&request_locale=gl",
+   "utc": "2026-12-31T07:22:28Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F07%2F2026&dataFin=15%2F07%2F2026&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:22:28 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 469885,
+   "sha256": "3132302af18244957b5e94b93e6d1bce3328902d7569c9f4fcea6b4b5af8ff83"
+  },
+  {
+   "url": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2026&dataFin=15%2F10%2F2026&request_locale=gl",
+   "utc": "2026-12-31T07:23:03Z",
+   "url_final": "https://servizos.meteogalicia.gal/mgrss/observacion/datosDiariosEstacionsMeteo.action?dataIni=15%2F10%2F2026&dataFin=15%2F10%2F2026&request_locale=gl",
+   "cabeceras": {
+    "Server": "Apache",
+    "Date": "Thu, 31 Dec 2026 07:23:04 GMT",
+    "Vary": "Sec-Fetch-Dest,Sec-Fetch-Mode,Sec-Fetch-Site,Sec-Fetch-User,Origin",
+    "Content-Type": "application/json;charset=UTF-8"
+   },
+   "http": 200,
+   "bytes": 3074,
+   "sha256": "66f6dccb24e955af72de0096a14e6ed0ee5acac50e59e4e058e055813163c727"
+  }
+ ]
+}

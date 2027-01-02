@@ -157,7 +157,7 @@ class Siar(unittest.TestCase):
 
     def test_por_defecto_sigue_la_peninsula(self):
         P = cargar("siar_pen_t", ROOT / "tools/siar_peninsula.py")
-        self.assertEqual((P.RAW_REL, len(P.estaciones())), ("data/raw/siar_peninsula", 126))
+        self.assertEqual((P.RAW_REL, len(P.estaciones())), ("data/raw/siar_peninsula", 126 + len(P.SOLO_LLUVIA)))
 
 
 class SinActivar(unittest.TestCase):
