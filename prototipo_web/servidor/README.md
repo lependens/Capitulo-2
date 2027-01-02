@@ -132,6 +132,22 @@ crontab -l > ~/crontab.antes-murcia-clm-$(date +%F)
 crontab -l
 ```
 
+## SIAR diario de la C. Valenciana y Aragón (SIN instalar)
+
+`--zona cv_aragon`: 99 estaciones, en `data/raw/siar_cv_aragon/`. **No se instala hasta que se decida encender alguna de las dos** ([`../ACTIVAR_CV_ARAGON.md`](../ACTIVAR_CV_ARAGON.md)) y con el permiso de Josep.
+
+- **Cuándo:** propuesto a las 04:05 UTC, después de las otras dos. Bloqueo `flock` propio.
+- **Cuánto:** de 9 a 20 consultas y unos 1.100 registros como máximo cada noche.
+- **Sin comprobar:** que SIAR acepte `A`, `CS`, `V`, `HU`, `TE` y `Z`. Hacer antes la prueba.
+
+```bash
+/usr/bin/python3 tools/siar_peninsula.py --zona cv_aragon --no-push      # prueba: lanzarla en el minuto 47
+tail -40 data/raw/siar_cv_aragon/consultas.csv                           # todas con http 200 y filas > 0
+crontab -l > ~/crontab.antes-cv-aragon-$(date +%F)
+( crontab -l; echo '5 4 * * * TZ=Europe/Madrid /usr/bin/flock -n /tmp/siar-cv-aragon.lock /usr/bin/python3 /home/josep/capitulo-2-sonda/tools/siar_peninsula.py --zona cv_aragon >> /home/josep/siar-cv-aragon.log 2>&1 # SIAR_CV_ARAGON' ) | crontab -
+crontab -l
+```
+
 ## Fase 1b (todavía no)
 
 El servidor aportará los datos SIAR de la semana para mostrarlos en las estaciones y, cuando lo decidan O1 y L25, la

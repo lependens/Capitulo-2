@@ -277,3 +277,7 @@ Decisiones:
 | `max_km` | 8 | 8 |
 | `min_puntos` (de 146 y 868) | 140 | 850 |
 | `dominios_con_error` | `dentro` | `dentro`; `sobre_800`, a decidir (13,7 %) |
+
+## C. Valenciana y Aragón (preparadas el 2027-01-02, APAGADAS)
+
+Estaciones, rejilla, cálculo, textos ES y CA y captura SIAR, sin ninguna cifra de error porque no se ha medido (estudios 10 y 11). Datos, gasto y pasos para encender: [`ACTIVAR_CV_ARAGON.md`](ACTIVAR_CV_ARAGON.md).
