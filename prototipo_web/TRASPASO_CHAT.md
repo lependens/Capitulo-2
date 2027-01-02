@@ -1,4 +1,4 @@
-# Traspaso del chat del prototipo web (2027-01-01)
+# Traspaso del chat del prototipo web (2027-01-01, actualizado el 2-1)
 
 Para que un chat nuevo siga sin leer el anterior. Lo pendiente con detalle está en [`PENDIENTE.md`](PENDIENTE.md) y el funcionamiento, en [`README.md`](README.md). Aquí, las reglas, el estado de hoy y lo que toca primero.
 
@@ -49,27 +49,25 @@ Para que un chat nuevo siga sin leer el anterior. Lo pendiente con detalle está
 - Textos: `t()` en `site/app.js` busca primero la clave `_zona` (Murcia y Castilla-La Mancha), luego `_pen` (también para esas dos si no hay `_zona`) y al final la general. **Si se cambia un texto `_pen`, hay que mirar que exista su `_zona`.** Siempre en español y catalán, y subir el `?v=` de `app.js` en `index.html`.
 - Las páginas de la península se rehacen en cada despliegue desde el registro; no están en el repo.
 
-## Estado el 1-1-2027 por la noche
+## Estado el 2-1-2027 por la tarde
 
 | Asunto | Estado |
 |---|---|
-| Web y cálculo diario | Funcionan: cálculo del 1-1 hecho en las dos zonas |
-| Lluvia de Andalucía y Extremadura con SIAR + AEMET | [PR #377](https://github.com/lependens/Capitulo-2/pull/377), tests en verde. **Lo revisa y decide el director.** Sin publicar |
+| Web y cálculo diario | Funcionan: cálculo del 2-1 hecho |
+| Lluvia de Andalucía y Extremadura con SIAR + AEMET | [PR #377](https://github.com/lependens/Capitulo-2/pull/377) fusionado. Las capturas del servidor ya traen J01 |
 | AEMET | **No responde desde el 31-12** (`TimeoutError`). Última descarga buena, 30-12 a las 12:48 UTC. Sin ella, la lluvia sale de SIAR sola |
-| Origen de la ET0 de cada día en la v1 | PR #376, de otro chat. Toca `publicar_v1.py`, como el #377 |
+| Origen de la ET0 de cada día en la v1 | PR #376, de otro chat, cerrado y fusionado |
 | Murcia y Castilla-La Mancha | PR #342 y #343, de otro chat. Pasos y fechas en [`ACTIVAR_MURCIA_CLM.md`](ACTIVAR_MURCIA_CLM.md): domingo 3-1 y lunes 4-1 |
-| O1 | 28 de 28 días válidos. Su cron sigue hasta que el 03.6 se ejecute, el 2-1 |
+| O1 | Cerrado (29 días válidos) y 03.6 ejecutado. **La sonda sigue cada hora:** no se toca su cron |
 
 ## Qué toca, por orden
 
-1. **PR #377, cuando el director responda.** Le quedan dos decisiones, explicadas en el PR: las 15 estaciones SIAR que el servidor no guardaba (J01 entre ellas) y la entrada `lluvia_solo_siar` de 2,9 mm. Después de fusionar:
-   - publicar y mirar la página en ES y CA y `data/v1/indice.json`;
+1. **Tras el #377:**
+   - mirar la página en ES y CA y `data/v1/indice.json`;
    - avisar a Josep para Mi riego: cambian los valores de la lluvia de la península y llega el código por día;
-   - a la mañana siguiente, comprobar que las capturas de `data/raw/siar_peninsula/` traen J01 y las otras 14;
    - cuando vuelva AEMET, comprobar los 9 grupos de `datos/aemet_peninsula/manifest.csv`. Esa descarga **no se ha probado de verdad**, porque AEMET estaba caída.
-2. **2-1, cuando acabe el 03.6:** cambiar en el servidor el cron horario de O1 por el diario. Comandos en [`servidor/README.md`](servidor/README.md), «Verdad del marcador cuando acabe O1». Hace falta que Josep abra Cockpit y dé permiso. El chat anterior tiene un aviso programado para las 17:00.
-3. **AEMET:** mirar cada día si vuelve. El lunes 4-1, si sigue caída, la semana pasada (28-12 a 3-1) no tendrá ningún día de AEMET. El texto de Baleares que lo dice va en el #377: **sin publicarlo, la web seguirá describiendo SiAR + AEMET en la nota general**, aunque la tabla sí diga «solo SiAR».
-4. **Lunes 4-1:** comprobar que el boletín sale.
+2. **AEMET:** mirar cada día si vuelve. El lunes 4-1, si sigue caída, la semana pasada (28-12 a 3-1) no tendrá ningún día de AEMET. En ese caso la página debe decir que faltan sus datos.
+3. **Lunes 4-1:** comprobar que el boletín sale.
 
 ## Sin decidir (Josep o el director)
 
@@ -82,7 +80,7 @@ Para que un chat nuevo siga sin leer el anterior. Lo pendiente con detalle está
 | Fichero | Para qué |
 |---|---|
 | `semanal.py`, `semanal_peninsula.py`, `semanal_zonas.py` | Descarga y cálculo de Baleares, de la península y de las zonas nuevas |
-| `lluvia.py`, `comprobar_lluvia.py` | Lluvia SIAR + AEMET y su control contra el estudio (el de la península llega con el #377) |
+| `lluvia.py`, `comprobar_lluvia.py`, `comprobar_lluvia_peninsula.py` | Lluvia SIAR + AEMET y su control contra el estudio |
 | `registro.py`, `marcador.py`, `verdad.py` | Emisión de cada día, «¿Cómo acertamos?» y datos reales de SIAR |
 | `publicar_v1.py`, `CONTRATO_DATOS.md`, `contrato_v1/regiones.json` | Datos estables para Mi riego |
 | `boletin.py`, `BOLETIN.md` | Boletín |
