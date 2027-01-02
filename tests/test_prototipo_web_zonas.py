@@ -127,6 +127,23 @@ class Cadena(unittest.TestCase):
                 self.assertTrue(m["prevision_ahc_sin_estacion"])
                 self.assertEqual(ZN.activas(t / "site"), [zona])
 
+    def test_cadena_simulada_de_las_nuevas(self):
+        V1 = cargar("publicar_v1_n", WEB / "publicar_v1.py")
+        for zona in NUEVAS:
+            with self.subTest(zona), tempfile.TemporaryDirectory() as tmp, \
+                    mock.patch.object(ZN, "CAPTURAS", Path(tmp) / "sin_mc"):
+                t = Path(tmp)
+                rj, rej, propia = self.cadena(zona, t)
+                e = json.loads((t / "site" / zona / "registro" / f"{F}.json").read_text())["puntos"][propia]
+                self.assertEqual(e["eI"], [9.0] * 7)
+                doc = ZN.pagina(zona, F, base=t, rejilla=rj, capturas=t / "cap")
+                self.assertEqual(doc["errores_publicados"]["estimacion"], "sin medir")
+                self.assertTrue(all(p["clim_semana"] == [None] * 7 for p in doc["puntos"]))
+                r = {"id": zona, "min_puntos": 1}
+                self.assertEqual(V1.fallos(V1.region(doc, r), r), [])
+                m = ZN.marcador(zona, F + timedelta(days=7), base=t, capturas=t / "cap")
+                self.assertEqual(m["acumulado"]["d_clima"]["n"], 0)
+
     def test_sin_registro_no_hay_pagina(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(ZN.pagina("murcia", F, base=tmp))
@@ -158,6 +175,73 @@ class Siar(unittest.TestCase):
     def test_por_defecto_sigue_la_peninsula(self):
         P = cargar("siar_pen_t", ROOT / "tools/siar_peninsula.py")
         self.assertEqual((P.RAW_REL, len(P.estaciones())), ("data/raw/siar_peninsula", 126 + len(P.SOLO_LLUVIA)))
+
+
+NUEVAS = ("comunitat_valenciana", "aragon")
+
+
+class NuevasApagadas(unittest.TestCase):
+    """C. Valenciana y Aragon: preparadas, apagadas y sin ninguna cifra de error."""
+
+    def test_fichas_y_rejillas(self):
+        for zona, n, puntos in (("comunitat_valenciana", 52, 237), ("aragon", 47, 516)):
+            f = json.loads((WEB / "zonas" / f"{zona}.json").read_text(encoding="utf-8"))
+            self.assertEqual((len(f["estaciones"]), f["error_et0"]), (n, None))
+            self.assertFalse((WEB / "datos" / f"clima_{zona}.json").exists())     # no se calcula ninguna ET0 de alli
+            self.assertFalse((WEB / "site/data" / zona).exists())
+            self.assertEqual(len(leer(WEB / "datos" / f"rejilla_{zona}.csv")), puntos)
+        ids = [r["punto_id"] for z in ("peninsula", "murcia", "castilla_la_mancha", *NUEVAS)
+               for r in leer(WEB / "datos" / f"rejilla_{z}.csv")]
+        self.assertEqual(len(ids), len(set(ids)))
+        est = json.loads((WEB / "zonas" / "aragon.json").read_text(encoding="utf-8"))["estaciones"]
+        self.assertGreater(est["HU04"]["lon"], 0)                                 # coordenada corregida (UTM)
+        self.assertGreater(est["HU06"]["lon"], 0)
+
+    def test_fuera_de_regiones_del_contrato_y_del_workflow(self):
+        regiones = (WEB / "contrato_v1/regiones.json").read_text(encoding="utf-8")
+        wf = (ROOT / ".github/workflows/prototipo_web.yml").read_text(encoding="utf-8")
+        idx = (WEB / "site/index.html").read_text(encoding="utf-8")
+        for z in NUEVAS:
+            self.assertNotIn(z, regiones)
+            self.assertRegex(idx, rf'data-region="{z}"[^>]* hidden>')
+        for v in ("CV_ACTIVA", "ARAGON_ACTIVA"):
+            self.assertNotIn(v, wf)
+
+    def test_textos_sin_cifras(self):
+        app = (WEB / "site/app.js").read_text(encoding="utf-8")
+        textos = re.findall(r'(\w+_sm): "([^"]*)"', app)
+        self.assertEqual(len(textos), 14)                                         # 7 en castellano y 8 en catalan
+        for k, v in textos:
+            self.assertNotRegex(v, r"%|\d+,\d|estudio|estudi |\bmm\b", k)
+
+    @unittest.skipUnless(HAY, "faltan dependencias")
+    def test_encender(self):
+        with mock.patch.dict("os.environ", {"MURCIA_CLM_ACTIVA": "si"}, clear=True):
+            self.assertEqual(ZN.encendidas(), ["murcia", "castilla_la_mancha"])   # encender Murcia no las enciende
+        with mock.patch.dict("os.environ", {"ARAGON_ACTIVA": "si"}, clear=True):
+            self.assertEqual(ZN.encendidas(), ["murcia", "castilla_la_mancha", "aragon"])
+        g = ZN.gasto(NUEVAS)
+        self.assertEqual({z: v["llamadas"] for z, v in g.items()}, {"comunitat_valenciana": 289, "aragon": 563})
+        for z, v in g.items():
+            self.assertLessEqual(v["llamadas"], ZN.cod(z).MAX_PESO)
+
+    def test_siar(self):
+        P = cargar("siar_cva_t", ROOT / "tools/siar_peninsula.py")
+        P.configurar("cv_aragon")
+        est, act = P.estaciones(), P.activas()
+        self.assertEqual((P.RAW_REL, len(est)), ("data/raw/siar_cv_aragon", 99))
+        self.assertEqual(sorted(P.provincias(est)), ["A", "CS", "HU", "TE", "V", "Z"])
+        barridos = {}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(P, "huecos", return_value=[]):
+            for k in range(7):
+                pet = P.peticiones(Path(tmp), date(2027, 1, 4) + timedelta(days=k), est)
+                self.assertLessEqual(len(pet), 24)
+                self.assertTrue(all(act[p] * ((b - a).days + 1) <= 70 for _c, p, a, b, _e in pet))
+                self.assertLess(P.necesidad(pet)[1], 1200)
+                for c, p, a, b, _e in pet:
+                    if c == "barrido":
+                        barridos.setdefault(p, set()).update((a + timedelta(days=i)).weekday() for i in range((b - a).days + 1))
+        self.assertEqual({p: len(v) for p, v in barridos.items()}, {p: 7 for p in ("A", "CS", "HU", "TE", "V", "Z")})
 
 
 class SinActivar(unittest.TestCase):

@@ -10,7 +10,14 @@ Mismo modelo que Andalucia y Extremadura: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR
   error conocido (fuera_alto, fuera_bajo), tambien cerca de una estacion.
 - M* no ha visto ninguna estacion de estas zonas: en el marcador, «sin la estacion» es el propio M* y la IDW sin ella.
 
+NUEVAS (2027-01-02, APAGADAS): C. Valenciana y Aragon. Error SIN MEDIR (estudios 10 y 11): ninguna cifra, y no se
+calcula media historica ni ninguna ET0 de sus estaciones. Estaciones, solo por metadatos (catalogo de la captura del 10):
+C. Valenciana, las activas de la lista publicada del 10; Aragon, las candidatas activas de thresholds_v11.json (la lista
+final del 11 puede quedarse en menos). La receta (0,5 x M* + 0,5 x IDW con las redes de «red») es la que miden esos
+estudios; si la regla A4 elige otra cosa, se cambia antes de encender.
+
     python prototipo_web/zonas/zonas.py ficha            # zonas/<zona>.json desde el 07 (una vez)
+    python prototipo_web/zonas/zonas.py ficha-nuevas     # las de C. Valenciana y Aragon (solo metadatos)
     python prototipo_web/zonas/zonas.py rejilla ZONA     # datos/rejilla_<zona>.csv (en Actions: red y rasterio)
     python prototipo_web/zonas/zonas.py clima PM07       # datos/clima_<zona>.json (una vez; reference_07.csv)
 """
@@ -28,6 +35,7 @@ WEB = HERE.parent
 ROOT = WEB.parent
 D07 = ROOT / "studies" / "07_validacion_externa"
 FICHA_AE = WEB / "modelo_peninsula" / "ficha.json"
+D10 = ROOT / "studies" / "10_mas_regiones" / "data"
 
 ZONAS = {
     "murcia": {"region_07": "MU", "nombre": "Murcia", "provincias": {"Murcia"}, "bbox": (-2.4, 37.3, -0.6, 38.8)},
@@ -35,6 +43,18 @@ ZONAS = {
                            "provincias": {"Albacete", "Ciudad Real", "Cuenca", "Guadalajara", "Toledo"},
                            "bbox": (-5.5, 37.9, -0.8, 41.4)},
 }
+# Apagadas: solo se calculan con su variable a «si» (semanal_zonas.encendidas). «red»: estaciones que entran en la IDW,
+# ademas de las de Andalucia y Extremadura (las redes de thresholds_v10 y v11).
+NUEVAS = {
+    "comunitat_valenciana": {"nombre": "Comunitat Valenciana", "prefijos": ("A", "CS", "V"), "variable": "CV_ACTIVA",
+                             "estudio": "10", "provincias": {"Alicante", "Castellón", "Valencia"},
+                             "bbox": (-1.6, 37.8, 0.6, 40.8),
+                             "red": ("murcia", "castilla_la_mancha", "comunitat_valenciana")},
+    "aragon": {"nombre": "Aragón", "prefijos": ("HU", "TE", "Z"), "variable": "ARAGON_ACTIVA",
+               "estudio": "11", "provincias": {"Huesca", "Teruel", "Zaragoza"}, "bbox": (-2.2, 39.8, 0.8, 43.0),
+               "red": ("murcia", "castilla_la_mancha", "comunitat_valenciana", "aragon")},
+}
+TODAS = {**ZONAS, **NUEVAS}
 
 
 def modulo(clave, path):
@@ -93,6 +113,41 @@ def cmd_ficha():
         print(zona, len(activas), "estaciones activas,", doc["error_et0"]["valor_pct"], "%,", doc["dominio"]["altitud_min_m"], "-", doc["dominio"]["altitud_max_m"], "m")
 
 
+def estaciones_nuevas(zona):
+    """Estaciones activas de una zona nueva, solo con metadatos (sitio, altitud, alta y baja): ningun dato."""
+    z = NUEVAS[zona]
+    filas = [r for r in _csv(D10 / "estaciones_captura.csv")
+             if r["station_code"].rstrip("0123456789") in z["prefijos"] and not r["fecha_baja"].strip()]
+    if zona == "comunitat_valenciana":
+        lista = {r["station_code"] for r in _csv(D10 / "estaciones_incluidas.csv") if r["region"] == "CV"}
+        filas = [r for r in filas if r["station_code"] in lista]
+    else:                                                       # regla de candidatas del 11: alta hasta 2023-03-07
+        filas = [r for r in filas if r["fecha_instalacion"] <= "2023-03-07"]
+    return {r["station_code"]: {"lat": float(r["latitude_deg"]), "lon": float(r["longitude_deg_derived"]),
+                                "alt": float(r["altitude_m"]), "nombre": r["name"], "grupo": 0}
+            for r in sorted(filas, key=lambda r: r["station_code"])}
+
+
+def cmd_ficha_nuevas():
+    ae = json.loads(FICHA_AE.read_text(encoding="utf-8"))
+    for zona, z in NUEVAS.items():
+        est = estaciones_nuevas(zona)
+        alt = [v["alt"] for v in est.values()]
+        doc = {
+            "que": f"{z['nombre']}: M* del 06.1 sin reentrenar + IDW; APAGADA, error sin medir (estudio {z['estudio']})",
+            "zona": zona, "nombre": z["nombre"], "m_estrella": ae["m_estrella"], "entorno": ae["entorno"],
+            "ahc_mensual": {**ae["ahc_mensual"], "nota": "de Andalucia y Extremadura, transferido: no ha visto estas estaciones"},
+            "error_et0": None,
+            "dominio": {"altitud_min_m": min(alt), "altitud_max_m": max(alt), "radio_comprobado_km": 0,
+                        "estaciones_sobre_800_m": sorted(c for c, v in est.items() if v["alt"] > 800),
+                        "regla": "altitudes de las estaciones de la zona; el error no se ha medido en ningun punto"},
+            "grupos": {"metodo": "ninguno: M* no ha visto estas estaciones", "por_estacion": {c: 0 for c in est}},
+            "estaciones": est,
+        }
+        ruta_ficha(zona).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(zona, len(est), "estaciones,", min(alt), "-", max(alt), "m")
+
+
 def ruta_rejilla(zona):
     return WEB / "datos" / f"rejilla_{zona}.csv"
 
@@ -101,7 +156,7 @@ def cmd_rejilla(zona):
     """El mismo procedimiento que la rejilla de Andalucia y Extremadura, con otras provincias y estaciones."""
     R = modulo(f"rejilla_{zona}", WEB / "rejilla_peninsula.py")
     f = ficha(zona)
-    R.BBOX, R.PROVINCIAS = ZONAS[zona]["bbox"], ZONAS[zona]["provincias"]
+    R.BBOX, R.PROVINCIAS = TODAS[zona]["bbox"], TODAS[zona]["provincias"]
     R.OUT, R.OUT_MANIFEST = ruta_rejilla(zona), WEB / "datos" / f"rejilla_{zona}.manifest.json"
     R.FICHA = ruta_ficha(zona)
     R.estaciones = lambda ficha=None: (f["estaciones"], f["dominio"])
@@ -130,7 +185,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["ficha"]:
         cmd_ficha()
-    elif len(a) == 2 and a[0] == "rejilla" and a[1] in ZONAS:
+    elif a == ["ficha-nuevas"]:
+        cmd_ficha_nuevas()
+    elif len(a) == 2 and a[0] == "rejilla" and a[1] in TODAS:
         cmd_rejilla(a[1])
     elif len(a) == 2 and a[0] == "clima":
         cmd_clima(a[1])

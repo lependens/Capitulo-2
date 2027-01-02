@@ -1,0 +1,478 @@
+{
+ "que": "Comunitat Valenciana: M* del 06.1 sin reentrenar + IDW; APAGADA, error sin medir (estudio 10)",
+ "zona": "comunitat_valenciana",
+ "nombre": "Comunitat Valenciana",
+ "m_estrella": {
+  "fichero": "studies/06_1_limpieza_hgb/modelo/m_estrella.joblib",
+  "sha256": "16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154",
+  "modelo": "B6_SIN_ALT_2017",
+  "entradas": [
+   "et0_om_mm",
+   "tmax_c",
+   "tmin_c",
+   "shortwave_sum_mj_m2",
+   "wind10_mean_ms",
+   "wind10_max_ms",
+   "rh_mean_pct",
+   "rh_max_pct",
+   "rh_min_pct",
+   "doy_sin",
+   "doy_cos",
+   "Ra"
+  ],
+  "reproducido": "predicciones identicas (dif 0,0)"
+ },
+ "entorno": {
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3"
+ },
+ "ahc_mensual": {
+  "valores": {
+   "1": 0.7655,
+   "2": 0.8249,
+   "3": 0.90927,
+   "4": 0.92484,
+   "5": 0.93908,
+   "6": 0.9368,
+   "7": 0.9209,
+   "8": 0.91259,
+   "9": 0.8962,
+   "10": 0.83471,
+   "11": 0.78809,
+   "12": 0.73542
+  },
+  "como": "media entre estaciones del coeficiente mensual sum(x*y)/sum(x^2) (lc.ahc_by_station + mean_coefs) con el pool limpio, 2017-2019",
+  "nota": "de Andalucia y Extremadura, transferido: no ha visto estas estaciones"
+ },
+ "error_et0": null,
+ "dominio": {
+  "altitud_min_m": 0.0,
+  "altitud_max_m": 746.0,
+  "radio_comprobado_km": 0,
+  "estaciones_sobre_800_m": [],
+  "regla": "altitudes de las estaciones de la zona; el error no se ha medido en ningun punto"
+ },
+ "grupos": {
+  "metodo": "ninguno: M* no ha visto estas estaciones",
+  "por_estacion": {
+   "A02": 0,
+   "A03": 0,
+   "A04": 0,
+   "A05": 0,
+   "A06": 0,
+   "A08": 0,
+   "A09": 0,
+   "A10": 0,
+   "A101": 0,
+   "A102": 0,
+   "A1020": 0,
+   "A13": 0,
+   "A15": 0,
+   "A18": 0,
+   "A19": 0,
+   "A20": 0,
+   "A21": 0,
+   "CS01": 0,
+   "CS03": 0,
+   "CS05": 0,
+   "CS07": 0,
+   "CS08": 0,
+   "CS09": 0,
+   "CS101": 0,
+   "CS11": 0,
+   "V01": 0,
+   "V02": 0,
+   "V04": 0,
+   "V05": 0,
+   "V06": 0,
+   "V07": 0,
+   "V10": 0,
+   "V101": 0,
+   "V102": 0,
+   "V103": 0,
+   "V104": 0,
+   "V106": 0,
+   "V109": 0,
+   "V14": 0,
+   "V17": 0,
+   "V18": 0,
+   "V19": 0,
+   "V20": 0,
+   "V21": 0,
+   "V22": 0,
+   "V23": 0,
+   "V25": 0,
+   "V26": 0,
+   "V27": 0,
+   "V28": 0,
+   "V29": 0,
+   "V30": 0
+  }
+ },
+ "estaciones": {
+  "A02": {
+   "lat": 38.6792,
+   "lon": -0.7728,
+   "alt": 589.0,
+   "nombre": "Camp de Mirra",
+   "grupo": 0
+  },
+  "A03": {
+   "lat": 38.5278,
+   "lon": -0.2561,
+   "alt": 73.0,
+   "nombre": "Vila Joiosa",
+   "grupo": 0
+  },
+  "A04": {
+   "lat": 38.8183,
+   "lon": 0.0064,
+   "alt": 38.0,
+   "nombre": "Ondara",
+   "grupo": 0
+  },
+  "A05": {
+   "lat": 38.7925,
+   "lon": 0.0825,
+   "alt": 86.0,
+   "nombre": "Dénia Gata",
+   "grupo": 0
+  },
+  "A06": {
+   "lat": 38.4272,
+   "lon": -1.0606,
+   "alt": 629.0,
+   "nombre": "Pinoso",
+   "grupo": 0
+  },
+  "A08": {
+   "lat": 38.3989,
+   "lon": -0.7303,
+   "alt": 259.0,
+   "nombre": "Monforte del Cid",
+   "grupo": 0
+  },
+  "A09": {
+   "lat": 38.2406,
+   "lon": -0.7831,
+   "alt": 73.0,
+   "nombre": "Crevillente",
+   "grupo": 0
+  },
+  "A10": {
+   "lat": 38.0314,
+   "lon": -0.7744,
+   "alt": 58.0,
+   "nombre": "Almoradí",
+   "grupo": 0
+  },
+  "A101": {
+   "lat": 38.2482,
+   "lon": -0.6961,
+   "alt": 62.0,
+   "nombre": "Elx EEA",
+   "grupo": 0
+  },
+  "A102": {
+   "lat": 38.6502,
+   "lon": -0.1045,
+   "alt": 165.0,
+   "nombre": "Callosa d'en Sarrià",
+   "grupo": 0
+  },
+  "A1020": {
+   "lat": 38.65,
+   "lon": -0.1046,
+   "alt": 170.0,
+   "nombre": "Callosa d'en Sarrià (malla)",
+   "grupo": 0
+  },
+  "A13": {
+   "lat": 38.1531,
+   "lon": -0.8056,
+   "alt": 6.0,
+   "nombre": "Catral",
+   "grupo": 0
+  },
+  "A15": {
+   "lat": 38.6033,
+   "lon": -0.0794,
+   "alt": 75.0,
+   "nombre": "Altea",
+   "grupo": 0
+  },
+  "A18": {
+   "lat": 38.7847,
+   "lon": -0.3528,
+   "alt": 439.0,
+   "nombre": "Planes",
+   "grupo": 0
+  },
+  "A19": {
+   "lat": 38.5953,
+   "lon": -0.8753,
+   "alt": 488.0,
+   "nombre": "Villena",
+   "grupo": 0
+  },
+  "A20": {
+   "lat": 38.4214,
+   "lon": -0.6497,
+   "alt": 281.0,
+   "nombre": "Agost",
+   "grupo": 0
+  },
+  "A21": {
+   "lat": 38.1811,
+   "lon": -0.9586,
+   "alt": 98.0,
+   "nombre": "Orihuela - La Murada",
+   "grupo": 0
+  },
+  "CS01": {
+   "lat": 39.7958,
+   "lon": -0.2303,
+   "alt": 105.0,
+   "nombre": "Vall d'Uixó",
+   "grupo": 0
+  },
+  "CS03": {
+   "lat": 40.5939,
+   "lon": 0.3675,
+   "alt": 217.0,
+   "nombre": "San Rafael del Río",
+   "grupo": 0
+  },
+  "CS05": {
+   "lat": 39.9892,
+   "lon": -0.1189,
+   "alt": 85.0,
+   "nombre": "Castelló Benadresa",
+   "grupo": 0
+  },
+  "CS07": {
+   "lat": 40.1339,
+   "lon": 0.1464,
+   "alt": 16.0,
+   "nombre": "Ribera de Cabanes",
+   "grupo": 0
+  },
+  "CS08": {
+   "lat": 39.8617,
+   "lon": -0.1623,
+   "alt": 21.0,
+   "nombre": "Nules",
+   "grupo": 0
+  },
+  "CS09": {
+   "lat": 39.8172,
+   "lon": -0.4831,
+   "alt": 346.0,
+   "nombre": "Segorbe",
+   "grupo": 0
+  },
+  "CS101": {
+   "lat": 39.9449,
+   "lon": -0.1373,
+   "alt": 66.0,
+   "nombre": "Vila-real EEA",
+   "grupo": 0
+  },
+  "CS11": {
+   "lat": 39.9678,
+   "lon": -0.1914,
+   "alt": 114.0,
+   "nombre": "Onda",
+   "grupo": 0
+  },
+  "V01": {
+   "lat": 39.5669,
+   "lon": -0.7175,
+   "alt": 229.0,
+   "nombre": "Pedralba",
+   "grupo": 0
+  },
+  "V02": {
+   "lat": 39.6908,
+   "lon": -0.6269,
+   "alt": 232.0,
+   "nombre": "Llíria",
+   "grupo": 0
+  },
+  "V04": {
+   "lat": 39.2806,
+   "lon": -0.4617,
+   "alt": 48.0,
+   "nombre": "Benifaió",
+   "grupo": 0
+  },
+  "V05": {
+   "lat": 39.5189,
+   "lon": -0.7442,
+   "alt": 315.0,
+   "nombre": "Cheste",
+   "grupo": 0
+  },
+  "V06": {
+   "lat": 39.0953,
+   "lon": -0.2378,
+   "alt": 0.0,
+   "nombre": "Tavernes de Valldigna",
+   "grupo": 0
+  },
+  "V07": {
+   "lat": 39.0656,
+   "lon": -0.5242,
+   "alt": 40.0,
+   "nombre": "Castelló",
+   "grupo": 0
+  },
+  "V10": {
+   "lat": 39.7303,
+   "lon": -0.2161,
+   "alt": 2.0,
+   "nombre": "Benavites",
+   "grupo": 0
+  },
+  "V101": {
+   "lat": 39.5877,
+   "lon": -0.399,
+   "alt": 61.0,
+   "nombre": "Moncada IVIA",
+   "grupo": 0
+  },
+  "V102": {
+   "lat": 39.1136,
+   "lon": -0.4462,
+   "alt": 21.0,
+   "nombre": "Carcaixent EEA",
+   "grupo": 0
+  },
+  "V103": {
+   "lat": 39.2264,
+   "lon": -0.5459,
+   "alt": 64.0,
+   "nombre": "Carlet CE Coop",
+   "grupo": 0
+  },
+  "V104": {
+   "lat": 38.9385,
+   "lon": -0.3601,
+   "alt": 297.0,
+   "nombre": "Llutxent EEA",
+   "grupo": 0
+  },
+  "V106": {
+   "lat": 39.5047,
+   "lon": -1.2324,
+   "alt": 746.0,
+   "nombre": "Requena Cerrito",
+   "grupo": 0
+  },
+  "V109": {
+   "lat": 39.7517,
+   "lon": -0.3601,
+   "alt": 167.0,
+   "nombre": "Algimia de Alfara",
+   "grupo": 0
+  },
+  "V14": {
+   "lat": 39.2164,
+   "lon": -0.4353,
+   "alt": 15.0,
+   "nombre": "Algemesí",
+   "grupo": 0
+  },
+  "V17": {
+   "lat": 39.3622,
+   "lon": -0.4975,
+   "alt": 90.0,
+   "nombre": "Picassent",
+   "grupo": 0
+  },
+  "V18": {
+   "lat": 38.9544,
+   "lon": -0.6383,
+   "alt": 250.0,
+   "nombre": "Montesa",
+   "grupo": 0
+  },
+  "V19": {
+   "lat": 38.9986,
+   "lon": -0.5494,
+   "alt": 105.0,
+   "nombre": "Xàtiva",
+   "grupo": 0
+  },
+  "V20": {
+   "lat": 39.6481,
+   "lon": -0.2936,
+   "alt": 25.0,
+   "nombre": "Sagunt",
+   "grupo": 0
+  },
+  "V21": {
+   "lat": 39.4344,
+   "lon": -1.1647,
+   "alt": 589.0,
+   "nombre": "Campo Arcís",
+   "grupo": 0
+  },
+  "V22": {
+   "lat": 38.8919,
+   "lon": -0.2042,
+   "alt": 86.0,
+   "nombre": "Villalonga",
+   "grupo": 0
+  },
+  "V23": {
+   "lat": 38.9642,
+   "lon": -0.2506,
+   "alt": 105.0,
+   "nombre": "Gandia Marxuquera",
+   "grupo": 0
+  },
+  "V25": {
+   "lat": 39.0692,
+   "lon": -0.69,
+   "alt": 272.0,
+   "nombre": "Bolbaite",
+   "grupo": 0
+  },
+  "V26": {
+   "lat": 39.5983,
+   "lon": -0.4678,
+   "alt": 97.0,
+   "nombre": "Bétera",
+   "grupo": 0
+  },
+  "V27": {
+   "lat": 39.6767,
+   "lon": -0.8322,
+   "alt": 375.0,
+   "nombre": "Chulilla",
+   "grupo": 0
+  },
+  "V28": {
+   "lat": 39.4214,
+   "lon": -0.6769,
+   "alt": 233.0,
+   "nombre": "Godelleta",
+   "grupo": 0
+  },
+  "V29": {
+   "lat": 38.8794,
+   "lon": -0.4539,
+   "alt": 233.0,
+   "nombre": "Bélgida",
+   "grupo": 0
+  },
+  "V30": {
+   "lat": 39.1956,
+   "lon": -0.3944,
+   "alt": 12.0,
+   "nombre": "Polinyà de Xúquer",
+   "grupo": 0
+  }
+ }
+}

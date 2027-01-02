@@ -1,0 +1,90 @@
+{
+  "rejilla": {
+    "paso_grados": 0.1,
+    "caja": [
+      -1.6,
+      37.8,
+      0.6,
+      40.8
+    ],
+    "puntos": 237,
+    "descartados": {
+      "fuera_region": 476,
+      "sin_tile": 0,
+      "dem_no_positivo_agua": 0
+    },
+    "dem_no_positivo_en_tierra_altitud_0": 2,
+    "dominio": {
+      "dentro": 169,
+      "sobre_800": 0,
+      "alto_cerca": 0,
+      "fuera_alto": 68,
+      "fuera_bajo": 0
+    },
+    "por_provincia": {
+      "Alicante": 58,
+      "Castellón": 70,
+      "Valencia": 109
+    }
+  },
+  "dem": "Copernicus DEM GLO-30 (pixel en el nodo), como rejilla.py",
+  "tiles": {
+    "Copernicus_DSM_COG_10_N37_00_W001_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_W001_00_DEM/Copernicus_DSM_COG_10_N37_00_W001_00_DEM.tif",
+      "sha256": "cbb955454fd7b1c6d9f7fb775734848a8bcab78f94baeb10410d39ee7561444d",
+      "bytes": 5020532
+    },
+    "Copernicus_DSM_COG_10_N38_00_W001_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W001_00_DEM/Copernicus_DSM_COG_10_N38_00_W001_00_DEM.tif",
+      "sha256": "6c87a1d6e35e59f1ae7f8d7561b1009284bcf3b182d0f49013b4a26277a5deae",
+      "bytes": 32657975
+    },
+    "Copernicus_DSM_COG_10_N38_00_E000_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E000_00_DEM/Copernicus_DSM_COG_10_N38_00_E000_00_DEM.tif",
+      "sha256": "b6c16398168fc368d1af92357dec1c0191553fd6fd9c904075573aa433bfece4",
+      "bytes": 1928634
+    },
+    "Copernicus_DSM_COG_10_N38_00_W002_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_W002_00_DEM/Copernicus_DSM_COG_10_N38_00_W002_00_DEM.tif",
+      "sha256": "64afb397c21a253fe9a32db9df55e4453718c56ad2956875c1852b48face1b01",
+      "bytes": 41773482
+    },
+    "Copernicus_DSM_COG_10_N39_00_W002_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W002_00_DEM/Copernicus_DSM_COG_10_N39_00_W002_00_DEM.tif",
+      "sha256": "f06c446a39bcf65fb297f1337636a0591a60b786bd5738742291f1e5a717ac24",
+      "bytes": 40815545
+    },
+    "Copernicus_DSM_COG_10_N39_00_W001_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W001_00_DEM/Copernicus_DSM_COG_10_N39_00_W001_00_DEM.tif",
+      "sha256": "c8be9c127747b441120a081685653cedbe50f4ec08402d61dbd8d03f5ad2991b",
+      "bytes": 36683824
+    },
+    "Copernicus_DSM_COG_10_N39_00_E000_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E000_00_DEM/Copernicus_DSM_COG_10_N39_00_E000_00_DEM.tif",
+      "sha256": "955591907e128362dfb0fb88b0ebe611a404a36738e54f1255c9b6ce2108f664",
+      "bytes": 181557
+    },
+    "Copernicus_DSM_COG_10_N40_00_W002_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_W002_00_DEM/Copernicus_DSM_COG_10_N40_00_W002_00_DEM.tif",
+      "sha256": "08809ee69e2f01bf7e271d6a39cfdd79793b0c4d59df1f42032048c0018f57f7",
+      "bytes": 40201011
+    },
+    "Copernicus_DSM_COG_10_N40_00_W001_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_W001_00_DEM/Copernicus_DSM_COG_10_N40_00_W001_00_DEM.tif",
+      "sha256": "37aed7b0693b5a2b45e0af22f5acce20b621458990833fbcf02bd75970d4f2e4",
+      "bytes": 42180764
+    },
+    "Copernicus_DSM_COG_10_N40_00_E000_00_DEM": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E000_00_DEM/Copernicus_DSM_COG_10_N40_00_E000_00_DEM.tif",
+      "sha256": "e52c170afed1ae73edbdb4c8bd55e1fb4d29d363bcf4a3c11d0f0aeda7697f66",
+      "bytes": 24214145
+    }
+  },
+  "region": {
+    "fuente": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson",
+    "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+    "licencia": "Natural Earth, dominio publico"
+  },
+  "ficha_sha256": "8f5513caaa9cac2203b74326f961c7e914f3449cdaf88efd911b0e746e1089a7",
+  "sha256_csv": "dc69528dffef4c1c76b9bdc0e7c67c206a34ffd4b5fd485754eba078c0c1fece"
+}

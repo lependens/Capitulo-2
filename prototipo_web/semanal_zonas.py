@@ -8,6 +8,9 @@ estaciones), error publicado del 07 y textos.
     python prototipo_web/semanal_zonas.py activas      # site/data/zonas.json: que zonas ensena la pagina
     python prototipo_web/semanal_zonas.py gasto        # llamadas diarias a Open-Meteo, sin pedir nada
 
+C. Valenciana y Aragon (zonas.NUEVAS, 2027-01-02) estan APAGADAS: sin CV_ACTIVA o ARAGON_ACTIVA = si no se descargan
+ni se calculan, y MURCIA_CLM_ACTIVA no las enciende. El workflow todavia no pasa esas variables.
+
 Se activa con la variable del repo MURCIA_CLM_ACTIVA = si (workflow prototipo-web), cuando acaben las descargas del
 06.4, el 05.3 y el 10 (Josep, 2026-12-28). Mejor un lunes: la descarga trae los 7 dias anteriores y la semana pasada
 sale completa desde el primer dia.
@@ -16,7 +19,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -28,9 +33,26 @@ import zonas as Z  # noqa: E402
 
 CAPTURAS_AE = ROOT / "data" / "raw" / "siar_peninsula" / "capturas"
 CAPTURAS = ROOT / "data" / "raw" / "siar_murcia_clm" / "capturas"
+CAPTURAS_CVA = ROOT / "data" / "raw" / "siar_cv_aragon" / "capturas"     # sin instalar en el servidor
 SITE_DATA = HERE / "site" / "data"
-ORIGEN = {"murcia": "murcia/ultimo.json", "castilla_la_mancha": "castilla_la_mancha/ultimo.json"}
+ORIGEN = {z: f"{z}/ultimo.json" for z in Z.TODAS}
 EXCLUIR_IDW = {"J01"}
+
+
+class SinClima(dict):
+    """Zonas sin media historica: la pagina recibe null en cada dia y el marcador la da por ausente."""
+
+    def __missing__(self, estacion):
+        return defaultdict(lambda: None)
+
+
+def capturas_de(zona):
+    return CAPTURAS_CVA if zona in Z.NUEVAS else CAPTURAS
+
+
+def encendidas():
+    """Las que calcula la ejecucion sin --zona: Murcia y CLM como siempre; las nuevas, solo con su variable a «si»."""
+    return list(Z.ZONAS) + [z for z, v in Z.NUEVAS.items() if os.environ.get(v["variable"]) == "si"]
 
 
 def cod(zona):
@@ -40,19 +62,28 @@ def cod(zona):
         return sys.modules[clave]
     P = Z.modulo(clave, HERE / "semanal_peninsula.py")
     fz = Z.ficha(zona)
-    pct = f"{fz['error_et0']['valor_pct']:.1f}".replace(".", ",")
+    nueva = Z.NUEVAS.get(zona)
     P.REGION = zona
     P.FICHA, P.REJILLA, P.CLIMA = Z.ruta_ficha(zona), Z.ruta_rejilla(zona), Z.ruta_clima(zona)
     P.PRODUCT = f"forecast_rejilla_{zona}"
-    P.MAX_PESO = {"murcia": 250, "castilla_la_mancha": 1000}[zona]
+    P.MAX_PESO = {"murcia": 250, "castilla_la_mancha": 1000, "comunitat_valenciana": 500, "aragon": 800}[zona]
     P.AHC_SIN = None
     P.FUENTE_CAP = "SIAR (MAPA), API; captura diaria del servidor (data/raw/siar_murcia_clm/capturas)"
     P.CAMPO_E = "ET0 estimada: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR del dia (red de las cuatro regiones, sin J01); sin IDW, M*"
+    if nueva:
+        P.CAMPO_E = "ET0 estimada: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR del dia (redes de zonas.NUEVAS, sin J01); sin IDW, M*"
     P.CAMPO_EL = "estaciones: M* (no las ha visto) + IDW sin la estacion (marcador)"
-    P.ERRORES = {"estimacion": f"07: error absoluto medio de la ET0 semanal {pct} % (2020-2025, {fz['error_et0']['estaciones']} estaciones)",
-                 "prevision": "experimental, sin error conocido (estudio 10)", "lluvia": "Open-Meteo, sin error conocido"}
     n = len(fz["estaciones"])
-    P.MARCADOR_TXT = {"aviso": "Descriptivo y experimental; el error publicado de la estimacion es el del 07.",
+    if nueva:
+        P.ERRORES = {"estimacion": "sin medir", "prevision": "experimental, sin medir", "lluvia": "Open-Meteo, sin medir"}
+        aviso = "Descriptivo y experimental; el error de la estimacion todavia no se ha medido."
+        P.clima = SinClima
+    else:
+        pct = f"{fz['error_et0']['valor_pct']:.1f}".replace(".", ",")
+        P.ERRORES = {"estimacion": f"07: error absoluto medio de la ET0 semanal {pct} % (2020-2025, {fz['error_et0']['estaciones']} estaciones)",
+                     "prevision": "experimental, sin error conocido (estudio 10)", "lluvia": "Open-Meteo, sin error conocido"}
+        aviso = "Descriptivo y experimental; el error publicado de la estimacion es el del 07."
+    P.MARCADOR_TXT = {"aviso": aviso,
                       "que": f"ET0 que publica SIAR (EtPMon) en las {n} estaciones de {fz['nombre']}",
                       "estimacion_sin": "M*, que no ha visto la estacion, + IDW sin la estacion",
                       "prevision_ahc": "prevision cruda x AHC mensual de Andalucia y Extremadura (no ha visto la estacion)"}
@@ -64,10 +95,11 @@ def cod(zona):
 
     def red_idw(fi, f, capturas):
         AE = json.loads(Z.FICHA_AE.read_text(encoding="utf-8"))["estaciones"]
-        todas = {**AE, **{c: v for z in Z.ZONAS for c, v in Z.ficha(z)["estaciones"].items()}}
+        red = nueva["red"] if nueva else tuple(Z.ZONAS)          # Murcia y CLM: la red del 07, sin las nuevas
+        todas = {**AE, **{c: v for z in red for c, v in Z.ficha(z)["estaciones"].items()}}
         est = [{"punto_id": c, "lat": v["lat"], "lon": v["lon"]} for c, v in sorted(todas.items()) if c not in EXCLUIR_IDW]
         codes, ver = [p["punto_id"] for p in est], {}
-        for c in (CAPTURAS_AE, capturas):
+        for c in (CAPTURAS_AE, CAPTURAS, capturas) if nueva else (CAPTURAS_AE, capturas):
             ver.update(P.verdad(codes, f - timedelta(days=7), c))
         return est, ver
 
@@ -88,35 +120,37 @@ def descargar(zona, f, base=None, **kw):
     P.cmd_descargar(f, raw_dir=r["raw"], rejilla=kw.pop("rejilla", P.REJILLA), reg_dir=r["reg"], **kw)
 
 
-def calcular(zona, f, base=None, rejilla=None, capturas=CAPTURAS):
+def calcular(zona, f, base=None, rejilla=None, capturas=None):
     P, r = cod(zona), rutas(zona, base)
-    return P.cmd_calcular(f, raw_dir=r["raw"], rejilla=rejilla or P.REJILLA, reg_dir=r["reg"], capturas=capturas)
+    return P.cmd_calcular(f, raw_dir=r["raw"], rejilla=rejilla or P.REJILLA, reg_dir=r["reg"],
+                          capturas=capturas or capturas_de(zona))
 
 
-def pagina(zona, f, base=None, rejilla=None, capturas=CAPTURAS):
+def pagina(zona, f, base=None, rejilla=None, capturas=None):
     P, r = cod(zona), rutas(zona, base)
-    return P.cmd_pagina(f, reg_dir=r["reg"], out_dir=r["site"], rejilla=rejilla or P.REJILLA, capturas=capturas)
+    return P.cmd_pagina(f, reg_dir=r["reg"], out_dir=r["site"], rejilla=rejilla or P.REJILLA,
+                        capturas=capturas or capturas_de(zona))
 
 
-def marcador(zona, f, base=None, capturas=CAPTURAS):
+def marcador(zona, f, base=None, capturas=None):
     P, r = cod(zona), rutas(zona, base)
     if not list(r["reg"].glob("????-??-??.json")):
         print(f"{zona}: registro vacio, sin marcador")
         return None
-    return P.cmd_marcador(f, reg_dir=r["reg"], out=r["site"] / "marcador.json", capturas=capturas)
+    return P.cmd_marcador(f, reg_dir=r["reg"], out=r["site"] / "marcador.json", capturas=capturas or capturas_de(zona))
 
 
 def activas(site=SITE_DATA):
     """La pagina solo ensena las zonas que tienen datos."""
-    hay = [z for z in Z.ZONAS if (Path(site) / ORIGEN[z]).exists()]
+    hay = [z for z in Z.TODAS if (Path(site) / ORIGEN[z]).exists()]
     (Path(site) / "zonas.json").write_text(json.dumps({"activas": hay}) + "\n", encoding="utf-8")
     print(json.dumps({"zonas_activas": hay}))
     return hay
 
 
-def gasto():
+def gasto(zonas=None):
     out = {}
-    for z in Z.ZONAS:
+    for z in zonas or Z.ZONAS:
         P = cod(z)
         g = P.grupos(P.S.leer_rejilla(P.REJILLA))
         out[z] = {"rejilla": sum(len(l) for c, l in g if not c.startswith(P.LOTE_EST)),
@@ -129,11 +163,11 @@ def gasto():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("etapa", choices=["descargar", "calcular", "pagina", "marcador", "activas", "gasto"])
-    ap.add_argument("--zona", choices=sorted(Z.ZONAS), default="")
+    ap.add_argument("--zona", choices=sorted(Z.TODAS), default="")
     ap.add_argument("--fecha", default="")
     a = ap.parse_args()
     if a.etapa in ("activas", "gasto"):
-        {"activas": activas, "gasto": gasto}[a.etapa]()
+        activas() if a.etapa == "activas" else gasto(Z.TODAS)
         raise SystemExit(0)
     P0 = cod("murcia")
     if a.etapa in ("descargar", "calcular") and not a.fecha and P0.fuera_de_hora():
@@ -141,7 +175,7 @@ if __name__ == "__main__":
         raise SystemExit(0)
     fecha = date.fromisoformat(a.fecha) if a.fecha else P0.S.hoy_local()
     mal = []
-    for zona in ([a.zona] if a.zona else list(Z.ZONAS)):          # si falla una zona, la otra sigue
+    for zona in ([a.zona] if a.zona else encendidas()):           # si falla una zona, las demas siguen
         try:
             {"descargar": descargar, "calcular": calcular, "pagina": pagina, "marcador": marcador}[a.etapa](zona, fecha)
         except (Exception, SystemExit) as e:  # noqa: BLE001

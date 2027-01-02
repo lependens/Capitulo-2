@@ -10,7 +10,12 @@
     murcia: { bbox: { oeste: -2.4, sur: 37.3, este: -0.6, norte: 38.8 }, maxKm: 8.0, centro: [38.0, -1.5], zoom: 9, dir: "data/murcia/", dom: [6, 693],
       zona: { n: 29, e: "8,2", es: ["Murcia", "de Murcia"], ca: ["Regió de Múrcia", "de la Regió de Múrcia"] } },
     castilla_la_mancha: { bbox: { oeste: -5.5, sur: 37.9, este: -0.8, norte: 41.4 }, maxKm: 8.0, centro: [39.6, -3.0], zoom: 7, dir: "data/castilla_la_mancha/", dom: [365, 1109],
-      zona: { n: 39, e: "9,0", e8: "13,7", n8: 5, es: ["Castilla-La Mancha", "de Castilla-La Mancha"], ca: ["Castella-la Manxa", "de Castella-la Manxa"] } }
+      zona: { n: 39, e: "9,0", e8: "13,7", n8: 5, es: ["Castilla-La Mancha", "de Castilla-La Mancha"], ca: ["Castella-la Manxa", "de Castella-la Manxa"] } },
+    // Apagadas (2027-01-02): error sin medir (estudios 10 y 11). sm = textos _sm, sin ninguna cifra ni media historica
+    comunitat_valenciana: { bbox: { oeste: -1.6, sur: 37.8, este: 0.6, norte: 40.8 }, maxKm: 8.0, centro: [39.4, -0.6], zoom: 8, dir: "data/comunitat_valenciana/", dom: [0, 746],
+      zona: { sm: true, n: 52, es: ["Comunitat Valenciana", "de la Comunitat Valenciana"], ca: ["Comunitat Valenciana", "de la Comunitat Valenciana"] } },
+    aragon: { bbox: { oeste: -2.2, sur: 39.8, este: 0.8, norte: 43.0 }, maxKm: 8.0, centro: [41.4, -0.7], zoom: 7, dir: "data/aragon/", dom: [96, 989],
+      zona: { sm: true, n: 47, es: ["Aragón", "de Aragón"], ca: ["Aragó", "d'Aragó"] } }
   };
   var zonasActivas = [];
   var region = "baleares";
@@ -18,6 +23,7 @@
   var ARBOLES = { almendro: 1, olivo: 1, vina: 1, citricos: 1 };
   var COLOR = { dentro: "#2e7d32", sobre_800: "#2e7d32", alto_cerca: "#2e7d32", fuera_alto: "#e0b000", fuera_bajo: "#ef6c00" };
   var CON_ERROR = { dentro: 1, sobre_800: 1, alto_cerca: 1 };   // con error publicado (en la peninsula, con nota)
+  var COLOR_SIN_MEDIR = "#6b7785";   // zonas sin medir: un solo color, no hay puntos comprobados
   var METODOS = ["a_lunes", "b_miercoles", "c_viernes", "d_clima", "e_pasada", "f_estimada"];
   var COLOR_MET = { a_lunes: "#1f5f8b", b_miercoles: "#2e7d32", c_viernes: "#7b3fa0", d_clima: "#8a8a8a",
                     e_pasada: "#b85c00", f_estimada: "#1d2a24" };
@@ -45,6 +51,13 @@
       m_loso_zona: "Desde el {d}, en la parte estimada excluimos los datos de la estación evaluada: el modelo no se ha entrenado con estaciones de esta zona y la interpolación usa solo las demás.",
       m_prev_sin_zona: "En los días de previsión, el coeficiente de corrección mensual sale de Andalucía y Extremadura: no incluye ninguna estación de esta zona.",
       aviso_lluvia_zona: "La lluvia es una estimación de Open-Meteo y no sabemos cuánto se equivoca. Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
+      // C. Valenciana y Aragon (_sm, sin medir): ninguna cifra de error
+      region_comunitat_valenciana: "Comunitat Valenciana (experimental)", region_aragon: "Aragón (experimental)",
+      banner_sm: "{z}: servicio experimental. Todavía no hemos medido el error de la estimación, de la previsión ni de la lluvia.",
+      ayuda_mapa_sm: "Elige un punto en el mapa o escribe sus coordenadas. Todavía no hemos medido el error en ningún punto de esta zona. Los triángulos son estaciones del SiAR.",
+      h1_sm: "{z} (experimental): todavía no hemos medido el error de la ET0 en esta zona. La estimación combina el modelo M*, hecho con datos de Andalucía y Extremadura, y la interpolación de las estaciones del SiAR. La lluvia y el coeficiente de cultivo (Kc) también influyen mucho en el cálculo del riego.",
+      sin_error_sm: "error sin medir", error_semana_sm: "error sin medir", error_prev_sm: "previsión experimental, error sin medir",
+      error_hoy_sm: "previsión experimental, error sin medir en los días que faltan",
       region_bal: "Illes Balears", region_pen: "Andalucía y Extremadura (experimental)", region_label: "Zona",
       banner: "",
       banner_pen: "Andalucía y Extremadura: servicio experimental. El error de la estimación está medido (estudio 06.1 y confirmación a ciegas en el 07); el de la previsión, solo en una primera prueba (estudio 06.4).",
@@ -188,6 +201,12 @@
       m_loso_zona: "Des del {d}, a la part estimada excloem les dades de l'estació avaluada: el model no s'ha entrenat amb estacions d'aquesta zona i la interpolació fa servir només les altres.",
       m_prev_sin_zona: "Als dies de previsió, el coeficient de correcció mensual surt d'Andalusia i Extremadura: no inclou cap estació d'aquesta zona.",
       aviso_lluvia_zona: "La pluja és una estimació d'Open-Meteo i no sabem quant s'equivoca. Si tens un pluviòmetre a la finca, pren-ne les lectures com a referència.",
+      region_comunitat_valenciana: "Comunitat Valenciana (experimental)", region_aragon: "Aragó (experimental)",
+      banner_sm: "{z}: servei experimental. Encara no hem mesurat l'error de l'estimació, de la previsió ni de la pluja.",
+      ayuda_mapa_sm: "Tria un punt al mapa o escriu-ne les coordenades. Encara no hem mesurat l'error en cap punt d'aquesta zona. Els triangles són estacions del SiAR.",
+      h1_sm: "{z} (experimental): encara no hem mesurat l'error de l'ET0 en aquesta zona. L'estimació combina el model M*, fet amb dades d'Andalusia i Extremadura, i la interpolació de les estacions del SiAR. La pluja i el coeficient de cultiu (Kc) també influeixen molt en el càlcul del reg.",
+      sin_error_sm: "error sense mesurar", error_semana_sm: "error sense mesurar", error_prev_sm: "previsió experimental, error sense mesurar",
+      error_hoy_sm: "previsió experimental, error sense mesurar als dies que falten",
       region_bal: "Illes Balears", region_pen: "Andalusia i Extremadura (experimental)", region_label: "Zona",
       banner: "",
       banner_pen: "Andalusia i Extremadura: servei experimental. L'error de l'estimació està mesurat (estudi 06.1 i confirmació a cegues a l'estudi 07); el de la previsió, només en una primera prova (estudi 06.4).",
@@ -317,6 +336,7 @@
   function t(k, v) {
     var z = REGIONES[region].zona;
     if (k === "h5" && zonasActivas.length > 1) k = "h5_zonas";
+    else if (z && z.sm && T[lang][k + "_sm"] !== undefined) { v = Object.assign({ z: z[lang][0], dz: z[lang][1], n: z.n }, v); k = k + "_sm"; }
     else if (z && T[lang][k + "_zona"] !== undefined) {
       var w = { z: z[lang][0], dz: z[lang][1], e: z.e, e8: z.e8, n: z.n, n8: z.n8 };
       if (k === "h1") w.alto = z.e8 ? t("h1_alto", w) : "";
@@ -442,7 +462,8 @@
     var m = puntoDe(lat, lon);
     if (!m.p || m.d > REGIONES[region].maxKm) { out.innerHTML = "<p class='aviso'>" + t("sin_dato") + "</p>"; return; }
     var p = m.p, cultivo = $("cultivo").value, cdef = datos.cultivos[cultivo], suelo = datos.suelos[$("suelo").value];
-    var esEst = esEstacion(p), conError = !!CON_ERROR[p.dominio];
+    var sinMedir = !!(REGIONES[region].zona && REGIONES[region].zona.sm);
+    var esEst = esEstacion(p), conError = !sinMedir && !!CON_ERROR[p.dominio];
     var dm = datos.modelo.dominio_altitud_m, h = [];
     if (esEst) {
       h.push("<p class='info'>" + t("estacion_aqui", { c: esc(p.id), n: esc(nombreEst(p.id)) }) +
@@ -451,10 +472,10 @@
       h.push("<p class='meta'>" + t("punto") + " " + p.lat.toFixed(2) + ", " + p.lon.toFixed(2) + " · " + t("altitud") + " " +
              fmt(p.alt, 0) + " m · " + t("est_cercana") + " " + esc(p.est) + " (" + esc(nombreEst(p.est)) + ", " + fmt(p.dist_km, 1) + " km)</p>");
     }
-    if (p.dominio === "fuera_alto") h.push("<p class='aviso amarillo'>" + t("fuera_alto", { a: fmt(p.alt, 0), max: fmt(dm[1], 0) }) + "</p>");
-    if (p.dominio === "fuera_bajo") h.push("<p class='aviso'>" + t("fuera_bajo", { a: fmt(p.alt, 0), min: fmt(dm[0], 0) }) + "</p>");
-    if (p.dominio === "sobre_800") h.push("<p class='aviso'>" + t("nota_800", { a: fmt(p.alt, 0) }) + "</p>");
-    if (p.dominio === "alto_cerca") h.push("<p class='aviso'>" + t("nota_alto_cerca", { a: fmt(p.alt, 0), max: fmt(dm[1], 0) }) + "</p>");
+    if (!sinMedir && p.dominio === "fuera_alto") h.push("<p class='aviso amarillo'>" + t("fuera_alto", { a: fmt(p.alt, 0), max: fmt(dm[1], 0) }) + "</p>");
+    if (!sinMedir && p.dominio === "fuera_bajo") h.push("<p class='aviso'>" + t("fuera_bajo", { a: fmt(p.alt, 0), min: fmt(dm[0], 0) }) + "</p>");
+    if (!sinMedir && p.dominio === "sobre_800") h.push("<p class='aviso'>" + t("nota_800", { a: fmt(p.alt, 0) }) + "</p>");
+    if (!sinMedir && p.dominio === "alto_cerca") h.push("<p class='aviso'>" + t("nota_alto_cerca", { a: fmt(p.alt, 0), max: fmt(dm[1], 0) }) + "</p>");
     function err(txt) { return conError ? txt : t("sin_error"); }
 
     // semana pasada: SIAR en las estaciones (si esta completa), el modelo en el resto
@@ -507,7 +528,7 @@
     h.push("<table class='res'><caption>" + t("esta_semana") + " (" + datos.dias_semana[0] + " – " + datos.dias_semana[6] + ")</caption>");
     h.push(fila(t("v_lunes"), p.semana_lunes ? fmt(sLun, 1) + " mm" : "—", p.semana_lunes ? err(t("error_prev")) : t("no_lunes")));
     h.push(fila(t("v_hoy") + "<br><span class='nota'>" + t("v_hoy_det", { e: nEst, p: nPrev }) + "</span>", fmt(sHoy, 1) + " mm", err(t("error_hoy"))));
-    h.push(fila(t("ref"), fmt(sRef, 1) + " mm", err(t(esEst && region === "peninsula" ? "error_ref_est" : "error_ref"))));
+    if (!sinMedir) h.push(fila(t("ref"), fmt(sRef, 1) + " mm", err(t(esEst && region === "peninsula" ? "error_ref_est" : "error_ref"))));
     var fuSem = fuentesLluvia(p.lluvia_semana_fuente, false);
     if (fuSem.txt) {
       var lSem = (p.lluvia_semana || []).reduce(function (a, v) { return a + (typeof v === "number" ? v : 0); }, 0);
@@ -546,7 +567,7 @@
     var llDesc = !!nFaltaLl && Balance.completo(et0Pas);
     h.push(bloque(t("riego_hoy"), rHoy && rHoy.neta, rHoy && rHoy.bruta, rHoy && rHoy.litros, "hoy", rHoy && rHoy.lluviaDesconocida));
     if (rLun) h.push(bloque(t("riego_lunes"), rLun.neta, rLun.bruta, rLun.litros, "experimental", rLun.lluviaDesconocida));
-    h.push(bloque(t("riego_ref"), rRef && rRef.neta, rRef && rRef.bruta, rRef && rRef.litros, "", rRef && rRef.lluviaDesconocida));
+    if (!sinMedir) h.push(bloque(t("riego_ref"), rRef && rRef.neta, rRef && rRef.bruta, rRef && rRef.litros, "", rRef && rRef.lluviaDesconocida));
     h.push(bloque(t("riego_pasada"), rPas.netaPasada, rPas.brutaPasada, rPas.litrosPasada, "pasada", llDesc));
     if (rHoy && rHoy.sobrante !== null) h.push("<p class='nota'>" + t("nota_riego_semana", { s: fmt(rHoy.sobrante, 1) }) + "</p>");
     out.innerHTML = h.join("");
@@ -669,7 +690,7 @@
     datos.puntos.forEach(function (p) {
       if (esEstacion(p)) return;
       L.circleMarker([p.lat, p.lon], { radius: radio, weight: 0, fillOpacity: 0.85,
-        fillColor: COLOR[p.dominio] || "#999", interactive: false }).addTo(capa);
+        fillColor: REGIONES[region].zona && REGIONES[region].zona.sm ? COLOR_SIN_MEDIR : COLOR[p.dominio] || "#999", interactive: false }).addTo(capa);
     });
     Object.keys(datos.estaciones).forEach(function (c) {
       var e = datos.estaciones[c];
