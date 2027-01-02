@@ -75,5 +75,12 @@
   "puntos": 1454,
   "estaciones": [],
   "sha256": "71ffed0dce6c86f5570d740a2bf0e3fe75d8cc41bd99aea4a1f33b689d2eb874"
+ },
+ {
+  "emision": "2027-01-02",
+  "fichero": "2027-01-02.json",
+  "puntos": 1454,
+  "estaciones": [],
+  "sha256": "590930cc6919388245f2d82e43bc2488418d1adaaaaf24f368426312f577fe3f"
  }
 ]
