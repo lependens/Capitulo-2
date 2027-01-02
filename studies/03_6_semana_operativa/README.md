@@ -66,6 +66,8 @@ Calculando la disponibilidad solo con los días de O1 del mismo día de la seman
 3. **Revisiones:** O1 tiene semanas en las que la primera versión y la última difieren más de un 1 % (IB10: 20 % y 11 %). **Se aplica la regla: el servicio recalcula la semana pasada cuando SIAR revisa y lo indica.** Comprobado además (informativo): todas las revisiones reales de O1 llegaron antes de las 06:00 del lunes (las de IB10, unas 3 horas después del primer valor, hacia las 04:45), así que lo que se ve el lunes a las 06–08 h ya era el valor final en las 32 semanas-estación medidas. Recalcular no cuesta nada (la web rehace la semana en cada ejecución con la última captura) y cubre el caso de que en verano no sea así.
 4. Nada de esto cambia los resultados de los estudios anteriores.
 
+**Aplicación en la web:** PR #385 (fase 1b, abierto para que Josep lo revise). La web ya daba la media desde el 11-12; añade el umbral del 50 % para ayer y el aviso de recálculo.
+
 **Qué debe hacer la web, en una línea cada cosa:** semana pasada → media con lo publicado, calculada el lunes desde las 06:00; ayer → media si hay al menos la mitad de las estaciones, si no HGB-S0 hasta que llegue el dato; revisiones → recalcular con la última captura de SIAR y avisar del cambio.
 
 ## Comprobado y supuesto
