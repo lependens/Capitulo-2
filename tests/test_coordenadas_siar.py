@@ -27,7 +27,8 @@ CATALOGOS = ["config/stations.csv", "studies/06_andalucia_extremadura/data/catal
              "studies/07_validacion_externa/data/catalogo_estaciones.csv",
              "studies/06_4_prevision_peninsula/data/estaciones_064.csv", S10 + "catalogo_estaciones.csv",
              S10 + "catalogo_candidatas.csv", S10 + "catalogo_descarga.csv", S10 + "catalogo_parte_C.csv",
-             S10 + "estaciones_captura.csv"]
+             S10 + "estaciones_captura.csv"] + ["studies/11_aragon/data/" + n for n in (
+                 "catalogo_estaciones.csv", "catalogo_candidatas.csv", "catalogo_descarga.csv")]
 MALAS = {"CS12", "HU04", "HU06", "GC110", "V109"}
 
 

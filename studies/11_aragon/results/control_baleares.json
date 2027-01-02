@@ -1,0 +1,115 @@
+{
+  "control": "camino del estudio 06 (metadatos del catalogo SIAR + build_reference_from_raw) con las 9 estaciones de Baleares y su QA POST, 2020-2025, frente a data/reference/reference_2020_2025.csv",
+  "tolerancia_mm_dia": 0.005,
+  "rows_old": 19272,
+  "rows_new": 19272,
+  "only_old": 0,
+  "only_new": 0,
+  "pm_max_abs_diff": 3.205191956290321e-08,
+  "pm_nan_mismatch": 0,
+  "quality_status_mismatch": 0,
+  "bytes_identical_to_slice": null,
+  "ET0_HS_RA_V1_max_abs_diff": 3.704517048674916e-08,
+  "ET0_VALIANTZAS_V1_max_abs_diff": 3.156586592112376e-08,
+  "ET0_HG_RS_V1_max_abs_diff": 0.0,
+  "EtPMon_max_abs_diff": 0.0,
+  "evaluated_PM_mismatch": 0,
+  "observation_status_mismatch": 0,
+  "pass": true,
+  "metadatos_catalogo_vs_capitulo1": {
+    "IB01": {
+      "lat_catalogo": 39.01,
+      "lat_capitulo1": 39.01,
+      "alt_catalogo": 120.0,
+      "alt_capitulo1": 120.0,
+      "igual": true
+    },
+    "IB02": {
+      "lat_catalogo": 39.683611,
+      "lat_capitulo1": 39.683611111111105,
+      "alt_catalogo": 78.0,
+      "alt_capitulo1": 78.0,
+      "igual": true
+    },
+    "IB03": {
+      "lat_catalogo": 39.545833,
+      "lat_capitulo1": 39.545833333333334,
+      "alt_catalogo": 79.0,
+      "alt_capitulo1": 79.0,
+      "igual": true
+    },
+    "IB04": {
+      "lat_catalogo": 39.562222,
+      "lat_capitulo1": 39.56222222222222,
+      "alt_catalogo": 8.0,
+      "alt_capitulo1": 8.0,
+      "igual": true
+    },
+    "IB05": {
+      "lat_catalogo": 39.475278,
+      "lat_capitulo1": 39.47527777777778,
+      "alt_catalogo": 82.0,
+      "alt_capitulo1": 82.0,
+      "igual": true
+    },
+    "IB06": {
+      "lat_catalogo": 39.802778,
+      "lat_capitulo1": 39.80277777777778,
+      "alt_catalogo": 4.0,
+      "alt_capitulo1": 4.0,
+      "igual": true
+    },
+    "IB08": {
+      "lat_catalogo": 40.003611,
+      "lat_capitulo1": 40.00361111111111,
+      "alt_catalogo": 40.0,
+      "alt_capitulo1": 40.0,
+      "igual": true
+    },
+    "IB10": {
+      "lat_catalogo": 39.551111,
+      "lat_capitulo1": 39.551111111111105,
+      "alt_catalogo": 30.0,
+      "alt_capitulo1": 30.0,
+      "igual": true
+    },
+    "IB11": {
+      "lat_catalogo": 38.726944,
+      "lat_capitulo1": 38.72694444444445,
+      "alt_catalogo": 7.0,
+      "alt_capitulo1": 7.0,
+      "igual": true
+    }
+  },
+  "build": {
+    "capitulo1_git_sha": "759100ed0861daee530f51a549804eb41dff3fb1",
+    "siar_science_version": "0.1.0",
+    "raw_subdir": "datos_siar_v3",
+    "raw_files_sha256": {
+      "IB01_datos_completos.csv": "7776a879a90cbb37e4f2c2b90a1ec94e47e69b3ffd6239620063f2873256e2a8",
+      "IB02_datos_completos.csv": "77c6a044a1f32b12b826762fe8d1a0ed7f79156038a0e9b70dfc22915c9e8753",
+      "IB03_datos_completos.csv": "5a670c54d12822160289f090437f44784f26904f9422c4f38fd2aa363e06b22b",
+      "IB04_datos_completos.csv": "ef82d7bb5ec69cb8549af7641dfe53a04eb178241799227624d79770b9fbe06a",
+      "IB05_datos_completos.csv": "e097a44ce727273d9888450213153707176b9b4aa262d8f36636a7c85aaece80",
+      "IB06_datos_completos.csv": "b9abde0948f460e008ede7ea09881adadfb17801760fa4bf974e953673c71641",
+      "IB08_datos_completos.csv": "eb2c06d7818302161a37a88f0558a335dd0058041cc5bfba3f922ed791ecd7a7",
+      "IB10_datos_completos.csv": "1a96a9c012021aac2432c8106dbcd98ae98adfd21c0fb2be6bd1efeb47ce2f12",
+      "IB11_datos_completos.csv": "fa45c75a01b4ce16c44d3ca893c02bce276a9cb578c4d0ca92484efc85a08881"
+    },
+    "quality_status_by_station": {
+      "IB01": "WARN",
+      "IB02": "WARN",
+      "IB03": "WARN",
+      "IB04": "WARN",
+      "IB05": "WARN",
+      "IB06": "WARN",
+      "IB08": "WARN",
+      "IB10": "WARN",
+      "IB11": "WARN"
+    },
+    "rows": 19272,
+    "combined_csv": "classical-baselines_control_baleares_2020-01-01_2025-12-31.csv",
+    "combined_csv_sha256": "6c6a576dfa40891284a6a14942a81cf2468add317359d521ebc7e98a1c7c0c4e"
+  },
+  "qa_post_sha256": "e444cebf4165939c24cb0e9c132b241363bb60b0808e4403e1cf2ac33bd6be7d"
+}

@@ -1,0 +1,19 @@
+{
+  "regla": "thresholds_v11.json, stations.inclusion, sin cambios",
+  "capitulo1_commit": "759100ed0861daee530f51a549804eb41dff3fb1",
+  "raw_subdir": "datos_siar_v3",
+  "siar_science_version": "0.1.0",
+  "n_candidatas": 48,
+  "n_incluidas": 48,
+  "papel": "confirmatoria",
+  "HU11_en_datos": true,
+  "HU11_incluida": true,
+  "candidatas_no_incluidas": {},
+  "sha256": {
+    "estaciones_incluidas.csv": "4651929eca12b3a87c666db74edd534dcce8f2e99c8e5a6e712fd2424ec0af69",
+    "catalogo_descarga.csv": "6f58ede473c0e55bc621682900b6a922cccd4ac704eb233a071cbd3c35d3980d",
+    "catalogo_candidatas.csv": "6f58ede473c0e55bc621682900b6a922cccd4ac704eb233a071cbd3c35d3980d",
+    "conteos_pm_validos.csv": "4b6ea26a1e7e1e4d99b1f192c1a63aef2aece33469d756065895561bd0d013fa",
+    "qa_automatico.csv": "7e11c05210de3b916bbdd4af55cacfa9c8925c32c680ea9e50ef769ef680ce22"
+  }
+}
