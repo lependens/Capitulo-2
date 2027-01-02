@@ -7,7 +7,8 @@ name: estudio064-openmeteo
 #   - tope de 7.000 llamadas ponderadas por dia UTC (3.000 por hora), descontando lo ya gastado ese dia y sin pasar
 #     de medianoche: con la web (~1.660/dia) ningun dia pasa de 9.000 (regla del director, 2026-12-17);
 #   - primero best_match (completo el 2026-12-28); ecmwf_ifs025, que es solo informativo, espera a la lluvia del 05.3 y a
-#     las partes A, B y C del estudio 10 (Josep, 2026-12-28), y comparte con ellos el presupuesto del dia;
+#     las partes A, B y C del estudio 10 (Josep, 2026-12-28) y al estudio 11, y comparte con ellos el presupuesto
+#     del dia;
 #   - crudos como .tar en la release datos-06-4; en git solo el manifiesto y data/assets.csv (SHA256).
 # Total previsto: ~85.500 llamadas ponderadas (754 trozos estacion-anio), ~12 dias.
 
@@ -28,7 +29,7 @@ concurrency:
 env:
   D: studies/06_4_prevision_peninsula
   D7: studies/07_validacion_externa
-  D10: studies/10_mas_regiones
+  D11: studies/11_aragon   # su openmeteo.py envuelve el del 10
   GH_TOKEN: ${{ github.token }}
   PYTHONPATH: src
   TOPE: "7000"
@@ -56,8 +57,8 @@ jobs:
             N=$(python $D/datos064.py pendientes --producto $P)
             echo "$P: $N trozos pendientes ($(python $D/datos064.py peso --producto $P) llamadas ponderadas)"
             if [ "$N" != "0" ] && [ "$P" = "previous_runs_ifs025" ]; then
-              A=$(python $D10/openmeteo.py delante-del-ifs)
-              if [ "$A" != "0" ]; then echo "antes van $A trozos del 05.3 y del 10: hoy no se descarga"; break; fi
+              A=$(python $D11/openmeteo.py delante-del-ifs)
+              if [ "$A" != "0" ]; then echo "antes van $A trozos del 05.3, del 10 y del 11: hoy no se descarga"; break; fi
             fi
             if [ "$N" != "0" ]; then echo "producto=$P" >> "$GITHUB_OUTPUT"; exit 0; fi
           done
@@ -67,7 +68,7 @@ jobs:
         env:
           P: ${{ steps.p.outputs.producto }}
         run: |
-          PRESUPUESTO=$(python $D10/openmeteo.py presupuesto --tope "$TOPE" --por-hora "$POR_HORA")   # comun con el 05.3 y el 10
+          PRESUPUESTO=$(python $D11/openmeteo.py presupuesto --tope "$TOPE" --por-hora "$POR_HORA")   # comun con el 05.3, el 10 y el 11
           echo "presupuesto de hoy: $PRESUPUESTO"
           if [ "$PRESUPUESTO" -lt 500 ]; then echo "poco margen hoy: se deja para manana"; exit 0; fi
           mkdir -p "$D/data/raw_om"

@@ -1,6 +1,6 @@
 # Estudio 11: Aragón a ciegas
 
-Estado: **EN EJECUCIÓN** (lista de estaciones publicada el 2027-01-02; sin ningún cálculo de error). Criterios congelados el 2026-12-29 (PR #341): [`config/thresholds_v11.json`](../../config/thresholds_v11.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN EJECUCIÓN** (lista publicada y código listo el 2027-01-02; falta Open-Meteo; ningún error de Aragón calculado). Criterios congelados el 2026-12-29 (PR #341): [`config/thresholds_v11.json`](../../config/thresholds_v11.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -91,6 +91,34 @@ Código: [`datos.py`](datos.py) (catálogo), [`referencia.py`](referencia.py) (e
 Lista: [`data/estaciones_incluidas.csv`](data/estaciones_incluidas.csv), SHA256 `4651929eca12b3a87c666db74edd534dcce8f2e99c8e5a6e712fd2424ec0af69`. Los demás, en `data/lista.manifest.json`. La PM se calculó **fuera del repo** y no se ha abierto.
 
 **Incidente declarado (2027-01-02).** Antes de publicar la lista, al mirar el formato de los ficheros crudos, el chat de ejecución imprimió 6 filas completas, que incluyen `EtPMon`: HU11 (1 y 2-1-2004, 2 y 3-7-2025) y Z02 (1 y 2-1-2004). La regla del estudio dice que no se mira. No puede haber cambiado la lista (sale de una regla automática y entran las 48) ni los criterios (congelados el 29-12).
+
+### Fase 2: código, probado antes de tener datos (2027-01-02)
+
+| Fichero | Qué hace |
+|---|---|
+| [`openmeteo.py`](openmeteo.py) y `estudio11_openmeteo.yml` | descarga: 335 trozos, ~8.540 llamadas; solo empieza cuando el 10 acaba su parte C |
+| [`run.py`](run.py) | `preparar`, `reproducir`, `cortes` y `a`. Importa el código del 10, 07 y 06, sin copiarlo |
+| [`verificar.py`](verificar.py) | segunda cuenta de la cifra principal, sin ese código |
+
+| Prueba | Resultado |
+|---|---|
+| M\* en Murcia y Castilla-La Mancha | **8,61 % y 9,67 %**, idéntico al 07 (`results/reproduce_07.json`) |
+| Filas de entrenamiento de M\* | 136.933, las de su ficha; su percentil 99 de viento es 6,8 m/s |
+| Cadena entera con datos inventados (copias con ruido de Murcia y CLM) | corre, y `verificar.py` da las mismas cifras |
+
+**Lo que el JSON no fijaba** está en el docstring de `run.py` (D1–D12), escrito antes de ver ninguna ET0 de Aragón. Lo que más conviene saber:
+
+- Un día solo cuenta si **todos** los métodos tienen valor, para compararlos sobre los mismos días.
+- PM con el viento corregido usa las 126 estaciones que dice el JSON; el 07 usó 127.
+- Se mira si una o dos estaciones cambian algún veredicto, probando a quitar cada una y cada pareja.
+
+**Cambios en ficheros de otros estudios:** `estudio064_openmeteo.yml` ahora espera también al 11, y `10_mas_regiones/subir.sh` admite la carpeta como segundo argumento.
+
+Al terminar la descarga, en este orden:
+
+1. `run.py cortes`, y los cortes de viento a `main` (antes de calcular errores; `a` lo exige).
+2. La PM de las estaciones del 06, 07, 10 y 11, fuera del repo, con Capitulo-1 en `759100e`.
+3. `run.py preparar --pm06 … --pm07 … --pm10 … --pm11 … --work …`, después `a` y `verificar.py`.
 
 ## Lo que no hace
 

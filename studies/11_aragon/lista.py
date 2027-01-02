@@ -6,7 +6,8 @@ Regla de thresholds_v11.json (stations.inclusion), literal: al menos 3 anios con
 QA distinto de FAIL y sin las 'bajo plastico'. Con menos de 20 estaciones el estudio pasa a descriptivo. Usa las
 funciones de lista.py del 10. Lee solo recuentos de dias validos y estados de QA, nunca valores de PM.
 Escribe en data/: estaciones_incluidas.csv, catalogo_descarga.csv (lo que se pide a Open-Meteo), conteos_pm_validos.csv,
-qa_automatico.csv y lista.manifest.json (SHA256 y commit de Capitulo-1).
+qa_automatico.csv y lista.manifest.json (SHA256 y commit de Capitulo-1). El manifiesto lleva tambien el SHA256 de la PM
+y de las entradas SIAR, que se quedan fuera del repo: run.py comprueba que usa las mismas.
 """
 from __future__ import annotations
 
@@ -74,6 +75,7 @@ def main(argv=None):
     man = {"regla": "thresholds_v11.json, stations.inclusion, sin cambios",
            "capitulo1_commit": info["capitulo1_git_sha"], "raw_subdir": info["raw_subdir"],
            "siar_science_version": info["siar_science_version"],
+           "pm_fuera_del_repo": {n: l06.sha256(a.build.parent / n) for n in ("reference_11.csv", "siar_inputs_11.csv")},
            "n_candidatas": len(cat), "n_incluidas": len(inc),
            "papel": "confirmatoria" if len(inc) >= MIN_ARA else "descriptiva",
            "HU11_en_datos": any(r["station_code"] == BAJA_PEDIDA_APARTE and r["qa_status"] != "AUSENTE" for r in qa),
