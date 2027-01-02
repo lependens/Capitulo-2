@@ -289,4 +289,4 @@ Decisiones:
 
 ## C. Valenciana y Aragón (preparadas el 2027-01-02, APAGADAS)
 
-Estaciones, rejilla, cálculo, textos ES y CA y captura SIAR, sin ninguna cifra de error porque no se ha medido (estudios 10 y 11). Datos, gasto y pasos para encender: [`ACTIVAR_CV_ARAGON.md`](ACTIVAR_CV_ARAGON.md).
+Estaciones, rejilla, cálculo, textos ES y CA y captura SIAR. La C. Valenciana ya lleva la cifra del estudio 10 (8,3 % semanal), su media histórica y el workflow (`CV_ACTIVA`, solo detrás de Murcia y CLM); la previsión y la lluvia, sin error conocido. Aragón sigue sin ninguna cifra porque no se ha medido (estudio 11). Datos, gasto y pasos para encender: [`ACTIVAR_CV_ARAGON.md`](ACTIVAR_CV_ARAGON.md).

@@ -1,5 +1,5 @@
 {
- "que": "Comunitat Valenciana: M* del 06.1 sin reentrenar + IDW; APAGADA, error sin medir (estudio 10)",
+ "que": "Comunitat Valenciana: M* del 06.1 sin reentrenar + IDW; APAGADA, error medido en el estudio 10",
  "zona": "comunitat_valenciana",
  "nombre": "Comunitat Valenciana",
  "m_estrella": {
@@ -44,13 +44,21 @@
   "como": "media entre estaciones del coeficiente mensual sum(x*y)/sum(x^2) (lc.ahc_by_station + mean_coefs) con el pool limpio, 2017-2019",
   "nota": "de Andalucia y Extremadura, transferido: no ha visto estas estaciones"
  },
- "error_et0": null,
+ "error_et0": {
+  "valor_pct": 8.3,
+  "metrica": "MAE de la suma semanal, % de la ET0 semanal media",
+  "metodo": "media_MSTAR",
+  "periodo": "2020-2025",
+  "estudio": "10",
+  "estaciones": 56,
+  "mae_sem_pct": 8.30866429358282
+ },
  "dominio": {
   "altitud_min_m": 0.0,
   "altitud_max_m": 746.0,
   "radio_comprobado_km": 0,
   "estaciones_sobre_800_m": [],
-  "regla": "altitudes de las estaciones de la zona; el error no se ha medido en ningun punto"
+  "regla": "altitudes de las estaciones de la zona; fuera, sin error conocido"
  },
  "grupos": {
   "metodo": "ninguno: M* no ha visto estas estaciones",

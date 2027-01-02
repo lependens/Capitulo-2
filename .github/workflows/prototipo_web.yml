@@ -149,10 +149,25 @@ jobs:
         run: |
           python prototipo_web/semanal_zonas.py descargar || true
           python prototipo_web/semanal_zonas.py calcular
+      # C. Valenciana (comprobada por el estudio 10): preparada, SIN activar. Solo detras de Murcia y CLM
+      # (MURCIA_CLM_ACTIVA = si) y con CV_ACTIVA = si. No descarga en la primera ejecucion del dia, para no juntar las
+      # dos en la misma hora de Open-Meteo (289 llamadas al dia). Antes hace falta su captura SIAR en el servidor.
+      - name: C. Valenciana - descargar y calcular
+        if: ${{ !inputs.solo_desplegar && vars.MURCIA_CLM_ACTIVA == 'si' && vars.CV_ACTIVA == 'si' && github.event.schedule != '15 5 * * *' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          PYTHONPATH: src
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python prototipo_web/semanal_zonas.py descargar --zona comunitat_valenciana || true
+          python prototipo_web/semanal_zonas.py calcular --zona comunitat_valenciana
       - name: Zonas nuevas - pagina y marcador (desde el registro)
         continue-on-error: true
         env:
           PYTHONPATH: src
+          MURCIA_CLM_ACTIVA: ${{ vars.MURCIA_CLM_ACTIVA }}
+          CV_ACTIVA: ${{ vars.CV_ACTIVA }}
         run: |
           python prototipo_web/semanal_zonas.py pagina
           python prototipo_web/semanal_zonas.py marcador
@@ -172,8 +187,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for z in murcia castilla_la_mancha; do git add "prototipo_web/site/data/$z" 2>/dev/null || true; done
-          git commit -m "data: registro de Murcia y Castilla-La Mancha $(date -u +%F)" || exit 0
+          for z in murcia castilla_la_mancha comunitat_valenciana; do git add "prototipo_web/site/data/$z" 2>/dev/null || true; done
+          git commit -m "data: registro de las zonas nuevas $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 10

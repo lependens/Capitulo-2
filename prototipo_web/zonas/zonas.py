@@ -10,16 +10,18 @@ Mismo modelo que Andalucia y Extremadura: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR
   error conocido (fuera_alto, fuera_bajo), tambien cerca de una estacion.
 - M* no ha visto ninguna estacion de estas zonas: en el marcador, «sin la estacion» es el propio M* y la IDW sin ella.
 
-NUEVAS (2027-01-02, APAGADAS): C. Valenciana y Aragon. Error SIN MEDIR (estudios 10 y 11): ninguna cifra, y no se
-calcula media historica ni ninguna ET0 de sus estaciones. Estaciones, solo por metadatos (catalogo de la captura del 10):
+NUEVAS (2027-01-02, APAGADAS): C. Valenciana y Aragon. Estaciones, solo por metadatos (catalogo de la captura del 10):
 C. Valenciana, las activas de la lista publicada del 10; Aragon, las candidatas activas de thresholds_v11.json (la lista
-final del 11 puede quedarse en menos). La receta (0,5 x M* + 0,5 x IDW con las redes de «red») es la que miden esos
-estudios; si la regla A4 elige otra cosa, se cambia antes de encender.
+final del 11 puede quedarse en menos). La receta es 0,5 x M* + 0,5 x IDW con las redes de «red».
+- C. Valenciana: «comprobada» por el estudio 10, parte A (regla A1: media_MSTAR, 8,3 % semanal, 2020-2025, 56 estaciones),
+  con media historica 2004-2019. Prevision y lluvia, sin error conocido. Apagada: solo detras de Murcia y CLM.
+- Aragon: error SIN MEDIR (estudio 11): ninguna cifra, ni media historica, ni ninguna ET0 de sus estaciones.
 
     python prototipo_web/zonas/zonas.py ficha            # zonas/<zona>.json desde el 07 (una vez)
     python prototipo_web/zonas/zonas.py ficha-nuevas     # las de C. Valenciana y Aragon (solo metadatos)
     python prototipo_web/zonas/zonas.py rejilla ZONA     # datos/rejilla_<zona>.csv (en Actions: red y rasterio)
     python prototipo_web/zonas/zonas.py clima PM07       # datos/clima_<zona>.json (una vez; reference_07.csv)
+    python prototipo_web/zonas/zonas.py clima-cv PM10    # la de la C. Valenciana (una vez; reference_10.csv)
 """
 from __future__ import annotations
 
@@ -47,7 +49,8 @@ ZONAS = {
 # ademas de las de Andalucia y Extremadura (las redes de thresholds_v10 y v11).
 NUEVAS = {
     "comunitat_valenciana": {"nombre": "Comunitat Valenciana", "prefijos": ("A", "CS", "V"), "variable": "CV_ACTIVA",
-                             "estudio": "10", "provincias": {"Alicante", "Castellón", "Valencia"},
+                             "estudio": "10", "despues_de": "MURCIA_CLM_ACTIVA",
+                             "provincias": {"Alicante", "Castellón", "Valencia"},
                              "bbox": (-1.6, 37.8, 0.6, 40.8),
                              "red": ("murcia", "castilla_la_mancha", "comunitat_valenciana")},
     "aragon": {"nombre": "Aragón", "prefijos": ("HU", "TE", "Z"), "variable": "ARAGON_ACTIVA",
@@ -128,19 +131,33 @@ def estaciones_nuevas(zona):
             for r in sorted(filas, key=lambda r: r["station_code"])}
 
 
+def error_del_10():
+    """El error que publica el estudio 10, parte A, para la C. Valenciana. Se para si la regla no fuera la que se sirve."""
+    j = json.loads((D10.parent / "results/a_interpretation.json").read_text(encoding="utf-8"))
+    r = j["regla"]
+    if (r["estado"], r["metodo_servido"]) != ("comprobada", "MEDIA"):
+        raise SystemExit(f"el 10 dice {r['estado']} con {r['metodo_servido']}: revisar la receta antes de poner cifra")
+    return {"valor_pct": round(r["mae_semanal_pct_servido"], 1), "metrica": "MAE de la suma semanal, % de la ET0 semanal media",
+            "metodo": "media_MSTAR", "periodo": "2020-2025", "estudio": "10", "estaciones": j["n_estaciones"],
+            "mae_sem_pct": r["mae_semanal_pct_servido"]}
+
+
 def cmd_ficha_nuevas():
     ae = json.loads(FICHA_AE.read_text(encoding="utf-8"))
     for zona, z in NUEVAS.items():
         est = estaciones_nuevas(zona)
         alt = [v["alt"] for v in est.values()]
+        err = error_del_10() if z["estudio"] == "10" else None
+        como = f"error medido en el estudio {z['estudio']}" if err else f"error sin medir (estudio {z['estudio']})"
         doc = {
-            "que": f"{z['nombre']}: M* del 06.1 sin reentrenar + IDW; APAGADA, error sin medir (estudio {z['estudio']})",
+            "que": f"{z['nombre']}: M* del 06.1 sin reentrenar + IDW; APAGADA, {como}",
             "zona": zona, "nombre": z["nombre"], "m_estrella": ae["m_estrella"], "entorno": ae["entorno"],
             "ahc_mensual": {**ae["ahc_mensual"], "nota": "de Andalucia y Extremadura, transferido: no ha visto estas estaciones"},
-            "error_et0": None,
+            "error_et0": err,
             "dominio": {"altitud_min_m": min(alt), "altitud_max_m": max(alt), "radio_comprobado_km": 0,
                         "estaciones_sobre_800_m": sorted(c for c, v in est.items() if v["alt"] > 800),
-                        "regla": "altitudes de las estaciones de la zona; el error no se ha medido en ningun punto"},
+                        "regla": "altitudes de las estaciones de la zona; " + ("fuera, sin error conocido" if err else
+                                                                              "el error no se ha medido en ningun punto")},
             "grupos": {"metodo": "ninguno: M* no ha visto estas estaciones", "por_estacion": {c: 0 for c in est}},
             "estaciones": est,
         }
@@ -167,6 +184,20 @@ def ruta_clima(zona):
     return WEB / "datos" / f"clima_{zona}.json"
 
 
+def cmd_clima_cv(pm10):
+    """Lo mismo para la C. Valenciana, con la PM del 10 (referencia.py calcular, fuera del repo)."""
+    sys.path.insert(0, str(ROOT / "src"))
+    S = modulo("prototipo_semanal", WEB / "semanal.py")
+    ref = Path(pm10) / "reference_10.csv"
+    clim = S.climatologia_iso(ref)
+    zona = "comunitat_valenciana"
+    c = {s: clim[s] for s in ficha(zona)["estaciones"]}
+    ruta_clima(zona).write_text(json.dumps(
+        {"que": "media diaria de ET0_PM_FAO56_V1 por semana ISO, 2004-2019 (10, referencia.py calcular)",
+         "sha256_referencia": hashlib.sha256(ref.read_bytes()).hexdigest(), "clima": c}, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(zona, len(c), "estaciones con media historica")
+
+
 def cmd_clima(pm07):
     """Media diaria por semana ISO 2004-2019 de la PM del 07 (referencia.py calcular, fuera del repo)."""
     sys.path.insert(0, str(ROOT / "src"))
@@ -191,5 +222,7 @@ if __name__ == "__main__":
         cmd_rejilla(a[1])
     elif len(a) == 2 and a[0] == "clima":
         cmd_clima(a[1])
+    elif len(a) == 2 and a[0] == "clima-cv":
+        cmd_clima_cv(a[1])
     else:
         raise SystemExit(__doc__)
