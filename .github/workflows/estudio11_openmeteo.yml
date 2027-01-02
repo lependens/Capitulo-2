@@ -1,0 +1,83 @@
+name: estudio11-openmeteo
+
+# Estudio 11: Open-Meteo archive de las 48 estaciones de Aragon (2020-01-01..2026-10-31, ~8.600 llamadas ponderadas),
+# con el mismo comando backfill que el 10.
+#   - Cola: lluvia del 05.3, 10 A y B, 10 C, este estudio y ecmwf_ifs025 del 06.4. Hasta que acabe lo de delante, no
+#     pide nada.
+#   - Tope: el vigente en estudio10_openmeteo.yml (TOPE y POR_HORA), menos lo gastado hoy por el 06.4, el 05.3, el 10
+#     y este estudio.
+#   - Crudos como .tar en la release datos-11-om; en git, manifiesto y SHA256.
+# No lee ninguna ET0 de SIAR. Al cerrar el estudio se quita el cron.
+
+on:
+  schedule:
+    - cron: "47 8 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [estudio11-openmeteo]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio06-descarga   # nunca a la vez que las descargas del 06.4, el 05.3 y el 10
+  cancel-in-progress: false
+
+env:
+  D: studies/11_aragon
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
+
+jobs:
+  openmeteo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # si ha esperado en la cola, con lo ultimo de los demas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Turno
+        id: t
+        run: |
+          P=$(python $D/openmeteo.py turno)   # asignado aparte: si falla, falla el paso
+          echo "producto=$P" >> "$GITHUB_OUTPUT"
+      - name: Descargar (presupuesto diario)
+        if: steps.t.outputs.producto != ''
+        run: |
+          mkdir -p "$D/data/raw_om"
+          python $D/openmeteo.py lista > _antes.txt
+          HOY=$(python $D/openmeteo.py presupuesto)
+          POR_HORA=$(sed -n 's/^  POR_HORA: "\([0-9]*\)"$/\1/p' .github/workflows/estudio10_openmeteo.yml)
+          echo "presupuesto de hoy: $HOY (a $POR_HORA por hora)"
+          if [ "$HOY" -lt 500 ]; then echo "poco margen hoy: se deja para manana"; exit 0; fi
+          python -m openmeteo_et0 backfill $(python $D/openmeteo.py args) --raw-dir "$D/data/raw_om" \
+            --max-weight "$HOY" --hourly-weight "$POR_HORA" --pause 4 || echo "hubo descargas fallidas: se reintentan manana"
+          python $D/openmeteo.py verificar --antes _antes.txt
+      - name: Guardar crudos y manifiesto
+        if: always() && steps.t.outputs.producto != ''
+        run: |
+          gh release view datos-11-om >/dev/null 2>&1 || gh release create datos-11-om --prerelease \
+            --title "Estudio 11: crudos de Open-Meteo" \
+            --notes "Crudos fuera de git. Manifiesto y SHA256 en studies/11_aragon/data/. Open-Meteo.com (CC BY 4.0)."
+          ASSET="openmeteo_archive_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/openmeteo.py empaquetar --antes _antes.txt --tar "$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" = "0" ]; then exit 0; fi
+          gh release upload datos-11-om "$ASSET"
+          bash studies/10_mas_regiones/subir.sh "data: estudio 11 Open-Meteo ($N crudos nuevos, CC BY 4.0)" "$D/data"
+      - name: Tabla diaria (cuando archive esta completo)
+        if: steps.t.outputs.producto == 'archive'
+        run: |
+          N=$(python $D/openmeteo.py pendientes)
+          if [ "$N" != "0" ]; then echo "faltan $N trozos: la tabla espera"; exit 0; fi
+          mkdir -p _tars
+          gh release download datos-11-om --pattern "openmeteo_archive_*.tar" --dir _tars --clobber
+          python $D/openmeteo.py comprobar --dir _tars
+          for t in _tars/*.tar; do tar -xf "$t" -C "$D/data/raw_om"; done
+          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_om"
+          python -m openmeteo_et0 build-processed --product archive --raw-dir "$D/data/raw_om" --out-dir "$D/data"
+          gzip -n -9 -f "$D/data/openmeteo_archive.csv"
+          bash studies/10_mas_regiones/subir.sh "data: estudio 11, tabla diaria de Open-Meteo archive (CC BY 4.0)" "$D/data"

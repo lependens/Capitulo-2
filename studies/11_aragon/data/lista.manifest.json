@@ -3,6 +3,10 @@
   "capitulo1_commit": "759100ed0861daee530f51a549804eb41dff3fb1",
   "raw_subdir": "datos_siar_v3",
   "siar_science_version": "0.1.0",
+  "pm_fuera_del_repo": {
+    "reference_11.csv": "257ec64b9b3bc59b00a9c476606957701c2d8c7c9b20157910ffc3f036a3d94a",
+    "siar_inputs_11.csv": "ef687b66b53040d08aebc0656796ee3eedd9fe166b6aa20a6757f39852d1c65f"
+  },
   "n_candidatas": 48,
   "n_incluidas": 48,
   "papel": "confirmatoria",
