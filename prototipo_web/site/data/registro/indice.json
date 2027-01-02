@@ -437,5 +437,22 @@
    "IB11"
   ],
   "sha256": "cae088f674365fb83ae0f9de38f3e430a8296b0c8c2b3641d3733afd5c7c81c9"
+ },
+ {
+  "emision": "2027-01-02",
+  "fichero": "2027-01-02.json",
+  "puntos": 209,
+  "estaciones": [
+   "IB01",
+   "IB02",
+   "IB03",
+   "IB04",
+   "IB05",
+   "IB06",
+   "IB08",
+   "IB10",
+   "IB11"
+  ],
+  "sha256": "bb68400408ede3a7e42cdcda77cc9b7a465e4cc4c0583c928d355c606043f042"
  }
 ]
