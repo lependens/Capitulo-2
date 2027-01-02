@@ -1,0 +1,69 @@
+{
+ "_comment": "Criterios del estudio 15: ¿conviene un modelo por comunidad, por clima o por altura, o uno con todas las estaciones? Se congelan al fusionar el PR que los crea, ANTES de calcular nada y ANTES de que nadie abra la ET0 de Aragón, Navarra y Castilla y León. Idea de Josep (2027-01-02).",
+ "version": "15",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "questions": {
+  "P1": "¿Es mejor un modelo hecho con la propia comunidad que M*, hecho con Andalucía y Extremadura?",
+  "P2": "De los modelos que se pueden usar en una región nueva (todas las estaciones, por clima, por altura o con las más parecidas), ¿cuál es el mejor?",
+  "P3": "¿Gana ese a M* en regiones que nadie ha mirado?"
+ },
+ "known_before": {
+  "07_1": "Con la receta de M*, el modelo propio empata con M* en Castilla-La Mancha y Murcia. En Galicia (4 estaciones) gana claramente el propio",
+  "10": "En la C. Valenciana, M* da 10,5 % de error semanal; un modelo más amplio (con Murcia y Castilla-La Mancha) da 11,6 %, peor. La red sola, 7,8 %; la media que se sirve, 8,3 %",
+  "altitude": "La altura no manda igual en todas partes: en Castilla-La Mancha M* falla más por encima de 800 m, pero en la C. Valenciana falla más por debajo de 200 m (11,2 %) que por encima de 500 m (6,5 %, 4 estaciones). Meter la altitud como dato del modelo ya falló (06.1, 07)",
+  "consequence": "El periodo 2020-2025 de estas 251 estaciones ya se ha mirado. Aquí solo se usa como segunda lectura"
+ },
+ "stations_phase_1": {
+  "list": "126 de Andalucía y Extremadura (lista limpia del 06.1, sin J01), 29 de Murcia, 40 de Castilla-La Mancha y 56 de la C. Valenciana (listas publicadas del 07 y del 10): 251",
+  "excluded": "Baleares (tiene su modelo), Galicia (estudio 12) y toda estación de Aragón, Navarra, Castilla y León y Madrid. El código se niega a leer su PM"
+ },
+ "recipe": "La de M* en todos: HGB-S0 sin altitud ni coordenadas, filas de 2017-2019, con los hiperparámetros de la ficha de M*. Lo único que cambia es qué estaciones entrenan. No se buscan hiperparámetros",
+ "candidates": {
+  "M_AE": "REFERENCIA. Andalucía y Extremadura: la receta de M*. Fuera de allí es el propio M*",
+  "LOCAL": "Solo las estaciones de la misma comunidad (Andalucía, Extremadura, Murcia, Castilla-La Mancha, C. Valenciana)",
+  "GRAN_ZONA": "Sur (Andalucía y Extremadura), Este (C. Valenciana y Murcia) y Centro (Castilla-La Mancha). Solo aporta algo nuevo en el Este",
+  "NACIONAL": "Las 251",
+  "CLIMA": "Tres grupos por el clima que da Open-Meteo en 2017-2019, sin usar la ET0 de SIAR: k-medias (k = 3, semilla 20261126, 50 inicios) con medias tipificadas de temperatura, amplitud anual, rango diurno, humedad, viento y radiación. Una estación nueva va al grupo de centro más cercano",
+  "ALTURA": "Tres grupos: menos de 200 m, de 200 a 500 m y 500 m o más",
+  "PARECIDAS": "Para cada estación evaluada, las 60 más parecidas en las mismas seis medidas de clima. Se ajusta un modelo por bloque evaluado, con las 60 más cercanas al centro de ese bloque"
+ },
+ "minimum_group": "Un grupo con menos de 20 estaciones para entrenar usa NACIONAL, y se dice. En LOCAL no: se ajusta con las que haya y se marca",
+ "phase_1": {
+  "folds": "Bloques de estaciones vecinas: k-medias con las coordenadas dentro de cada comunidad, un bloque por cada 10 estaciones (redondeado, mínimo 2), semilla 20261126. Se esconde un bloque entero en todos los candidatos. Así el modelo propio no juega con ventaja por tener a la vecina",
+  "selection_data": "Solo 2017-2019, en las estaciones escondidas",
+  "metric": "MAE de la suma semanal en % (semanas completas) del modelo SOLO, sin la red. Se calcula por comunidad y se promedian las cinco con el mismo peso",
+  "P1_rule": "Por comunidad: «conviene el modelo propio» si LOCAL mejora a M_AE en 0,5 puntos o más y el IC 95 % jerárquico queda por debajo de 0. «Empatan» si el IC 90 % jerárquico cabe entre -0,5 y +0,5 puntos. En otro caso, «no se puede decir». En Andalucía y Extremadura se informa sin regla",
+  "P2_rule": "FINALISTA = el de menor error medio entre NACIONAL, CLIMA, ALTURA y PARECIDAS. LOCAL y GRAN_ZONA no pueden serlo: no existen para una región sin datos",
+  "second_reading": "Los mismos candidatos en 2020-2025 y en enero-octubre de 2026, con las estaciones escondidas. Descriptivo: no cambia al finalista",
+  "freeze": "El FINALISTA se ajusta con las 251 y se sube a main con su SHA256 y la regla para asignar estaciones nuevas"
+ },
+ "phase_2_blind": {
+  "when": "Después de cerrar los estudios 11 y 13. No cambia sus reglas ni las cifras que publiquen",
+  "condition": "El FINALISTA tiene que estar en main ANTES de que se abra la ET0 de cada región. Una región abierta antes no cuenta en el examen: se informa aparte",
+  "stations": "Las incluidas de Aragón, Navarra y Castilla y León. Madrid, solo descriptiva",
+  "H15": "FINALISTA - M*, modelo solo, MAE semanal en % de 2020-2025, todas las estaciones juntas: mejora de 0,5 puntos o más y extremo superior del IC 95 % jerárquico por debajo de 0",
+  "minimum": "Al menos 40 estaciones sin abrir. Si no, descriptivo",
+  "also": "Por región, por altura (con atención a 800 m o más) y mezclado con la red"
+ },
+ "statistics": "Bootstrap jerárquico: estaciones y, dentro, meses. 2.000 réplicas, semilla 20261126. El de bloques estación-mes, al lado",
+ "interpretation_rule": {
+  "1": "H15 se cumple y, mezclado con la red, el FINALISTA no es peor que M* en la estimación: pasa a ser el modelo propuesto para regiones nuevas. Cambiarlo en la web lo decide Josep, y cada región necesita su propio error medido",
+  "2": "H15 no se cumple: se sigue con M* en las regiones nuevas",
+  "3": "Una comunidad con «conviene el modelo propio» lo usa en la web solo tras comprobarlo con datos que aún no existen (enero-septiembre de 2027) y con sus reglas escritas antes",
+  "4": "Nada de este estudio cambia hoy la web ni ninguna cifra publicada"
+ },
+ "informative": [
+  "Mezcla de cada candidato con la red (0,5 y 0,5), frente a la red sola: cerca de estaciones, la diferencia entre modelos se nota menos",
+  "ALTURA frente a M_AE en las estaciones de 800 m o más",
+  "En la C. Valenciana, error por debajo de 200 m con cada candidato",
+  "Qué estaciones caen en cada grupo de clima, con un mapa",
+  "LOCAL de Aragón, Navarra y Castilla y León: fase 3, con adenda propia cuando sus estudios estén cerrados"
+ ],
+ "second_count": "El error medio de los candidatos y el resultado de H15 se calculan otra vez con código aparte",
+ "limits": [
+  "Se prueban varios modelos a la vez: alguno puede ganar por suerte en la fase 1. Por eso decide la fase 2, a ciegas",
+  "Los grupos de clima salen de estaciones en zonas de riego: no representan la montaña",
+  "La PM de SIAR es la referencia, no una verdad sin error"
+ ],
+ "cost": "Ninguna llamada a Open-Meteo: las entradas ya están en el repo. Unos 200 ajustes pequeños de HGB"
+}
