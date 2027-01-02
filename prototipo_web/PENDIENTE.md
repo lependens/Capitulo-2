@@ -50,9 +50,7 @@ Detalle en el README, «Murcia y Castilla-La Mancha». No se activan hasta que a
 
 ## Servidor (Josep)
 
-- [ ] **Cuando O1 cumpla sus 28 días válidos (31-12 a partir de las 12:00, como pronto; el 28-12 llevaba 24 y SIAR estaba caído):** cambiar el cron horario de O1 por el diario de las 08:41 UTC (09:41 en Madrid). Los comandos están en `servidor/README.md`, en la sección «Verdad del marcador cuando acabe O1».
-  - El cron del servidor va en UTC (visto el 22-12); los comandos ya lo tienen en cuenta.
-  - Al día siguiente, comprobar que hay captura del día en `data/raw/siar_latencia/capturas/` y que el marcador la lee.
+- [x] **Cron de O1** (2-1-2027): O1 cerrado y la sonda **sigue cada hora**; no se pasa a una captura al día. Es la fuente SIAR de la web de Baleares y servirá para repetir O1 en verano (`ESTADO.md`, fila 4).
 - [x] **Capturas SIAR de la península incompletas del 15 al 21-12** (lo detectó el chat de revisión de capturas). Causa probable: más de 100 registros por minuto, porque SIAR devuelve todas las estaciones de la provincia y su contador por minuto está congelado desde el 14-12. Corregido el 21-12 (PR #275): una consulta por minuto, tramos de 70 registros como máximo, código HTTP en `consultas.csv`, repesca de huecos y barrido repartido entre los siete días. Comprobado el 22-12: 31 de 31 consultas con HTTP 200 en 30 minutos; repescados el 14, el 17 y el 18-12.
 - [ ] Desde el 15-12 SIAR no da datos de 12 estaciones de BA (BA08, BA101–106, BA203–206 y BA210) ni de 4 de CC (CC101, CC103–105), aunque la consulta de la provincia salga bien. Ver si vuelven.
 - [ ] Península: el 28-12 no hubo captura (SIAR caído) y el 27-12 falló el repaso semanal de H y MA (403, máximo por minuto). La consulta diaria cubre 3 días, así que el 27 debería entrar la noche del 28 al 29. Comprobarlo.

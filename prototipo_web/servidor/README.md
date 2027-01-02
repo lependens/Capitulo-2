@@ -71,33 +71,15 @@ crontab -l
 Si un lunes GitHub falla, la página se puede publicar a mano con lo de `salida/<fecha>/site` (copiando
 `site/data/` en una rama y abriendo un PR), o relanzando el workflow (Actions → prototipo-web → Run workflow).
 
-## Verdad del marcador cuando acabe O1 (no antes del 31-12-2026)
+## Verdad del marcador: la sonda O1 sigue cada hora (2-1-2027)
 
 El marcador («¿Cómo acertamos?») y los datos SIAR de las estaciones en la página leen la `EtPMon` de la sonda O1
-(`data/raw/siar_latencia/capturas/`), que ahora lanza cada hora en el minuto 41 el cron del servidor
-(`tools/siar_latency_server.py`). Cuando O1 tenga sus 28 días y se apague, hace falta seguir con **una captura ligera
-al día**. Es el mismo script, sin tocar nada, solo con otra frecuencia: cada ejecución pide `hoy−2..hoy` de las 9
-estaciones (9 consultas) y, la primera del día, el barrido `hoy−35..hoy−3` (unos 300 registros), que recoge las
-revisiones de SIAR. SIAR Sync no se modifica.
+(`data/raw/siar_latencia/capturas/`), que lanza cada hora en el minuto 41 el cron del servidor
+(`tools/siar_latency_server.py`, línea marcada `# O1_SONDA`).
 
-Comandos preparados (director, 16-12). **No ponerlos hasta que O1 tenga 28 días válidos:** el 31-12 a partir de las 12:00 como pronto, y más tarde si SIAR sigue caído (fila 4 de `ESTADO.md`). El servidor guarda
-el repo en `/home/josep/capitulo-2-sonda` y la línea horaria de O1 lleva la marca `# O1_SONDA`. Lo único que cambia es
-la frecuencia: el mismo script, el mismo bloqueo `flock` y las mismas credenciales.
-
-```bash
-timedatectl | grep "Time zone"                       # el cron va en UTC (visto el 22-12: 02:05 UTC = 03:05 en Madrid)
-crontab -l > ~/crontab.antes-O1-$(date +%F)          # copia de seguridad
-crontab -l | grep '# O1_SONDA$'                      # debe salir una sola línea, la horaria (minuto 41)
-crontab -l | sed -E '/# O1_SONDA$/{s/^41 \* \* \* \*/41 8 * * */; s/# O1_SONDA$/# SIAR_DIARIA_BALEARES (antes O1_SONDA)/}' | crontab -
-crontab -l                                           # comprobar: 41 8 * * * … siar_latency_server.py … # SIAR_DIARIA_BALEARES
-```
-
-Queda así (una captura al día a las 08:41 UTC, que son las 09:41 en Madrid en invierno y las 10:41 en verano, cuando SIAR ya tiene el día anterior; la primera del día hace también el
-barrido de revisiones `hoy−35..hoy−3`). La línea de la península (`# SIAR_PENINSULA`, 02:05) no se toca y SIAR Sync
-tampoco. Para volver atrás: `crontab ~/crontab.antes-O1-AAAA-MM-DD`.
-
-Después, en el chat del prototipo: comprobar al día siguiente que `data/raw/siar_latencia/capturas/` tiene la captura
-del día y que el marcador sigue leyendo la verdad.
+**No se cambia el cron.** O1 cerró el 2-1-2027 y la sonda **no se apaga**: es la fuente SIAR de la web de Baleares y
+servirá para repetir O1 en verano (`ESTADO.md`, fila 4). El plan anterior, pasarla a una captura al día, queda anulado:
+SIAR publica e incluso corrige datos a lo largo del día, y con una sola captura entrarían un día tarde.
 
 ## SIAR diario de Andalucía y Extremadura (península, 2026-12-12)
 
