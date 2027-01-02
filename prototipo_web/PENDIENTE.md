@@ -33,6 +33,8 @@ Detalle en el README, «Murcia y Castilla-La Mancha». No se activan hasta que a
 
 - [x] **Previsión de los días posteriores al domingo** (Josep, 2027-01-01): `dias_despues` y `et0_despues`. Sale de la descarga que ya se hace, sin llamadas nuevas. La usa Mi riego en «Los próximos 7 días».
 - [x] **Origen de la ET0 de cada día** (Josep, 2027-01-01): `et0_pasada_origen` y `semana_hoy_origen`. Sale del registro, sin llamadas nuevas.
+- [x] **Error del modelo solo** (Josep, 2027-01-02): `et0_solo_modelo` en `errores[]`, del 05.1 (Baleares) y del 06.1 (Andalucía y Extremadura). Para los días sin estaciones.
+- [ ] Lo mismo en Murcia (8,6 %) y Castilla-La Mancha (9,7 %), del 07 (M\* del 06.1), cuando estén sus regiones en `regiones.json`.
 
 ## Lluvia
 

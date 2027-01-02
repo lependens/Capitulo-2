@@ -93,6 +93,22 @@ class ContratoV1(unittest.TestCase):
         for k in mae.values():
             self.assertIn(f"{k:.1f} mm".replace(".", ","), app)
 
+    def test_error_solo_modelo_es_el_de_los_estudios(self):
+        """Añadido el 2027-01-02. En la peninsula se redondea como el de la media («aproximadamente el 9 %»)."""
+        import csv
+
+        def celda(f, campo, **q):
+            with open(ROOT / "studies" / f, encoding="utf-8") as h:
+                v, = [float(r[campo]) for r in csv.DictReader(h) if all(r[k] == x for k, x in q.items())]
+            return v
+        b = celda("05_1_lluvia_kc_dual/results/error_semanal_mae.csv", "mae_rel_pct", datos="2020-2025", scheme="F1_loso", periodo="semana", fuente="S0|HGB")
+        p = celda("06_1_limpieza_hgb/results/metrics.csv", "mae_semanal_pct", scope="principal_TEST", method="M_estrella")
+        for r, v in (("baleares", round(b, 1)), ("peninsula", round(p))):
+            e, = [x for x in self.conf[r]["errores"] if x["magnitud"] == "et0_solo_modelo"]
+            self.assertEqual(e["valor"], v)
+            for l in ("es", "ca"):
+                self.assertIn(f"{v} %".replace(".", ","), e["texto"][l])
+
     def test_regiones_y_ficheros_que_ya_se_publican(self):
         self.assertLessEqual({("baleares", "baleares.json"), ("peninsula", "peninsula.json")},
                              {(r["id"], r["fichero"]) for r in self.ix["regiones"]})
