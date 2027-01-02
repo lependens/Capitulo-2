@@ -1,0 +1,71 @@
+{
+ "_comment": "Criterios del estudio 14: ¿puede salir de nuestras capturas de ECMWF la ET0 de la semana pasada en Baleares, sin Open-Meteo? Se congelan al fusionar el PR que los crea (permiso de Josep, 2027-01-02), ANTES de que exista ningún día del examen y sin haber comparado nunca estas capturas con SIAR.",
+ "version": "14",
+ "status": "CONGELADO al fusionar el PR que lo crea",
+ "question": "Si cambiamos Open-Meteo por ECMWF en la semana pasada, ¿cuánto se pierde?",
+ "why": "Los datos abiertos de ECMWF son CC BY 4.0: permiten uso comercial citando la fuente y quitan la dependencia de Open-Meteo. No decide nada comercial",
+ "known_before": {
+  "phase_a_04": "Previsión semanal con el archivo ecmwf_ifs025 de Open-Meteo, 2024-2025: 9,0 % con HGB por horizonte y 10,4 % con coeficiente mensual (best_match: 8,1 % y 8,6 %)",
+  "check_done_2027_01_02": "Cálculo previo del director para fijar el margen, con predicciones YA publicadas de 2024-2025 (04 fase A, ecmwf_ifs025, L = 1; 03.2, F1), no con nuestras capturas: MAE semanal de la media con ECMWF 7,33 %, con Open-Meteo 6,84 %, IDW sola 7,76 % (787 semanas-estación). En una ventana parecida a la del examen, el extremo superior del IC 95 % de ECMWF menos Open-Meteo salió +1,24 (2024) y +1,73 puntos (2025)",
+  "not_seen": "Ninguna ET0 de nuestras capturas ECMWF se ha comparado con SIAR"
+ },
+ "test_window": {
+  "weeks": "Semanas de lunes a domingo, de la que empieza el 2027-01-04 a la que empieza el 2027-09-27 (39 semanas)",
+  "run_not_before": "2027-10-11",
+  "development_only": "Los días anteriores al 2027-01-04 solo sirven para probar que el código funciona. No se calcula ningún error con ellos",
+  "no_peeking": "No se calcula ningún error de ECMWF de la semana pasada antes de la fecha de ejecución. Sí se cuenta cada mes cuántos días faltan",
+  "week_counts_if": "Una semana-estación cuenta con los 7 días de PM válida, de ECMWF y de la estimación servida. Los tres métodos se comparan en las mismas semanas-estación",
+  "minimum": "Al menos 30 semanas, 20 de ellas de abril a septiembre, y 7 estaciones con 25 semanas cada una. Si no se llega, se alarga semana a semana hasta cumplirlo, como mucho hasta la que empieza el 2027-11-22. Si tampoco, sin veredicto"
+ },
+ "reference": "PM_FAO56_V1 de SIAR de las 9 estaciones de Baleares, con el mismo control que data/reference. J01 no interviene",
+ "ecmwf_day": {
+  "product": "ecmwf_ifs (0,25°), captura propia, procesada con src/openmeteo_et0/ecmwf_daily.py sin cambios",
+  "run_for_day_d": "La pasada de las 12z del día d-1, que cubre entero el día d (L = 1). Si falta, la de las 00z de d-1 (también L = 1). Si faltan las dos, el día falta. La primera captura válida de cada pasada",
+  "why_not_00z_of_d": "El día local empieza a las 23:00 o a las 22:00 UTC del día anterior, así que la pasada 00z del propio día no lo cubre entero y ecmwf_daily.py no lo da",
+  "recovered": "Las pasadas recuperadas cuentan con las condiciones de thresholds_v4_2.json. Se informa el resultado sin ellas"
+ },
+ "methods": {
+  "MEDIA_OM": "Lo que sirve la web: 0,5 x HGB-S0 + 0,5 x IDW, las dos sin la propia estación. Valor eL de la emisión del lunes siguiente (registro de la web)",
+  "MEDIA_IFS": "0,5 x HGB_IFS + 0,5 x la misma IDW de MEDIA_OM. HGB_IFS es el modelo de L = 1 entrenado con ecmwf_ifs025 en la fase B del 04 (faseB/modelos, pliegue sin la propia estación), sin reentrenar ni ajustar nada",
+  "IDW_SOLA": "La misma IDW, sin modelo",
+  "same_idw": "La IDW es la de la emisión del lunes, recalculada con el código de la web y las capturas SIAR que había entonces. El código comprueba que con ella se reproduce eL (diferencia <= 0,002 mm/día). Si en la fase de código se ve que no se puede, MEDIA_OM y las demás se recalculan con los datos finales de SIAR, y eL pasa a informativo. Se decide antes de ver ningún error",
+  "yesterday_rule": "Si ese lunes la web usó el modelo solo para el domingo (menos del 50 % de estaciones, 03.6), MEDIA_IFS usa también el modelo solo ese día, e IDW_SOLA usa la IDW de las estaciones que hubiera; si no había ninguna, esa semana no cuenta",
+  "web_changes": "Si la web cambia de método durante el examen, MEDIA_OM se recalcula con el método vigente el 2027-01-04 y se dice"
+ },
+ "metric": "MAE de la suma semanal en %: suma de errores absolutos entre suma de PM, en las mismas semanas-estación. Diferencias en puntos",
+ "statistics": {
+  "ci": "Bootstrap que sortea a la vez las 9 estaciones y bloques de 4 semanas seguidas de toda la red, 2.000 réplicas, semilla 20261126, IC 95 %",
+  "sensitivity": "Quitar una estación cada vez (jackknife). Se informa si algún veredicto cambia"
+ },
+ "hypotheses": {
+  "H14_1": "ECMWF no pierde mucho: el extremo superior del IC 95 % de MEDIA_IFS - MEDIA_OM es <= 2 puntos",
+  "H14_2": "El error es aceptable: MAE semanal de MEDIA_IFS <= 10 %",
+  "H14_3": "Las capturas llegan: al menos el 95 % de los días-estación de la ventana tienen pasada válida capturada, no recuperada, antes de las 06:00 (Madrid) del lunes siguiente",
+  "H14_4": "La red sola tampoco pierde mucho: el extremo superior del IC 95 % de IDW_SOLA - MEDIA_OM es <= 2 puntos"
+ },
+ "margin_reason": "2 puntos es el margen que ya usa la vía comercial del estudio 04 (P4_5). El cálculo previo indica que un margen menor no se podría demostrar con una sola temporada",
+ "interpretation_rule": {
+  "1_SIRVE": "H14_1, H14_2 y H14_3 se cumplen: ECMWF puede sustituir a Open-Meteo en la semana pasada de Baleares, con su error anunciado. Cambiarlo o no lo decide Josep",
+  "2_SIRVE_FALLA_LA_CAPTURA": "H14_1 y H14_2 sí, H14_3 no: antes de usarlo hay que arreglar la captura",
+  "3_NO_SIRVE": "H14_1 o H14_2 no: se sigue con Open-Meteo. Si H14_4 se cumple, la salida sin Open-Meteo sería la red sola",
+  "both": "Si se cumplen la regla 1 y H14_4, se informa la diferencia MEDIA_IFS - IDW_SOLA con su IC. Si no incluye ventaja clara del modelo (IC 95 % < 0), se dice que cerca de estaciones basta la red",
+  "never": "No cumplir H14_1 no demuestra que ECMWF sea peor: puede ser falta de datos. Se dice así"
+ },
+ "informative": [
+  "HGB_IFS solo, sin IDW, frente a HGB-S0 solo: lo que se vería lejos de las estaciones",
+  "ECMWF x coeficiente mensual, ajustado con ecmwf_ifs025 hasta 2026-10-31",
+  "Día cosido con los pasos más recientes de las pasadas de 12z de d-1, 00z de d y 12z de d, con el modelo de L = 0. Aunque salga mejor, no cambia el veredicto: necesitaría otra temporada",
+  "Captura a 0,1°, con el mismo modelo",
+  "Abril a septiembre, por estación y por mes; Menorca aparte",
+  "Error diario"
+ ],
+ "overlap_with_04": "El 04 usa solo las pasadas 00z y examina previsiones; este usa sobre todo las 12z y examina el pasado. Los criterios y los modelos del 04 ya están congelados, así que este resultado no puede cambiarlos. No se adelanta ninguna cifra del 04",
+ "models_check": "Los modelos de cada pliegue no están en el repo: se regeneran con entrenar.py en una carpeta aparte, sin tocar manifest.json, y su SHA256 debe coincidir con el manifiesto",
+ "second_count": "El MAE de los tres métodos y la diferencia de H14_1 se calculan otra vez con código aparte",
+ "limits": [
+  "Solo Baleares: 9 estaciones y una temporada",
+  "No vale para Andalucía y Extremadura. Hay capturas de ECMWF allí; si se quiere examinar, hará falta una adenda con su modelo, escrita antes de mirar sus errores",
+  "El modelo se entrenó con datos horarios de Open-Meteo y se aplica a pasos de 3 horas: la pérdida cuenta en contra de ECMWF",
+  "La PM de SIAR es la referencia, no una verdad sin error"
+ ]
+}
