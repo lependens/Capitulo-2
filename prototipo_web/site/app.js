@@ -115,6 +115,7 @@
       estacion_completa: "Para la semana pasada mostramos la ET0 publicada por esta estación.",
       atrib_siar: "Datos: SiAR, Ministerio de Agricultura, Pesca y Alimentación (ET0 que publica SIAR, EtPMon), leídos de su API por la sonda del proyecto.",
       siar_incompleta: "El SiAR todavía no ha publicado la ET0 de todos los días de la semana pasada para esta estación. Mostramos la estimación del modelo.",
+      recalculada: "Recalculada con datos del SiAR llegados después del lunes (el lunes dábamos {s} mm).",
       sem_pasada: "Semana pasada", esta_semana: "Esta semana",
       et0_corr: "ET0 estimada", et0_siar: "ET0 del SiAR (estación)", et0_om: "ET0 de Open-Meteo sin corregir", lluvia: "Lluvia",
       lluvia_siar: "Lluvia (pluviómetro SIAR)",
@@ -257,6 +258,7 @@
       estacion_completa: "Per a la setmana passada, mostram l'ET0 publicada per aquesta estació.",
       atrib_siar: "Dades: SiAR, Ministeri d'Agricultura, Pesca i Alimentació (ET0 que publica SIAR, EtPMon), llegides de la seva API per la sonda del projecte.",
       siar_incompleta: "El SiAR encara no ha publicat l'ET0 de tots els dies de la setmana passada per a aquesta estació. Mostram l'estimació del model.",
+      recalculada: "Recalculada amb dades del SiAR arribades després de dilluns (dilluns donàvem {s} mm).",
       sem_pasada: "Setmana passada", esta_semana: "Aquesta setmana",
       et0_corr: "ET0 estimada", et0_siar: "ET0 del SiAR (estació)", et0_om: "ET0 d'Open-Meteo sense corregir", lluvia: "Pluja",
       lluvia_siar: "Pluja (pluviòmetre SIAR)",
@@ -489,6 +491,7 @@
     if (siar) h.push("<p class='nota'>" + t("atrib_siar") + "</p>");
     else {
       if (esEst) h.push("<p class='nota'>" + t("siar_incompleta") + "</p>");
+      if (p.et0_pasada_lunes) h.push("<p class='nota'>" + t("recalculada", { s: fmt(p.et0_pasada_lunes, 1) }) + "</p>");
       if (ePas && oPas) {
         var pct = (oPas / ePas - 1) * 100;
         h.push("<p class='aviso suave'>" + t("aviso_om", { p: (pct >= 0 ? "+" : "") + fmt(pct, 0) + " %" }) + "</p>");

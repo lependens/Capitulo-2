@@ -349,15 +349,25 @@ def _modelos_loso():
     return out
 
 
-def anadir_media_idw(d, f: date, ver: dict, estaciones: list):
+AYER_MIN_FRAC_BALEARES = 0.5   # 03.6, regla 2 (config/thresholds_v3_6.json): medido solo en Baleares
+
+
+def anadir_media_idw(d, f: date, ver: dict, estaciones: list, ayer_min_frac=None):
     """Dias pasados: et0_media = 0,5 x HGB-S0 + 0,5 x IDW de la EtPMon SIAR del dia (05.1); en las estaciones,
-    et0_media_sin = 0,5 x HGB-S0 sin la estacion + 0,5 x IDW sin la estacion (para el marcador)."""
+    et0_media_sin = 0,5 x HGB-S0 sin la estacion + 0,5 x IDW sin la estacion (para el marcador).
+    ayer_min_frac (03.6, regla 2): si el dia f-1 tiene menos de esa fraccion de estaciones con dato, ese dia queda
+    HGB-S0 solo; la emision de un dia posterior lo sustituye por la media cuando llega el dato. None: sin umbral."""
     I = _load("prototipo_idw", HERE / "idw.py")
     pos = {s["punto_id"]: (float(s["lat"]), float(s["lon"])) for s in estaciones}
     por_dia = {}
     for (est, dia), v in ver.items():
         if est in pos:
             por_dia.setdefault(dia, {})[est] = v["et0"]
+    ayer = (f - timedelta(days=1)).isoformat()
+    if ayer_min_frac is not None and pos:
+        n = sum(v is not None for v in por_dia.get(ayer, {}).values())
+        if n < ayer_min_frac * len(pos):
+            por_dia[ayer] = {}
     idw_, med, sin_ = [], [], []
     for r in d.itertuples(index=False):
         if r.date >= f.isoformat():
@@ -501,7 +511,17 @@ def ficha_punto(p, reg, R, M, f, clim, siar, lluvia=None):
             out[campo], out[fuente] = lluvia.serie(out["lat"], out["lon"], dias_, out[campo], f)
     if pid in siar:
         out["siar_pasada"] = siar[pid]
+    # 03.6, regla 3: si la semana pasada ha cambiado mas de un 1 % desde la emision del lunes (SIAR reviso o llego un
+    # dato que faltaba), la pagina lo indica. La semana se recalcula sola: cada emision usa la ultima captura de SIAR.
+    if lun:
+        s_lun = R.suma(R.ultima_estimacion({M: lun}, pid, pasada_iso, "e"))
+        s_hoy = R.suma(out["et0_pasada"])
+        if s_lun and s_hoy is not None and abs(s_hoy / s_lun - 1) > REVISION_SEMANA_FRAC:
+            out["et0_pasada_lunes"] = round(s_lun, 2)
     return out
+
+
+REVISION_SEMANA_FRAC = 0.01   # 03.6, regla 3 (config/thresholds_v3_6.json)
 
 
 def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, reg_dir=None, capturas=None,
@@ -513,7 +533,7 @@ def cmd_calcular(f: date, raw_dir=RAW_DIR, out_dir=SITE_DATA, rejilla=REJILLA, r
     rej = leer_rejilla(rejilla)
     estaciones = puntos_estaciones()
     ver_idw = V.cargar([s_["punto_id"] for s_ in estaciones], f - timedelta(days=7), capturas or V.CAPTURAS)
-    d = anadir_media_idw(d, f, ver_idw, estaciones)
+    d = anadir_media_idw(d, f, ver_idw, estaciones, ayer_min_frac=AYER_MIN_FRAC_BALEARES)
     escrita = R.escribir(entrada_registro(f, d, ficha, ahc, len(rej)), reg_dir)
     reg = R.cargar(reg_dir)
     M = R.lunes(f)
