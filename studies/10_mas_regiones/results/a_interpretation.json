@@ -1,0 +1,436 @@
+{
+  "estudio": "10, parte A",
+  "papel": "confirmatoria",
+  "filas_fuera_de_cohorte": {
+    "sin_pm_valida": 207,
+    "sin_algun_metodo": 0
+  },
+  "n_dias": 122226,
+  "n_estaciones": 56,
+  "mae_semanal_pct": {
+    "OM": 18.455045856788992,
+    "MSTAR": 10.461935056023734,
+    "IDW": 7.806159103300395,
+    "MEDIA": 8.30866429358282,
+    "OM_AHC": 10.73296083803363,
+    "PM_vecina": 8.987451989892365,
+    "MSTAR_AMPLIO": 11.577397900973535
+  },
+  "H10_1": {
+    "a": "MSTAR",
+    "b": "OM",
+    "estaciones": {
+      "delta_pts": -7.993110800765259,
+      "ic95_pts": [
+        -8.84380057609184,
+        -6.997824694282136
+      ]
+    },
+    "jerarquico": {
+      "delta_pts": -7.993110800765259,
+      "ic95_pts": [
+        -8.862223879242794,
+        -6.94961891489236
+      ]
+    },
+    "cumple": true,
+    "estaciones_en_que_a_mejora": "53 de 56",
+    "anios_con_a_mejor": "6 de 6"
+  },
+  "H10_2": {
+    "mae_semanal_pct": 10.461935056023734,
+    "umbral": 11.0,
+    "cumple": true
+  },
+  "H10_3": {
+    "a": "MEDIA",
+    "b": "IDW",
+    "estaciones": {
+      "delta_pts": 0.5025051902824275,
+      "ic95_pts": [
+        -0.1826992335081956,
+        1.1654090727646715
+      ]
+    },
+    "jerarquico": {
+      "delta_pts": 0.5025051902824265,
+      "ic95_pts": [
+        -0.20275317336452414,
+        1.24370787373088
+      ]
+    },
+    "cumple": false,
+    "estaciones_en_que_a_mejora": "22 de 56",
+    "anios_con_a_mejor": "0 de 6"
+  },
+  "regla": {
+    "regla": "A1",
+    "estado": "comprobada",
+    "metodo_servido": "MEDIA",
+    "mae_semanal_pct_servido": 8.30866429358282,
+    "franjas_sin_error_conocido": []
+  },
+  "influencia": {
+    "H10_1": {
+      "delta_pts": -7.993110800765259,
+      "estaciones_que_solas_cambian_el_ic": [],
+      "pareja_mas_influyente": [
+        "A13",
+        "V07"
+      ],
+      "delta_sin_esa_pareja": -7.84245603299259,
+      "ic95_sin_esa_pareja": [
+        -8.684788917008166,
+        -6.855272046575305
+      ]
+    },
+    "H10_3": {
+      "delta_pts": 0.5025051902824275,
+      "estaciones_que_solas_cambian_el_ic": [],
+      "pareja_mas_influyente": [
+        "V07",
+        "V25"
+      ],
+      "delta_sin_esa_pareja": 0.3303570428243439,
+      "ic95_sin_esa_pareja": [
+        -0.4004733761719876,
+        0.9882105161869046
+      ]
+    },
+    "H10_2": {
+      "mae_pct": 10.461935056023734,
+      "sin_una_min_max": [
+        10.226138066921497,
+        10.566809414208633
+      ],
+      "sin_dos_min_max": [
+        10.032610045898197,
+        10.672463452177324
+      ],
+      "una_o_dos_cambian_el_veredicto": false
+    }
+  },
+  "info": {
+    "MSTAR_menos_OM_AHC": {
+      "a": "MSTAR",
+      "b": "OM_AHC",
+      "estaciones": {
+        "delta_pts": -0.2710257820098989,
+        "ic95_pts": [
+          -0.4444099618795532,
+          -0.09533323245428661
+        ]
+      },
+      "jerarquico": {
+        "delta_pts": -0.27102578200990085,
+        "ic95_pts": [
+          -0.4634042590923115,
+          -0.07215708170969636
+        ]
+      },
+      "cumple": true,
+      "estaciones_en_que_a_mejora": "37 de 56",
+      "anios_con_a_mejor": "4 de 6"
+    },
+    "MSTAR_menos_IDW": {
+      "a": "MSTAR",
+      "b": "IDW",
+      "estaciones": {
+        "delta_pts": 2.655775952723341,
+        "ic95_pts": [
+          1.5386377579149357,
+          3.768715068042707
+        ]
+      },
+      "jerarquico": {
+        "delta_pts": 2.6557759527233364,
+        "ic95_pts": [
+          1.524539492958552,
+          3.8792415353255594
+        ]
+      },
+      "cumple": false,
+      "estaciones_en_que_a_mejora": "13 de 56",
+      "anios_con_a_mejor": "0 de 6"
+    },
+    "MEDIA_menos_PM_vecina": {
+      "a": "MEDIA",
+      "b": "PM_vecina",
+      "estaciones": {
+        "delta_pts": -0.6787876963095469,
+        "ic95_pts": [
+          -1.8275358714128547,
+          0.4074424685929165
+        ]
+      },
+      "jerarquico": {
+        "delta_pts": -0.6787876963095458,
+        "ic95_pts": [
+          -1.8151539935665815,
+          0.5038804488329826
+        ]
+      },
+      "cumple": false,
+      "estaciones_en_que_a_mejora": "35 de 56",
+      "anios_con_a_mejor": "6 de 6"
+    },
+    "MSTAR_AMPLIO_menos_MSTAR": {
+      "a": "MSTAR_AMPLIO",
+      "b": "MSTAR",
+      "estaciones": {
+        "delta_pts": 1.115462844949802,
+        "ic95_pts": [
+          0.8826702763457266,
+          1.3338607790676928
+        ]
+      },
+      "jerarquico": {
+        "delta_pts": 1.1154628449498019,
+        "ic95_pts": [
+          0.8757025721213144,
+          1.3432852320587418
+        ]
+      },
+      "cumple": false,
+      "estaciones_en_que_a_mejora": "8 de 56",
+      "anios_con_a_mejor": "0 de 6"
+    }
+  },
+  "detectores": {
+    "Q1": [],
+    "Q3": [
+      "A02",
+      "A06",
+      "A1020",
+      "A18",
+      "V106",
+      "V21"
+    ]
+  },
+  "sensibilidades": {
+    "sin_marcadas_Q1_Q3": {
+      "quitadas": [
+        "A02",
+        "A06",
+        "A1020",
+        "A18",
+        "V106",
+        "V21"
+      ],
+      "n_dias": 109112,
+      "n_estaciones": 50,
+      "mae_semanal_pct": {
+        "OM": 18.817525318522804,
+        "MSTAR": 10.554298027174202,
+        "IDW": 7.511213898945468,
+        "MEDIA": 8.306141396048728,
+        "OM_AHC": 10.833740978318325,
+        "PM_vecina": 8.488942361714205,
+        "MSTAR_AMPLIO": 11.770087327163107
+      },
+      "H10_1": {
+        "a": "MSTAR",
+        "b": "OM",
+        "estaciones": {
+          "delta_pts": -8.263227291348608,
+          "ic95_pts": [
+            -9.124407961116441,
+            -7.261430279233735
+          ]
+        },
+        "jerarquico": {
+          "delta_pts": -8.263227291348604,
+          "ic95_pts": [
+            -9.107694003435478,
+            -7.322973413888996
+          ]
+        },
+        "cumple": true,
+        "estaciones_en_que_a_mejora": "48 de 50",
+        "anios_con_a_mejor": "6 de 6"
+      },
+      "H10_2": {
+        "mae_semanal_pct": 10.554298027174202,
+        "umbral": 11.0,
+        "cumple": true
+      },
+      "H10_3": {
+        "a": "MEDIA",
+        "b": "IDW",
+        "estaciones": {
+          "delta_pts": 0.7949274971032577,
+          "ic95_pts": [
+            0.18177957235170364,
+            1.4030674392638667
+          ]
+        },
+        "jerarquico": {
+          "delta_pts": 0.7949274971032598,
+          "ic95_pts": [
+            0.19119290119313714,
+            1.4040590972724678
+          ]
+        },
+        "cumple": false,
+        "estaciones_en_que_a_mejora": "17 de 50",
+        "anios_con_a_mejor": "0 de 6"
+      },
+      "regla": {
+        "regla": "A1",
+        "estado": "comprobada",
+        "metodo_servido": "MEDIA",
+        "mae_semanal_pct_servido": 8.306141396048728,
+        "franjas_sin_error_conocido": []
+      }
+    },
+    "sin_A1020": {
+      "quitadas": [
+        "A1020"
+      ],
+      "n_dias": 120069,
+      "n_estaciones": 55,
+      "mae_semanal_pct": {
+        "OM": 18.157952242848392,
+        "MSTAR": 10.226138066921491,
+        "IDW": 7.476388257434347,
+        "MEDIA": 8.160921258344537,
+        "OM_AHC": 10.490911559929884,
+        "PM_vecina": 8.485444955041022,
+        "MSTAR_AMPLIO": 11.331111175600933
+      },
+      "H10_1": {
+        "a": "MSTAR",
+        "b": "OM",
+        "estaciones": {
+          "delta_pts": -7.931814175926901,
+          "ic95_pts": [
+            -8.824632471052546,
+            -6.949380911612619
+          ]
+        },
+        "jerarquico": {
+          "delta_pts": -7.931814175926899,
+          "ic95_pts": [
+            -8.850095956245447,
+            -6.916210644741928
+          ]
+        },
+        "cumple": true,
+        "estaciones_en_que_a_mejora": "52 de 55",
+        "anios_con_a_mejor": "6 de 6"
+      },
+      "H10_2": {
+        "mae_semanal_pct": 10.226138066921491,
+        "umbral": 11.0,
+        "cumple": true
+      },
+      "H10_3": {
+        "a": "MEDIA",
+        "b": "IDW",
+        "estaciones": {
+          "delta_pts": 0.6845330009101893,
+          "ic95_pts": [
+            0.13505242617899516,
+            1.261386178868828
+          ]
+        },
+        "jerarquico": {
+          "delta_pts": 0.6845330009101912,
+          "ic95_pts": [
+            0.09124772054092657,
+            1.2759625428641466
+          ]
+        },
+        "cumple": false,
+        "estaciones_en_que_a_mejora": "20 de 55",
+        "anios_con_a_mejor": "0 de 6"
+      },
+      "regla": {
+        "regla": "A1",
+        "estado": "comprobada",
+        "metodo_servido": "MEDIA",
+        "mae_semanal_pct_servido": 8.160921258344537,
+        "franjas_sin_error_conocido": []
+      }
+    },
+    "sin_red_a_menos_de_1_km": {
+      "n_dias": 122226,
+      "n_estaciones": 56,
+      "mae_semanal_pct": {
+        "OM": 18.455045856788992,
+        "MSTAR": 10.461935056023734,
+        "IDW": 7.667314304240539,
+        "MEDIA": 8.340048197361103,
+        "OM_AHC": 10.73296083803363,
+        "PM_vecina": 8.889000217640582,
+        "MSTAR_AMPLIO": 11.577397900973535
+      },
+      "H10_1": {
+        "a": "MSTAR",
+        "b": "OM",
+        "estaciones": {
+          "delta_pts": -7.993110800765259,
+          "ic95_pts": [
+            -8.84380057609184,
+            -6.997824694282136
+          ]
+        },
+        "jerarquico": {
+          "delta_pts": -7.993110800765259,
+          "ic95_pts": [
+            -8.862223879242794,
+            -6.94961891489236
+          ]
+        },
+        "cumple": true,
+        "estaciones_en_que_a_mejora": "53 de 56",
+        "anios_con_a_mejor": "6 de 6"
+      },
+      "H10_2": {
+        "mae_semanal_pct": 10.461935056023734,
+        "umbral": 11.0,
+        "cumple": true
+      },
+      "H10_3": {
+        "a": "MEDIA",
+        "b": "IDW",
+        "estaciones": {
+          "delta_pts": 0.6727338931205645,
+          "ic95_pts": [
+            0.11752514820842676,
+            1.2201622724418486
+          ]
+        },
+        "jerarquico": {
+          "delta_pts": 0.6727338931205644,
+          "ic95_pts": [
+            0.11034651807066584,
+            1.2706849314476951
+          ]
+        },
+        "cumple": false,
+        "estaciones_en_que_a_mejora": "22 de 56",
+        "anios_con_a_mejor": "0 de 6"
+      },
+      "regla": {
+        "regla": "A1",
+        "estado": "comprobada",
+        "metodo_servido": "MEDIA",
+        "mae_semanal_pct_servido": 8.340048197361103,
+        "franjas_sin_error_conocido": []
+      }
+    }
+  },
+  "confirmacion_2026": {
+    "n_dias": 15947,
+    "mae_semanal_pct": {
+      "OM": 15.836275715494327,
+      "MSTAR": 9.258202567867999,
+      "IDW": 6.977892897748268,
+      "MEDIA": 7.2162657408949835,
+      "OM_AHC": 9.784887573067838,
+      "PM_vecina": 8.227080010916135,
+      "MSTAR_AMPLIO": 10.381052484903163
+    }
+  }
+}

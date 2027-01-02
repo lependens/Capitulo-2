@@ -1,6 +1,6 @@
 # Estudio 10: más regiones (Comunitat Valenciana) y previsión fuera de Andalucía y Extremadura
 
-Estado: **EN EJECUCIÓN** (criterios congelados el 2026-12-28, PR #310; lista de estaciones publicada). Criterios en [`config/thresholds_v10.json`](../../config/thresholds_v10.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN EJECUCIÓN** (criterios congelados el 2026-12-28, PR #310; lista de estaciones publicada; **partes A y B con resultado el 2027-01-02**; falta la C). Criterios en [`config/thresholds_v10.json`](../../config/thresholds_v10.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -12,7 +12,7 @@ Josep quiere ofrecer más sitios en la app y avanzar con las predicciones (28-12
 | Andalucía y Extremadura | comprobada: ~9 % | 06.4, en curso | 05.3, en curso |
 | Murcia | **comprobada (07): 8,2 %** | **parte C** | sin comprobar |
 | Castilla-La Mancha | **comprobada (07): 9,0 %** | **parte C** | sin comprobar |
-| Comunitat Valenciana | **parte A** | **parte C** | sin comprobar |
+| Comunitat Valenciana | **comprobada (parte A): 8,3 %** | **parte C** | sin comprobar |
 | Galicia | el modelo no sirve (07): 22 %; necesita uno propio | — | — |
 | Aragón, Navarra, Castilla y León, Madrid y Canarias | faltan los datos SIAR | la captura ya está en marcha | — |
 
@@ -130,6 +130,51 @@ Criterios: `thresholds_v10.json` y sus adendas 1 (PR #327) y 2 (PR #337). Códig
 
 - `c_interpretation.json` dirá siempre qué habría salido con la regla anterior y qué cambia (`regla_adenda_1_informada`).
 - **A1020** (bajo malla) sigue dentro, confirmado por Josep el 28-12. También aquí se da el resultado sin ella: está a 20 m de A102 y le regala la climatología.
+
+### Resultados de A y B (2027-01-02)
+
+**Regla A1: la Comunitat Valenciana queda «comprobada» para la ET0 de la semana pasada. Se sirve la media (0,5 × M\* + 0,5 × red), con un error semanal del 8,3 %** (2020–2025, 56 estaciones, 122.226 días). En Murcia y Castilla-La Mancha la misma receta dio 8,2 % y 9,0 %.
+
+Antes de calcular: los 392 trozos de Open-Meteo archive (1 y 2 de enero, dos días de cuota) coinciden con sus SHA256, la tabla diaria rehecha desde los crudos es idéntica, la PM rehecha fuera del repo es idéntica y M\* sigue reproduciendo el 07.
+
+| Método (error semanal) | 2020–2025 | 2026 (ene–oct) |
+|---|---|---|
+| Red de estaciones sola (IDW) | 7,8 % | 7,0 % |
+| **Media (la que se sirve)** | **8,3 %** | **7,2 %** |
+| Estación más cercana | 9,0 % | 8,2 % |
+| M\* solo | 10,5 % | 9,3 % |
+| Open-Meteo corregido por mes | 10,7 % | 9,8 % |
+| M\* entrenado con más regiones (informativo) | 11,6 % | 10,4 % |
+| Open-Meteo sin corregir | 18,5 % | 15,8 % |
+
+| Hipótesis | Resultado | |
+|---|---|---|
+| H10_1: M\* mejora a Open-Meteo | −8,0 puntos, IC 95 % de −8,9 a −6,9; en 53 de 56 estaciones y en los 6 años | **se cumple** |
+| H10_2: M\* no pasa del 11 % | 10,46 % | **se cumple** |
+| H10_3: la media mejora a la red | +0,50 puntos (peor), IC 95 % de −0,20 a +1,24 | **no se cumple** |
+
+- **Cómo leer el «IC 95 %»:** se repite la cuenta 2.000 veces cambiando al azar qué estaciones entran. Si el intervalo entero queda a un lado del cero, la diferencia no depende de qué estaciones tocaron.
+- **La red sola acierta más que lo que se sirve.** La regla (A4) solo compara la media con M\*, así que se sirve la media. Quitando las seis estaciones marcadas, A1020 o las vecinas a menos de 1 km, la ventaja de la red ya es firme (0,7–0,8 puntos).
+- **Una o dos estaciones no sostienen ningún veredicto.** H10_2, que es la más justa, queda entre 10,0 y 10,7 % quitando dos cualesquiera.
+- **Margen de H10_2:** por debajo de 200 m (37 estaciones) M\* solo llega a 11,2 %, y en 2022 y 2023 roza el 11 %. La regla se decide con el total. La media, en esa franja, da 8,9 %.
+- **El error no es igual en todas:** con la media, la mitad de las estaciones están en 7,3 % o menos, 13 pasan del 11 % y 7 del 15 %. Las peores: A1020, bajo malla (23 %), A12 (20 %), CS06 (17 %), V07 (16 %) y CS12, con solo 577 días (15 %).
+- **Sesgo:** M\* estima de más (+0,24 mm/día); la media, +0,14.
+- **Sensibilidades:** las tres dan también A1, con el error servido entre 8,2 y 8,3 %. El detector Q3 marca A02, A06, A1020, A18, V106 y V21; Q1, ninguna.
+
+**Parte B (descriptiva), el examen parecido al de la UPV:** 73 estaciones, 16 apartadas, 500 repeticiones, 2022.
+
+| Método (MAE diario, mm/día) | Mediana | p5–p95 | Lectura frente a 0,24–0,30 |
+|---|---|---|---|
+| Red (IDW) | 0,31 | 0,26–0,37 | del mismo orden |
+| **Media** | **0,32** | **0,27–0,37** | **del mismo orden** |
+| Regresión diaria (aproximación nuestra) | 0,35 | 0,30–0,40 | error mayor |
+| M\* | 0,40 | 0,36–0,45 | error mayor |
+
+R² de la media, 0,95 (ellos, 0,95). La lectura es la misma frente al 0,30 de su figura 5. No son las mismas estaciones apartadas, y su ET0 media (3,37) es mayor que la nuestra (3,12).
+
+**Segunda cuenta:** [`verificar.py`](verificar.py) rehace la parte A sin el código de los estudios y coincide (diferencia menor de 10⁻⁶ puntos, también por estación). Cubre los errores, no los intervalos ni la parte B. Detalle en [`results/`](results/): `a_interpretation.json`, `a_metrics*.csv`, `a_detectores.csv`, `a_verificacion.json`, `b_interpretation.json` y `b_particiones.csv`.
+
+**Lo que esto no comprueba:** la lluvia, la previsión (parte C) ni la montaña. El error se midió con la red del estudio; si la web usa menos estaciones, no es exactamente el mismo.
 
 ## Lo que no hace
 
