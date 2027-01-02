@@ -82,6 +82,9 @@ class ContratoV1(unittest.TestCase):
                     p["lluvia_pasada_fuente"] = ["S"] * 7
                 (t / f).write_text(json.dumps(o), encoding="utf-8")
             for r in P.publicar(t)["regiones"]:
+                if "AEMET" not in self.conf[r["id"]]["lluvia_pasada"]["es"]:      # Murcia y CLM: Open-Meteo, no cambia
+                    self.assertEqual(r["lluvia_pasada"], self.conf[r["id"]]["lluvia_pasada"])
+                    continue
                 self.assertEqual(r["lluvia_pasada"], P.SIN_AEMET)
                 self.assertIn("lluvia_solo_siar", [e["id"] for e in r["errores"]])
 
@@ -95,6 +98,17 @@ class ContratoV1(unittest.TestCase):
         app = (WEB / "site/app.js").read_text(encoding="utf-8")
         for k in mae.values():
             self.assertIn(f"{k:.1f} mm".replace(".", ","), app)
+
+    def test_error_solo_modelo_de_murcia_y_clm_es_el_del_07(self):
+        import csv
+        with open(ROOT / "studies/07_validacion_externa/results/metrics.csv", encoding="utf-8") as f:
+            v = {r["region"]: round(float(r["mae_sem_pct"]), 1)
+                 for r in csv.DictReader(f) if (r["periodo"], r["method"]) == ("TEST", "M_estrella")}
+        for z, k in (("murcia", "MU"), ("castilla_la_mancha", "CLM")):
+            e, = [x for x in self.conf[z]["errores"] if x["magnitud"] == "et0_solo_modelo"]
+            self.assertEqual(e["valor"], v[k])
+            for l in ("es", "ca"):
+                self.assertIn(f"{v[k]:.1f} %".replace(".", ","), e["texto"][l])
 
     def test_regiones_y_ficheros_que_ya_se_publican(self):
         self.assertLessEqual({("baleares", "baleares.json"), ("peninsula", "peninsula.json")},
