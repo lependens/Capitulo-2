@@ -48,7 +48,7 @@ Cada región:
 | `max_km` | Distancia máxima al punto más cercano; más lejos, fuera de zona |
 | `dominios_con_error` | Valores de `dominio` en los que valen los errores publicados |
 | `lluvia_pasada` (`es`, `ca`) | De dónde sale la lluvia. Se lee cada vez: si falta AEMET en toda la semana pasada, dice solo SiAR |
-| `errores[]` | `id`, `magnitud` (`et0_estimada`, `et0_prevista`, `lluvia`), `estado` (`medido`, `exploratorio`, `sin_medir`), `valor` (`null` si `sin_medir`), `unidad`, `metrica`, `periodo`, `estudio`, `enlace` y `texto` listo para enseñar |
+| `errores[]` | `id`, `magnitud` (`et0_estimada`, `et0_solo_modelo`, `et0_prevista`, `lluvia`), `estado` (`medido`, `exploratorio`, `sin_medir`), `valor` (`null` si `sin_medir`), `unidad`, `metrica`, `periodo`, `estudio`, `enlace` y `texto` listo para enseñar. `et0_solo_modelo` (añadida el 2027-01-02; puede faltar) es el error de una **semana entera** solo con el modelo: sirve de referencia para los días con origen `M`, pero no es el error de un día suelto ni el de una semana que mezcla `E` y `M`, que no se ha medido. Se midió con Open-Meteo `archive`; con la del mismo día falla algo más (05.1, Baleares, 2026: 7,3 % frente a 6,9 %) |
 
 ## Fichero de una región
 
@@ -59,7 +59,7 @@ Todas las series tienen 7 valores, de lunes a domingo, salvo `et0_despues`. `nul
 | `contrato`, `region`, `generado_utc`, `fecha_calculo`, `lunes` | | Cabecera |
 | `dias_pasada`, `dias_semana` | fecha ISO | Semana anterior y semana en curso |
 | `dias_despues` | fecha ISO | Añadido el 2027-01-01. Días posteriores al domingo que ya cubre la previsión, hasta `fecha_calculo` + 6: ninguno el lunes, seis el domingo. Puede faltar o venir vacío |
-| `et0_pasada_origen`, `semana_hoy_origen` | | Añadido el 2027-01-01. De qué sale la ET0 de cada día, igual para todos los puntos: `E` media del modelo y las estaciones, `M` solo el modelo (ninguna estación tenía dato al calcularla), `P` previsión. `null` si no se sabe; el campo entero puede faltar o ser `null`. Con `M`, el error publicado (`et0_estimada`) no aplica: es el de la media. No dice cuántas estaciones había |
+| `et0_pasada_origen`, `semana_hoy_origen` | | Añadido el 2027-01-01. De qué sale la ET0 de cada día, igual para todos los puntos: `E` media del modelo y las estaciones, `M` solo el modelo (ninguna estación tenía dato al calcularla), `P` previsión. `null` si no se sabe; el campo entero puede faltar o ser `null`. Con `M`, el error publicado (`et0_estimada`) no aplica: es el de la media; para esos días está `et0_solo_modelo`. No dice cuántas estaciones había |
 | `estaciones` | | Por código: `nombre`, `lat`, `lon`, `alt` |
 | `cultivos` | | Seis cultivos: `Kc_ini`, `Kc_mid`, `Kc_end`, `fases_dias`, `inicio` (`MM-DD`), `Kc_fuera_temporada`, `Zr_m`, `p` |
 | `suelos` | mm/m | `agua_disponible_mm_por_m` |

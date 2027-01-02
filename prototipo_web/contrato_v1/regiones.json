@@ -57,6 +57,21 @@
      }
     },
     {
+     "id": "et0_solo_modelo",
+     "magnitud": "et0_solo_modelo",
+     "estado": "medido",
+     "valor": 7.9,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "05.1",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/05_1_lluvia_kc_dual/README.md",
+     "texto": {
+      "es": "En las pruebas solo con el modelo, sin estaciones, el error medio de la ET0 de una semana entera fue del 7,9 % entre 2020 y 2025.",
+      "ca": "En les proves només amb el model, sense estacions, l'error mitjà de l'ET0 d'una setmana sencera va ser del 7,9 % entre 2020 i 2025."
+     }
+    },
+    {
      "id": "prevision",
      "magnitud": "et0_prevista",
      "estado": "exploratorio",
@@ -143,6 +158,21 @@
      "texto": {
       "es": "El error medio de la ET0 de una semana es de aproximadamente el 9 %.",
       "ca": "L'error mitjà de l'ET0 d'una setmana és aproximadament del 9 %."
+     }
+    },
+    {
+     "id": "et0_solo_modelo",
+     "magnitud": "et0_solo_modelo",
+     "estado": "medido",
+     "valor": 9,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "06.1",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/06_1_limpieza_hgb/README.md",
+     "texto": {
+      "es": "En las pruebas solo con el modelo, sin estaciones, el error medio de la ET0 de una semana entera también fue de aproximadamente el 9 %.",
+      "ca": "En les proves només amb el model, sense estacions, l'error mitjà de l'ET0 d'una setmana sencera també va ser aproximadament del 9 %."
      }
     },
     {
