@@ -1,0 +1,33 @@
+{
+  "periodo": [
+    "2020-01-01",
+    "2025-12-31"
+  ],
+  "celdas_vacias_por_columna": {
+    "HorMinTempMax": 340,
+    "HorMinTempMin": 1124,
+    "HorMinHumMax": 1539,
+    "HorMinHumMin": 881,
+    "HorMinVelMax": 139
+  },
+  "con_hora_vacia": {
+    "dias_estacion": 3764,
+    "sin_pm_valida": 47,
+    "pct_sin_pm_valida": 1.249
+  },
+  "sin_hora_vacia": {
+    "dias_estacion": 101270,
+    "sin_pm_valida": 449,
+    "pct_sin_pm_valida": 0.443
+  },
+  "con_hora_vacia_y_sin_pm": {
+    "dias_estacion": 47,
+    "con_alguna_entrada_de_la_PM_vacia": 47
+  },
+  "pm_con_las_horas_rellenas": {
+    "celdas_rellenadas": 30468,
+    "reference_11_identico": true,
+    "conteos_identicos": true,
+    "como": "copia de datos_siar_v3 de Aragon con las Hor* vacias puestas a 1200; SHA256 de reference_11.csv, siar_inputs_11.csv y conteos_pm_validos.csv iguales a los de los datos originales (todas las fechas)"
+  }
+}

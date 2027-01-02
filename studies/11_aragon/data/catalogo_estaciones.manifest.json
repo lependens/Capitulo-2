@@ -1,0 +1,57 @@
+{
+  "source": "studies/06_andalucia_extremadura/data/catalogo_siar_estaciones.json.gz",
+  "sha256_response": "031467e7432f1a4f14e80d51a0fcca96c107dcfcf603f1d626667ed429f1115d",
+  "regiones": {
+    "ARA": [
+      "HU",
+      "TE",
+      "Z"
+    ]
+  },
+  "prefiltro": [
+    "2023-03-07",
+    "2022-10-27"
+  ],
+  "n": {
+    "catalogo": 56,
+    "candidatas": 48
+  },
+  "fuera_por_fechas": [
+    "HU16",
+    "Z09",
+    "Z10",
+    "Z12",
+    "Z13",
+    "Z19",
+    "Z27",
+    "Z28"
+  ],
+  "coordenadas_de_las_UTM": {
+    "HU04": {
+      "grados_catalogo": [
+        41.7809,
+        -0.3771
+      ],
+      "utm": [
+        41.7809,
+        0.3771
+      ],
+      "diferencia_km": 62.5
+    },
+    "HU06": {
+      "grados_catalogo": [
+        41.9397,
+        -0.1265
+      ],
+      "utm": [
+        41.9397,
+        0.1265
+      ],
+      "diferencia_km": 20.9
+    }
+  },
+  "sha256": {
+    "catalogo_estaciones.csv": "d1358893b6709c6a909b172166ca4dbb7bd08c3d3ce2eeaf1d6717a36572d77c",
+    "catalogo_candidatas.csv": "6f58ede473c0e55bc621682900b6a922cccd4ac704eb233a071cbd3c35d3980d"
+  }
+}

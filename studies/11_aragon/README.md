@@ -1,6 +1,6 @@
 # Estudio 11: Aragón a ciegas
 
-Estado: **CRITERIOS CONGELADOS** (2026-12-29, PR #341), sin ejecutar: [`config/thresholds_v11.json`](../../config/thresholds_v11.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **EN EJECUCIÓN** (lista de estaciones publicada el 2027-01-02; sin ningún cálculo de error). Criterios congelados el 2026-12-29 (PR #341): [`config/thresholds_v11.json`](../../config/thresholds_v11.json). Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## Por qué
 
@@ -70,6 +70,27 @@ De `datos_siar_v3` de Capitulo-1, **no del CSV del recolector**. Es el mismo cam
 | Cálculo e informe | hacia el 14 de enero |
 
 La cola queda así: lluvia del 05.3 → 10 A y B → 10 C → **11** → `ecmwf_ifs025` del 06.4, que es informativo.
+
+## Ejecución
+
+### Fase 1: lista de estaciones (2027-01-02, antes de calcular ningún error)
+
+Código: [`datos.py`](datos.py) (catálogo), [`referencia.py`](referencia.py) (el del 07, con otra lista) y [`lista.py`](lista.py) (solo lee recuentos de días y QA).
+
+| | Resultado |
+|---|---|
+| Datos SIAR | Capitulo-1 `759100e`, `datos_siar_v3`. SHA256 de cada fichero en `data/qa_automatico.csv` |
+| HU11 | **Está** y entra |
+| Web y API | `CUMPLE` según `ESTADO.md` (HU18, TE04 y Z02; 810 valores, ninguno difiere en más de 0,05). **Aquí no se ha repetido** y no hay fichero de salida en ningún repo; sí se ha comprobado que el sorteo da esas 3 estaciones |
+| Control de Baleares | **Superado**: 19.272 filas, diferencia máxima 3·10⁻⁸ mm/día (`results/control_baleares.json`) |
+| Horas de las 00:00 | **No quitan días:** con las 30.468 horas vacías rellenadas, la PM sale idéntica byte a byte. Los 47 días con hora vacía y sin PM (2020–2025) tienen además vacía alguna entrada de la PM (`results/control_horas_00.json`) |
+| Catálogo | 56 estaciones HU, TE y Z; 48 candidatas. HU04 y HU06 con las UTM |
+| QA | 48 PASS, 0 FAIL |
+| **Lista** | **48 incluidas** (≥ 20: confirmatoria) |
+
+Lista: [`data/estaciones_incluidas.csv`](data/estaciones_incluidas.csv), SHA256 `4651929eca12b3a87c666db74edd534dcce8f2e99c8e5a6e712fd2424ec0af69`. Los demás, en `data/lista.manifest.json`. La PM se calculó **fuera del repo** y no se ha abierto.
+
+**Incidente declarado (2027-01-02).** Antes de publicar la lista, al mirar el formato de los ficheros crudos, el chat de ejecución imprimió 6 filas completas, que incluyen `EtPMon`: HU11 (1 y 2-1-2004, 2 y 3-7-2025) y Z02 (1 y 2-1-2004). La regla del estudio dice que no se mira. No puede haber cambiado la lista (sale de una regla automática y entran las 48) ni los criterios (congelados el 29-12).
 
 ## Lo que no hace
 
