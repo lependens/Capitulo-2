@@ -1,9 +1,10 @@
 name: prototipo-web-rejilla-zonas
 
-# Rejilla de 0,1 grados de Murcia y Castilla-La Mancha con el Copernicus DEM GLO-30. Una vez. No gasta Open-Meteo.
+# Rejilla de 0,1 grados de las zonas nuevas con el Copernicus DEM GLO-30. Una vez por zona. No gasta Open-Meteo.
+# Ahora: C. Valenciana y Aragon (Murcia y Castilla-La Mancha ya estan hechas y no se rehacen).
 on:
   push:
-    branches: [regiones-murcia-clm]
+    branches: [regiones-cv-aragon]
     paths: [.github/workflows/prototipo_web_rejilla_zonas.yml]
   workflow_dispatch:
 
@@ -26,14 +27,14 @@ jobs:
       - name: Calcular
         run: |
           pip install --quiet numpy rasterio
-          python prototipo_web/zonas/zonas.py rejilla murcia
-          python prototipo_web/zonas/zonas.py rejilla castilla_la_mancha
+          python prototipo_web/zonas/zonas.py rejilla comunitat_valenciana
+          python prototipo_web/zonas/zonas.py rejilla aragon
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add prototipo_web/datos/rejilla_murcia.* prototipo_web/datos/rejilla_castilla_la_mancha.*
-          git commit -m "data: rejilla de Murcia y Castilla-La Mancha (0,1 grados, Copernicus DEM GLO-30)" || exit 0
+          git add prototipo_web/datos/rejilla_comunitat_valenciana.* prototipo_web/datos/rejilla_aragon.*
+          git commit -m "data: rejilla de C. Valenciana y Aragon (0,1 grados, Copernicus DEM GLO-30)" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
             sleep 10

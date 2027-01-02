@@ -1,0 +1,442 @@
+{
+ "que": "Aragón: M* del 06.1 sin reentrenar + IDW; APAGADA, error sin medir (estudio 11)",
+ "zona": "aragon",
+ "nombre": "Aragón",
+ "m_estrella": {
+  "fichero": "studies/06_1_limpieza_hgb/modelo/m_estrella.joblib",
+  "sha256": "16f464226f446cf5052281b0f372f8eea3e41ac09e020c81922b593ef4568154",
+  "modelo": "B6_SIN_ALT_2017",
+  "entradas": [
+   "et0_om_mm",
+   "tmax_c",
+   "tmin_c",
+   "shortwave_sum_mj_m2",
+   "wind10_mean_ms",
+   "wind10_max_ms",
+   "rh_mean_pct",
+   "rh_max_pct",
+   "rh_min_pct",
+   "doy_sin",
+   "doy_cos",
+   "Ra"
+  ],
+  "reproducido": "predicciones identicas (dif 0,0)"
+ },
+ "entorno": {
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3"
+ },
+ "ahc_mensual": {
+  "valores": {
+   "1": 0.7655,
+   "2": 0.8249,
+   "3": 0.90927,
+   "4": 0.92484,
+   "5": 0.93908,
+   "6": 0.9368,
+   "7": 0.9209,
+   "8": 0.91259,
+   "9": 0.8962,
+   "10": 0.83471,
+   "11": 0.78809,
+   "12": 0.73542
+  },
+  "como": "media entre estaciones del coeficiente mensual sum(x*y)/sum(x^2) (lc.ahc_by_station + mean_coefs) con el pool limpio, 2017-2019",
+  "nota": "de Andalucia y Extremadura, transferido: no ha visto estas estaciones"
+ },
+ "error_et0": null,
+ "dominio": {
+  "altitud_min_m": 96.0,
+  "altitud_max_m": 989.0,
+  "radio_comprobado_km": 0,
+  "estaciones_sobre_800_m": [
+   "TE04",
+   "TE05",
+   "TE06"
+  ],
+  "regla": "altitudes de las estaciones de la zona; el error no se ha medido en ningun punto"
+ },
+ "grupos": {
+  "metodo": "ninguno: M* no ha visto estas estaciones",
+  "por_estacion": {
+   "HU01": 0,
+   "HU02": 0,
+   "HU03": 0,
+   "HU04": 0,
+   "HU05": 0,
+   "HU06": 0,
+   "HU07": 0,
+   "HU08": 0,
+   "HU09": 0,
+   "HU10": 0,
+   "HU12": 0,
+   "HU13": 0,
+   "HU14": 0,
+   "HU15": 0,
+   "HU17": 0,
+   "HU18": 0,
+   "HU19": 0,
+   "HU20": 0,
+   "HU21": 0,
+   "HU22": 0,
+   "TE01": 0,
+   "TE02": 0,
+   "TE03": 0,
+   "TE04": 0,
+   "TE05": 0,
+   "TE06": 0,
+   "Z01": 0,
+   "Z02": 0,
+   "Z03": 0,
+   "Z04": 0,
+   "Z05": 0,
+   "Z06": 0,
+   "Z07": 0,
+   "Z08": 0,
+   "Z11": 0,
+   "Z14": 0,
+   "Z15": 0,
+   "Z16": 0,
+   "Z17": 0,
+   "Z18": 0,
+   "Z20": 0,
+   "Z21": 0,
+   "Z22": 0,
+   "Z23": 0,
+   "Z24": 0,
+   "Z25": 0,
+   "Z26": 0
+  }
+ },
+ "estaciones": {
+  "HU01": {
+   "lat": 41.5314,
+   "lon": -0.1478,
+   "alt": 358.0,
+   "nombre": "Valfarta",
+   "grupo": 0
+  },
+  "HU02": {
+   "lat": 41.6369,
+   "lon": 0.2889,
+   "alt": 178.0,
+   "nombre": "Zaidín",
+   "grupo": 0
+  },
+  "HU03": {
+   "lat": 41.7408,
+   "lon": 0.0731,
+   "alt": 219.0,
+   "nombre": "Alcolea de Cinca",
+   "grupo": 0
+  },
+  "HU04": {
+   "lat": 41.7809,
+   "lon": 0.3771,
+   "alt": 216.0,
+   "nombre": "Tamarite de Litera",
+   "grupo": 0
+  },
+  "HU05": {
+   "lat": 41.7864,
+   "lon": -0.3378,
+   "alt": 360.0,
+   "nombre": "Lanaja",
+   "grupo": 0
+  },
+  "HU06": {
+   "lat": 41.9397,
+   "lon": 0.1265,
+   "alt": 306.0,
+   "nombre": "Selgua",
+   "grupo": 0
+  },
+  "HU07": {
+   "lat": 42.0133,
+   "lon": 0.1125,
+   "alt": 410.0,
+   "nombre": "Barbastro",
+   "grupo": 0
+  },
+  "HU08": {
+   "lat": 41.7714,
+   "lon": -0.1764,
+   "alt": 288.0,
+   "nombre": "Sariñena",
+   "grupo": 0
+  },
+  "HU09": {
+   "lat": 42.1053,
+   "lon": -0.3775,
+   "alt": 429.0,
+   "nombre": "Huesca",
+   "grupo": 0
+  },
+  "HU10": {
+   "lat": 41.4597,
+   "lon": 0.0942,
+   "alt": 307.0,
+   "nombre": "Candasnos",
+   "grupo": 0
+  },
+  "HU12": {
+   "lat": 41.9478,
+   "lon": -0.1372,
+   "alt": 395.0,
+   "nombre": "Huerto",
+   "grupo": 0
+  },
+  "HU13": {
+   "lat": 41.9928,
+   "lon": -0.7311,
+   "alt": 364.0,
+   "nombre": "Gurrea de Gállego",
+   "grupo": 0
+  },
+  "HU14": {
+   "lat": 42.3903,
+   "lon": 0.1692,
+   "alt": 559.0,
+   "nombre": "Banastón",
+   "grupo": 0
+  },
+  "HU15": {
+   "lat": 41.8217,
+   "lon": 0.1478,
+   "alt": 246.0,
+   "nombre": "Alfántega",
+   "grupo": 0
+  },
+  "HU17": {
+   "lat": 41.495,
+   "lon": 0.3539,
+   "alt": 96.0,
+   "nombre": "Fraga",
+   "grupo": 0
+  },
+  "HU18": {
+   "lat": 41.9692,
+   "lon": -0.5075,
+   "alt": 362.0,
+   "nombre": "Tardienta",
+   "grupo": 0
+  },
+  "HU19": {
+   "lat": 41.8828,
+   "lon": 0.3042,
+   "alt": 312.0,
+   "nombre": "San Esteban de Litera",
+   "grupo": 0
+  },
+  "HU20": {
+   "lat": 41.7422,
+   "lon": 0.2317,
+   "alt": 270.0,
+   "nombre": "Monte Julia",
+   "grupo": 0
+  },
+  "HU21": {
+   "lat": 41.8839,
+   "lon": -0.2572,
+   "alt": 314.0,
+   "nombre": "Sodeto",
+   "grupo": 0
+  },
+  "HU22": {
+   "lat": 42.5769,
+   "lon": -0.7078,
+   "alt": 730.0,
+   "nombre": "Santa Cilia de Jaca",
+   "grupo": 0
+  },
+  "TE01": {
+   "lat": 40.9608,
+   "lon": -0.2092,
+   "alt": 437.0,
+   "nombre": "Calanda",
+   "grupo": 0
+  },
+  "TE02": {
+   "lat": 41.0967,
+   "lon": -0.2386,
+   "alt": 323.0,
+   "nombre": "Puig Moreno",
+   "grupo": 0
+  },
+  "TE03": {
+   "lat": 41.2153,
+   "lon": -0.5292,
+   "alt": 301.0,
+   "nombre": "Híjar",
+   "grupo": 0
+  },
+  "TE04": {
+   "lat": 40.7806,
+   "lon": -1.3553,
+   "alt": 947.0,
+   "nombre": "Monreal del Campo",
+   "grupo": 0
+  },
+  "TE05": {
+   "lat": 40.3469,
+   "lon": -1.1658,
+   "alt": 913.0,
+   "nombre": "Teruel",
+   "grupo": 0
+  },
+  "TE06": {
+   "lat": 40.5256,
+   "lon": -1.2894,
+   "alt": 989.0,
+   "nombre": "Villarquemado",
+   "grupo": 0
+  },
+  "Z01": {
+   "lat": 41.4519,
+   "lon": -1.3297,
+   "alt": 395.0,
+   "nombre": "Almonacid de la Sierra",
+   "grupo": 0
+  },
+  "Z02": {
+   "lat": 41.3503,
+   "lon": -0.7214,
+   "alt": 327.0,
+   "nombre": "Belchite",
+   "grupo": 0
+  },
+  "Z03": {
+   "lat": 41.3881,
+   "lon": -0.5186,
+   "alt": 239.0,
+   "nombre": "Quinto",
+   "grupo": 0
+  },
+  "Z04": {
+   "lat": 41.1678,
+   "lon": 0.1539,
+   "alt": 245.0,
+   "nombre": "Fabara",
+   "grupo": 0
+  },
+  "Z05": {
+   "lat": 41.5831,
+   "lon": -1.2819,
+   "alt": 327.0,
+   "nombre": "Épila",
+   "grupo": 0
+  },
+  "Z06": {
+   "lat": 42.0975,
+   "lon": -1.1961,
+   "alt": 316.0,
+   "nombre": "Ejea de los Caballeros",
+   "grupo": 0
+  },
+  "Z07": {
+   "lat": 42.2672,
+   "lon": -1.3092,
+   "alt": 432.0,
+   "nombre": "Sádaba",
+   "grupo": 0
+  },
+  "Z08": {
+   "lat": 42.0956,
+   "lon": -0.9358,
+   "alt": 406.0,
+   "nombre": "Luna",
+   "grupo": 0
+  },
+  "Z11": {
+   "lat": 41.7133,
+   "lon": -0.8236,
+   "alt": 215.0,
+   "nombre": "Montañana",
+   "grupo": 0
+  },
+  "Z14": {
+   "lat": 41.855,
+   "lon": -1.5075,
+   "alt": 376.0,
+   "nombre": "Borja",
+   "grupo": 0
+  },
+  "Z15": {
+   "lat": 41.9161,
+   "lon": -1.7458,
+   "alt": 521.0,
+   "nombre": "Tarazona",
+   "grupo": 0
+  },
+  "Z16": {
+   "lat": 41.3039,
+   "lon": -0.0708,
+   "alt": 173.0,
+   "nombre": "Caspe",
+   "grupo": 0
+  },
+  "Z17": {
+   "lat": 41.545,
+   "lon": -0.5361,
+   "alt": 248.0,
+   "nombre": "Osera de Ebro",
+   "grupo": 0
+  },
+  "Z18": {
+   "lat": 41.1081,
+   "lon": -1.4244,
+   "alt": 747.0,
+   "nombre": "Daroca",
+   "grupo": 0
+  },
+  "Z20": {
+   "lat": 42.1756,
+   "lon": -1.2486,
+   "alt": 383.0,
+   "nombre": "El Bayo",
+   "grupo": 0
+  },
+  "Z21": {
+   "lat": 42.0,
+   "lon": -1.1428,
+   "alt": 360.0,
+   "nombre": "Tauste",
+   "grupo": 0
+  },
+  "Z22": {
+   "lat": 41.8431,
+   "lon": -1.2494,
+   "alt": 226.0,
+   "nombre": "Boquiñeni",
+   "grupo": 0
+  },
+  "Z23": {
+   "lat": 41.5942,
+   "lon": -0.7303,
+   "alt": 179.0,
+   "nombre": "Pastriz",
+   "grupo": 0
+  },
+  "Z24": {
+   "lat": 41.3628,
+   "lon": -1.6144,
+   "alt": 523.0,
+   "nombre": "Calatayud",
+   "grupo": 0
+  },
+  "Z25": {
+   "lat": 41.9056,
+   "lon": -1.3097,
+   "alt": 242.0,
+   "nombre": "Santa Engracia (Tauste)",
+   "grupo": 0
+  },
+  "Z26": {
+   "lat": 41.8883,
+   "lon": -0.7661,
+   "alt": 288.0,
+   "nombre": "Zuera",
+   "grupo": 0
+  }
+ }
+}

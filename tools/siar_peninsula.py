@@ -18,6 +18,7 @@ Salida: data/raw/siar_peninsula/capturas/AAAA-MM-DD.csv (columnas de la sonda O1
     python3 tools/siar_peninsula.py              # en el servidor (cron 02:05)
     python3 tools/siar_peninsula.py --no-push    # prueba sin subir
     python3 tools/siar_peninsula.py --zona murcia_clm   # Murcia y Castilla-La Mancha (cron 03:05; ver configurar)
+    python3 tools/siar_peninsula.py --zona cv_aragon    # C. Valenciana y Aragon (SIN instalar; ver configurar)
 """
 from __future__ import annotations
 
@@ -66,15 +67,30 @@ def estaciones():
 def configurar(zona):
     """Murcia y Castilla-La Mancha: las 68 estaciones activas del 07, en su propia carpeta.
 
-    Murcia tiene 40 estaciones en SIAR: solo cabe un dia por consulta, y su barrido (32 dias) se reparte."""
+    Murcia tiene 40 estaciones en SIAR: solo cabe un dia por consulta, y su barrido (32 dias) se reparte.
+
+    cv_aragon (2027-01-02, preparada y sin instalar): las estaciones de las dos zonas nuevas, en su propia carpeta.
+    La provincia de Valencia es la mayor y su barrido se reparte igual."""
     global RAW_REL, CATALOGO, BARRIDO_DIA, BARRIDO_PARTIDO, estaciones
+    if zona == "cv_aragon":
+        RAW_REL = "data/raw/siar_cv_aragon"
+        CATALOGO = ROOT / "studies/10_mas_regiones/data/estaciones_captura.csv"
+        BARRIDO_DIA = {0: ("A",), 1: ("CS",), 2: ("HU",), 3: ("TE",), 4: ("Z",), 5: (), 6: ()}
+        BARRIDO_PARTIDO = ("V",)
+        return _de_fichas("comunitat_valenciana", "aragon")
     if zona != "murcia_clm":
         raise SystemExit(f"zona desconocida: {zona}")
     RAW_REL = "data/raw/siar_murcia_clm"
     CATALOGO = ROOT / "studies/07_validacion_externa/data/catalogo_estaciones.csv"
     BARRIDO_DIA = {0: ("AB",), 1: ("CR",), 2: ("CU",), 3: ("TO",), 4: ("GU",), 5: (), 6: ()}
     BARRIDO_PARTIDO = ("MU",)
-    fichas = [ROOT / f"prototipo_web/zonas/{z}.json" for z in ("murcia", "castilla_la_mancha")]
+    _de_fichas("murcia", "castilla_la_mancha")
+
+
+def _de_fichas(*zonas):
+    """estaciones() = las de las fichas de esas zonas (prototipo_web/zonas)."""
+    global estaciones
+    fichas = [ROOT / f"prototipo_web/zonas/{z}.json" for z in zonas]
     estaciones = lambda: sorted(c for f in fichas for c in json.loads(f.read_text(encoding="utf-8"))["estaciones"])  # noqa: E731
 
 
