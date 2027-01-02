@@ -6,7 +6,7 @@ Pega esto en un chat nuevo del proyecto **cuando el PR de los criterios esté fu
 
 Ejecuta la **fase 1 del estudio 15** de `lependens/Capitulo-2` (¿un modelo por zona o uno para todos?). Responde y escribe en español, corto y sencillo. Añade el repo con `add_repo` (acceso push); Capitulo-1, solo lectura.
 
-**Lee primero:** `studies/15_modelos_por_zonas/README.md`, `config/thresholds_v15.json` (congelado: es la especificación; no lo cambies), `studies/07_1_local_sin_altitud/` (el diseño más parecido), `studies/06_1_limpieza_hgb/` (receta de M\*) y `studies/10_mas_regiones/run.py`.
+**Lee primero:** `studies/15_modelos_por_zonas/README.md`, `config/thresholds_v15.json` con su adenda `config/thresholds_v15_1.json` (congelados: son la especificación; no los cambies), `studies/07_1_local_sin_altitud/` (el diseño más parecido), `studies/06_1_limpieza_hgb/` (receta de M\*) y `studies/10_mas_regiones/run.py`.
 
 **Regla de oro:** nadie lee la ET0 de Aragón, Navarra, Castilla y León ni Madrid (tampoco `EtPMon`). Que el código se niegue, con un test.
 

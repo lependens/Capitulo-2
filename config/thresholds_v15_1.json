@@ -1,0 +1,28 @@
+{
+ "_comment": "Adenda 1 a thresholds_v15.json, de 2027-01-02, a petición de Josep: cuándo se puede servir el modelo propio de una comunidad. Escrita sin ver ningún resultado del estudio 15; no había ninguno publicado en el repo. Todo lo que no se nombra aquí sigue igual.",
+ "version": "15_1",
+ "amends": "config/thresholds_v15.json",
+ "status": "CONGELADA al fusionar el PR que la crea (permiso de Josep, 2027-01-02)",
+ "replaces": "El punto 3 de interpretation_rule, que obligaba a esperar a los datos de enero-septiembre de 2027. En el punto 4, «nada de este estudio cambia la web» pasa a ser «salvo lo que permite esta adenda»",
+ "reason": "El error se mide en bloques de estaciones que el modelo no ha visto, así que no es un acierto sobre lo aprendido. Queda el riesgo de que un candidato gane por suerte: por eso se piden tres condiciones, dos de ellas en años que no se usan para aprender",
+ "applies_to": ["Murcia", "Castilla-La Mancha", "C. Valenciana"],
+ "serve_local_if_all": {
+  "S1": "P1_rule da «conviene el modelo propio»: en 2017-2019, LOCAL mejora a M_AE en 0,5 puntos o más y el IC 95 % jerárquico queda por debajo de 0",
+  "S2": "En 2020-2025, LOCAL solo también mejora a M_AE en la estimación del periodo completo y en al menos 4 de los 6 años",
+  "S3": "En 2020-2025, la mezcla que se serviría (0,5 x LOCAL + 0,5 x IDW) mejora a la actual (0,5 x M_AE + 0,5 x IDW) en 0,2 puntos o más de MAE semanal"
+ },
+ "details": {
+  "hidden": "LOCAL se evalúa siempre en bloques escondidos, con los pliegues de la fase 1. El mismo bloque se esconde a M_AE, aunque fuera de Andalucía y Extremadura eso no cambia nada",
+  "idw": "La IDW del día de los estudios 07 y 10: todas las estaciones de sus listas menos la evaluada. Es la misma en las dos mezclas",
+  "same_rows": "Las dos mezclas se comparan en las mismas semanas-estación"
+ },
+ "if_met": {
+  "model": "LOCAL se ajusta con todas las estaciones incluidas de esa comunidad y se sube a main con su SHA256. Ponerlo en la web lo decide Josep, en un PR aparte que revisa el director",
+  "error_published": "El MAE semanal de 2020-2025 de la mezcla con LOCAL en estaciones escondidas. Se dice que el modelo se eligió con años ya vistos",
+  "check_2027": "En octubre de 2027, con enero-septiembre de 2027: si la mezcla con LOCAL falla más que la mezcla con M* en la estimación, se vuelve a M*"
+ },
+ "if_not_met": "Se sigue con M*. Se informa qué condición falla",
+ "also_report": "La red sola (IDW) al lado de las dos mezclas",
+ "unchanged": "Estaciones, receta, candidatos, bloques, elección del FINALISTA, fase 2 a ciegas y H15",
+ "declaration": "El chat que ejecuta el estudio declara en el informe si había calculado algún error antes de aplicar esta adenda, y cuál"
+}
