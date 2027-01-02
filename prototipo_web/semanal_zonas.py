@@ -9,7 +9,8 @@ estaciones), error publicado del 07 y textos.
     python prototipo_web/semanal_zonas.py gasto        # llamadas diarias a Open-Meteo, sin pedir nada
 
 C. Valenciana y Aragon (zonas.NUEVAS, 2027-01-02) estan APAGADAS: sin CV_ACTIVA o ARAGON_ACTIVA = si no se descargan
-ni se calculan, y MURCIA_CLM_ACTIVA no las enciende. El workflow todavia no pasa esas variables.
+ni se calculan, y MURCIA_CLM_ACTIVA no las enciende. La C. Valenciana va DESPUES de Murcia y CLM: CV_ACTIVA solo cuenta
+si MURCIA_CLM_ACTIVA tambien es «si» (usa sus estaciones en la IDW). El workflow ya la conoce; a Aragon, todavia no.
 
 Se activa con la variable del repo MURCIA_CLM_ACTIVA = si (workflow prototipo-web), cuando acaben las descargas del
 06.4, el 05.3 y el 10 (Josep, 2026-12-28). Mejor un lunes: la descarga trae los 7 dias anteriores y la semana pasada
@@ -51,8 +52,10 @@ def capturas_de(zona):
 
 
 def encendidas():
-    """Las que calcula la ejecucion sin --zona: Murcia y CLM como siempre; las nuevas, solo con su variable a «si»."""
-    return list(Z.ZONAS) + [z for z, v in Z.NUEVAS.items() if os.environ.get(v["variable"]) == "si"]
+    """Las que calcula la ejecucion sin --zona: Murcia y CLM como siempre; las nuevas, solo con su variable a «si»
+    (y, si tiene «despues_de», tambien con esa)."""
+    return list(Z.ZONAS) + [z for z, v in Z.NUEVAS.items()
+                            if all(os.environ.get(x) == "si" for x in (v["variable"], v.get("despues_de")) if x)]
 
 
 def cod(zona):
@@ -74,15 +77,16 @@ def cod(zona):
         P.CAMPO_E = "ET0 estimada: 0,5 x M* + 0,5 x IDW de la EtPMon SIAR del dia (redes de zonas.NUEVAS, sin J01); sin IDW, M*"
     P.CAMPO_EL = "estaciones: M* (no las ha visto) + IDW sin la estacion (marcador)"
     n = len(fz["estaciones"])
-    if nueva:
+    if fz["error_et0"] is None:
         P.ERRORES = {"estimacion": "sin medir", "prevision": "experimental, sin medir", "lluvia": "Open-Meteo, sin medir"}
         aviso = "Descriptivo y experimental; el error de la estimacion todavia no se ha medido."
         P.clima = SinClima
     else:
         pct = f"{fz['error_et0']['valor_pct']:.1f}".replace(".", ",")
-        P.ERRORES = {"estimacion": f"07: error absoluto medio de la ET0 semanal {pct} % (2020-2025, {fz['error_et0']['estaciones']} estaciones)",
+        estudio = fz["error_et0"]["estudio"]
+        P.ERRORES = {"estimacion": f"{estudio}: error absoluto medio de la ET0 semanal {pct} % (2020-2025, {fz['error_et0']['estaciones']} estaciones)",
                      "prevision": "experimental, sin error conocido (estudio 10)", "lluvia": "Open-Meteo, sin error conocido"}
-        aviso = "Descriptivo y experimental; el error publicado de la estimacion es el del 07."
+        aviso = f"Descriptivo y experimental; el error publicado de la estimacion es el del {estudio}."
     P.MARCADOR_TXT = {"aviso": aviso,
                       "que": f"ET0 que publica SIAR (EtPMon) en las {n} estaciones de {fz['nombre']}",
                       "estimacion_sin": "M*, que no ha visto la estacion, + IDW sin la estacion",

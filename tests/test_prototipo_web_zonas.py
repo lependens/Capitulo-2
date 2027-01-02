@@ -137,12 +137,19 @@ class Cadena(unittest.TestCase):
                 e = json.loads((t / "site" / zona / "registro" / f"{F}.json").read_text())["puntos"][propia]
                 self.assertEqual(e["eI"], [9.0] * 7)
                 doc = ZN.pagina(zona, F, base=t, rejilla=rj, capturas=t / "cap")
-                self.assertEqual(doc["errores_publicados"]["estimacion"], "sin medir")
-                self.assertTrue(all(p["clim_semana"] == [None] * 7 for p in doc["puntos"]))
+                if zona == CV:
+                    self.assertTrue(doc["errores_publicados"]["estimacion"].startswith("10: "))
+                    self.assertIn("8,3 % (2020-2025, 56 estaciones)", doc["errores_publicados"]["estimacion"])
+                    self.assertIn("sin error conocido", doc["errores_publicados"]["prevision"])
+                    self.assertIn("sin error conocido", doc["errores_publicados"]["lluvia"])
+                    self.assertTrue(all(None not in p["clim_semana"] for p in doc["puntos"]))
+                else:
+                    self.assertEqual(doc["errores_publicados"]["estimacion"], "sin medir")
+                    self.assertTrue(all(p["clim_semana"] == [None] * 7 for p in doc["puntos"]))
                 r = {"id": zona, "min_puntos": 1}
                 self.assertEqual(V1.fallos(V1.region(doc, r), r), [])
                 m = ZN.marcador(zona, F + timedelta(days=7), base=t, capturas=t / "cap")
-                self.assertEqual(m["acumulado"]["d_clima"]["n"], 0)
+                self.assertEqual(m["acumulado"]["d_clima"]["n"], 0)                   # aun sin verdad que comparar
 
     def test_sin_registro_no_hay_pagina(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -178,16 +185,19 @@ class Siar(unittest.TestCase):
 
 
 NUEVAS = ("comunitat_valenciana", "aragon")
+CV = "comunitat_valenciana"
 
 
 class NuevasApagadas(unittest.TestCase):
-    """C. Valenciana y Aragon: preparadas, apagadas y sin ninguna cifra de error."""
+    """C. Valenciana (medida por el 10) y Aragon (sin medir, sin ninguna cifra): preparadas y apagadas."""
 
     def test_fichas_y_rejillas(self):
         for zona, n, puntos in (("comunitat_valenciana", 52, 237), ("aragon", 47, 516)):
             f = json.loads((WEB / "zonas" / f"{zona}.json").read_text(encoding="utf-8"))
-            self.assertEqual((len(f["estaciones"]), f["error_et0"]), (n, None))
-            self.assertFalse((WEB / "datos" / f"clima_{zona}.json").exists())     # no se calcula ninguna ET0 de alli
+            self.assertEqual(len(f["estaciones"]), n)
+            if zona == "aragon":
+                self.assertIsNone(f["error_et0"])
+                self.assertFalse((WEB / "datos" / f"clima_{zona}.json").exists())  # no se calcula ninguna ET0 de alli
             self.assertFalse((WEB / "site/data" / zona).exists())
             self.assertEqual(len(leer(WEB / "datos" / f"rejilla_{zona}.csv")), puntos)
         ids = [r["punto_id"] for z in ("peninsula", "murcia", "castilla_la_mancha", *NUEVAS)
@@ -197,6 +207,30 @@ class NuevasApagadas(unittest.TestCase):
         self.assertGreater(est["HU04"]["lon"], 0)                                 # coordenada corregida (UTM)
         self.assertGreater(est["HU06"]["lon"], 0)
 
+    def test_cv_es_la_cifra_del_10(self):
+        f = json.loads((WEB / "zonas" / f"{CV}.json").read_text(encoding="utf-8"))
+        j = json.loads((ROOT / "studies/10_mas_regiones/results/a_interpretation.json").read_text(encoding="utf-8"))
+        self.assertEqual((j["regla"]["estado"], j["regla"]["metodo_servido"]), ("comprobada", "MEDIA"))
+        e = f["error_et0"]
+        self.assertEqual((e["valor_pct"], e["estudio"], e["estaciones"]), (8.3, "10", 56))
+        self.assertEqual(round(j["regla"]["mae_semanal_pct_servido"], 1), 8.3)
+        clima = json.loads((WEB / "datos" / f"clima_{CV}.json").read_text(encoding="utf-8"))["clima"]
+        self.assertEqual(sorted(clima), sorted(f["estaciones"]))
+        self.assertTrue(all(len(v) == 53 for v in clima.values()))
+        amin, amax = f["dominio"]["altitud_min_m"], f["dominio"]["altitud_max_m"]
+        for r in leer(WEB / "datos" / f"rejilla_{CV}.csv"):
+            a = float(r["altitud_m"])
+            d = "fuera_bajo" if a < amin else "fuera_alto" if a > amax else "sobre_800" if a > 800 else "dentro"
+            self.assertEqual(r["dominio"], d, r["punto_id"])
+        app = (WEB / "site/app.js").read_text(encoding="utf-8")
+        self.assertRegex(app, r'zona: \{ n: 52, e: "8,3", est: "10"')
+        dom = re.search(rf'dir: "data/{CV}/", dom: \[(\d+), (\d+)\]', app).groups()
+        self.assertEqual([float(x) for x in dom], [amin, amax])
+        self.assertEqual(len(re.findall(r'\n      h5_zonas_cv: "[^"]*Comunitat Valenciana', app)), 2)   # castellano y catalan
+        ign = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        for n in ("ultimo", "marcador"):
+            self.assertIn(f"prototipo_web/site/data/{CV}/{n}.json", ign)
+
     def test_fuera_de_regiones_del_contrato_y_del_workflow(self):
         regiones = (WEB / "contrato_v1/regiones.json").read_text(encoding="utf-8")
         wf = (ROOT / ".github/workflows/prototipo_web.yml").read_text(encoding="utf-8")
@@ -204,13 +238,19 @@ class NuevasApagadas(unittest.TestCase):
         for z in NUEVAS:
             self.assertNotIn(z, regiones)
             self.assertRegex(idx, rf'data-region="{z}"[^>]* hidden>')
-        for v in ("CV_ACTIVA", "ARAGON_ACTIVA"):
-            self.assertNotIn(v, wf)
+        self.assertNotIn("ARAGON_ACTIVA", wf)
+        paso = wf.split("- name: C. Valenciana - descargar y calcular")[1].split("- name:")[0]
+        for c in ("vars.MURCIA_CLM_ACTIVA == 'si'", "vars.CV_ACTIVA == 'si'", "github.event.schedule != '15 5 * * *'",
+                  f"descargar --zona {CV}", f"calcular --zona {CV}"):
+            self.assertIn(c, paso)
+        self.assertIn('- cron: "15 5 * * *"', wf)
+        primero = wf.split("- name: Zonas nuevas - descargar y calcular")[1].split("- name:")[0]
+        self.assertNotIn("CV_ACTIVA: ", primero)                                  # la primera ejecucion no la descarga
 
     def test_textos_sin_cifras(self):
         app = (WEB / "site/app.js").read_text(encoding="utf-8")
         textos = re.findall(r'(\w+_sm): "([^"]*)"', app)
-        self.assertEqual(len(textos), 14)                                         # 7 en castellano y 8 en catalan
+        self.assertEqual(len(textos), 14)                                         # solo Aragon: 7 por idioma
         for k, v in textos:
             self.assertNotRegex(v, r"%|\d+,\d|estudio|estudi |\bmm\b", k)
 
@@ -220,6 +260,10 @@ class NuevasApagadas(unittest.TestCase):
             self.assertEqual(ZN.encendidas(), ["murcia", "castilla_la_mancha"])   # encender Murcia no las enciende
         with mock.patch.dict("os.environ", {"ARAGON_ACTIVA": "si"}, clear=True):
             self.assertEqual(ZN.encendidas(), ["murcia", "castilla_la_mancha", "aragon"])
+        with mock.patch.dict("os.environ", {"CV_ACTIVA": "si"}, clear=True):
+            self.assertEqual(ZN.encendidas(), ["murcia", "castilla_la_mancha"])   # la CV va despues de Murcia y CLM
+        with mock.patch.dict("os.environ", {"CV_ACTIVA": "si", "MURCIA_CLM_ACTIVA": "si"}, clear=True):
+            self.assertEqual(ZN.encendidas(), ["murcia", "castilla_la_mancha", CV])
         g = ZN.gasto(NUEVAS)
         self.assertEqual({z: v["llamadas"] for z, v in g.items()}, {"comunitat_valenciana": 289, "aragon": 563})
         for z, v in g.items():

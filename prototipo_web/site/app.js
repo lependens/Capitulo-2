@@ -8,12 +8,12 @@
     peninsula: { bbox: { oeste: -7.7, sur: 35.8, este: -1.4, norte: 40.6 }, maxKm: 8.0, centro: [38.3, -5.0], zoom: 7, dir: "data/peninsula/", dom: [1, 1201] },
     // Preparadas y sin activar: la pagina las ensena cuando data/zonas.json dice que tienen datos (semanal_zonas.py)
     murcia: { bbox: { oeste: -2.4, sur: 37.3, este: -0.6, norte: 38.8 }, maxKm: 8.0, centro: [38.0, -1.5], zoom: 9, dir: "data/murcia/", dom: [6, 693],
-      zona: { n: 29, e: "8,2", es: ["Murcia", "de Murcia"], ca: ["Regió de Múrcia", "de la Regió de Múrcia"] } },
+      zona: { n: 29, e: "8,2", est: "07", es: ["Murcia", "de Murcia"], ca: ["Regió de Múrcia", "de la Regió de Múrcia"] } },
     castilla_la_mancha: { bbox: { oeste: -5.5, sur: 37.9, este: -0.8, norte: 41.4 }, maxKm: 8.0, centro: [39.6, -3.0], zoom: 7, dir: "data/castilla_la_mancha/", dom: [365, 1109],
-      zona: { n: 39, e: "9,0", e8: "13,7", n8: 5, es: ["Castilla-La Mancha", "de Castilla-La Mancha"], ca: ["Castella-la Manxa", "de Castella-la Manxa"] } },
-    // Apagadas (2027-01-02): error sin medir (estudios 10 y 11). sm = textos _sm, sin ninguna cifra ni media historica
+      zona: { n: 39, e: "9,0", e8: "13,7", n8: 5, est: "07", es: ["Castilla-La Mancha", "de Castilla-La Mancha"], ca: ["Castella-la Manxa", "de Castella-la Manxa"] } },
+    // Apagadas (2027-01-02). C. Valenciana: error del estudio 10. Aragon: sin medir (11); sm = textos _sm, sin ninguna cifra ni media
     comunitat_valenciana: { bbox: { oeste: -1.6, sur: 37.8, este: 0.6, norte: 40.8 }, maxKm: 8.0, centro: [39.4, -0.6], zoom: 8, dir: "data/comunitat_valenciana/", dom: [0, 746],
-      zona: { sm: true, n: 52, es: ["Comunitat Valenciana", "de la Comunitat Valenciana"], ca: ["Comunitat Valenciana", "de la Comunitat Valenciana"] } },
+      zona: { n: 52, e: "8,3", est: "10", es: ["Comunitat Valenciana", "de la Comunitat Valenciana"], ca: ["Comunitat Valenciana", "de la Comunitat Valenciana"] } },
     aragon: { bbox: { oeste: -2.2, sur: 39.8, este: 0.8, norte: 43.0 }, maxKm: 8.0, centro: [41.4, -0.7], zoom: 7, dir: "data/aragon/", dom: [96, 989],
       zona: { sm: true, n: 47, es: ["Aragón", "de Aragón"], ca: ["Aragó", "d'Aragó"] } }
   };
@@ -30,18 +30,19 @@
 
   var T = {
     es: {
-      // Murcia y Castilla-La Mancha (_zona): {z} nombre, {dz} «de ...», {e} error del 07, {n} estaciones del marcador
+      // Zonas medidas (_zona): {z} nombre, {dz} «de ...», {e} error y {est} estudio (07 o 10), {n} estaciones del marcador
       region_murcia: "Murcia (experimental)", region_castilla_la_mancha: "Castilla-La Mancha (experimental)",
-      banner_zona: "{z}: servicio experimental. El error de la estimación está medido (estudio 07); el de la previsión y el de la lluvia, todavía no.",
+      banner_zona: "{z}: servicio experimental. El error de la estimación está medido (estudio {est}); el de la previsión y el de la lluvia, todavía no.",
       pen_no_disp_zona: "Los datos {dz} todavía no están disponibles. Vuelve en unos días.",
       mapa_label_zona: "Mapa {dz}", titulo_pestana_zona: "Cuánto regar esta semana · {z} (experimental)",
       ayuda_mapa_zona: "Elige un punto en el mapa o escribe sus coordenadas. Verde: entre {min} y {max} m de altitud, donde hemos comprobado el error. Amarillo: más alto. Naranja: por debajo de {min} m. En los puntos amarillos y naranjas no conocemos el error del modelo. Los triángulos son estaciones del SiAR.",
       no_disponible_zona: "Este punto queda fuera {dz}. Elige un punto dentro de la zona o cambia de zona.",
-      h1_zona: "{z} (experimental): el error absoluto medio de la ET0 semanal es del {e} % (2020–2025, estudio 07){alto}. La estimación es la media del modelo M*, hecho con datos de Andalucía y Extremadura, y la interpolación de las estaciones del SiAR. La lluvia y el coeficiente de cultivo (Kc) también influyen mucho en el cálculo del riego.",
+      h1_zona: "{z} (experimental): el error absoluto medio de la ET0 semanal es del {e} % (2020–2025, estudio {est}){alto}. La estimación es la media del modelo M*, hecho con datos de Andalucía y Extremadura, y la interpolación de las estaciones del SiAR. La lluvia y el coeficiente de cultivo (Kc) también influyen mucho en el cálculo del riego.",
       h1_alto: "; por encima de 800 m fue del {e8} %, con solo {n8} estaciones",
       h2_zona: "La previsión de la ET0 es experimental y todavía no tiene un error conocido. Partimos de los datos de Open-Meteo y les aplicamos un coeficiente de corrección mensual calculado en Andalucía y Extremadura. Cada día actualizamos el total semanal: para los días que ya han pasado, cambiamos la previsión por una estimación.",
       h5_zonas: "De momento, el servicio está disponible en las Illes Balears y, en pruebas, en Andalucía, Extremadura, Murcia y Castilla-La Mancha.",
-      error_semana_zona: "experimental · error absoluto medio semanal: {e} % (2020–2025, estudio 07)",
+      h5_zonas_cv: "De momento, el servicio está disponible en las Illes Balears y, en pruebas, en Andalucía, Extremadura, Murcia, Castilla-La Mancha y la Comunitat Valenciana.",
+      error_semana_zona: "experimental · error absoluto medio semanal: {e} % (2020–2025, estudio {est})",
       error_semana_800_zona: "experimental · error absoluto medio semanal por encima de 800 m: {e8} %, con solo {n8} estaciones (2020–2025, estudio 07.1)",
       fuera_alto_zona: "Este punto está a {a} m, por encima de la estación más alta con la que comprobamos el error {dz} ({max} m). El resultado es orientativo: aquí no conocemos su error.",
       fuera_bajo_zona: "Este punto está a {a} m, por debajo del límite comprobado {dz} ({min} m). El resultado es orientativo: aquí no conocemos su error.",
@@ -51,7 +52,7 @@
       m_loso_zona: "Desde el {d}, en la parte estimada excluimos los datos de la estación evaluada: el modelo no se ha entrenado con estaciones de esta zona y la interpolación usa solo las demás.",
       m_prev_sin_zona: "En los días de previsión, el coeficiente de corrección mensual sale de Andalucía y Extremadura: no incluye ninguna estación de esta zona.",
       aviso_lluvia_zona: "La lluvia es una estimación de Open-Meteo y no sabemos cuánto se equivoca. Si tienes un pluviómetro en la finca, toma sus lecturas como referencia.",
-      // C. Valenciana y Aragon (_sm, sin medir): ninguna cifra de error
+      // Aragon (_sm, sin medir): ninguna cifra de error
       region_comunitat_valenciana: "Comunitat Valenciana (experimental)", region_aragon: "Aragón (experimental)",
       banner_sm: "{z}: servicio experimental. Todavía no hemos medido el error de la estimación, de la previsión ni de la lluvia.",
       ayuda_mapa_sm: "Elige un punto en el mapa o escribe sus coordenadas. Todavía no hemos medido el error en ningún punto de esta zona. Los triángulos son estaciones del SiAR.",
@@ -182,16 +183,17 @@
     },
     ca: {
       region_murcia: "Regió de Múrcia (experimental)", region_castilla_la_mancha: "Castella-la Manxa (experimental)",
-      banner_zona: "{z}: servei experimental. L'error de l'estimació està mesurat (estudi 07); el de la previsió i el de la pluja, encara no.",
+      banner_zona: "{z}: servei experimental. L'error de l'estimació està mesurat (estudi {est}); el de la previsió i el de la pluja, encara no.",
       pen_no_disp_zona: "Les dades {dz} encara no estan disponibles. Torna d'aquí a uns dies.",
       mapa_label_zona: "Mapa {dz}", titulo_pestana_zona: "Quant regar aquesta setmana · {z} (experimental)",
       ayuda_mapa_zona: "Tria un punt al mapa o escriu-ne les coordenades. Verd: entre {min} i {max} m d'altitud, on hem comprovat l'error. Groc: més amunt. Taronja: per davall de {min} m. Als punts grocs i taronja no coneixem l'error del model. Els triangles són estacions del SiAR.",
       no_disponible_zona: "Aquest punt queda fora {dz}. Tria un punt dins la zona o canvia de zona.",
-      h1_zona: "{z} (experimental): l'error absolut mitjà de l'ET0 setmanal és del {e} % (2020–2025, estudi 07){alto}. L'estimació és la mitjana del model M*, fet amb dades d'Andalusia i Extremadura, i la interpolació de les estacions del SiAR. La pluja i el coeficient de cultiu (Kc) també influeixen molt en el càlcul del reg.",
+      h1_zona: "{z} (experimental): l'error absolut mitjà de l'ET0 setmanal és del {e} % (2020–2025, estudi {est}){alto}. L'estimació és la mitjana del model M*, fet amb dades d'Andalusia i Extremadura, i la interpolació de les estacions del SiAR. La pluja i el coeficient de cultiu (Kc) també influeixen molt en el càlcul del reg.",
       h1_alto: "; per damunt de 800 m va ser del {e8} %, amb només {n8} estacions",
       h2_zona: "La previsió de l'ET0 és experimental i encara no té un error conegut. Partim de les dades d'Open-Meteo i hi aplicam un coeficient de correcció mensual calculat a Andalusia i Extremadura. Cada dia actualitzam el total setmanal: per als dies que ja han passat, canviam la previsió per una estimació.",
       h5_zonas: "De moment, el servei està disponible a les Illes Balears i, en proves, a Andalusia, Extremadura, Múrcia i Castella-la Manxa.",
-      error_semana_zona: "experimental · error absolut mitjà setmanal: {e} % (2020–2025, estudi 07)",
+      h5_zonas_cv: "De moment, el servei està disponible a les Illes Balears i, en proves, a Andalusia, Extremadura, Múrcia, Castella-la Manxa i la Comunitat Valenciana.",
+      error_semana_zona: "experimental · error absolut mitjà setmanal: {e} % (2020–2025, estudi {est})",
       error_semana_800_zona: "experimental · error absolut mitjà setmanal per damunt de 800 m: {e8} %, amb només {n8} estacions (2020–2025, estudi 07.1)",
       fuera_alto_zona: "Aquest punt és a {a} m, per damunt de l'estació més alta amb què vam comprovar l'error {dz} ({max} m). El resultat és orientatiu: aquí no en coneixem l'error.",
       fuera_bajo_zona: "Aquest punt és a {a} m, per davall del límit comprovat {dz} ({min} m). El resultat és orientatiu: aquí no en coneixem l'error.",
@@ -335,10 +337,10 @@
 
   function t(k, v) {
     var z = REGIONES[region].zona;
-    if (k === "h5" && zonasActivas.length > 1) k = "h5_zonas";
+    if (k === "h5" && zonasActivas.length > 1) k = zonasActivas.indexOf("comunitat_valenciana") >= 0 ? "h5_zonas_cv" : "h5_zonas";
     else if (z && z.sm && T[lang][k + "_sm"] !== undefined) { v = Object.assign({ z: z[lang][0], dz: z[lang][1], n: z.n }, v); k = k + "_sm"; }
     else if (z && T[lang][k + "_zona"] !== undefined) {
-      var w = { z: z[lang][0], dz: z[lang][1], e: z.e, e8: z.e8, n: z.n, n8: z.n8 };
+      var w = { z: z[lang][0], dz: z[lang][1], e: z.e, e8: z.e8, n: z.n, n8: z.n8, est: z.est };
       if (k === "h1") w.alto = z.e8 ? t("h1_alto", w) : "";
       v = Object.assign(w, v); k = k + "_zona";
     }
