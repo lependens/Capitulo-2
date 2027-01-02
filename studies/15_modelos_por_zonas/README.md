@@ -1,6 +1,6 @@
 # Estudio 15: ¿un modelo por zona o uno para todos?
 
-Estado: **CRITERIOS ESCRITOS (2027-01-02), sin calcular nada.** Se congelan cuando se fusione el PR que crea este archivo. Especificación: [`config/thresholds_v15.json`](../../config/thresholds_v15.json); si algo no coincide, manda el JSON. Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
+Estado: **CRITERIOS CONGELADOS (2027-01-02, PR #390), con la adenda 1.** Especificación: [`config/thresholds_v15.json`](../../config/thresholds_v15.json); si algo no coincide, manda el JSON. Prompt: [`PROMPT_CHAT.md`](PROMPT_CHAT.md).
 
 ## La idea (Josep)
 
@@ -28,6 +28,16 @@ Todos con la misma receta. Solo cambia con qué estaciones aprenden.
 
 **Ojo con el orden:** el finalista tiene que estar en `main` antes de que el estudio 11 abra la ET0 de Aragón. Si no llega, Aragón no cuenta en el examen.
 
+## ¿Cuándo se puede usar el modelo propio? (adenda 1, 2027-01-02)
+
+[`config/thresholds_v15_1.json`](../../config/thresholds_v15_1.json). En Murcia, Castilla-La Mancha y C. Valenciana, sin esperar a septiembre, si se cumplen las tres:
+
+1. Gana a M\* por **0,5 puntos o más** en 2017–2019, en estaciones escondidas y con claridad.
+2. También gana en **2020–2025**, y en al menos 4 de los 6 años.
+3. **Mezclado con las estaciones**, mejora lo que se sirve hoy en 0,2 puntos o más.
+
+Se publicaría su error en estaciones escondidas. En octubre de 2027 se comprueba con datos nuevos y, si falla más que M\*, se vuelve a M\*.
+
 ## Lo que ya sabíamos
 
 - En Castilla-La Mancha y Murcia, el modelo propio **empata** con M\* (07.1).
@@ -36,7 +46,7 @@ Todos con la misma receta. Solo cambia con qué estaciones aprenden.
 
 ## Qué no cambia
 
-Ni la web, ni las cifras publicadas, ni las reglas de los estudios 11 y 13.
+Ni las cifras publicadas ni las reglas de los estudios 11 y 13. La web solo cambia si se cumple la adenda 1 y Josep lo decide.
 
 ## Límites
 
