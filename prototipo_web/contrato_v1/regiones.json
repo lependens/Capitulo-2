@@ -191,6 +191,196 @@
      }
     }
    ]
+  },
+  {
+   "id": "murcia",
+   "nombre": {
+    "es": "Murcia",
+    "ca": "Múrcia"
+   },
+   "estado": "experimental",
+   "origen": "murcia/ultimo.json",
+   "fichero": "murcia.json",
+   "bbox": {
+    "oeste": -2.3,
+    "sur": 37.3,
+    "este": -0.7,
+    "norte": 38.8
+   },
+   "max_km": 8.0,
+   "min_puntos": 140,
+   "dominios_con_error": [
+    "dentro"
+   ],
+   "lluvia_pasada": {
+    "es": "Estimación de Open-Meteo, sin corregir",
+    "ca": "Estimació d'Open-Meteo, sense corregir"
+   },
+   "errores": [
+    {
+     "id": "et0_2020_2025",
+     "magnitud": "et0_estimada",
+     "estado": "medido",
+     "valor": 8.2,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "07",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/07_validacion_externa/README.md",
+     "texto": {
+      "es": "En las pruebas en Murcia, el error medio de la ET0 de una semana fue del 8,2 % entre 2020 y 2025.",
+      "ca": "En les proves a Múrcia, l'error mitjà de l'ET0 d'una setmana va ser del 8,2 % entre 2020 i 2025."
+     }
+    },
+    {
+     "id": "et0_solo_modelo",
+     "magnitud": "et0_solo_modelo",
+     "estado": "medido",
+     "valor": 8.6,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "07",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/07_validacion_externa/README.md",
+     "texto": {
+      "es": "En las pruebas solo con el modelo, sin estaciones, el error medio de la ET0 de una semana entera fue del 8,6 % entre 2020 y 2025.",
+      "ca": "En les proves només amb el model, sense estacions, l'error mitjà de l'ET0 d'una setmana sencera va ser del 8,6 % entre 2020 i 2025."
+     }
+    },
+    {
+     "id": "prevision",
+     "magnitud": "et0_prevista",
+     "estado": "sin_medir",
+     "valor": null,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": null,
+     "estudio": "10 (en curso)",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/10_mas_regiones/README.md",
+     "texto": {
+      "es": "La previsión de los días que faltan es experimental y aquí todavía no sabemos cuánto se equivoca.",
+      "ca": "La previsió dels dies que falten és experimental i aquí encara no sabem quant s'equivoca."
+     }
+    },
+    {
+     "id": "lluvia",
+     "magnitud": "lluvia",
+     "estado": "sin_medir",
+     "valor": null,
+     "unidad": "mm/semana",
+     "metrica": "error absoluto medio de la suma semanal",
+     "periodo": null,
+     "estudio": "sin estudio en esta región",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/10_mas_regiones/README.md",
+     "texto": {
+      "es": "La lluvia es una estimación de Open-Meteo y no sabemos cuánto se equivoca. Si tienes pluviómetro, fíate más de él.",
+      "ca": "La pluja és una estimació d'Open-Meteo i no sabem quant s'equivoca. Si tens pluviòmetre, fia-te'n més."
+     }
+    }
+   ]
+  },
+  {
+   "id": "castilla_la_mancha",
+   "nombre": {
+    "es": "Castilla-La Mancha",
+    "ca": "Castella-la Manxa"
+   },
+   "estado": "experimental",
+   "origen": "castilla_la_mancha/ultimo.json",
+   "fichero": "castilla_la_mancha.json",
+   "bbox": {
+    "oeste": -5.4,
+    "sur": 38.0,
+    "este": -0.9,
+    "norte": 41.4
+   },
+   "max_km": 8.0,
+   "min_puntos": 850,
+   "dominios_con_error": [
+    "dentro",
+    "sobre_800"
+   ],
+   "lluvia_pasada": {
+    "es": "Estimación de Open-Meteo, sin corregir",
+    "ca": "Estimació d'Open-Meteo, sense corregir"
+   },
+   "errores": [
+    {
+     "id": "et0_2020_2025",
+     "magnitud": "et0_estimada",
+     "estado": "medido",
+     "valor": 9.0,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "07",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/07_validacion_externa/README.md",
+     "texto": {
+      "es": "En las pruebas en Castilla-La Mancha, el error medio de la ET0 de una semana fue del 9,0 % entre 2020 y 2025.",
+      "ca": "En les proves a Castella-la Manxa, l'error mitjà de l'ET0 d'una setmana va ser del 9,0 % entre 2020 i 2025."
+     }
+    },
+    {
+     "id": "et0_sobre_800",
+     "magnitud": "et0_estimada",
+     "estado": "medido",
+     "valor": 13.7,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "07.1",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/07_1_local_sin_altitud/README.md",
+     "texto": {
+      "es": "Por encima de 800 m el error fue mayor: 13,7 %, medido en solo 5 estaciones.",
+      "ca": "Per damunt de 800 m l'error va ser més gran: 13,7 %, mesurat en només 5 estacions."
+     }
+    },
+    {
+     "id": "et0_solo_modelo",
+     "magnitud": "et0_solo_modelo",
+     "estado": "medido",
+     "valor": 9.7,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": "2020-2025",
+     "estudio": "07",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/07_validacion_externa/README.md",
+     "texto": {
+      "es": "En las pruebas solo con el modelo, sin estaciones, el error medio de la ET0 de una semana entera fue del 9,7 % entre 2020 y 2025.",
+      "ca": "En les proves només amb el model, sense estacions, l'error mitjà de l'ET0 d'una setmana sencera va ser del 9,7 % entre 2020 i 2025."
+     }
+    },
+    {
+     "id": "prevision",
+     "magnitud": "et0_prevista",
+     "estado": "sin_medir",
+     "valor": null,
+     "unidad": "%",
+     "metrica": "error absoluto medio de la suma semanal, respecto a la ET0 media",
+     "periodo": null,
+     "estudio": "10 (en curso)",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/10_mas_regiones/README.md",
+     "texto": {
+      "es": "La previsión de los días que faltan es experimental y aquí todavía no sabemos cuánto se equivoca.",
+      "ca": "La previsió dels dies que falten és experimental i aquí encara no sabem quant s'equivoca."
+     }
+    },
+    {
+     "id": "lluvia",
+     "magnitud": "lluvia",
+     "estado": "sin_medir",
+     "valor": null,
+     "unidad": "mm/semana",
+     "metrica": "error absoluto medio de la suma semanal",
+     "periodo": null,
+     "estudio": "sin estudio en esta región",
+     "enlace": "https://github.com/lependens/Capitulo-2/blob/main/studies/10_mas_regiones/README.md",
+     "texto": {
+      "es": "La lluvia es una estimación de Open-Meteo y no sabemos cuánto se equivoca. Si tienes pluviómetro, fíate más de él.",
+      "ca": "La pluja és una estimació d'Open-Meteo i no sabem quant s'equivoca. Si tens pluviòmetre, fia-te'n més."
+     }
+    }
+   ]
   }
  ],
  "avisos": [
