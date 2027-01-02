@@ -81,12 +81,12 @@ def vigente(nombre, workflow=WORKFLOW_10):
     return float(m.group(1))
 
 
-def presupuesto(tope=None, por_hora=None, now=None, raw=RAW, raw10=None, raw064=None, raw053=None):
+def presupuesto(tope=None, por_hora=None, now=None, raw=RAW, raw10=None, raw064=None, raw053=None, raw15=None):
     now = now or datetime.now(timezone.utc)
     tope = vigente("TOPE") if tope is None else tope
     por_hora = vigente("POR_HORA") if por_hora is None else por_hora
     mio = D4.gastado_por_dia(raw).get(now.strftime("%Y-%m-%d"), 0.0)
-    return O10.presupuesto(tope - mio, por_hora, now=now, raw=raw10 or O10.RAW, raw064=raw064, raw053=raw053)
+    return O10.presupuesto(tope - mio, por_hora, now=now, raw=raw10 or O10.RAW, raw064=raw064, raw053=raw053, raw15=raw15)
 
 
 def main(argv=None):

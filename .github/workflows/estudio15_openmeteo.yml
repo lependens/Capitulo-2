@@ -1,0 +1,78 @@
+name: estudio15-openmeteo
+
+# Estudio 15, adenda 2: Open-Meteo archive 2017-2019 de las 56 estaciones de la C. Valenciana (~4.400 ponderadas).
+# Autorizada por Josep el 2027-01-02.
+#   - Cupo: 9.000 por dia UTC entre todo, 2.000 por hora y 3.500 de esta descarga por dia. El 10 y el 11 lo descuentan.
+#   - Crudos como .tar en la release datos-15-om; en git, manifiesto y SHA256.
+# No lee ninguna ET0 de SIAR. Con la descarga completa no pide nada; el cron se quita al cerrar la fase 1.
+
+on:
+  schedule:
+    - cron: "5 0 3,4 1 *"   # 3 y 4 de enero, 01:05 de Madrid: el resto, si no cabe hoy
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estudio06-descarga   # nunca a la vez que las otras descargas
+  cancel-in-progress: false
+
+env:
+  D: studies/15_modelos_por_zonas
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
+
+jobs:
+  openmeteo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Turno
+        id: t
+        run: |
+          N=$(python $D/openmeteo.py pendientes)
+          echo "pendientes=$N" >> "$GITHUB_OUTPUT"
+      - name: Descargar (dentro del cupo)
+        if: steps.t.outputs.pendientes != '0'
+        run: |
+          mkdir -p "$D/data/raw_om"
+          python $D/openmeteo.py lista > _antes.txt
+          HOY=$(python $D/openmeteo.py presupuesto)
+          echo "presupuesto: $HOY"
+          if [ "$HOY" -lt 30 ]; then echo "sin margen ahora"; exit 0; fi
+          python -m openmeteo_et0 backfill $(python $D/openmeteo.py args) --raw-dir "$D/data/raw_om" \
+            --max-weight "$HOY" --hourly-weight 2000 --pause 4 || echo "hubo descargas fallidas: se reintentan luego"
+          python $D/openmeteo.py verificar --antes _antes.txt
+      - name: Guardar crudos y manifiesto
+        if: always() && steps.t.outputs.pendientes != '0'
+        run: |
+          gh release view datos-15-om >/dev/null 2>&1 || gh release create datos-15-om --prerelease \
+            --title "Estudio 15: crudos de Open-Meteo" \
+            --notes "Crudos fuera de git. Manifiesto y SHA256 en studies/15_modelos_por_zonas/data/. Open-Meteo.com (CC BY 4.0)."
+          ASSET="openmeteo_archive_$(date -u +%Y%m%dT%H%M%SZ).tar"
+          N=$(python $D/openmeteo.py empaquetar --antes _antes.txt --tar "$ASSET" --asset "$ASSET")
+          echo "ficheros nuevos: $N"
+          if [ "$N" = "0" ]; then exit 0; fi
+          gh release upload datos-15-om "$ASSET"
+          bash studies/10_mas_regiones/subir.sh "data: estudio 15 Open-Meteo CV 2017-2019 ($N crudos nuevos, CC BY 4.0)" $D/data
+      - name: Tabla diaria (cuando este completo)
+        run: |
+          if [ -f "$D/data/openmeteo_archive_cv_2017_2019.csv.gz" ]; then echo "tabla ya hecha"; exit 0; fi
+          N=$(python $D/openmeteo.py pendientes)
+          if [ "$N" != "0" ]; then echo "faltan $N trozos: la tabla espera"; exit 0; fi
+          mkdir -p _tars _tabla
+          rm -rf "$D/data/raw_om/archive"
+          gh release download datos-15-om --pattern "openmeteo_archive_*.tar" --dir _tars --clobber
+          python $D/openmeteo.py comprobar --dir _tars
+          for t in _tars/*.tar; do tar -xf "$t" -C "$D/data/raw_om"; done
+          python -m openmeteo_et0 verify --raw-dir "$D/data/raw_om"
+          python -m openmeteo_et0 build-processed --product archive --raw-dir "$D/data/raw_om" --out-dir _tabla
+          gzip -n -9 -c _tabla/openmeteo_archive.csv > "$D/data/openmeteo_archive_cv_2017_2019.csv.gz"
+          bash studies/10_mas_regiones/subir.sh "data: estudio 15, tabla diaria de Open-Meteo CV 2017-2019 (CC BY 4.0)" $D/data

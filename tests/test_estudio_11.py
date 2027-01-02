@@ -131,10 +131,10 @@ class Descarga11(unittest.TestCase):
     def test_presupuesto_descuenta_lo_de_todos(self):
         now = datetime.now(timezone.utc).replace(hour=23, minute=0, second=0, microsecond=0)
         with tempfile.TemporaryDirectory() as t:
-            r, r10, r4, r53 = (Path(t) / x for x in ("r", "r10", "r4", "r53"))
-            for x in (r, r10, r4, r53):
+            r, r10, r4, r53, r15 = (Path(t) / x for x in ("r", "r10", "r4", "r53", "r15"))
+            for x in (r, r10, r4, r53, r15):
                 x.mkdir()
-            kw = {"now": now, "raw": r, "raw10": r10, "raw064": r4, "raw053": r53}
+            kw = {"now": now, "raw": r, "raw10": r10, "raw064": r4, "raw053": r53, "raw15": r15}
             antes = om.presupuesto(6500, 1e9, **kw)
             self.assertEqual(antes, 6500)
             for raw, producto, trozos in ((r, om.PRODUCTO, om.pendientes(r)), (r10, "archive", om.D4.trozos("archive", om.O10.CATALOGOS["archive"])),
